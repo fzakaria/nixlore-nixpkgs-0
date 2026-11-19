@@ -1,17 +1,39 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages.cccl: build from source
-Date: Thu, 19 Nov 2026 01:27:45 +0000
-Message-ID: <587421.c6996831370@nixpkgs.nixlore.dev>
-In-Reply-To: <587421@nixpkgs.nixlore.dev>
-References: <587421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
+Date: Thu, 19 Nov 2026 04:32:49 +0000
+Message-ID: <587419.c6999771167@nixpkgs.nixlore.dev>
+In-Reply-To: <587419@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587421#issuecomment-6996831370
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#issuecomment-6999771167
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes like this one need to be handled very carefully -- I remain unconvinced by the compatibility arguments NVIDIA makes in their description of CCCL. I recall running into arcane and hard to troubleshoot errors when I previously tried to package from source and use newer versions of CCCL than what shipped with various releases.
+## `nixpkgs-review` result
 
-What's been done to build and test packages against the other versions of CUDA in tree to ensure there's no/limited breakage?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587419`
+Commit: `535b54c733b03ead34ad5e85f2d068a2d01222dc`
+
+---
+### `x86_64-linux`
+
+  ✅ 13 packages built:
+
+- leanPackages.Cli
+- lean (lean4)
+- leanPackages.aesop
+- leanPackages.batteries
+- leanPackages.Qq
+- leanPackages.importGraph
+- leanPackages.plausible
+- leangz
+- leanPackages.LeanSearchClient
+- leanPackages.proofwidgets
+- tests.lake.weak-minimax
+- leanPackages.mathlib__archive
+- nixpkgs-manual
