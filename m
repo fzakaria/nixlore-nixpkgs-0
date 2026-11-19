@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] PHP Security updates
-Date: Thu, 19 Nov 2026 14:35:40 +0000
-Message-ID: <590478.merged.1795098940@nixpkgs.nixlore.dev>
-In-Reply-To: <590478@nixpkgs.nixlore.dev>
-References: <590478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearlever: 3.4.7 -> 4.6.2
+Date: Thu, 19 Nov 2026 14:36:00 +0000
+Message-ID: <590484.r5977011655@nixpkgs.nixlore.dev>
+In-Reply-To: <590484@nixpkgs.nixlore.dev>
+References: <590484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590478
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590484#pullrequestreview-5977011655
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 69467f449339164b3f036b1dfa27b1b0c5e38925.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
