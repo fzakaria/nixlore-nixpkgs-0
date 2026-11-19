@@ -1,55 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: prohibit unreleased packages
-Date: Thu, 19 Nov 2026 15:30:03 +0000
-Message-ID: <590497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: prohibit unreleased packages
+Date: Thu, 19 Nov 2026 15:30:04 +0000
+Message-ID: <590497.patch.8e09e89038b1@nixpkgs.nixlore.dev>
+In-Reply-To: <590497@nixpkgs.nixlore.dev>
+References: <590497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590497/commits/8e09e89038b1b4a92233019ca12c579e37fa065e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the increase of patched vulns per release cycle this is just a liability considering that RC releases happen out of sync with coordinated security releases.
+With the increase of patched vulns per release cycle this is just a
+liability considering that RC releases happen out of sync with
+coordinated security releases.
 
-nix-phps, forks or other downstream flakes are much better suited for this.
-
-cc @nixos/php @nixos/security
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+nix-phps, forks or other downstream flakes are much better suited for
+this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590497
-base-commit: e52ccf19e7e2eda9eab3e6dd5a11c2b8600eeef8
+ pkgs/development/interpreters/php/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index df4cbfad0c42..958c03b04659 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -76,6 +76,8 @@ let
+     );
+ in
+ {
++  # NOTE TO all contributors: from 2026-11 we no longer accept release candidates.
++
+   php83 = mkPhp {
+     version = "8.3.37";
+     hash = "sha256-eDe0PNThjbXerCHubwCGbkd5pwXy5U+uqDyKbPVv0dg=";
