@@ -1,53 +1,31 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Lyn" <me@fugi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 3.7.22 -> 3.7.24
-Date: Thu, 19 Nov 2026 17:57:33 +0000
-Message-ID: <590537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 3.7.22 -> 3.7.24
+Date: Thu, 19 Nov 2026 17:57:34 +0000
+Message-ID: <590537.patch.379ccd68d5f9@nixpkgs.nixlore.dev>
+In-Reply-To: <590537@nixpkgs.nixlore.dev>
+References: <590537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590537/commits/379ccd68d5f98d51873b42f06338ec5b8bac4131
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/laurent22/joplin/releases/tag/v3.7.24
-
-Includes fixes for multiple security issues, according to the upstream maintainer these are "probably somewhere between medium and high (none are critical, no RCE)".
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590537
-base-commit: 6632a5faf31096669b858f3dd2dc9be2f7b2791e
+ pkgs/by-name/jo/joplin-desktop/release-data.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
+index b6354a812171..507249830a0e 100644
+--- a/pkgs/by-name/jo/joplin-desktop/release-data.json
++++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "3.7.22",
+-  "hash": "sha256-/fepgOVEBFfBW/VkVhihpPfe1GkO7EloKi7zWQavd+8=",
++  "version": "3.7.24",
++  "hash": "sha256-diVTuV+E9c2vAQgeeqBcjAqOKe318WtJYdDqJ9m6Pj4=",
+   "plugins": {
+     "io.github.jackgruber.backup": {
+       "name": "joplin-plugin-backup",
