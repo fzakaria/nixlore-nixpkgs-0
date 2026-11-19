@@ -1,15 +1,22 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [26.05] electron_{43,44,45}: updates
-Date: Thu, 19 Nov 2026 14:48:42 +0000
-Message-ID: <589934.c7012552824@nixpkgs.nixlore.dev>
-In-Reply-To: <589934@nixpkgs.nixlore.dev>
-References: <589934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminusdb: fix build with system jemalloc
+Date: Thu, 19 Nov 2026 15:17:13 +0000
+Message-ID: <589909.c7013293575@nixpkgs.nixlore.dev>
+In-Reply-To: <589909@nixpkgs.nixlore.dev>
+References: <589909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589934#issuecomment-7012552824
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589909#issuecomment-7013293575
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restarting nixpkgs-review on x86_64-linux
+Thanks! It didn't pass the integration tests, though, see:
+
+```sh
+nix build --no-link --print-out-paths --print-build-logs \
+  'github:NixOS/nixpkgs/5f21d12#legacyPackages.x86_64-linux.terminusdb.tests.upstream-integration'
+```
+
+I've incorporated your commit into #590492 to supersede this PR.
