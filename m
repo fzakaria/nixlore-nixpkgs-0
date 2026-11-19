@@ -1,32 +1,55 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "David McFarland" <corngood@corngood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] cudaPackages.tensorrt: tolerate absent Windows CMake exports
+Subject: [PATCH 3/7] dotnetCorePackages.sigtool: 0.1.3 -> 0.2.3
 Date: Thu, 19 Nov 2026 18:17:14 +0000
-Message-ID: <590547.patch.af73f0f550e2@nixpkgs.nixlore.dev>
-In-Reply-To: <590547@nixpkgs.nixlore.dev>
-References: <590547@nixpkgs.nixlore.dev>
+Message-ID: <590548.patch.74881649e033@nixpkgs.nixlore.dev>
+In-Reply-To: <590548@nixpkgs.nixlore.dev>
+References: <590548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590547/commits/af73f0f550e2a688ac3aea6925377a15a8def3d4
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590548/commits/74881649e0339a4eeb449ff48abd2a23fffd652b
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
+(cherry picked from commit d0d80ceb4226de6636a86d194866f20dc7c14628)
 ---
- pkgs/development/cuda-modules/packages/tensorrt.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/dotnet/sigtool.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/tensorrt.nix b/pkgs/development/cuda-modules/packages/tensorrt.nix
-index 0298ab315651..ae5eec51274f 100644
---- a/pkgs/development/cuda-modules/packages/tensorrt.nix
-+++ b/pkgs/development/cuda-modules/packages/tensorrt.nix
-@@ -180,7 +180,7 @@ buildRedist (
-     # In 11.5, the Windows libraries have their own optional component. Remove its targets along with the libraries.
-     + optionalString (tensorrtAtLeast "11.5") ''
-       nixLog "removing CMake targets for Windows libraries"
--      rm --verbose "''${!outputDev:?}"/lib/cmake/TensorRT-Enterprise/TensorRT-Enterprise-WinBuilderResourceTargets*.cmake
-+      rm --force --verbose "''${!outputDev:?}"/lib/cmake/TensorRT-Enterprise/TensorRT-Enterprise-WinBuilderResourceTargets*.cmake
-     ''
-     # Earlier versions put the Windows libraries in the main export. Drop its checks for the removed files.
-     + optionalString (tensorrtAtLeast "11.2.1" && tensorrtOlder "11.5") ''
+diff --git a/pkgs/development/compilers/dotnet/sigtool.nix b/pkgs/development/compilers/dotnet/sigtool.nix
+index 6d45a76c1699..97a520311866 100644
+--- a/pkgs/development/compilers/dotnet/sigtool.nix
++++ b/pkgs/development/compilers/dotnet/sigtool.nix
+@@ -2,19 +2,28 @@
+   cctools,
+   darwin,
+   fetchFromGitHub,
++  libplist,
+   makeWrapper,
+ }:
+ 
+-darwin.sigtool.overrideAttrs (old: {
++darwin.sigtool.overrideAttrs (old: rec {
+   # this is a fork of sigtool that supports -v and --remove-signature, which are
+   # used by the dotnet sdk
++  version = "0.2.3-new-commands";
++
+   src = fetchFromGitHub {
+     owner = "corngood";
+     repo = "sigtool";
+-    rev = "new-commands";
+-    sha256 = "sha256-EVM5ZG3sAHrIXuWrnqA9/4pDkJOpWCeBUl5fh0mkK4k=";
++    rev = "v${version}";
++    hash = "sha256-E7kVPJhEtVjth3pAWZtWg7iXxVmlGVoqTI06FhvlADE=";
+   };
+ 
++  patches = [ ];
++
++  buildInputs = old.buildInputs or [ ] ++ [
++    libplist
++  ];
++
+   nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [
+     makeWrapper
+   ];
