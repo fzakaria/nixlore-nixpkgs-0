@@ -1,46 +1,96 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-bin-17: update for CVE-2026-114938
-Date: Thu, 19 Nov 2026 21:25:20 +0000
-Message-ID: <590084.c7022644223@nixpkgs.nixlore.dev>
-In-Reply-To: <590084@nixpkgs.nixlore.dev>
-References: <590084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: 3.1.1 -> 3.2.1
+Date: Thu, 19 Nov 2026 21:35:18 +0000
+Message-ID: <590075.c7022860335@nixpkgs.nixlore.dev>
+In-Reply-To: <590075@nixpkgs.nixlore.dev>
+References: <590075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590084#issuecomment-7022644223
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590075#issuecomment-7022860335
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, in your nixpkgs checkout you can execute the commands the bot posted.
+## `nixpkgs-review` result
 
-Thanks again, @FliegendeWurst!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Here are the complete steps that I ran, with `upstream` as the NixOS remote.
+Command: `nixpkgs-review pr 590075 --additional-package nfs-utils.tests`
+Commit: `0e831b1555f0ab2aaf529d7b31044c1bd31fcc6a`
 
-```shell
-git fetch upstream release-26.05
-git worktree add -d .worktree/backport-590084-to-release-26.05 upstream/release-26.05
-cd .worktree/backport-590084-to-release-26.05
-git switch --create backport-590084-to-release-26.05
-git cherry-pick -x 811dd13bc61cbd5d50b6141ac675593ec1c282f5
-```
+---
+### `x86_64-linux`
 
-Resolve the conflict in `pkgs/development/compilers/temurin-bin/sources.json`.
+  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
 
-```shell
-# Keep the incoming side (17.0.21.1+2) in both conflict blocks,
-# then remove the conflict markers.
-git restore --staged --worktree pkgs/development/compilers/temurin-bin/generate-sources.py
-git add pkgs/development/compilers/temurin-bin/sources.json
-git cherry-pick --continue
-```
+- python313Packages.py-libzfs
+- python314Packages.py-libzfs
 
-Pushed and opened the PR.
+  ✅ 3 tests built:
 
-```shell
-git push --set-upstream origin backport-590084-to-release-26.05
-gh pr create --repo NixOS/nixpkgs --base release-26.05 --head sheeeng:backport-590084-to-release-26.05
-```
+- nfs-utils.tests.nfs4-kerberos
+- nfs-utils.tests.nfs4-simple
+- nfs-utils.tests.nfs3-simple
 
-Note that the `generate-sources.py` change was dropped on purpose, as recommended.
+  ✅ 59 packages built:
+
+- booster
+- autofs5
+- appvm
+- collectd
+- easysnap
+- facter
+- calamares
+- calamares-nixos
+- fastfetch
+- fetch
+- durdraw
+- fastfetch-unwrapped
+- gnome-boxes
+- field-monitor
+- kdePackages.kpmcore
+- libguestfs (python314Packages.guestfs)
+- libvirt-dbus
+- libvirt-glib
+- libvmi
+- lockbook
+- libvirt
+- kdePackages.partitionmanager
+- nagiosPlugins.check_zfs
+- minikube
+- nfs-utils
+- mgmt
+- nfs-ganesha
+- freeipa
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- librenms
+- python313Packages.guestfs
+- python313Packages.libvirt-python
+- prometheus-libvirt-exporter
+- python313Packages.pyzfs_2_3
+- python313Packages.pyzfs_2_4
+- python314Packages.libvirt-python
+- python314Packages.pyzfs_2_3
+- python314Packages.pyzfs_2_4
+- python314Packages.sss
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_4_0.ruby-libvirt
+- sanoid
+- sssd
+- tzpfms
+- python313Packages.sss
+- virt-manager
+- diffoscope
+- virt-top
+- virt-viewer
+- virtnbdbackup
+- zfs (zfs_2_4, zfs_unstable)
+- vagrant
+- zfs_2_3
+- zpool-auto-expand-partitions
+- zfstools
+- zxfer
+- virt-v2v
