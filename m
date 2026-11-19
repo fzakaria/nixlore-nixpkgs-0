@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-beta: drop; firefox-devedition: remove me as maintainer
-Date: Thu, 19 Nov 2026 14:12:21 +0000
-Message-ID: <567849.c7011577470@nixpkgs.nixlore.dev>
-In-Reply-To: <567849@nixpkgs.nixlore.dev>
-References: <567849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Release_schedule?=
+Date: Thu, 19 Nov 2026 20:44:23 +0000
+Message-ID: <567567.c7021718600@nixpkgs.nixlore.dev>
+In-Reply-To: <567567@nixpkgs.nixlore.dev>
+References: <567567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567849#issuecomment-7011577470
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567567#issuecomment-7021718600
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-567849-to-release-26.05 origin/release-26.05
-cd .worktree/backport-567849-to-release-26.05
-git switch --create backport-567849-to-release-26.05
-git cherry-pick -x 451b949673e842acaddfa0c3eeee9998cb23c06a 1f427c337d027382e3125a1f40804bfd8abe8841
-```
+All changes to `staging`unrestricted since 2026-11-16 08:00
