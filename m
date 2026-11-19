@@ -1,92 +1,53 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappy: 1.2.2 -> 1.3.1 and add update script
-Date: Thu, 19 Nov 2026 16:44:45 +0000
-Message-ID: <590520.patch.54cb3a26e458@nixpkgs.nixlore.dev>
-In-Reply-To: <590520@nixpkgs.nixlore.dev>
-References: <590520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] impacket-rs: 0.5.0 -> 0.6.0
+Date: Thu, 19 Nov 2026 16:44:50 +0000
+Message-ID: <590521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/54cb3a26e4581aa9ca941eb28f1f6a1fc0112c7e
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snappy/package.nix         | 14 +++++++-------
- pkgs/by-name/sn/snappy/revert-PUBLIC.patch |  4 ++--
- 2 files changed, 9 insertions(+), 9 deletions(-)
+Diff: https://github.com/nestho/impacket-rs/compare/v0.5.0...v0.6.0
 
-diff --git a/pkgs/by-name/sn/snappy/package.nix b/pkgs/by-name/sn/snappy/package.nix
-index 7cad9fc27a63..35834d63fff4 100644
---- a/pkgs/by-name/sn/snappy/package.nix
-+++ b/pkgs/by-name/sn/snappy/package.nix
-@@ -5,17 +5,18 @@
-   cmake,
-   fetchpatch,
-   static ? stdenv.hostPlatform.isStatic,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snappy";
--  version = "1.2.2";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "snappy";
-     rev = finalAttrs.version;
--    hash = "sha256-bMZD8EI9dvDGupfos4hi/0ShBkrJlI5Np9FxE6FfrNE=";
-+    hash = "sha256-QVBzdVdQAHOBD7wwbOncYNbA4unRgTLI2Xac9RjERM4=";
-   };
- 
-   patches = [
-@@ -33,8 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
-     # For a different revision (in case nixpkgs is behind or something) you can go through the full revision history.
-     # Should the patch not be available for the nixpkgs version, ideally wait until the patch becomes available before bumping, or vendor it if necessary.
-     (fetchpatch {
--      url = "https://build.opensuse.org/public/source/openSUSE:Factory/snappy/reenable-rtti.patch?rev=e3449869b466869fc6b8a03a1a528fa6";
--      hash = "sha256-JhVhkHh7XPx1Bzf5xnOgWLgwh1oihX3O+emQWzE4Dho=";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/snappy/reenable-rtti.patch?rev=26dd9a294fdef957239de93ca330c878";
-+      hash = "sha256-ao/pWrDNJdtDCfWBEmeUV3tPWRS8l95X9o+hTaSjiVk=";
-     })
-   ];
- 
-@@ -52,9 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postInstall = ''
--    substituteInPlace "$out"/lib/cmake/Snappy/SnappyTargets.cmake \
--      --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES "'$dev'"'
--
-     mkdir -p $dev/lib/pkgconfig
-     cat <<EOF > $dev/lib/pkgconfig/snappy.pc
-       Name: snappy
-@@ -65,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
-     EOF
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   #checkTarget = "test";
- 
-   # requires gbenchmark and gtest but it also installs them out $dev
-diff --git a/pkgs/by-name/sn/snappy/revert-PUBLIC.patch b/pkgs/by-name/sn/snappy/revert-PUBLIC.patch
-index e08eec0d5684..62b690a37c05 100644
---- a/pkgs/by-name/sn/snappy/revert-PUBLIC.patch
-+++ b/pkgs/by-name/sn/snappy/revert-PUBLIC.patch
-@@ -1,11 +1,11 @@
- https://github.com/google/snappy/issues/206
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -261,7 +261,6 @@ target_sources(snappy
-+@@ -319,7 +319,6 @@ target_sources(snappy
-      "snappy-stubs-internal.cc"
-      "snappy.cc"
-      "${PROJECT_BINARY_DIR}/config.h"
- -  PUBLIC
-      $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/snappy-c.h>
--     $<INSTALL_INTERFACE:include/snappy-c.h>
-+     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/snappy-c.h>
-      $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/snappy-sinksource.h>
+Changelog: https://github.com/nestho/impacket-rs/blob/refs/tags/v0.6.0/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590521
+base-commit: 46ac601b712dad335ad17f3d34dc4e24446c2222
