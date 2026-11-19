@@ -1,50 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: 2.0.4 -> 2.1.0
-Date: Thu, 19 Nov 2026 09:25:02 +0000
-Message-ID: <590293.c7005060677@nixpkgs.nixlore.dev>
-In-Reply-To: <590293@nixpkgs.nixlore.dev>
-References: <590293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sopwith: 2.8.0 -> 2.9.0
+Date: Thu, 19 Nov 2026 09:25:04 +0000
+Message-ID: <590299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590293#issuecomment-7005060677
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590299
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update bot log: https://nixpkgs-update-logs.nixos.org/sopwith/2026-11-11.log
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Release: https://github.com/fragglet/sdl-sopwith/releases/tag/sdl-sopwith-2.9.0
+Changelog: https://github.com/fragglet/sdl-sopwith/compare/sdl-sopwith-2.8.0...sdl-sopwith-2.9.0
 
-Command: `nixpkgs-review pr 590293`
-Commit: `e7b3a5e714adb5e756b8ad72ffaa96c6580f0275`
+2.9.0 installs a system-wide high scores file into `/var/games` by default, and the empty path makes it use a per-user file in the home directory instead.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.lix_2_96.nix-fast-build
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.latest.nix-fast-build (lixPackageSets.stable.nix-fast-build, lixPackageSets.lix_2_95.nix-fast-build)
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.lix_2_96.nix-fast-build
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.stable.nix-fast-build (lixPackageSets.latest.nix-fast-build, lixPackageSets.lix_2_95.nix-fast-build)
-- lixPackageSets.lix_2_96.nix-fast-build
-- lixPackageSets.git.nix-fast-build
+GitHub: https://github.com/NixOS/nixpkgs/pull/590299
+base-commit: a94513cdee868f1398fccc3a6b424857eb44a43f
