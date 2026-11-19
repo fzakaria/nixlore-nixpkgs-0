@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/akkoma: do not suggest the use of passAsFile
-Date: Wed, 18 Nov 2026 20:35:00 +0000
-Message-ID: <587220.merged.1795034100@nixpkgs.nixlore.dev>
-In-Reply-To: <587220@nixpkgs.nixlore.dev>
-References: <587220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: 1.4.43 -> 1.4.44
+Date: Thu, 19 Nov 2026 21:14:00 +0000
+Message-ID: <587244.c7022395933@nixpkgs.nixlore.dev>
+In-Reply-To: <587244@nixpkgs.nixlore.dev>
+References: <587244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587220
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587244#issuecomment-7022395933
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32fdb6e82f24c037fa50c06ed497f5bf2aa2abba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587244`
+Commit: `1b528116112f153b6dfd5e3dbc46e4d53478dc67`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- remmina
