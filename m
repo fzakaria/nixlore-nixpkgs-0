@@ -1,59 +1,64 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] electron-source_{43,44}: fix build
-Date: Thu, 19 Nov 2026 10:54:31 +0000
-Message-ID: <590350.patch.d4eba692bd24@nixpkgs.nixlore.dev>
-In-Reply-To: <590350@nixpkgs.nixlore.dev>
-References: <590350@nixpkgs.nixlore.dev>
+Subject: x509 NULL pointer dereference on empty PKCS#7 payload
+Date: Thu, 19 Nov 2026 10:55:14 +0000
+Message-ID: <590351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350/commits/d4eba692bd24a99234cc685478a84aa3151d9677
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590351
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since version 43.8.5 and 44.11.5 electron patches files in src/media/test/data
----
- pkgs/by-name/gc/gclient2nix/gclient2nix.py | 2 +-
- pkgs/development/tools/electron/info.json  | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3518)
 
-diff --git a/pkgs/by-name/gc/gclient2nix/gclient2nix.py b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
-index d0c27c8fd397..bcc62f9185a0 100755
---- a/pkgs/by-name/gc/gclient2nix/gclient2nix.py
-+++ b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
-@@ -177,7 +177,7 @@ class GitilesRepo(Repo):
-             self.args["postFetch"] += "rm -r $out/content/test/data; "
-             self.args["postFetch"] += "rm -rf $out/courgette/testdata; "
-             self.args["postFetch"] += "rm -r $out/extensions/test/data; "
--            self.args["postFetch"] += "rm -r $out/media/test/data; "
-+            self.args["postFetch"] += "rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); "
- 
-     def get_file(self, filepath: str) -> str:
-         rev_or_tag = self.args['rev'] if 'rev' in self.args else f"refs/tags/{self.args['tag']}"
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index ba49db35d656..703e627d02f1 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -15,8 +15,8 @@
-         "deps": {
-             "src": {
-                 "args": {
--                    "hash": "sha256-S1dNeHATdNesZCAskUoDpeTByyK3ha1Bp2st0h5t95M=",
--                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
-+                    "hash": "sha256-VCmbtrMoJbbfu8/YYAgyIuxQLJBjW4aPBx34VKu+LOU=",
-+                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); ",
-                     "tag": "150.0.7871.250",
-                     "url": "https://chromium.googlesource.com/chromium/src.git"
-                 },
-@@ -1462,8 +1462,8 @@
-         "deps": {
-             "src": {
-                 "args": {
--                    "hash": "sha256-7xHMDW7T9U1mxXzulkreT+nnYa/S6oR0DUCWWXd0iKE=",
--                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
-+                    "hash": "sha256-//r8o/F25Pea3vr8QwQBOJHmZ4/f1VeXxffMx0amy5E=",
-+                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); ",
-                     "tag": "152.0.7977.169",
-                     "url": "https://chromium.googlesource.com/chromium/src.git"
-                 },
+## [CVE-2026-110339](https://tracker.security.nixos.org/suggestions/by-id/73355) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110339))
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**x509 NULL pointer dereference on empty PKCS#7 payload**
+The Libreswan pluto daemon dereferences a NULL pointer when a CERT payload is received with an empty PKCS#7 payload, causing the daemon to crash and restart. The NSS function SEC_PKCS7GetCertificateList() was used to check whether the content was empty, but this check did not trigger if the non-empty content of the PKCS#7 wrapped payload was an empty list. Continued triggering of this vulnerability can lead to a denial of service. Remote code execution is not possible. Authentication is not required to trigger this vulnerability.
+
+### References
+
+- [Libreswan Security Advisory CVE-2026-110339](https://libreswan.org/security/CVE-2026-110339/CVE-2026-110339.txt) (`vendor-advisory`)
+- [Libreswan CVE-2026-110339 Patches](https://libreswan.org/security/CVE-2026-110339/) (`patch`)
+
+### Additional comment
+```
+Needs something for stable
+```
+## Affected packages
+
+- `libreswan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libreswan+in%3Atitle))
+  - 5.4.2@master
+  - 5.3.3@release-26.05
+
+## Affected package maintainers
+
+@rnhmjoj
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/590351
