@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nartannt" <nartannt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cuda-modules: surface capability-category helpers into _cuda.db and _cuda.lib
-Date: Wed, 18 Nov 2026 22:32:26 +0000
-Message-ID: <532065.merged.1795041146@nixpkgs.nixlore.dev>
-In-Reply-To: <532065@nixpkgs.nixlore.dev>
-References: <532065@nixpkgs.nixlore.dev>
+Subject: Re: lean4: System.Platform.target is not set
+Date: Thu, 19 Nov 2026 15:52:50 +0000
+Message-ID: <532353.c7014280977@nixpkgs.nixlore.dev>
+In-Reply-To: <532353@nixpkgs.nixlore.dev>
+References: <532353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532065
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532353#issuecomment-7014280977
+X-GitHub-Login: nartannt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9abe8af84a13463aa527f353b4d4c28ff9044d9d.
+This seems to have been fixed in the meantime, I can't reproduce the issue.
