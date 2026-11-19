@@ -1,10 +1,12 @@
-From: "lopter" <lopter@users.noreply.github.com>
+From: "Louis Opter" <louis@opter.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coredns: apply upstream flaky test patch
-Date: Thu, 19 Nov 2026 07:13:47 +0000
-Message-ID: <590259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coredns: apply upstream flaky test patch
+Date: Thu, 19 Nov 2026 07:13:48 +0000
+Message-ID: <590259.patch.781fa9ed51d5@nixpkgs.nixlore.dev>
+In-Reply-To: <590259@nixpkgs.nixlore.dev>
+References: <590259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590259/commits/781fa9ed51d523f1966b846b574a1f8c8cb26c49
 X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,34 +19,36 @@ Closes: #498770 (other issue has been fixed in [coredns#8206]).
 Supersedes: #585109
 
 ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590259
-base-commit: aebc4f9c8cd05eae011f61fd11d539f779dc8f1c
+ pkgs/by-name/co/coredns/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
+index 85beb3691f99..67f854382959 100644
+--- a/pkgs/by-name/co/coredns/package.nix
++++ b/pkgs/by-name/co/coredns/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  fetchpatch,
+   installShellFiles,
+   nixosTests,
+   externalPlugins ? [ ],
+@@ -23,6 +24,16 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-/r0OBNg7VlsUZkojyGT1lwca3E1ZQZ5IroVwV8y4iME=";
+   };
+ 
++  patches = [
++    # https://github.com/coredns/coredns/pull/8769
++    # Merged upstream, remove when updating to the release after 1.15.0.
++    (fetchpatch {
++      name = "fix-racy-port-allocation-in-view-test.patch";
++      url = "https://github.com/coredns/coredns/commit/d6cd28412bcb2783e84e28c7dab4596769874ca4.patch";
++      hash = "sha256-ZvFZu3Fl3dwbX4ZVv0zz7/L5/0Sh7vHE/OcwyUPm3q4=";
++    })
++  ];
++
+   inherit vendorHash;
+ 
+   nativeBuildInputs = [ installShellFiles ];
