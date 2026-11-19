@@ -1,269 +1,310 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] nixos/amazon-image: add amazonImage.verity
-Date: Thu, 19 Nov 2026 10:12:57 +0000
-Message-ID: <590320.patch.e9740a4b3f44@nixpkgs.nixlore.dev>
-In-Reply-To: <590320@nixpkgs.nixlore.dev>
-References: <590320@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] nixos/amazon-image: add amazonImage.root
+Date: Thu, 19 Nov 2026 10:12:58 +0000
+Message-ID: <590319.patch.9aa6749676f7@nixpkgs.nixlore.dev>
+In-Reply-To: <590319@nixpkgs.nixlore.dev>
+References: <590319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320/commits/e9740a4b3f44bb9958a91762c8fcf291d156a795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319/commits/9aa6749676f77e2ffd91dd7c0f40264e576e12bf
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With a read-only store the image doesn't need a root partition.
+systemd-repart creates it in the initrd on first boot, at the volume's
+full size.
+
 Assisted-by: Claude:claude-opus-5-5
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +-
- .../maintainers/scripts/ec2/amazon-image.nix  | 64 +++++++++++++++++--
- nixos/tests/all-tests.nix                     |  8 +++
- nixos/tests/ec2-image.nix                     | 18 +++++-
- 4 files changed, 82 insertions(+), 10 deletions(-)
+ nixos/maintainers/scripts/ec2/README.md       |  30 ++++
+ .../maintainers/scripts/ec2/amazon-image.nix  | 151 +++++++++++++++++-
+ 2 files changed, 175 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 40abe7793b3c..25763572e57f 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -627,7 +627,7 @@
+diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
+index 12223f91139d..85739534cd5f 100644
+--- a/nixos/maintainers/scripts/ec2/README.md
++++ b/nixos/maintainers/scripts/ec2/README.md
+@@ -49,6 +49,10 @@ images and partition 4 otherwise. Find partitions by `label`, or read their
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ `partitions.root.size` is the root partition's size in the image. Instances grow
+ the partition and its file system to fill the volume on first boot.
++
++With `amazonImage.root = "first-boot"`, the image has no root partition and
++`partitions.root` is absent. Don't expect it.
++
+ ## Root partition growth
  
--- systemd-repart now builds the Amazon EC2 image, and the kernels live on a 1 GiB EFI system partition mounted at `/boot`. On x86_64 the image boots with both UEFI and legacy BIOS through Limine and uses the `uefi-preferred` boot mode. The new [`ec2.bootMode`](#opt-ec2.bootMode) option selects the boot mode. With `"uefi"`, the default on aarch64, the image uses systemd-boot instead. Existing instances keep their boot loader and boot mode. The new `amazonImage.registerImage` option holds the RegisterImage arguments that AMI uploaders such as [NixOS/amis](https://github.com/NixOS/amis) use, for example the root volume size or NitroTPM support. The image is now sized to its contents instead of a fixed 4 GiB. The root volume in `amazonImage.registerImage` stays 4 GiB by default. The new `amazonImage.store` option can put the Nix store on a compressed erofs partition, read-only or with a writable overlay, which makes the image less than half as large. With a read-only store and `ec2.bootMode = "uefi"`, the firmware boots a unified kernel image without a boot loader.
-+- systemd-repart now builds the Amazon EC2 image, and the kernels live on a 1 GiB EFI system partition mounted at `/boot`. On x86_64 the image boots with both UEFI and legacy BIOS through Limine and uses the `uefi-preferred` boot mode. The new [`ec2.bootMode`](#opt-ec2.bootMode) option selects the boot mode. With `"uefi"`, the default on aarch64, the image uses systemd-boot instead. Existing instances keep their boot loader and boot mode. The new `amazonImage.registerImage` option holds the RegisterImage arguments that AMI uploaders such as [NixOS/amis](https://github.com/NixOS/amis) use, for example the root volume size or NitroTPM support. The image is now sized to its contents instead of a fixed 4 GiB. The root volume in `amazonImage.registerImage` stays 4 GiB by default. The new `amazonImage.store` option can put the Nix store on a compressed erofs partition, read-only or with a writable overlay, which makes the image less than half as large. With a read-only store and `ec2.bootMode = "uefi"`, the firmware boots a unified kernel image without a boot loader. `amazonImage.verity` also protects the store with dm-verity.
+ On first boot, and after the EBS volume grows, systemd-repart grows the root
+@@ -65,6 +69,32 @@ enabled. `boot.growPartition` refuses to run alongside systemd-repart, so such a
+ configuration fails to evaluate until you add `root` back or set
+ `boot.growPartition = false`.
  
- - [services.immich-public-proxy](#opt-services.immich-public-proxy.enable) can now run the optional upload service, which lets visitors of a shared link send photos and videos into it, with [services.immich-public-proxy.upload.enable](#opt-services.immich-public-proxy.upload.enable).
++## Creating root on first boot
++
++With `amazonImage.store = "erofs"` and `nix.enable = false`, the image needs no
++root partition. `amazonImage.root = "first-boot"` leaves it out, and
++systemd-repart creates it in the initrd on first boot, filling the volume, with
++`amazonImage.rootFsType` (ext4 or xfs).
++
++systemd-repart creates root on the disk that has the `nix-store` partition. See
++[Volumes cloned from the image](#volumes-cloned-from-the-image) for what happens
++when more than one disk has one.
++
++## Volumes cloned from the image
++
++Don't attach a volume cloned from this image's volume, or from a running
++instance's root volume, to an instance that boots this image, at first boot or
++later.
++
++* With `amazonImage.root = "first-boot"`, the initrd checks on every boot
++  whether more than one disk has a `nix-store` partition. If so, it stops in
++  emergency mode before systemd-repart runs, and writes to neither disk. Detach
++  the volume and reboot.
++* With `amazonImage.store = "erofs"` or `"erofs-overlay"` and
++  `amazonImage.root = "image"`, there is no such check. The initrd mounts the
++  store by its partition label and root by its file system label, so it can
++  mount either of them from the clone.
++
+ ## Roadmap
  
+ * @arianvp is planning to perhaps rewrite `upload-ami` to use coldnsap
 diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 12df5d98b83f..f3b8bdea8ab5 100644
+index e876feb0fb2d..b36373efe0f3 100644
 --- a/nixos/maintainers/scripts/ec2/amazon-image.nix
 +++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -90,13 +90,15 @@ let
-   readOnlyStore = cfg.store == "erofs";
-   # A read-only store has one generation, so the firmware boots its UKI directly.
-   ukiBoot = readOnlyStore && bootMode == "uefi";
-+  # The UKI's command line, as system.build.uki builds it.
-+  ukiCmdline = config.boot.uki.settings.UKI.Cmdline;
-   # systemd-repart doesn't label erofs file systems.
-   storeDevice = "/dev/disk/by-partlabel/nix-store";
-   storeFileSystems =
-     {
-       root = { };
-       erofs."/nix/store" = {
--        device = storeDevice;
-+        device = if cfg.verity then "/dev/mapper/nix-store" else storeDevice;
-         fsType = "erofs";
-       };
-       erofs-overlay = {
-@@ -123,7 +125,10 @@ let
-     }
-     .${cfg.format};
- 
--  amazonImage = config.image.repart.image.overrideAttrs (previousAttrs: {
-+  # With verity, the first systemd-repart run in preBuild creates the image.
-+  repartImage = config.image.repart.image.override { createEmpty = !cfg.verity; };
-+
-+  amazonImage = repartImage.overrideAttrs (previousAttrs: {
-     nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [
-       pkgs.buildPackages.bubblewrap
-       pkgs.buildPackages.jq
-@@ -199,12 +204,29 @@ let
-       ''}
-     '';
-     preBuild =
--      optionalString ukiBoot ''
-+      optionalString cfg.verity ''
-+        # The UKI's command line needs the store's root hash, so the ESP comes in a second run.
-+        unshare --map-root-user fakeroot systemd-repart ''${systemdRepartFlags[@]} \
-+          --empty=create --defer-partitions=esp ${config.image.baseName}.raw > repart-store.json
-+        storehash=$(jq -r '.[] | select(.label == "nix-store") | .roothash' repart-store.json)
-+      ''
-+      + optionalString ukiBoot ''
-         # With no boot loader, the firmware loads the UKI from the removable-media path.
-         mkdir -p esp/EFI/BOOT
--        install -m 644 ${config.system.build.uki}/${config.system.boot.loader.ukiFile} \
--          esp/EFI/BOOT/BOOT${lib.toUpper pkgs.stdenv.hostPlatform.efiArch}.EFI
-+        uki=esp/EFI/BOOT/BOOT${lib.toUpper pkgs.stdenv.hostPlatform.efiArch}.EFI
-       ''
-+      + (
-+        if cfg.verity then
-+          ''
-+            # system.build.uki lacks the root hash, and patching it would break .pcrsig and Secure Boot signatures.
-+            ${lib.getExe' pkgs.buildPackages.systemdUkify "ukify"} build --config=${config.boot.uki.configFile} \
-+              --cmdline="${ukiCmdline} storehash=$storehash" --output="$uki"
-+          ''
-+        else
-+          optionalString ukiBoot ''
-+            install -m 644 ${config.system.build.uki}/${config.system.boot.loader.ukiFile} "$uki"
-+          ''
-+      )
-       + ''
-         # Leave room for the FAT and, with a writable store, a second generation.
-         espBytes=$(numfmt --from=iec ${cfg.espSize})
-@@ -241,7 +263,7 @@ let
-         --arg logical_bytes "$logicalBytes" \
-         --arg boot_mode "${bootMode}" \
-         --arg format ${diskFormat} \
--        --arg store ${cfg.store} \
-+        --arg store ${cfg.store} ${optionalString cfg.verity ''--arg roothash "$storehash"''} \
-         --slurpfile repart repart-output.json \
-         --arg file "$image" \
-         '{}
-@@ -251,10 +273,11 @@ let
-          | .logical_bytes = $logical_bytes
-          | .format = $format
-          | .store = $store
--         | { "ESP": "esp", "nixos": "root", "nix-store": "store" } as $keys
-+         | { "ESP": "esp", "nixos": "root", "nix-store": "store", "nix-store-verity": "store-verity" } as $keys
-          | .partitions = ([ $repart[0][]
-              | { key: $keys[.label], value: { label, number: (.partno + 1), size: .raw_size } }
-              | select(.key) ] | from_entries)
-+         ${optionalString cfg.verity "| .partitions.store.roothash = $roothash"}
-          | .file = $file
-          | .disks.root.logical_bytes = $logical_bytes
-          | .disks.root.file = $file
-@@ -376,6 +399,16 @@ in
-       '';
-     };
- 
-+    verity = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to protect the read-only Nix store with dm-verity. The store's
-+        root hash goes on the unified kernel image's command line. Requires
-+        `store = "erofs"` and `ec2.bootMode = "uefi"`.
-+      '';
-+    };
-+
-     storeCompression = mkOption {
-       type = types.enum [
-         "zstd"
-@@ -556,6 +589,10 @@ in
-         assertion = systemdBoot || limine.enable || ukiBoot;
-         message = "The Amazon image boots with systemd-boot or Limine.";
-       }
-+      {
-+        assertion = cfg.verity -> ukiBoot;
-+        message = "amazonImage.verity requires amazonImage.store = \"erofs\" and ec2.bootMode = \"uefi\".";
-+      }
-       {
-         assertion = cfg.registerImage.TpmSupport != null -> cfg.registerImage.BootMode != "legacy-bios";
-         message = "amazonImage.registerImage.TpmSupport requires amazonImage.registerImage.BootMode = \"uefi\" or \"uefi-preferred\".";
-@@ -587,6 +624,8 @@ in
-     boot.loader.limine.enable = mkDefault (bootMode != "uefi");
- 
-     boot.loader.grub.enable = mkIf ukiBoot (mkDefault false);
-+    boot.initrd.systemd.dmVerity.enable = mkIf cfg.verity true;
-+    boot.initrd.nix-store-veritysetup.enable = mkIf cfg.verity true;
- 
-     fileSystems = storeFileSystems;
-     # Instances can't update channels on a read-only store.
-@@ -634,6 +673,17 @@ in
-             CompressionLevel = mkIf (cfg.storeCompression == "zstd") 9;
-             # Nix creates it on start, which fails on a read-only store.
-             MakeDirectories = "/.links";
-+            Verity = mkIf cfg.verity "data";
-+            VerityMatchKey = mkIf cfg.verity "nix-store";
-+          };
-+        };
-+        nix-store-verity = mkIf cfg.verity {
-+          repartConfig = {
-+            Type = "linux-generic";
-+            Label = "nix-store-verity";
-+            Verity = "hash";
-+            VerityMatchKey = "nix-store";
-+            Minimize = "best";
-           };
-         };
-         root = {
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 00d453bea621..232ed9e0315b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -640,6 +640,14 @@ in
-       perlless = true;
-     };
-   };
-+  ec2-image-erofs-verity = runTest {
-+    imports = [ ./ec2-image.nix ];
-+    _module.args = {
-+      bootMode = "uefi";
-+      store = "erofs";
-+      verity = true;
-+    };
-+  };
-   ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
-   ec2-image-systemd-boot = runTest {
-     imports = [ ./ec2-image.nix ];
-diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index 7ee608a4d82d..b0322b4a6eb3 100644
---- a/nixos/tests/ec2-image.nix
-+++ b/nixos/tests/ec2-image.nix
-@@ -12,6 +12,7 @@
-   espSize,
-   firmware,
-   perlless,
-+  verity,
+@@ -4,12 +4,14 @@
+   options,
+   lib,
+   pkgs,
++  utils,
    ...
  }:
  
-@@ -47,6 +48,7 @@ let
-           amazonImage.store = store;
-           nix.enable = withNix;
-           amazonImage.espSize = lib.mkIf (espSize != null) espSize;
-+          amazonImage.verity = verity;
-           # The default variant already covers the channel.
-           nix.channel.enable = lib.mkIf (bootMode == "uefi") false;
-           amazonImage.format = "qcow2";
-@@ -124,16 +126,18 @@ in
-   _module.args.espSize = lib.mkDefault null;
-   _module.args.firmware = lib.mkDefault "uefi";
-   _module.args.perlless = lib.mkDefault false;
-+  _module.args.verity = lib.mkDefault false;
+ let
+   inherit (lib)
+     mkDefault
++    mkMerge
+     mkIf
+     mkOption
+     optionalString
+@@ -117,6 +119,16 @@ let
+           "limine";
+     }
+     // lib.optionalAttrs biosBootPartition { legacy-bios = "limine"; };
++  firstBootRoot = cfg.root == "first-boot";
++  rootLabel = "nixos";
++  # The disk with the store partition.
++  bootDisk = "/dev/disk/amazon-image-boot";
++  isBootDisk = pkgs.writeShellScript "amazon-image-is-boot-disk" ''
++    while read -r name; do
++      [[ $name == nix-store ]] && exit 0
++    done < <(${lib.getExe' pkgs.util-linux "partx"} --show --noheadings --output NAME "$1" 2> /dev/null)
++    exit 1
++  '';
+   # systemd-repart doesn't label erofs file systems.
+   storeDevice = "/dev/disk/by-partlabel/nix-store";
+   storeFileSystems =
+@@ -185,7 +197,9 @@ let
+         chmod 0700 root-home root-home/.nix-defexpr
+         echo "CopyFiles=$PWD/root-home:/root" >> repart.d/root.conf
+       ''}
+-      echo "CopyFiles=$PWD/nix-state:/nix/var/nix" >> repart.d/root.conf
++      ${optionalString (!firstBootRoot) ''
++        echo "CopyFiles=$PWD/nix-state:/nix/var/nix" >> repart.d/root.conf
++      ''}
  
-   name =
-     "ec2-image"
-     + lib.optionalString imageCfg.boot.loader.systemd-boot.enable "-systemd-boot"
--    + lib.optionalString ukiBoot "-uki"
-+    + lib.optionalString (ukiBoot && !verity) "-uki"
-     + lib.optionalString (store != "root") "-${store}"
-     + lib.optionalString (!withNix) "-nonix"
-     + lib.optionalString (espSize != null) "-esp-${lib.toLower espSize}"
-     + lib.optionalString (firmware == "bios") "-bios"
--    + lib.optionalString perlless "-perlless";
-+    + lib.optionalString perlless "-perlless"
-+    + lib.optionalString verity "-verity";
-   meta = {
-     maintainers = with lib.maintainers; [
-       roberth
-@@ -279,6 +283,7 @@ in
+       mkdir -p esp
+       echo "CopyFiles=$PWD/esp:/" >> repart.d/esp.conf
+@@ -362,6 +376,35 @@ in
+   ];
  
-       store = "${store}"
-       nix_enabled = ${if imageCfg.nix.enable then "True" else "False"}
-+      verity = ${if verity then "True" else "False"}
-       uki_boot = ${if ukiBoot then "True" else "False"}
- 
-       def test_userdata_decompression(machine, user_data_path, compressed_data, format_name):
-@@ -391,6 +396,8 @@ in
-               labels = {"esp": "ESP", "root": "nixos"}
-               if store != "root":
-                   labels["store"] = "nix-store"
-+              if verity:
-+                  labels["store-verity"] = "nix-store-verity"
-               assert {key: p["label"] for key, p in image_info["partitions"].items()} == labels, image_info
-               for key, label in labels.items():
-                   partition = image_info["partitions"][key]
-@@ -424,6 +431,13 @@ in
-                   machine.succeed("findmnt -n -o FSTYPE /nix/.ro-store | grep -qx erofs")
-                   machine.succeed("test -x /run/current-system/bin/switch-to-configuration")
- 
-+          if verity:
-+              with subtest("dm-verity"):
-+                  roothash = image_info["partitions"]["store"]["roothash"]
-+                  status = machine.succeed("veritysetup status nix-store")
-+                  assert re.search(rf"^\s*root hash:\s+{roothash}$", status, re.M), (status, image_info)
-+                  machine.succeed("findmnt -n -o SOURCE /nix/store | tail -n1 | grep -qx /dev/mapper/nix-store")
+   options.amazonImage = {
++    root = mkOption {
++      type = types.enum [
++        "image"
++        "first-boot"
++      ];
++      default = "image";
++      description = ''
++        Where the root file system comes from.
 +
-           if uki_boot:
-               with subtest("UKI boot"):
-                   esp = "${imageCfg.boot.loader.efi.efiSysMountPoint}"
++        - `"image"` ships it in the image, and instances grow it to fill the
++          volume.
++        - `"first-boot"` leaves it out. systemd-repart creates it in the initrd
++          on first boot, at the volume's full size. Needs `store = "erofs"` and
++          `nix.enable = false`. {file}`image-info.json` then has no
++          `partitions.root`.
++      '';
++    };
++
++    rootFsType = mkOption {
++      type = types.enum [
++        "ext4"
++        "xfs"
++      ];
++      default = "ext4";
++      description = ''
++        File system of the root partition that `root = "first-boot"` creates.
++      '';
++    };
++
+     contents = mkOption {
+       type = types.listOf (
+         types.submodule {
+@@ -384,7 +427,11 @@ in
+         ]
+       '';
+       default = [ ];
+-      description = "Files to copy to fixed locations in the root file system of the image.";
++      description = ''
++        Files to copy to fixed locations in the root file system of the image.
++        With `root = "first-boot"`, systemd-tmpfiles copies them on every boot
++        where they are missing, so a deleted file comes back.
++      '';
+     };
+ 
+     format = mkOption {
+@@ -618,6 +665,18 @@ in
+         assertion = lib.all (file: !lib.hasInfix "*" (toString file.source)) cfg.contents;
+         message = "amazonImage.contents does not support glob patterns in `source`.";
+       }
++      {
++        assertion = firstBootRoot -> readOnlyStore;
++        message = "amazonImage.root = \"first-boot\" needs amazonImage.store = \"erofs\", so that the image holds the whole system without a root partition.";
++      }
++      {
++        assertion = firstBootRoot -> !config.nix.enable;
++        message = "amazonImage.root = \"first-boot\" needs nix.enable = false. Nix keeps its database on the root file system, which the image doesn't have.";
++      }
++      {
++        assertion = cfg.rootFsType != "ext4" -> firstBootRoot;
++        message = "amazonImage.rootFsType only applies to amazonImage.root = \"first-boot\".";
++      }
+       {
+         assertion = systemdBoot || limine.enable || ukiBoot;
+         message = "The Amazon image boots with systemd-boot or Limine.";
+@@ -655,7 +714,66 @@ in
+ 
+     # Grow root, the last partition, in the initrd instead of with growpart.
+     boot.initrd.systemd.repart.enable = mkDefault true;
+-    systemd.repart.partitions.root.Type = "root";
++    systemd.repart.partitions.root = {
++      Type = "root";
++    }
++    # With root = "first-boot", systemd-repart creates root instead.
++    // lib.optionalAttrs firstBootRoot {
++      Format = cfg.rootFsType;
++      Label = rootLabel;
++    };
++    # There is no root yet to find the disk by.
++    boot.initrd.systemd.repart.device = mkIf firstBootRoot bootDisk;
++    # A new EBS volume already reads as zeros.
++    boot.initrd.systemd.repart.discard = mkIf firstBootRoot (mkDefault false);
++    boot.initrd.supportedFilesystems = mkIf firstBootRoot { ${cfg.rootFsType} = true; };
++    boot.initrd.systemd.storePaths = mkIf firstBootRoot [
++      isBootDisk
++      (lib.getExe' pkgs.util-linux "partx")
++    ];
++    boot.initrd.services.udev.rules = mkIf firstBootRoot ''
++      SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PART_TABLE_TYPE}=="gpt", PROGRAM="${isBootDisk} $devnode", SYMLINK+="${lib.removePrefix "/dev/" bootDisk}"
++    '';
++    boot.initrd.systemd.services = mkIf firstBootRoot {
++      # A clone of the volume has a store partition too, and could get root.
++      amazon-image-boot-disk = {
++        description = "Check that one disk holds the Nix store";
++        requiredBy = [ "systemd-repart.service" ];
++        after = [ "${utils.escapeSystemdPath bootDisk}.device" ];
++        before = [
++          "systemd-repart.service"
++          "initrd-switch-root.target"
++          "shutdown.target"
++        ];
++        conflicts = [
++          "initrd-switch-root.target"
++          "shutdown.target"
++        ];
++        unitConfig = {
++          DefaultDependencies = false;
++          OnFailure = "emergency.target";
++          OnFailureJobMode = "replace-irreversibly";
++        };
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++          StandardError = "journal+console";
++        };
++        script = ''
++          disks=()
++          for dev in /sys/block/*; do
++            (( $(< "$dev/size") > 0 )) || continue
++            if ${isBootDisk} "/dev/''${dev##*/}"; then
++              disks+=("/dev/''${dev##*/}")
++            fi
++          done
++          if (( ''${#disks[@]} > 1 )); then
++            echo "''${disks[*]} all have a nix-store partition. Not creating root on any of them." >&2
++            exit 1
++          fi
++        '';
++      };
++    };
+ 
+     # systemd-boot can't boot legacy BIOS.
+     boot.loader.systemd-boot.enable = mkDefault (bootMode == "uefi" && !ukiBoot);
+@@ -665,7 +783,17 @@ in
+     boot.initrd.systemd.dmVerity.enable = mkIf cfg.verity true;
+     boot.initrd.nix-store-veritysetup.enable = mkIf cfg.verity true;
+ 
+-    fileSystems = storeFileSystems;
++    fileSystems = mkMerge [
++      storeFileSystems
++      (mkIf firstBootRoot {
++        "/" = {
++          device = "/dev/disk/by-partlabel/${rootLabel}";
++          fsType = cfg.rootFsType;
++          autoResize = true;
++          options = [ "x-systemd.after=systemd-repart.service" ];
++        };
++      })
++    ];
+     # Instances can't update channels on a read-only store.
+     nix.channel.enable = mkIf readOnlyStore (mkDefault false);
+     # Nix chowns the store to its build group on start, which fails on a read-only store.
+@@ -673,6 +801,17 @@ in
+     # switch-to-configuration and the boot loader installer need a writable store.
+     system.switch.enable = mkIf readOnlyStore (mkDefault false);
+ 
++    # What the image would otherwise copy into root.
++    systemd.tmpfiles.settings.amazon-image = mkIf firstBootRoot (
++      {
++        "/nix/var/nix/profiles/system".L.argument = "/run/booted-system";
++      }
++      // lib.genAttrs' cfg.contents (
++        { source, target }:
++        lib.nameValuePair "/${lib.removePrefix "/" target}" { C.argument = "${source}"; }
++      )
++    );
++
+     image.repart = {
+       # Larger compression clusters make the image about 6% smaller.
+       mkfsOptions.erofs = mkIf erofsStore [ "-C65536" ];
+@@ -724,7 +863,7 @@ in
+             Minimize = "best";
+           };
+         };
+-        root = {
++        root = mkIf (!firstBootRoot) {
+           storePaths = lib.optionals (!erofsStore) storePaths;
+           contents = {
+             "/etc/nixos/configuration.nix".source = configFile;
+@@ -735,7 +874,7 @@ in
+           repartConfig = {
+             Type = "root";
+             Format = config.fileSystems."/".fsType;
+-            Label = "nixos";
++            Label = rootLabel;
+           }
+           // lib.optionalAttrs autoSize { Minimize = "guess"; };
+         };
