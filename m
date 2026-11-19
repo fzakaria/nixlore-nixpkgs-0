@@ -1,35 +1,50 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.licenses: mark licenses.fraunhofer-fdk as patent-encumbered
-Date: Thu, 19 Nov 2026 09:22:32 +0000
-Message-ID: <590298.patch.68dbf9fc2517@nixpkgs.nixlore.dev>
-In-Reply-To: <590298@nixpkgs.nixlore.dev>
-References: <590298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fast-build: 2.0.4 -> 2.1.0
+Date: Thu, 19 Nov 2026 09:25:02 +0000
+Message-ID: <590293.c7005060677@nixpkgs.nixlore.dev>
+In-Reply-To: <590293@nixpkgs.nixlore.dev>
+References: <590293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590298/commits/68dbf9fc2517099faafc1e0443a3971d9af90f7f
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590293#issuecomment-7005060677
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: claude-opus-5-5
+## `nixpkgs-review` result
 
-Signed-off-by: cinereal <cinereal@riseup.net>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590293`
+Commit: `e7b3a5e714adb5e756b8ad72ffaa96c6580f0275`
+
 ---
- lib/licenses/licenses.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 9e72f8e290ef..7dfe8803bc72 100644
---- a/lib/licenses/licenses.nix
-+++ b/lib/licenses/licenses.nix
-@@ -650,6 +650,9 @@ lib.mapAttrs mkLicense (
-     fraunhofer-fdk = {
-       fullName = "Fraunhofer FDK AAC Codec Library";
-       spdxId = "FDK-AAC";
-+      # "You may use this FDK AAC Codec software or modifications thereto only for
-+      # purposes that are authorized by appropriate patent licenses."
-+      needsPatentGrant = true;
-     };
- 
-     free = {
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.lix_2_96.nix-fast-build
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.latest.nix-fast-build (lixPackageSets.stable.nix-fast-build, lixPackageSets.lix_2_95.nix-fast-build)
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.lix_2_96.nix-fast-build
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.latest.nix-fast-build, lixPackageSets.lix_2_95.nix-fast-build)
+- lixPackageSets.lix_2_96.nix-fast-build
+- lixPackageSets.git.nix-fast-build
