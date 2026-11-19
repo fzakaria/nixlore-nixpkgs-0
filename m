@@ -1,58 +1,46 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] electron_{43,44,45}: updates
-Date: Thu, 19 Nov 2026 10:54:21 +0000
-Message-ID: <590350@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] electron-source.electron_43: 43.8.11 -> 43.8.12
+Date: Thu, 19 Nov 2026 10:54:22 +0000
+Message-ID: <590350.patch.a4ad278334f1@nixpkgs.nixlore.dev>
+In-Reply-To: <590350@nixpkgs.nixlore.dev>
+References: <590350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350/commits/a4ad278334f1bf497350e03d8eff7f48b7577d30
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/electron/electron/releases/tag/v43.8.12
-Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.11...v43.8.12
-
-Changelog: https://github.com/electron/electron/releases/tag/v44.11.5
-Diff: https://github.com/electron/electron/compare/refs/tags/v44.11.4...v44.11.5
-
-Changelog: https://github.com/electron/electron/releases/tag/v45.4.1
-Diff: https://github.com/electron/electron/compare/refs/tags/v45.3.4...v45.4.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+- Changelog: https://github.com/electron/electron/releases/tag/v43.8.12
+- Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.11...v43.8.12
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590350
-base-commit: 997698dfc61c0a581375ca2ede938007b5c54325
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 2224a5072f2a..1448022d37ae 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -64,10 +64,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-CxGPt6yJq5NXZhlPl3u+lOR3dKH+KG/OHILqWhQC1uk=",
++                    "hash": "sha256-3NL8pjkPZNLHbACpeDmMd9fDcXdAlH/f1pSG32WLxqY=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v43.8.11"
++                    "tag": "v43.8.12"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1444,7 +1444,7 @@
+         },
+         "modules": "148",
+         "node": "24.22.1",
+-        "version": "43.8.11"
++        "version": "43.8.12"
+     },
+     "44": {
+         "chrome": "152.0.7977.169",
