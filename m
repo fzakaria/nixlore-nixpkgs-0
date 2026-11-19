@@ -1,15 +1,17 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: add crystal 1_22
-Date: Wed, 18 Nov 2026 20:40:33 +0000
-Message-ID: <575447.c6991001072@nixpkgs.nixlore.dev>
-In-Reply-To: <575447@nixpkgs.nixlore.dev>
-References: <575447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] never-idle: init at 0.2.4
+Date: Thu, 19 Nov 2026 13:44:33 +0000
+Message-ID: <575205.c7010906529@nixpkgs.nixlore.dev>
+In-Reply-To: <575205@nixpkgs.nixlore.dev>
+References: <575205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575447#issuecomment-6991001072
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575205#issuecomment-7010906529
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried using `binary = crystal_1_21;` to use the previous version of the compiler to build the newest one and worked fine!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8004
