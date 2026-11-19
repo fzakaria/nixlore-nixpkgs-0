@@ -1,53 +1,49 @@
-From: "eveeifyeve" <open-source@eveeifyeve.dev>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.systems: warn on usage of mingw aliases
+Subject: [PATCH 0/1] kache: 2.1.1 -> 2.2.0
 Date: Thu, 19 Nov 2026 15:37:24 +0000
-Message-ID: <590502.patch.cada43449058@nixpkgs.nixlore.dev>
-In-Reply-To: <590502@nixpkgs.nixlore.dev>
-References: <590502@nixpkgs.nixlore.dev>
+Message-ID: <590503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590502/commits/cada434490581f630957b2ae00b53ece4b1b9982
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590503
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md |  2 ++
- lib/systems/examples.nix             | 10 +++++-----
- 2 files changed, 7 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 23571f5fa9a8..84259926f6be 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -533,6 +533,8 @@
- 
- - Added the `prometheus-podman-exporter` package and an accompanying `prometheus.exporters.podman` service.
- 
-+- `pkgsCross.mingw32`, `pkgsCross.mingwW64`, `pkgsCross.ucrt64` & `pkgsCross.ucrtAarch64` aliases now warn about deprecation in the next release.
-+
- ## Nixpkgs Library {#sec-nixpkgs-release-26.11-lib}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 88207cb845c1..1e6b56c90211 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -368,11 +368,11 @@ rec {
-   };
- 
-   # mingw-64 back compat
--  # TODO: Warn after 26.05, and remove after 26.11.
--  mingw32 = mingw-msvcrt-i686;
--  mingwW64 = mingw-msvcrt-x86_64;
--  ucrt64 = mingw-ucrt-x86_64;
--  ucrtAarch64 = mingw-ucrt-aarch64;
-+  # TODO(27.05): remove
-+  mingw32 = lib.warnOnInstantiate "mingw32 has been replaced by mingw-msvcrt-i686" mingw-msvcrt-i686;
-+  mingwW64 = lib.warnOnInstantiate "mingwW64 has been replaced by mingw-msvcrt-x86_64" mingw-msvcrt-x86_64;
-+  ucrt64 = lib.warnOnInstantiate "ucrt64 has been replaced by mingw-ucrt-x86_64" mingw-ucrt-x86_64;
-+  ucrtAarch64 = lib.warnOnInstantiate "ucrtAarch64 has been replaced by mingw-ucrt-aarch64" mingw-ucrt-aarch64;
- 
-   # Target the MSVC ABI
-   x86_64-windows = {
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590503
+base-commit: e52ccf19e7e2eda9eab3e6dd5a11c2b8600eeef8
