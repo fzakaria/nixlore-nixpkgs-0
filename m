@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.azure-keyvault-securitydomain: 1.0.0b1 -> 1.0.0b4
-Date: Thu, 19 Nov 2026 03:17:03 +0000
-Message-ID: <557656.closed.1795058223@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 03:17:07 +0000
+Message-ID: <557656.reopened.1795058227@nixpkgs.nixlore.dev>
 In-Reply-To: <557656@nixpkgs.nixlore.dev>
 References: <557656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
