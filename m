@@ -1,53 +1,65 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb-atlas-cli: 1.59.1 -> 1.60.1
-Date: Thu, 19 Nov 2026 23:12:46 +0000
-Message-ID: <590655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb-atlas-cli: 1.59.1 -> 1.60.1
+Date: Thu, 19 Nov 2026 23:12:47 +0000
+Message-ID: <590655.patch.42e83e2e0d65@nixpkgs.nixlore.dev>
+In-Reply-To: <590655@nixpkgs.nixlore.dev>
+References: <590655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590655/commits/42e83e2e0d65fe5eb77bf191c9c7362dde01460e
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog
-https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-changelog/#atlas-cli-1600
-https://github.com/mongodb/mongodb-atlas-cli/releases/tag/v1.60.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT 6.2 Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590655
-base-commit: 0f0ae8d8b0e4f45b8e2ef08d90142040d7e9b2fe
+ pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
+index d815c5e0b2ee..03af443f79ad 100644
+--- a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
++++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "mongodb-atlas-cli";
+-  version = "1.59.1";
++  version = "1.60.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongodb-atlas-cli";
+-    tag = "atlascli/v${finalAttrs.version}";
+-    hash = "sha256-q7bXQWkpOLZxDCzYTd71YAvi4F1OrPi0M/Wz0Rr1Uq0=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-lZxZODgkjcPrtI0HnO5JDsVPDqSPIsi4oqWXO6jbvyM=";
+   };
+ 
+-  vendorHash = "sha256-Vzx0uwKLpn0nXIHDrftNs2hu4FkpjmvdfUHriaShJaQ=";
++  vendorHash = "sha256-Z52ECOdbTmnyvahaAPJundd2eJy6hIfWxaTgfIl9tMc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -34,16 +34,13 @@ buildGoModule (finalAttrs: {
+   subPackages = [ "cmd/atlas" ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd atlas \
+-      --bash <($out/bin/atlas completion bash) \
+-      --fish <($out/bin/atlas completion fish) \
+-      --zsh <($out/bin/atlas completion zsh)
++    for shell in bash fish zsh; do
++      installShellCompletion --cmd atlas "--$shell" <("$out/bin/atlas" completion "$shell")
++    done
+   '';
+ 
+   passthru = {
+-    updateScript = nix-update-script {
+-      extraArgs = [ "--version-regex=atlascli/v(.+)" ];
+-    };
++    updateScript = nix-update-script { };
+     tests.version = testers.testVersion {
+       package = mongodb-atlas-cli;
+       version = "v${finalAttrs.version}";
