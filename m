@@ -1,42 +1,33 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: 5.14.0 -> 5.15.0
-Date: Thu, 19 Nov 2026 00:07:55 +0000
-Message-ID: <590170.patch.4b12715596e2@nixpkgs.nixlore.dev>
-In-Reply-To: <590170@nixpkgs.nixlore.dev>
-References: <590170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
+Date: Thu, 19 Nov 2026 00:09:17 +0000
+Message-ID: <590151.r5967205764@nixpkgs.nixlore.dev>
+In-Reply-To: <590151@nixpkgs.nixlore.dev>
+References: <590151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590170/commits/4b12715596e2156bf32095d7e3d9fde80e98d610
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#pullrequestreview-5967205764
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/aws/aws-lc/releases/tag/v5.15.0
-diff: https://github.com/aws/aws-lc/compare/v5.14.0...v5.15.0
----
- pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for following up!
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index bf39785d9367..68308ab2af9b 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -49,7 +49,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "5.14.0";
-+  version = "5.15.0";
- 
-   patches = [
-     ./fix-dynamic-loading-test.patch
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "aws";
-     repo = "aws-lc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MJuQJv9iRuktxUQaIB6GfFeKbV6tWx0DhbmjR47TnK0=";
-+    hash = "sha256-cniDQSJJ+koznu57kQwgOD7ATCg65umNf56T8PinZIM=";
-   };
- 
-   outputs = [
+I didn't understand you'd include the full comment, and I think this is a bit long and buries the lede.  
+Here's what I had come up with in parallel:
+
+> Forcibly import the ZFS root pool(s) during early boot (`zpool import -f`).
+>
+> It is highly recommended to keep this option disabled as it bypasses ZFS safeguards.
+>
+> Instead of enabling this option, if NixOS fails to boot because a pool was "previously in use
+> from another system", you can boot once with the `zfs_force=1` kernel parameter
+> (e.g. added interactively in your bootloader menu).
+> You should only need to use `zfs_force=1` if the pool was last imported by a different host (see {option}`networking.hostId`).
+> This can happen after using the pool from a different host (e.g. a live ISO) and forgetting to export it (see {manpage}`zfs-export(1)`).
+
+---
+
+I think improving the docs is good. Additionally, I'm in favor of fully removing this in the next NixOS cycle as I can't come up with any use case for having this enabled all the time.  
+The only close to be use-case is sharing a pool, which you'd better be served by always exporting on shutdown, to keep this safety mechanism functional.
