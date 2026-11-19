@@ -1,12 +1,12 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] nixos/tests/ec2-image: add a perlless erofs variant
+Subject: [PATCH 07/15] nixos/amazon-image: document image-info.json's partitions
 Date: Thu, 19 Nov 2026 10:12:52 +0000
-Message-ID: <590319.patch.7e47b9eb77aa@nixpkgs.nixlore.dev>
-In-Reply-To: <590319@nixpkgs.nixlore.dev>
-References: <590319@nixpkgs.nixlore.dev>
+Message-ID: <590320.patch.d158527b4239@nixpkgs.nixlore.dev>
+In-Reply-To: <590320@nixpkgs.nixlore.dev>
+References: <590320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319/commits/7e47b9eb77aa7193a004822ff563a26ce67b9b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320/commits/d158527b4239e5e9770b6fb313aa8778261f4805
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/tests/all-tests.nix |  7 +++++++
- nixos/tests/ec2-image.nix | 10 +++++++---
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ nixos/maintainers/scripts/ec2/README.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0f2f5fb2b343..959b706b6f24 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -633,6 +633,13 @@ in
-     imports = [ ./ec2-image.nix ];
-     _module.args.store = "erofs-overlay";
-   };
-+  ec2-image-erofs-perlless = runTest {
-+    imports = [ ./ec2-image.nix ];
-+    _module.args = {
-+      store = "erofs";
-+      perlless = true;
-+    };
-+  };
-   ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
-   ec2-image-systemd-boot = runTest {
-     imports = [ ./ec2-image.nix ];
-diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index e060c33bd591..b67e0714f71f 100644
---- a/nixos/tests/ec2-image.nix
-+++ b/nixos/tests/ec2-image.nix
-@@ -11,6 +11,7 @@
-   withNix,
-   espSize,
-   firmware,
-+  perlless,
-   ...
- }:
+diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
+index a1767b96eb6b..250d91618c46 100644
+--- a/nixos/maintainers/scripts/ec2/README.md
++++ b/nixos/maintainers/scripts/ec2/README.md
+@@ -28,6 +28,25 @@ export AWS_PROFILE=my-profile
+ nix run github:NixOS/amis#upload-ami -- --image-info ./result/nix-support/image-info.json
+ ```
  
-@@ -79,14 +80,15 @@ let
++## image-info.json
++
++`nix-support/image-info.json` describes the built image for uploaders. Besides
++the image `file` and its `format` (`RAW`, `VHD` or `QCOW2`), it records:
++
++* `store`: the `amazonImage.store` setting.
++* `partitions`: the ESP (`esp`), the root file system (`root`) and, with an erofs
++  store, the Nix store (`store`), each with its GPT `label`, partition `number`
++  and `size` in bytes.
++
++Partition numbers depend on the boot mode. Images that can also boot with legacy
++BIOS have Limine's BIOS boot partition first, which moves every other partition
++up by one. With an erofs store, for example, root is partition 3 on UEFI-only
++images and partition 4 otherwise. Find partitions by `label`, or read their
++`number` from this file, instead of hard-coding it.
++
++`partitions.root.size` is the root partition's size in the image. Instances grow
++the partition and its file system to fill the volume on first boot.
++
+ ## Roadmap
  
-           nixpkgs.pkgs = pkgs;
-         }
--      ];
-+      ]
-+      ++ lib.optional perlless ../modules/profiles/perlless.nix;
-     }).config;
- 
-   image = "${imageCfg.system.build.amazonImage}/${imageCfg.image.fileName}";
- 
-   # Hashing the store takes a while, so cover each store layout once.
-   verifyFlags = lib.optionalString (
--    espSize == null && (bootMode == "uefi" || store != "root")
-+    espSize == null && !perlless && (bootMode == "uefi" || store != "root")
-   ) " --check-contents";
- 
-   # Without OVMF, QEMU boots with SeaBIOS.
-@@ -119,6 +121,7 @@ in
-   _module.args.withNix = lib.mkDefault true;
-   _module.args.espSize = lib.mkDefault null;
-   _module.args.firmware = lib.mkDefault "uefi";
-+  _module.args.perlless = lib.mkDefault false;
- 
-   name =
-     "ec2-image"
-@@ -126,7 +129,8 @@ in
-     + lib.optionalString (store != "root") "-${store}"
-     + lib.optionalString (!withNix) "-nonix"
-     + lib.optionalString (espSize != null) "-esp-${lib.toLower espSize}"
--    + lib.optionalString (firmware == "bios") "-bios";
-+    + lib.optionalString (firmware == "bios") "-bios"
-+    + lib.optionalString perlless "-perlless";
-   meta = {
-     maintainers = with lib.maintainers; [
-       roberth
+ * @arianvp is planning to perhaps rewrite `upload-ami` to use coldnsap
