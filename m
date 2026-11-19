@@ -1,49 +1,54 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/37] php.extensions.decimal: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:26 +0000
-Message-ID: <590531.patch.c32049919dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/37] php.extensions.ds: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:27 +0000
+Message-ID: <590531.patch.9463764b453e@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/c32049919dee4669dd9cc7bcc85b3365b334c1d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/9463764b453ea8eae505c23ebf209bc991c1d76a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/decimal/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/php-packages/ds/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/php-packages/decimal/default.nix b/pkgs/development/php-packages/decimal/default.nix
-index 09955bf0720d..b825b399c8bc 100644
---- a/pkgs/development/php-packages/decimal/default.nix
-+++ b/pkgs/development/php-packages/decimal/default.nix
-@@ -4,13 +4,11 @@
-   mpdecimal,
-   php,
+diff --git a/pkgs/development/php-packages/ds/default.nix b/pkgs/development/php-packages/ds/default.nix
+index c22d17b1e12f..138a96a85d08 100644
+--- a/pkgs/development/php-packages/ds/default.nix
++++ b/pkgs/development/php-packages/ds/default.nix
+@@ -6,17 +6,14 @@
+   fetchFromGitHub,
  }:
+ 
 -let
--  version = "2.0.1";
++buildPecl (finalAttrs: {
+   version = "2.0.0";
 -in
 -buildPecl {
-+
-+buildPecl (finalAttrs: {
-   pname = "decimal";
-+  version = "2.0.1";
+-  inherit version;
+   pname = "ds";
  
--  version = version;
-   hash = "sha256-Am4w9xAW0l8mf5s4q4CpS+1HeeBen/X0jZsIvxwY0gQ=";
+   src = fetchFromGitHub {
+     owner = "php-ds";
+     repo = "ext-ds";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-QWBxjt3rzD3m3y2ScbYvtZnjPUYsd3uMMQOFY/RQ3Io=";
+   };
  
-   # The source is a PECL tarball and PECL lacks releases that GitHub tags have (2.0.2)
-@@ -23,8 +21,8 @@ buildPecl {
+@@ -24,10 +21,10 @@ buildPecl {
+ 
+   meta = {
      broken = lib.versionAtLeast php.version "8.6";
-     description = "Arbitrary-precision decimal arithmetic for PHP";
-     homepage = "https://php-decimal.github.io";
--    changelog = "https://pecl.php.net/package-changelog.php?package=decimal&release=${version}";
-+    changelog = "https://pecl.php.net/package-changelog.php?package=decimal&release=${finalAttrs.version}";
+-    changelog = "https://github.com/php-ds/ext-ds/releases/tag/v${version}";
++    changelog = "https://github.com/php-ds/ext-ds/releases/tag/v${finalAttrs.version}";
+     description = "Extension providing efficient data structures for PHP";
      license = lib.licenses.mit;
+     homepage = "https://github.com/php-ds/ext-ds";
      teams = [ lib.teams.php ];
    };
 -}
