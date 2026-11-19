@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgactive: 2.1.9 -> 2.1.10
-Date: Thu, 19 Nov 2026 19:31:09 +0000
-Message-ID: <590554.merged.1795116669@nixpkgs.nixlore.dev>
-In-Reply-To: <590554@nixpkgs.nixlore.dev>
-References: <590554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agent-shell-py: init at 0.6.0
+Date: Thu, 19 Nov 2026 19:34:38 +0000
+Message-ID: <590529.c7020032123@nixpkgs.nixlore.dev>
+In-Reply-To: <590529@nixpkgs.nixlore.dev>
+References: <590529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590554
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590529#issuecomment-7020032123
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22c29ef7d932aec9b814a8e3926fe60c00b55fd0.
+Yes, that is precisely the issue.
