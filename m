@@ -1,32 +1,52 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.firebase-admin: disable flaky test using the RNG
-Date: Thu, 19 Nov 2026 19:56:19 +0000
-Message-ID: <590573.patch.126b7bbf1b7c@nixpkgs.nixlore.dev>
-In-Reply-To: <590573@nixpkgs.nixlore.dev>
-References: <590573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rufin: 0.18.0 -> 0.19.0 and move to rufin organization
+Date: Thu, 19 Nov 2026 20:00:13 +0000
+Message-ID: <590574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590573/commits/126b7bbf1b7cfc1a3c083a599b9ce41fb84b343b
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590574
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/firebase-admin/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+https://github.com/rufin-app/rufin/releases/tag/v0.19.0
+> Rufin repo is now at the organization! This is only a minor release because app IDs changed. Even though I tried my best to make sure the new id does as little damage as possible, if there happens to be an issue I intend to do a patch release shortly after.
 
-diff --git a/pkgs/development/python-modules/firebase-admin/default.nix b/pkgs/development/python-modules/firebase-admin/default.nix
-index e089a99e1794..0b998b29415f 100644
---- a/pkgs/development/python-modules/firebase-admin/default.nix
-+++ b/pkgs/development/python-modules/firebase-admin/default.nix
-@@ -62,6 +62,9 @@ buildPythonPackage (finalAttrs: {
-     # E       assert datetime.timedelta(seconds=17, microseconds=28239) <= datetime.timedelta(seconds=15)
-     "test_task_options"
- 
-+    # Expects the RNG to be seeded by the test environment
-+    "test_evaluate_less_or_equal_to_approx"
-+
-     # Flaky / timing sensitive
-     "test_expired_cookie_with_tolerance"
-     "test_expired_token_with_tolerance"
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590574
+base-commit: ed251ef8cb244ce2aae4e18d87568caa49bb9d7f
