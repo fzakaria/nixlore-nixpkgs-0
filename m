@@ -1,53 +1,60 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trucky: use finalAttrs
-Date: Thu, 19 Nov 2026 20:51:51 +0000
-Message-ID: <590592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trucky: use finalAttrs
+Date: Thu, 19 Nov 2026 20:51:52 +0000
+Message-ID: <590592.patch.207368185868@nixpkgs.nixlore.dev>
+In-Reply-To: <590592@nixpkgs.nixlore.dev>
+References: <590592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590592/commits/2073681858680dfb7e920372bc7400dc250fe39b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools
-
-Part of https://github.com/NixOS/nixpkgs/issues/578068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590592
-base-commit: 996765a739939e5df47a084b568a2861d4b3a5c7
+ pkgs/by-name/tr/trucky/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trucky/package.nix b/pkgs/by-name/tr/trucky/package.nix
+index bbad341ba646..b604ccf3d4a5 100644
+--- a/pkgs/by-name/tr/trucky/package.nix
++++ b/pkgs/by-name/tr/trucky/package.nix
+@@ -4,7 +4,7 @@
+   lib,
+ }:
+ 
+-let
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "trucky";
+   version = "3.8.2";
+ 
+@@ -13,19 +13,14 @@ let
+     hash = "sha256-8F6tIyooqzjgH2+qHsaoFwJkFzzW07fjqK9znDW/AyA=";
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
+-in
+-appimageTools.wrapType2 rec {
+-  inherit pname version src;
+-
+   extraBwrapArgs = [ "--setenv QT_QPA_PLATFORM xcb" ];
+ 
+   extraInstallCommands = ''
+-    install -Dm444 ${appimageContents}/trucky-electron.desktop $out/share/applications/trucky-electron.desktop
++    install -Dm444 ${finalAttrs.contents}/trucky-electron.desktop $out/share/applications/trucky-electron.desktop
+     substituteInPlace $out/share/applications/trucky-electron.desktop \
+-      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
++      --replace-fail 'Exec=AppRun' 'Exec=trucky'
+ 
+-    install -Dm444 ${appimageContents}/trucky-electron.png $out/share/icons/hicolor/48x48/apps/trucky-electron.png
++    install -Dm444 ${finalAttrs.contents}/trucky-electron.png $out/share/icons/hicolor/48x48/apps/trucky-electron.png
+   '';
+ 
+   meta = {
+@@ -36,4 +31,4 @@ appimageTools.wrapType2 rec {
+     maintainers = [ lib.maintainers.liamthexpl0rer ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
