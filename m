@@ -1,53 +1,45 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goxel: fix build with gcc16
-Date: Thu, 19 Nov 2026 22:03:32 +0000
-Message-ID: <590625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goxel: fix build with gcc16
+Date: Thu, 19 Nov 2026 22:03:33 +0000
+Message-ID: <590625.patch.c7ae5983d4d9@nixpkgs.nixlore.dev>
+In-Reply-To: <590625@nixpkgs.nixlore.dev>
+References: <590625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590625/commits/c7ae5983d4d94892807c3a354706a313d18548ff
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352588058
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590625
-base-commit: a2d0c46693cf0a88a2811dfa0cbc8d5f6084f912
+ pkgs/by-name/go/goxel/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/goxel/package.nix b/pkgs/by-name/go/goxel/package.nix
+index 7396258b1c2d..0885dfa77670 100644
+--- a/pkgs/by-name/go/goxel/package.nix
++++ b/pkgs/by-name/go/goxel/package.nix
+@@ -32,13 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libpng
+   ];
+ 
+-  dontUseSconsBuild = true;
+-  dontUseSconsInstall = true;
++  sconsFlags = [
++    "mode=release"
++    # Blanket -Werror breaks on new GCC warnings
++    "werror=no"
++  ];
++  enableParallelBuilding = true;
+ 
++  # The SConstruct has no install target; the Makefile's install target is used instead
++  dontUseSconsInstall = true;
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+-  buildFlags = [ "release" ];
+-
+   meta = {
+     description = "Open Source 3D voxel editor";
+     mainProgram = "goxel";
