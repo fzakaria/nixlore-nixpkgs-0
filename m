@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emposium: init at 0.6.2
-Date: Wed, 18 Nov 2026 23:26:58 +0000
-Message-ID: <572245.closed.1795044418@nixpkgs.nixlore.dev>
-In-Reply-To: <572245@nixpkgs.nixlore.dev>
-References: <572245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
+Date: Thu, 19 Nov 2026 19:38:59 +0000
+Message-ID: <572290.c7020136900@nixpkgs.nixlore.dev>
+In-Reply-To: <572290@nixpkgs.nixlore.dev>
+References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572245
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#issuecomment-7020136900
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> this description [was] drafted with AI coding tools
+
+This currently violates our AI/automation policy, which was recently adapted to disallow LLM output in PR descriptions or commit messages. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose.
