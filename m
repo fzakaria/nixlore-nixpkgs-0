@@ -1,33 +1,49 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
-Date: Thu, 19 Nov 2026 00:09:17 +0000
-Message-ID: <590151.r5967205764@nixpkgs.nixlore.dev>
-In-Reply-To: <590151@nixpkgs.nixlore.dev>
-References: <590151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adif-multitool: 0.1.22 -> 0.1.23
+Date: Thu, 19 Nov 2026 00:09:30 +0000
+Message-ID: <590171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#pullrequestreview-5967205764
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590171
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for following up!
+## Things done
 
-I didn't understand you'd include the full comment, and I think this is a bit long and buries the lede.  
-Here's what I had come up with in parallel:
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-> Forcibly import the ZFS root pool(s) during early boot (`zpool import -f`).
->
-> It is highly recommended to keep this option disabled as it bypasses ZFS safeguards.
->
-> Instead of enabling this option, if NixOS fails to boot because a pool was "previously in use
-> from another system", you can boot once with the `zfs_force=1` kernel parameter
-> (e.g. added interactively in your bootloader menu).
-> You should only need to use `zfs_force=1` if the pool was last imported by a different host (see {option}`networking.hostId`).
-> This can happen after using the pool from a different host (e.g. a live ISO) and forgetting to export it (see {manpage}`zfs-export(1)`).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-I think improving the docs is good. Additionally, I'm in favor of fully removing this in the next NixOS cycle as I can't come up with any use case for having this enabled all the time.  
-The only close to be use-case is sharing a pool, which you'd better be served by always exporting on shutdown, to keep this safety mechanism functional.
+GitHub: https://github.com/NixOS/nixpkgs/pull/590171
+base-commit: 386b49fe22f3aa08ae48c9bcffe61b472b168b89
