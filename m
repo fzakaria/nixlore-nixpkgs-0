@@ -1,240 +1,221 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] nixos/amazon-image: boot hybrid read-only images from a UKI under UEFI
-Date: Thu, 19 Nov 2026 21:21:54 +0000
-Message-ID: <590611.patch.1d1a853d8753@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] nixos/amazon-image: grow the root partition with systemd-repart
+Date: Thu, 19 Nov 2026 21:21:55 +0000
+Message-ID: <590611.patch.dceefa847978@nixpkgs.nixlore.dev>
 In-Reply-To: <590611@nixpkgs.nixlore.dev>
 References: <590611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/1d1a853d8753cc75f8855a741d9321ac5be54dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/dceefa847978599797e172a47f2b61d52cc1eeeb
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Limine reads the disk in 32 KiB chunks when the firmware reports no
-OptimalTransferLengthGranularity. EC2 loads snapshot blocks lazily, so
-on first boot Limine took 9.4 to 9.8 s on g6e and inf2 instances, and
-systemd-boot 2.6 s.
+This drops growpart and cloud-utils, which needs Python.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/maintainers/scripts/ec2/README.md       |  3 ++
- .../maintainers/scripts/ec2/amazon-image.nix  | 49 ++++++++++++++++---
- nixos/tests/ec2-image.nix                     | 41 +++++++++++++---
- 3 files changed, 78 insertions(+), 15 deletions(-)
+ nixos/maintainers/scripts/ec2/README.md       | 15 ++++++
+ .../maintainers/scripts/ec2/amazon-image.nix  |  5 ++
+ nixos/modules/virtualisation/amazon-image.nix |  5 +-
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/ec2-image-root-growth.nix         | 47 +++++++++++++++++++
+ nixos/tests/ec2-image.nix                     | 46 +++++++++++++++++-
+ 6 files changed, 117 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/ec2-image-root-growth.nix
 
 diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
-index 250d91618c46..ad0a5629d1d6 100644
+index ad0a5629d1d6..12223f91139d 100644
 --- a/nixos/maintainers/scripts/ec2/README.md
 +++ b/nixos/maintainers/scripts/ec2/README.md
-@@ -34,6 +34,9 @@ nix run github:NixOS/amis#upload-ami -- --image-info ./result/nix-support/image-
- the image `file` and its `format` (`RAW`, `VHD` or `QCOW2`), it records:
+@@ -49,6 +49,21 @@ images and partition 4 otherwise. Find partitions by `label`, or read their
  
- * `store`: the `amazonImage.store` setting.
-+* `boot_loaders`: what the image boots with under `uefi` and `legacy-bios`, for
-+  the boot modes it supports. `uki` means the firmware loads a unified kernel
-+  image directly, without `systemd-boot` or `limine`.
- * `partitions`: the ESP (`esp`), the root file system (`root`) and, with an erofs
-   store, the Nix store (`store`), each with its GPT `label`, partition `number`
-   and `size` in bytes.
+ `partitions.root.size` is the root partition's size in the image. Instances grow
+ the partition and its file system to fill the volume on first boot.
++## Root partition growth
++
++On first boot, and after the EBS volume grows, systemd-repart grows the root
++partition in the initrd and systemd-growfs grows its file system. The image
++defines that partition as `systemd.repart.partitions.root`. To use growpart
++after boot instead, set:
++
++```nix
++{ boot.initrd.systemd.repart.enable = false; }
++```
++
++Without a `root` definition, growpart stays on even with initrd systemd-repart
++enabled. `boot.growPartition` refuses to run alongside systemd-repart, so such a
++configuration fails to evaluate until you add `root` back or set
++`boot.growPartition = false`.
+ 
+ ## Roadmap
+ 
 diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index f3b8bdea8ab5..117257b51f87 100644
+index 117257b51f87..e876feb0fb2d 100644
 --- a/nixos/maintainers/scripts/ec2/amazon-image.nix
 +++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -89,9 +89,34 @@ let
-   erofsLz4 = kernelOption "EROFS_FS_ZIP" != "n";
-   readOnlyStore = cfg.store == "erofs";
-   # A read-only store has one generation, so the firmware boots its UKI directly.
--  ukiBoot = readOnlyStore && bootMode == "uefi";
--  # The UKI's command line, as system.build.uki builds it.
-+  ukiBoot = readOnlyStore && bootMode != "legacy-bios";
-+  # Legacy BIOS can't load a UKI, so Limine boots the UKI's kernel and initrd.
-+  ukiLimineBios = ukiBoot && bootMode == "uefi-preferred";
-+  biosBootPartition = limineBios || ukiLimineBios;
-+  # The UKI's command line, as system.build.uki builds it. Limine's BIOS entry uses it too.
-   ukiCmdline = config.boot.uki.settings.UKI.Cmdline;
-+  limineBiosConfig = pkgs.writeText "limine.conf" ''
-+    serial: yes
-+    timeout: 0
-+
-+    /${config.system.nixos.distroName}
-+        protocol: linux
-+        kernel_path: boot():/limine/kernel
-+        module_path: boot():/limine/initrd
-+        cmdline: ${ukiCmdline}
-+  '';
-+  # Recorded in image-info.json.
-+  bootLoaders =
-+    lib.optionalAttrs (bootMode != "legacy-bios") {
-+      uefi =
-+        if ukiBoot then
-+          "uki"
-+        else if systemdBoot then
-+          "systemd-boot"
-+        else
-+          "limine";
-+    }
-+    // lib.optionalAttrs biosBootPartition { legacy-bios = "limine"; };
-   # systemd-repart doesn't label erofs file systems.
-   storeDevice = "/dev/disk/by-partlabel/nix-store";
-   storeFileSystems =
-@@ -202,6 +227,12 @@ let
-         # systemd-boot-random-seed.service writes a seed for each instance on first boot.
-         rm -f esp/loader/random-seed
-       ''}
-+    ''
-+    + optionalString ukiLimineBios ''
-+      install -D -m 644 -t esp/limine ${limine.package}/share/limine/limine-bios.sys
-+      install -m 644 ${config.boot.uki.settings.UKI.Linux} esp/limine/kernel
-+      install -m 644 ${config.boot.uki.settings.UKI.Initrd} esp/limine/initrd
-+      install -m 644 ${limineBiosConfig} esp/limine/limine.conf
-     '';
-     preBuild =
-       optionalString cfg.verity ''
-@@ -238,7 +269,7 @@ let
-           exit 1
-         fi
-       '';
--    postBuild = optionalString limineBios ''
-+    postBuild = optionalString biosBootPartition ''
-       ${lib.getExe' limine.package "limine"} bios-install ${config.image.baseName}.raw
-     '';
-     # Convert the image to amazonImage.format and write the metadata Hydra and NixOS/amis read.
-@@ -262,6 +293,7 @@ let
-         --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
-         --arg logical_bytes "$logicalBytes" \
-         --arg boot_mode "${bootMode}" \
-+        --argjson boot_loaders ${lib.escapeShellArg (builtins.toJSON bootLoaders)} \
-         --arg format ${diskFormat} \
-         --arg store ${cfg.store} ${optionalString cfg.verity ''--arg roothash "$storehash"''} \
-         --slurpfile repart repart-output.json \
-@@ -269,6 +301,7 @@ let
-         '{}
-          | .label = $system_version
-          | .boot_mode = $boot_mode
-+         | .boot_loaders = $boot_loaders
-          | .system = $system
-          | .logical_bytes = $logical_bytes
-          | .format = $format
-@@ -378,8 +411,8 @@ in
-         - `"erofs"` puts it on its own compressed, read-only partition.
-           Instances can use and verify the store but can't add to it, so
-           `nixos-rebuild`, channels and garbage collection don't work on them.
--          The image has no channel. With `ec2.bootMode = "uefi"`, the firmware
--          boots a unified kernel image directly, without a boot loader.
-+          The image has no channel. UEFI firmware boots a unified kernel image
-+          directly, without a boot loader. Legacy BIOS still boots with Limine.
-         - `"erofs-overlay"` adds a writable overlay on the root file system,
-           so Nix, `nixos-rebuild` and the channel work as with `"root"`.
-           Garbage collection hides paths from the image but can't free their
-@@ -590,7 +623,7 @@ in
-         message = "The Amazon image boots with systemd-boot or Limine.";
-       }
-       {
--        assertion = cfg.verity -> ukiBoot;
-+        assertion = cfg.verity -> ukiBoot && bootMode == "uefi";
-         message = "amazonImage.verity requires amazonImage.store = \"erofs\" and ec2.bootMode = \"uefi\".";
-       }
-       {
-@@ -621,7 +654,7 @@ in
+@@ -652,6 +652,11 @@ in
+     ];
+ 
      ec2.bootMode = mkDefault (if config.ec2.efi then "uefi" else "uefi-preferred");
++
++    # Grow root, the last partition, in the initrd instead of with growpart.
++    boot.initrd.systemd.repart.enable = mkDefault true;
++    systemd.repart.partitions.root.Type = "root";
++
      # systemd-boot can't boot legacy BIOS.
      boot.loader.systemd-boot.enable = mkDefault (bootMode == "uefi" && !ukiBoot);
--    boot.loader.limine.enable = mkDefault (bootMode != "uefi");
-+    boot.loader.limine.enable = mkDefault (bootMode != "uefi" && !ukiBoot);
+     boot.loader.limine.enable = mkDefault (bootMode != "uefi" && !ukiBoot);
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index 6ffa5307bed2..9e39e5a779ee 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -40,7 +40,10 @@ in
+       }
+     ];
  
-     boot.loader.grub.enable = mkIf ukiBoot (mkDefault false);
-     boot.initrd.systemd.dmVerity.enable = mkIf cfg.verity true;
-@@ -644,7 +677,7 @@ in
-       imageSize = if autoSize then "auto" else "${toString config.virtualisation.diskSize}M";
-       partitions = {
-         # Limine finds its BIOS stage 2 here.
--        bios-boot = mkIf limineBios {
-+        bios-boot = mkIf biosBootPartition {
-           repartConfig = {
-             Type = "21686148-6449-6e6f-744e-656564454649";
-             SizeMinBytes = "1M";
+-    boot.growPartition = true;
++    # systemd-repart grows root when it runs in the initrd with a root definition.
++    boot.growPartition = mkDefault (
++      !(config.boot.initrd.systemd.repart.enable && config.systemd.repart.partitions ? root)
++    );
+ 
+     fileSystems."/" = lib.mkDefault {
+       device = "/dev/disk/by-label/nixos";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 232ed9e0315b..40c3ba18ee30 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -648,6 +648,7 @@ in
+       verity = true;
+     };
+   };
++  ec2-image-root-growth = pkgs.callPackage ./ec2-image-root-growth.nix { };
+   ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
+   ec2-image-systemd-boot = runTest {
+     imports = [ ./ec2-image.nix ];
+diff --git a/nixos/tests/ec2-image-root-growth.nix b/nixos/tests/ec2-image-root-growth.nix
+new file mode 100644
+index 000000000000..e7f2d49cb8cc
+--- /dev/null
++++ b/nixos/tests/ec2-image-root-growth.nix
+@@ -0,0 +1,47 @@
++# Checks which of systemd-repart and growpart grows the Amazon image's root partition.
++{
++  lib,
++  emptyFile,
++  nixos,
++}:
++let
++  eval = modules: (nixos ([ { system.stateVersion = lib.trivial.release; } ] ++ modules)).config;
++
++  failedAssertions =
++    config: map (assertion: assertion.message) (lib.filter (a: !a.assertion) config.assertions);
++
++  growsWith =
++    config:
++    if config.boot.growPartition then
++      "growpart"
++    else if config.boot.initrd.systemd.repart.enable then
++      "systemd-repart"
++    else
++      "nothing";
++
++  image = eval [ ../maintainers/scripts/ec2/amazon-image.nix ];
++  optedOut = eval [
++    ../maintainers/scripts/ec2/amazon-image.nix
++    { boot.initrd.systemd.repart.enable = false; }
++  ];
++  runtime = eval [ ../modules/virtualisation/amazon-image.nix ];
++  # initrd systemd-repart for another partition leaves root to growpart, which
++  # boot.growPartition refuses to run alongside it.
++  otherPartition = eval [
++    ../modules/virtualisation/amazon-image.nix
++    {
++      boot.initrd.systemd.repart.enable = true;
++      systemd.repart.partitions.swap.Type = "swap";
++    }
++  ];
++in
++assert growsWith image == "systemd-repart";
++assert failedAssertions image == [ ];
++assert growsWith optedOut == "growpart";
++assert failedAssertions optedOut == [ ];
++assert growsWith runtime == "growpart";
++assert growsWith otherPartition == "growpart";
++assert lib.elem
++  "systemd-repart already grows the root partition and thus you should not use boot.growPartition"
++  (failedAssertions otherPartition);
++emptyFile
 diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index b0322b4a6eb3..41aec2e39ddb 100644
+index 41aec2e39ddb..8caef4407ee6 100644
 --- a/nixos/tests/ec2-image.nix
 +++ b/nixos/tests/ec2-image.nix
-@@ -99,7 +99,20 @@ let
-     + " -drive if=pflash,format=raw,unit=1,readonly=on,file=${hostPkgs.OVMF.variables}"
-   );
+@@ -185,6 +185,27 @@ in
+       import subprocess
+       import tempfile
  
--  ukiBoot = bootMode == "uefi" && store == "erofs";
-+  # Read-only UEFI and hybrid images boot a UKI under UEFI.
-+  ukiImage = store == "erofs" && imageCfg.ec2.bootMode != "legacy-bios";
-+  hybrid = imageCfg.ec2.bootMode == "uefi-preferred";
-+  expectedBootLoaders =
-+    lib.optionalAttrs (imageCfg.ec2.bootMode != "legacy-bios") {
-+      uefi =
-+        if ukiImage then
-+          "uki"
-+        else if imageCfg.boot.loader.systemd-boot.enable then
-+          "systemd-boot"
-+        else
-+          "limine";
-+    }
-+    // lib.optionalAttrs (imageCfg.ec2.bootMode != "uefi") { legacy-bios = "limine"; };
++      QEMU_IMG = "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img"
++
++      def partition_number(node):
++          match = re.search(r"\d+$", node)
++          assert match, node
++          return int(match.group())
++
++      def partitions(table):
++          """sfdisk's partitions by number, without their device nodes"""
++          return {partition_number(p.pop("node")): p for p in table["partitions"]}
++
++      def image_partitions():
++          """The partition table as built, read from the image's primary GPT"""
++          with tempfile.TemporaryDirectory() as d:
++              head = os.path.join(d, "head.raw")
++              subprocess.check_call([QEMU_IMG, "dd", "-f", "qcow2", "-O", "raw", "bs=1M", "count=1", "if=${image}", f"of={head}"])
++              info = json.loads(subprocess.check_output([QEMU_IMG, "info", "--output=json", "${image}"]))
++              os.truncate(head, info["virtual-size"])
++              table = json.loads(subprocess.check_output(["${hostPkgs.util-linux}/bin/sfdisk", "-J", head]))
++          return partitions(table["partitiontable"])
++
+       # Instance Metadata Service (IMDSv2 with 1.0 metadata version)
+       # TODO: Use 'latest' metadata version instead of '1.0'
+       # TODO: [Test matrix] also test providing the host key through IMDS
+@@ -263,7 +284,6 @@ in
+           os.makedirs(image_dir, mode=0o700, exist_ok=True)
+           disk_image = os.path.join(image_dir, "machine.qcow2")
+           QEMU = "${nodes.machine.virtualisation.qemu.package}"
+-          QEMU_IMG = f"{QEMU}/bin/qemu-img"
+           subprocess.check_call([
+               QEMU_IMG, "create", "-f", "qcow2", "-F", "qcow2",
+               "-o", "backing_file=${image}", disk_image
+@@ -489,6 +509,30 @@ in
+                   machine.succeed("NIX_REMOTE=daemon nix-store --gc")
+                   machine.fail(f"test -e {path}")
  
-   storeFsType = (imageCfg.fileSystems."/nix/store" or imageCfg.fileSystems."/").fsType;
- 
-@@ -131,7 +144,7 @@ in
-   name =
-     "ec2-image"
-     + lib.optionalString imageCfg.boot.loader.systemd-boot.enable "-systemd-boot"
--    + lib.optionalString (ukiBoot && !verity) "-uki"
-+    + lib.optionalString (bootMode == "uefi" && store == "erofs" && !verity) "-uki"
-     + lib.optionalString (store != "root") "-${store}"
-     + lib.optionalString (!withNix) "-nonix"
-     + lib.optionalString (espSize != null) "-esp-${lib.toLower espSize}"
-@@ -284,7 +297,9 @@ in
-       store = "${store}"
-       nix_enabled = ${if imageCfg.nix.enable then "True" else "False"}
-       verity = ${if verity then "True" else "False"}
--      uki_boot = ${if ukiBoot then "True" else "False"}
-+      uki_image = ${if ukiImage then "True" else "False"}
-+      hybrid = ${if hybrid then "True" else "False"}
-+      firmware = "${firmware}"
- 
-       def test_userdata_decompression(machine, user_data_path, compressed_data, format_name):
-           """Test that compressed user-data is decompressed by fetch-ec2-metadata"""
-@@ -392,6 +407,7 @@ in
-               assert image_info["disks"]["root"]["logical_bytes"] == image_info["logical_bytes"], image_info
-               assert image_info["format"] == "QCOW2", image_info
-               assert image_info["store"] == store, image_info
-+              assert image_info["boot_loaders"] == json.loads('${builtins.toJSON expectedBootLoaders}'), image_info
-               disk = {p["partlabel"]: p for p in json.loads(machine.succeed("lsblk -J -b -l -o PARTLABEL,PARTN,SIZE"))["blockdevices"]}
-               labels = {"esp": "ESP", "root": "nixos"}
-               if store != "root":
-@@ -438,13 +454,24 @@ in
-                   assert re.search(rf"^\s*root hash:\s+{roothash}$", status, re.M), (status, image_info)
-                   machine.succeed("findmnt -n -o SOURCE /nix/store | tail -n1 | grep -qx /dev/mapper/nix-store")
- 
--          if uki_boot:
-+          if uki_image:
-               with subtest("UKI boot"):
-                   esp = "${imageCfg.boot.loader.efi.efiSysMountPoint}"
--                  machine.succeed(f"test -f {esp}/EFI/BOOT/BOOT${lib.toUpper pkgs.stdenv.hostPlatform.efiArch}.EFI")
-+                  efi_binaries = machine.succeed(f"find {esp} -iname '*.efi'").split()
-+                  assert efi_binaries == [f"{esp}/EFI/BOOT/BOOT${lib.toUpper pkgs.stdenv.hostPlatform.efiArch}.EFI"], efi_binaries
-                   machine.fail(f"test -e {esp}/loader/entries")
--                  # systemd-stub, the UKI's EFI stub, sets this.
--                  machine.succeed("test -e /sys/firmware/efi/efivars/StubInfo-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
-+                  # Under BIOS, Limine reads the same command line from its own config.
-+                  expected = "${imageCfg.boot.uki.settings.UKI.Cmdline}"
-+                  if verity:
-+                      expected += f" storehash={image_info['partitions']['store']['roothash']}"
-+                  cmdline = machine.succeed("cat /proc/cmdline").strip()
-+                  assert cmdline == expected, cmdline
-+                  if firmware == "uefi":
-+                      # systemd-stub, the UKI's EFI stub, sets StubInfo. Limine and systemd-boot set LoaderInfo.
-+                      machine.succeed("test -e /sys/firmware/efi/efivars/StubInfo-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
-+                      machine.fail("test -e /sys/firmware/efi/efivars/LoaderInfo-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
-+                  if hybrid:
-+                      machine.succeed(f"test -f {esp}/limine/limine-bios.sys")
- 
-           with subtest("Clean boot"):
-               failed = machine.succeed("systemctl list-units --failed --no-legend --plain").strip()
++          with subtest("Root partition growth"):
++              machine.fail("systemctl cat growpart.service")
++              root = machine.succeed("readlink -f /dev/disk/by-label/nixos").strip()
++              machine.succeed(f"test $(findmnt -no SOURCE /) = {root}")
++              root_number = partition_number(root)
++              disk = "/dev/" + machine.succeed(f"lsblk -no PKNAME {root}").strip()
++              built = image_partitions()
++
++              def check_growth():
++                  """systemd-repart grew root in the initrd, and every other partition is as built."""
++                  machine.succeed("journalctl -b --identifier systemd-repart --grep 'Growing existing partition'")
++                  table = json.loads(machine.succeed(f"sfdisk -J {disk}"))["partitiontable"]
++                  now = partitions(table)
++                  grown = now[root_number]
++                  assert now == built | {root_number: built[root_number] | {"size": grown["size"]}}, (now, built)
++                  assert grown["size"] > built[root_number]["size"], (grown, built)
++                  # Within the 1 MiB alignment of the end of the disk.
++                  assert table["lastlba"] + 1 - (grown["start"] + grown["size"]) < 2048, (grown, table)
++                  fs_size = int(machine.succeed("df --output=size -B1 / | tail -1"))
++                  assert fs_size > grown["size"] * 512 * 0.9, (fs_size, grown)
++                  return fs_size
++
++              check_growth()
++
+           with subtest("Store paths and profiles"):
+               if nix_enabled:
+                   machine.succeed("nix-store --check-validity ${imageCfg.system.build.toplevel}")
