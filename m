@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comfy-angle: 0.1.0 -> 0.1.1
-Date: Thu, 19 Nov 2026 23:04:49 +0000
-Message-ID: <590627.merged.1795129489@nixpkgs.nixlore.dev>
-In-Reply-To: <590627@nixpkgs.nixlore.dev>
-References: <590627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_36: init
+Date: Thu, 19 Nov 2026 23:04:59 +0000
+Message-ID: <590643.rc4636295895@nixpkgs.nixlore.dev>
+In-Reply-To: <590643.rc4636150856@nixpkgs.nixlore.dev>
+References: <590643@nixpkgs.nixlore.dev> <590643.rc4636150856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590627
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590643#discussion_r4636295895
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827073983fa6dde7f1ad37a7f6041f26a742603f.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -205,17 +205,33 @@ lib.makeExtensible (
+> [...]
+> -            hash = "sha256-nWOxmBRHfjNO71DTno+Jky5V5pMBQT9TIgyjcp1rBaw=";
+> +            rev = "4e458b037a4070d86ab7233a005f5a8824d5cc79";
+> +            hash = "sha256-00Ct3RDRl3oRQFoxrOeGKz6x/7mXXWH8kzREp/VV+5c=";
+>            };
+>          in
+>          (nixDependencies.callPackage ./modular/packages.nix {
+> -          version = "2.36pre20261112_${lib.substring 0 8 src.rev}";
+> +          version = "2.36pre20261119_${lib.substring 0 8 src.rev}";
+
+yep, thanks
