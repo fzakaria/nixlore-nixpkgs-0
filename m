@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gearlever: 3.4.7 -> 4.6.2
-Date: Thu, 19 Nov 2026 14:53:09 +0000
-Message-ID: <590484.c7012666629@nixpkgs.nixlore.dev>
-In-Reply-To: <590484@nixpkgs.nixlore.dev>
-References: <590484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: 26.2.0 -> 26.11.0
+Date: Thu, 19 Nov 2026 14:54:19 +0000
+Message-ID: <590485.c7012696483@nixpkgs.nixlore.dev>
+In-Reply-To: <590485@nixpkgs.nixlore.dev>
+References: <590485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590484#issuecomment-7012666629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590485#issuecomment-7012696483
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 590484 --tests`
-Commit: [`f33c6c122edb78a8957b510c3f7c27a6690f7d45`](https://github.com/NixOS/nixpkgs/commit/f33c6c122edb78a8957b510c3f7c27a6690f7d45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f33c6c122edb78a8957b510c3f7c27a6690f7d45..pull/590484/head))
-Merge: [`147ec0b0507512c432f4b7aa66fc6ed0d426727a`](https://github.com/NixOS/nixpkgs/commit/147ec0b0507512c432f4b7aa66fc6ed0d426727a)
+Command: `nixpkgs-review pr 590485`
+Commit: [`162694fd855aeef4d7346751be9ff8b13737f2d8`](https://github.com/NixOS/nixpkgs/commit/162694fd855aeef4d7346751be9ff8b13737f2d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/162694fd855aeef4d7346751be9ff8b13737f2d8..pull/590485/head))
+Merge: [`d5486a795d82fc3bde700859703b21b7e6734644`](https://github.com/NixOS/nixpkgs/commit/d5486a795d82fc3bde700859703b21b7e6734644)
 
-Triggered by @MuntasirSZN (161931072)
-Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/44548149960/attempts/1
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/44547329096/attempts/1
 
 ---
 ### `x86_64-linux`
-:fast_forward: 1 package blacklisted:
+:white_check_mark: 4 packages built:
 
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 test built:
-
-- nixpkgs-manual.tests.manpage-urls
-:white_check_mark: 2 packages built:
-
-- gearlever
-- nixpkgs-manual
+- phpExtensions.openswoole (php85Extensions.openswoole)
+- php86Extensions.openswoole
+- php83Extensions.openswoole
+- php84Extensions.openswoole
 
 ---
 ### `aarch64-linux`
-:fast_forward: 1 package blacklisted:
+:white_check_mark: 4 packages built:
 
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 test built:
-
-- nixpkgs-manual.tests.manpage-urls
-:white_check_mark: 2 packages built:
-
-- gearlever
-- nixpkgs-manual
+- php83Extensions.openswoole
+- php86Extensions.openswoole
+- php84Extensions.openswoole
+- phpExtensions.openswoole (php85Extensions.openswoole)
