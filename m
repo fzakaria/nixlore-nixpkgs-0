@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
-Date: Mon, 16 Nov 2026 17:01:52 +0000
-Message-ID: <481455.merged.1794848512@nixpkgs.nixlore.dev>
-In-Reply-To: <481455@nixpkgs.nixlore.dev>
-References: <481455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envdiff: init at 0.2.1
+Date: Thu, 19 Nov 2026 11:08:14 +0000
+Message-ID: <481387.rc4627838167@nixpkgs.nixlore.dev>
+In-Reply-To: <481387.patch.d713a4791fff@nixpkgs.nixlore.dev>
+References: <481387@nixpkgs.nixlore.dev> <481387.patch.d713a4791fff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387#discussion_r4627838167
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ce72230e4d59ba9434a3edfbc73a44a0b377f17.
+> diff --git a/pkgs/by-name/en/envdiff/package.nix b/pkgs/by-name/en/envdiff/package.nix
+
+```suggestion
+    changelog = "https://github.com/GBerghoff/envdiff/releases/tag/${finalAttrs.sr.tag}";
+```
+nit
