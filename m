@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.5.5 -> 4.5.6
-Date: Sat, 14 Nov 2026 08:41:50 +0000
-Message-ID: <551026.c6874692347@nixpkgs.nixlore.dev>
-In-Reply-To: <551026@nixpkgs.nixlore.dev>
-References: <551026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: support darwin
+Date: Thu, 19 Nov 2026 03:00:01 +0000
+Message-ID: <551013.c6998330700@nixpkgs.nixlore.dev>
+In-Reply-To: <551013@nixpkgs.nixlore.dev>
+References: <551013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551026#issuecomment-6874692347
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551013#issuecomment-6998330700
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588022
+Superseded by https://github.com/NixOS/nixpkgs/pull/581254
