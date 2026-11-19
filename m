@@ -1,49 +1,49 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clion,rider: add knownVulnerabilities; CVE-2026-111497
-Date: Thu, 19 Nov 2026 13:09:37 +0000
-Message-ID: <590462.patch.13a2f8bf0752@nixpkgs.nixlore.dev>
-In-Reply-To: <590462@nixpkgs.nixlore.dev>
-References: <590462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysql84: 8.4.11 -> 8.4.13
+Date: Thu, 19 Nov 2026 13:12:29 +0000
+Message-ID: <590463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590462/commits/13a2f8bf07529b0f154d11916cb300034eca52a7
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590463
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clion/package.nix | 4 ++++
- pkgs/by-name/ri/rider/package.nix | 4 ++++
- 2 files changed, 8 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
-index 2899c0af1753..c3955349a78d 100644
---- a/pkgs/by-name/cl/clion/package.nix
-+++ b/pkgs/by-name/cl/clion/package.nix
-@@ -71,6 +71,10 @@ in
-         [ lib.sourceTypes.binaryNativeCode ]
-       else
-         [ lib.sourceTypes.binaryBytecode ];
-+    knownVulnerabilities = [
-+      # Fixed in 2026.3.0.1
-+      "CVE-2026-111497; see https://github.com/NixOS/nixpkgs/issues/590447"
-+    ];
-   };
- }).overrideAttrs
-   (attrs: {
-diff --git a/pkgs/by-name/ri/rider/package.nix b/pkgs/by-name/ri/rider/package.nix
-index 84e59e5efe06..7f8d66784116 100644
---- a/pkgs/by-name/ri/rider/package.nix
-+++ b/pkgs/by-name/ri/rider/package.nix
-@@ -89,6 +89,10 @@ in
-         [ lib.sourceTypes.binaryNativeCode ]
-       else
-         [ lib.sourceTypes.binaryBytecode ];
-+    knownVulnerabilities = [
-+      # Fixed in 2026.3.0.1
-+      "CVE-2026-111497; see https://github.com/NixOS/nixpkgs/issues/590447"
-+    ];
-   };
- }).overrideAttrs
-   (attrs: {
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590463
+base-commit: f00f45bbb8f5b5eba34c1e3e1f8eabb6e24f5a39
