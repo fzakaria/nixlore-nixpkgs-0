@@ -1,28 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-integrations-core: fix default integration metadata
-Date: Wed, 18 Nov 2026 23:24:10 +0000
-Message-ID: <583671.c6994613488@nixpkgs.nixlore.dev>
-In-Reply-To: <583671@nixpkgs.nixlore.dev>
-References: <583671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zabbix80.{server-mysql,server-pgsql,proxy-mysql,proxy-pgsql,proxy-sqlite,agent,agent2,web,plugins.{ember-plus,mongodb,mssql,postgresql}}: Init at 8.0.0
+Date: Thu, 19 Nov 2026 09:29:44 +0000
+Message-ID: <583646.c7005161931@nixpkgs.nixlore.dev>
+In-Reply-To: <583646@nixpkgs.nixlore.dev>
+References: <583646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583671#issuecomment-6994613488
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646#issuecomment-7005161931
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> maybe it is time for me to step down from all `zabbix` maintenance
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583671`
-Commit: `1a57ce3f40eb61b6d35e69fe933c52e843337d07`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- datadog-agent
-- datadog-process-agent
+Thank you for your work in initially setting up the Zabbix module as it is now!
