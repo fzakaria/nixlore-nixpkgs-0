@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bstone: modernize, add Darwin
-Date: Thu, 19 Nov 2026 17:26:39 +0000
-Message-ID: <590489.c7016724674@nixpkgs.nixlore.dev>
-In-Reply-To: <590489@nixpkgs.nixlore.dev>
-References: <590489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: 0.35.4 -> 0.36.0
+Date: Thu, 19 Nov 2026 17:37:03 +0000
+Message-ID: <590491.rc4632650613@nixpkgs.nixlore.dev>
+In-Reply-To: <590491.rc4632126202@nixpkgs.nixlore.dev>
+References: <590491@nixpkgs.nixlore.dev> <590491.rc4632126202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489#issuecomment-7016724674
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491#discussion_r4632650613
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
+> @@ -15,35 +15,39 @@
+> [...]
+> -    hash = "sha256-ilnBVwzd/tdolchgjz5EsMou7fMWT0xU/gTC+HBnDjU=";
+> +    hash = "sha256-1zLWY+/qQ8/YH/Ts6HqgyRuQWmW03S1ruxI3ZDtUBtY=";
+>      fetchSubmodules = true;
+>    };
+>  
+>    passthru.updateScript = nix-update-script { };
+>  
+> -  patches = [ ./assets-path.diff ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
-
-Command: `nixpkgs-review pr 590489`
-Commit: [`bec9b52aea5633dc81d33d8de8d65d136461f6d0`](https://github.com/NixOS/nixpkgs/commit/bec9b52aea5633dc81d33d8de8d65d136461f6d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bec9b52aea5633dc81d33d8de8d65d136461f6d0..pull/590489/head))
-Merge: [`bd33eced54aa298d7a22f6faa5987e115105f397`](https://github.com/NixOS/nixpkgs/commit/bd33eced54aa298d7a22f6faa5987e115105f397)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/44550215922/attempts/7
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- bstone
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- bstone
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- bstone
+The patch is obsolete since 0.36.0: upstream now searches ../share/poptracker/assets relative to the binary, and meson install puts the assets there. See black-sliver/PopTracker#597 and black-sliver/PopTracker@0a08646230ad72a04fa15307e485332e853c7bad
