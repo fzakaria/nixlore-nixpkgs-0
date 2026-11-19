@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ruby_4_0: 4.0.9 -> 4.0.10
-Date: Thu, 19 Nov 2026 11:52:35 +0000
-Message-ID: <590399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_4_0: 4.0.9 -> 4.0.10
+Date: Thu, 19 Nov 2026 11:52:36 +0000
+Message-ID: <590399.patch.a27540aa2d6d@nixpkgs.nixlore.dev>
+In-Reply-To: <590399@nixpkgs.nixlore.dev>
+References: <590399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590399/commits/a27540aa2d6def7b65213b595200f1016ff9eeea
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #590173.
+https://github.com/ruby/ruby/releases/tag/v4.0.10
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-6.2 Sol)
+(cherry picked from commit 3b123acf9ae23738f45abb9fd15a0ae68fe9eeec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590399
-base-commit: c385100299a23bdd7f64e07c2e03e09637f4d98e
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 573825763beb..560727a45cc2 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -411,8 +411,8 @@ in
+   };
+ 
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "9" "";
+-    hash = "sha256-w1NQaC/wULeXAtV63kUW5zNgY/UQFV0Z+y+1s/OQlRE=";
++    version = rubyVersion "4" "0" "10" "";
++    hash = "sha256-tT7vM3H6XT47dDQO3NAV8G1diFOWjU5TmlJk/OQe2fE=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
