@@ -1,32 +1,26 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pufferpanel + pufferpanel: 2.6.9 -> 3.0.6
-Date: Thu, 19 Nov 2026 01:40:34 +0000
-Message-ID: <505351.c6997044800@nixpkgs.nixlore.dev>
-In-Reply-To: <505351@nixpkgs.nixlore.dev>
-References: <505351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cloudflare-ddns: package new options and update assertions
+Date: Thu, 19 Nov 2026 17:34:43 +0000
+Message-ID: <505505.rc4632617996@nixpkgs.nixlore.dev>
+In-Reply-To: <505505.patch.41f9d4c4f35c@nixpkgs.nixlore.dev>
+References: <505505@nixpkgs.nixlore.dev> <505505.patch.41f9d4c4f35c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505351#issuecomment-6997044800
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505505#discussion_r4632617996
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/cloudflare-ddns.nix b/nixos/modules/services/networking/cloudflare-ddns.nix
+> @@ -105,6 +158,17 @@ in
+>        example = "@hourly";
+>      };
+>  
+> +    tz = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "UTC";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505351`
-Commit: `73c0994f18bdef444e0efc9f8b110a8eae753e73`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- pufferpanel
+```suggestion
+      default = config.time.timeZone;
+```
