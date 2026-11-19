@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wamrc: 2.4.5 -> 2.4.6
-Date: Thu, 19 Nov 2026 11:50:30 +0000
-Message-ID: <590398.patch.414804d2d0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <590398@nixpkgs.nixlore.dev>
-References: <590398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.207 -> 3.1.208
+Date: Thu, 19 Nov 2026 11:50:57 +0000
+Message-ID: <590394.c7008267319@nixpkgs.nixlore.dev>
+In-Reply-To: <590394@nixpkgs.nixlore.dev>
+References: <590394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590398/commits/414804d2d0c77a5c8f474aed08e8d8fd483c9e94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590394#issuecomment-7008267319
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wamrc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wamrc/package.nix b/pkgs/by-name/wa/wamrc/package.nix
-index aee94a49dbb7..b740fe02cfab 100644
---- a/pkgs/by-name/wa/wamrc/package.nix
-+++ b/pkgs/by-name/wa/wamrc/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wamrc";
--  version = "2.4.5";
-+  version = "2.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "wasm-micro-runtime";
-     repo = "wasm-micro-runtime";
-     tag = "WAMR-${finalAttrs.version}";
--    hash = "sha256-HBew8kbi7AaKrAEZbPIlXqiO+1wDljSzEsE9+FWzxHE=";
-+    hash = "sha256-Lsa7P8QQVWB08UFIidPIsmaXZOtnDxE3C2MzW73Rwtg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590394`
+Commit: `0b614cc66b53408337f4d7f8f950acf6945e783c`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
