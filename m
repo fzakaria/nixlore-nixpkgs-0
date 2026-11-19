@@ -1,17 +1,19 @@
-From: "twstagg" <twstagg@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.agent-shell-py: init at 0.6.0
-Date: Thu, 19 Nov 2026 19:18:24 +0000
-Message-ID: <590529.c7019610025@nixpkgs.nixlore.dev>
-In-Reply-To: <590529@nixpkgs.nixlore.dev>
-References: <590529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.64.6 -> 0.64.7
+Date: Thu, 19 Nov 2026 19:19:33 +0000
+Message-ID: <590544.r5981712149@nixpkgs.nixlore.dev>
+In-Reply-To: <590544@nixpkgs.nixlore.dev>
+References: <590544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590529#issuecomment-7019610025
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590544#pullrequestreview-5981712149
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Your PR doesn't currently comply with our automation/AI policy; please review it and make the required changes.
+Approved.
 
-Thanks for the feedback. I am reading the new changes / drama surrounding CONTRIBUTORS.md, my apologies for missing this. These are changes that I was unaware of. Can you please clarify that this is an issue surrounding LLM prose being used, or is there another issue?
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
