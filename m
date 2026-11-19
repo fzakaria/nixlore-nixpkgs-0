@@ -1,33 +1,43 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/pelican-panel: enable plugin support
-Date: Thu, 19 Nov 2026 09:57:32 +0000
-Message-ID: <589604.rc4627038016@nixpkgs.nixlore.dev>
-In-Reply-To: <589604.patch.1d95324e7a5f@nixpkgs.nixlore.dev>
-References: <589604@nixpkgs.nixlore.dev> <589604.patch.1d95324e7a5f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_cosh:_0.4.1_=E2=86=92_0.4.2;_vimPlugins.cosh:_r?= =?utf-8?q?emove_pipe_bug_patch?=
+Date: Thu, 19 Nov 2026 10:17:05 +0000
+Message-ID: <589605.c7006211237@nixpkgs.nixlore.dev>
+In-Reply-To: <589605@nixpkgs.nixlore.dev>
+References: <589605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589604#discussion_r4627038016
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589605#issuecomment-7006211237
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
-> @@ -329,10 +329,23 @@ in
->              requires = [ "pelican-setup.service" ];
->              wantedBy = [ "multi-user.target" ];
->  
-> +            path = with pkgs; [
-> +              php
-> +              php.packages.composer
+## `nixpkgs-review` result
 
-```suggestion
-              cfg.phpPackage
-              cfg.phpPackage.packages.composer
-              yarn-berry
-```
-You should use the packages from the new phpPackage option.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-yarn is called by the plugin service: https://github.com/pelican/panel/blob/defe7f5cd16b4b2a193867ec6c1f28140ddb2991/app/Services/Helpers/PluginService.php#L287
+Command: `nixpkgs-review pr 589605`
+Commit: `bfd0031d5097119736df5742b4338c2ad72be6fb`
 
-Also, please rebase, you will need to for this suggestion anyways.
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cosh
+- vimPlugins.cosh
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- cosh
+- vimPlugins.cosh
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.cosh
