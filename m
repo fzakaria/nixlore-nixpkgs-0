@@ -1,85 +1,53 @@
-From: "rawquartz" <rawquartz@icloud.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svt-av1: 4.1.0 -> 4.3.1
-Date: Thu, 19 Nov 2026 21:38:16 +0000
-Message-ID: <590616.patch.8de1dc3cf0fe@nixpkgs.nixlore.dev>
-In-Reply-To: <590616@nixpkgs.nixlore.dev>
-References: <590616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.lenovo-legion-module: mark broken for kernel < 6.5
+Date: Thu, 19 Nov 2026 21:38:41 +0000
+Message-ID: <590617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590616/commits/8de1dc3cf0fe8005f29512a944eeeede0e13c4a8
-X-GitHub-Login: rawquartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590617
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.2.0
-- https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.3.0
-- https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.3.1
+## Things done
 
-Upstream's canonical repo was changed from GitLab to GitHub in v4.3.0
-(https://github.com/AOMediaCodec/SVT-AV1/commit/e3d63405f9ba8219913a7276c2c47d10e5d022fe).
+Fix build https://hydra.nixos.org/build/353478280
 
-Set `ignoredVersions = "-";` in `gitUpdater` so `sort --version-sort`
-skips `-rc` and `-cqp-extended` tags (not final releases).
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sv/svt-av1/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/sv/svt-av1/package.nix b/pkgs/by-name/sv/svt-av1/package.nix
-index af3e1dc1b9f8..8f9b8f01e61a 100644
---- a/pkgs/by-name/sv/svt-av1/package.nix
-+++ b/pkgs/by-name/sv/svt-av1/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   gitUpdater,
-   cmake,
-   nasm,
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svt-av1";
--  version = "4.1.0";
-+  version = "4.3.1";
- 
--  src = fetchFromGitLab {
-+  src = fetchFromGitHub {
-     owner = "AOMediaCodec";
-     repo = "SVT-AV1";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-NPJG1SsRlG9kGtUwdJa/uP6DAtF09nCctzeorrvjAhQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3Z23LtZNgyimaYGgXQVDrNVNPNSWgZ8fWEsBZuoCSgs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     updateScript = gitUpdater {
-       rev-prefix = "v";
-+      ignoredVersions = "-";
-     };
-     tests = {
-       ffmpeg = ffmpeg.override { withSvtav1 = true; };
-@@ -46,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   meta = {
--    homepage = "https://gitlab.com/AOMediaCodec/SVT-AV1";
-+    homepage = "https://github.com/AOMediaCodec/SVT-AV1";
-     description = "AV1-compliant encoder/decoder library core";
- 
-     longDescription = ''
-@@ -58,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-       activities.
-     '';
- 
--    changelog = "https://gitlab.com/AOMediaCodec/SVT-AV1/-/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/AOMediaCodec/SVT-AV1/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = with lib.licenses; [
-       aom
-       bsd3
+GitHub: https://github.com/NixOS/nixpkgs/pull/590617
+base-commit: eaabacd2a11e4bdf6cb154d2029187907b6597e2
