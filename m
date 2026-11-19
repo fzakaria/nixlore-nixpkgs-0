@@ -1,49 +1,266 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] snappy: 1.2.2 -> 1.3.1 and add update script
-Date: Thu, 19 Nov 2026 16:31:53 +0000
-Message-ID: <590515@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] mastodon: 4.7.5 -> 4.7.6
+Date: Thu, 19 Nov 2026 16:31:54 +0000
+Message-ID: <590515.patch.81eba1816bfe@nixpkgs.nixlore.dev>
+In-Reply-To: <590515@nixpkgs.nixlore.dev>
+References: <590515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590515/commits/81eba1816bfecab05a615b9294d6d010e2b41e25
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.7.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590515
-base-commit: aee97ab1ff6ddf742f96654f9d2e5e9645e112f7
+ pkgs/by-name/ma/mastodon/gemset.nix | 68 ++++++++++++++---------------
+ pkgs/by-name/ma/mastodon/source.nix |  4 +-
+ 2 files changed, 36 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/gemset.nix b/pkgs/by-name/ma/mastodon/gemset.nix
+index 53fbe9b3a8ae..28c343784706 100644
+--- a/pkgs/by-name/ma/mastodon/gemset.nix
++++ b/pkgs/by-name/ma/mastodon/gemset.nix
+@@ -22,10 +22,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "06yrlf0a6jnlcigvnhdsdskvf368cwi0ypz2vzps6y68jn154673";
++      sha256 = "1z67s63cwr400z6rcrlxdq5scyjac9b2mwz9154fjwvr57vp0xh0";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   actionmailbox = {
+     dependencies = [
+@@ -40,10 +40,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "071b1103h7xsrrx73wbdj8mp7b0x99lr6pj3ivg3m13x15r4jw2z";
++      sha256 = "0y4g3bp6dk416j4kq9lbzhlc2j0yq8bpk2z3p0qkwfmz8bc3vd0q";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   actionmailer = {
+     dependencies = [
+@@ -61,10 +61,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0g64lm550x0sx2ad5sgwmx19jg9acj98hih6q33a00pz50dl9sl8";
++      sha256 = "0rnhk9r93jyc5lrsrkpfgcprmkpd6h33b5qyfpb8vr24yznivdx7";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   actionpack = {
+     dependencies = [
+@@ -88,10 +88,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1l13fy0y55h5c5ccm7c94mwfhf6bk5xj83qv1d3izs288lavfk4p";
++      sha256 = "0jybf0v6vw571dpybzva6r72cbiyxchgzqdx742yylr6pmy2wvwc";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   actiontext = {
+     dependencies = [
+@@ -107,10 +107,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1wlam4mqrxfsylsyf01yc7907ramis3kisgfn7frr8ni6gc2k9sx";
++      sha256 = "1niq5kk32ks2fn8kzvrm3r5xdkg6zan96ry6rsznnavfq4fn2ngv";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   actionview = {
+     dependencies = [
+@@ -130,10 +130,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1dng2b5bbjm4c1bcpak7q9w4zh71mz2nkknipszl6yy42j28p9id";
++      sha256 = "0azicca8i0l1rflz25vwzmaflvxyzkrjr2zyzigikh6hz2f4snyj";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   active_model_serializers = {
+     dependencies = [
+@@ -163,10 +163,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0jlm75lxj7bjd67jkgclzlrhlm9sj4ywdzngxq6z83ckvxsx538w";
++      sha256 = "0ab2yd79h5xac0zmyzr3lvawl9v5kdghqjhkgxgns0d13qqwki42";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   activemodel = {
+     dependencies = [ "activesupport" ];
+@@ -178,10 +178,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "124gi0hlvkabkl5fzfn90ylj7gbyg22rv5208k8p3hxf5z705k4r";
++      sha256 = "019806vxvjp20h7k7ngp8g0cafp67pi4p7kq5n5wkyvjac8ayg06";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   activerecord = {
+     dependencies = [
+@@ -197,10 +197,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0fs0q1c35k2bh079kj1xbx9pvqx7q2z4k9d32fqgcf29iz1bcbqa";
++      sha256 = "11vywsy6rgih4w1annn784bjg7gnmz3l4pc3gy9i1lmml2f5jrdx";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   activestorage = {
+     dependencies = [
+@@ -214,10 +214,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1vv3c41nfsii6j2nl80mbgffld96s4ak3zfjk6jgy73v717jamgm";
++      sha256 = "0rjwy1wfs9ifg34qbhxjl1jyfw31rjm8kh52h0x7511m9w8jykhg";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   activesupport = {
+     dependencies = [
+@@ -244,10 +244,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0xhkhdx8svhaf439y398yixik0snzarnnsy43688p92yy9jqfic5";
++      sha256 = "1mvy0408pvfs4wx9qvsa7jgaw6l9d0zwg2nvzjhqap563hs4zb0n";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   addressable = {
+     dependencies = [ "public_suffix" ];
+@@ -2259,10 +2259,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0yry1bcnbl0c5xwg173n5y647596r8ydmsppa01c5l8d6lnw44a4";
++      sha256 = "0cyzl8cshfjkvhm980aak1fp5czli9zjqpfrx3k4g42z3dvfrvyz";
+       type = "gem";
+     };
+-    version = "1.8.4";
++    version = "1.8.7";
+   };
+   multi_json = {
+     groups = [ "default" ];
+@@ -2409,10 +2409,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0g3n12k5npmmgai2cs3snimy6r7h0bvalhjxv0fjxlphjq25p822";
++      sha256 = "0r9ai368s111g4fgvm37w2vcw5n3h36rc30mj3ms86fyg2jlzjf2";
+       type = "gem";
+     };
+-    version = "2.1.4";
++    version = "2.4.2";
+   };
+   omniauth-cas = {
+     dependencies = [
+@@ -3145,10 +3145,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1yw6nvkvddriacmva8hm0za0961d6j96dm7zm6748rmyzcfqgvf8";
++      sha256 = "0l0mjvivpckfd1cb9j6lzc72i2z89mn343821z86gcyry8yy252p";
+       type = "gem";
+     };
+-    version = "8.0.2";
++    version = "8.0.4";
+   };
+   pundit = {
+     dependencies = [ "activesupport" ];
+@@ -3345,10 +3345,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0an5r7sxc6011kkalh78vp4w14ff1r6d31fmcsfbywf1pwv1mlfc";
++      sha256 = "1g2hjr78884v1rb7wnhbwvgahk1dc8kfir980vkdcfvis853lp1n";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   rails-dom-testing = {
+     dependencies = [
+@@ -3429,10 +3429,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "11s4n3zqd7bry5ndraq02f641hskhmnfcza8lkzcw04sawra5213";
++      sha256 = "10lpmaa7klwllkkfl4nh9nqp3vg2fv3i3gl83y0qkg1clssz8bpz";
+       type = "gem";
+     };
+-    version = "8.1.3.1";
++    version = "8.1.4.1";
+   };
+   rainbow = {
+     groups = [
+@@ -4079,10 +4079,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0ydcw4hn7q89v4yfbik0k0sh187ym0d01vinj2xzdrdpv87dih3d";
++      sha256 = "15vvlwryigvzndh24r8ac2yr837pw1gfz2nd9kd45vk97z54mhc4";
+       type = "gem";
+     };
+-    version = "7.0.1";
++    version = "7.0.2";
+   };
+   scenic = {
+     dependencies = [
+diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+index 71451b06121e..1ce36312f196 100644
+--- a/pkgs/by-name/ma/mastodon/source.nix
++++ b/pkgs/by-name/ma/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.7.5";
++  version = "4.7.6";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-pnYJbfPX+Nd1W39HfOsEstzk78U/o0BqbwGhq6+ZrmA=";
++    hash = "sha256-dAnTfsKcYzAlLgSwoUpTiEiPsxukYd64WRI8SEG/Vks=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-PTyRdKzbDTjXtIWuaFK1zY3Q1ThTXTdoit+ZUKL7mGE=";
