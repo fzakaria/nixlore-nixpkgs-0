@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rsync: fix pkgsStatic build
-Date: Wed, 18 Nov 2026 21:45:41 +0000
-Message-ID: <586590.rc4621290312@nixpkgs.nixlore.dev>
-In-Reply-To: <586590.patch.bba6fe6d0314@nixpkgs.nixlore.dev>
-References: <586590@nixpkgs.nixlore.dev> <586590.patch.bba6fe6d0314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] herdr-core: 0.1.18 -> 0.1.20, herdr-desktop: 0.1.13 -> 0.1.15
+Date: Thu, 19 Nov 2026 21:51:36 +0000
+Message-ID: <586601.merged.1795125096@nixpkgs.nixlore.dev>
+In-Reply-To: <586601@nixpkgs.nixlore.dev>
+References: <586601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586590#discussion_r4621290312
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586601
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
-> @@ -61,17 +70,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      bashNonInteractive
->      libiconv
-> -    libidn2
->      zlib
->      popt
->    ]
->    ++ lib.optional enableACLs acl
-> +  ++ lib.optionals enableIDN ([ libidn2 ] ++ lib.optional stdenv.hostPlatform.isStatic libunistring)
-
-This is also going to cause rebuilds, unfortunately. Maybe the Darwin fix should be split out separately, so it can go against staging-next while the rest can target staging and (presumably) backport to 26.05 and 26.11?
+Merged into master as 7a36bcfb25c603960c85995cc2afe590961b1815.
