@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] komikku: 51.2.1 -> 51.4.0
-Date: Thu, 19 Nov 2026 21:17:25 +0000
-Message-ID: <590604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komikku: 51.2.1 -> 51.4.0
+Date: Thu, 19 Nov 2026 21:17:26 +0000
+Message-ID: <590604.patch.2fa9d19c0fca@nixpkgs.nixlore.dev>
+In-Reply-To: <590604@nixpkgs.nixlore.dev>
+References: <590604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590604/commits/2fa9d19c0fca4269349c504ecb0a6928a01dd1ff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587438.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e39996c59fbccdc75dc79cab655915965999786a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590604
-base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
+ pkgs/by-name/ko/komikku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 0c4ef00bfb71..eb2a0452d9a9 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -25,14 +25,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "komikku";
+-  version = "51.2.1";
++  version = "51.4.0";
+   pyproject = false;
+ 
+   src = fetchFromCodeberg {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-H1MenTQKAEHZqGsczWe8tFKvyHhBZrnI3YbwjrgFcrY=";
++    hash = "sha256-mvEuw/13ahIqxggZkFWQ05EOl3zDGVnMznrr3ORTQ5k=";
+   };
+ 
+   nativeBuildInputs = [
