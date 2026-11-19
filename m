@@ -1,49 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.46.2 -> 1.46.3
-Date: Thu, 19 Nov 2026 22:10:53 +0000
-Message-ID: <590630.patch.cb56c39b0118@nixpkgs.nixlore.dev>
-In-Reply-To: <590630@nixpkgs.nixlore.dev>
-References: <590630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxel: fix build with gcc16
+Date: Thu, 19 Nov 2026 22:14:12 +0000
+Message-ID: <590625.c7023693019@nixpkgs.nixlore.dev>
+In-Reply-To: <590625@nixpkgs.nixlore.dev>
+References: <590625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590630/commits/cb56c39b011839ae009ae78ff634e9d12db040e0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590625#issuecomment-7023693019
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.wikimedia.org/hyperkitty/list/mediawiki-announce@lists.wikimedia.org/thread/LHSEHQXIZ6RE63D7NIOEREQXB26JJLLE/
+## :white_check_mark: `nixpkgs-review` result
 
-Fixes:
-CVE-2026-132657, CVE-2026-132670, CVE-2026-132671, CVE-2026-132672,
-CVE-2026-132673, CVE-2026-132674, CVE-2026-132675, CVE-2026-132676,
-CVE-2026-132677, CVE-2026-132680, CVE-2026-132681, CVE-2026-132682,
-CVE-2026-132685, CVE-2026-132686, CVE-2026-132687, CVE-2026-132688,
-CVE-2026-132693, CVE-2026-132694, CVE-2026-132696, CVE-2026-132706,
-CVE-2026-132707, CVE-2026-132708, CVE-2026-132709, CVE-2026-132710,
-CVE-2026-132711, CVE-2026-132712, CVE-2026-132713, CVE-2026-132714,
-CVE-2026-132715, CVE-2026-132717, CVE-2026-132718, CVE-2026-132719,
-CVE-2026-132720, CVE-2026-132726, CVE-2026-132728, CVE-2026-132730,
-CVE-2026-132735, CVE-2026-132736,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590625`
+Commit: [`7ad23b352527d50768487589ac6bcc2100656253`](https://github.com/NixOS/nixpkgs/commit/7ad23b352527d50768487589ac6bcc2100656253) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ad23b352527d50768487589ac6bcc2100656253..pull/590625/head))
+Merge: [`712f4277737384e646661db01b0c689aa3f44dca`](https://github.com/NixOS/nixpkgs/commit/712f4277737384e646661db01b0c689aa3f44dca)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44626065899/attempts/1
+
 ---
- pkgs/by-name/me/mediawiki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
-index 1c422d5ebe8c..ecc64527600b 100644
---- a/pkgs/by-name/me/mediawiki/package.nix
-+++ b/pkgs/by-name/me/mediawiki/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.46.2";
-+  version = "1.46.3";
- 
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    hash = "sha256-j3+Tf4u8Gs1M7xxTYqlfJI3NJCAg8liHmOsvc6wuabo=";
-+    hash = "sha256-x0mHzC2nyIw2RMEGomTMVYwwJvL5rWMqNGWSWvs6E5U=";
-   };
- 
-   patches = [
+- goxel
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- goxel
