@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] junixsocket-common: add updateScript
-Date: Thu, 19 Nov 2026 13:07:20 +0000
-Message-ID: <590461.patch.2c29fae5e670@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] junixsocket-common: 2.10.1 -> 2.11.1
+Date: Thu, 19 Nov 2026 13:07:21 +0000
+Message-ID: <590461.patch.ccabd9e52827@nixpkgs.nixlore.dev>
 In-Reply-To: <590461@nixpkgs.nixlore.dev>
 References: <590461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590461/commits/2c29fae5e670c10436f9c8035b82f27683afd2fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590461/commits/ccabd9e52827ce2c7d6977b3bad3d6e9b38d53e8
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../by-name/ju/junixsocket-common/package.nix |  2 ++
- pkgs/by-name/ju/junixsocket-common/update.sh  | 22 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100755 pkgs/by-name/ju/junixsocket-common/update.sh
+ pkgs/by-name/ju/junixsocket-common/package.nix        | 4 ++--
+ pkgs/by-name/ju/junixsocket-mysql/package.nix         | 2 +-
+ pkgs/by-name/ju/junixsocket-native-common/package.nix | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ju/junixsocket-common/package.nix b/pkgs/by-name/ju/junixsocket-common/package.nix
-index 5ff5893386b6..048b1c940e45 100644
+index 048b1c940e45..b3045989d0fb 100644
 --- a/pkgs/by-name/ju/junixsocket-common/package.nix
 +++ b/pkgs/by-name/ju/junixsocket-common/package.nix
-@@ -8,6 +8,8 @@ fetchMavenArtifact {
+@@ -6,8 +6,8 @@
+ fetchMavenArtifact {
+   groupId = "com.kohlschutter.junixsocket";
    artifactId = "junixsocket-common";
-   version = "2.10.1";
-   hash = "sha256-GeX3YVrSKT81Mrw/mRsxOWwRYYNOidmmqgx975OcZyk=";
-+  passthru.updateScript = ./update.sh;
-+
+-  version = "2.10.1";
+-  hash = "sha256-GeX3YVrSKT81Mrw/mRsxOWwRYYNOidmmqgx975OcZyk=";
++  version = "2.11.1";
++  hash = "sha256-FSaAWJo1ms1zdz4+fZ2YQgB7e4bY+OD4KOH4eoGtXWo=";
+   passthru.updateScript = ./update.sh;
+ 
    meta = {
-     homepage = "https://kohlschutter.github.io/junixsocket/";
-     description = "Java/JNI library that allows the use of Unix Domain Sockets (AF_UNIX sockets) and other socket types, such as AF_TIPC and AF_VSOCK, from Java, using the standard Socket API";
-diff --git a/pkgs/by-name/ju/junixsocket-common/update.sh b/pkgs/by-name/ju/junixsocket-common/update.sh
-new file mode 100755
-index 000000000000..faafbbb776f0
---- /dev/null
-+++ b/pkgs/by-name/ju/junixsocket-common/update.sh
-@@ -0,0 +1,22 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused common-updater-scripts
-+# shellcheck shell=bash
-+
-+set -euo pipefail
-+
-+cd "$(dirname "${BASH_SOURCE[0]}")/../../../.."
-+
-+version=$(
-+    curl --fail --silent https://repo1.maven.org/maven2/com/kohlschutter/junixsocket/junixsocket-common/maven-metadata.xml |
-+        grep -oP '<release>\K[^<]+'
-+)
-+update-source-version junixsocket-common "$version" --source-key=jar
-+
-+for attr in junixsocket-native-common junixsocket-mysql; do
-+    file=$(nix-instantiate --eval --raw -A "$attr.meta.position")
-+    file=${file%:*}
-+    old_hash=$(nix-instantiate --eval --raw -A "$attr.jar.outputHash")
-+    url=$(nix-instantiate --eval --raw -E "builtins.head (import ./. { }).$attr.jar.urls")
-+    new_hash=$(nix-hash --type sha256 --to-sri "$(nix-prefetch-url --type sha256 "$url")")
-+    sed -i "s|\"$old_hash\"|\"$new_hash\"|" "$file"
-+done
+diff --git a/pkgs/by-name/ju/junixsocket-mysql/package.nix b/pkgs/by-name/ju/junixsocket-mysql/package.nix
+index 8118f1f4ee9e..417273d25181 100644
+--- a/pkgs/by-name/ju/junixsocket-mysql/package.nix
++++ b/pkgs/by-name/ju/junixsocket-mysql/package.nix
+@@ -7,7 +7,7 @@ fetchMavenArtifact {
+   groupId = "com.kohlschutter.junixsocket";
+   artifactId = "junixsocket-mysql";
+   inherit (junixsocket-common) version;
+-  hash = "sha256-3xn34WCEO6lZUlnl6eKS5sITz3ihCqQWLSRKngxje30=";
++  hash = "sha256-TakO7qEpGQqcJVAhhFUVPUroLvJuD8G12T348cFzPqE=";
+   meta = junixsocket-common.meta // {
+     description = "MySQL Connector/J socket factory for Unix domain socket connections via junixsocket";
+   };
+diff --git a/pkgs/by-name/ju/junixsocket-native-common/package.nix b/pkgs/by-name/ju/junixsocket-native-common/package.nix
+index e28c1f3709c5..465b43bc834c 100644
+--- a/pkgs/by-name/ju/junixsocket-native-common/package.nix
++++ b/pkgs/by-name/ju/junixsocket-native-common/package.nix
+@@ -8,7 +8,7 @@ fetchMavenArtifact {
+   groupId = "com.kohlschutter.junixsocket";
+   artifactId = "junixsocket-native-common";
+   inherit (junixsocket-common) version;
+-  hash = "sha256-ASbOC68c61de9ReAfU0rFLnzLwYYAgThLsc6tKdyVno=";
++  hash = "sha256-mqDbOPdrSZ42wrVue/VHLOsZrU0h6+cbJdG8gfAzYEA=";
+   meta = junixsocket-common.meta // {
+     description = "Binaries of the native JNI library for junixsocket for common platforms";
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
