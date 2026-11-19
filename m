@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] valkey: 9.1.3 -> 9.1.4
+Subject: Re: [PATCH 0/2] Add yuri-becker (me) to tiddl maintainers
 Date: Thu, 19 Nov 2026 23:02:07 +0000
-Message-ID: <590559.c7024650523@nixpkgs.nixlore.dev>
-In-Reply-To: <590559@nixpkgs.nixlore.dev>
-References: <590559@nixpkgs.nixlore.dev>
+Message-ID: <590591.r5984811547@nixpkgs.nixlore.dev>
+In-Reply-To: <590591@nixpkgs.nixlore.dev>
+References: <590591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590559#issuecomment-7024650523
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590591#pullrequestreview-5984811547
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And now there is https://github.com/NixOS/nixpkgs/pull/590626.
+Approved.
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
