@@ -1,51 +1,51 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adguardhome: 0.107.80 -> 1.0.0
-Date: Thu, 19 Nov 2026 16:08:32 +0000
-Message-ID: <590508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adguardhome: 0.107.80 -> 1.0.0
+Date: Thu, 19 Nov 2026 16:08:33 +0000
+Message-ID: <590508.patch.10a5ecda6f21@nixpkgs.nixlore.dev>
+In-Reply-To: <590508@nixpkgs.nixlore.dev>
+References: <590508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590508/commits/10a5ecda6f21e44edf6de44d2d692b35203a9b76
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Requires the latest Go on staging-next. It's a leaf package so should be fine. Would be nice to get this in before branch-off so the pre-1.0 version doesn't need to exist for a release cycle.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590508
-base-commit: 38c9ff493c88fa6a7f9c07c282a3ce84301a65f3
+ pkgs/by-name/ad/adguardhome/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adguardhome/package.nix b/pkgs/by-name/ad/adguardhome/package.nix
+index de21bdab04f5..5ef5d9c6b9a3 100644
+--- a/pkgs/by-name/ad/adguardhome/package.nix
++++ b/pkgs/by-name/ad/adguardhome/package.nix
+@@ -10,23 +10,23 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "adguardhome";
+-  version = "0.107.80";
++  version = "1.0.0";
+   src = fetchFromGitHub {
+     owner = "AdguardTeam";
+     repo = "AdGuardHome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-B+Li3aeijXFcc+AAXkafinldEluHu1oeUdk919eGkxQ=";
++    hash = "sha256-+pn+0OEk9CR3HdMvxtpAUId2ivzZWTHVuDO6gfCGGOw=";
+   };
+ 
+-  vendorHash = "sha256-xQUbRYS1z9WI8x0Uw/QNrITw8Itof6KxRdtnC0DJVkg=";
++  vendorHash = "sha256-J9MjRREeFe3NI9jmECaZ6rqRIRwDx2PfcgirJOPx084=";
+ 
+   dashboard = buildNpmPackage {
+     inherit (finalAttrs) src version;
+     pname = "adguardhome-dashboard";
+     postPatch = ''
+-      cd client
++      cd client_v2
+     '';
+-    npmDepsHash = "sha256-Yyv8dTKhZ9IlIW/x/57cl/+cpvjjycaFLSyOR0IiIPk=";
++    npmDepsHash = "sha256-PV5G1DOOk1Q2dJNfBp9uEeRIFHyUBpf8Un9X8AX9Ro8=";
+     npmBuildScript = "build-prod";
+     postBuild = ''
+       mkdir -p $out/build/
