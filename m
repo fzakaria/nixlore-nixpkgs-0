@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttt: 1.10.0 -> 1.12.0
-Date: Wed, 18 Nov 2026 14:15:04 +0000
-Message-ID: <587804.merged.1795011304@nixpkgs.nixlore.dev>
-In-Reply-To: <587804@nixpkgs.nixlore.dev>
-References: <587804@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mjolnir_1.12.1_=E2=86=92_2.0.2?=
+Date: Thu, 19 Nov 2026 12:02:18 +0000
+Message-ID: <587781.c7008508452@nixpkgs.nixlore.dev>
+In-Reply-To: <587781@nixpkgs.nixlore.dev>
+References: <587781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587804
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587781#issuecomment-7008508452
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b989806d762c720b50f643ea61672256358196a.
+this can be closed
