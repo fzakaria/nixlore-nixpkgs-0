@@ -1,70 +1,78 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] various: switch to opencore-amr from amr{n,w}b
-Date: Thu, 19 Nov 2026 12:29:35 +0000
-Message-ID: <590411.patch.28c1fcc09d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] amrnb: drop
+Date: Thu, 19 Nov 2026 12:29:36 +0000
+Message-ID: <590411.patch.b2ea372146ac@nixpkgs.nixlore.dev>
 In-Reply-To: <590411@nixpkgs.nixlore.dev>
 References: <590411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590411/commits/28c1fcc09d0ff7ec9448a0af7e20c01dd3a5fbe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590411/commits/b2ea372146ac9d177dd66675a6e128c37a7e7686
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mplayer/package.nix | 6 ++----
- pkgs/by-name/so/sox/package.nix     | 8 +++-----
- 2 files changed, 5 insertions(+), 9 deletions(-)
+ pkgs/by-name/am/amrnb/package.nix | 40 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/am/amrnb/package.nix
 
-diff --git a/pkgs/by-name/mp/mplayer/package.nix b/pkgs/by-name/mp/mplayer/package.nix
-index 03c5481b179e..4af470447144 100644
---- a/pkgs/by-name/mp/mplayer/package.nix
-+++ b/pkgs/by-name/mp/mplayer/package.nix
-@@ -39,8 +39,7 @@
-   bluraySupport ? config.mplayer.bluraySupport or true,
-   libbluray,
-   amrSupport ? config.mplayer.amrSupport or false,
--  amrnb,
--  amrwb,
-+  opencore-amr,
-   cacaSupport ? config.mplayer.cacaSupport or true,
-   libcaca,
-   lameSupport ? config.mplayer.lameSupport or true,
-@@ -167,8 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional cddaSupport cdparanoia
-   ++ lib.optional jackaudioSupport libjack2
-   ++ lib.optionals amrSupport [
--    amrnb
--    amrwb
-+    opencore-amr
-   ]
-   ++ lib.optional x264Support x264
-   ++ lib.optional pulseSupport libpulseaudio
-diff --git a/pkgs/by-name/so/sox/package.nix b/pkgs/by-name/so/sox/package.nix
-index b85d62ad34a2..8bc47d3dafac 100644
---- a/pkgs/by-name/so/sox/package.nix
-+++ b/pkgs/by-name/so/sox/package.nix
-@@ -27,10 +27,9 @@
-   libsndfile,
-   enableWavpack ? true,
-   wavpack,
--  # amrnb and amrwb are unfree, disabled by default
-+  # Early versions where unfree so it was disabled
-   enableAMR ? false,
--  amrnb,
--  amrwb,
-+  opencore-amr,
-   enableLibpulseaudio ?
-     stdenv.hostPlatform.isLinux && lib.meta.availableOn stdenv.hostPlatform libpulseaudio,
-   libpulseaudio,
-@@ -76,8 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optional enableLibsndfile libsndfile
-     ++ lib.optional enableWavpack wavpack
-     ++ lib.optionals enableAMR [
--      amrnb
--      amrwb
-+      opencore-amr
-     ]
-     ++ lib.optional enableLibpulseaudio libpulseaudio;
- 
+diff --git a/pkgs/by-name/am/amrnb/package.nix b/pkgs/by-name/am/amrnb/package.nix
+deleted file mode 100644
+index 0ebd741fdc9a..000000000000
+--- a/pkgs/by-name/am/amrnb/package.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  unzip,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "amrnb";
+-  version = "11.0.0.0";
+-  srcAmr = fetchurl {
+-    url = "https://www.3gpp.org/ftp/Specs/latest/Rel-11/26_series/26104-b00.zip";
+-    sha256 = "1wf8ih0hk7w20vdlnw7jb7w73v15hbxgbvmq4wq7h2ghn0j8ppr3";
+-  };
+-
+-  src = fetchurl {
+-    url = "http://www.penguin.cz/~utx/ftp/amr/amrnb-11.0.0.0.tar.bz2";
+-    sha256 = "1qgiw02n2a6r32pimnd97v2jkvnw449xrqmaxiivjy2jcr5h141q";
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  configureFlags = [
+-    "--cache-file=config.cache"
+-    "--with-downloader=true"
+-  ];
+-
+-  postConfigure = ''
+-    cp $srcAmr 26104-b00.zip
+-  '';
+-
+-  meta = {
+-    homepage = "http://www.penguin.cz/~utx/amr";
+-    description = "AMR Narrow-Band Codec";
+-    # The wrapper code is free, but not the libraries from 3gpp.
+-    # It's a source code reference implementation with patents and licenses on
+-    # some countries, not redistributable.
+-    license = lib.licenses.unfree;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 626440a38a7e..1290cabc4348 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -302,6 +302,7 @@ mapAliases {
+   AMB-plugins = amb-plugins; # Added 2026-02-08
+   amber-theme = throw "'amber-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   amdvlk = throw "'amdvlk' has been removed since it was deprecated by AMD. Its replacement, RADV, is enabled by default."; # Added 2025-09-20
++  amrnb = throw "'amrnb' has been removed as upstream no longer exists"; # Added 2026-11-19
+   ams-lv2 = throw "'ams-lv2' has been removed due to being archived upstream."; # Added 2025-10-26
+   analyze-build = throw "'analyze-build' hase been removed a a stand-alone binary, please use 'clang-tools' instead."; # Added 2026-10-24
+   ananicy = throw "'ananicy' has been removed due to being archived upstream. Use ananicy-cpp instead."; # Added 2026-07-14
