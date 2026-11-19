@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] interlude: 0.7.28.2 -> 0.7.28.9
-Date: Thu, 19 Nov 2026 18:07:44 +0000
-Message-ID: <584776.rc4633012678@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 18:10:32 +0000
+Message-ID: <584776.rc4633043526@nixpkgs.nixlore.dev>
 In-Reply-To: <584776.rc4633003887@nixpkgs.nixlore.dev>
 References: <584776@nixpkgs.nixlore.dev> <584776.rc4633003887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584776#discussion_r4633012678
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584776#discussion_r4633043526
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  strictDeps = true;
 
-It causes build failure.
+Well I was thinking we'd fix those, but not a big deal...
