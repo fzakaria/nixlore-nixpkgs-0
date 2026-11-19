@@ -1,80 +1,47 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wiki-js: security issues < 2.5.315
-Date: Thu, 19 Nov 2026 10:48:30 +0000
-Message-ID: <590341@nixpkgs.nixlore.dev>
+Subject: Kubeshark: MCP `download_file` writes fetched bytes to an unvalidated destination path
+Date: Thu, 19 Nov 2026 10:48:40 +0000
+Message-ID: <590342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590342
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3512)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3513)
 
-## [CVE-2026-120698](https://tracker.security.nixos.org/suggestions/by-id/73362) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120698))
+## [CVE-2026-129235](https://tracker.security.nixos.org/suggestions/by-id/73315) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-129235))
 
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+**5.3 MEDIUM** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:N
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
-
-**Wiki.js: Root Administrator Takeover, TFA Bypass and Lock out.**
-Wiki.js is an open source wiki app built on Node.js. Prior to 2.5.315, an authenticated account with only manage:users can use users.update to change the password of any local account, including the Root administrator and other accounts with manage:system, by omitting the optional groups argument, which is automatically allowed and bypasses destination-group authorization without checking the target's current privileges. The attacker can use users.disableTFA to clear the same target's tfaIsActive state and TFA secret without a target-privilege check, then authenticate with the replacement password. Supplying groups: [] to users.update can remove every group relationship from a selected administrator and leave the installation without a legitimate account holding manage:system. Additional administrators with IDs greater than 2 can also be deactivated or deleted. This issue is fixed in version 2.5.315.
-
-### References
-
-- [https://github.com/requarks/wiki/security/advisories/GHSA-45cp-v5ph-2jhm](https://github.com/requarks/wiki/security/advisories/GHSA-45cp-v5ph-2jhm) (`x_refsource_CONFIRM`, `exploit`)
-- [https://github.com/requarks/wiki/commit/2df962c86dfb265c2e2da4c04f935ad9f24fdffb](https://github.com/requarks/wiki/commit/2df962c86dfb265c2e2da4c04f935ad9f24fdffb) (`x_refsource_MISC`)
-- [https://github.com/requarks/wiki/releases/tag/v2.5.315](https://github.com/requarks/wiki/releases/tag/v2.5.315) (`x_refsource_MISC`)
-
-### Additional comment
-```
-Needs something for stable
-```
-## [CVE-2026-120697](https://tracker.security.nixos.org/suggestions/by-id/73304) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120697))
-
-**8.7 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Integrity (I): Low (L)
 - Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Required (R)
 - Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
 - Modified Availability (MA): None (N)
 
-**Wiki.js: Stored XSS via Vue Slot Directives in Page Content**
-Wiki.js is an open source wiki app built on Node.js. Prior to 2.5.315, an authenticated user with write:pages can store JavaScript expressions in the v-slot:tabs or v-slot:content attributes of page HTML because server/modules/rendering/html-security/renderer.js adds those executable Vue directives to DOMPurify's allowlist. The sanitized output is inserted as rendered page HTML and later compiled by the Vue 2 runtime compiler, so the expressions execute in the Wiki.js origin when another user views the page even when the author lacks write:scripts and administrative permissions. The script runs with the viewer's browser session and can read same-origin data, modify displayed content, present phishing content, or perform actions available to that viewer, including privileged GraphQL operations when a privileged user opens the page. This issue is fixed in version 2.5.315.
+**Kubeshark: MCP `download_file` writes fetched bytes to an unvalidated destination path**
+Kubeshark is an eBPF-powered network observability tool for Kubernetes. From 53.1.0 until 53.4.0, the download_file tool in cmd/mcpRunner.go accepts caller-controlled path and dest values, fetches a selected Kubeshark Hub API response, and writes the returned bytes through os.Create(dest) in callDownloadFile without confining the destination. An attacker who influences arguments through an AI agent driving kubeshark mcp can write Hub-supplied bytes to any path writable by the local MCP user and can read captured network traffic from default auth-disabled Hub deployments. The tool is registered without --allow-destructive; reliable code execution is not demonstrated because the bytes are constrained to Hub API responses. Hub-side default authentication remains outside this remediation, so captured traffic can remain readable in default auth-disabled Hub deployments after the local destination-write fix. The destination-write issue is fixed in version 53.4.0.
 
 ### References
 
-- [https://github.com/requarks/wiki/security/advisories/GHSA-98c8-px3r-68c6](https://github.com/requarks/wiki/security/advisories/GHSA-98c8-px3r-68c6) (`x_refsource_CONFIRM`)
-- [https://github.com/requarks/wiki/commit/1161ddc6e6f4388a15d90278d55b099248ce6e79](https://github.com/requarks/wiki/commit/1161ddc6e6f4388a15d90278d55b099248ce6e79) (`x_refsource_MISC`)
-- [https://github.com/requarks/wiki/releases/tag/v2.5.315](https://github.com/requarks/wiki/releases/tag/v2.5.315) (`x_refsource_MISC`)
+- [https://github.com/kubeshark/kubeshark/security/advisories/GHSA-gj7r-p794-hhq5](https://github.com/kubeshark/kubeshark/security/advisories/GHSA-gj7r-p794-hhq5) (`x_refsource_CONFIRM`)
+- [https://github.com/kubeshark/kubeshark/pull/1957](https://github.com/kubeshark/kubeshark/pull/1957) (`x_refsource_MISC`)
+- [https://github.com/kubeshark/kubeshark/commit/a76a1920dc7587be700a17f1592f58a9512ad214](https://github.com/kubeshark/kubeshark/commit/a76a1920dc7587be700a17f1592f58a9512ad214) (`x_refsource_MISC`)
+- [https://github.com/kubeshark/kubeshark/releases/tag/v53.4.0](https://github.com/kubeshark/kubeshark/releases/tag/v53.4.0) (`x_refsource_MISC`)
 
 ### Additional comment
 ```
@@ -82,13 +49,13 @@ Needs something for stable
 ```
 ## Affected packages
 
-- `wiki-js` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wiki-js+in%3Atitle))
-  - 2.5.317@master
-  - 2.5.312@release-26.05
+- `kubeshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kubeshark+in%3Atitle))
+  - 53.6.0@master
+  - 53.2.3@release-26.05
 
 ## Affected package maintainers
 
-@minosimo
+@qjoly, @MiniHarinn
 
 # Next steps
 
@@ -96,4 +63,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590341
+GitHub: https://github.com/NixOS/nixpkgs/issues/590342
