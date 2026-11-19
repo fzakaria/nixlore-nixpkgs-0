@@ -1,15 +1,15 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pelican-panel: 1.0.0-rc.3 -> 1.0.0-rc.4 & nixos/pelican: disable update feature
-Date: Thu, 19 Nov 2026 22:41:29 +0000
-Message-ID: <590581.r5984574155@nixpkgs.nixlore.dev>
-In-Reply-To: <590581@nixpkgs.nixlore.dev>
-References: <590581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] temurin-bin-17: update for CVE-2026-114938
+Date: Thu, 19 Nov 2026 22:46:16 +0000
+Message-ID: <590606.merged.1795128376@nixpkgs.nixlore.dev>
+In-Reply-To: <590606@nixpkgs.nixlore.dev>
+References: <590606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590581#pullrequestreview-5984574155
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590606
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-26.05 as 53f28077b41a92ff94b2baaaf2f5c1a5a4602fbc.
