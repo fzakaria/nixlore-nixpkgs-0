@@ -1,48 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maddy: 0.9.7 -> 0.9.8
-Date: Thu, 19 Nov 2026 22:46:32 +0000
-Message-ID: <590623.c7024349904@nixpkgs.nixlore.dev>
-In-Reply-To: <590623@nixpkgs.nixlore.dev>
-References: <590623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_36: init
+Date: Thu, 19 Nov 2026 22:48:25 +0000
+Message-ID: <590643.rc4636150856@nixpkgs.nixlore.dev>
+In-Reply-To: <590643.patch.c5bfe184ee63@nixpkgs.nixlore.dev>
+References: <590643@nixpkgs.nixlore.dev> <590643.patch.c5bfe184ee63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590623#issuecomment-7024349904
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590643#discussion_r4636150856
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -205,17 +205,33 @@ lib.makeExtensible (
+> [...]
+> -            hash = "sha256-nWOxmBRHfjNO71DTno+Jky5V5pMBQT9TIgyjcp1rBaw=";
+> +            rev = "4e458b037a4070d86ab7233a005f5a8824d5cc79";
+> +            hash = "sha256-00Ct3RDRl3oRQFoxrOeGKz6x/7mXXWH8kzREp/VV+5c=";
+>            };
+>          in
+>          (nixDependencies.callPackage ./modular/packages.nix {
+> -          version = "2.36pre20261112_${lib.substring 0 8 src.rev}";
+> +          version = "2.36pre20261119_${lib.substring 0 8 src.rev}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
-
-Command: `nixpkgs-review pr 590623`
-Commit: [`04d8c89407eb106fad00dc0115d0abd8b5e5dcfd`](https://github.com/NixOS/nixpkgs/commit/04d8c89407eb106fad00dc0115d0abd8b5e5dcfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04d8c89407eb106fad00dc0115d0abd8b5e5dcfd..pull/590623/head))
-Merge: [`032484784759a41cd4368cd098ad3603576d71c1`](https://github.com/NixOS/nixpkgs/commit/032484784759a41cd4368cd098ad3603576d71c1)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/44629791922/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- maddy
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- maddy
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- maddy
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- maddy
+2.37 bump is now merged. Maybe we can pick that up to avoid version confusion?
