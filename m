@@ -1,36 +1,57 @@
-From: "Clara Engler" <cve@cve.cx>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] akkoma: bump elixir/erlang version
-Date: Thu, 19 Nov 2026 10:10:48 +0000
-Message-ID: <590317.patch.00e1c85d458b@nixpkgs.nixlore.dev>
-In-Reply-To: <590317@nixpkgs.nixlore.dev>
-References: <590317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: order after nss-user-lookup.target
+Date: Thu, 19 Nov 2026 10:11:46 +0000
+Message-ID: <590318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590317/commits/00e1c85d458bb172dab6afb978fbc42816d6eeb2
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590318
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit bumps the Elixir and Erlang versions of the Akkoma package,
-which are still using versions from 2024.
----
- pkgs/by-name/ak/akkoma/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After a switch that restarted both nscd and nix-daemon, a Forgejo runner (a `DynamicUser=` service listed in `allowed-users`) was refused by nix-daemon until the daemon was restarted again:
+```
+nix-daemon: error: while processing connection: user '64017' is not allowed to connect to the Nix daemon
+```
+During a switch, nscd is stopped early and started again after nix-daemon is restarted. If the daemon looks up a user in that gap, glibc stops asking nscd for the next 100 lookups (`nss/getXXbyYY_r.c`). That state is kept in the daemon's main process, so the dynamic user's UID doesn't resolve, `allowed-users` doesn't match it, and the user stays refused even after nscd is back.
 
-diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
-index d446b0d8ea09..823ec7f4d8a2 100644
---- a/pkgs/by-name/ak/akkoma/package.nix
-+++ b/pkgs/by-name/ak/akkoma/package.nix
-@@ -9,9 +9,9 @@
- }:
- 
- let
--  beamPackages = beam_minimal.packages.erlang_27.overrideScope (
-+  beamPackages = beam_minimal.packages.erlang_29.overrideScope (
-     final: prev: {
--      elixir = final.elixir_1_17;
-+      elixir = final.elixir_1_20;
-       rebar3 = final.rebar3WithPlugins {
-         plugins = with final; [ pc ];
-       };
+This fixes that ordering by ensuring that `nscd` is always up before `nix-daemon`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590318
+base-commit: 4bf5c778801892efa5972fac22834fbf2e78e70a
