@@ -1,46 +1,57 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/37] php.extensions.msgpack: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:38 +0000
-Message-ID: <590531.patch.04e98d4ea7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/37] php.extensions.openswoole: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:39 +0000
+Message-ID: <590531.patch.153278ccc430@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/04e98d4ea7cd360a2f9dea3b546cfc6862dd78b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/153278ccc430dc4be810b634f0de033179dcf998
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/msgpack/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/php-packages/openswoole/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/php-packages/msgpack/default.nix b/pkgs/development/php-packages/msgpack/default.nix
-index 8c1f5e3a48aa..7831b0028801 100644
---- a/pkgs/development/php-packages/msgpack/default.nix
-+++ b/pkgs/development/php-packages/msgpack/default.nix
-@@ -4,19 +4,19 @@
+diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
+index 906c78269759..be0cafc2f480 100644
+--- a/pkgs/development/php-packages/openswoole/default.nix
++++ b/pkgs/development/php-packages/openswoole/default.nix
+@@ -8,24 +8,21 @@
    php,
  }:
  
--buildPecl rec {
--  version = "3.0.1";
+-let
+-  version = "26.11.0";
+-in
+-buildPecl {
+-  inherit version;
 +buildPecl (finalAttrs: {
-   pname = "msgpack";
-+  version = "3.0.1";
+   pname = "openswoole";
++  version = "26.11.0";
  
-   sha256 = "sha256-4wvjVat5qupFaGkvvWBz/Xx/UOqNPPEu3OQPwMkh2Gg=";
+   src = fetchFromGitHub {
+     owner = "openswoole";
+     repo = "swoole-src";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-EGCAqlgFRVGBYNXxwK9qPFC4OcgUX/9hYSNyAX2CjLM=";
+   };
+ 
+   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
  
    meta = {
-     broken = lib.versionAtLeast php.version "8.6";
--    changelog = "https://pecl.php.net/package-info.php?package=msgpack&version=${version}";
-+    changelog = "https://pecl.php.net/package-info.php?package=msgpack&version=${finalAttrs.version}";
-     description = "PHP extension for interfacing with MessagePack";
-     homepage = "https://github.com/msgpack/msgpack-php";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.ostrolucky ];
+-    changelog = "https://github.com/openswoole/swoole-src/releases/tag/v${version}";
++    changelog = "https://github.com/openswoole/swoole-src/releases/tag/v${finalAttrs.version}";
+     description = "Coroutine-based concurrency library and high performance programmatic server for PHP";
+     homepage = "https://www.openswoole.com/";
+     license = lib.licenses.asl20;
+@@ -37,4 +34,4 @@ buildPecl {
      teams = [ lib.teams.php ];
+     broken = lib.versionOlder php.version "8.3";
    };
 -}
 +})
