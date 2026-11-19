@@ -1,10 +1,12 @@
-From: "bernelius" <bernelius@users.noreply.github.com>
+From: "bernelius" <bob@bernelius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] decent-sampler: 1.42.1 -> 1.43.2
-Date: Thu, 19 Nov 2026 09:56:54 +0000
-Message-ID: <590313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] decent-sampler: 1.42.1 -> 1.43.2
+Date: Thu, 19 Nov 2026 09:56:55 +0000
+Message-ID: <590313.patch.2b6cb075327f@nixpkgs.nixlore.dev>
+In-Reply-To: <590313@nixpkgs.nixlore.dev>
+References: <590313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590313/commits/2b6cb075327f92f67b1585f62998116755f7d871
 X-GitHub-Login: bernelius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 changelog at
 https://store.decentsamples.com/downloads/decent-sampler/versions
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590313
-base-commit: 1370bb357dec5432203efbd7683306628eb34fdb
+ pkgs/by-name/de/decent-sampler/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+index 37ddb6955260..fbffb4cb63e5 100644
+--- a/pkgs/by-name/de/decent-sampler/package.nix
++++ b/pkgs/by-name/de/decent-sampler/package.nix
+@@ -17,7 +17,7 @@
+ 
+ let
+   pname = "decent-sampler";
+-  version = "1.42.1";
++  version = "1.43.2";
+ 
+   icon = fetchurl {
+     url = "https://www.decentsamples.com/wp-content/uploads/2018/09/cropped-Favicon_512x512.png";
+@@ -30,7 +30,7 @@ let
+     src = fetchzip {
+       # Download page: https://store.decentsamples.com/downloads/decent-sampler/versions
+       url = "https://cdn.decentsamples.com/production/builds/ds/${version}/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz";
+-      hash = "sha256-60PYyE6eizfprCQfFWjiC7hh8Q8e03McNSvjwvC74ig=";
++      hash = "sha256-XS+8jygluwc8Z6qR9Qkipges+chb+77TouG7+HA6v/I=";
+     };
+ 
+     nativeBuildInputs = [
