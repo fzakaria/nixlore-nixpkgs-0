@@ -1,17 +1,15 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rolldown: 1.2.16 -> 1.3.2
-Date: Wed, 18 Nov 2026 23:54:21 +0000
-Message-ID: <589444.r5967126610@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 04:08:21 +0000
+Message-ID: <589444.merged.1795061301@nixpkgs.nixlore.dev>
 In-Reply-To: <589444@nixpkgs.nixlore.dev>
 References: <589444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589444#pullrequestreview-5967126610
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589444
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chrisportela <chrisportela@users.noreply.github.com>
+Merged into master as 19af3f012a979845e3a3d0c5b50ebf8536271b74.
