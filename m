@@ -1,110 +1,63 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylance: 14.0.2 -> 14.0.3; python3Packages.lancedb: 0.40.0 -> 0.41.0
-Date: Thu, 19 Nov 2026 00:01:45 +0000
-Message-ID: <589903.c6995306450@nixpkgs.nixlore.dev>
-In-Reply-To: <589903@nixpkgs.nixlore.dev>
-References: <589903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2026.2.3.3 -> 2026.3.1.1
+Date: Thu, 19 Nov 2026 00:26:59 +0000
+Message-ID: <589895.c6995772084@nixpkgs.nixlore.dev>
+In-Reply-To: <589895@nixpkgs.nixlore.dev>
+References: <589895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589903#issuecomment-6995306450
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589895#issuecomment-6995772084
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589903`
-Commit: `e12672019032eef0798e42c508f4e4f1b1e3334d`
+Command: `nixpkgs-review pr 589895`
+Commit: [`e8c5ec077cf67e5447054f6ed26f998f787876ec`](https://github.com/NixOS/nixpkgs/commit/e8c5ec077cf67e5447054f6ed26f998f787876ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8c5ec077cf67e5447054f6ed26f998f787876ec..pull/589895/head))
+Merge: [`938f450017e44ed9f1acab67aaa98590cc1cae30`](https://github.com/NixOS/nixpkgs/commit/938f450017e44ed9f1acab67aaa98590cc1cae30)
 
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44424745809/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/njawnm5k4axyw1yp69z7q2laglqhlml0-android-studio-dev-2026.3.1.1 \
+  /nix/store/gcsfv242d3y6mldj9rlnlzr8vyj5qy7p-android-studio-canary-2026.3.1.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ymfp34vil8jvakb2xpmax1zk9p3xk77n-android-studio-dev-2026.3.1.1 \
+  /nix/store/g2d90w11kwla0ypx0sz41bmv6m8vpd4g-android-studio-canary-2026.3.1.1
+```
 ---
 ### `x86_64-linux`
 
-  ❌ 3 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- crewai
-- python314Packages.crewai
-- python313Packages.crewai
-
-  ✅ 4 packages built:
-
-- python314Packages.lancedb
-- python314Packages.pylance
-- python313Packages.pylance
-- python313Packages.lancedb
+- androidStudioPackages.canary
+- androidStudioPackages.dev
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin` (sandbox = true)
 
-  ❌ 3 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- crewai
-- python314Packages.crewai
-- python313Packages.crewai
-
-  ✅ 4 packages built:
-
-- python314Packages.pylance
-- python314Packages.lancedb
-- python313Packages.pylance
-- python313Packages.lancedb
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.pylance
-- python314Packages.lancedb
-- python313Packages.pylance
-- python313Packages.lancedb
-
----
-
-crewai
-<pre>no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built crewai-1.15.18-py3-none-any.whl
-Finished creating a wheel...
-/build/source/lib/crewai/dist /build/source/lib/crewai
-Unpacking to: unpacked/crewai-1.15.18...OK
-Repacking wheel as ./crewai-1.15.18-py3-none-any.whl...OK
-/build/source/lib/crewai
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for crewai-1.15.18-py3-none-any.whl
-  - aiosqlite~=0.21.0 not satisfied by version 0.22.1</pre>
-
----
-
-crewai
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built crewai-1.15.18-py3-none-any.whl
-Finished creating a wheel...
-/build/source/lib/crewai/dist /build/source/lib/crewai
-Unpacking to: unpacked/crewai-1.15.18...OK
-Repacking wheel as ./crewai-1.15.18-py3-none-any.whl...OK
-/build/source/lib/crewai
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for crewai-1.15.18-py3-none-any.whl
-  - aiosqlite~=0.21.0 not satisfied by version 0.22.1</pre>
+- androidStudioPackages.canary
+- androidStudioPackages.dev
