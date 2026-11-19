@@ -1,55 +1,82 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trigger: 0.6.6.1 -> 0.6.7
-Date: Thu, 19 Nov 2026 15:41:01 +0000
-Message-ID: <590504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trigger: 0.6.6.1 -> 0.6.7
+Date: Thu, 19 Nov 2026 15:41:02 +0000
+Message-ID: <590504.patch.90cac700dff1@nixpkgs.nixlore.dev>
+In-Reply-To: <590504@nixpkgs.nixlore.dev>
+References: <590504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590504/commits/90cac700dff117fcf9b464fecb7881f22f5144b5
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/trigger/2026-11-08.log
-
-Changelog: https://sourceforge.net/p/trigger-rally/code/HEAD/tree/doc/README.txt
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590504
-base-commit: b6106a4b1f78ca26b93865a97afcf63885507b9a
+ pkgs/by-name/tr/trigger/package.nix | 27 ++++++---------------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trigger/package.nix b/pkgs/by-name/tr/trigger/package.nix
+index 25d93bfef1fb..e774da42517a 100644
+--- a/pkgs/by-name/tr/trigger/package.nix
++++ b/pkgs/by-name/tr/trigger/package.nix
+@@ -13,21 +13,17 @@
+   libGL,
+   glew,
+   tinyxml-2,
+-  copyDesktopItems,
+-  makeDesktopItem,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "trigger-rally";
+-  version = "0.6.6.1";
++  version = "0.6.7";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/trigger-rally/trigger-rally-${finalAttrs.version}.tar.gz";
+-    sha256 = "016bc2hczqscfmngacim870hjcsmwl8r3aq8x03vpf22s49nw23z";
++    hash = "sha256-ZAaR+jzhKX8oyYP4dRTcbzAsKJZqxgo72l+CWVxr3+c=";
+   };
+ 
+-  nativeBuildInputs = [ copyDesktopItems ];
+-
+   buildInputs = [
+     SDL2
+     freealut
+@@ -52,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [
+     "prefix=${placeholder "out"}"
++    # Hardcoded to /usr/share/… upstream
++    "LOC_DESKTOPFILE=${placeholder "out"}/share/applications"
++    "LOC_APPDATAFILE=${placeholder "out"}/share/metainfo"
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -64,23 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
+     EOF
+     chmod +x $out/bin/trigger-rally
+ 
+-    install -Dm644 $out/share/games/trigger-rally/icon/trigger-rally-icons.svg $out/share/icons/hicolor/scalable/trigger.svg
++    install -Dm644 $out/share/games/trigger-rally/icon/trigger-rally-icons.svg $out/share/icons/hicolor/scalable/apps/trigger-rally.svg
+   '';
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "Trigger";
+-      exec = "trigger-rally";
+-      icon = "trigger";
+-      desktopName = "Trigger";
+-      comment = "Fast-paced 3D single-player rally racing game";
+-      categories = [
+-        "Game"
+-        "ActionGame"
+-      ];
+-    })
+-  ];
+-
+   meta = {
+     description = "Fast-paced single-player racing game";
+     mainProgram = "trigger-rally";
