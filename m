@@ -1,53 +1,60 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caprine-bin: use finalAttrs
-Date: Thu, 19 Nov 2026 21:54:38 +0000
-Message-ID: <590621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caprine-bin: use finalAttrs
+Date: Thu, 19 Nov 2026 21:54:39 +0000
+Message-ID: <590621.patch.b8fc152da41b@nixpkgs.nixlore.dev>
+In-Reply-To: <590621@nixpkgs.nixlore.dev>
+References: <590621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590621/commits/b8fc152da41b069f35e5235c37035347565cb072
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools
-
-Part of https://github.com/NixOS/nixpkgs/issues/578068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590621
-base-commit: f702dccadbe7e848a578b14ed75e9b230aec4123
+ .../ca/caprine-bin/build-from-appimage.nix       | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/ca/caprine-bin/build-from-appimage.nix b/pkgs/by-name/ca/caprine-bin/build-from-appimage.nix
+index a3e617153b4e..30e020380fd9 100644
+--- a/pkgs/by-name/ca/caprine-bin/build-from-appimage.nix
++++ b/pkgs/by-name/ca/caprine-bin/build-from-appimage.nix
+@@ -8,19 +8,17 @@
+   metaCommon ? { },
+ }:
+ 
+-let
++appimageTools.wrapType2 (finalAttrs: {
++  inherit pname version;
++
+   src = fetchurl {
+     url = "https://github.com/sindresorhus/caprine/releases/download/v${version}/Caprine-${version}.AppImage";
+     name = "Caprine-${version}.AppImage";
+     inherit sha256;
+   };
+-  extracted = appimageTools.extract { inherit pname version src; };
+-in
+-(appimageTools.wrapType2 {
+-  inherit pname version src;
+ 
+   passthru = {
+-    inherit pname version src;
++    inherit (finalAttrs) src;
+   };
+ 
+   profile = ''
+@@ -29,10 +27,10 @@ in
+ 
+   extraInstallCommands = ''
+     mkdir -p $out/share
+-    "${lndir}/bin/lndir" -silent "${extracted}/usr/share" "$out/share"
+-    ln -s ${extracted}/caprine.png $out/share/icons/caprine.png
++    "${lndir}/bin/lndir" -silent "${finalAttrs.contents}/usr/share" "$out/share"
++    ln -s ${finalAttrs.contents}/caprine.png $out/share/icons/caprine.png
+     mkdir $out/share/applications
+-    cp ${extracted}/caprine.desktop $out/share/applications/
++    cp ${finalAttrs.contents}/caprine.desktop $out/share/applications/
+     substituteInPlace $out/share/applications/caprine.desktop \
+         --replace AppRun caprine
+   '';
