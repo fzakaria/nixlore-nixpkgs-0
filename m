@@ -1,57 +1,61 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/37] php.extensions.couchbase: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:24 +0000
-Message-ID: <590531.patch.546c34463ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/37] php.extensions.datadog_trace: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:25 +0000
+Message-ID: <590531.patch.0e0d15236ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/546c34463ddd8c8dc60542d74f3f6c287fc8a918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/0e0d15236ee3d42204e0ec6c369ff108cd9c2049
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/couchbase/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../development/php-packages/datadog_trace/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/php-packages/couchbase/default.nix b/pkgs/development/php-packages/couchbase/default.nix
-index 98aecc75128a..f86eaa585d72 100644
---- a/pkgs/development/php-packages/couchbase/default.nix
-+++ b/pkgs/development/php-packages/couchbase/default.nix
-@@ -7,17 +7,15 @@
-   replaceVars,
-   php,
+diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
+index d6c5adf8eeaa..8c3185b36933 100644
+--- a/pkgs/development/php-packages/datadog_trace/default.nix
++++ b/pkgs/development/php-packages/datadog_trace/default.nix
+@@ -17,20 +17,20 @@
+   zstd,
  }:
--let
-+
+ 
+-buildPecl rec {
 +buildPecl (finalAttrs: {
-   pname = "couchbase";
-   version = "3.2.2";
--in
--buildPecl {
--  inherit pname version;
+   pname = "ddtrace";
+   version = "1.27.2";
  
    src = fetchFromGitHub {
-     owner = "couchbase";
-     repo = "php-couchbase";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-JpzLR4NcyShl2VTivj+15iAsTTsZmdMIdZYc3dLCbIA=";
+     owner = "DataDog";
+     repo = "dd-trace-php";
+-    tag = version;
++    tag = finalAttrs.version;
+     fetchSubmodules = true;
+     hash = "sha256-g3aqntLmvO6H1UH81zKsFV+a8TT0rcXZjRCm5aAQ4WM=";
    };
  
-@@ -35,11 +33,11 @@ buildPecl {
-   ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
++    inherit (finalAttrs) src;
+     hash = "sha256-hOICGQJshjW90c9Vv5kVDocD7Itlqk4dQcJGTCGOuW0=";
+   };
+ 
+@@ -70,7 +70,7 @@ buildPecl rec {
  
    meta = {
--    changelog = "https://github.com/couchbase/php-couchbase/releases/tag/v${version}";
-+    changelog = "https://github.com/couchbase/php-couchbase/releases/tag/v${finalAttrs.version}";
-     description = "Couchbase Server PHP extension";
-     license = lib.licenses.asl20;
-     homepage = "https://docs.couchbase.com/php-sdk/current/project-docs/sdk-release-notes.html";
+     broken = lib.versionAtLeast php.version "8.6";
+-    changelog = "https://github.com/DataDog/dd-trace-php/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/DataDog/dd-trace-php/blob/${finalAttrs.version}/CHANGELOG.md";
+     description = "Datadog Tracing PHP Client";
+     homepage = "https://github.com/DataDog/dd-trace-php";
+     license = with lib.licenses; [
+@@ -79,4 +79,4 @@ buildPecl rec {
+     ];
      teams = [ lib.teams.php ];
-     broken = lib.versionAtLeast php.version "8.3";
    };
 -}
 +})
