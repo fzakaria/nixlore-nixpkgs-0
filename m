@@ -1,49 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.temporalio: 1.36.0 -> 1.36.1
-Date: Thu, 19 Nov 2026 21:56:27 +0000
-Message-ID: <590624.patch.d646049d3732@nixpkgs.nixlore.dev>
-In-Reply-To: <590624@nixpkgs.nixlore.dev>
-References: <590624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goxel: fix build with gcc16
+Date: Thu, 19 Nov 2026 22:03:32 +0000
+Message-ID: <590625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590624/commits/d646049d3732f52a5bfc0ef777cf0085b3e72376
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590625
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/temporalio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-index 5c4b5b1de64b..5fc45a68f562 100644
---- a/pkgs/development/python-modules/temporalio/default.nix
-+++ b/pkgs/development/python-modules/temporalio/default.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "temporalio";
--  version = "1.36.0";
-+  version = "1.36.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     repo = "sdk-python";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-V66eqH5rERC9EdzAMrJEDlzecky/0BMN52O1VBpAiOo=";
-+    hash = "sha256-Ri8wvWkfhTJcaYWTb6+1IWOLbsVbW8USaWOXVLN/QGk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-LxKaviW+MKikllJSyz9YZy63ODSvdXI3gBEPgK42bDc=";
-+    hash = "sha256-Xe0mIsgHExd+jBiC6Pr9ld7NgZPSs5+eGdUkNfQdL2g=";
-   };
- 
-   cargoRoot = "temporalio/bridge";
+Fix build https://hydra.nixos.org/build/352588058
+
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590625
+base-commit: a2d0c46693cf0a88a2811dfa0cbc8d5f6084f912
