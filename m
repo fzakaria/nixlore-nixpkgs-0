@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shader-slang: 2026.21 -> 2026.23.1
-Date: Wed, 18 Nov 2026 20:07:54 +0000
-Message-ID: <590056.patch.a73f2eeb6b95@nixpkgs.nixlore.dev>
-In-Reply-To: <590056@nixpkgs.nixlore.dev>
-References: <590056@nixpkgs.nixlore.dev>
+Subject: Re: discord: fails to launch when `withOpenASAR = true;` on aarch64-darwin
+Date: Thu, 19 Nov 2026 16:04:21 +0000
+Message-ID: <576232.c7014583729@nixpkgs.nixlore.dev>
+In-Reply-To: <576232@nixpkgs.nixlore.dev>
+References: <576232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590056/commits/a73f2eeb6b95ed8eb7374f226d6c497de204dbd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576232#issuecomment-7014583729
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a73f2eeb6b95ed8eb7374f226d6c497de204dbd4 is not available, so this message has no patch.]
+Seems to work fine for me testing today, are you still having issues?
