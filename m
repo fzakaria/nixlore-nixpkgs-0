@@ -1,60 +1,59 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/37] php.extensions.opentelemetry: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:40 +0000
-Message-ID: <590531.patch.cf51397755c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/37] php.extensions.pcov: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:41 +0000
+Message-ID: <590531.patch.9b00569365b6@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/cf51397755c7079b0a7e93126b6d672c0b79525c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/9b00569365b6792f6416d2712a2965d9786e1d60
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/opentelemetry/default.nix        | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/development/php-packages/pcov/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/php-packages/opentelemetry/default.nix b/pkgs/development/php-packages/opentelemetry/default.nix
-index 033a02f5ad48..db6f878d7004 100644
---- a/pkgs/development/php-packages/opentelemetry/default.nix
-+++ b/pkgs/development/php-packages/opentelemetry/default.nix
-@@ -4,31 +4,28 @@
+diff --git a/pkgs/development/php-packages/pcov/default.nix b/pkgs/development/php-packages/pcov/default.nix
+index 56e882633805..7b1e7e0d50e6 100644
+--- a/pkgs/development/php-packages/pcov/default.nix
++++ b/pkgs/development/php-packages/pcov/default.nix
+@@ -4,20 +4,16 @@
+   php,
+   pcre2,
    fetchFromGitHub,
+-  fetchpatch,
  }:
  
 -let
--  version = "1.4.2";
+-  version = "1.0.12";
 -in
--buildPecl rec {
+-buildPecl {
 -  inherit version;
 +buildPecl (finalAttrs: {
-   pname = "opentelemetry";
-+  version = "1.4.2";
+   pname = "pcov";
++  version = "1.0.12";
  
    src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-php-instrumentation";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-5ixWposR7ES2UN4fapCTizQgqHzcbdCHTgXjFAzlxyM=";
+     owner = "krakjoe";
+     repo = "pcov";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-yz+c1FrjGJAUgnu+azvebqoAN3I/GXLeAlKobNdDiHI=";
    };
  
--  sourceRoot = "${src.name}/ext";
-+  sourceRoot = "${finalAttrs.src.name}/ext";
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-parentheses-equality";
- 
-   doCheck = true;
+@@ -25,10 +21,10 @@ buildPecl {
  
    meta = {
--    changelog = "https://github.com/open-telemetry/opentelemetry-php-instrumentation/releases/tag/${version}";
-+    changelog = "https://github.com/open-telemetry/opentelemetry-php-instrumentation/releases/tag/${finalAttrs.version}";
-     description = "OpenTelemetry PHP auto-instrumentation extension";
-     homepage = "https://opentelemetry.io/";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
+     broken = lib.versionAtLeast php.version "8.6";
+-    changelog = "https://github.com/krakjoe/pcov/releases/tag/v${version}";
++    changelog = "https://github.com/krakjoe/pcov/releases/tag/v${finalAttrs.version}";
+     description = "Self contained php-code-coverage compatible driver for PHP";
+     license = lib.licenses.php301;
+     homepage = "https://github.com/krakjoe/pcov";
+     teams = [ lib.teams.php ];
    };
 -}
 +})
