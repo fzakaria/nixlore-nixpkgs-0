@@ -1,22 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libipt: 2.2 -> 2.2.1
-Date: Thu, 19 Nov 2026 21:11:43 +0000
-Message-ID: <587079.r5983474218@nixpkgs.nixlore.dev>
-In-Reply-To: <587079@nixpkgs.nixlore.dev>
-References: <587079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordcraft: 0.18.0 -> 0.18.1
+Date: Thu, 19 Nov 2026 21:23:29 +0000
+Message-ID: <587102.c7022603073@nixpkgs.nixlore.dev>
+In-Reply-To: <587102@nixpkgs.nixlore.dev>
+References: <587102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587079#pullrequestreview-5983474218
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587102#issuecomment-7022603073
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-changelog: https://github.com/intel/libipt/releases/tag/v2.2.1
-diff: https://github.com/intel/libipt/compare/v2.2...v2.2.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Skimmed the diff, changes LGTM.
+Command: `nixpkgs-review pr 587102`
+Commit: `1caf4466ccba7191ac39036aa83bfa027c033015`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wordcraft
