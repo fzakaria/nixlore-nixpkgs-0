@@ -1,42 +1,46 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] nix-fast-build: 2.0.4 -> 2.1.0
-Date: Thu, 19 Nov 2026 16:31:58 +0000
-Message-ID: <590515.patch.7a01846e0184@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] niks3: 1.17.1 -> 1.18.0
+Date: Thu, 19 Nov 2026 16:31:59 +0000
+Message-ID: <590515.patch.056c03099984@nixpkgs.nixlore.dev>
 In-Reply-To: <590515@nixpkgs.nixlore.dev>
 References: <590515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590515/commits/7a01846e0184d3db1162103ab14ca2c44ab7f5ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590515/commits/056c0309998432f2bb30eece678e8771467898e4
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nix-fast-build/compare/2.0.4...2.1.0
+Diff: https://github.com/Mic92/niks3/compare/v1.17.1...v1.18.0
 
-Changelog: https://github.com/Mic92/nix-fast-build/releases/tag/2.1.0
+Changelog: https://github.com/Mic92/niks3/releases/tag/v1.18.0
 ---
- pkgs/by-name/ni/nix-fast-build/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/niks3/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
-index ba1d0630e541..60050a291ea8 100644
---- a/pkgs/by-name/ni/nix-fast-build/package.nix
-+++ b/pkgs/by-name/ni/nix-fast-build/package.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/ni/niks3/package.nix b/pkgs/by-name/ni/niks3/package.nix
+index 9fcbec0fe850..58b97f467a23 100644
+--- a/pkgs/by-name/ni/niks3/package.nix
++++ b/pkgs/by-name/ni/niks3/package.nix
+@@ -9,17 +9,17 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nix-fast-build";
--  version = "2.0.4";
-+  version = "2.1.0";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "niks3";
+-  version = "1.17.1";
++  version = "1.18.0";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "Mic92";
-     repo = "nix-fast-build";
-     tag = finalAttrs.version;
--    hash = "sha256-sc/NZIHkRhgyAzK8Xn6G++vGrl/Uf7QHh+J5fnZ/o4s=";
-+    hash = "sha256-W356WzCAIrkCq8nQeZHpg541uA3drlotn0KarZTgXOc=";
+     repo = "niks3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yChquUsnIzRAsFg8fti4jw/4WxUc4xTJfs0BrZfcTHE=";
++    hash = "sha256-QVyM2INwcmj9pEenKVBFGs19n34hKzfw+A6QeFaHPNk=";
    };
  
-   build-system = [ python3Packages.setuptools ];
+-  vendorHash = "sha256-DnEu6ixAqZOPNoDy3gs4XdyXhuf4l8QUx4xlqN7Lj0c=";
++  vendorHash = "sha256-rwmSuiEkrLe7N81FdVQkq70tZWlR9bETdT8s5Qw9Mhc=";
+ 
+   subPackages = [
+     "cmd/niks3"
