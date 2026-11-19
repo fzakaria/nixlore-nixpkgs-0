@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 1.0.168 -> 1.0.171
-Date: Thu, 19 Nov 2026 00:00:39 +0000
-Message-ID: <589397.c6995285694@nixpkgs.nixlore.dev>
-In-Reply-To: <589397@nixpkgs.nixlore.dev>
-References: <589397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asmjit: 0-unstable-2026-03-26 -> 0-unstable-2026-11-04
+Date: Thu, 19 Nov 2026 02:20:21 +0000
+Message-ID: <589410.c6997694759@nixpkgs.nixlore.dev>
+In-Reply-To: <589410@nixpkgs.nixlore.dev>
+References: <589410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589397#issuecomment-6995285694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589410#issuecomment-6997694759
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589397`
-Commit: [`0fde2cd50840c58e42e7182061b4c5751e48bd66`](https://github.com/NixOS/nixpkgs/commit/0fde2cd50840c58e42e7182061b4c5751e48bd66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fde2cd50840c58e42e7182061b4c5751e48bd66..pull/589397/head))
-Merge: [`38f93115835a4c6c439a9ae0023972b071c6af0f`](https://github.com/NixOS/nixpkgs/commit/38f93115835a4c6c439a9ae0023972b071c6af0f)
+Command: `nixpkgs-review pr 589410`
+Commit: [`238e25ed768be16a1c58b4d81603c9ec40554723`](https://github.com/NixOS/nixpkgs/commit/238e25ed768be16a1c58b4d81603c9ec40554723) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/238e25ed768be16a1c58b4d81603c9ec40554723..pull/589410/head))
+Merge: [`f2e105927acc218566cd123a16756db91d762447`](https://github.com/NixOS/nixpkgs/commit/f2e105927acc218566cd123a16756db91d762447)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44417445369/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44417342167/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,17 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/dpcz6aayg50c9imrdsip3jfah9pq37fp-discord-development-1.0.1026 \
-  /nix/store/kzh4yiqq9f6byzzz4fzidy7y96cq92z4-discord-canary-1.0.2484 \
-  /nix/store/5lqp8gf7bvkx799vnrr69dkcnsmxqa9k-discord-ptb-1.0.228 \
-  /nix/store/a2215fq4cadwgqya8n5scy3nfflc89ms-discord-1.0.170
+  /nix/store/cyr00g5x6b5a9dv90nz5awqrd96qqfwl-asmjit-0-unstable-2026-11-04
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/dzk8bs0d37s4mvs56b86f4nf1mqi9mr1-asmjit-0-unstable-2026-11-04
 ```
 - `aarch64-darwin`
 ```shell
@@ -45,25 +52,86 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/08q5dj9nsk2wf6c5c8j4q5y0dgk6ka8w-discord-0.0.423 \
-  /nix/store/hxnd2h1l5px6bj0qpnjl1aav3gcgc39q-discord-canary-0.0.1567 \
-  /nix/store/b8y4ypxxq8vkc2qqmg2r31db387c8dix-discord-ptb-0.0.272
+  /nix/store/qcxvrbnbz64ahjkskpg2bdjb3vp7hdp8-asmjit-0-unstable-2026-11-04
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 19 packages failed to build:
 
-- discord-development
-- discord-ptb
-- discord-canary
-- discord
+- blend2d
+- pdf4qt
+- docling
+- docling-serve
+- python313Packages.docling-mcp
+- python313Packages.docling-parse
+- python313Packages.docling
+- python313Packages.docling-slim
+- python313Packages.llama-index-readers-docling
+- python313Packages.docling-serve
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-parse
+- python314Packages.docling-serve
+- python314Packages.docling-slim
+- python313Packages.docling-jobkit
+- python314Packages.docling
+- qmapshack
+- python314Packages.llama-index-readers-docling
+
+  :white_check_mark: 1 package built:
+
+- asmjit
+
+---
+### `aarch64-linux`
+
+  :x: 19 packages failed to build:
+
+- blend2d
+- pdf4qt
+- docling
+- docling-serve
+- python313Packages.docling
+- python313Packages.docling-parse
+- python313Packages.docling-mcp
+- python313Packages.docling-slim
+- python313Packages.docling-jobkit
+- python314Packages.docling
+- python313Packages.docling-serve
+- python314Packages.docling-jobkit
+- python314Packages.docling-parse
+- python314Packages.docling-serve
+- python314Packages.docling-slim
+- python314Packages.docling-mcp
+- python314Packages.llama-index-readers-docling
+- qmapshack
+- python313Packages.llama-index-readers-docling
+
+  :white_check_mark: 1 package built:
+
+- asmjit
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :x: 14 packages failed to build:
 
-- discord
-- discord-canary
-- discord-ptb
+- blend2d
+- docling
+- python313Packages.docling
+- python313Packages.docling-jobkit
+- python313Packages.docling-mcp
+- python313Packages.docling-parse
+- python313Packages.docling-slim
+- python313Packages.llama-index-readers-docling
+- python314Packages.docling
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-parse
+- python314Packages.docling-slim
+- python314Packages.llama-index-readers-docling
+
+  :white_check_mark: 1 package built:
+
+- asmjit
