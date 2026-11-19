@@ -1,50 +1,57 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: use unwrapped Clang for eBPF
-Date: Thu, 19 Nov 2026 21:09:00 +0000
-Message-ID: <590602.patch.f4f6cf460582@nixpkgs.nixlore.dev>
-In-Reply-To: <590602@nixpkgs.nixlore.dev>
-References: <590602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openvino*: 2026.4.0 -> 2026.4.1; python3Packages.ai-edge-litert: 2.1.6 -> 2.3.0
+Date: Thu, 19 Nov 2026 21:11:30 +0000
+Message-ID: <590603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590602/commits/f4f6cf4605826f02f0d57275da8aad97d299b9cd
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590603
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/os-specific/linux/systemd/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://github.com/google-ai-edge/LiteRT/releases/tag/v2.2.0
+https://github.com/google-ai-edge/LiteRT/releases/tag/v2.3.0
+https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.1
+https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/2026.4.1.0
+https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.4.1.0
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index ea125ddd643f..c9e34fea6e33 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -203,6 +203,7 @@ assert withStorage; # installed by default in 262, meson option in 263
- 
- let
-   wantCurl = withRemote || withImportd || withImds;
-+  bpfClang = lib.getExe' buildPackages.llvmPackages.clang-unwrapped "clang";
- 
-   # Use the command below to update `releaseTimestamp` on every (major) version
-   # change. More details in the commentary at mesonFlags.
-@@ -255,7 +256,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString withLibBPF ''
-     substituteInPlace src/bpf/meson.build \
--      --replace-fail "find_program('clang'" "find_program('${stdenv.cc.targetPrefix}clang'"
-+      --replace-fail "find_program('clang'" "find_program('${bpfClang}'" \
-+      --replace-fail 'clang = cc.cmd_array()' "clang = '${bpfClang}'" \
-+      --replace-fail 'bpf_clang_flags = [' "bpf_clang_flags = ['-isystem', '${lib.getDev stdenv.cc.libc}/include',"
-   ''
-   + lib.optionalString withUkify ''
-     substituteInPlace src/ukify/ukify.py \
-@@ -321,7 +324,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals withLibBPF [
-     bpftools
--    buildPackages.llvmPackages.clang
-     buildPackages.llvmPackages.libllvm
-   ];
- 
+Removed the version match assertion, because it prevents sequential nix-update calls and instead added a comment to prevent independent updates through r-ryantm.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590603
+base-commit: 7d9a6cb8bea059965b4f2d8bc9454c96519ed4d6
