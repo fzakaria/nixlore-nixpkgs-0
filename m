@@ -1,53 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: update on 2026-11-19
-Date: Thu, 19 Nov 2026 18:57:28 +0000
-Message-ID: <590331.c7018987176@nixpkgs.nixlore.dev>
-In-Reply-To: <590331@nixpkgs.nixlore.dev>
-References: <590331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flightcore: limit to linux
+Date: Thu, 19 Nov 2026 19:19:29 +0000
+Message-ID: <590278.r5981711119@nixpkgs.nixlore.dev>
+In-Reply-To: <590278@nixpkgs.nixlore.dev>
+References: <590278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590331#issuecomment-7018987176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590278#pullrequestreview-5981711119
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Good catch
 
-Command: `nixpkgs-review pr 590331`
-Commit: `2df3b55b8c7eaba7f1f76a739ee0a4f409720c30`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.zsh
-
----
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.zsh
-
----
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.systemverilog
-- vimPlugins.nvim-treesitter-parsers.zsh
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
