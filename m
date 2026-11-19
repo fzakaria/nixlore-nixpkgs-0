@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 10.6.6 -> 10.7.3
-Date: Thu, 19 Nov 2026 03:25:52 +0000
-Message-ID: <590209.patch.f8977eaa7c61@nixpkgs.nixlore.dev>
-In-Reply-To: <590209@nixpkgs.nixlore.dev>
-References: <590209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
+Date: Thu, 19 Nov 2026 03:28:16 +0000
+Message-ID: <590151.r5968842190@nixpkgs.nixlore.dev>
+In-Reply-To: <590151@nixpkgs.nixlore.dev>
+References: <590151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590209/commits/f8977eaa7c613e89a5e3b936d872898f5136785c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#pullrequestreview-5968842190
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqlite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/rq/rqlite/package.nix b/pkgs/by-name/rq/rqlite/package.nix
-index a1887e10aeda..c4677cc8aaa2 100644
---- a/pkgs/by-name/rq/rqlite/package.nix
-+++ b/pkgs/by-name/rq/rqlite/package.nix
-@@ -12,16 +12,16 @@ buildGo127Module (
-   in
-   {
-     pname = "rqlite";
--    version = "10.6.6";
-+    version = "10.7.3";
- 
-     src = fetchFromGitHub {
-       owner = "rqlite";
-       repo = "rqlite";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-N3X5VPczKK7U53oYezeY7UbWXqfOK/41yNl14/t8zEg=";
-+      hash = "sha256-KRma6v3KCCwecLTsdaV+EQWvEK60rpDS7cXFd6U/FOI=";
-     };
- 
--    vendorHash = "sha256-IJlT9GPjfmY9bevMXi8Z4MDmuHQiWlzNbYd71OB0lN0=";
-+    vendorHash = "sha256-USNJD+bcw327yj+yD+eohtlwdWT86Bp455DE/Cjm6hg=";
- 
-     subPackages = [
-       "cmd/rqlite"
+This makes the option docs far too verbose. Almost no one should really be enabling this option, instead they should be (as already in the doc) using `zfs_force=1` to temporarily enable it on an as-needed basis.
+
+And really we should fix (at least) the installer to export the pool on shutdown to avoid the most common innocuous case.
+
+---
+
+The main issue with the existing doc is that “You should only need to do this after unclean shutdowns.” is incorrect, and we should just fix that, and ThinkChaos’s comment does that and clarifies the situation that causes this. Perhaps a reference that it is the equivalent of `zpool import -f` and to see `man zpool-import` would be helpful to defer to upstream’s docs a bit.
