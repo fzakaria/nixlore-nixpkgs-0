@@ -1,17 +1,17 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/resolvconf: check if posix acl is supported or fallback
-Date: Thu, 19 Nov 2026 04:15:36 +0000
-Message-ID: <586540.r5969227613@nixpkgs.nixlore.dev>
-In-Reply-To: <586540@nixpkgs.nixlore.dev>
-References: <586540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] odhcpd: init at 0-unstable-2026-11-08
+Date: Thu, 19 Nov 2026 17:15:30 +0000
+Message-ID: <586551.c7016451553@nixpkgs.nixlore.dev>
+In-Reply-To: <586551@nixpkgs.nixlore.dev>
+References: <586551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586540#pullrequestreview-5969227613
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586551#issuecomment-7016451553
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8008
