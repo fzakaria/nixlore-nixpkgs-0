@@ -1,18 +1,20 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupatch: move ed from nativeCheckInputs to nativeBuildInputs
-Date: Thu, 19 Nov 2026 03:23:12 +0000
-Message-ID: <590031.r5968862224@nixpkgs.nixlore.dev>
-In-Reply-To: <590031@nixpkgs.nixlore.dev>
-References: <590031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: fix fetching pinned version
+Date: Thu, 19 Nov 2026 10:22:08 +0000
+Message-ID: <590021.c7006327763@nixpkgs.nixlore.dev>
+In-Reply-To: <590021@nixpkgs.nixlore.dev>
+References: <590021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590031#pullrequestreview-5968862224
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590021#issuecomment-7006327763
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm not able to run a full nixpkgs-review, the eval from github seem to have been skipped resulting in the command waiting endlessly.
+Running it with local eval yields no results (see comment edit history).
 
-- please don't modify the pull request template (by removing checklist items)
-- please review our new LLM prose policy (it appears to me you may have used LLMs to write the commit message and the PR description): https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose
+I did test building the package manually and the resulting binary is indeed 2.1.3 (while 2.1.4 is the latest).
+
+Thanks @BenWithJamInn
