@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Devin Droddy" <devin@justdeeevin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/steam: use 64-bit extest
-Date: Thu, 19 Nov 2026 18:30:15 +0000
-Message-ID: <590551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/steam: use 64-bit extest
+Date: Thu, 19 Nov 2026 18:30:16 +0000
+Message-ID: <590551.patch.fefa8f80ed2c@nixpkgs.nixlore.dev>
+In-Reply-To: <590551@nixpkgs.nixlore.dev>
+References: <590551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590551/commits/fefa8f80ed2c37ce9e2628c4ca6b26afe004a0d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587752.
+Now that the steam client is 64-bit, the extest library needs to be 64-bit in order to work.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6e166a163eb23a83485b1c68597bb17c3e0852cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590551
-base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
+ nixos/modules/programs/steam.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index 6b9cb8767dc3..7f03504f9ad3 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -62,7 +62,7 @@ in
+               STEAM_EXTRA_COMPAT_TOOLS_PATHS = extraCompatPaths;
+             })
+             // (lib.optionalAttrs cfg.extest.enable {
+-              LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so";
++              LD_PRELOAD = "${pkgs.extest}/lib/libextest.so";
+             })
+             // (prev.extraEnv or { });
+           extraLibraries =
