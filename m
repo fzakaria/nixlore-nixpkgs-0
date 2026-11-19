@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 10.6.6 -> 10.7.3
-Date: Thu, 19 Nov 2026 15:22:51 +0000
-Message-ID: <590209.merged.1795101771@nixpkgs.nixlore.dev>
-In-Reply-To: <590209@nixpkgs.nixlore.dev>
-References: <590209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
+Date: Thu, 19 Nov 2026 17:24:56 +0000
+Message-ID: <590151.c7016682756@nixpkgs.nixlore.dev>
+In-Reply-To: <590151@nixpkgs.nixlore.dev>
+References: <590151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#issuecomment-7016682756
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eef23e527fc24414bd6a65a4a5116b1a78fd4f6.
+@adamcstephens The https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Operations/Boot%20Process.html#hostid-and-importing-on-the-wrong-machine section looks good, I pushed a shorter version that links to it.
