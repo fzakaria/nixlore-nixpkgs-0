@@ -1,52 +1,46 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oo7: 0.7.1 -> 0.7.2
-Date: Thu, 19 Nov 2026 17:20:27 +0000
-Message-ID: <590526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oo7: 0.7.1 -> 0.7.2 https://github.com/linux-credentials/oo7/releases/tag/0.7.2
+Date: Thu, 19 Nov 2026 17:20:28 +0000
+Message-ID: <590526.patch.c197b67d9239@nixpkgs.nixlore.dev>
+In-Reply-To: <590526@nixpkgs.nixlore.dev>
+References: <590526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590526/commits/c197b67d9239d19a6d7ad676290e34ab259b5132
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated to latest version
-Changelog: https://github.com/linux-credentials/oo7/releases/tag/0.7.2
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590526
-base-commit: 8349ccb1f49220b86f745b33f7504ef8bcb860b3
+ pkgs/by-name/oo/oo7/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oo/oo7/package.nix b/pkgs/by-name/oo/oo7/package.nix
+index 620e7f554d9a..20b420b3d2dd 100644
+--- a/pkgs/by-name/oo/oo7/package.nix
++++ b/pkgs/by-name/oo/oo7/package.nix
+@@ -10,20 +10,20 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oo7";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-credentials";
+     repo = "oo7";
+     tag = finalAttrs.version;
+-    hash = "sha256-mwmMCr3qmkMnm0L0W5XDJawM2GtM4SIXqtJSfaW/pgY=";
++    hash = "sha256-SwE1UdSARKi3o0rnUa9jVbDOr88Vw6jDgcqeqHjWpSU=";
+   };
+ 
+   # TODO: this won't cover tests from the client crate
+   # Additionally cargo-credential will also not be built here
+   buildAndTestSubdir = "cli";
+ 
+-  cargoHash = "sha256-K0S3J6i3tf/yeu8dkrIvoKlImyFq+JipDrLz5bFy8q4=";
++  cargoHash = "sha256-WTK3FbXHvF2+yD4gmsHGHNMgwkArjB2YxelYkuvEA0g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
