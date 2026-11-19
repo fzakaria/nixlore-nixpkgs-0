@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.toktok-rs: 0.4.0 -> 0.5.0
-Date: Thu, 19 Nov 2026 20:05:25 +0000
-Message-ID: <590268.r5982434914@nixpkgs.nixlore.dev>
-In-Reply-To: <590268@nixpkgs.nixlore.dev>
-References: <590268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imapclient: 4.1.0 -> 4.3.0
+Date: Thu, 19 Nov 2026 20:10:18 +0000
+Message-ID: <590243.merged.1795119018@nixpkgs.nixlore.dev>
+In-Reply-To: <590243@nixpkgs.nixlore.dev>
+References: <590243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590268#pullrequestreview-5982434914
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590243
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 296b6400b905dfb952d4bf7cbfae78288b2bd545.
