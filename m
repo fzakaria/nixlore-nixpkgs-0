@@ -1,27 +1,58 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poptracker: 0.35.4 -> 0.36.0
-Date: Thu, 19 Nov 2026 16:59:35 +0000
-Message-ID: <590491.rc4632184405@nixpkgs.nixlore.dev>
-In-Reply-To: <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
-References: <590491@nixpkgs.nixlore.dev> <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yquake2: 8.60 -> 8.70
+Date: Thu, 19 Nov 2026 17:00:26 +0000
+Message-ID: <590514.c7016065399@nixpkgs.nixlore.dev>
+In-Reply-To: <590514@nixpkgs.nixlore.dev>
+References: <590514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491#discussion_r4632184405
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590514#issuecomment-7016065399
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-> @@ -55,28 +59,43 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    "native"
-> -    "CONF=RELEASE"
-> -    "VERSION=v${finalAttrs.version}"
-> +  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-> +
-> +  checkInputs = [ gtest ];
-> +
-> +  mesonBuildType = "release";
+## :white_check_mark: `nixpkgs-review` result
 
-(non-blocking nit) I'd prefer if `buildPhase`-related stuff was placed above the `checkPhase`-related things, since it follows the execution order and makes it a bit clearer, at least to me. Feel free to just mark as resolved if you don't think this is worth the change.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590514`
+Commit: [`a97ad986e38645aa08325665a174afd082f9a115`](https://github.com/NixOS/nixpkgs/commit/a97ad986e38645aa08325665a174afd082f9a115) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a97ad986e38645aa08325665a174afd082f9a115..pull/590514/head))
+Merge: [`f3ce1ea32ef1a0da1bff6ed3dae4c27c84643faf`](https://github.com/NixOS/nixpkgs/commit/f3ce1ea32ef1a0da1bff6ed3dae4c27c84643faf)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44570957099/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- yquake2
+- yquake2-ctf
+- yquake2-the-reckoning
+- yquake2-ground-zero
+- yquake2-all-games
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- yquake2
+- yquake2-ctf
+- yquake2-the-reckoning
+- yquake2-all-games
+- yquake2-ground-zero
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- yquake2
+- yquake2-all-games
+- yquake2-ctf
+- yquake2-ground-zero
+- yquake2-the-reckoning
