@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] aws-lc: 5.14.0 -> 5.15.0
-Date: Thu, 19 Nov 2026 13:05:16 +0000
-Message-ID: <590459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-lc: 5.14.0 -> 5.15.0
+Date: Thu, 19 Nov 2026 13:05:17 +0000
+Message-ID: <590459.patch.03a2c839d590@nixpkgs.nixlore.dev>
+In-Reply-To: <590459@nixpkgs.nixlore.dev>
+References: <590459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590459/commits/03a2c839d59078922975e8a1263624ca2e88690a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #590170.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+changelog: https://github.com/aws/aws-lc/releases/tag/v5.15.0
+diff: https://github.com/aws/aws-lc/compare/v5.14.0...v5.15.0
+(cherry picked from commit 4b12715596e2156bf32095d7e3d9fde80e98d610)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590459
-base-commit: 83a49f1767d8f13cc930f2a159e013d46d091655
+ pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index bf39785d9367..68308ab2af9b 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -49,7 +49,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-lc";
+-  version = "5.14.0";
++  version = "5.15.0";
+ 
+   patches = [
+     ./fix-dynamic-loading-test.patch
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "aws";
+     repo = "aws-lc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MJuQJv9iRuktxUQaIB6GfFeKbV6tWx0DhbmjR47TnK0=";
++    hash = "sha256-cniDQSJJ+koznu57kQwgOD7ATCg65umNf56T8PinZIM=";
+   };
+ 
+   outputs = [
