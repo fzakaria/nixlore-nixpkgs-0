@@ -1,68 +1,73 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Snap7 through 1.4.3 Out-of-Bounds Write via TSnap7MicroClient::opReadMultiVars
-Date: Thu, 19 Nov 2026 11:04:07 +0000
-Message-ID: <590376@nixpkgs.nixlore.dev>
+Subject: KiCad Project Archive File Handling Directory Traversal Remote Code Execution Vulnerability
+Date: Thu, 19 Nov 2026 11:04:12 +0000
+Message-ID: <590377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590377
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3537)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3538)
 
-## [CVE-2026-131848](https://tracker.security.nixos.org/suggestions/by-id/74601) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131848))
+## [CVE-2026-126971](https://tracker.security.nixos.org/suggestions/by-id/74571) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126971))
 
-**8.3 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+**7.8 HIGH** | CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**Snap7 through 1.4.3 Out-of-Bounds Write via TSnap7MicroClient::opReadMultiVars**
-Snap7 through 1.4.3 contains an out-of-bounds write vulnerability in TSnap7MicroClient::opReadMultiVars() that allows malicious PLCs to overflow client buffers via unchecked DataLength fields. Attackers controlling or impersonating a PLC can return crafted ReadVar responses to Cli_ReadMultiVars() callers, writing up to 65535 bytes per item to corrupt memory and crash clients.
+**KiCad Project Archive File Handling Directory Traversal Remote Code Execution Vulnerability**
+KiCad Project Archive File Handling Directory Traversal Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of KiCad. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.
+
+The specific flaw exists within the handling of project archive files. The issue results from the lack of proper validation of a user-supplied path prior to using it in file operations. An attacker can leverage this vulnerability to execute arbitrary code in the context of the current user. Was ZDI-CAN-33212.
 
 ### References
 
-- https://github.com/davenardella/snap7/issues/32 (`issue-tracking`)
-- https://github.com/davenardella/snap7/blob/30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_micro_client.cpp#L400-L427 (`technical-description`)
-- [VulnCheck Advisory: Snap7 through 1.4.3 Out-of-Bounds Write via TSnap7MicroClient::opReadMultiVars](https://www.vulncheck.com/advisories/snap7-through-1.4.3-out-of-bounds-write-via-tsnap7microclient-opreadmultivars) (`third-party-advisory`)
+- [ZDI-26-957](https://www.zerodayinitiative.com/advisories/ZDI-26-957/) (`x_research-advisory`)
+- [vendor-provided URL](https://gitlab.com/kicad/code/kicad/-/commit/e60c1fc0838339200742cc1ac9fcc1302cbedec5) (`vendor-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `snap7` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+snap7+in%3Atitle))
-  - 1.4.2@master
-  - 1.4.2@release-26.05
+- `kicad` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kicad+in%3Atitle))
+  - 10.0.8@master
+  - 10.0.4@release-26.05
+- `kicad-small` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kicad-small+in%3Atitle))
+  - 10.0.8@master
+  - 10.0.4@release-26.05
+- `kicad-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kicad-unstable+in%3Atitle))
+  - 4e769b0965@master
+  - 76f8839fd2@release-26.05
+- `kicad-testing-small` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kicad-testing-small+in%3Atitle))
+  - 10.0-2026-11-02@master
+  - 10.0-2026-05-12@release-26.05
+- `kicad-unstable-small` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kicad-unstable-small+in%3Atitle))
+  - 4e769b0965@master
+  - 76f8839fd2@release-26.05
+
+## Affected package maintainers
+
+@korken89, @ryand56
 
 # Next steps
 
@@ -70,4 +75,4 @@ Snap7 through 1.4.3 contains an out-of-bounds write vulnerability in TSnap7Micro
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590376
+GitHub: https://github.com/NixOS/nixpkgs/issues/590377
