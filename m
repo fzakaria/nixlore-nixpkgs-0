@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spinev-ble: 0.5.0 -> 0.7.0
-Date: Thu, 19 Nov 2026 00:44:24 +0000
-Message-ID: <590180.patch.df54ae8d8ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <590180@nixpkgs.nixlore.dev>
-References: <590180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
+Date: Thu, 19 Nov 2026 00:45:42 +0000
+Message-ID: <590151.rc4622876067@nixpkgs.nixlore.dev>
+In-Reply-To: <590151.rc4622564155@nixpkgs.nixlore.dev>
+References: <590151@nixpkgs.nixlore.dev> <590151.rc4622564155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590180/commits/df54ae8d8ce04de623c8a85a5ee646b6d0ee2321
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#discussion_r4622876067
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spinev-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -359,13 +359,39 @@ in
+> [...]
+> +
+> +          Thus it is recommended to keep this option disabled, keeping the protection.
+> +
+> +          However, on machines where the mentioned situations are unlikely,
+> +          you may enable this option to avoid failing boots after having used
+> +          the pool on another machine and forgotten `zpool export`, such as
+> +          on headless servers whose boot you may sometimes need to fix by
+> +          mounting their root filesystems on another server.
 
-diff --git a/pkgs/development/python-modules/spinev-ble/default.nix b/pkgs/development/python-modules/spinev-ble/default.nix
-index 8b904d06e884..f88e425e1a7a 100644
---- a/pkgs/development/python-modules/spinev-ble/default.nix
-+++ b/pkgs/development/python-modules/spinev-ble/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "spinev-ble";
--  version = "0.5.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Dr-Blank";
-     repo = "spinev-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xQtSoFN5jktW5M+ZIwdRQCcHe4ocLH4YiSogviz4v1E=";
-+    hash = "sha256-qHvM82AXY0zqZ53fbb2ZITeoqmhs3z8+D2jHDPGyg+w=";
-   };
- 
-   build-system = [ hatchling ];
+@ThinkChaos I am definitely not in favour of removing this option, because while learning more about this, I concluded that I actually want to have this option on at all times on my servers.
+
+The situation ZFS protect against here is extremely unlikely, especially on servers, and the situation that will be broken by it is very likley (every time some NixOS upgrade messes up and breaks booting, I have to shut down the AWS machine, attach the disk volume to another running disk, mount it, fix its contents, and reattach to the original machine), so I figured there will actually be a group of users for which this option being `true` is the most sensible setup.
