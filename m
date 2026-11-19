@@ -1,45 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fzf: Arbitrary command execution via bash arithmetic expansion on unvalidated layout size in fzf-tmux (-l/-u attached value)
-Date: Thu, 19 Nov 2026 11:04:44 +0000
-Message-ID: <590382@nixpkgs.nixlore.dev>
+Subject: fzf: Predictable FIFO path in zsh completion allows local symlink attack / arbitrary file overwrite as the victim user (_fzf_feed_fifo)
+Date: Thu, 19 Nov 2026 11:04:47 +0000
+Message-ID: <590383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590383
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3543)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3544)
 
-## [CVE-2026-121716](https://tracker.security.nixos.org/suggestions/by-id/74171) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121716))
+## [CVE-2026-121717](https://tracker.security.nixos.org/suggestions/by-id/74063) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121717))
 
-**7.0 HIGH** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
+**5.0 MEDIUM** | CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:H/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
+- Confidentiality (C): Low (L)
 - Integrity (I): High (H)
-- Availability (A): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
+- Modified Confidentiality (MC): Low (L)
 - Modified Scope (MS): Unchanged (U)
 - Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Availability (MA): None (N)
 
-**fzf: Arbitrary command execution via bash arithmetic expansion on unvalidated layout size in fzf-tmux (-l/-u attached value)**
-fzf is a command-line fuzzy finder. Prior to 0.74.5, bin/fzf-tmux validates separately supplied layout sizes but does not validate attached -l and -u layout values before Bash arithmetic expansion, allowing command substitution in a crafted operand to execute as the invoking user during option parsing. The same validation failure lets space-bearing popup geometry options -x, -y, -w, -h, and -p reach an unquoted tmux popup option string and inject additional tmux flags. Exploitation requires less-trusted project configuration, a wrapper, or a plugin to supply the poisoned value and requires the victim to invoke fzf-tmux; normal values are usually trusted, and the script has been superseded by built-in tmux options. This issue is fixed in version 0.74.5.
+**fzf: Predictable FIFO path in zsh completion allows local symlink attack / arbitrary file overwrite as the victim user (_fzf_feed_fifo)**
+fzf is a command-line fuzzy finder. Prior to 0.74.5, trigger-driven zsh completion in shell/completion.zsh uses _fzf_feed_fifo to create a FIFO at the predictable shared path ${TMPDIR:-/tmp}/fzf-complete-fifo-$$ and continues after removal or creation errors. On a multi-user host, a local attacker can pre-create that path as a symlink so the victim's completion stream overwrites a victim-writable file, potentially enabling code execution when that file is later sourced. A pre-created FIFO can instead disclose a bounded stream of completion candidates or block completion. On default modern hosts, fs.protected_symlinks blocks the overwrite variant, and protected_fifos and protected_regular further limit the FIFO disclosure and blocking variants, so exploitation depends on the relevant kernel protections being disabled and on the victim invoking the affected completion. This issue is fixed in version 0.74.5.
 
 ### References
 
-- [https://github.com/junegunn/fzf/security/advisories/GHSA-w6x2-f5m4-xw82](https://github.com/junegunn/fzf/security/advisories/GHSA-w6x2-f5m4-xw82) (`x_refsource_CONFIRM`)
-- [https://github.com/junegunn/fzf/commit/f126ff29549e0983f571fbc32dddcfbede251aa7](https://github.com/junegunn/fzf/commit/f126ff29549e0983f571fbc32dddcfbede251aa7) (`x_refsource_MISC`)
+- [https://github.com/junegunn/fzf/security/advisories/GHSA-7rj6-7pqx-v7rm](https://github.com/junegunn/fzf/security/advisories/GHSA-7rj6-7pqx-v7rm) (`x_refsource_CONFIRM`)
+- [https://github.com/junegunn/fzf/commit/cbc11e4d9591e1fa47fb9d8711b18b74d625746e](https://github.com/junegunn/fzf/commit/cbc11e4d9591e1fa47fb9d8711b18b74d625746e) (`x_refsource_MISC`)
 - [https://github.com/junegunn/fzf/releases/tag/v0.74.5](https://github.com/junegunn/fzf/releases/tag/v0.74.5) (`x_refsource_MISC`)
 
 ### Additional comment
@@ -62,4 +62,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590382
+GitHub: https://github.com/NixOS/nixpkgs/issues/590383
