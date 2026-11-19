@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inetutils: 2.7 -> 2.8
-Date: Wed, 18 Nov 2026 13:46:51 +0000
-Message-ID: <585619.merged.1795009611@nixpkgs.nixlore.dev>
-In-Reply-To: <585619@nixpkgs.nixlore.dev>
-References: <585619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.83.0 -> 2.88.0
+Date: Thu, 19 Nov 2026 18:17:08 +0000
+Message-ID: <585604.r5980762087@nixpkgs.nixlore.dev>
+In-Reply-To: <585604@nixpkgs.nixlore.dev>
+References: <585604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585619
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585604#pullrequestreview-5980762087
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 28bbf1e86bf8e26825e0d090cb977aa6e329c5ea.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
