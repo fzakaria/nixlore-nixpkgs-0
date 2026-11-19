@@ -1,17 +1,24 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/pelican-panel: enable plugin support
-Date: Thu, 19 Nov 2026 09:32:26 +0000
-Message-ID: <589604.c7005220387@nixpkgs.nixlore.dev>
-In-Reply-To: <589604@nixpkgs.nixlore.dev>
-References: <589604@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_cosh:_0.4.1_=E2=86=92_0.4.2;_vimPlugins.cosh:_r?= =?utf-8?q?emove_pipe_bug_patch?=
+Date: Thu, 19 Nov 2026 09:33:11 +0000
+Message-ID: <589605.rc4626773016@nixpkgs.nixlore.dev>
+In-Reply-To: <589605.rc4626303212@nixpkgs.nixlore.dev>
+References: <589605@nixpkgs.nixlore.dev> <589605.rc4626303212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589604#issuecomment-7005220387
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589605#discussion_r4626773016
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two things: 
-- Isn‘t having a `composer` and `.composer` dir confusing? Shouldn‘t that be something like `composer/{project,home}`
-- I am not too familiar on how pelican handles this, but in case Pelican reuses its composer project for the panel, wouldn‘t this mean we would manually have to install some dependencies into it? Since plugins might expect something is already installed?
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix
+> @@ -9,10 +9,6 @@ vimUtils.buildVimPlugin {
+>    pname = "cosh";
+>    inherit (cosh) version;
+>    src = "${cosh.src}/vim";
+> -  patches = [
+> -    # Unescaped pipes, `|`, crashes. Patch emailed.
+> -    ./vim-escape-pipes.diff
+
+did not
