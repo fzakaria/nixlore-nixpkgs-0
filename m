@@ -1,56 +1,90 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librashader: 0.11.2 -> 0.12.1
-Date: Thu, 19 Nov 2026 11:27:37 +0000
-Message-ID: <590393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librashader: 0.11.2 -> 0.12.1
+Date: Thu, 19 Nov 2026 11:27:38 +0000
+Message-ID: <590393.patch.ec2b5af3a752@nixpkgs.nixlore.dev>
+In-Reply-To: <590393@nixpkgs.nixlore.dev>
+References: <590393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590393/commits/ec2b5af3a752ac506cced369825e4fb4aa29fdbb
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/librashader/2026-11-07.log
-
-Release: https://github.com/SnowflakePowered/librashader/releases/tag/librashader-v0.12.1
-Changelog: https://github.com/SnowflakePowered/librashader/compare/librashader-v0.11.2...librashader-v0.12.1
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590393
-base-commit: a4d9d08430ab16502e0b318ea9aadace97c45294
+ pkgs/by-name/li/librashader/package.nix            |  8 ++++----
+ .../patches/fix-optional-dep-syntax.patch          | 14 ++++++--------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/li/librashader/package.nix b/pkgs/by-name/li/librashader/package.nix
+index f5503ab2d078..cb35552d28fd 100644
+--- a/pkgs/by-name/li/librashader/package.nix
++++ b/pkgs/by-name/li/librashader/package.nix
+@@ -8,24 +8,24 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "librashader";
+-  version = "0.11.2";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "SnowflakePowered";
+     repo = "librashader";
+     tag = "librashader-v${finalAttrs.version}";
+-    hash = "sha256-MdValg4bCyvrZJ4527N1eMeTE7Qo8EsxI/mMjZcVj7c=";
++    hash = "sha256-QaXKR1lIIWG5ZzE9ygZ3ZcUILO5iZ0cmfifnmFZsVZk=";
+   };
+ 
+   patches = [
+     ./patches/fix-optional-dep-syntax.patch
+   ];
+ 
+-  cargoHash = "sha256-cc9C8IzCLkepJNvL1UNAfuHUUBeXkgrATQBOX9DPijM=";
++  cargoHash = "sha256-WRY4vdbeK8GohTFIwax8E13v8Su2m3B09XlTGyh7mWU=";
+ 
+   buildPhase = ''
+     runHook preBuild
+-    cargo run -p librashader-build-script -- --profile optimized --stable
++    cargo run -p librashader-build-script -- --profile optimized
+     runHook postBuild
+   '';
+ 
+diff --git a/pkgs/by-name/li/librashader/patches/fix-optional-dep-syntax.patch b/pkgs/by-name/li/librashader/patches/fix-optional-dep-syntax.patch
+index 166d7d6a3512..9e06f08ef288 100644
+--- a/pkgs/by-name/li/librashader/patches/fix-optional-dep-syntax.patch
++++ b/pkgs/by-name/li/librashader/patches/fix-optional-dep-syntax.patch
+@@ -1,17 +1,15 @@
+-diff --git a/librashader-capi/Cargo.toml b/librashader-capi/Cargo.toml
+-index 4a103ab7..38971ddb 100644
+ --- a/librashader-capi/Cargo.toml
+ +++ b/librashader-capi/Cargo.toml
+-@@ -17,12 +17,12 @@ crate-type = [ "cdylib", "staticlib" ]
++@@ -17,12 +17,12 @@
+  [features]
+- default = ["runtime-all" ]
++ default = ["runtime-all"]
+  runtime-all = ["runtime-opengl", "runtime-d3d9", "runtime-d3d11", "runtime-d3d12", "runtime-vulkan", "runtime-metal"]
+ -runtime-opengl = ["glow", "librashader/runtime-gl"]
+--runtime-d3d11 = ["windows", "librashader/runtime-d3d11", "windows/Win32_Graphics_Direct3D11"]
++-runtime-d3d11 = ["windows", "librashader/runtime-d3d11", "librashader/runtime-d3d11-seh", "windows/Win32_Graphics_Direct3D11"]
+ -runtime-d3d12 = ["windows", "librashader/runtime-d3d12", "windows/Win32_Graphics_Direct3D12"]
+ -runtime-d3d9 = ["windows", "librashader/runtime-d3d9", "windows/Win32_Graphics_Direct3D9"]
+ +runtime-opengl = ["dep:glow", "librashader/runtime-gl"]
+-+runtime-d3d11 = ["dep:windows", "librashader/runtime-d3d11", "windows/Win32_Graphics_Direct3D11"]
+++runtime-d3d11 = ["dep:windows", "librashader/runtime-d3d11", "librashader/runtime-d3d11-seh", "windows/Win32_Graphics_Direct3D11"]
+ +runtime-d3d12 = ["dep:windows", "librashader/runtime-d3d12", "windows/Win32_Graphics_Direct3D12"]
+ +runtime-d3d9 = ["dep:windows", "librashader/runtime-d3d9", "windows/Win32_Graphics_Direct3D9"]
+  
+@@ -19,8 +17,8 @@ index 4a103ab7..38971ddb 100644
+ +runtime-vulkan = ["dep:ash", "librashader/runtime-vk"]
+  runtime-metal = ["__cbindgen_internal_objc", "librashader/runtime-metal"]
+  
+- reflect-unstable = []
+-@@ -33,7 +33,7 @@ __cbindgen_internal = ["runtime-all"]
++ runtime-d3d12-static = [ "runtime-d3d12", "librashader/runtime-d3d12-static"]
++@@ -37,7 +37,7 @@
+  
+  # make runtime-metal depend on this, so its automatically implied.
+  # this will make cbindgen generate __OBJC__ ifdefs for metal functions.
