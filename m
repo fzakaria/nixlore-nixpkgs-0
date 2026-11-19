@@ -1,22 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] release.nix: use names of jobs instead of jobs
-Date: Thu, 19 Nov 2026 12:28:02 +0000
-Message-ID: <590279.rc4628699700@nixpkgs.nixlore.dev>
-In-Reply-To: <590279.rc4628299786@nixpkgs.nixlore.dev>
-References: <590279@nixpkgs.nixlore.dev> <590279.rc4628299786@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 12:28:11 +0000
+Message-ID: <590279.r5975008368@nixpkgs.nixlore.dev>
+In-Reply-To: <590279@nixpkgs.nixlore.dev>
+References: <590279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590279#discussion_r4628699700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590279#pullrequestreview-5975008368
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-> @@ -48,6 +48,7 @@ rec {
->      import ../pkgs/top-level/release.nix {
->        inherit supportedSystems;
->        nixpkgs = nixpkgsSrc;
-> +      jobsetPrefix = "nixpkgs";
+Approved.
 
-Ah, I didn't look too closely.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
