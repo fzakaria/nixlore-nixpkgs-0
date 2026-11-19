@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.meta.pyrefly: init at 1.5.0
-Date: Thu, 19 Nov 2026 08:54:24 +0000
-Message-ID: <580461.c7004399239@nixpkgs.nixlore.dev>
-In-Reply-To: <580461@nixpkgs.nixlore.dev>
-References: <580461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: 1.19.0 -> 1.22.1
+Date: Thu, 19 Nov 2026 09:48:56 +0000
+Message-ID: <580474.c7005580801@nixpkgs.nixlore.dev>
+In-Reply-To: <580474@nixpkgs.nixlore.dev>
+References: <580474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580461#issuecomment-7004399239
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580474#issuecomment-7005580801
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8000
+Approved by @1000101 (maintainer) and @jwillikers, both with passing nixpkgs-review, and CI is green. Could a committer merge this?
