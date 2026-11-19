@@ -1,57 +1,38 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: fix python path for userscripts (for structuredAttrs)
-Date: Thu, 19 Nov 2026 22:29:03 +0000
-Message-ID: <590637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: fix python path for userscripts (for structuredAttrs)
+Date: Thu, 19 Nov 2026 22:29:04 +0000
+Message-ID: <590637.patch.ad80de254ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <590637@nixpkgs.nixlore.dev>
+References: <590637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590637/commits/ad80de254ca2edeea35caa090e25ca7f06a8b692
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPythonApplication now defaults to __structuredAttrs=true, which turns
-propagatedBuildInputs into a bash array, now requiring expansion.
+buildPythonApplication now defaults to __structuredAttrs=true, which
+turns propagatedBuildInputs into a bash array, now requiring expansion.
 Otherwise, userscripts fail to import their dependencies:
 
     qute-pass: ModuleNotFoundError: No module named 'idna'
     qute-bitwarden: ModuleNotFoundError: No module named 'tldextract'
     qute-keepassxc: ModuleNotFoundError: No module named 'nacl'
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590637
-base-commit: 2b2ce1d38449fa5bf638435a5f156d842f85963e
+ pkgs/by-name/qu/qutebrowser/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
+index eef51c059173..1a4cb4670049 100644
+--- a/pkgs/by-name/qu/qutebrowser/package.nix
++++ b/pkgs/by-name/qu/qutebrowser/package.nix
+@@ -124,7 +124,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   postInstall = ''
+     # Patch python scripts
+-    buildPythonPath "$out $propagatedBuildInputs"
++    buildPythonPath "$out ''${propagatedBuildInputs[*]}"
+     scripts=$(grep -rl python "$out"/share/qutebrowser/{user,}scripts/)
+     for i in $scripts; do
+       patchPythonScript "$i"
