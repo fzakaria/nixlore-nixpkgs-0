@@ -1,36 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "qutebrowser: mark as insecure due to accept eMudhra TLS certs"
-Date: Thu, 19 Nov 2026 16:47:08 +0000
-Message-ID: <590522.patch.4d25ab776c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <590522@nixpkgs.nixlore.dev>
-References: <590522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edgepad: init at 0.4.0; nixos/edgepad: init module
+Date: Thu, 19 Nov 2026 16:47:31 +0000
+Message-ID: <590512.c7015739709@nixpkgs.nixlore.dev>
+In-Reply-To: <590512@nixpkgs.nixlore.dev>
+References: <590512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590522/commits/4d25ab776c1b94f5fb3c56cbe4de4a80bb4eb06f
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512#issuecomment-7015739709
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 36711343ba8bd4438f158d426e35c496838b6040 because
-qt6.qtwebengine was updated to 6.140.0, which fixes the issue.
+## `nixpkgs-review` result
 
-(cherry picked from commit 533d534078b477d3550017ac9a63105079cb6644)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590512`
+Commit: `b0e66a4ccb0c5d0cc6994b869dc7566c68d88579`
+
 ---
- pkgs/by-name/qu/qutebrowser/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 775c0acc6a18..7dbe642a22ff 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -166,9 +166,6 @@ python3.pkgs.buildPythonApplication {
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "qutebrowser";
-     platforms = if enableWideVine then [ "x86_64-linux" ] else qt6Packages.qtwebengine.meta.platforms;
--    knownVulnerabilities = [
--      "Still accepts eMudhra TLS certs."
--    ];
-     maintainers = with lib.maintainers; [
-       rnhmjoj
-       dotlambda
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- edgepad
