@@ -1,49 +1,45 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/37] php.extensions.vld: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:53 +0000
-Message-ID: <590531.patch.790aa2a0853f@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/37] php.extensions.wikidiff2: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:54 +0000
+Message-ID: <590531.patch.2a1081f464bb@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/790aa2a0853f60fade0e96ab21daee7ebf0f9f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/2a1081f464bb400627b0cb3e0011e61942e779ab
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/vld/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/php-packages/wikidiff2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/vld/default.nix b/pkgs/development/php-packages/vld/default.nix
-index 5b120f95f2aa..9a215abe3c36 100644
---- a/pkgs/development/php-packages/vld/default.nix
-+++ b/pkgs/development/php-packages/vld/default.nix
-@@ -6,17 +6,14 @@
-   php,
+diff --git a/pkgs/development/php-packages/wikidiff2/default.nix b/pkgs/development/php-packages/wikidiff2/default.nix
+index 4d1df70e3e30..893ffa0af67c 100644
+--- a/pkgs/development/php-packages/wikidiff2/default.nix
++++ b/pkgs/development/php-packages/wikidiff2/default.nix
+@@ -7,14 +7,14 @@
+   libthai,
  }:
  
--let
--  version = "0.19.1";
--in
--buildPecl {
+-buildPecl rec {
 +buildPecl (finalAttrs: {
-   pname = "vld";
--  inherit version;
-+  version = "0.19.1";
+   pname = "wikidiff2";
+   version = "1.14.2";
  
    src = fetchFromGitHub {
-     owner = "derickr";
-     repo = "vld";
+     owner = "wikimedia";
+     repo = "mediawiki-php-wikidiff2";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-fNmDH5jUwwYYgIpDSvb+NVcg+q97QzKCcx1uaMBwDrs=";
+     hash = "sha256-rBVwqeNioLXOd6Tr2I/Jw8phL7nYsWseYwk+lZDH2tw=";
    };
  
-@@ -32,4 +29,4 @@ buildPecl {
-     maintainers = [ ];
-     broken = lib.versionOlder php.version "8.2";
+@@ -28,4 +28,4 @@ buildPecl rec {
+     homepage = "https://www.mediawiki.org/wiki/Wikidiff2";
+     maintainers = with lib.maintainers; [ georgyo ];
    };
 -}
 +})
