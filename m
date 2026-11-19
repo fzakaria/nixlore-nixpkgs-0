@@ -1,54 +1,83 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x16: 48 -> 49
-Date: Thu, 19 Nov 2026 10:39:55 +0000
-Message-ID: <590334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x16: 48 -> 49
+Date: Thu, 19 Nov 2026 10:39:56 +0000
+Message-ID: <590334.patch.f590dd2f952d@nixpkgs.nixlore.dev>
+In-Reply-To: <590334@nixpkgs.nixlore.dev>
+References: <590334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590334/commits/f590dd2f952dc31eda3c3ad85663ae6a5c8f2299
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/X16Community/x16-emulator/releases/tag/r49
-Changelog: https://github.com/X16Community/x16-emulator/compare/r48...r49
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590334
-base-commit: 997698dfc61c0a581375ca2ede938007b5c54325
+ pkgs/by-name/x1/x16/package.nix | 15 ++-------------
+ pkgs/by-name/x1/x16/rom.nix     |  4 ++--
+ 2 files changed, 4 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/x1/x16/package.nix b/pkgs/by-name/x1/x16/package.nix
+index f1226c2f2bc9..ce220b559bd4 100644
+--- a/pkgs/by-name/x1/x16/package.nix
++++ b/pkgs/by-name/x1/x16/package.nix
+@@ -2,35 +2,24 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   SDL2,
+   callPackage,
+   zlib,
+   nix-update-script,
+-  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "x16-emulator";
+-  version = "48";
++  version = "49";
+   # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "X16Community";
+     repo = "x16-emulator";
+     tag = "r${finalAttrs.version}";
+-    hash = "sha256-E4TosRoORCWLotOIXROP9oqwqo1IRSa6X13GnmuxE9A=";
++    hash = "sha256-BGo2YCyaWcOkMkzyRBlg8A4rb6hZ19eZTQXkA5Njv/g=";
+   };
+ 
+-  # Fix build on GCC 14
+-  # TODO: Remove for next release as it should already be included in upstream
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/X16Community/x16-emulator/commit/3da83c93d46a99635cf73a6f9fdcf1bd4a4ae04f.patch";
+-      hash = "sha256-DZItqq7B1lXZ6VFsQUdQKn0wt1HaX4ymq2pI2DamY3w=";
+-    })
+-  ];
+-
+   # fix build w/ glibc-2.44
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
+ 
+diff --git a/pkgs/by-name/x1/x16/rom.nix b/pkgs/by-name/x1/x16/rom.nix
+index 111e5712798d..e3a80a6daf62 100644
+--- a/pkgs/by-name/x1/x16/rom.nix
++++ b/pkgs/by-name/x1/x16/rom.nix
+@@ -10,14 +10,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "x16-rom";
+-  version = "48";
++  version = "49";
+   # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "X16Community";
+     repo = "x16-rom";
+     rev = "r${finalAttrs.version}";
+-    hash = "sha256-MXt839wpPdGVFgf1CAqfmWEP2Ws+5uUFOI14vAdUTvk=";
++    hash = "sha256-GckKYgAa9pCsxzrsK3Ke8smQdCAT7bbQnW/sLGBIRNI=";
+   };
+ 
+   nativeBuildInputs = [
