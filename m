@@ -1,58 +1,68 @@
-From: "Filippo-Galli" <Filippo-Galli@users.noreply.github.com>
+From: "Filippo-Galli" <filippo.galli.cr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
-Date: Thu, 19 Nov 2026 14:59:14 +0000
-Message-ID: <590487@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
+Date: Thu, 19 Nov 2026 14:59:16 +0000
+Message-ID: <590487.patch.32bb82f27e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <590487@nixpkgs.nixlore.dev>
+References: <590487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487/commits/32bb82f27e3cabdc9987516678808af9276063b0
 X-GitHub-Login: Filippo-Galli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119145914.W0puwwixnFjqf2-XaNbbG55vBWUW7jtzIMpFwKYxJhU@z>
-
-## Things done
-Update from 3.1.2 to 3.1.3 and added finalAttrs
-
-## Testing
-Successful built:
-- pydantic
-- distributed
-- ray
-- dask
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590487
-base-commit: 75235195229b53a4f7e2c9598094fcc244c0358c
+ .../python-modules/cloudpickle/default.nix         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
+index 9905acef56e2..55a7d3e7984d 100644
+--- a/pkgs/development/python-modules/cloudpickle/default.nix
++++ b/pkgs/development/python-modules/cloudpickle/default.nix
+@@ -7,24 +7,26 @@
+   flit-core,
+ 
+   # tests
++  psutil,
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cloudpickle";
+-  version = "3.1.2";
++  version = "3.1.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cloudpipe";
+     repo = "cloudpickle";
+-    tag = "v${version}";
+-    hash = "sha256-BsCOEpNCNqq8PS+SdbzF1wq0LXEmtcHJs0pdt2qFw/w=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3GEmsJ/tFaVCcXsldYrItZJ2gE7Z2tPYrzdk+zVzlnU=";
+   };
+ 
+   build-system = [ flit-core ];
+ 
+   nativeCheckInputs = [
++    psutil
+     pytestCheckHook
+   ];
+ 
+@@ -37,7 +39,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${src.tag}/CHANGES.md";
++    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${finalAttrs.src.rev}/CHANGES.md";
+     description = "Extended pickling support for Python objects";
+     homepage = "https://github.com/cloudpipe/cloudpickle";
+     license = lib.licenses.bsd3;
+@@ -45,4 +47,4 @@ buildPythonPackage rec {
+       lib.maintainers.Filippo-Galli
+     ];
+   };
+-}
++})
