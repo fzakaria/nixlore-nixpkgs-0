@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cutter
-Date: Wed, 18 Nov 2026 23:56:45 +0000
-Message-ID: <576576.closed.1795046205@nixpkgs.nixlore.dev>
-In-Reply-To: <576576@nixpkgs.nixlore.dev>
-References: <576576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.8.2 -> 3.8.12
+Date: Thu, 19 Nov 2026 13:59:45 +0000
+Message-ID: <576868.c7011267352@nixpkgs.nixlore.dev>
+In-Reply-To: <576868@nixpkgs.nixlore.dev>
+References: <576868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576576
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576868#issuecomment-7011267352
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/issues/590413
