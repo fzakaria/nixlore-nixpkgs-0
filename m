@@ -1,15 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rocksdb: refactor and update to 11.8.1
-Date: Wed, 18 Nov 2026 05:03:27 +0000
-Message-ID: <576026.closed.1794978207@nixpkgs.nixlore.dev>
-In-Reply-To: <576026@nixpkgs.nixlore.dev>
-References: <576026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maa-assistant-arknights: 5.24.2 -> 6.22.0
+Date: Thu, 19 Nov 2026 09:32:18 +0000
+Message-ID: <575756.c7005217389@nixpkgs.nixlore.dev>
+In-Reply-To: <575756@nixpkgs.nixlore.dev>
+References: <575756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576026
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#issuecomment-7005217389
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+bump to [6.22.0](https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.22.0) please?
