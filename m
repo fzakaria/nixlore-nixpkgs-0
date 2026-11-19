@@ -1,54 +1,68 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Ali Rizvi" <contact@frontear.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.astro-build.astro-vscode: 2.17.4 -> 2.17.5, adopt derivation
-Date: Thu, 19 Nov 2026 20:29:01 +0000
-Message-ID: <590583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.astro-build.astro-vscode: 2.17.4 -> 2.17.5
+Date: Thu, 19 Nov 2026 20:29:02 +0000
+Message-ID: <590583.patch.bdeb73c2ca33@nixpkgs.nixlore.dev>
+In-Reply-To: <590583@nixpkgs.nixlore.dev>
+References: <590583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590583/commits/bdeb73c2ca33d468a3ee2ac52bb09098efd4cb53
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ~~Moved the `astro-build.astro-vscode` extension to its own directly and linked it via `callPackage`~~
-- ~~Added platform-specific sources to fix the build failure on Hydra~~
-- As of the latest version of this extension, a universal variant is published, so platform-specific sources are not needed
-- Adopted the derivation
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This version update publishes a universal extension, so `arch` is no longer needed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590583
-base-commit: 2eb66fb45dddd58e33229498981630ebed7b8863
+ .../astro-build.astro-vscode/default.nix      | 27 +++----------------
+ 1 file changed, 3 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/astro-build.astro-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/astro-build.astro-vscode/default.nix
+index a682db0ec3d9..71caba4cf388 100644
+--- a/pkgs/applications/editors/vscode/extensions/astro-build.astro-vscode/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/astro-build.astro-vscode/default.nix
+@@ -1,33 +1,13 @@
+ {
+   lib,
+-  stdenv,
+   vscode-utils,
+ }:
+-
+-let
+-  sources = {
+-    x86_64-linux = {
+-      arch = "linux-x64";
+-      hash = "sha256-FoSeTMDSSvkP7uh4nXTjWdAgIhZjuQ9AtzYjQOPJH7Q=";
+-    };
+-    aarch64-linux = {
+-      arch = "linux-arm64";
+-      hash = "sha256-JRGWsYoJAzACJDcd/RwpP1F9BAs/DJqcsi1rrLNkO4Y=";
+-    };
+-    aarch64-darwin = {
+-      arch = "darwin-arm64";
+-      hash = "sha256-RH9u3fi755jhpQHRF90iYJZGEtG0IGKNp0TsJx+6tGQ=";
+-    };
+-  };
+-  base =
+-    sources.${stdenv.hostPlatform.system}
+-      or (throw "Unsupported platform ${stdenv.hostPlatform.system}");
+-in
+ vscode-utils.buildVscodeMarketplaceExtension {
+-  mktplcRef = base // {
++  mktplcRef = {
+     name = "astro-vscode";
+     publisher = "astro-build";
+-    version = "2.17.4";
++    version = "2.17.5";
++    hash = "sha256-Et49KN7ZWg3RXaqcMJTrfx3kqTZbnsVa8QFhc5FQjnQ=";
+   };
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/astro-build.astro-vscode/changelog";
+@@ -35,7 +15,6 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     downloadPage = "https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode";
+     homepage = "https://github.com/withastro/language-tools";
+     license = lib.licenses.mit;
+-    platforms = lib.attrNames sources;
+     maintainers = [ ];
+   };
+ }
