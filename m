@@ -1,58 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portmaster: 2.2.8 -> 2.2.9
-Date: Thu, 19 Nov 2026 22:45:01 +0000
-Message-ID: <590642.patch.2496be094683@nixpkgs.nixlore.dev>
-In-Reply-To: <590642@nixpkgs.nixlore.dev>
-References: <590642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixVersions.nix_2_36: init
+Date: Thu, 19 Nov 2026 22:45:26 +0000
+Message-ID: <590643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590642/commits/2496be094683749a49b8719867f92c0a90ec40b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590643
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portmaster/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+[Nix 2.36.0 was released](https://discourse.nixos.org/t/nix-2-36-0-released/81345).
 
-diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-index 35ee19ff9222..5a4743aabab2 100644
---- a/pkgs/by-name/po/portmaster/package.nix
-+++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -26,7 +26,7 @@
- }:
- 
- let
--  version = "2.2.8";
-+  version = "2.2.9";
- 
-   nodejsPython = buildPackages.nodejs.python.withPackages (ps: [ ps.setuptools ]);
- 
-@@ -34,7 +34,7 @@ let
-     owner = "safing";
-     repo = "portmaster";
-     tag = "v${version}";
--    hash = "sha256-INqNYIIxrsIcHj2LVcZVEQnnp1gsc6Qp2tG/NMRqWBs=";
-+    hash = "sha256-Cz47Tlxc4HLDoRPN4kds53dYfpCQc7NIggYXM8cgWII=";
-   };
- 
-   portmasterUI = buildNpmPackage {
-@@ -49,7 +49,7 @@ let
-     ];
- 
-     sourceRoot = "${src.name}/desktop/angular";
--    npmDepsHash = "sha256-Tdoqd/tIG0ZuyWIfBJ2i22IMz44SZc4B50zPBGKN75Y=";
-+    npmDepsHash = "sha256-oFo1jXgCSgZYO4NZkVDkeUwI01MsOnw41fyubtGn3Vo=";
- 
-     nativeBuildInputs = [ nodejsPython ];
- 
-@@ -85,7 +85,7 @@ let
-     pname = "portmaster-desktop";
-     inherit version src;
- 
--    cargoHash = "sha256-RO06OFXjPYhSQGayH7gaClF0AdIyLbxnGWtLElrbJKU=";
-+    cargoHash = "sha256-GkuG610sJ2MyS+U6McRxr7JenV2Vxd9IhYOJ0YqtwdE=";
-     cargoRoot = "desktop/tauri/src-tauri";
-     buildAndTestSubdir = finalAttrs.cargoRoot;
- 
+I moved `nixVersions.git` forward too.
+
+Tests on x86_64 linux native work; running a few cross builds also.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590643
+base-commit: 8a8fdae97af9462986b234d2c4a87fc3340adedf
