@@ -1,66 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "shahzadp" <shahzadp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.telnetlib3: 5.0.2 -> 5.0.3
-Date: Thu, 19 Nov 2026 19:50:36 +0000
-Message-ID: <590019.c7020424509@nixpkgs.nixlore.dev>
-In-Reply-To: <590019@nixpkgs.nixlore.dev>
-References: <590019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: move ed from nativeCheckInputs to nativeBuildInputs
+Date: Thu, 19 Nov 2026 19:55:05 +0000
+Message-ID: <590031.c7020527847@nixpkgs.nixlore.dev>
+In-Reply-To: <590031@nixpkgs.nixlore.dev>
+References: <590031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590019#issuecomment-7020424509
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590031#issuecomment-7020527847
+X-GitHub-Login: shahzadp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Thanks for the reviews — both points were correct.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+Cross builds: ed is now a buildInputs (target platform) input in 7aee9892b, so
+the baked path points at the target's ed, not the build machine's. My earlier
+claim that the native output was byte-identical was wrong: a fresh eval shows
+a different output path, and CI computed 79,561 rebuilds, so the base branch
+is now staging. I could not finish a local rebuild here because toolchain
+substitution timed out; CI will do the build.
 
-Command: `nixpkgs-review pr 590019`
-Commit: [`d4114a5e659534ac8123f060453878df58acb605`](https://github.com/NixOS/nixpkgs/commit/d4114a5e659534ac8123f060453878df58acb605) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4114a5e659534ac8123f060453878df58acb605..pull/590019/head))
-Merge: [`73324c9b315cc9a4a25c452aae2e68d9daac1a4c`](https://github.com/NixOS/nixpkgs/commit/73324c9b315cc9a4a25c452aae2e68d9daac1a4c)
+Template: restored, with the previously removed entries back in place.
+Prose: the PR description, the commit message and this comment have been
+rewritten with minimal assistance, disclosed in the trailer.
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/44600213575/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 10 packages built:
-
-- python313Packages.nad-receiver
-- python313Packages.pylutron
-- python313Packages.telnetlib3
-- python314Packages.nad-receiver
-- python314Packages.telnetlib3
-- python314Packages.pylutron
-- renode
-- renode-unstable
-- embedxpl
-- tests.home-assistant-components.lutron
-
----
-### `aarch64-linux`
-:white_check_mark: 10 packages built:
-
-- python313Packages.pylutron
-- python313Packages.telnetlib3
-- python313Packages.nad-receiver
-- python314Packages.nad-receiver
-- python314Packages.telnetlib3
-- python314Packages.pylutron
-- renode-unstable
-- renode
-- embedxpl
-- tests.home-assistant-components.lutron
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 7 packages failed to build:
-
-- embedxpl
-- python313Packages.nad-receiver
-- python313Packages.pylutron
-- python313Packages.telnetlib3
-- python314Packages.nad-receiver
-- python314Packages.pylutron
-- python314Packages.telnetlib3
+If your local change covers the same ground, happy for mine to be superseded.
