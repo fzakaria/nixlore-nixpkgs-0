@@ -1,27 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poptracker: 0.35.4 -> 0.36.0
-Date: Thu, 19 Nov 2026 16:55:11 +0000
-Message-ID: <590491.rc4632129353@nixpkgs.nixlore.dev>
-In-Reply-To: <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
-References: <590491@nixpkgs.nixlore.dev> <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: warn on usage of mingw aliases
+Date: Thu, 19 Nov 2026 16:56:13 +0000
+Message-ID: <590502.r5979538193@nixpkgs.nixlore.dev>
+In-Reply-To: <590502@nixpkgs.nixlore.dev>
+References: <590502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491#discussion_r4632129353
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590502#pullrequestreview-5979538193
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-> @@ -15,35 +15,39 @@
-> [...]
->  
-> -  enableParallelBuilding = true;
-> -
->    nativeBuildInputs = [
-> -    util-linux
-> -    makeWrapper
->      copyDesktopItems
-> +    makeWrapper
+Approved.
 
-Can we use `makeBinaryWrapper` instead?
+Good change, much more clear about what is going on. Diff lgtm.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
