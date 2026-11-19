@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mitmproxy-rs: 0.12.15 -> 0.12.16
-Date: Thu, 19 Nov 2026 16:07:11 +0000
-Message-ID: <590241.merged.1795104431@nixpkgs.nixlore.dev>
-In-Reply-To: <590241@nixpkgs.nixlore.dev>
-References: <590241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wsgidav: 4.4.0 -> 4.4.1
+Date: Thu, 19 Nov 2026 16:15:33 +0000
+Message-ID: <590262.r5978854878@nixpkgs.nixlore.dev>
+In-Reply-To: <590262@nixpkgs.nixlore.dev>
+References: <590262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590262#pullrequestreview-5978854878
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4380d3117f71e037572d3463e82dca380480f5.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
