@@ -1,40 +1,59 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] electron-chromedriver_45: 45.3.4 -> 45.4.1
-Date: Thu, 19 Nov 2026 10:54:30 +0000
-Message-ID: <590350.patch.1eca53ce226a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] electron-source_{43,44}: fix build
+Date: Thu, 19 Nov 2026 10:54:31 +0000
+Message-ID: <590350.patch.d4eba692bd24@nixpkgs.nixlore.dev>
 In-Reply-To: <590350@nixpkgs.nixlore.dev>
 References: <590350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350/commits/1eca53ce226aa251ccbef48a9949af1e26a9aba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350/commits/d4eba692bd24a99234cc685478a84aa3151d9677
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v45.4.1
-- Diff: https://github.com/electron/electron/compare/refs/tags/v45.3.4...v45.4.1
+Since version 43.8.5 and 44.11.5 electron patches files in src/media/test/data
 ---
- pkgs/development/tools/electron/chromedriver/info.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/gc/gclient2nix/gclient2nix.py | 2 +-
+ pkgs/development/tools/electron/info.json  | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index ef7a3612cd6f..05877c1102f9 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -60,11 +60,11 @@
-     },
-     "45": {
-         "hashes": {
--            "aarch64-darwin": "b31198ffad6db412682423599b3cb5aae0b49ae8d4abac839a45c83cc6185fa7",
--            "aarch64-linux": "f0f1b9f113d41bdc0ab768a575817cc6a02e52af1f90a81b77983301a693afb5",
-+            "aarch64-darwin": "7c228de6adab862187e6c134d5b9da6d887aad3e21c230388ff51cf95c849f0c",
-+            "aarch64-linux": "61256e9c154a83232289f2993b85bc279b08080c332f5eeae6da8d6565183c57",
-             "headers": "00xi69gfpgiwg9x10gnbv07fzbvzw6vjmyi124w092cng8pwgr8n",
--            "x86_64-linux": "9ca3c480980a10d090d3b81cb46e786c67e26ac7da2ac22d652c25b0694fc016"
-+            "x86_64-linux": "6d46447609d5ede261ba068ecacca87ed40ae4a8aa6cc50445cd9ea341e260d1"
-         },
--        "version": "45.3.4"
-+        "version": "45.4.1"
-     }
- }
+diff --git a/pkgs/by-name/gc/gclient2nix/gclient2nix.py b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+index d0c27c8fd397..bcc62f9185a0 100755
+--- a/pkgs/by-name/gc/gclient2nix/gclient2nix.py
++++ b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+@@ -177,7 +177,7 @@ class GitilesRepo(Repo):
+             self.args["postFetch"] += "rm -r $out/content/test/data; "
+             self.args["postFetch"] += "rm -rf $out/courgette/testdata; "
+             self.args["postFetch"] += "rm -r $out/extensions/test/data; "
+-            self.args["postFetch"] += "rm -r $out/media/test/data; "
++            self.args["postFetch"] += "rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); "
+ 
+     def get_file(self, filepath: str) -> str:
+         rev_or_tag = self.args['rev'] if 'rev' in self.args else f"refs/tags/{self.args['tag']}"
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index ba49db35d656..703e627d02f1 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -15,8 +15,8 @@
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-S1dNeHATdNesZCAskUoDpeTByyK3ha1Bp2st0h5t95M=",
+-                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
++                    "hash": "sha256-VCmbtrMoJbbfu8/YYAgyIuxQLJBjW4aPBx34VKu+LOU=",
++                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); ",
+                     "tag": "150.0.7871.250",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+@@ -1462,8 +1462,8 @@
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-7xHMDW7T9U1mxXzulkreT+nnYa/S6oR0DUCWWXd0iKE=",
+-                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
++                    "hash": "sha256-//r8o/F25Pea3vr8QwQBOJHmZ4/f1VeXxffMx0amy5E=",
++                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); ",
+                     "tag": "152.0.7977.169",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
