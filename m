@@ -1,27 +1,24 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-release-cli: fix test failing with Go 1.27's encoding/json
-Date: Thu, 19 Nov 2026 20:37:18 +0000
-Message-ID: <590577.c7021544149@nixpkgs.nixlore.dev>
-In-Reply-To: <590577@nixpkgs.nixlore.dev>
-References: <590577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] equibop: 3.2.2 -> 3.3.4
+Date: Thu, 19 Nov 2026 20:37:55 +0000
+Message-ID: <590586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590577#issuecomment-7021544149
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #589090.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 590577`
-Commit: `314a91a85c87e388e81ad815347cf163b85a610d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- gitlab-release-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/590586
+base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
