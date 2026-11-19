@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "cbarrete" <cbarrete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dockerfile: 8.4.6 -> 8.4.7
-Date: Wed, 18 Nov 2026 04:55:37 +0000
-Message-ID: <587019.merged.1794977737@nixpkgs.nixlore.dev>
-In-Reply-To: <587019@nixpkgs.nixlore.dev>
-References: <587019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: 2026-10-15 -> 2026-11-01
+Date: Thu, 19 Nov 2026 04:17:59 +0000
+Message-ID: <586961.c6999540524@nixpkgs.nixlore.dev>
+In-Reply-To: <586961@nixpkgs.nixlore.dev>
+References: <586961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587019
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586961#issuecomment-6999540524
+X-GitHub-Login: cbarrete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08fa52c082422e1c8b1e90ae2208446c8e7ae61c.
+@yzhou216 as in https://github.com/NixOS/nixpkgs/pull/575726#issuecomment-6271076312, it would be helpful if you could share what testing you have conducted, otherwise I have to do it on my side anyway, and I don't want you to waste your time reviewing :)
