@@ -1,55 +1,83 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: 1.6.9 -> 1.7.2
-Date: Thu, 19 Nov 2026 20:31:51 +0000
-Message-ID: <590584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: 1.6.9 -> 1.7.2
+Date: Thu, 19 Nov 2026 20:31:52 +0000
+Message-ID: <590584.patch.8dd8598501b6@nixpkgs.nixlore.dev>
+In-Reply-To: <590584@nixpkgs.nixlore.dev>
+References: <590584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590584/commits/8dd8598501b65bcec44df1248a2926dac67b596f
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-- https://github.com/Vencord/Vesktop/releases/tag/v1.7.0
-- https://github.com/Vencord/Vesktop/releases/tag/v1.7.1
-- https://github.com/Vencord/Vesktop/releases/tag/v1.7.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590584
-base-commit: 7b9a7d2905ede0280f9f9c9d7fa838277c569841
+ pkgs/by-name/ve/vesktop/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 1055eff9565a..5574a0d76e1e 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -12,6 +12,10 @@
+   libicns,
+   pipewire,
+   libpulseaudio,
++  libx11,
++  libxrandr,
++  libxt,
++  libxtst,
+   autoPatchelfHook,
+   pnpm_12,
+   fetchPnpmDeps,
+@@ -30,13 +34,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+-  version = "1.6.9";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Vencord";
+     repo = "Vesktop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UBk3wp1wuMqyY8KMSvc/URAw9awZMFQZrJgQe59PYmA=";
++    hash = "sha256-BvUcoCNUj+O5Qs3V2V4hvZJI6RwcxfmwmPFNYNQXX4U=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -48,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_12;
+     fetcherVersion = 5;
+-    hash = "sha256-efgDw/4orFP9kSWjtkyXcfkXsfYLx4LGTVNKfZ5LhdM=";
++    hash = "sha256-sPc/crZsQM2CNmCiwnxWKLDNMk/Vnsaao97NrUnwdow=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,8 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     jq
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    # vesktop uses venmic, which is a shipped as a prebuilt node module
+-    # and needs to be patched
++    # Vesktop ships prebuilt native Node modules that need to be patched.
+     autoPatchelfHook
+     copyDesktopItems
+     # we use a script wrapper here for environment variable expansion at runtime
+@@ -72,8 +75,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    # Required by the bundled venmic module for screen-share audio.
+     libpulseaudio
+     pipewire
++    # Required by the bundled uiohook-napi module for global keybinds.
++    libx11
++    libxrandr
++    libxt
++    libxtst
+     (lib.getLib stdenv.cc.cc)
+   ];
+ 
