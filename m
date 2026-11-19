@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytz: 2026.5 -> 2026.6
-Date: Thu, 19 Nov 2026 07:32:59 +0000
-Message-ID: <590258.closed.1795073579@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 07:33:01 +0000
+Message-ID: <590258.reopened.1795073581@nixpkgs.nixlore.dev>
 In-Reply-To: <590258@nixpkgs.nixlore.dev>
 References: <590258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
