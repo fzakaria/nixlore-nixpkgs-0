@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation/podman: use stable path for catatonit
-Date: Wed, 18 Nov 2026 09:31:00 +0000
-Message-ID: <579651.merged.1794994260@nixpkgs.nixlore.dev>
-In-Reply-To: <579651@nixpkgs.nixlore.dev>
-References: <579651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asap: 8.0.0 -> 8.0.1, drop OPNA2608 from meta.maintainers
+Date: Thu, 19 Nov 2026 04:13:52 +0000
+Message-ID: <579647.c6999476242@nixpkgs.nixlore.dev>
+In-Reply-To: <579647@nixpkgs.nixlore.dev>
+References: <579647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579651
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579647#issuecomment-6999476242
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b890a979edd75e24463ef948b43b7fbdbcaf9a0.
+Unfortunate, thanks for your time.
