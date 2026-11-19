@@ -1,53 +1,34 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: "Noi0103" <noi0103@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.XSParseKeyword: 0.48 -> 0.51
-Date: Thu, 19 Nov 2026 11:19:13 +0000
-Message-ID: <590390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.XSParseKeyword: 0.48 -> 0.51
+Date: Thu, 19 Nov 2026 11:19:14 +0000
+Message-ID: <590390.patch.5550e94d9dfe@nixpkgs.nixlore.dev>
+In-Reply-To: <590390@nixpkgs.nixlore.dev>
+References: <590390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590390/commits/5550e94d9dfed5c4440d227174ad1d63b30abfc1
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/advisories/GHSA-ch9g-92vf-wwhv
+fixes CVE-2026-85644
 
 Changelog: https://metacpan.org/release/PEVANS/XS-Parse-Keyword-0.51/changes
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590390
-base-commit: df5a274f6ee87fc6705f2434e1245976f928b6c5
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6dd44023e24c..e29cb1eb6981 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -39571,7 +39571,7 @@ with self;
+ 
+   XSParseKeyword = buildPerlModule {
+     pname = "XS-Parse-Keyword";
+-    version = "0.48";
++    version = "0.51";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/P/PE/PEVANS/XS-Parse-Keyword-0.48.tar.gz";
+       hash = "sha256-hXoHC6Rlq1uJ1NjTbZI1jt1m5ee0qRWEYR2FElrJqcc=";
