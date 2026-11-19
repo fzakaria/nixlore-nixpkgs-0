@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Poppler through 26.11.0 Use-After-Free in NSS Signature Verification Backend
-Date: Thu, 19 Nov 2026 11:03:31 +0000
-Message-ID: <590371@nixpkgs.nixlore.dev>
+Subject: Poppler through 26.11.0 Uncontrolled Memory Allocation via Forged HTTP Content-Length
+Date: Thu, 19 Nov 2026 11:03:34 +0000
+Message-ID: <590372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590372
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3532)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3533)
 
-## [CVE-2026-131847](https://tracker.security.nixos.org/suggestions/by-id/74100) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131847))
+## [CVE-2026-131844](https://tracker.security.nixos.org/suggestions/by-id/74130) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131844))
 
-**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,14 +49,15 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Poppler through 26.11.0 Use-After-Free in NSS Signature Verification Backend**
-Poppler through 26.11.0 contains a use-after-free vulnerability in NSSCryptoSignBackend.cc that allows attackers to trigger reads of freed CMS arena memory during repeated signature verification. Attackers can supply a signed PDF embedding the signer certificate to crash applications or pdfsig runs validating multiple signatures, or cause incorrect certificate validation results.
+**Poppler through 26.11.0 Uncontrolled Memory Allocation via Forged HTTP Content-Length**
+Poppler through 26.11.0 contains an uncontrolled memory allocation vulnerability in the libcurl-based remote file loader that trusts unvalidated HEAD Content-Length values in CurlCachedFileLoader::init(). Malicious HTTP servers can return an enormous Content-Length so CachedFile resizes its chunk cache accordingly, aborting pdfinfo or PDFDocFactory-based applications with std::bad_alloc for denial of service.
 
 ### References
 
-- https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1856 (`issue-tracking`)
-- https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.11.0/poppler/NSSCryptoSignBackend.cc#L928-L987 (`technical-description`)
-- [VulnCheck Advisory: Poppler through 26.11.0 Use-After-Free in NSS Signature Verification Backend](https://www.vulncheck.com/advisories/poppler-through-26.11.0-use-after-free-in-nss-signature-verification-backend) (`third-party-advisory`)
+- https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1852 (`issue-tracking`)
+- https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.11.0/poppler/CachedFile.cc (`technical-description`)
+- https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.11.0/poppler/CurlCachedFile.cc (`technical-description`)
+- [VulnCheck Advisory: Poppler through 26.11.0 Uncontrolled Memory Allocation via Forged HTTP Content-Length](https://www.vulncheck.com/advisories/poppler-through-26.11.0-uncontrolled-memory-allocation-via-forged-http-content-length) (`third-party-advisory`)
 
 ## Affected packages
 
@@ -80,4 +81,4 @@ Poppler through 26.11.0 contains a use-after-free vulnerability in NSSCryptoSign
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590371
+GitHub: https://github.com/NixOS/nixpkgs/issues/590372
