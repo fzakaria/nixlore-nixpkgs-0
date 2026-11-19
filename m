@@ -1,42 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-fast-build: 2.0.4 -> 2.1.0
-Date: Thu, 19 Nov 2026 09:16:39 +0000
-Message-ID: <590293.patch.e7b3a5e714ad@nixpkgs.nixlore.dev>
-In-Reply-To: <590293@nixpkgs.nixlore.dev>
-References: <590293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-blocks: init at 0.11.0
+Date: Thu, 19 Nov 2026 09:16:42 +0000
+Message-ID: <590294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590293/commits/e7b3a5e714adb5e756b8ad72ffaa96c6580f0275
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590294
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nix-fast-build/compare/2.0.4...2.1.0
+[Open Blocks](https://openblocks.app/) is a purely XR/VR software and on linux desktop it is not that useful unlike [Open Brush](https://github.com/NixOS/nixpkgs/pull/590295). You can still run it and explore a basic viewport on Linux desktop but on a VR headset ideally it should work if you install it.
 
-Changelog: https://github.com/Mic92/nix-fast-build/releases/tag/2.1.0
+Packaged Icosa Foundation's main project as covered by https://nlnet.nl/project/Icosa-Gallery.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ni/nix-fast-build/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
-index ba1d0630e541..60050a291ea8 100644
---- a/pkgs/by-name/ni/nix-fast-build/package.nix
-+++ b/pkgs/by-name/ni/nix-fast-build/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nix-fast-build";
--  version = "2.0.4";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nix-fast-build";
-     tag = finalAttrs.version;
--    hash = "sha256-sc/NZIHkRhgyAzK8Xn6G++vGrl/Uf7QHh+J5fnZ/o4s=";
-+    hash = "sha256-W356WzCAIrkCq8nQeZHpg541uA3drlotn0KarZTgXOc=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/590294
+base-commit: 2dfaebfb28cd0879fbb3233edea17eadf1600c45
