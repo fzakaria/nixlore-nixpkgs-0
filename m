@@ -1,34 +1,27 @@
-From: "KeksNino" <KeksNino@proton.me>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] equibop: remove unnecessary replace-fail lines
-Date: Thu, 19 Nov 2026 20:37:57 +0000
-Message-ID: <590586.patch.df5c56c227d9@nixpkgs.nixlore.dev>
-In-Reply-To: <590586@nixpkgs.nixlore.dev>
-References: <590586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wifite2: 2.7.0 -> 3.0.0
+Date: Thu, 19 Nov 2026 20:40:17 +0000
+Message-ID: <590578.c7021620290@nixpkgs.nixlore.dev>
+In-Reply-To: <590578@nixpkgs.nixlore.dev>
+References: <590578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590586/commits/df5c56c227d9d91aae8082da7f57197b5426f07d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590578#issuecomment-7021620290
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9594e3b4c0c32d7c516a3673719bbc4cf19e42ab)
----
- pkgs/by-name/eq/equibop/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
-index 3e58e8822b18..5b91177818d2 100644
---- a/pkgs/by-name/eq/equibop/package.nix
-+++ b/pkgs/by-name/eq/equibop/package.nix
-@@ -38,10 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # disable auto updates
-     substituteInPlace src/main/updater.ts \
-       --replace-fail 'const isOutdated = autoUpdater.checkForUpdates().then(res => Boolean(res?.isUpdateAvailable));' 'const isOutdated = false;'
--
--    # Don't copy arrpc into app.asar
--    substituteInPlace package.json \
--      --replace-fail '"static",' '"static", "!static/dist/arrpc*",'
-   '';
- 
-   node-modules = callPackage ./node-modules.nix { equibop = finalAttrs.finalPackage; }; # helps when the parent package is overidden
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590578`
+Commit: `5baf1f08d01beacb58b31d57a6a02c0bcc934782`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wifite2
