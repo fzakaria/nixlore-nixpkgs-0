@@ -1,37 +1,49 @@
-From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_4_0: 4.0.9 -> 4.0.10
-Date: Thu, 19 Nov 2026 11:52:36 +0000
-Message-ID: <590399.patch.a27540aa2d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <590399@nixpkgs.nixlore.dev>
-References: <590399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librashader: 0.11.2 -> 0.12.1
+Date: Thu, 19 Nov 2026 11:53:45 +0000
+Message-ID: <590393.c7008325908@nixpkgs.nixlore.dev>
+In-Reply-To: <590393@nixpkgs.nixlore.dev>
+References: <590393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590399/commits/a27540aa2d6def7b65213b595200f1016ff9eeea
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590393#issuecomment-7008325908
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ruby/ruby/releases/tag/v4.0.10
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Codex (GPT-6.2 Sol)
-(cherry picked from commit 3b123acf9ae23738f45abb9fd15a0ae68fe9eeec)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590393`
+Commit: [`ec2b5af3a752ac506cced369825e4fb4aa29fdbb`](https://github.com/NixOS/nixpkgs/commit/ec2b5af3a752ac506cced369825e4fb4aa29fdbb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec2b5af3a752ac506cced369825e4fb4aa29fdbb..pull/590393/head))
+Merge: [`00ec1856108c511aa75d5779f9f9ec5ea4e643f7`](https://github.com/NixOS/nixpkgs/commit/00ec1856108c511aa75d5779f9f9ec5ea4e643f7)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44515077553/attempts/1
+
 ---
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 573825763beb..560727a45cc2 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -411,8 +411,8 @@ in
-   };
- 
-   ruby_4_0 = generic {
--    version = rubyVersion "4" "0" "9" "";
--    hash = "sha256-w1NQaC/wULeXAtV63kUW5zNgY/UQFV0Z+y+1s/OQlRE=";
-+    version = rubyVersion "4" "0" "10" "";
-+    hash = "sha256-tT7vM3H6XT47dDQO3NAV8G1diFOWjU5TmlJk/OQe2fE=";
-     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
-   };
- 
+- librashader
+- ares
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- librashader
+- ares
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- ares
+- librashader
