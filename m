@@ -1,55 +1,47 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: "Xesxen" <wouter@xesxen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] perlPackages.URI: 5.21 -> 5.36, perlPackages.MIMEBase32: init at 1.303
-Date: Thu, 19 Nov 2026 14:35:08 +0000
-Message-ID: <590483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages: Add MIMEBase32
+Date: Thu, 19 Nov 2026 14:35:09 +0000
+Message-ID: <590483.patch.f14fe8569bed@nixpkgs.nixlore.dev>
+In-Reply-To: <590483@nixpkgs.nixlore.dev>
+References: <590483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590483/commits/f14fe8569bed186814b362ebb3ce330540d9147d
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2026-19953
-
-Backport of https://github.com/NixOS/nixpkgs/pull/556945.
-
-Includes one of commit for `perlPackages.MIMEBase32` from https://github.com/NixOS/nixpkgs/pull/500523 to make the backport work. The other touched packages `perlPackages.Zonemaster*` upgraded major versions, so I avoided adding those too.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit b4c57c5210a4ac5b3d5edd6d41f2ec6eda6ac13f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590483
-base-commit: 23eb0fd0846285fb26c1ff949a5f4414a2e7407a
+ pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f98759b6bb44..470939de1bfd 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21779,6 +21779,23 @@ with self;
+     };
+   };
+ 
++  MIMEBase32 = buildPerlPackage {
++    pname = "MIME-Base32";
++    version = "1.303";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/R/RE/REHSACK/MIME-Base32-1.303.tar.gz";
++      hash = "sha256-qyH6mRMOM6Cv9s21lvZH5eVl0gfWNLou8Gvb71BCTpk=";
++    };
++    meta = {
++      homepage = "https://metacpan.org/release/MIME-Base32";
++      description = "Base32 encoder and decoder";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++    };
++  };
++
+   MIMECharset = buildPerlPackage {
+     pname = "MIME-Charset";
+     version = "1.013.1";
