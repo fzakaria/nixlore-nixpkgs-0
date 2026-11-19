@@ -1,15 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: 2026.1115.0 -> 2026.1117.0
-Date: Thu, 19 Nov 2026 11:21:53 +0000
-Message-ID: <590145.closed.1795087313@nixpkgs.nixlore.dev>
-In-Reply-To: <590145@nixpkgs.nixlore.dev>
-References: <590145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kerbwolf: 1.1.0 -> 2.0.0
+Date: Thu, 19 Nov 2026 11:25:15 +0000
+Message-ID: <590136.r5974106931@nixpkgs.nixlore.dev>
+In-Reply-To: <590136@nixpkgs.nixlore.dev>
+References: <590136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590145
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590136#pullrequestreview-5974106931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
