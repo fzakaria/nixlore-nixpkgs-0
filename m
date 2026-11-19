@@ -1,36 +1,51 @@
-From: "ZeikoFr" <54892453+ZeikoFr@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad: drop unused pytest-image-diff test dependency
-Date: Thu, 19 Nov 2026 17:51:19 +0000
-Message-ID: <590535.patch.542a40fb0c10@nixpkgs.nixlore.dev>
-In-Reply-To: <590535@nixpkgs.nixlore.dev>
-References: <590535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiobookshelf: 2.37.2 -> 2.38.0
+Date: Thu, 19 Nov 2026 17:54:32 +0000
+Message-ID: <590536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590535/commits/542a40fb0c1000f8809203494ab3ae20b1601286
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590536
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream stopped using pytest-image-diff in its QA tests in
-cef4b72b ("Remove image-diff from QA", 2023), but kept it in
-qa/tests/requirements.txt. It is still auto-loaded by pytest and
-pulls in the unmaintained diffimg.
+[Changelog](https://github.com/advplyr/audiobookshelf/releases/tag/v2.38.0)
 
-Upstream issue: https://gitlab.com/kicad/code/kicad/issues/26107
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ki/kicad/base.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/ki/kicad/base.nix b/pkgs/by-name/ki/kicad/base.nix
-index de4b1ae5ec27..d5d971dd3154 100644
---- a/pkgs/by-name/ki/kicad/base.nix
-+++ b/pkgs/by-name/ki/kicad/base.nix
-@@ -167,7 +167,6 @@ stdenv.mkDerivation (finalAttrs: {
-         numpy
-         pytest
-         cairosvg
--        pytest-image-diff
-       ]
-     ))
-     writableTmpDirAsHomeHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/590536
+base-commit: a03938f231bbfdfa7d61597328cff62bd7bd9b70
