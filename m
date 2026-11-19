@@ -1,17 +1,26 @@
-From: "screwys" <screwys@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.18.0 -> 0.19.0 and move to rufin organization
-Date: Thu, 19 Nov 2026 20:22:27 +0000
-Message-ID: <590574.r5982722845@nixpkgs.nixlore.dev>
-In-Reply-To: <590574@nixpkgs.nixlore.dev>
-References: <590574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-release-cli: mark for removal in 27.05
+Date: Thu, 19 Nov 2026 20:22:33 +0000
+Message-ID: <590579.r5982724908@nixpkgs.nixlore.dev>
+In-Reply-To: <590579@nixpkgs.nixlore.dev>
+References: <590579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590574#pullrequestreview-5982722845
-X-GitHub-Login: screwys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590579#pullrequestreview-5982724908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Reviewed-by: screwys <screwys@users.noreply.github.com>
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
