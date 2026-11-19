@@ -1,76 +1,61 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Geany through 2.1.0 OS Command Injection via Filename in Build Commands
-Date: Thu, 19 Nov 2026 12:32:39 +0000
-Message-ID: <590431@nixpkgs.nixlore.dev>
+Subject: Wavelog: Authenticated SSRF-to-Local-File-Read via LotW Import file:// Scheme
+Date: Thu, 19 Nov 2026 12:32:41 +0000
+Message-ID: <590432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590432
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3566)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3567)
 
-## [CVE-2026-132756](https://tracker.security.nixos.org/suggestions/by-id/75064) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-132756))
+## [CVE-2026-55505](https://tracker.security.nixos.org/suggestions/by-id/75096) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-55505))
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+**4.9 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Geany through 2.1.0 OS Command Injection via Filename in Build Commands**
-Geany through 2.1.0 contains an OS command injection vulnerability that allows attackers to run shell commands by embedding metacharacters in filenames substituted into build and execute commands. Attackers can craft a file named with backticks or $(...) that executes via /bin/sh when a user runs Compile, Build or Execute, gaining code execution as the user.
+**Wavelog: Authenticated SSRF-to-Local-File-Read via LotW Import file:// Scheme**
+Wavelog is web-based amateur radio logging software. Prior to 3.2.4, the application/controllers/Lotw.php import() workflow passes the lotw_download_url configuration value to curl without scheme validation, accepts file:// content, and writes the response to a predictable path under ./uploads/ that can be retrieved through an unauthenticated HTTP request. A standard user can trigger the LotW import, although changing lotw_download_url normally requires installer administrator access, and related vulnerabilities can remove that prerequisite. The same missing status-validation pattern affects the LotW lotw_users fetch helper and per-user download helper. This exposes files readable by the www-data user, including environment data, mounted secrets, and application configuration. This issue is fixed in version 3.2.4.
 
 ### References
 
-- https://github.com/geany/geany/issues/4611 (`issue-tracking`)
-- https://github.com/geany/geany/blob/2.1.0/src/utils.c#L2561-L2610 (`technical-description`)
-- https://github.com/geany/geany/blob/2.1.0/src/build.c#L1100-L1111 (`technical-description`)
-- [VulnCheck Advisory: Geany through 2.1.0 OS Command Injection via Filename in Build Commands](https://www.vulncheck.com/advisories/geany-through-2.1.0-os-command-injection-via-filename-in-build-commands) (`third-party-advisory`)
+- [https://github.com/wavelog/wavelog/security/advisories/GHSA-5xph-jv49-jjr8](https://github.com/wavelog/wavelog/security/advisories/GHSA-5xph-jv49-jjr8) (`x_refsource_CONFIRM`)
+- [https://github.com/wavelog/wavelog/pull/3886](https://github.com/wavelog/wavelog/pull/3886) (`x_refsource_MISC`)
+- [https://github.com/wavelog/wavelog/commit/6f16eaccea942e2fb91af4658ce4ae106087daec](https://github.com/wavelog/wavelog/commit/6f16eaccea942e2fb91af4658ce4ae106087daec) (`x_refsource_MISC`)
+- [https://github.com/wavelog/wavelog/releases/tag/3.2.4](https://github.com/wavelog/wavelog/releases/tag/3.2.4) (`x_refsource_MISC`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `geany` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+geany+in%3Atitle))
-  - 2.1@master
-  - 2.1@release-26.05
-- `geany-with-vte` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+geany-with-vte+in%3Atitle))
-  - 2.1@master
-  - 2.1@release-26.05
+- `wavelog` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wavelog+in%3Atitle))
+  - 3.2.5@master
+  - 2.4.2@release-26.05
 
 ## Affected package maintainers
 
-@frlan
+@ethancedwards8
 
 # Next steps
 
@@ -78,4 +63,4 @@ Geany through 2.1.0 contains an OS command injection vulnerability that allows a
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590431
+GitHub: https://github.com/NixOS/nixpkgs/issues/590432
