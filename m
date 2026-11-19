@@ -1,102 +1,71 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] nixos/amazon-init: skip Nix user data when the system can't rebuild
-Date: Thu, 19 Nov 2026 10:12:49 +0000
-Message-ID: <590320.patch.7cf172f5b1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <590320@nixpkgs.nixlore.dev>
-References: <590320@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] nixos/amazon-image: register hybrid images with any boot mode
+Date: Thu, 19 Nov 2026 10:12:50 +0000
+Message-ID: <590319.patch.73ac20aac386@nixpkgs.nixlore.dev>
+In-Reply-To: <590319@nixpkgs.nixlore.dev>
+References: <590319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320/commits/7cf172f5b1f2a395aabd106d51522cf001ad7272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319/commits/73ac20aac38621755e26c6cb715832f27bef6189
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A hybrid image can then be registered as UEFI-only, so it never falls
+back to legacy BIOS and loses UEFI-only features such as Secure Boot.
+
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/modules/virtualisation/amazon-init.nix | 32 +++++++++++++-------
- nixos/tests/ec2-image.nix                    | 14 +++++++++
- 2 files changed, 35 insertions(+), 11 deletions(-)
+ .../maintainers/scripts/ec2/amazon-image.nix  | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
-index d7ada20e0b0b..cf36a7c7bace 100644
---- a/nixos/modules/virtualisation/amazon-init.nix
-+++ b/nixos/modules/virtualisation/amazon-init.nix
-@@ -9,6 +9,8 @@ with lib;
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 46404fad8f13..433563ee16c5 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -429,7 +429,11 @@ in
+               ];
+               default = bootMode;
+               defaultText = literalExpression "config.ec2.bootMode";
+-              description = "How instances boot the image.";
++              description = ''
++                How instances boot the image. Only an image built with
++                `ec2.bootMode = "uefi-preferred"` can be registered with another
++                `BootMode`.
++              '';
+             };
  
- let
-   cfg = config.virtualisation.amazon-init;
-+  # Nix user data ends in `nixos-rebuild switch`.
-+  canRebuild = config.nix.enable && config.system.switch.enable;
- 
-   script = ''
-     #!${pkgs.runtimeShell} -eu
-@@ -17,17 +19,21 @@ let
- 
-     export HOME=/root
-     export PATH=${
--      pkgs.lib.makeBinPath [
--        config.nix.package
--        config.systemd.package
--        pkgs.gnugrep
--        pkgs.git
--        pkgs.gnutar
--        pkgs.gzip
--        pkgs.gnused
--        pkgs.xz
--        config.system.build.nixos-rebuild
--      ]
-+      pkgs.lib.makeBinPath (
-+        [
-+          config.systemd.package
-+          pkgs.gnugrep
-+          pkgs.gnutar
-+          pkgs.gzip
-+          pkgs.gnused
-+          pkgs.xz
-+        ]
-+        ++ optionals canRebuild [
-+          config.nix.package
-+          pkgs.git
-+          config.system.build.nixos-rebuild
-+        ]
-+      )
-     }:$PATH
-     export NIX_PATH=nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
- 
-@@ -48,6 +54,10 @@ let
-       # copy it over. Also, look for a magic three-hash comment and set
-       # that as the channel.
-       if sed '/^\(#\|SSH_HOST_.*\)/d' < "$userData" | grep -q '\S'; then
-+        ${optionalString (!canRebuild) ''
-+          echo "user data looks like a Nix expression, but this system can't rebuild itself; ignoring"
-+          exit
-+        ''}
-         channels="$(grep '^###' "$userData" | sed 's|###\s*||')"
-         while IFS= read -r channel; do
-           echo "writing channel: $channel"
-diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index afedaae89e73..3cd6d83fcb93 100644
---- a/nixos/tests/ec2-image.nix
-+++ b/nixos/tests/ec2-image.nix
-@@ -439,6 +439,20 @@ in
-                 machine.succeed("test -e /root/.nix-defexpr/channels/nixos/default.nix", "test $(stat -c %a /root) = 700")
-               ''}
- 
-+          if not nix_enabled:
-+              with subtest("amazon-init without Nix"):
-+                  def run_amazon_init(user_data):
-+                      with open(user_data_path, "w") as f:
-+                          f.write(user_data)
-+                      machine.succeed("systemctl reset-failed fetch-ec2-metadata; systemctl restart fetch-ec2-metadata")
-+                      machine.succeed("systemctl restart amazon-init")
-+                      return machine.succeed("journalctl -u amazon-init -b --no-pager")
-+
-+                  journal = run_amazon_init("{ ... }: { }\n")
-+                  assert "can't rebuild itself; ignoring" in journal, journal
-+                  run_amazon_init("#!/bin/sh\ntouch /run/user-data-ran\n")
-+                  machine.succeed("test -e /run/user-data-ran")
-+
-           with subtest("Decompression of gzip-compressed user-data"):
-               import gzip as gzip_mod
-               test_data = b"#!/bin/bash\necho gzip-decompression-test\n"
+             VirtualizationType = mkOption {
+@@ -464,7 +468,7 @@ in
+               default = null;
+               description = ''
+                 Set to `"v2.0"` to give instances a NitroTPM. Requires
+-                `ec2.bootMode = "uefi"` or `"uefi-preferred"`.
++                `BootMode = "uefi"` or `"uefi-preferred"`.
+               '';
+             };
+           };
+@@ -526,8 +530,20 @@ in
+         message = "The Amazon image boots with systemd-boot or Limine.";
+       }
+       {
+-        assertion = cfg.registerImage.TpmSupport != null -> bootMode != "legacy-bios";
+-        message = "amazonImage.registerImage.TpmSupport requires ec2.bootMode = \"uefi\" or \"uefi-preferred\".";
++        assertion = cfg.registerImage.TpmSupport != null -> cfg.registerImage.BootMode != "legacy-bios";
++        message = "amazonImage.registerImage.TpmSupport requires amazonImage.registerImage.BootMode = \"uefi\" or \"uefi-preferred\".";
++      }
++      {
++        # A hybrid image boots either way. The others boot only their own way.
++        assertion =
++          cfg.registerImage.BootMode == bootMode
++          ||
++            bootMode == "uefi-preferred"
++            && lib.elem cfg.registerImage.BootMode [
++              "legacy-bios"
++              "uefi"
++            ];
++        message = "amazonImage.registerImage.BootMode = \"${toString cfg.registerImage.BootMode}\" can't boot an image built with ec2.bootMode = \"${bootMode}\".";
+       }
+       {
+         assertion =
