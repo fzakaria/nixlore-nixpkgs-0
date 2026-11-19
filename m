@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.opack2: 0.0.1 -> 0.2.0
-Date: Thu, 19 Nov 2026 06:51:59 +0000
-Message-ID: <590252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.opack2: 0.0.1 -> 0.2.0
+Date: Thu, 19 Nov 2026 06:52:00 +0000
+Message-ID: <590252.patch.04afcdf78c64@nixpkgs.nixlore.dev>
+In-Reply-To: <590252@nixpkgs.nixlore.dev>
+References: <590252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590252/commits/04afcdf78c6477aa045d4a62b7b0694b9033757c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/doronz88/opack2/compare/v0.0.1...v0.2.0
 
 Changelog: https://github.com/doronz88/opack2/releases/tag/v0.2.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590252
-base-commit: 195f0446386a4ac5303617ca7c37656cca4e2104
+ pkgs/development/python-modules/opack2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opack2/default.nix b/pkgs/development/python-modules/opack2/default.nix
+index d2d4830cede0..6b29da530fd3 100644
+--- a/pkgs/development/python-modules/opack2/default.nix
++++ b/pkgs/development/python-modules/opack2/default.nix
+@@ -1,7 +1,7 @@
+ {
+   arrow,
+   buildPythonPackage,
+-  construct,
++  bytestruct,
+   fetchFromGitHub,
+   lib,
+   pytestCheckHook,
+@@ -10,21 +10,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "opack2";
+-  version = "0.0.1";
++  version = "0.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "doronz88";
+     repo = "opack2";
+     tag = "v${version}";
+-    hash = "sha256-7kRR4KOR3Wrya2YE8nL5laXrsnI1lSVZMBEij44J+T0=";
++    hash = "sha256-JOcfchR3ga2QyvtVEWhfIplP1BwwB0SaFY1qe869wuk=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     arrow
+-    construct
++    bytestruct
+   ];
+ 
+   pythonImportsCheck = [ "opack2" ];
