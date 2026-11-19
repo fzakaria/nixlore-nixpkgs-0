@@ -1,26 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: correct Swift documentation on using macro plugins
-Date: Thu, 19 Nov 2026 14:51:47 +0000
-Message-ID: <590486.r5977285436@nixpkgs.nixlore.dev>
-In-Reply-To: <590486@nixpkgs.nixlore.dev>
-References: <590486@nixpkgs.nixlore.dev>
+Subject: Re: brave, brave-origin: CI does not request maintainers as reviewers by default
+Date: Thu, 19 Nov 2026 14:52:29 +0000
+Message-ID: <590481.c7012649519@nixpkgs.nixlore.dev>
+In-Reply-To: <590481@nixpkgs.nixlore.dev>
+References: <590481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590486#pullrequestreview-5977285436
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590481#issuecomment-7012649519
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+review requests are not always reliable outside of by-name. the brave maintainers should add themselves to `ci/OWNERS`, which is much more reliable.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+a line like
+```
+/pkgs/applications/networking/browsers/brave @buckley310 @bachp @JeffLabonte @uskudnik @rachalaraj
+```
+would do, i believe
