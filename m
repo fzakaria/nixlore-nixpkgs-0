@@ -1,17 +1,36 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clion,rider: can no longer be updated due to dependencies on unmaintained components
-Date: Thu, 19 Nov 2026 13:33:10 +0000
-Message-ID: <590447.c7010639076@nixpkgs.nixlore.dev>
-In-Reply-To: <590447@nixpkgs.nixlore.dev>
-References: <590447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] project-graph: fix build
+Date: Thu, 19 Nov 2026 13:33:26 +0000
+Message-ID: <590455.c7010645093@nixpkgs.nixlore.dev>
+In-Reply-To: <590455@nixpkgs.nixlore.dev>
+References: <590455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590447#issuecomment-7010639076
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590455#issuecomment-7010645093
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay, did some digging and i have identified this mysterious `libmsalruntime.so` as specifically [Microsoft.Identity.Client.NativeInterop 0.19.4 (8/8/2025)](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/0.19.4) - at least's a direct match on NT_GNU_BUILD_ID with that package's .nupkg/runtimes/linux-64/native/libmsalruntime.so
+## :white_check_mark: `nixpkgs-review` result
 
-seems to be used for at least nuget authentication in resharper, which *may* not be applicable for clion, but it's still the same underlying engine.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590455`
+Commit: [`8b9b6ebb9ef1d634abfefee074c73e59431f59d2`](https://github.com/NixOS/nixpkgs/commit/8b9b6ebb9ef1d634abfefee074c73e59431f59d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b9b6ebb9ef1d634abfefee074c73e59431f59d2..pull/590455/head))
+Merge: [`41626e493699287e1184e7e2f88cc2b4543897d8`](https://github.com/NixOS/nixpkgs/commit/41626e493699287e1184e7e2f88cc2b4543897d8)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44530518784/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- project-graph
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- project-graph
