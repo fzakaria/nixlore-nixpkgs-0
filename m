@@ -1,17 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.164.2 -> 1.165.0
-Date: Thu, 19 Nov 2026 12:58:33 +0000
-Message-ID: <589972.r5975446404@nixpkgs.nixlore.dev>
-In-Reply-To: <589972@nixpkgs.nixlore.dev>
-References: <589972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [release-26.05] wordpress_7_1: 7.1.4 -> 7.1.5, wordpress_7_0: 7.0.8 -> 7.0.9, wordpress_6_9: 6.9.11 -> 6.9.12, wordpress_6_8: 6.8.12 -> 6.8.13, wordpress_6_7: 6.7.11 -> 6.7.12
+Date: Thu, 19 Nov 2026 13:00:12 +0000
+Message-ID: <590017.c7009839747@nixpkgs.nixlore.dev>
+In-Reply-To: <590017@nixpkgs.nixlore.dev>
+References: <590017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589972#pullrequestreview-5975446404
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590017#issuecomment-7009839747
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590017 --package nixosTests.wordpress`
+Commit: `2e7b1d38648da74a5648ae23a94218db72fecf41`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.wordpress
