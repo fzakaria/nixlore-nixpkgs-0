@@ -1,67 +1,38 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "ZeikoFr" <54892453+ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radar: 1.20.2 -> 1.21.0
-Date: Thu, 19 Nov 2026 22:35:27 +0000
-Message-ID: <590639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radar: update frontend hash in updateScript
+Date: Thu, 19 Nov 2026 22:35:28 +0000
+Message-ID: <590639.patch.b4db734f8976@nixpkgs.nixlore.dev>
+In-Reply-To: <590639@nixpkgs.nixlore.dev>
+References: <590639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590639/commits/b4db734f8976406bbf2ada8c4f012744039cab68
 X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skyhook-io/radar/releases/tag/v1.21.0
-Also passes `--subpackage frontend` to the updateScript.
-Built with the full `go test ./...` suite on x86_64-linux. Not tested on Darwin.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [] aarch64-linux
-  - [] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590639`
-Commit: `473be5fbe55d25c36c8dfad710def35b3f36a234`
-
+Passing --subpackage frontend so nix-update update the frontend
+hashes before goModules.
 ---
-### `x86_64-linux`
+ pkgs/by-name/ra/radar/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-  ✅ 1 package built:
-
-- radar
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/590639
-base-commit: 3ed07adad0d9d8c6e4ff517946b7d61b1d751f78
+diff --git a/pkgs/by-name/ra/radar/package.nix b/pkgs/by-name/ra/radar/package.nix
+index 663750370c9a..91ed73bc6eac 100644
+--- a/pkgs/by-name/ra/radar/package.nix
++++ b/pkgs/by-name/ra/radar/package.nix
+@@ -98,7 +98,12 @@ buildGoModule (finalAttrs: {
+ 
+   passthru = {
+     inherit frontend;
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "frontend"
++      ];
++    };
+   };
+ 
+   meta = {
