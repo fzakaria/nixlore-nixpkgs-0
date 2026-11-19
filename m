@@ -1,45 +1,57 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/37] php.extensions.wikidiff2: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:54 +0000
-Message-ID: <590531.patch.2a1081f464bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/37] php.extensions.xdebug: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:55 +0000
+Message-ID: <590531.patch.4b08b06cc50a@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/2a1081f464bb400627b0cb3e0011e61942e779ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/4b08b06cc50acddbcdf48e3c040d71f5f64df7e7
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/wikidiff2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/php-packages/xdebug/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/php-packages/wikidiff2/default.nix b/pkgs/development/php-packages/wikidiff2/default.nix
-index 4d1df70e3e30..893ffa0af67c 100644
---- a/pkgs/development/php-packages/wikidiff2/default.nix
-+++ b/pkgs/development/php-packages/wikidiff2/default.nix
-@@ -7,14 +7,14 @@
-   libthai,
+diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
+index 914689368d5e..fa68ac5c37d5 100644
+--- a/pkgs/development/php-packages/xdebug/default.nix
++++ b/pkgs/development/php-packages/xdebug/default.nix
+@@ -5,18 +5,14 @@
+   fetchFromGitHub,
  }:
  
--buildPecl rec {
+-let
+-  version = "3.5.3";
+-in
+-buildPecl {
+-  inherit version;
+-
 +buildPecl (finalAttrs: {
-   pname = "wikidiff2";
-   version = "1.14.2";
+   pname = "xdebug";
++  version = "3.5.3";
  
    src = fetchFromGitHub {
-     owner = "wikimedia";
-     repo = "mediawiki-php-wikidiff2";
+     owner = "xdebug";
+     repo = "xdebug";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-rBVwqeNioLXOd6Tr2I/Jw8phL7nYsWseYwk+lZDH2tw=";
+     hash = "sha256-UrRQqnWEE0y8I4DTDWn21yGScG42+XaFFl6UjcJXbtM=";
    };
  
-@@ -28,4 +28,4 @@ buildPecl rec {
-     homepage = "https://www.mediawiki.org/wiki/Wikidiff2";
-     maintainers = with lib.maintainers; [ georgyo ];
+@@ -26,10 +22,10 @@ buildPecl {
+ 
+   meta = {
+     broken = lib.versionAtLeast php.version "8.6";
+-    changelog = "https://github.com/xdebug/xdebug/releases/tag/${version}";
++    changelog = "https://github.com/xdebug/xdebug/releases/tag/${finalAttrs.version}";
+     description = "Provides functions for function traces and profiling";
+     homepage = "https://xdebug.org/";
+     license = lib.licenses.php301;
+     teams = [ lib.teams.php ];
    };
 -}
 +})
