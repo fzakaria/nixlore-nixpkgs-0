@@ -1,44 +1,48 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/37] php.extensions.pinba: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:44 +0000
-Message-ID: <590531.patch.0890952244e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/37] php.extensions.pspell: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:45 +0000
+Message-ID: <590531.patch.cde69dccb531@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/0890952244e065cefefced3ca99c64a61f508f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/cde69dccb531ebe36d9a26f74628e615a6e23306
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/pinba/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/php-packages/pspell/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/php-packages/pinba/default.nix b/pkgs/development/php-packages/pinba/default.nix
-index b01378f946a5..9fe9cddbd2ed 100644
---- a/pkgs/development/php-packages/pinba/default.nix
-+++ b/pkgs/development/php-packages/pinba/default.nix
-@@ -5,14 +5,14 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/php-packages/pspell/default.nix b/pkgs/development/php-packages/pspell/default.nix
+index 0f2a225f9c99..a670e5c1c86f 100644
+--- a/pkgs/development/php-packages/pspell/default.nix
++++ b/pkgs/development/php-packages/pspell/default.nix
+@@ -6,17 +6,14 @@
+   php,
  }:
  
--buildPecl rec {
+-let
+-  version = "1.0.1";
+-in
+-buildPecl {
+-  inherit version;
 +buildPecl (finalAttrs: {
-   pname = "pinba";
-   version = "1.1.2";
+   pname = "pspell";
++  version = "1.0.1";
  
    src = fetchFromGitHub {
-     owner = "tony2001";
-     repo = "pinba_extension";
--    tag = "RELEASE_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    tag = "RELEASE_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-     hash = "sha256-XiK7U770RIn7QX+336z3da+WYGgLnqG4ijyUpQ3GDHM=";
+     owner = "php";
+     repo = "pecl-text-pspell";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-IVBuEVsUKah8W+oVpIPT9Iln6MFox0e5/5Y14/Kgcg4=";
    };
  
-@@ -31,4 +31,4 @@ buildPecl rec {
-     homepage = "http://pinba.org/";
+@@ -31,4 +28,4 @@ buildPecl {
+     license = lib.licenses.php301;
      teams = [ lib.teams.php ];
    };
 -}
