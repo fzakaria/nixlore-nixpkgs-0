@@ -1,63 +1,159 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] nixos/amazon-image: map the architecture to RegisterImage's names
+Subject: [PATCH 06/15] nixos/amazon-image: check the kernel's erofs compression options
 Date: Thu, 19 Nov 2026 10:12:51 +0000
-Message-ID: <590319.patch.9ea821f205a0@nixpkgs.nixlore.dev>
-In-Reply-To: <590319@nixpkgs.nixlore.dev>
-References: <590319@nixpkgs.nixlore.dev>
+Message-ID: <590320.patch.f85d7e37db28@nixpkgs.nixlore.dev>
+In-Reply-To: <590320@nixpkgs.nixlore.dev>
+References: <590320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319/commits/9ea821f205a02cbc85309821911435982a7a4029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320/commits/f85d7e37db280a966e16cced46f74fe55873e876
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazon images only exist for x86_64 and aarch64. linuxArch would pass
-names such as "riscv" to RegisterImage, which rejects them.
+A kernel can be new enough for zstd in erofs but built without
+EROFS_FS_ZIP_ZSTD, as on nixos-26.05, and then fail to mount the store
+in the initrd.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/maintainers/scripts/ec2/amazon-image.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../maintainers/scripts/ec2/amazon-image.nix  | 33 ++++++++---
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/ec2-image-store-compression.nix   | 56 +++++++++++++++++++
+ 3 files changed, 83 insertions(+), 7 deletions(-)
+ create mode 100644 nixos/tests/ec2-image-store-compression.nix
 
 diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 433563ee16c5..432f444cfc00 100644
+index 2b0fd49c15bb..46404fad8f13 100644
 --- a/nixos/maintainers/scripts/ec2/amazon-image.nix
 +++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -17,6 +17,14 @@ let
-     ;
-   inherit (lib.options) literalExpression;
-   cfg = config.amazonImage;
-+  # RegisterImage's names for the architectures EC2 runs.
-+  architecture =
-+    if pkgs.stdenv.hostPlatform.isx86_64 then
-+      "x86_64"
-+    else if pkgs.stdenv.hostPlatform.isAarch64 then
-+      "arm64"
+@@ -64,6 +64,21 @@ let
+ 
+   autoSize = config.virtualisation.diskSize == "auto";
+   erofsStore = cfg.store != "root";
++  inherit (config.boot.kernelPackages) kernel;
++  # Kernels built from a config file list their options in `config`. nixpkgs
++  # kernels declare theirs in the structured configuration.
++  kernelOption =
++    option:
++    if (kernel.config.isSet or (_: false)) option then
++      kernel.config.getValue option
 +    else
-+      null;
-   jsonFormat = pkgs.formats.json { };
-   inherit (config.ec2) bootMode;
-   inherit (config.boot.loader) efi limine;
-@@ -416,8 +424,8 @@ in
-                 "x86_64_mac"
-                 "arm64_mac"
-               ];
--              default = pkgs.stdenv.hostPlatform.linuxArch;
--              defaultText = literalExpression "pkgs.stdenv.hostPlatform.linuxArch";
-+              default = architecture;
-+              defaultText = lib.literalMD ''`"x86_64"` or `"arm64"`, matching the image'';
-               description = "Architecture of the image.";
-             };
++      kernel.configfile.structuredConfig.${option}.tristate or null;
++  erofsZstd = lib.elem (kernelOption "EROFS_FS_ZIP_ZSTD") [
++    "y"
++    "m"
++  ];
++  # EROFS_FS_ZIP, which includes LZ4, is on unless something turns it off.
++  erofsLz4 = kernelOption "EROFS_FS_ZIP" != "n";
+   readOnlyStore = cfg.store == "erofs";
+   # systemd-repart doesn't label erofs file systems.
+   storeDevice = "/dev/disk/by-partlabel/nix-store";
+@@ -343,10 +358,12 @@ in
+         "zstd"
+         "lz4hc"
+       ];
+-      default = "zstd";
++      default = if erofsZstd then "zstd" else "lz4hc";
++      defaultText = lib.literalMD ''`"zstd"` if the kernel enables `EROFS_FS_ZIP_ZSTD`, otherwise `"lz4hc"`'';
+       description = ''
+-        Compression of an erofs Nix store. `"zstd"` makes a smaller image and
+-        needs Linux 6.10 or later. `"lz4hc"` also works on older kernels.
++        Compression of an erofs Nix store. `"zstd"` makes a smaller image but
++        needs a kernel with `EROFS_FS_ZIP_ZSTD`. `"lz4hc"` only needs
++        `EROFS_FS_ZIP`, which kernels enable by default.
+       '';
+     };
  
-@@ -504,6 +512,10 @@ in
-     image.extension = if cfg.format == "vpc" then "vhd" else cfg.format;
- 
-     assertions = [
-+      {
-+        assertion = architecture != null;
-+        message = "amazonImage only builds x86_64 and aarch64 images, not ${pkgs.stdenv.hostPlatform.system}. RegisterImage rejects some other architecture names, such as riscv64's \"riscv\".";
-+      }
+@@ -492,10 +509,12 @@ in
+         message = "amazonImage.store = \"${cfg.store}\" mounts the Nix store in the initrd, which needs boot.initrd.supportedFilesystems.erofs.";
+       }
        {
-         assertion = readOnlyStore -> !(config.nix.gc.automatic || config.nix.optimise.automatic);
-         message = "nix.gc.automatic and nix.optimise.automatic need a writable Nix store, but amazonImage.store = \"erofs\" makes it read-only.";
+-        assertion =
+-          erofsStore && cfg.storeCompression == "zstd"
+-          -> lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.10";
+-        message = "amazonImage.storeCompression = \"zstd\" needs Linux 6.10 or later; use \"lz4hc\" with older kernels.";
++        assertion = erofsStore && cfg.storeCompression == "zstd" -> erofsZstd;
++        message = "amazonImage.storeCompression = \"zstd\" needs a kernel with EROFS_FS_ZIP_ZSTD. Enable it or use \"lz4hc\".";
++      }
++      {
++        assertion = erofsStore && cfg.storeCompression == "lz4hc" -> erofsLz4;
++        message = "amazonImage.storeCompression = \"lz4hc\" needs a kernel with EROFS_FS_ZIP.";
+       }
+       {
+         # systemd-repart skips sources it can't find, so a glob would copy nothing without an error.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f808bea16fdf..0f2f5fb2b343 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -633,6 +633,7 @@ in
+     imports = [ ./ec2-image.nix ];
+     _module.args.store = "erofs-overlay";
+   };
++  ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
+   ec2-image-systemd-boot = runTest {
+     imports = [ ./ec2-image.nix ];
+     _module.args.bootMode = "uefi";
+diff --git a/nixos/tests/ec2-image-store-compression.nix b/nixos/tests/ec2-image-store-compression.nix
+new file mode 100644
+index 000000000000..1f3474af67c8
+--- /dev/null
++++ b/nixos/tests/ec2-image-store-compression.nix
+@@ -0,0 +1,56 @@
++# Checks that amazonImage.storeCompression follows what the kernel can mount.
++{
++  lib,
++  emptyFile,
++  nixos,
++}:
++let
++  eval =
++    modules:
++    (nixos (
++      [
++        ../maintainers/scripts/ec2/amazon-image.nix
++        {
++          system.stateVersion = lib.trivial.release;
++          amazonImage.store = "erofs";
++        }
++      ]
++      ++ modules
++    )).config;
++
++  failedAssertions =
++    config: map (assertion: assertion.message) (lib.filter (a: !a.assertion) config.assertions);
++
++  withoutKernelOption = option: {
++    boot.kernelPatches = [
++      {
++        name = "no-${option}";
++        patch = null;
++        structuredExtraConfig.${option} = lib.mkForce lib.kernel.no;
++      }
++    ];
++  };
++
++  withoutZstd = withoutKernelOption "EROFS_FS_ZIP_ZSTD";
++  withoutZip = withoutKernelOption "EROFS_FS_ZIP";
++
++  fires = message: config: lib.elem message (failedAssertions config);
++
++  default = eval [ ];
++  noZstd = eval [ withoutZstd ];
++in
++assert default.amazonImage.storeCompression == "zstd";
++assert failedAssertions default == [ ];
++assert noZstd.amazonImage.storeCompression == "lz4hc";
++assert failedAssertions noZstd == [ ];
++assert fires
++  ''amazonImage.storeCompression = "zstd" needs a kernel with EROFS_FS_ZIP_ZSTD. Enable it or use "lz4hc".''
++  (eval [
++    withoutZstd
++    { amazonImage.storeCompression = "zstd"; }
++  ]);
++assert fires ''amazonImage.storeCompression = "lz4hc" needs a kernel with EROFS_FS_ZIP.'' (eval [
++  withoutZip
++  withoutZstd
++]);
++emptyFile
