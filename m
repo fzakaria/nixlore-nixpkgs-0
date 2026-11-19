@@ -1,17 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swift: SwiftUI `@State` fails on Darwin since 6.4 (SwiftUIMacros plugin not found)
-Date: Thu, 19 Nov 2026 13:20:05 +0000
-Message-ID: <590363.c7010316195@nixpkgs.nixlore.dev>
-In-Reply-To: <590363@nixpkgs.nixlore.dev>
-References: <590363@nixpkgs.nixlore.dev>
+Subject: Re: clion,rider: can no longer be updated due to dependencies on unmaintained components
+Date: Thu, 19 Nov 2026 13:33:10 +0000
+Message-ID: <590447.c7010639076@nixpkgs.nixlore.dev>
+In-Reply-To: <590447@nixpkgs.nixlore.dev>
+References: <590447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590363#issuecomment-7010316195
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590447#issuecomment-7010639076
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be sufficient to add `open-apple-macros` to your package’s `buildInputs`, but it’s not working. (The [documentation](https://nixos.org/manual/nixpkgs/unstable/#ssec-swift-macros) says `depsBuildBuild`, but that doesn’t work either.)
+okay, did some digging and i have identified this mysterious `libmsalruntime.so` as specifically [Microsoft.Identity.Client.NativeInterop 0.19.4 (8/8/2025)](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/0.19.4) - at least's a direct match on NT_GNU_BUILD_ID with that package's .nupkg/runtimes/linux-64/native/libmsalruntime.so
 
-I’m looking into why it’s not working. We already have a few packages using these macros, but they’re not using SwiftPM. They use their own build systems, which are manually injecting the correct `-external-plugin-path` for the macros.
+seems to be used for at least nuget authentication in resharper, which *may* not be applicable for clion, but it's still the same underlying engine.
