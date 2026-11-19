@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcms: 2.19.1 -> 2.20
-Date: Thu, 12 Nov 2026 19:22:21 +0000
-Message-ID: <583439.r5880670930@nixpkgs.nixlore.dev>
-In-Reply-To: <583439@nixpkgs.nixlore.dev>
-References: <583439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ghostfolio: init
+Date: Thu, 19 Nov 2026 18:56:10 +0000
+Message-ID: <583440.c7018948833@nixpkgs.nixlore.dev>
+In-Reply-To: <583440@nixpkgs.nixlore.dev>
+References: <583440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583439#pullrequestreview-5880670930
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583440#issuecomment-7018948833
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8011
