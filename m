@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytradfri: 14.0.0 -> 15.0.0
-Date: Thu, 19 Nov 2026 21:19:16 +0000
-Message-ID: <590596.merged.1795123156@nixpkgs.nixlore.dev>
-In-Reply-To: <590596@nixpkgs.nixlore.dev>
-References: <590596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] brave, brave-origin: 1.99.57 -> 1.100.58
+Date: Thu, 19 Nov 2026 21:19:21 +0000
+Message-ID: <590610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590596
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f089b9337cb8393f52f673f1b1b81ab1237427b.
+Bot-based backport to `release-26.05`, triggered by a label in #590103.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590610
+base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
