@@ -1,17 +1,27 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_miot: 1.1.5 -> 1.1.6
-Date: Thu, 19 Nov 2026 06:09:51 +0000
-Message-ID: <590231.r5970158307@nixpkgs.nixlore.dev>
-In-Reply-To: <590231@nixpkgs.nixlore.dev>
-References: <590231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.emsutil: 0.8.3-unstable-2026-08-03 -> 1.1.6-unstable-2026-11-18
+Date: Thu, 19 Nov 2026 08:03:36 +0000
+Message-ID: <590213.c7003357622@nixpkgs.nixlore.dev>
+In-Reply-To: <590213@nixpkgs.nixlore.dev>
+References: <590213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590231#pullrequestreview-5970158307
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590213#issuecomment-7003357622
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azuwis <azuwis@users.noreply.github.com>
+> ### `x86_64-linux`
+> ❌ 2 packages failed to build:
+>
+>     * python313Packages.emerge
+>     * python314Packages.emerge
+```
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for emerge-2.8.9-py3-none-any.whl
+       >   - emsutil<0.9.0,>=0.8.3 not satisfied by version 1.1.6
+       For full logs, run:
+         nix log /nix/store/84ck7bkijiisg4favfhradm7rck44ab1-python3.14-emerge-2.8.9.drv
+```
+We can either try relaxing `emsutil`, or wait for https://github.com/NixOS/nixpkgs/pull/589464.
