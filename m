@@ -1,56 +1,55 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/37] php.extensions.gnupg: use `finalattrs` pattern
-Date: Thu, 19 Nov 2026 17:43:29 +0000
-Message-ID: <590531.patch.f468e4427a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/37] php.extensions.imap: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:30 +0000
+Message-ID: <590531.patch.d74b7d618596@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/f468e4427a587d1f2152928e4510e9c4f90eaacb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/d74b7d618596d10eb2c54ffa0c519aa24a654f9e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/gnupg/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/php-packages/imap/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/php-packages/gnupg/default.nix b/pkgs/development/php-packages/gnupg/default.nix
-index 4843214d7c97..8e2e88ae211a 100644
---- a/pkgs/development/php-packages/gnupg/default.nix
-+++ b/pkgs/development/php-packages/gnupg/default.nix
-@@ -9,17 +9,14 @@
-   fetchpatch,
+diff --git a/pkgs/development/php-packages/imap/default.nix b/pkgs/development/php-packages/imap/default.nix
+index a86386184f29..c0c69e9ade3e 100644
+--- a/pkgs/development/php-packages/imap/default.nix
++++ b/pkgs/development/php-packages/imap/default.nix
+@@ -1,7 +1,6 @@
+ {
+   buildPecl,
+   fetchFromGitHub,
+-  fetchpatch,
+   lib,
+   php,
+   libkrb5,
+@@ -12,17 +11,14 @@
+   uwimap,
  }:
  
 -let
 +buildPecl (finalAttrs: {
-   version = "1.5.4";
+   version = "1.0.3";
 -in
 -buildPecl {
 -  inherit version;
-   pname = "gnupg";
+   pname = "imap";
  
    src = fetchFromGitHub {
-     owner = "php-gnupg";
-     repo = "php-gnupg";
--    tag = "gnupg-${version}";
-+    tag = "gnupg-${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-g9w0v9qc/Q5qjB9/ekZyheQ1ClIEqMEoBc32nGWhXYA=";
+     owner = "php";
+     repo = "pecl-mail-imap";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-eDrznw5OtQXJZa7dR9roUiJyINXFZI5qmS+cyoaGHnk=";
    };
-@@ -65,7 +62,7 @@ buildPecl {
-   doCheck = true;
  
-   meta = {
--    changelog = "https://github.com/php-gnupg/php-gnupg/releases/tag/gnupg-${version}";
-+    changelog = "https://github.com/php-gnupg/php-gnupg/releases/tag/gnupg-${finalAttrs.version}";
-     broken = lib.versionAtLeast php.version "8.6";
-     description = "PHP wrapper for GpgME library that provides access to GnuPG";
-     license = lib.licenses.bsd3;
-@@ -73,4 +70,4 @@ buildPecl {
-     maintainers = with lib.maintainers; [ taikx4 ];
+@@ -51,4 +47,4 @@ buildPecl {
+     license = lib.licenses.php301;
      teams = [ lib.teams.php ];
    };
 -}
