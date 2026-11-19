@@ -1,59 +1,63 @@
-From: "sghng" <sghng@users.noreply.github.com>
+From: "Samuel Huang" <hi@sgh.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] excalifont: install complete desktop font
-Date: Thu, 19 Nov 2026 14:17:37 +0000
-Message-ID: <590477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] excalifont: install complete desktop font
+Date: Thu, 19 Nov 2026 14:17:38 +0000
+Message-ID: <590477.patch.0899b5f21240@nixpkgs.nixlore.dev>
+In-Reply-To: <590477@nixpkgs.nixlore.dev>
+References: <590477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590477/commits/0899b5f2124092cc0deb76deaed8d674d2f90f42
 X-GitHub-Login: sghng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`excalifont` currently packages the seven `cn-font-split` web subsets from the Excalidraw app repository. These files have identical family/style metadata and are intended to be combined through CSS `unicode-range`. Desktop consumers do not receive that CSS metadata: Typst, for example, selects one same-variant face and can silently fall back to Libertinus Serif when the selected subset lacks the required glyphs.
+The Excalidraw app repository contains cn-font-split web subsets with identical family/style metadata. Desktop consumers such as Typst can select a subset without the required glyphs and silently fall back to another family.
 
-This PR packages the [complete WOFF2 from a revision-pinned asset in `excalidraw/cli`](https://github.com/excalidraw/cli/blob/d1e716f1aef2c2417772366b3869bbaee7b385c6/.github/assets/banner/Excalifont.woff2). The asset is byte-identical (SHA-256 `ee41ec4c06bfa0728665499de6f4b4019e7953119ab20b5aeb5917f1609c3b2a`) to the download linked from [Excalidraw's official Excalifont page](https://plus.excalidraw.com/excalifont). The derivation decompresses it and installs one complete desktop TTF plus the original WOFF2. The package version is unchanged.
+Package the complete WOFF2 from excalidraw/cli, byte-identical to the download linked from Excalidraw's official font page, and decompress it to a single desktop TTF: https://plus.excalidraw.com/excalifont
 
-The subset definitions are visible in [Excalidraw's `Excalifont/index.ts`](https://github.com/excalidraw/excalidraw/blob/v0.18.1/packages/excalidraw/fonts/Excalifont/index.ts).
-
-Verification included a Typst document containing Latin, Greek, and Cyrillic text. Before this change, `pdffonts` showed only Libertinus Serif; with this change, it shows `Excalifont-Regular` and no Libertinus Serif fallback.
-
-Automation disclosure: Hermes Agent (Kimi k3.1-pro) assisted with the change and this summary. The builds and checks described here were actually executed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`. (Font package; no binaries.)
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (`x86_64-linux`: `excalifont` built successfully.)
-  - [ ] [Package tests] at `passthru.tests`. (None defined.)
-  - [ ] [NixOS tests] in [nixos/tests]. (Not applicable.)
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (Not applicable.)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Additional checks executed: `nix build .#excalifont`, `nixpkgs-review pr 590477 --checkout commit`, `nix run .#nixfmt -- --check pkgs/by-name/ex/excalifont/package.nix`, `git diff --check`, and the Typst/`pdffonts` regression probe described above.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Hermes Agent (Kimi k3.1-pro)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590477
-base-commit: 8349ccb1f49220b86f745b33f7504ef8bcb860b3
+ pkgs/by-name/ex/excalifont/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ex/excalifont/package.nix b/pkgs/by-name/ex/excalifont/package.nix
+index e84c5ef98e74..4727863b1e84 100644
+--- a/pkgs/by-name/ex/excalifont/package.nix
++++ b/pkgs/by-name/ex/excalifont/package.nix
+@@ -11,9 +11,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   src = fetchFromGitHub {
+     owner = "excalidraw";
+-    repo = "excalidraw";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-XhxNXi6JwBq5vw+/6HQTp6NPX3etmCkdBdNboeBru/k=";
++    repo = "cli";
++    rev = "d1e716f1aef2c2417772366b3869bbaee7b385c6";
++    hash = "sha256-ViuUVCpGJmzJQWQiGdDWfbNmjZNfqIpG35G4b3JHG/s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -23,9 +23,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    for file in packages/excalidraw/fonts/Excalifont/*.woff2; do
+-      woff2_decompress $file
+-    done
++    cp .github/assets/banner/Excalifont.woff2 Excalifont-Regular.woff2
++    woff2_decompress Excalifont-Regular.woff2
+ 
+     runHook postBuild
+   '';
+@@ -33,8 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -D -m 444 packages/excalidraw/fonts/Excalifont/*.ttf -t $out/share/fonts/ttf
+-    install -D -m 444 packages/excalidraw/fonts/Excalifont/*.woff2 -t $out/share/fonts/woff2
++    install -D -m 444 Excalifont-Regular.ttf -t $out/share/fonts/ttf
++    install -D -m 444 Excalifont-Regular.woff2 -t $out/share/fonts/woff2
+ 
+     runHook postInstall
+   '';
