@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: 1.0.14 -> 2.0.0
-Date: Thu, 19 Nov 2026 02:32:11 +0000
-Message-ID: <589209.merged.1795055531@nixpkgs.nixlore.dev>
-In-Reply-To: <589209@nixpkgs.nixlore.dev>
-References: <589209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e3-testsuite: drop
+Date: Thu, 19 Nov 2026 04:19:04 +0000
+Message-ID: <589157.r5969251428@nixpkgs.nixlore.dev>
+In-Reply-To: <589157@nixpkgs.nixlore.dev>
+References: <589157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589157#pullrequestreview-5969251428
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4545a6febeffa8e001d0f1a34c30db60bcb1923d.
+Approved.
+
+Good drop. Since it's a leaf package it can be dropped during the freeze. Thanks.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
