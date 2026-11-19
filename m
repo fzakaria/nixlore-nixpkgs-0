@@ -1,56 +1,62 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ukmm: 0.17.1 -> 0.17.3
-Date: Thu, 19 Nov 2026 00:54:03 +0000
-Message-ID: <590183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ukmm: 0.17.1 -> 0.17.3
+Date: Thu, 19 Nov 2026 00:54:04 +0000
+Message-ID: <590183.patch.9f8eed57efc0@nixpkgs.nixlore.dev>
+In-Reply-To: <590183@nixpkgs.nixlore.dev>
+References: <590183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590183/commits/9f8eed57efc07ebacafd6df8168b7187dae5285b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/ukmm/2026-11-18.log
-
-Release: https://github.com/NiceneNerd/UKMM/releases/tag/v0.17.3
-Diff: https://github.com/NiceneNerd/UKMM/compare/v0.17.1...v0.17.3
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590183
-base-commit: c8bff793d9ca03477af3e2b2333543d6319068d1
+ pkgs/by-name/uk/ukmm/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
+index 265cfd6f99c8..8abee2cbb242 100644
+--- a/pkgs/by-name/uk/ukmm/package.nix
++++ b/pkgs/by-name/uk/ukmm/package.nix
+@@ -6,6 +6,7 @@
+   cmake,
+   pkg-config,
+   wrapGAppsHook3,
++  aws-lc,
+   libglvnd,
+   libxkbcommon,
+   openssl,
+@@ -17,25 +18,27 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ukmm";
+-  version = "0.17.1";
++  version = "0.17.3";
+ 
+   src = fetchFromGitHub {
+     owner = "NiceneNerd";
+     repo = "ukmm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1qhBBa6Mzo8XqvzwiHKnP0W9Oo26nvMiwZTzRAnLtfs=";
++    hash = "sha256-6oScJDuxEfYNfrWL2kakTs3wKNju8mcGb7SozR9berc=";
+   };
+ 
+-  cargoHash = "sha256-I39SPTBH4JUx5z65eD2w2ntWKfjWSxweSco6QE9V5sM=";
++  cargoHash = "sha256-L55bxQLoeaPELhDhxyYSQBtNs4IYlNPebryhy6SgH6E=";
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    rustPlatform.bindgenHook
+     wrapGAppsHook3
+     copyDesktopItems
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     libglvnd
+     libxkbcommon
+     openssl
