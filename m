@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] PHP Security updates
-Date: Thu, 19 Nov 2026 14:31:45 +0000
-Message-ID: <590475.c7012108418@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 14:32:12 +0000
+Message-ID: <590475.merged.1795098732@nixpkgs.nixlore.dev>
 In-Reply-To: <590475@nixpkgs.nixlore.dev>
 References: <590475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590475#issuecomment-7012108418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590475
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Buildable on x86_64-linux and aarch64-linux + all php tests for x86_64-linux. I consider this ready to ship.
+Merged into master as b8a59ac94c4c495610130c08e5b4c99c2758b571.
