@@ -1,37 +1,32 @@
-From: "Samuel Holland" <samuel@sholland.org>
+From: "mfukuba" <mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jemalloc: fix musl build by disabling use of sbrk()
-Date: Thu, 19 Nov 2026 05:19:50 +0000
-Message-ID: <590228.patch.4d360362d2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <590228@nixpkgs.nixlore.dev>
-References: <590228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.12 -> 3.4.13
+Date: Thu, 19 Nov 2026 05:21:38 +0000
+Message-ID: <590184.c7000538472@nixpkgs.nixlore.dev>
+In-Reply-To: <590184@nixpkgs.nixlore.dev>
+References: <590184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590228/commits/4d360362d2c205d8a43cf290df8fd4dce7602f8b
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590184#issuecomment-7000538472
+X-GitHub-Login: mfukuba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The positive DSS tests fail on musl because musl's sbrk() is a stub:
+## `nixpkgs-review` result
 
-test_dss_primary_alloc_real_sbrk:test/unit/extent_dss.c:50: Failed assertion: (jet_extent_in_dss(ptr)) == (1) --> false != true: Expected primary DSS allocation
-test_dss_primary_alloc_real_sbrk (non-reentrant): fail
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Since this feature will never work, disable it. This skips the failing
-test cases and fixes the test suite.
+Command: `nixpkgs-review pr 590184 --package ruby_3_4`
+Commit: `b41da7dd00b9a31982cb5e87c3766c0d9bc8d2b4`
+
 ---
- pkgs/by-name/je/jemalloc/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
-index 353a43bbacfc..a3b6a7f3f867 100644
---- a/pkgs/by-name/je/jemalloc/package.nix
-+++ b/pkgs/by-name/je/jemalloc/package.nix
-@@ -82,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # see the comment on stripPrefix
-   ++ lib.optional stripPrefix "--with-jemalloc-prefix="
-   ++ lib.optional disableInitExecTls "--disable-initial-exec-tls"
-+  ++ lib.optional stdenv.hostPlatform.isMusl "--disable-dss"
-   # The upstream default is dependent on the builders' page size
-   # https://github.com/jemalloc/jemalloc/issues/467
-   # https://sources.debian.org/src/jemalloc/5.3.0-3/debian/rules/
+  ✅ 1 package built:
+
+- ruby_3_4
+
+---
+
+Full command: `nixpkgs-review pr 590184 --systems aarch64-darwin --package ruby_3_4 --checkout merge --no-shell --print-result`
+Scope: `ruby_3_4` only on `aarch64-darwin`.
