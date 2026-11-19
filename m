@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pythonRelaxBuildSystemHook: init
-Date: Thu, 19 Nov 2026 15:39:20 +0000
-Message-ID: <590048.rc4631069598@nixpkgs.nixlore.dev>
-In-Reply-To: <590048.rc4621349964@nixpkgs.nixlore.dev>
-References: <590048@nixpkgs.nixlore.dev> <590048.rc4621349964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: unbreak darwin
+Date: Thu, 19 Nov 2026 16:13:54 +0000
+Message-ID: <590037.rc4631579555@nixpkgs.nixlore.dev>
+In-Reply-To: <590037.rc4621127120@nixpkgs.nixlore.dev>
+References: <590037@nixpkgs.nixlore.dev> <590037.rc4621127120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590048#discussion_r4631069598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590037#discussion_r4631579555
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-> @@ -414,6 +414,17 @@ in
->      } ./python-recompile-bytecode-hook.sh
->    ) { };
->  
-> +  pythonRelaxBuildsHook = callPackage (
+> diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
+> @@ -24,57 +24,63 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +      python-telegram-bot
+> +      boto3
+> +      matrix-nio
+> +      subliminal
+> +
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      cryptography
 
-Renamed, thanks.
+weird how linux doesn't require it :eyes:
