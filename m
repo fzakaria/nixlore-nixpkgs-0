@@ -1,44 +1,17 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.etesync: fix compatibility with Peewee 4
-Date: Thu, 19 Nov 2026 10:23:26 +0000
-Message-ID: <590324.patch.434642c30efa@nixpkgs.nixlore.dev>
-In-Reply-To: <590324@nixpkgs.nixlore.dev>
-References: <590324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-bin-21: update for CVE-2026-114938
+Date: Thu, 19 Nov 2026 10:23:47 +0000
+Message-ID: <590303.r5973196677@nixpkgs.nixlore.dev>
+In-Reply-To: <590303@nixpkgs.nixlore.dev>
+References: <590303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590324/commits/434642c30efafac7534b396e9a9f2f746a77fa64
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590303#pullrequestreview-5973196677
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/etesync/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/etesync/default.nix b/pkgs/development/python-modules/etesync/default.nix
-index 86bf22622bb7..314b6c9fb326 100644
---- a/pkgs/development/python-modules/etesync/default.nix
-+++ b/pkgs/development/python-modules/etesync/default.nix
-@@ -34,6 +34,13 @@ buildPythonPackage rec {
-     hash = "sha256-8g9+mSLueJxLcTeWduv+ZWtnWRP+Uk8u5yLhue9OUZc=";
-   };
- 
-+  # Peewee 4 compatibility: https://github.com/etesync/etebase-py/pull/59
-+  postPatch = ''
-+    substituteInPlace etesync/api.py \
-+      --replace-fail "from playhouse.sqlite_ext import SqliteExtDatabase" \
-+        "from peewee import SqliteDatabase as SqliteExtDatabase"
-+  '';
-+
-   propagatedBuildInputs = [
-     appdirs
-     asn1crypto
-@@ -64,7 +71,6 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
--    broken = lib.versionAtLeast peewee.version "4";
-     homepage = "https://www.etesync.com/";
-     description = "Python API to interact with an EteSync server";
-     license = lib.licenses.lgpl3;
+The PR's base branch is set to `master`, but this PR causes 1705 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
