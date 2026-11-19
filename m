@@ -1,101 +1,56 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] process-cpp: 3.1.0 -> 3.1.1
-Date: Thu, 19 Nov 2026 16:35:02 +0000
-Message-ID: <590517.patch.8719ff9df63c@nixpkgs.nixlore.dev>
-In-Reply-To: <590517@nixpkgs.nixlore.dev>
-References: <590517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pokefinder: 4.3.2 -> 4.4.2
+Date: Thu, 19 Nov 2026 16:35:03 +0000
+Message-ID: <590518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590517/commits/8719ff9df63cde6e154f36d9965e70366358fa4a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590518
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/process-cpp/package.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/pokefinder/2026-11-17.log
 
-diff --git a/pkgs/by-name/pr/process-cpp/package.nix b/pkgs/by-name/pr/process-cpp/package.nix
-index 3efcfea94f99..552c11af9b14 100644
---- a/pkgs/by-name/pr/process-cpp/package.nix
-+++ b/pkgs/by-name/pr/process-cpp/package.nix
-@@ -2,8 +2,9 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
--  testers,
-   gitUpdater,
-+  makeFontsConf,
-+  testers,
-   boost,
-   cmake,
-   coreutils,
-@@ -13,18 +14,19 @@
-   lomiri,
-   properties-cpp,
-   pkg-config,
-+  writableTmpDirAsHomeHook,
-   withDocumentation ? true,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "process-cpp";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lib-cpp/process-cpp";
-     rev = finalAttrs.version;
--    hash = "sha256-hS9V1SLO1eaIFz6ppF87c0kXHHQq6ZPOxfr00XuvWhQ=";
-+    hash = "sha256-WVC3kc4ueXjt7ppiobGg9hi4DxgPDGoJ1x4JlHhrysA=";
-   };
- 
-   outputs = [
-@@ -41,10 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'includedir=''${exec_prefix}' 'includedir=''${prefix}'
- 
-     substituteInPlace tests/posix_process_test.cpp \
--      --replace-fail '/usr/bin/sleep' '${lib.getExe' coreutils "sleep"}' \
--      --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
-+      --replace-fail '/usr/bin/sleep' '${lib.getExe' coreutils "sleep"}'
-   '';
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -54,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals withDocumentation [
-     doxygen
-     graphviz
-+    writableTmpDirAsHomeHook # silencing fontconfig warnings
-   ];
- 
-   buildInputs = [
-@@ -65,14 +68,22 @@ stdenv.mkDerivation (finalAttrs: {
-   checkInputs = [ gtest ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-     (lib.cmakeBool "PROCESS_CPP_ENABLE_DOC_GENERATION" withDocumentation)
-   ];
- 
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-+  env = lib.optionalAttrs withDocumentation {
-+    # silence fontconfig warnings
-+    FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+  };
-+
-   passthru = {
--    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+      version = "${lib.versions.major finalAttrs.version}.0.0";
-+    };
-     updateScript = gitUpdater { };
-   };
- 
+Release: https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.4.2
+Changelog: https://github.com/Admiral-Fish/PokeFinder/compare/v4.3.2...v4.4.2
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590518
+base-commit: 4904cd68d87dda89ff98540692c22eadb2f43c3c
