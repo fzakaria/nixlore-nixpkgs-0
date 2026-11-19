@@ -1,112 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuri-becker" <yuri-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmt32emu: 2.8.5 -> 2.8.6
-Date: Thu, 19 Nov 2026 20:48:11 +0000
-Message-ID: <590590.patch.6010913ea438@nixpkgs.nixlore.dev>
-In-Reply-To: <590590@nixpkgs.nixlore.dev>
-References: <590590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add yuri-becker (me) to tiddl maintainers
+Date: Thu, 19 Nov 2026 20:49:21 +0000
+Message-ID: <590591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590590/commits/6010913ea4388d0fa73c2ad0c9dad09a2ed970b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590591
+X-GitHub-Login: yuri-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OPNA2608 <opna2608@protonmail.com>
----
- pkgs/by-name/li/libmt32emu/package.nix | 48 +++++++++++++++++++++-----
- 1 file changed, 39 insertions(+), 9 deletions(-)
+Added myself to the maintainers of tiddl [since quantenzitrone invited me to do so](https://github.com/NixOS/nixpkgs/pull/574197#issuecomment-6996546230).
 
-diff --git a/pkgs/by-name/li/libmt32emu/package.nix b/pkgs/by-name/li/libmt32emu/package.nix
-index 2324cb20d378..a34bd446058f 100644
---- a/pkgs/by-name/li/libmt32emu/package.nix
-+++ b/pkgs/by-name/li/libmt32emu/package.nix
-@@ -4,20 +4,22 @@
-   fetchFromGitHub,
-   gitUpdater,
-   nix,
-+  testers,
-   writeShellApplication,
-   _experimental-update-script-combinators,
-   cmake,
-+  doctest,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmt32emu";
--  version = "2.8.5";
-+  version = "2.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "munt";
-     repo = "munt";
-     tag = "libmt32emu_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-4OgDQ018K4RolmvDnpteZFQoqkWS7n9/o/MziifGDdQ=";
-+    hash = "sha256-vCOec3DwYeQqSDpvGGON5IxI1lueuJM9d8XAufgCL9w=";
-   };
- 
-   outputs = [
-@@ -25,22 +27,48 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace mt32emu/src/mt32emu.pc.in \
-+      --replace-fail \
-+        'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' \
-+        'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
-+      --replace-fail \
-+        'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' \
-+        'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
-+  '';
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     cmake
-   ];
- 
-+  checkInputs = [
-+    doctest
-+  ];
-+
-   cmakeFlags = [
--    "-Dmunt_WITH_MT32EMU_SMF2WAV=OFF"
--    "-Dmunt_WITH_MT32EMU_QT=OFF"
-+    (lib.strings.cmakeBool "munt_WITH_MT32EMU_SMF2WAV" false)
-+    (lib.strings.cmakeBool "munt_WITH_MT32EMU_QT" false)
-+    (lib.strings.cmakeFeature "libmt32emu_MATH_TYPE_FOR_FLOAT_RENDERER" "Standard") # best accuracy
-+    (lib.strings.cmakeBool "libmt32emu_TESTS_DETAILED" true)
-   ];
- 
--  postFixup = ''
--    substituteInPlace "$dev"/lib/pkgconfig/mt32emu.pc \
--      --replace '=''${exec_prefix}//' '=/' \
--      --replace "$dev/$dev/" "$dev/"
--  '';
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   passthru = {
-+    tests = {
-+      cmake = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+        versionCheck = true;
-+      };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+        versionCheck = true;
-+      };
-+    };
-+
-     # Otherwise x.y.z in version != x_y_z in tag, and bump to same version is attempted
-     unfixVersionScript = writeShellApplication {
-       name = "unfix-libmt32emu-version";
-@@ -98,5 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ OPNA2608 ];
-     platforms = lib.platforms.unix; # Not tested on ReactOS yet :)
-+    cmakeConfigModules = [ "MT32Emu" ];
-+    pkgConfigModules = [ "mt32emu" ];
-   };
- })
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590591
+base-commit: c202db0c6a23bcde85ac76a96d49fe52d3d7dfd9
