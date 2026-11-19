@@ -1,36 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snort: fix build with gcc 16
-Date: Thu, 19 Nov 2026 22:26:23 +0000
-Message-ID: <590628.c7023946335@nixpkgs.nixlore.dev>
-In-Reply-To: <590628@nixpkgs.nixlore.dev>
-References: <590628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: fix python path for userscripts (for structuredAttrs)
+Date: Thu, 19 Nov 2026 22:29:03 +0000
+Message-ID: <590637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590628#issuecomment-7023946335
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590637
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+buildPythonApplication now defaults to __structuredAttrs=true, which turns
+propagatedBuildInputs into a bash array, now requiring expansion.
+Otherwise, userscripts fail to import their dependencies:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+    qute-pass: ModuleNotFoundError: No module named 'idna'
+    qute-bitwarden: ModuleNotFoundError: No module named 'tldextract'
+    qute-keepassxc: ModuleNotFoundError: No module named 'nacl'
 
-Command: `nixpkgs-review pr 590628`
-Commit: [`8d78785c310a6dc82692f8a739a067767879443c`](https://github.com/NixOS/nixpkgs/commit/8d78785c310a6dc82692f8a739a067767879443c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d78785c310a6dc82692f8a739a067767879443c..pull/590628/head))
-Merge: [`4fb94c08ba26be5e96ad2ddcd83852177b397db8`](https://github.com/NixOS/nixpkgs/commit/4fb94c08ba26be5e96ad2ddcd83852177b397db8)
+## Things done
 
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44626890512/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- snort
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- snort
+GitHub: https://github.com/NixOS/nixpkgs/pull/590637
+base-commit: 2b2ce1d38449fa5bf638435a5f156d842f85963e
