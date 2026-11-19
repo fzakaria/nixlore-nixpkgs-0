@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: 2026.10.7 -> 2026.11.1, use tmp dir hook
-Date: Thu, 19 Nov 2026 01:03:29 +0000
-Message-ID: <590187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2026.10.7 -> 2026.11.1, use tmp dir hook
+Date: Thu, 19 Nov 2026 01:03:30 +0000
+Message-ID: <590187.patch.de56f2b41049@nixpkgs.nixlore.dev>
+In-Reply-To: <590187@nixpkgs.nixlore.dev>
+References: <590187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590187/commits/de56f2b410490ea96b2d5c496b1a74631eb24598
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,57 @@ Content-Transfer-Encoding: 8bit
 https://github.com/cloudflare/cloudflared/releases/tag/2026.11.1
 Diff: https://github.com/cloudflare/cloudflared/compare/2026.10.7...2026.11.1
 
-Targeting staging-next for Go 1.27.4
-This will need a manual backport, as I've unpinned the Go version here and the default on 26.05 is still 1.26.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590187
-base-commit: a946dc69845d01dd47b4c311e796e90c6961c082
+ pkgs/by-name/cl/cloudflared/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
+index 0feba12153c3..42fba47b03ab 100644
+--- a/pkgs/by-name/cl/cloudflared/package.nix
++++ b/pkgs/by-name/cl/cloudflared/package.nix
+@@ -1,24 +1,25 @@
+ {
+   lib,
+   stdenv,
+-  buildGo127Module,
++  buildGoModule,
+   fetchFromGitHub,
++  writableTmpDirAsHomeHook,
+   callPackage,
+   gitUpdater,
+ }:
+ 
+-buildGo127Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "cloudflared";
+-  version = "2026.10.7";
++  version = "2026.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+     tag = finalAttrs.version;
+-    hash = "sha256-qyGcPCYaa4UT8ws5sUW+SXCp8QWbVniB4QFR8gGE0ds=";
++    hash = "sha256-8QtcFT7H+pNrphkp0dM6RnVahLiOlvLv5A8C4jowdJQ=";
+   };
+ 
+-  vendorHash = "sha256-ah+kI+bWIZqsi9U+AJtWME9rfjTr6QpiLQy0RXNlDzc=";
++  vendorHash = "sha256-F6uCv7vxiRx7AZRqK37b4QG++JnEMez6yhM1qjipxdQ=";
+ 
+   ldflags = [
+     "-s"
+@@ -27,10 +28,10 @@ buildGo127Module (finalAttrs: {
+     "-X github.com/cloudflare/cloudflared/cmd/cloudflared/updater.BuiltForPackageManager=nixpkgs"
+   ];
+ 
+-  preCheck = ''
+-    # Workaround for: sshgen_test.go:74: mkdir /homeless-shelter/.cloudflared: no such file or directory
+-    export HOME="$(mktemp -d)"
++  # Workaround for: sshgen_test.go:74: mkdir /homeless-shelter/.cloudflared: no such file or directory
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
++  preCheck = ''
+     # Workaround for: origin_icmp_proxy_test.go:46:
+     #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
+     substituteInPlace "ingress/origin_icmp_proxy_test.go" \
