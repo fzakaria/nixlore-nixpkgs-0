@@ -1,22 +1,22 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: containerd CRI ExecSync Goroutine Leak Leading to Node-Level Denial of Service
-Date: Thu, 19 Nov 2026 10:52:31 +0000
-Message-ID: <590348@nixpkgs.nixlore.dev>
+Subject: containerd image-triggered daemon crash via malformed digest in subject-annotated descriptor
+Date: Thu, 19 Nov 2026 10:52:33 +0000
+Message-ID: <590349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590349
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3516)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3517)
 
-## [CVE-2026-53495](https://tracker.security.nixos.org/suggestions/by-id/38371) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-53495))
+## [CVE-2026-95839](https://tracker.security.nixos.org/suggestions/by-id/73325) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-95839))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
@@ -27,7 +27,7 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
@@ -49,20 +49,19 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**containerd CRI ExecSync Goroutine Leak Leading to Node-Level Denial of Service**
-containerd is an open-source container runtime. Prior to 1.7.35, 2.0.12, 2.2.8, and 2.3.5, containerd on Linux with the CRI plugin enabled can indefinitely block the drainExecSyncIO goroutine in internal/cri/server/container_execsync.go when CRI ExecSync is used by exec probes or lifecycle hooks that launch long-lived background child processes retaining standard input and output pipes. The input and output drain phase has no default timeout and did not stop when the request context was canceled, so repeated ExecSync invocations can accumulate blocked goroutines and host memory. The resulting resource exhaustion can cause the OOM killer to terminate containerd, leaving the container runtime unavailable until restart. Deployments not using containerd's CRI implementation and containers not running on Linux are not affected. This issue is fixed in versions 1.7.35, 2.0.12, 2.2.8, and 2.3.5.
+**containerd image-triggered daemon crash via malformed digest in subject-annotated descriptor**
+containerd is an open-source container runtime. From 2.2.0 until 2.2.10, 2.3.7, and 2.4.2, image manifest processing through the transfer service can encounter a child descriptor containing the io.containerd.manifest.subject annotation and a malformed digest. Pulling or importing such an image, including through a default CRI PullImage request, can trigger an unrecovered panic and crash the containerd daemon. In Kubernetes, kubelet retries can repeatedly trigger the crash and disrupt container operations on the worker node. This issue is fixed in versions 2.2.10, 2.3.7, and 2.4.2.
 
 ### References
 
-- [https://github.com/containerd/containerd/security/advisories/GHSA-7jxh-36q5-gcqv](https://github.com/containerd/containerd/security/advisories/GHSA-7jxh-36q5-gcqv) (`x_refsource_CONFIRM`)
-- [https://github.com/containerd/containerd/commit/22ccf4314d1fe0834f8e28f10d37d5305ef9880c](https://github.com/containerd/containerd/commit/22ccf4314d1fe0834f8e28f10d37d5305ef9880c) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/commit/5a2a3a759b0d2ad8c821b33c3afc20890daf6d81](https://github.com/containerd/containerd/commit/5a2a3a759b0d2ad8c821b33c3afc20890daf6d81) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/commit/9ec55f024041d0641f6d79841e45c8781141ddaa](https://github.com/containerd/containerd/commit/9ec55f024041d0641f6d79841e45c8781141ddaa) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/commit/eebea8c4c912f44b656c8295c9e6607a19b76650](https://github.com/containerd/containerd/commit/eebea8c4c912f44b656c8295c9e6607a19b76650) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/commit/ff39a972369e2f12fae561a58d658bbf8f2bc318](https://github.com/containerd/containerd/commit/ff39a972369e2f12fae561a58d658bbf8f2bc318) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/releases/tag/v2.0.12](https://github.com/containerd/containerd/releases/tag/v2.0.12) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/releases/tag/v2.2.8](https://github.com/containerd/containerd/releases/tag/v2.2.8) (`x_refsource_MISC`)
-- [https://github.com/containerd/containerd/releases/tag/v2.3.5](https://github.com/containerd/containerd/releases/tag/v2.3.5) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f](https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f) (`x_refsource_CONFIRM`)
+- [https://github.com/containerd/containerd/commit/20a3b31390653d7a83fdaeb0c318b01a263c9d9a](https://github.com/containerd/containerd/commit/20a3b31390653d7a83fdaeb0c318b01a263c9d9a) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/commit/2181d7baa2a303ea2082e5c0f1a7697787b61ef2](https://github.com/containerd/containerd/commit/2181d7baa2a303ea2082e5c0f1a7697787b61ef2) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/commit/2455fec2f7bfa63adb1f993c63ba0cea9cdedb8c](https://github.com/containerd/containerd/commit/2455fec2f7bfa63adb1f993c63ba0cea9cdedb8c) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/commit/a2eb01f667b320b00ec218216f26f7b79197d4cd](https://github.com/containerd/containerd/commit/a2eb01f667b320b00ec218216f26f7b79197d4cd) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/releases/tag/v2.2.10](https://github.com/containerd/containerd/releases/tag/v2.2.10) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/releases/tag/v2.3.7](https://github.com/containerd/containerd/releases/tag/v2.3.7) (`x_refsource_MISC`)
+- [https://github.com/containerd/containerd/releases/tag/v2.4.2](https://github.com/containerd/containerd/releases/tag/v2.4.2) (`x_refsource_MISC`)
 
 ## Affected packages
 
@@ -80,4 +79,4 @@ containerd is an open-source container runtime. Prior to 1.7.35, 2.0.12, 2.2.8, 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590348
+GitHub: https://github.com/NixOS/nixpkgs/issues/590349
