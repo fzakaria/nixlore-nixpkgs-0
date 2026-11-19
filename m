@@ -1,42 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-cli: 2.0.9 -> 2.0.11
-Date: Thu, 19 Nov 2026 23:16:14 +0000
-Message-ID: <590654.c7024918192@nixpkgs.nixlore.dev>
-In-Reply-To: <590654@nixpkgs.nixlore.dev>
-References: <590654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acorns: 1.2.2 -> 1.3.2
+Date: Thu, 19 Nov 2026 23:18:39 +0000
+Message-ID: <590657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590654#issuecomment-7024918192
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590657
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog
+https://github.com/redhat-documentation/acorns/blob/v1.3.2/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+## Things done
 
-Command: `nixpkgs-review pr 590654`
-Commit: [`0c0dc0c434f752451846b8f6e336cae3c9e4f985`](https://github.com/NixOS/nixpkgs/commit/0c0dc0c434f752451846b8f6e336cae3c9e4f985) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c0dc0c434f752451846b8f6e336cae3c9e4f985..pull/590654/head))
-Merge: [`57817e2bcb88088c7a424a9bd2ff6d077d09890f`](https://github.com/NixOS/nixpkgs/commit/57817e2bcb88088c7a424a9bd2ff6d077d09890f)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/44634920036/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mongodb-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mongodb-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mongodb-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/590657
+base-commit: 95230658a9b6027af0e915745a68838accd9da34
