@@ -1,31 +1,24 @@
-From: "Lyn" <me@fugi.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 3.7.22 -> 3.7.24
-Date: Thu, 19 Nov 2026 17:57:34 +0000
-Message-ID: <590537.patch.379ccd68d5f9@nixpkgs.nixlore.dev>
-In-Reply-To: <590537@nixpkgs.nixlore.dev>
-References: <590537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] joplin-desktop: 3.7.21 -> 3.7.22
+Date: Thu, 19 Nov 2026 18:00:28 +0000
+Message-ID: <590538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590537/commits/379ccd68d5f98d51873b42f06338ec5b8bac4131
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joplin-desktop/release-data.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #581668.
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index b6354a812171..507249830a0e 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,6 +1,6 @@
- {
--  "version": "3.7.22",
--  "hash": "sha256-/fepgOVEBFfBW/VkVhihpPfe1GkO7EloKi7zWQavd+8=",
-+  "version": "3.7.24",
-+  "hash": "sha256-diVTuV+E9c2vAQgeeqBcjAqOKe318WtJYdDqJ9m6Pj4=",
-   "plugins": {
-     "io.github.jackgruber.backup": {
-       "name": "joplin-plugin-backup",
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590538
+base-commit: 902c561f27dbd74d8cacd67dfd4d6369e99465b5
