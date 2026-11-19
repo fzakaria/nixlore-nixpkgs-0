@@ -1,43 +1,28 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: 5.14.0 -> 5.15.0
-Date: Thu, 19 Nov 2026 13:05:17 +0000
-Message-ID: <590459.patch.03a2c839d590@nixpkgs.nixlore.dev>
-In-Reply-To: <590459@nixpkgs.nixlore.dev>
-References: <590459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.executorch: 1.5.1 -> 1.6.0
+Date: Thu, 19 Nov 2026 13:06:01 +0000
+Message-ID: <590387.c7009977439@nixpkgs.nixlore.dev>
+In-Reply-To: <590387@nixpkgs.nixlore.dev>
+References: <590387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590459/commits/03a2c839d59078922975e8a1263624ca2e88690a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590387#issuecomment-7009977439
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/aws/aws-lc/releases/tag/v5.15.0
-diff: https://github.com/aws/aws-lc/compare/v5.14.0...v5.15.0
-(cherry picked from commit 4b12715596e2156bf32095d7e3d9fde80e98d610)
----
- pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index bf39785d9367..68308ab2af9b 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -49,7 +49,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "5.14.0";
-+  version = "5.15.0";
- 
-   patches = [
-     ./fix-dynamic-loading-test.patch
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "aws";
-     repo = "aws-lc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MJuQJv9iRuktxUQaIB6GfFeKbV6tWx0DhbmjR47TnK0=";
-+    hash = "sha256-cniDQSJJ+koznu57kQwgOD7ATCg65umNf56T8PinZIM=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590387`
+Commit: `bdcb343ac99aa7e9cf35e583c99a004cf0cbebae`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.executorch
+- python313Packages.executorch
