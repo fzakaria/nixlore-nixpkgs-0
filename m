@@ -1,12 +1,12 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] interlude: 0.7.28.2 -> 0.7.28.9
-Date: Thu, 19 Nov 2026 18:17:41 +0000
-Message-ID: <584776.rc4633123276@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 18:24:03 +0000
+Message-ID: <584776.rc4633192159@nixpkgs.nixlore.dev>
 In-Reply-To: <584776.rc4633003887@nixpkgs.nixlore.dev>
 References: <584776@nixpkgs.nixlore.dev> <584776.rc4633003887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584776#discussion_r4633123276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584776#discussion_r4633192159
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  strictDeps = true;
 
-Actually build succeeds but fetch-deps fails.
+```
+fetching dependencies for interlude-0.7.28.9
+error: boost::bad_format_string: format-string is ill-formed
+```
