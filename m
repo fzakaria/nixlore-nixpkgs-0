@@ -1,128 +1,111 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] amazon-ec2-utils: name EBS volumes with nvme-cli
+Subject: [PATCH 15/15] nixos/tests/ec2-image: add a resize variant
 Date: Thu, 19 Nov 2026 10:13:00 +0000
-Message-ID: <590319.patch.aab09f7b0823@nixpkgs.nixlore.dev>
-In-Reply-To: <590319@nixpkgs.nixlore.dev>
-References: <590319@nixpkgs.nixlore.dev>
+Message-ID: <590320.patch.697d36e34b75@nixpkgs.nixlore.dev>
+In-Reply-To: <590320@nixpkgs.nixlore.dev>
+References: <590320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319/commits/aab09f7b08232ab6cc1b39d8c9b8415100bf77b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320/commits/697d36e34b75616e1d11fc9bb154dcb4b5abdba4
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ebsnvme-id is a Python script. nvme-cli's Amazon plugin reads the same
-device name.
+Grows the disk and reboots, as after growing an EBS volume.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- .../am/amazon-ec2-utils/ebsnvme-bdev.sh       | 13 ++++++
- pkgs/by-name/am/amazon-ec2-utils/package.nix  | 45 +++++++++++++++++++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/am/amazon-ec2-utils/ebsnvme-bdev.sh
+ nixos/tests/all-tests.nix |  4 ++++
+ nixos/tests/ec2-image.nix | 21 +++++++++++++++++----
+ 2 files changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/am/amazon-ec2-utils/ebsnvme-bdev.sh b/pkgs/by-name/am/amazon-ec2-utils/ebsnvme-bdev.sh
-new file mode 100644
-index 000000000000..47e22ee47143
---- /dev/null
-+++ b/pkgs/by-name/am/amazon-ec2-utils/ebsnvme-bdev.sh
-@@ -0,0 +1,13 @@
-+#!/usr/bin/env bash
-+# Prints the device name an EBS volume is attached as, such as xvda, as ebsnvme-id -u does.
-+
-+# ebsnvme-id waits up to the kernel's default admin command timeout, 60 seconds.
-+id_ctrl=$(@timeout@ 60 @nvme@ amzn id-ctrl "$1") || exit
-+while read -r field _ value; do
-+  case $field in
-+    vid) vid=$value ;;
-+    bdev) bdev=${value#/dev/} ;;
-+  esac
-+done <<<"$id_ctrl"
-+@logger@ -t ebsnvme-bdev "$1: vid=$vid bdev=$bdev" || :
-+[[ $vid == 0x1d0f && -n $bdev ]] && echo "$bdev"
-diff --git a/pkgs/by-name/am/amazon-ec2-utils/package.nix b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-index 7a8fff173925..1f3ffb83bdd8 100644
---- a/pkgs/by-name/am/amazon-ec2-utils/package.nix
-+++ b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   bash,
-+  buildPackages,
-   coreutils,
-   curl,
-   fetchFromGitHub,
-@@ -10,7 +11,9 @@
-   installShellFiles,
-   makeWrapper,
-   nix-update-script,
-+  nvme-cli,
-   python3,
-+  replaceVars,
-   stdenv,
-   udevCheckHook,
-   util-linux,
-@@ -39,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace {51-ec2-hvm-devices,70-ec2-nvme-devices}.rules \
-       --replace-fail /usr/sbin $out/bin
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 40c3ba18ee30..d36e5e9778a9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -648,6 +648,10 @@ in
+       verity = true;
+     };
+   };
++  ec2-image-resize = runTest {
++    imports = [ ./ec2-image.nix ];
++    _module.args.resize = true;
++  };
+   ec2-image-root-growth = pkgs.callPackage ./ec2-image-root-growth.nix { };
+   ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
+   ec2-image-systemd-boot = runTest {
+diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
+index 8caef4407ee6..63e66cd49f28 100644
+--- a/nixos/tests/ec2-image.nix
++++ b/nixos/tests/ec2-image.nix
+@@ -13,6 +13,7 @@
+   firmware,
+   perlless,
+   verity,
++  resize,
+   ...
+ }:
  
-+    # Name EBS volumes with nvme-cli rather than the Python ebsnvme-id.
-+    substituteInPlace 70-ec2-nvme-devices.rules \
-+      --replace-fail "ebsnvme-id -u" ebsnvme-bdev
-+
-     substituteInPlace 53-ec2-read-ahead-kb.rules \
-       --replace-fail /bin/awk ${lib.getExe gawk}
-   '';
-@@ -58,6 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -140,6 +141,7 @@ in
+   _module.args.firmware = lib.mkDefault "uefi";
+   _module.args.perlless = lib.mkDefault false;
+   _module.args.verity = lib.mkDefault false;
++  _module.args.resize = lib.mkDefault false;
  
-     install -Dm755 -t $out/bin ebsnvme ec2-metadata ec2nvme-nsid ec2udev-vbd
-     cp -P ebsnvme-id $out/bin/
-+    install -Dm755 ${
-+      replaceVars ./ebsnvme-bdev.sh {
-+        logger = lib.getExe' util-linux "logger";
-+        nvme = lib.getExe nvme-cli;
-+        timeout = lib.getExe' coreutils "timeout";
-+      }
-+    } $out/bin/ebsnvme-bdev
+   name =
+     "ec2-image"
+@@ -150,7 +152,8 @@ in
+     + lib.optionalString (espSize != null) "-esp-${lib.toLower espSize}"
+     + lib.optionalString (firmware == "bios") "-bios"
+     + lib.optionalString perlless "-perlless"
+-    + lib.optionalString verity "-verity";
++    + lib.optionalString verity "-verity"
++    + lib.optionalString resize "-resize";
+   meta = {
+     maintainers = with lib.maintainers; [
+       roberth
+@@ -185,6 +188,7 @@ in
+       import subprocess
+       import tempfile
  
-     install -Dm644 -t $out/lib/udev/rules.d *.rules
++      RESIZE = ${if resize then "True" else "False"}
+       QEMU_IMG = "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img"
  
-@@ -95,6 +109,37 @@ stdenv.mkDerivation (finalAttrs: {
-     $out/bin/ebsnvme --help
-     $out/bin/ebsnvme-id --help 2>&1 | grep -q 'usage: ebsnvme-id id'
+       def partition_number(node):
+@@ -312,7 +316,7 @@ in
+               + " $QEMU_OPTS"
+           )
  
-+    ${lib.optionalString buildPackages.shellcheck-minimal.compiler.bootstrapAvailable "${lib.getExe buildPackages.shellcheck-minimal} $out/bin/ebsnvme-bdev"}
-+
-+    # udev runs it without PATH. Reaching nvme-cli, which rejects /dev/null, shows it still works.
-+    rc=0
-+    env -i $out/bin/ebsnvme-bdev /dev/null 2> stderr || rc=$?
-+    [[ $rc == 1 ]]
-+    grep -q 'Inappropriate ioctl' stderr
-+
-+    # Feed a copy the lines of `nvme amzn id-ctrl` it reads, still without PATH.
-+    mkdir fake-nvme
-+    cat > fake-nvme/nvme <<EOF
-+    #!/bin/sh
-+    [ -n "\$HANG" ] && exec ${lib.getExe' coreutils "sleep"} 600
-+    echo "vid       : \$VID"
-+    echo "bdev      : \$BDEV"
-+    EOF
-+    chmod +x fake-nvme/nvme
-+    cp $out/bin/ebsnvme-bdev fake-nvme/
-+    substituteInPlace fake-nvme/ebsnvme-bdev --replace-fail ${lib.getExe nvme-cli} $PWD/fake-nvme/nvme
-+    bdev() { env -i VID=$1 BDEV=$2 fake-nvme/ebsnvme-bdev /dev/nvme0n1; }
-+    [[ $(bdev 0x1d0f /dev/xvda) == xvda ]]
-+    [[ $(bdev 0x1d0f sdf) == sdf ]]
-+    (! bdev 0x1b36 xvda)
-+    (! bdev 0x1d0f "")
-+
-+    # The helper gives up on a hung nvme after the timeout, cut to a second here.
-+    substituteInPlace fake-nvme/ebsnvme-bdev --replace-fail "timeout 60 " "timeout 1 "
-+    rc=0
-+    timeout -s KILL 10 env -i HANG=1 fake-nvme/ebsnvme-bdev /dev/nvme0n1 || rc=$?
-+    [[ $rc == 124 ]]
-+
-     runHook postInstallCheck
-   '';
+-          return create_machine(start_command), metadata_dir
++          return create_machine(start_command), metadata_dir, disk_image
  
+       store = "${store}"
+       nix_enabled = ${if imageCfg.nix.enable then "True" else "False"}
+@@ -342,7 +346,7 @@ in
+       client_pubkey, client_private_key = generate_client_ssh_key()
+ 
+       # Set up machine with client's public key in metadata service
+-      machine, metadata_dir = setup_machine(temp_dir, client_pubkey)
++      machine, metadata_dir, disk_image = setup_machine(temp_dir, client_pubkey)
+       user_data_path = os.path.join(metadata_dir, "1.0", "user-data")
+ 
+       try:
+@@ -531,7 +535,16 @@ in
+                   assert fs_size > grown["size"] * 512 * 0.9, (fs_size, grown)
+                   return fs_size
+ 
+-              check_growth()
++              fs_size = check_growth()
++
++              if RESIZE:
++                  # As after growing the EBS volume and rebooting.
++                  machine.shutdown()
++                  subprocess.check_call([QEMU_IMG, "resize", disk_image, "12G"])
++                  machine.start()
++                  machine.wait_for_unit("multi-user.target")
++                  grown = check_growth()
++                  assert grown > fs_size + 1024**3, (fs_size, grown)
+ 
+           with subtest("Store paths and profiles"):
+               if nix_enabled:
