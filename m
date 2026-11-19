@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clockify: use finalAttrs, hardcode ${pname}
-Date: Thu, 19 Nov 2026 21:48:55 +0000
-Message-ID: <590105.merged.1795124935@nixpkgs.nixlore.dev>
-In-Reply-To: <590105@nixpkgs.nixlore.dev>
-References: <590105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kirocrew: 0.11.2 -> 0.12.2
+Date: Thu, 19 Nov 2026 22:47:54 +0000
+Message-ID: <590077.r5984660413@nixpkgs.nixlore.dev>
+In-Reply-To: <590077@nixpkgs.nixlore.dev>
+References: <590077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590105
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590077#pullrequestreview-5984660413
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf4b8cd65379b36c5270de91a34056bb0a40e9c2.
+Approved.
+
+works for me on x86_64
+
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>
