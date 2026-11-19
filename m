@@ -1,55 +1,55 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/37] php.extensions.amqp: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:21 +0000
-Message-ID: <590531.patch.332207cb468f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/37] php.extensions.apcu: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:22 +0000
+Message-ID: <590531.patch.320ec0a23260@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/332207cb468fdda9222d12f16366eb0308fba788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/320ec0a23260bbb0d14612a0ebff2c4487789572
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/amqp/default.nix | 13 +++++--------
+ pkgs/development/php-packages/apcu/default.nix | 13 +++++--------
  1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/php-packages/amqp/default.nix b/pkgs/development/php-packages/amqp/default.nix
-index 02abc568b576..480a994254fb 100644
---- a/pkgs/development/php-packages/amqp/default.nix
-+++ b/pkgs/development/php-packages/amqp/default.nix
+diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
+index 246722449cf2..3c1cb8881cc4 100644
+--- a/pkgs/development/php-packages/apcu/default.nix
++++ b/pkgs/development/php-packages/apcu/default.nix
 @@ -6,17 +6,14 @@
-   fetchFromGitHub,
+   fetchpatch,
  }:
  
 -let
--  version = "2.2.0";
+-  version = "5.1.28";
 -in
 -buildPecl {
 -  inherit version;
 +buildPecl (finalAttrs: {
-   pname = "amqp";
-+  version = "2.2.0";
+   pname = "apcu";
++  version = "5.1.28";
  
    src = fetchFromGitHub {
-     owner = "php-amqp";
-     repo = "php-amqp";
+     owner = "krakjoe";
+     repo = "apcu";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-HgwuQWxJFno24yo26qM30Qb8s3L9mYVntvMxC2MYxTk=";
+     hash = "sha256-L8bGSPUuBsZXsJdeY6cVA0DvI2+0wEbNHH6IcfT+cFU=";
    };
  
-@@ -26,10 +23,10 @@ buildPecl {
+@@ -52,10 +49,10 @@ buildPecl {
+   __darwinAllowLocalNetworking = true;
  
    meta = {
-     broken = lib.versionAtLeast php.version "8.6";
--    changelog = "https://github.com/php-amqp/php-amqp/releases/tag/v${version}";
-+    changelog = "https://github.com/php-amqp/php-amqp/releases/tag/v${finalAttrs.version}";
-     description = "PHP extension to communicate with any AMQP compliant server";
+-    changelog = "https://github.com/krakjoe/apcu/releases/tag/v${version}";
++    changelog = "https://github.com/krakjoe/apcu/releases/tag/v${finalAttrs.version}";
+     description = "Userland cache for PHP";
+     homepage = "https://pecl.php.net/package/APCu";
      license = lib.licenses.php301;
-     homepage = "https://github.com/php-amqp/php-amqp";
      teams = [ lib.teams.php ];
    };
 -}
