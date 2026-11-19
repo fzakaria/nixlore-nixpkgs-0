@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-modprobe: 595.71.05 -> 615.71.09
-Date: Wed, 11 Nov 2026 15:44:32 +0000
-Message-ID: <525561.c6800289316@nixpkgs.nixlore.dev>
-In-Reply-To: <525561@nixpkgs.nixlore.dev>
-References: <525561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codexbar-cli: init at 0.31.0
+Date: Thu, 19 Nov 2026 19:34:14 +0000
+Message-ID: <525686.c7020023156@nixpkgs.nixlore.dev>
+In-Reply-To: <525686@nixpkgs.nixlore.dev>
+References: <525686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525561#issuecomment-6800289316
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525686#issuecomment-7020023156
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@GaetanLepage](https://github.com/GaetanLepage) this orphan package seems like a good candidate for adoption by the nvidia-team
-
-Good idea! Done in #586777
+Should be merged with existing codexbar and built from source, but I am no longer using it so closing
