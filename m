@@ -1,57 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-spawn: 0.3.12 -> 0.6.1
-Date: Thu, 19 Nov 2026 13:59:40 +0000
-Message-ID: <590472.patch.f6198a7ee291@nixpkgs.nixlore.dev>
-In-Reply-To: <590472@nixpkgs.nixlore.dev>
-References: <590472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-rs: 0.15.1 -> 0.16.0
+Date: Thu, 19 Nov 2026 14:00:58 +0000
+Message-ID: <590471.c7011296985@nixpkgs.nixlore.dev>
+In-Reply-To: <590471@nixpkgs.nixlore.dev>
+References: <590471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590472/commits/f6198a7ee291554bee5205d34c569f0287fe16bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590471#issuecomment-7011296985
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus-spawn/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/incus-spawn/package.nix b/pkgs/by-name/in/incus-spawn/package.nix
-index 5e65c423942b..c97d9a92162b 100644
---- a/pkgs/by-name/in/incus-spawn/package.nix
-+++ b/pkgs/by-name/in/incus-spawn/package.nix
-@@ -14,7 +14,7 @@
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
--  version = "0.3.12";
-+  version = "0.6.1";
-   pname = "incus-spawn";
- 
-   src =
-@@ -66,21 +66,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-linux-amd64";
--        hash = "sha256-2gJnH6cfQzL1BVDD80yHtWBiJ5p95SjcVshbEF1mIPo=";
-+        hash = "sha256-lrOJos9bRQU2ude+isi/d+R20tq8KrMZMN3d8gvJdH0=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-linux-aarch64";
--        hash = "sha256-Iwg71OUhJNdZc7/z1lVa87CMSKzvVisaat7W1Poxl2c=";
-+        hash = "sha256-4Chbv1uJkjZrcBRHlRL6mU63lPtuJ6PHJ4OkUeN1WNQ=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-macos-aarch64";
--        hash = "sha256-sfEY1AQYJKTEFBOX91QTpQtCgCrd/++eXWLZIgtXE/s=";
-+        hash = "sha256-vsFRCzBZcBtX/Loq0M3e2zOpbCYIXtQ8xWi76LkWkBY=";
-       };
-     };
- 
-     git-remote-isx = fetchurl {
-       url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/git-remote-isx";
--      hash = "sha256-I9zmdLzO7VcfLHdgFD2Lvwiq4fkDw885j1JWsL8c+hA=";
-+      hash = "sha256-Og1xfxjG01/CcmbikeO5H3Jc3Beyctt7KZWr5Lcs9LY=";
-     };
- 
-     tests.version = testers.testVersion {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590471`
+Commit: [`41f11ac485c4ecef6224d5265b6c27df461d4a91`](https://github.com/NixOS/nixpkgs/commit/41f11ac485c4ecef6224d5265b6c27df461d4a91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41f11ac485c4ecef6224d5265b6c27df461d4a91..pull/590471/head))
+Merge: [`937b055728eb5571cbc1997a66e6427487514b20`](https://github.com/NixOS/nixpkgs/commit/937b055728eb5571cbc1997a66e6427487514b20)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44537604684/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- protonup-rs
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- protonup-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
