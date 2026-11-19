@@ -1,27 +1,45 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argo-workflows: 4.0.5 -> 4.1.6
-Date: Thu, 19 Nov 2026 09:48:50 +0000
-Message-ID: <590310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argo-workflows: 4.0.5 -> 4.1.6
+Date: Thu, 19 Nov 2026 09:48:51 +0000
+Message-ID: <590310.patch.f364bab26390@nixpkgs.nixlore.dev>
+In-Reply-To: <590310@nixpkgs.nixlore.dev>
+References: <590310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590310/commits/f364bab26390178ca23eb62445acd46eb16525ee
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __argo-workflows__ from 4.0.5 to 4.1.5.
+Diff: https://github.com/argoproj/argo-workflows/compare/v4.0.5...v4.1.6
 
-### Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested:
-  - [x] Built locally with `nix-build -A argo-workflows`.
-  - [x] Verified binary with `./result/bin/argo version`.
-
+Changelog: https://github.com/argoproj/argo-workflows/blob/v4.1.6/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590310
-base-commit: 59e2ef26167c1724a235b88a99e0daf5c3d0f304
+ pkgs/by-name/ar/argo-workflows/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ar/argo-workflows/package.nix b/pkgs/by-name/ar/argo-workflows/package.nix
+index 2a206fe6fb9b..5ee7f1213e3d 100644
+--- a/pkgs/by-name/ar/argo-workflows/package.nix
++++ b/pkgs/by-name/ar/argo-workflows/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "argo-workflows";
+-  version = "4.0.5";
++  version = "4.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo-workflows";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UmkUFuYFeuyqgdf/ByZkkulkVRregp53bvcyyEKgZQo=";
++    hash = "sha256-HBWtjVJ3aPvus1luNRProRz7lWcDNg0nOsRH31COAJE=";
+   };
+ 
+-  vendorHash = "sha256-UTBM1zd+HrC5bUadn0VSsO52HhqdPGzZwipQv7WOrNU=";
++  vendorHash = "sha256-omXobtLJIQWolpt8KwkBg3F0jqP2ntLOht6MaTdgC3Y=";
+ 
+   doCheck = false;
+ 
