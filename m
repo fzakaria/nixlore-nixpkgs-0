@@ -1,20 +1,21 @@
-From: "husjon" <husjon@users.noreply.github.com>
+From: "jalr" <jalr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pureref: fix fetching pinned version
-Date: Thu, 19 Nov 2026 10:22:08 +0000
-Message-ID: <590021.c7006327763@nixpkgs.nixlore.dev>
-In-Reply-To: <590021@nixpkgs.nixlore.dev>
-References: <590021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome: 2026.10.2 -> 2026.11.0
+Date: Thu, 19 Nov 2026 10:22:30 +0000
+Message-ID: <590030.c7006335577@nixpkgs.nixlore.dev>
+In-Reply-To: <590030@nixpkgs.nixlore.dev>
+References: <590030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590021#issuecomment-7006327763
-X-GitHub-Login: husjon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590030#issuecomment-7006335577
+X-GitHub-Login: jalr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not able to run a full nixpkgs-review, the eval from github seem to have been skipped resulting in the command waiting endlessly.
-Running it with local eval yields no results (see comment edit history).
+Updated the PR based on the review:
 
-I did test building the package manually and the resulting binary is indeed 2.1.3 (while 2.1.4 is the latest).
+- Dropped the new `paho-mqtt_2` package and use the existing `paho-mqtt` (2.2.0) instead.
+- Removed the `python3Packages.python.override` from esphome.
+- Dropped `paho-mqtt_1` (with a `throw` alias in `python-aliases.nix`), as it has no consumers left.
 
-Thanks @BenWithJamInn
+Thanks @thanegill and @hesiod for the review!
