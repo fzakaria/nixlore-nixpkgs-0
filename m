@@ -1,55 +1,35 @@
-From: "cRolandoJr" <cRolandoJr@users.noreply.github.com>
+From: "Rolando Cobis" <cobiscalleja@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Hyprland plugins hymission
-Date: Thu, 19 Nov 2026 02:07:48 +0000
-Message-ID: <590197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cRolandoJr
+Date: Thu, 19 Nov 2026 02:07:49 +0000
+Message-ID: <590197.patch.f7bf34277547@nixpkgs.nixlore.dev>
+In-Reply-To: <590197@nixpkgs.nixlore.dev>
+References: <590197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590197/commits/f7bf3427754703c1a55112eb795657d8f050c040
 X-GitHub-Login: cRolandoJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `hyprlandPlugins.hymission`, a Mission Control-style workspace and window overview plugin for Hyprland.
-
-- Homepage: https://github.com/gfhdhytghd/hymission
-- Built against `hyprland` (`0.57.2`) using `mkHyprlandPlugin` with `doCheck = true` (`100% tests passed out of 21` in `ctest`, 3 hardware/aarch64 tests skipped in sandbox).
-- Adds `cRolandoJr` to `maintainers/maintainer-list.nix`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590197
-base-commit: 4faaecec7e6e832d84ac9b4b66c23af8bda018f5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 85914d9384ac..6d6e2901f200 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6189,6 +6189,12 @@
+     githubId = 4162215;
+     keys = [ { fingerprint = "CE97 9DEE 904C 26AA 3716  78C2 96A4 38F9 EE72 572F"; } ];
+   };
++  cRolandoJr = {
++    name = "Rolando Cobis";
++    email = "cobiscalleja@gmail.com";
++    github = "cRolandoJr";
++    githubId = 128267567;
++  };
+   croots = {
+     name = "Cameron Roots";
+     github = "croots";
