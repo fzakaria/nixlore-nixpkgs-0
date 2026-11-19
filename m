@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pikepdf: 10.18.0 -> 10.18.2
-Date: Thu, 19 Nov 2026 06:57:04 +0000
-Message-ID: <590254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pikepdf: 10.18.0 -> 10.18.2
+Date: Thu, 19 Nov 2026 06:57:05 +0000
+Message-ID: <590254.patch.dbd863788187@nixpkgs.nixlore.dev>
+In-Reply-To: <590254@nixpkgs.nixlore.dev>
+References: <590254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590254/commits/dbd86378818762e5be7f871e458fe662a6feac5e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.0...v10.18.2
 
 Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.2/docs/releasenotes/version10.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590254
-base-commit: 92f326856a64d9cef3df59a75a144d5bd9e9d463
+ pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 4fc9ac5dbab9..91fd0fda1fb5 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -26,7 +26,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pikepdf";
+-  version = "10.18.0";
++  version = "10.18.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-QhjsuXTO28SNFSneqwOXGdjqRuFQWoSHhbvZeMlFR3g=";
++    hash = "sha256-KtBW0UlypZh3XLML285HlAZbelYcXh5AWeQzOoa1+9s=";
+   };
+ 
+   patches = [
