@@ -1,79 +1,53 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bstone: add desktop entry and icon
-Date: Thu, 19 Nov 2026 15:01:37 +0000
-Message-ID: <590489.patch.bec9b52aea56@nixpkgs.nixlore.dev>
-In-Reply-To: <590489@nixpkgs.nixlore.dev>
-References: <590489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libfontenc: 1.1.9 -> 1.1.10, libxfont_2: 2.0.9 -> 2.0.10
+Date: Thu, 19 Nov 2026 15:04:09 +0000
+Message-ID: <590490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489/commits/bec9b52aea5633dc81d33d8de8d65d136461f6d0
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590490
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bs/bstone/package.nix | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+libfontenc announcement: https://lists.x.org/archives/xorg-announce/2026-November/003766.html
+libxfont_2 announcement: https://lists.x.org/archives/xorg-announce/2026-November/003767.html
+advisory: https://lists.x.org/archives/xorg-announce/2026-November/003765.html
 
-diff --git a/pkgs/by-name/bs/bstone/package.nix b/pkgs/by-name/bs/bstone/package.nix
-index 30f24cbf76fa..f001d01a7339 100644
---- a/pkgs/by-name/bs/bstone/package.nix
-+++ b/pkgs/by-name/bs/bstone/package.nix
-@@ -3,6 +3,9 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  copyDesktopItems,
-+  icoutils,
-+  makeDesktopItem,
-   nix-update-script,
-   openal,
-   sdl2-compat,
-@@ -34,7 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'register_destroy_at();' ""
-   '';
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    copyDesktopItems
-+    icoutils
-+  ];
- 
-   buildInputs = [
-     openal
-@@ -61,6 +68,12 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/{bin,share/doc/bstone}
-     mv $out/bstone $out/bin
-     mv $out/*.txt $out/share/doc/bstone
-+
-+    icotool -x $src/src/bstone/src/resources/win32/bstone_icon.ico
-+    for f in bstone_icon_*.png; do
-+      res=$(basename "$f" .png | cut -d_ -f4 | cut -dx -f1-2)
-+      install -Dm644 "$f" "$out/share/icons/hicolor/$res/apps/bstone.png"
-+    done
-   '';
- 
-   doInstallCheck = true;
-@@ -70,6 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "bstone";
-+      categories = [
-+        "Game"
-+        "ActionGame"
-+      ];
-+      comment = finalAttrs.meta.description;
-+      desktopName = "BStone";
-+      exec = "bstone";
-+      icon = "bstone";
-+    })
-+  ];
-+
-   preVersionCheck = ''
-     export SDL_VIDEODRIVER=dummy
-   '';
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590490
+base-commit: e63a049b0ae5a6b4683b3dd537cce983700e49f5
