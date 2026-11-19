@@ -1,56 +1,39 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pysolfc: 3.4.1 -> 3.7.0
-Date: Thu, 19 Nov 2026 10:32:14 +0000
-Message-ID: <590328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pysolfc: 3.4.1 -> 3.7.0
+Date: Thu, 19 Nov 2026 10:32:15 +0000
+Message-ID: <590328.patch.72b97b018daf@nixpkgs.nixlore.dev>
+In-Reply-To: <590328@nixpkgs.nixlore.dev>
+References: <590328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590328/commits/72b97b018dafe4c47febc9b54fc93ed214128765
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/pysolfc/2026-11-09.log
-
-Release: https://github.com/shlomif/PySolFC/releases/tag/pysolfc-3.7.0
-Changelog: https://github.com/shlomif/PySolFC/compare/pysolfc-3.4.1...pysolfc-3.7.0
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590328
-base-commit: 3f013524770c574958a53caf2a71d7e0b081b66d
+ pkgs/by-name/py/pysolfc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/py/pysolfc/package.nix b/pkgs/by-name/py/pysolfc/package.nix
+index 38b6787cae30..2b7ae979b270 100644
+--- a/pkgs/by-name/py/pysolfc/package.nix
++++ b/pkgs/by-name/py/pysolfc/package.nix
+@@ -12,12 +12,12 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pysolfc";
+-  version = "3.4.1";
++  version = "3.7.0";
+   format = "setuptools";
+ 
+   src = fetchzip {
+-    url = "mirror://sourceforge/pysolfc/PySolFC-${version}.tar.xz";
+-    hash = "sha256-jijrrWhj80n/XFKMFLptDZCsclIhdJHiTrX6CGjVju8=";
++    url = "mirror://sourceforge/pysolfc/PySolFC/PySolFC-${version}/pysolfc-${version}.tar.xz";
++    hash = "sha256-bjEfGb/cdN9ZiP+m639ty5EXb3g4HqpXTEru0ucv4DI=";
+   };
+ 
+   cardsets = stdenv.mkDerivation rec {
