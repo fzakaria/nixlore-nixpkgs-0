@@ -1,51 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/frigate: factor out detector discovery logic
-Date: Thu, 19 Nov 2026 16:59:23 +0000
-Message-ID: <590523.patch.5640ae2b14ba@nixpkgs.nixlore.dev>
-In-Reply-To: <590523@nixpkgs.nixlore.dev>
-References: <590523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: 0.35.4 -> 0.36.0
+Date: Thu, 19 Nov 2026 16:59:35 +0000
+Message-ID: <590491.rc4632184405@nixpkgs.nixlore.dev>
+In-Reply-To: <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
+References: <590491@nixpkgs.nixlore.dev> <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590523/commits/5640ae2b14bae187a4abd1136b1635ed098cf23d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491#discussion_r4632184405
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/video/frigate.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
+> @@ -55,28 +59,43 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "native"
+> -    "CONF=RELEASE"
+> -    "VERSION=v${finalAttrs.version}"
+> +  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+> +
+> +  checkInputs = [ gtest ];
+> +
+> +  mesonBuildType = "release";
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index d28f3bc1d5f9..64410ee9d4b7 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -145,10 +145,25 @@ let
- 
-   # Discover configured detectors for acceleration support
-   detectors = attrValues cfg.settings.detectors or { };
--  withCoralUSB = any (d: d.type == "edgetpu" && hasPrefix "usb" d.device or "") detectors;
--  withCoralPCI = any (d: d.type == "edgetpu" && hasPrefix "pci" d.device or "") detectors;
-+  hasDetector =
-+    {
-+      type,
-+      devicePrefix ? null,
-+    }:
-+    any (
-+      d: d.type == type && (devicePrefix == null || hasPrefix devicePrefix (d.device or ""))
-+    ) detectors;
-+
-+  withCoralUSB = hasDetector {
-+    type = "edgetpu";
-+    devicePrefix = "usb";
-+  };
-+  withCoralPCI = hasDetector {
-+    type = "edgetpu";
-+    devicePrefix = "pci";
-+  };
-   withCoral = withCoralPCI || withCoralUSB;
--  withOpenVINO = any (d: d.type == "openvino") detectors;
-+  withOpenVINO = hasDetector { type = "openvino"; };
- in
- 
- {
+(non-blocking nit) I'd prefer if `buildPhase`-related stuff was placed above the `checkPhase`-related things, since it follows the execution order and makes it a bit clearer, at least to me. Feel free to just mark as resolved if you don't think this is worth the change.
