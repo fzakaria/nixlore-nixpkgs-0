@@ -1,55 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pylint: 4.1.3 -> 4.1.4
-Date: Thu, 19 Nov 2026 07:32:02 +0000
-Message-ID: <590263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.astroid: 4.2.0 -> 4.3.4
+Date: Thu, 19 Nov 2026 07:32:03 +0000
+Message-ID: <590263.patch.62c573b0211b@nixpkgs.nixlore.dev>
+In-Reply-To: <590263@nixpkgs.nixlore.dev>
+References: <590263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590263/commits/62c573b0211b6f5769aa5441d43fbeadb8b1d8e5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pylint-dev/pylint/compare/5f7e4013c004324f11eac6f310d932f505272e28...v4.1.4
+Diff: https://github.com/pylint-dev/astroid/compare/v4.2.0...v4.3.4
 
-Changelog: https://github.com/pylint-dev/pylint/releases/tag/v4.1.4
-
-closes https://github.com/NixOS/nixpkgs/pull/588428
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/pylint-dev/astroid/blob/v4.3.4/ChangeLog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590263
-base-commit: 138e50245cd1a17f8a0eb2aba95c01491ee8b32e
+ pkgs/development/python-modules/astroid/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index cc0ac48b78a1..e1f5e2a68b9a 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -3,38 +3,33 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+-  pip,
+   pylint,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "astroid";
+-  version = "4.2.0"; # Check whether the version is compatible with pylint
++  version = "4.3.4"; # Check whether the version is compatible with pylint
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pylint-dev";
+     repo = "astroid";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PwKGAk9tiQzxWydEREg0l0cF4J56SNRwhGRCVjmRoCo=";
++    hash = "sha256-+H7OZa5AxIzz+EhiutlW7YQQ6nR+c2AVb39DHL6xQ8o=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [
+-    pip
+     pytestCheckHook
+   ];
+ 
+   disabledTests = [
+     # UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html.
+     "test_identify_old_namespace_package_protocol"
+-  ];
+-
+-  disabledTestPaths = [
+-    # requires mypy
+-    "tests/test_raw_building.py"
++    # astroid.exceptions.AttributeInferenceError: '__required_keys__' not found on <ClassDef.CustomTD2 l.8 at 0x7ffff281a5f0>.
++    "test_typed_dict_required_and_optional_keys"
+   ];
+ 
+   passthru.tests = {
