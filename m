@@ -1,15 +1,26 @@
-From: "gerrydoro" <gerrydoro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into nixos-module-opencode
-Date: Thu, 19 Nov 2026 23:14:06 +0000
-Message-ID: <590656.patch.f27e23297f27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/opencode: init
+Date: Thu, 19 Nov 2026 23:14:52 +0000
+Message-ID: <590656.r5984939416@nixpkgs.nixlore.dev>
 In-Reply-To: <590656@nixpkgs.nixlore.dev>
 References: <590656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590656/commits/f27e23297f27e53e62a3e3db1cc7c423f1726ca9
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590656#pullrequestreview-5984939416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f27e23297f27e53e62a3e3db1cc7c423f1726ca9 is a merge and has no patch of its own.]
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
