@@ -1,21 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphest: use static libs from this package set
-Date: Thu, 19 Nov 2026 03:08:37 +0000
-Message-ID: <590091.c6998473110@nixpkgs.nixlore.dev>
-In-Reply-To: <590091@nixpkgs.nixlore.dev>
-References: <590091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-unwrapped: 160.0-1 -> 160.0.1-1, use upstream patch script
+Date: Thu, 19 Nov 2026 03:39:28 +0000
+Message-ID: <590083.c6998952087@nixpkgs.nixlore.dev>
+In-Reply-To: <590083@nixpkgs.nixlore.dev>
+References: <590083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590091#issuecomment-6998473110
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590083#issuecomment-6998952087
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't the default value of withStatic be stdenv.hostPlatform.isStatic?
+## `nixpkgs-review` result
 
-That doesn't matter much since pkgsStatic will add the flags regardless of what we pass. I can make it the default, but it is basically a no-op.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Effectively it should be the same as using pkgsStatic.
+Command: `nixpkgs-review pr 590083`
+Commit: `4f94e37e716704383ed787b29e862c4058355335`
 
-Main difference is that it will not link to musl, which is good because mixing libcs is very bad.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
