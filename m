@@ -1,34 +1,26 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/nix-store-veritysetup: enable image.repart
-Date: Thu, 19 Nov 2026 06:35:31 +0000
-Message-ID: <590246.patch.e95f18b64a48@nixpkgs.nixlore.dev>
-In-Reply-To: <590246@nixpkgs.nixlore.dev>
-References: <590246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/amazon-image: boot read-only images from a UKI and add dm-verity
+Date: Thu, 19 Nov 2026 06:35:42 +0000
+Message-ID: <590244.r5970412534@nixpkgs.nixlore.dev>
+In-Reply-To: <590244@nixpkgs.nixlore.dev>
+References: <590244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590246/commits/e95f18b64a48e748ab6ec9e408ce68d854ed00d5
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590244#pullrequestreview-5970412534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 28e11f6fec06, importing the module without enabling it does
-nothing.
+Thanks for contributing to the documentation.
 
-Assisted-by: Claude:claude-opus-5-5
----
- nixos/tests/nix-store-veritysetup.nix | 1 +
- 1 file changed, 1 insertion(+)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/nixos/tests/nix-store-veritysetup.nix b/nixos/tests/nix-store-veritysetup.nix
-index 084b68c58616..43cbbe0c8c29 100644
---- a/nixos/tests/nix-store-veritysetup.nix
-+++ b/nixos/tests/nix-store-veritysetup.nix
-@@ -14,6 +14,7 @@
-       ];
- 
-       image.repart = {
-+        enable = true;
-         name = "nix-store";
-         partitions = {
-           "nix-store" = {
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
