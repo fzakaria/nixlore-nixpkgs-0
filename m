@@ -1,62 +1,51 @@
-From: "Anish Pallati" <i@anish.land>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] junixsocket-common: 2.10.1 -> 2.11.1
-Date: Thu, 19 Nov 2026 13:07:21 +0000
-Message-ID: <590461.patch.ccabd9e52827@nixpkgs.nixlore.dev>
-In-Reply-To: <590461@nixpkgs.nixlore.dev>
-References: <590461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clion,rider: add knownVulnerabilities; CVE-2026-111497
+Date: Thu, 19 Nov 2026 13:09:36 +0000
+Message-ID: <590462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590461/commits/ccabd9e52827ce2c7d6977b3bad3d6e9b38d53e8
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590462
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/ju/junixsocket-common/package.nix        | 4 ++--
- pkgs/by-name/ju/junixsocket-mysql/package.nix         | 2 +-
- pkgs/by-name/ju/junixsocket-native-common/package.nix | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+See https://github.com/NixOS/nixpkgs/issues/590447
 
-diff --git a/pkgs/by-name/ju/junixsocket-common/package.nix b/pkgs/by-name/ju/junixsocket-common/package.nix
-index 048b1c940e45..b3045989d0fb 100644
---- a/pkgs/by-name/ju/junixsocket-common/package.nix
-+++ b/pkgs/by-name/ju/junixsocket-common/package.nix
-@@ -6,8 +6,8 @@
- fetchMavenArtifact {
-   groupId = "com.kohlschutter.junixsocket";
-   artifactId = "junixsocket-common";
--  version = "2.10.1";
--  hash = "sha256-GeX3YVrSKT81Mrw/mRsxOWwRYYNOidmmqgx975OcZyk=";
-+  version = "2.11.1";
-+  hash = "sha256-FSaAWJo1ms1zdz4+fZ2YQgB7e4bY+OD4KOH4eoGtXWo=";
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
-diff --git a/pkgs/by-name/ju/junixsocket-mysql/package.nix b/pkgs/by-name/ju/junixsocket-mysql/package.nix
-index 8118f1f4ee9e..417273d25181 100644
---- a/pkgs/by-name/ju/junixsocket-mysql/package.nix
-+++ b/pkgs/by-name/ju/junixsocket-mysql/package.nix
-@@ -7,7 +7,7 @@ fetchMavenArtifact {
-   groupId = "com.kohlschutter.junixsocket";
-   artifactId = "junixsocket-mysql";
-   inherit (junixsocket-common) version;
--  hash = "sha256-3xn34WCEO6lZUlnl6eKS5sITz3ihCqQWLSRKngxje30=";
-+  hash = "sha256-TakO7qEpGQqcJVAhhFUVPUroLvJuD8G12T348cFzPqE=";
-   meta = junixsocket-common.meta // {
-     description = "MySQL Connector/J socket factory for Unix domain socket connections via junixsocket";
-   };
-diff --git a/pkgs/by-name/ju/junixsocket-native-common/package.nix b/pkgs/by-name/ju/junixsocket-native-common/package.nix
-index e28c1f3709c5..465b43bc834c 100644
---- a/pkgs/by-name/ju/junixsocket-native-common/package.nix
-+++ b/pkgs/by-name/ju/junixsocket-native-common/package.nix
-@@ -8,7 +8,7 @@ fetchMavenArtifact {
-   groupId = "com.kohlschutter.junixsocket";
-   artifactId = "junixsocket-native-common";
-   inherit (junixsocket-common) version;
--  hash = "sha256-ASbOC68c61de9ReAfU0rFLnzLwYYAgThLsc6tKdyVno=";
-+  hash = "sha256-mqDbOPdrSZ42wrVue/VHLOsZrU0h6+cbJdG8gfAzYEA=";
-   meta = junixsocket-common.meta // {
-     description = "Binaries of the native JNI library for junixsocket for common platforms";
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590462
+base-commit: f00f45bbb8f5b5eba34c1e3e1f8eabb6e24f5a39
