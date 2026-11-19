@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [backport Release 26.05] openjdk{8,11,17,21,25}: security updates
-Date: Thu, 19 Nov 2026 05:19:03 +0000
-Message-ID: <589899.c7000497606@nixpkgs.nixlore.dev>
-In-Reply-To: <589899@nixpkgs.nixlore.dev>
-References: <589899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-backend: 0.2.4 -> 0.3.0
+Date: Thu, 19 Nov 2026 09:03:42 +0000
+Message-ID: <589874.c7004592008@nixpkgs.nixlore.dev>
+In-Reply-To: <589874@nixpkgs.nixlore.dev>
+References: <589874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589899#issuecomment-7000497606
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589874#issuecomment-7004592008
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds OK.
-> security is important
-
-The staging cycles largely contain security fixes, too.  So it's mainly a matter of weighting the tradeoffs, slowing down other changes in exchange for speeding up this change.
+i pushed a fix for the version string to https://github.com/KiaraGrouwstra/nixpkgs/commits/auto-update/terraform-backend (i don't have rights to push it here)
