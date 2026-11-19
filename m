@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] snappy: 1.2.2 -> 1.3.1 and add update script
-Date: Thu, 19 Nov 2026 16:40:14 +0000
-Message-ID: <590515.closed.1795106414@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 16:40:16 +0000
+Message-ID: <590515.reopened.1795106416@nixpkgs.nixlore.dev>
 In-Reply-To: <590515@nixpkgs.nixlore.dev>
 References: <590515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
