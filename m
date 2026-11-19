@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pika before 1.5.0 Memory Exhaustion via Unbounded AMQP Frame Size
-Date: Thu, 19 Nov 2026 11:03:52 +0000
-Message-ID: <590375@nixpkgs.nixlore.dev>
+Subject: Snap7 through 1.4.3 Out-of-Bounds Write via TSnap7MicroClient::opReadMultiVars
+Date: Thu, 19 Nov 2026 11:04:07 +0000
+Message-ID: <590376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590376
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3536)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3537)
 
-## [CVE-2026-131856](https://tracker.security.nixos.org/suggestions/by-id/74472) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131856))
+## [CVE-2026-131848](https://tracker.security.nixos.org/suggestions/by-id/74601) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131848))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.3 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): High (H)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): High (H)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,25 +49,20 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Pika before 1.5.0 Memory Exhaustion via Unbounded AMQP Frame Size**
-Pika before 1.5.0 contains an uncontrolled resource allocation vulnerability that allows malicious brokers to exhaust client memory by declaring oversized frame payloads. Attackers can send frame headers declaring up to 4 GiB payloads, unchecked against frame_max, or very large message bodies to terminate consuming applications.
+**Snap7 through 1.4.3 Out-of-Bounds Write via TSnap7MicroClient::opReadMultiVars**
+Snap7 through 1.4.3 contains an out-of-bounds write vulnerability in TSnap7MicroClient::opReadMultiVars() that allows malicious PLCs to overflow client buffers via unchecked DataLength fields. Attackers controlling or impersonating a PLC can return crafted ReadVar responses to Cli_ReadMultiVars() callers, writing up to 65535 bytes per item to corrupt memory and crash clients.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-r5q5-528r-x5fv)](https://github.com/pika/pika/security/advisories/GHSA-r5q5-528r-x5fv) (`vendor-advisory`)
-- https://github.com/pika/pika/commit/115b9b1c920d10da0c497ee9f577ddfa0dc9edb2 (`patch`)
-- [pika 1.5.0 Release Notes](https://github.com/pika/pika/releases/tag/1.5.0) (`release-notes`)
-- https://github.com/pika/pika/blob/1.4.4/pika/frame.py#L195-L226 (`technical-description`)
-- [VulnCheck Advisory: Pika before 1.5.0 Memory Exhaustion via Unbounded AMQP Frame Size](https://www.vulncheck.com/advisories/pika-before-1.5.0-memory-exhaustion-via-unbounded-amqp-frame-size) (`third-party-advisory`)
+- https://github.com/davenardella/snap7/issues/32 (`issue-tracking`)
+- https://github.com/davenardella/snap7/blob/30f37da3114024a71ba93f7fd855c680b97a406f/src/core/s7_micro_client.cpp#L400-L427 (`technical-description`)
+- [VulnCheck Advisory: Snap7 through 1.4.3 Out-of-Bounds Write via TSnap7MicroClient::opReadMultiVars](https://www.vulncheck.com/advisories/snap7-through-1.4.3-out-of-bounds-write-via-tsnap7microclient-opreadmultivars) (`third-party-advisory`)
 
 ## Affected packages
 
-- `python313Packages.pika` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pika+in%3Atitle))
-  - 1.3.2@master
-  - 1.3.2@release-26.05
-- `python314Packages.pika` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pika+in%3Atitle))
-  - 1.3.2@master
-  - 1.3.2@release-26.05
+- `snap7` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+snap7+in%3Atitle))
+  - 1.4.2@master
+  - 1.4.2@release-26.05
 
 # Next steps
 
@@ -75,4 +70,4 @@ Pika before 1.5.0 contains an uncontrolled resource allocation vulnerability tha
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590375
+GitHub: https://github.com/NixOS/nixpkgs/issues/590376
