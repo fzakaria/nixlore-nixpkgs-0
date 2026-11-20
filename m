@@ -1,25 +1,30 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.34.1 -> 1.35.0
-Date: Fri, 20 Nov 2026 11:04:14 +0000
-Message-ID: <588483.r5991648696@nixpkgs.nixlore.dev>
-In-Reply-To: <588483@nixpkgs.nixlore.dev>
-References: <588483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fimport:_1.12.0_=E2=86=92_1.?= =?utf-8?q?13.0?=
+Date: Fri, 20 Nov 2026 18:02:37 +0000
+Message-ID: <588541.c7046901072@nixpkgs.nixlore.dev>
+In-Reply-To: <588541@nixpkgs.nixlore.dev>
+References: <588541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588483#pullrequestreview-5991648696
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588541#issuecomment-7046901072
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Checks I did
-- [x] Checked upstream, no breaking changes, only new features and dependency updates.
-- [x] Diff is only version and hashes.
-- [x] Package builds on x-86_64 linux
-- [x] `nixpkgs-review` was already run, all packages build successfully.
+Command: `nixpkgs-review pr 588541`
+Commit: `3092b6967e5349db55537f2c9de790174a53113d`
 
-Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- ocamlPackages.ppx_import (ocamlPackages_latest.ppx_import)
+- satyrographos
+- ocamlPackages.superbol-studio-oss (ocamlPackages_latest.superbol-studio-oss)
+- vscode-extensions.ocamlpro.superbol
