@@ -1,31 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.standardwebhooks: 1.1.0 -> 1.3.0
-Date: Fri, 20 Nov 2026 12:42:33 +0000
-Message-ID: <590513.c7039820234@nixpkgs.nixlore.dev>
-In-Reply-To: <590513@nixpkgs.nixlore.dev>
-References: <590513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
+Date: Fri, 20 Nov 2026 13:10:27 +0000
+Message-ID: <590487.rc4642816491@nixpkgs.nixlore.dev>
+In-Reply-To: <590487.patch.6b27c96fb625@nixpkgs.nixlore.dev>
+References: <590487@nixpkgs.nixlore.dev> <590487.patch.6b27c96fb625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590513#issuecomment-7039820234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487#discussion_r4642816491
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
+> @@ -7,40 +7,45 @@
+> [...]
+> -    # ModuleNotFoundError: No module named 'psutil'
+> -    # (because _make_cwd_env() overwrites $PYTHONPATH)
+> -    "tests/cloudpickle_test.py"
+> -  ];
+> -
+>    meta = {
+> -    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${src.tag}/CHANGES.md";
+> +    changelog = "https://github.com/cloudpipe/cloudpickle/blob/v${finalAttrs.version}/CHANGES.md";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590513`
-Commit: `157582b1ab708bbbcb370e92a2c9b4c767f71c5b`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.standardwebhooks
-- python313Packages.standardwebhooks
-- python314Packages.argilla
-- python313Packages.argilla
-- weblate
+```suggestion
+    changelog = "https://github.com/cloudpipe/cloudpickle/blob/v${finalAttrs.src.tag}/CHANGES.md";
+```
