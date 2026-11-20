@@ -1,32 +1,19 @@
-From: "cubewhy" <qby140326@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2026.1115.0 -> 2026.1117.0
-Date: Fri, 20 Nov 2026 18:21:46 +0000
-Message-ID: <590948.patch.9ddc62643483@nixpkgs.nixlore.dev>
-In-Reply-To: <590948@nixpkgs.nixlore.dev>
-References: <590948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gradio: add CPE information
+Date: Fri, 20 Nov 2026 18:25:13 +0000
+Message-ID: <590922.r5997500332@nixpkgs.nixlore.dev>
+In-Reply-To: <590922@nixpkgs.nixlore.dev>
+References: <590922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590948/commits/9ddc626434833b0b8d471645e97ad4cbb9575aae
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590922#pullrequestreview-5997500332
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8f4e148a2491218c2e8f24b021a26ab5184b887)
----
- pkgs/by-name/os/osu-lazer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 527aa9efd49c..47291f8e97f9 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -23,7 +23,7 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "osu-lazer";
--  version = "2026.1115.0";
-+  version = "2026.1117.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
+Verified https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:gradio_project:gradio
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
