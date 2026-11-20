@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/38] snyk: enable structuredAttrs
-Date: Fri, 20 Nov 2026 18:47:06 +0000
-Message-ID: <590958.patch.a7f94b66096c@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/38] sq: enable structuredAttrs
+Date: Fri, 20 Nov 2026 18:47:07 +0000
+Message-ID: <590958.patch.a25f0fd45e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <590958@nixpkgs.nixlore.dev>
 References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/a7f94b66096c2e382a0de70789315c8e49c94d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/a25f0fd45e3d27f53cfe5a9874cdc104ed3571bc
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/sn/snyk/package.nix | 2 ++
+ pkgs/by-name/sq/sq/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sn/snyk/package.nix b/pkgs/by-name/sn/snyk/package.nix
-index 6e68e6f75d14..196c42878fcd 100644
---- a/pkgs/by-name/sn/snyk/package.nix
-+++ b/pkgs/by-name/sn/snyk/package.nix
+diff --git a/pkgs/by-name/sq/sq/package.nix b/pkgs/by-name/sq/sq/package.nix
+index 00a72ccccfca..ff14b7174815 100644
+--- a/pkgs/by-name/sq/sq/package.nix
++++ b/pkgs/by-name/sq/sq/package.nix
 @@ -9,6 +9,8 @@
  }:
  
- buildNpmPackage (finalAttrs: {
+ buildGoModule (finalAttrs: {
 +  __structuredAttrs = true;
 +
-   pname = "snyk";
-   version = "1.1308.4";
+   pname = "sq";
+   version = "0.55.0";
  
