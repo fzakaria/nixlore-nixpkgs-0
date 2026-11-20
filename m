@@ -1,51 +1,40 @@
-From: "corps-fini" <corps-fini@users.noreply.github.com>
+From: =?utf-8?b?zrt4Lng=?= <44802527+corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-classic: 8.3.0 -> 8.3.1
-Date: Fri, 20 Nov 2026 17:12:21 +0000
-Message-ID: <590924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-classic: 8.3.0 -> 8.3.1
+Date: Fri, 20 Nov 2026 17:12:22 +0000
+Message-ID: <590924.patch.fed8c8bb3ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <590924@nixpkgs.nixlore.dev>
+References: <590924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590924/commits/fed8c8bb3ec234ea042e39c01e0815925ff31e92
 X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://git.sr.ht/~sircmpwn/vim-classic/refs/v8.3.1.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590924
-base-commit: b42ae2c50b79a52d3aa5c0d0807054adde9c88b1
+ pkgs/by-name/vi/vim-classic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vim-classic/package.nix b/pkgs/by-name/vi/vim-classic/package.nix
+index 817698bbcaf9..94e3fefae64f 100644
+--- a/pkgs/by-name/vi/vim-classic/package.nix
++++ b/pkgs/by-name/vi/vim-classic/package.nix
+@@ -7,7 +7,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vim-classic";
+-  version = "8.3.0";
++  version = "8.3.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "~sircmpwn";
+     repo = "vim-classic";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BJuxs7pOMmPVew+W3d/6KFEah6I8TQoRJ4SK8/4daas=";
++    hash = "sha256-KXabZtkjYX8SfbDXsFZhSdAf9IcFy/5x2BFQqzSxiu8=";
+   };
+ 
+   buildInputs = [
