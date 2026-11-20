@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fx: 40.0.1 -> 40.0.2
-Date: Fri, 20 Nov 2026 19:39:05 +0000
-Message-ID: <590954.merged.1795203545@nixpkgs.nixlore.dev>
-In-Reply-To: <590954@nixpkgs.nixlore.dev>
-References: <590954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapfast: 0.21.1 -> 0.21.3
+Date: Fri, 20 Nov 2026 19:39:07 +0000
+Message-ID: <590945.merged.1795203547@nixpkgs.nixlore.dev>
+In-Reply-To: <590945@nixpkgs.nixlore.dev>
+References: <590945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590945
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 3730e99f0ca537dc1332ca277ce074466b30c863.
+Merged into master as 263e575cced0d5946a9ac9cc3eedb37d767be352.
