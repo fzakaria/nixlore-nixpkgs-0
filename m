@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: 4.5.8 -> 5.1.0
-Date: Fri, 20 Nov 2026 06:03:59 +0000
-Message-ID: <586876.c7031887128@nixpkgs.nixlore.dev>
-In-Reply-To: <586876@nixpkgs.nixlore.dev>
-References: <586876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zxing-cpp: enable example binaries
+Date: Fri, 20 Nov 2026 12:06:58 +0000
+Message-ID: <586875.r5992391560@nixpkgs.nixlore.dev>
+In-Reply-To: <586875@nixpkgs.nixlore.dev>
+References: <586875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586876#issuecomment-7031887128
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586875#pullrequestreview-5992391560
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was already too easy, I'll draft it and try to fix all issues that pop up.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
