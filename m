@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pegasus-frontend: 0-unstable-2026-10-29 -> 0-unstable-2026-11-11
-Date: Fri, 20 Nov 2026 17:17:25 +0000
-Message-ID: <590926.patch.734db9cbc313@nixpkgs.nixlore.dev>
-In-Reply-To: <590926@nixpkgs.nixlore.dev>
-References: <590926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gradio: add CPE information
+Date: Fri, 20 Nov 2026 17:19:17 +0000
+Message-ID: <590922.rc4645502110@nixpkgs.nixlore.dev>
+In-Reply-To: <590922.patch.21876fbd3174@nixpkgs.nixlore.dev>
+References: <590922@nixpkgs.nixlore.dev> <590922.patch.21876fbd3174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590926/commits/734db9cbc31333f21b76fead589126508ae9ad68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590922#discussion_r4645502110
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pegasus-frontend/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -492,6 +492,11 @@ buildPythonPackage (finalAttrs: {
+>      changelog = "https://github.com/gradio-app/gradio/releases/tag/${finalAttrs.src.tag}";
+>      description = "Python library for easily interacting with trained machine learning models";
+>      license = lib.licenses.asl20;
+> +    identifiers.cpeParts = {
+> +      vendor = "gradio_project";
+> +      product = "gradio";
+> +      target_sw = "python";
+> +    };
 
-diff --git a/pkgs/by-name/pe/pegasus-frontend/package.nix b/pkgs/by-name/pe/pegasus-frontend/package.nix
-index e8ca9332f030..24669ee63363 100644
---- a/pkgs/by-name/pe/pegasus-frontend/package.nix
-+++ b/pkgs/by-name/pe/pegasus-frontend/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pegasus-frontend";
--  version = "0-unstable-2026-10-29";
-+  version = "0-unstable-2026-11-11";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -19,8 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "mmatyas";
-     repo = "pegasus-frontend";
--    rev = "2a13b4f49c5c4a18d308b0cb5e7c99a2e6b8ac9b";
--    hash = "sha256-Wc73zfHWnmp1pF7PiRXYq3KbaQmojXufdmFv+d40Swc=";
-+    rev = "3702598cf973c9573645b0ea732abad004427dc3";
-+    hash = "sha256-3hxnNSu8a6H/yPWjNh7b2RUyTZmf+qCaDkLWoxlatgM=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+    identifiers.cpeParts = lib.cpeFullVersionWithVendor "gradio_project" finalAttrs.version // {
+      target_sw = "python";
+    };
+```
