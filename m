@@ -1,61 +1,45 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] json-glib: enable structuredAttrs, use finalAttrs
-Date: Fri, 20 Nov 2026 12:07:44 +0000
-Message-ID: <590834.patch.9d685e465ab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] json-glib: add pkgConfigModules and testMetaPkgConfig
+Date: Fri, 20 Nov 2026 12:07:45 +0000
+Message-ID: <590834.patch.6134533b08d9@nixpkgs.nixlore.dev>
 In-Reply-To: <590834@nixpkgs.nixlore.dev>
 References: <590834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590834/commits/9d685e465ab7f5f9220fd36c11548e5a5743e79d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590834/commits/6134533b08d91679e80058ca609e98509709cffd
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/json-glib/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/js/json-glib/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/js/json-glib/package.nix b/pkgs/by-name/js/json-glib/package.nix
-index 1439ceb1e8fc..4dd8c0fea97d 100644
+index 4dd8c0fea97d..f16edbd4b11c 100644
 --- a/pkgs/by-name/js/json-glib/package.nix
 +++ b/pkgs/by-name/js/json-glib/package.nix
-@@ -21,7 +21,7 @@
+@@ -19,6 +19,7 @@
+   libxslt,
+   fixDarwinDylibNames,
    gnome,
++  testers,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "json-glib";
-   version = "1.10.8";
- 
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/json-glib/${lib.versions.majorMinor version}/json-glib-${version}.tar.xz";
-+    url = "mirror://gnome/sources/json-glib/${lib.versions.majorMinor finalAttrs.version}/json-glib-${finalAttrs.version}.tar.xz";
-     hash = "sha256-VcXBQaVkJFuPj752mGY8h6RaczPCosVvBvgRq3OyEt0=";
-   };
- 
-@@ -97,11 +97,13 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -94,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       installedTests = nixosTests.installed-tests.json-glib;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
      };
  
      updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "json-glib";
-       versionPolicy = "odd-unstable";
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library providing (de)serialization support for the JavaScript Object Notation (JSON) format";
-     homepage = "https://gitlab.gnome.org/GNOME/json-glib";
-@@ -109,4 +111,4 @@ stdenv.mkDerivation rec {
+@@ -110,5 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl21Plus;
      teams = [ lib.teams.gnome ];
      platforms = with lib.platforms; unix;
++    pkgConfigModules = [ "json-glib-1.0" ];
    };
--}
-+})
+ })
