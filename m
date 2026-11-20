@@ -1,32 +1,38 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Shun Ueda" <git@shunueda.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] husky: enable structuredAttrs
+Subject: [PATCH 09/10] tree-sitter-grammars.tree-sitter-ocaml-interface: 0.24.2 -> 0.25.0, share source with ocaml
 Date: Fri, 20 Nov 2026 18:46:49 +0000
-Message-ID: <590958.patch.8b903ac82689@nixpkgs.nixlore.dev>
-In-Reply-To: <590958@nixpkgs.nixlore.dev>
-References: <590958@nixpkgs.nixlore.dev>
+Message-ID: <590959.patch.23564e6d232c@nixpkgs.nixlore.dev>
+In-Reply-To: <590959@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/8b903ac82689996d239b5e0e3fb2fd36f9e3796e
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/23564e6d232c4cdbef0c9ec037207b4f2c0812d1
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/hu/husky/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/hu/husky/package.nix b/pkgs/by-name/hu/husky/package.nix
-index 24fe9383b68a..a271e4fce14f 100644
---- a/pkgs/by-name/hu/husky/package.nix
-+++ b/pkgs/by-name/hu/husky/package.nix
-@@ -7,6 +7,8 @@
- }:
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 655dd3f26859..8539ec639ebf 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -2029,14 +2029,8 @@ self: {
+     };
+   };
  
- buildNpmPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-   pname = "husky";
-   version = "9.1.7";
+-  ocaml-interface = {
++  ocaml-interface = self.ocaml // {
+     language = "ocaml_interface";
+-    version = "0.24.2";
+-    url = "github:tree-sitter/tree-sitter-ocaml";
+-    hash = "sha256-fRC7sd/INCESwYCiRsuOJkOnqWnNUpjwrNoEzlaOscA=";
+-    meta = {
+-      license = lib.licenses.mit;
+-    };
+   };
  
+   ocamllex = {
