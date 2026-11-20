@@ -1,53 +1,62 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steam-rom-manager: use finalAttrs, switch to hash
-Date: Fri, 20 Nov 2026 21:14:21 +0000
-Message-ID: <590999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steam-rom-manager: use finalAttrs
+Date: Fri, 20 Nov 2026 21:14:22 +0000
+Message-ID: <590999.patch.83af4581f29f@nixpkgs.nixlore.dev>
+In-Reply-To: <590999@nixpkgs.nixlore.dev>
+References: <590999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590999/commits/83af4581f29ff58dc56951b4f7e5b0acc0a03e76
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools, switch from sha256 to hash
-
-Part of https://github.com/NixOS/nixpkgs/issues/578068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590999
-base-commit: 23bc3e1952c85a3e24f817e249c1579913b74afb
+ pkgs/by-name/st/steam-rom-manager/package.nix | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/st/steam-rom-manager/package.nix b/pkgs/by-name/st/steam-rom-manager/package.nix
+index 60960d43c044..7548387c56c1 100644
+--- a/pkgs/by-name/st/steam-rom-manager/package.nix
++++ b/pkgs/by-name/st/steam-rom-manager/package.nix
+@@ -4,25 +4,21 @@
+   fetchurl,
+ }:
+ 
+-appimageTools.wrapType2 rec {
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "steam-rom-manager";
+   version = "2.6.3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/SteamGridDB/steam-rom-manager/releases/download/v${version}/Steam-ROM-Manager-${version}.AppImage";
++    url = "https://github.com/SteamGridDB/steam-rom-manager/releases/download/v${finalAttrs.version}/Steam-ROM-Manager-${finalAttrs.version}.AppImage";
+     sha256 = "sha256-MUuP5q+0rX3NBsZrZVDCdx33/OdFk7+vSM5rGCnGegg=";
+   };
+ 
+-  extraInstallCommands =
+-    let
+-      appimageContents = appimageTools.extract { inherit pname version src; };
+-    in
+-    ''
+-      install -m 444 -D ${appimageContents}/steam-rom-manager.desktop -t $out/share/applications
+-      substituteInPlace $out/share/applications/steam-rom-manager.desktop \
+-        --replace 'Exec=AppRun' 'Exec=steam-rom-manager'
+-      cp -r ${appimageContents}/usr/share/icons $out/share
+-    '';
++  extraInstallCommands = ''
++    install -m 444 -D ${finalAttrs.contents}/steam-rom-manager.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/steam-rom-manager.desktop \
++      --replace 'Exec=AppRun' 'Exec=steam-rom-manager'
++    cp -r ${finalAttrs.contents}/usr/share/icons $out/share
++  '';
+ 
+   meta = {
+     description = "App for managing ROMs in Steam";
+@@ -32,4 +28,4 @@ appimageTools.wrapType2 rec {
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "steam-rom-manager";
+   };
+-}
++})
