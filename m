@@ -1,52 +1,34 @@
-From: "Wies Brone" <wiesbrone@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modrinth-app: add vulkan-loader, wayland and libxkbcommon to runtime libraries
-Date: Fri, 20 Nov 2026 15:41:01 +0000
-Message-ID: <590892.patch.9e38e7414677@nixpkgs.nixlore.dev>
-In-Reply-To: <590892@nixpkgs.nixlore.dev>
-References: <590892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloud-hypervisor: 54.1 -> 55.0, add adamcstephens as maintainer
+Date: Fri, 20 Nov 2026 15:45:35 +0000
+Message-ID: <590877.c7043820898@nixpkgs.nixlore.dev>
+In-Reply-To: <590877@nixpkgs.nixlore.dev>
+References: <590877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590892/commits/9e38e7414677a9851c825fc7f936cc8b5eb352d7
-X-GitHub-Login: WiesB-2261568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590877#issuecomment-7043820898
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
----
- pkgs/by-name/mo/modrinth-app/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
-index 101823c808b9..385620608668 100644
---- a/pkgs/by-name/mo/modrinth-app/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app/package.nix
-@@ -20,10 +20,13 @@
-   libGL,
-   libjack2,
-   libpulseaudio,
-+  libxkbcommon,
-   modrinth-app-unwrapped,
-   pipewire,
-   symlinkJoin,
-   udev,
-+  vulkan-loader,
-+  wayland,
-   wrapGAppsHook3,
-   libxxf86vm,
-   libxrandr,
-@@ -63,8 +66,13 @@ symlinkJoin {
-       libxrandr
-       libxxf86vm
- 
-+      # sdl3 (Minecraft 26.x)
-+      libxkbcommon
-+      wayland
-+
-       # lwjgl
-       (lib.getLib stdenv.cc.cc)
-+      vulkan-loader # Minecraft 26.x Vulkan backend
- 
-       # narrator support
-       flite
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590877`
+Commit: `854298cbe3ce12fc5255f76f8ca40eac82cfbcff`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cloud-hypervisor
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cloud-hypervisor
