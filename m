@@ -1,55 +1,75 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shogihome: fix darwin sandboxed build
-Date: Fri, 20 Nov 2026 10:53:38 +0000
-Message-ID: <590812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shogihome: fix darwin build
+Date: Fri, 20 Nov 2026 10:53:39 +0000
+Message-ID: <590812.patch.358f412b7ce7@nixpkgs.nixlore.dev>
+In-Reply-To: <590812@nixpkgs.nixlore.dev>
+References: <590812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590812/commits/358f412b7ce71ca821421508175a9683070772b1
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/354267047
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590812
-base-commit: 969bc8465f15034374a32a2fb0bd951f53e10180
+ pkgs/by-name/sh/shogihome/package.nix | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+index 5949e7e96395..c6e8ffae3ed8 100644
+--- a/pkgs/by-name/sh/shogihome/package.nix
++++ b/pkgs/by-name/sh/shogihome/package.nix
+@@ -3,10 +3,12 @@
+   stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
++  fetchzip,
+   makeWrapper,
+   # Both upstream stable and latest releases often stay on EOL Electron.
+   electron,
+   cacert,
++  darwin,
+   makeDesktopItem,
+   copyDesktopItems,
+   commandLineArgs ? [ ],
+@@ -18,6 +20,14 @@
+   jq,
+ }:
+ 
++let
++  # electron-builder downloads this icon toolset (JavaScript and WebAssembly) to convert
++  # the app icon for macOS
++  iconsToolset = fetchzip {
++    url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/icons@1.2.3/icons-bundle.tar.gz";
++    hash = "sha256-onqiTAO2NU+obW43RdqUOyR45PqqRFelOborKng0TCs=";
++  };
++in
+ buildNpmPackage (finalAttrs: {
+   pname = "shogihome";
+   version = "1.30.0";
+@@ -54,12 +64,19 @@ buildNpmPackage (finalAttrs: {
+   // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+     # Prevent "unable to get local issuer certificate" error
+     NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++    ELECTRON_BUILDER_ICONS_TOOLSET_DIR = iconsToolset;
+   };
+ 
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    makeWrapper
+-    copyDesktopItems
+-  ];
++  nativeBuildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      makeWrapper
++      copyDesktopItems
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Replaces upstream's signMacApp (disabled in postPatch, codesign isn't available in the
++      # sandbox): binaries modified by Electron Fuses must be signed again or the app is killed
++      darwin.autoSignDarwinBinariesHook
++    ];
+ 
+   makeCacheWritable = true;
+ 
