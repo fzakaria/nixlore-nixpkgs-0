@@ -1,19 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fdk_aac: 2.0.3 -> 3.0.0
-Date: Fri, 20 Nov 2026 08:38:54 +0000
-Message-ID: <573030.r5989717374@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 08:52:16 +0000
+Message-ID: <573030.merged.1795164736@nixpkgs.nixlore.dev>
 In-Reply-To: <573030@nixpkgs.nixlore.dev>
 References: <573030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573030#pullrequestreview-5989717374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573030
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Need this for the next ffmpeg update, also tested with that. Note is ABI compatible with the last version according to upstream.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into staging as d8e43b19ba57809e42f9da815b6c5a9a9b9d30ab.
