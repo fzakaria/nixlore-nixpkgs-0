@@ -1,17 +1,16 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panvimdoc: 6.0.0 -> 6.1.0
-Date: Fri, 20 Nov 2026 01:12:41 +0000
-Message-ID: <590684.r5986047554@nixpkgs.nixlore.dev>
-In-Reply-To: <590684@nixpkgs.nixlore.dev>
-References: <590684@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kmymoney
+Date: Fri, 20 Nov 2026 01:13:21 +0000
+Message-ID: <590671.c7027257432@nixpkgs.nixlore.dev>
+In-Reply-To: <590671@nixpkgs.nixlore.dev>
+References: <590671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590684#pullrequestreview-5986047554
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590671#issuecomment-7027257432
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Created upstream issue at Woob:
+[woob/woob#869](https://gitlab.com/woob/woob/-/work_items/869): drop dependency on python-jose
