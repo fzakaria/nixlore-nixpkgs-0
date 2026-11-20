@@ -1,52 +1,58 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.woob: replace python-jose with pyjwt
-Date: Fri, 20 Nov 2026 01:11:12 +0000
-Message-ID: <590691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.woob: replace python-jose with pyjwt
+Date: Fri, 20 Nov 2026 01:11:13 +0000
+Message-ID: <590691.patch.ef41df4c3799@nixpkgs.nixlore.dev>
+In-Reply-To: <590691@nixpkgs.nixlore.dev>
+References: <590691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590691/commits/ef41df4c37993f0b9e19999d2b7567713c8b5082
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #590671.
-
-python-jose is marked insecure in #584106 and woob only uses it in the bouygues and caissedepargne modules to read unverified claims, so this swaps it for pyjwt using jwt.decode with verify_signature disabled, which woob already uses in the apivie module. python-jose has no safe release and woob master still imports it, see https://gitlab.com/woob/woob/-/work_items/869.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590691
-base-commit: ce0bf5c257c909b979948fc952ed786f7ed49669
+ pkgs/development/python-modules/woob/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
+index 256c8b272e9d..a3520d1af65b 100644
+--- a/pkgs/development/python-modules/woob/default.nix
++++ b/pkgs/development/python-modules/woob/default.nix
+@@ -11,7 +11,7 @@
+   pycountry,
+   pytestCheckHook,
+   python-dateutil,
+-  python-jose,
++  pyjwt,
+   pyyaml,
+   requests,
+   rich,
+@@ -36,6 +36,17 @@ buildPythonPackage (finalAttrs: {
+ 
+   build-system = [ setuptools ];
+ 
++  # python-jose is marked insecure and only used to read unverified claims
++  # https://gitlab.com/woob/woob/-/work_items/869
++  postPatch = ''
++    substituteInPlace modules/caissedepargne/browser.py modules/bouygues/browser.py \
++      --replace-fail "from jose import jwt" "import jwt"
++    substituteInPlace modules/caissedepargne/browser.py \
++      --replace-fail "jwt.get_unverified_claims(self.id_token)" "jwt.decode(self.id_token, options={'verify_signature': False})"
++    substituteInPlace modules/bouygues/browser.py \
++      --replace-fail "jwt.get_unverified_claims(fragments['id_token'])" "jwt.decode(fragments['id_token'], options={'verify_signature': False})"
++  '';
++
+   pythonRelaxDeps = [
+     "packaging"
+     "rich"
+@@ -45,7 +56,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     babel
+     python-dateutil
+-    python-jose
++    pyjwt
+     html2text
+     lxml
+     packaging
