@@ -1,15 +1,76 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternity: 4.05.04 -> 4.06.00
-Date: Fri, 20 Nov 2026 21:04:12 +0000
-Message-ID: <590321.merged.1795208652@nixpkgs.nixlore.dev>
-In-Reply-To: <590321@nixpkgs.nixlore.dev>
-References: <590321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.32.0 -> 2.0.1
+Date: Fri, 20 Nov 2026 22:58:47 +0000
+Message-ID: <590323.c7052678217@nixpkgs.nixlore.dev>
+In-Reply-To: <590323@nixpkgs.nixlore.dev>
+References: <590323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590321
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590323#issuecomment-7052678217
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01cf42333651480724c9305fc86d216180f5d742.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 590323`
+Commit: [`7b57a5d6b1ac3146eef02e3252cf161f0a4a2310`](https://github.com/NixOS/nixpkgs/commit/7b57a5d6b1ac3146eef02e3252cf161f0a4a2310) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b57a5d6b1ac3146eef02e3252cf161f0a4a2310..pull/590323/head))
+Merge: [`72c2461802d0cb55460ce5559f4954857206f4eb`](https://github.com/NixOS/nixpkgs/commit/72c2461802d0cb55460ce5559f4954857206f4eb)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44831885436/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/44kkyj0v55pvqcqy45fs8mrpysrbrrj5-terraform-provider-checkly-2.0.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/hwkqjhcwpglqjsjm5cqxgi8798dv05hx-terraform-provider-checkly-2.0.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5pg4jdz8ixhkf6dwizcgi6ywqa0iqhkn-terraform-provider-checkly-2.0.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.checkly_checkly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.checkly_checkly
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.checkly_checkly
