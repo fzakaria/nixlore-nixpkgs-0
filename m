@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] python3Packages.mypy-boto3-medialive: 1.44.2 -> 1.44.7
-Date: Fri, 20 Nov 2026 14:04:17 +0000
-Message-ID: <590871.patch.7318008b90bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] python3Packages.mypy-boto3-neptune: 1.44.0 -> 1.44.6
+Date: Fri, 20 Nov 2026 14:04:18 +0000
+Message-ID: <590871.patch.2284d81692eb@nixpkgs.nixlore.dev>
 In-Reply-To: <590871@nixpkgs.nixlore.dev>
 References: <590871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/7318008b90bfb61ac1f5fe8b3da92ed58ac0d543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/2284d81692eb65ba13491ac30f25cddd1d8123fc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 41467dcbe07a..be9c7c17a0c0 100644
+index be9c7c17a0c0..030347074c43 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -862,8 +862,8 @@ in
-       "sha256-yMa8byNDmZ4R7C53s+8tEYIutxQkcSfVsQRS/W96JK0=";
+@@ -938,8 +938,8 @@ in
+       "sha256-/LpodSUS6Ry7zrh0Uk8sT48gMi8LH3CH0LcS3NFNzjg=";
  
-   mypy-boto3-medialive =
--    buildMypyBoto3Package "medialive" "1.44.2"
--      "sha256-QLI/rd9Lazv1YL7pD01D/kAs9trONU5s0FnYDHlmLUU=";
-+    buildMypyBoto3Package "medialive" "1.44.7"
-+      "sha256-Y41/PF2G02PoKbJngt/sAuUJI3vZU2W4XGv98YPOJiU=";
+   mypy-boto3-neptune =
+-    buildMypyBoto3Package "neptune" "1.44.0"
+-      "sha256-IfWfeGzVJrmEl2hF5vy9ZThiStDVh2hGJ+LuQR6KWnY=";
++    buildMypyBoto3Package "neptune" "1.44.6"
++      "sha256-U3BERcEfQE2ITy1xmIB9xnhLvPscKHoetnIRk5Ib6uA=";
  
-   mypy-boto3-mediapackage =
-     buildMypyBoto3Package "mediapackage" "1.44.0"
+   mypy-boto3-neptunedata =
+     buildMypyBoto3Package "neptunedata" "1.44.0"
