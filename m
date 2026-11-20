@@ -1,55 +1,156 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruno-bin: init at 4.3.0
-Date: Fri, 20 Nov 2026 20:58:10 +0000
-Message-ID: <590994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruno-bin: init at 4.3.0
+Date: Fri, 20 Nov 2026 20:58:11 +0000
+Message-ID: <590994.patch.287a60fc7781@nixpkgs.nixlore.dev>
+In-Reply-To: <590994@nixpkgs.nixlore.dev>
+References: <590994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590994/commits/287a60fc7781753002b3f7dc6b5752eb95abff42
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #479819.
-
-Adds bruno-bin, which wraps the official prebuilt binaries instead of building from source. the official build ships features that are still closed source upstream and missing from the source build, like File Explorer, Git Providers and Secret Manager, so it is marked as unfree. it installs as bruno-bin so it can live next to bruno.
-
-Tested everything on x86_64-linux and it works. it builds on aarch64-linux through emulation but i did not run it, and i did nothing on darwin, so it would be good if someone with that hardware could test them.
-
-cc @mattpolzin @gepbird @kashw2 @water-sucks @starsep 
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590994
-base-commit: 6ee3e265bc20c0fca8de9062a07f50b871dfbcbf
+ pkgs/by-name/br/bruno-bin/package.nix | 131 ++++++++++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 pkgs/by-name/br/bruno-bin/package.nix
+
+diff --git a/pkgs/by-name/br/bruno-bin/package.nix b/pkgs/by-name/br/bruno-bin/package.nix
+new file mode 100644
+index 000000000000..1ceadf7d4189
+--- /dev/null
++++ b/pkgs/by-name/br/bruno-bin/package.nix
+@@ -0,0 +1,131 @@
++{
++  lib,
++  stdenv,
++  appimageTools,
++  fetchurl,
++  makeWrapper,
++  unzip,
++  writeShellScript,
++  nix-update,
++  jq,
++  common-updater-scripts,
++}:
++
++let
++  pname = "bruno-bin";
++  version = "4.3.0";
++
++  sources = {
++    x86_64-linux = {
++      url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x86_64_linux.AppImage";
++      hash = "sha256-PDhrEAf2bYdcNKKlAgY/utZcZuN0CaMW6+UYeIsegLs=";
++    };
++    aarch64-linux = {
++      url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_arm64_linux.AppImage";
++      hash = "sha256-YEjDrrdmB8cd91WN7qg8/vnTPPJKY9qefFJoqxnRNGk=";
++    };
++    aarch64-darwin = {
++      url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_arm64_mac.zip";
++      hash = "sha256-jYenwh9cRyPSaXXBEEJZLVv1A+Hch6pbup6AZ+VR0tw=";
++    };
++  };
++
++  src = fetchurl {
++    inherit
++      (sources.${stdenv.hostPlatform.system}
++        or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
++      )
++      url
++      hash
++      ;
++  };
++
++  passthru = {
++    updateScript = writeShellScript "update-bruno-bin" ''
++      ${lib.getExe nix-update} bruno-bin --override-filename pkgs/by-name/br/bruno-bin/package.nix
++      latestVersion=$(nix eval --log-format raw --raw --file default.nix bruno-bin.version)
++      if [[ "$latestVersion" == "$UPDATE_NIX_OLD_VERSION" ]]; then
++        exit 0
++      fi
++      systems=$(nix eval --json -f . bruno-bin.meta.platforms | ${lib.getExe jq} --raw-output '.[]')
++      for system in $systems; do
++        hash=$(nix store prefetch-file --json $(nix eval --raw -f . bruno-bin.src.url --system "$system") | ${lib.getExe jq} --raw-output .hash)
++        ${lib.getExe' common-updater-scripts "update-source-version"} bruno-bin $latestVersion $hash --system=$system --ignore-same-version --ignore-same-hash
++      done
++    '';
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    inherit src;
++  };
++
++  meta = {
++    description = "Prebuilt Bruno API client, including the proprietary features of the official build";
++    homepage = "https://www.usebruno.com";
++    changelog = "https://github.com/usebruno/bruno/releases/tag/v${version}";
++    # the source is MIT, but the official binaries bundle closed-source code
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    mainProgram = "bruno-bin";
++    maintainers = with lib.maintainers; [ samirbgno ];
++    platforms = builtins.attrNames sources;
++  };
++
++  linux = appimageTools.wrapType2 (finalAttrs: {
++    inherit
++      pname
++      version
++      src
++      meta
++      passthru
++      ;
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    extraInstallCommands = ''
++      wrapProgram $out/bin/bruno-bin \
++        --add-flags "--no-sandbox" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++
++      install -Dm444 ${finalAttrs.contents}/bruno.desktop $out/share/applications/bruno-bin.desktop
++      substituteInPlace $out/share/applications/bruno-bin.desktop \
++        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=bruno-bin' \
++        --replace-fail 'Icon=bruno' 'Icon=bruno-bin'
++
++      for icon in ${finalAttrs.contents}/usr/share/icons/hicolor/*/apps/bruno.png; do
++        size=$(basename $(dirname $(dirname "$icon")))
++        install -Dm444 "$icon" "$out/share/icons/hicolor/$size/apps/bruno-bin.png"
++      done
++    '';
++  });
++
++  darwin = stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      meta
++      passthru
++      ;
++
++    nativeBuildInputs = [
++      makeWrapper
++      unzip
++    ];
++
++    sourceRoot = ".";
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/Applications $out/bin
++      cp -R Bruno.app $out/Applications
++      makeWrapper $out/Applications/Bruno.app/Contents/MacOS/Bruno $out/bin/bruno-bin
++
++      runHook postInstall
++    '';
++
++    # the app is signed upstream, modifying it would break the signature
++    dontFixup = true;
++  };
++in
++if stdenv.hostPlatform.isDarwin then darwin else linux
