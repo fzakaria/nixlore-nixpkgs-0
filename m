@@ -1,53 +1,52 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: retry from 0.1 s, doubling up to 1 s
-Date: Fri, 20 Nov 2026 21:38:32 +0000
-Message-ID: <591014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: retry from 0.1 s, doubling up to 1 s
+Date: Fri, 20 Nov 2026 21:38:33 +0000
+Message-ID: <591014.patch.1335393938c8@nixpkgs.nixlore.dev>
+In-Reply-To: <591014@nixpkgs.nixlore.dev>
+References: <591014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591014/commits/1335393938c8662a91de50cd6526a2196a608732
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lowers the test driver's initial retry, saving some time on average. This adds up, as it is used in `wait_for_{unit,open_port,file,closed_port}` and `wait_until_{succeeds,fails}`.
+Lowers the test driver's initial retry, saving some time on average.
+This adds up, as it is used in `wait_for_{unit,open_port,file,closed_port}` and
+`wait_until_{succeeds,fails}`.
 
-Change assisted by Claude, profiling by rewindvm.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude:claude-fable-5-2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591014
-base-commit: fa0d03b83beabefc72a86ce592160ff533c05cb5
+ nixos/lib/test-driver/src/test_driver/machine/__init__.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 54e35c7ecf38..2d3274465841 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -210,8 +210,8 @@ def retry(
+     timeout_seconds: int | dt.timedelta | None = None,
+     timeout: dt.timedelta | None = None,
+ ) -> None:
+-    """Call the given function repeatedly, with a one second interval between
+-    retries, until it returns True or a timeout is reached.
++    """Call the given function until it returns True or a timeout is reached,
++    at intervals doubling from 0.1 second to one second between retries.
+ 
+     Note that the timeout shown will include the time of the last attempted run.
+ 
+@@ -236,10 +236,12 @@ def retry(
+     def elapsed() -> dt.timedelta:
+         return dt.timedelta(seconds=time.monotonic() - start_time)
+ 
++    delay = 0.1
+     while elapsed() < timeout:
+         if fn(False):
+             return
+-        time.sleep(1)
++        time.sleep(delay)
++        delay = min(delay * 2, 1.0)
+ 
+     if not fn(True):
+         raise RequestedAssertionFailed(
