@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.18.0 -> 0.19.0 and move to rufin organization
-Date: Fri, 20 Nov 2026 00:01:55 +0000
-Message-ID: <590574.c7025746027@nixpkgs.nixlore.dev>
-In-Reply-To: <590574@nixpkgs.nixlore.dev>
-References: <590574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2026.10.1 -> 2026.11.0
+Date: Fri, 20 Nov 2026 00:08:01 +0000
+Message-ID: <590601.r5985444048@nixpkgs.nixlore.dev>
+In-Reply-To: <590601@nixpkgs.nixlore.dev>
+References: <590601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590574#issuecomment-7025746027
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590601#pullrequestreview-5985444048
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590574`
-Commit: `7f975f61452ea8059484380f927e637adf059a85`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rufin
+Reviewed-by: caverav <caverav@users.noreply.github.com>
