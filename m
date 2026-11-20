@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: 4.5.3 -> 4.5.4
-Date: Fri, 20 Nov 2026 00:10:43 +0000
-Message-ID: <590631.c7025929631@nixpkgs.nixlore.dev>
-In-Reply-To: <590631@nixpkgs.nixlore.dev>
-References: <590631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.battery-state-card: 4.2.0 -> 4.3.0
+Date: Fri, 20 Nov 2026 00:12:38 +0000
+Message-ID: <590638.merged.1795133558@nixpkgs.nixlore.dev>
+In-Reply-To: <590638@nixpkgs.nixlore.dev>
+References: <590638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590631#issuecomment-7025929631
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 8c0f92ab27c7363dfb3da9d791dca4093e20d19b.
