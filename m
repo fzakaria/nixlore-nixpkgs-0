@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xprintidle: 0.3.0 -> 0.4.0
-Date: Fri, 20 Nov 2026 20:35:02 +0000
-Message-ID: <590841.c7049999622@nixpkgs.nixlore.dev>
-In-Reply-To: <590841@nixpkgs.nixlore.dev>
-References: <590841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtp-mount: 0.5.0 -> 0.6.0
+Date: Fri, 20 Nov 2026 20:35:12 +0000
+Message-ID: <590848.c7050002613@nixpkgs.nixlore.dev>
+In-Reply-To: <590848@nixpkgs.nixlore.dev>
+References: <590848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590841#issuecomment-7049999622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590848#issuecomment-7050002613
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590841`
-Commit: [`81f1cf20ff0e6e0a22b06245d2409e0a4f413ed0`](https://github.com/NixOS/nixpkgs/commit/81f1cf20ff0e6e0a22b06245d2409e0a4f413ed0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81f1cf20ff0e6e0a22b06245d2409e0a4f413ed0..pull/590841/head))
-Merge: [`5d163cd79bdb9fa799ebe5bc29fb50faedda09bd`](https://github.com/NixOS/nixpkgs/commit/5d163cd79bdb9fa799ebe5bc29fb50faedda09bd)
+Command: `nixpkgs-review pr 590848`
+Commit: [`a83adcccc887f99efc6b26c1da8223fdc6a10d2a`](https://github.com/NixOS/nixpkgs/commit/a83adcccc887f99efc6b26c1da8223fdc6a10d2a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a83adcccc887f99efc6b26c1da8223fdc6a10d2a..pull/590848/head))
+Merge: [`f0bdba46114ac3f9b32eae14d0355b069a7128c9`](https://github.com/NixOS/nixpkgs/commit/f0bdba46114ac3f9b32eae14d0355b069a7128c9)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44812353888/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44812027753/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hcx709f2yfpi8b8svgmgpnd3g6490kwd-safeeyes-3.5.0-dist \
-  /nix/store/s67ahhn1kbd0cr9xi4pq0c3ps9xf1mkm-safeeyes-3.5.0 \
-  /nix/store/m1pnnfzzbisd4gcfqpi773cxyyjicsa2-xprintidle-0.4.0
+  /nix/store/cz9hydljwd90xgwdmg1ci5bxiwkjiwa9-mtp-mount-0.6.0
 ```
 - `aarch64-linux`
 ```shell
@@ -44,22 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mg3q58wdl7mpnib75m89f66drsn4j7z7-safeeyes-3.5.0-dist \
-  /nix/store/7a18d4lsiwpgn3b4mira4nf3777lk6n4-safeeyes-3.5.0 \
-  /nix/store/mqy4acvrp5kvzv6yf83hwyf1gapm3yly-xprintidle-0.4.0
+  /nix/store/26pfdhb0r3jrpsyg3b7aa88ijb20ps3z-mtp-mount-0.6.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- xprintidle
-- safeeyes
+- mtp-mount
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- xprintidle
-- safeeyes
+- mtp-mount
