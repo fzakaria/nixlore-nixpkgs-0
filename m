@@ -1,19 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dav1d: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Fri, 20 Nov 2026 22:57:49 +0000
-Message-ID: <590932.r6000494006@nixpkgs.nixlore.dev>
-In-Reply-To: <590932@nixpkgs.nixlore.dev>
-References: <590932@nixpkgs.nixlore.dev>
+Subject: Re: vectorscan: execute popcnt instruction on machine not supporting it.
+Date: Fri, 20 Nov 2026 23:06:50 +0000
+Message-ID: <590951.c7052811591@nixpkgs.nixlore.dev>
+In-Reply-To: <590951@nixpkgs.nixlore.dev>
+References: <590951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590932#pullrequestreview-6000494006
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7052811591
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+That's annoying. Let's see what upstream says.
