@@ -1,22 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pelican-panel: 1.0.0-rc.3 -> 1.0.0-rc.4 & nixos/pelican: disable update feature
-Date: Fri, 20 Nov 2026 08:31:42 +0000
-Message-ID: <590581.rc4640171888@nixpkgs.nixlore.dev>
-In-Reply-To: <590581.rc4636080085@nixpkgs.nixlore.dev>
-References: <590581@nixpkgs.nixlore.dev> <590581.rc4636080085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wifite2: 2.7.0 -> 3.0.0
+Date: Fri, 20 Nov 2026 08:57:16 +0000
+Message-ID: <590578.merged.1795165036@nixpkgs.nixlore.dev>
+In-Reply-To: <590578@nixpkgs.nixlore.dev>
+References: <590578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590581#discussion_r4640171888
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590578
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
-> @@ -10,18 +10,19 @@
->    yarnConfigHook,
->    nix-update-script,
->    dataDir ? "/var/lib/pelican-panel",
-> +  makeWrapper,
-
-Was left from a test. :sweat_smile:
+Merged into master as 813aeeab8fcd6230f3fb91366a2067ceac10eab3.
