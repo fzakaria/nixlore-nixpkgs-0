@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.35 -> 0.4.37
-Date: Fri, 20 Nov 2026 08:00:35 +0000
-Message-ID: <590731.merged.1795161635@nixpkgs.nixlore.dev>
-In-Reply-To: <590731@nixpkgs.nixlore.dev>
-References: <590731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailmap: add talal
+Date: Fri, 20 Nov 2026 08:06:17 +0000
+Message-ID: <590688.c7033979400@nixpkgs.nixlore.dev>
+In-Reply-To: <590688@nixpkgs.nixlore.dev>
+References: <590688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590688#issuecomment-7033979400
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28485a670ce06cf80bf1ea1eb96c1601269a1338.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8016
