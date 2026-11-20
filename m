@@ -1,50 +1,53 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.macaulay2: fix homepage
-Date: Fri, 20 Nov 2026 19:14:51 +0000
-Message-ID: <590966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.macaulay2: fix homepage
+Date: Fri, 20 Nov 2026 19:14:52 +0000
+Message-ID: <590966.patch.4612428b8f6f@nixpkgs.nixlore.dev>
+In-Reply-To: <590966@nixpkgs.nixlore.dev>
+References: <590966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590966/commits/4612428b8f6ff1ba049b2db6e1082541819e030f
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "homepage" is just a link to the associated folder in a larger GitHub repo, this just ties the version of the repo to the version of the package.  No rebuilds here.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590966
-base-commit: 1b2638dc5c705b8e054222d5b657f782ebd40a4b
+ .../vim/plugins/non-generated/macaulay2/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+index 7ee4b5ff9646..f4efd27905f4 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+@@ -7,10 +7,6 @@
+ }:
+ let
+   version = "1.26.06";
+-in
+-vimUtils.buildVimPlugin {
+-  pname = "macaulay2";
+-  inherit version;
+ 
+   # we don't need the whole (rather large) repo
+   src = fetchFromGitHub {
+@@ -19,6 +15,10 @@ vimUtils.buildVimPlugin {
+     rootDir = "M2/Macaulay2/editors/vim";
+     hash = "sha256-F/Vo8tOA/ZRczZJiUHY0Sr3ibRXHBLtqqSYIamqjk18=";
+   };
++in
++vimUtils.buildVimPlugin {
++  pname = "macaulay2";
++  inherit version src;
+ 
+   postPatch = ''
+     substituteInPlace "ftplugin/m2.vim" \
+@@ -40,7 +40,7 @@ vimUtils.buildVimPlugin {
+   meta = {
+     inherit (macaulay2.meta) maintainers platforms;
+     description = "Syntax highlighting and key mappings to send code to a running Macaulay2 session.";
+-    homepage = "https://github.com/Macaulay2/M2/tree/stable/M2/Macaulay2/editors/vim";
++    homepage = "https://github.com/Macaulay2/M2/tree/${src.rev}/M2/Macaulay2/editors/vim";
+     license =
+       with lib.licenses;
+       OR [
