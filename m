@@ -1,15 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] openbao: 2.6.5 -> 2.6.6
-Date: Fri, 20 Nov 2026 01:16:20 +0000
-Message-ID: <590677.c7027306722@nixpkgs.nixlore.dev>
-In-Reply-To: <590677@nixpkgs.nixlore.dev>
-References: <590677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panvimdoc: 6.0.0 -> 6.1.0
+Date: Fri, 20 Nov 2026 01:19:07 +0000
+Message-ID: <590684.merged.1795137547@nixpkgs.nixlore.dev>
+In-Reply-To: <590684@nixpkgs.nixlore.dev>
+References: <590684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590677#issuecomment-7027306722
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590684
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e7b7ce2e775b33203ab8ee48c58decc222bae47e.
