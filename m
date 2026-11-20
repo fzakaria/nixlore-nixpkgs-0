@@ -1,56 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashgbx: 5.1 -> 5.2.1
-Date: Fri, 20 Nov 2026 13:22:11 +0000
-Message-ID: <590859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashgbx: 5.1 -> 5.2.1
+Date: Fri, 20 Nov 2026 13:22:12 +0000
+Message-ID: <590859.patch.9870f8c9d353@nixpkgs.nixlore.dev>
+In-Reply-To: <590859@nixpkgs.nixlore.dev>
+References: <590859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590859/commits/9870f8c9d3533b3a178b644253f4b893880497cc
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/flashgbx/2026-11-13.log
-
-Release: https://github.com/Lesserkuma/FlashGBX/releases/tag/5.2.1
-Changelog: https://github.com/Lesserkuma/FlashGBX/compare/5.1...5.2.1
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590859
-base-commit: 2156ff895710ea48d26b6bc0d9b6a855dfa8b037
+ pkgs/by-name/fl/flashgbx/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flashgbx/package.nix b/pkgs/by-name/fl/flashgbx/package.nix
+index cb5a97de33e0..a46a9d95f656 100644
+--- a/pkgs/by-name/fl/flashgbx/package.nix
++++ b/pkgs/by-name/fl/flashgbx/package.nix
+@@ -9,13 +9,13 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "flashgbx";
+-  version = "5.1";
++  version = "5.2.1";
+ 
+   src = fetchFromGitHub {
+     repo = "FlashGBX";
+     owner = "lesserkuma";
+     tag = finalAttrs.version;
+-    hash = "sha256-34oMTYHVTdDdJ+Bt4XlO2PIjDQa5/rkDpA/N1RQDuaI=";
++    hash = "sha256-ludpgyRje7hrMurYM8Yvm3VFnncFU/IR5nNyhWCLRwo=";
+   };
+ 
+   desktopItems = [
+@@ -49,6 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       pyserial
+       pyside6
+       python-dateutil
++      reedsolo
+       requests
+       setuptools
+       qt6.qtbase
