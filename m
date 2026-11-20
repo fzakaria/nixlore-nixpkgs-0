@@ -1,15 +1,15 @@
-From: "jvasile" <jvasile@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request Hydra coverage for Raspberry Pi kernels (linux_rpi) on aarch64
-Date: Fri, 20 Nov 2026 14:20:36 +0000
-Message-ID: <589910.c7041882046@nixpkgs.nixlore.dev>
-In-Reply-To: <589910@nixpkgs.nixlore.dev>
-References: <589910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-lumo: init at 0.5.11
+Date: Fri, 20 Nov 2026 19:05:36 +0000
+Message-ID: <589916.c7048204635@nixpkgs.nixlore.dev>
+In-Reply-To: <589916@nixpkgs.nixlore.dev>
+References: <589916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/589910#issuecomment-7041882046
-X-GitHub-Login: jvasile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589916#issuecomment-7048204635
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reply.  I'll experiment with cross-compiling and then look into caches.
+I think a package name like `proton-lumo` would be better (or just `lumo`?). The other Proton packages for desktop apps also don't have a `-desktop` suffix.
