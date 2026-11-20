@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panvimdoc: 6.0.0 -> 6.1.0
-Date: Fri, 20 Nov 2026 00:45:31 +0000
-Message-ID: <590684.patch.7a716d40f1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <590684@nixpkgs.nixlore.dev>
-References: <590684@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kmymoney
+Date: Fri, 20 Nov 2026 00:48:05 +0000
+Message-ID: <590671.c7026763430@nixpkgs.nixlore.dev>
+In-Reply-To: <590671@nixpkgs.nixlore.dev>
+References: <590671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590684/commits/7a716d40f1f9d2c5928fe99b6e16fdada8c28a1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590671#issuecomment-7026763430
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panvimdoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The failure comes from kmymoney -> woob -> python-jose. python-jose was marked insecure in https://github.com/NixOS/nixpkgs/pull/584106 (see https://github.com/NixOS/nixpkgs/issues/583046), and it's basically abandoned upstream with open unfixed vulns (https://github.com/mpdavis/python-jose/issues/398, https://github.com/mpdavis/python-jose/issues/414, https://github.com/mpdavis/python-jose/issues/413), so fixing it isn't viable.
 
-diff --git a/pkgs/by-name/pa/panvimdoc/package.nix b/pkgs/by-name/pa/panvimdoc/package.nix
-index 475ef95d23e2..ab77358579e2 100644
---- a/pkgs/by-name/pa/panvimdoc/package.nix
-+++ b/pkgs/by-name/pa/panvimdoc/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "panvimdoc";
--  version = "6.0.0";
-+  version = "6.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "kdheepak";
-     repo = "panvimdoc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a0Yom5YW/3jENySjIrkupsPSssYFm8KX7sC93IALnQc=";
-+    hash = "sha256-fr7OEeVNhxbNAMJYlyhMnle+HPPPv7HVRWMadkyi4z4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+exactly:
+
+* KMyMoney depends on python3.pkgs.woob https://github.com/NixOS/nixpkgs/blob/53e00222afedf4743a0deedec07bb2b39db3dbd9/pkgs/by-name/km/kmymoney/package.nix#L89
+* python3.pkgs.woob depends on python-jose https://github.com/NixOS/nixpkgs/blob/53e00222afedf4743a0deedec07bb2b39db3dbd9/pkgs/development/python-modules/woob/default.nix#L48
+* python-jose …
+  * … was marked unsecure in #584106
+  * … has no maintainer in nixpkgs https://github.com/NixOS/nixpkgs/blob/d25b81d22b9a1473f446e16f8c5f15238dfdcd28/pkgs/development/python-modules/python-jose/default.nix#L69
+  * … is no longer maintained upstream https://github.com/mpdavis/python-jose/issues/425#issuecomment-6278500694
+
+> woob also looks abandoned (last release 3.7, 29 oct 2024)
+
+Huh, I wasn't yet aware of that. Should we make KMyMoney upstream aware of that?
+
+> its core never uses jose, only two bank modules do, just to read unverified claims
+
+Does KMyMoney use those bank modules?
+
+> so i'm swapping it for pyjwt in woob. builds fine here, will open a pr.
+
+Thanks! ❤️
