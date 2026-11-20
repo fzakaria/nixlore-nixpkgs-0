@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/31] python3Packages.mypy-boto3-appstream: 1.44.5 -> 1.44.7
-Date: Fri, 20 Nov 2026 14:04:00 +0000
-Message-ID: <590871.patch.331680bf0f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/31] python3Packages.mypy-boto3-braket: 1.44.0 -> 1.44.6
+Date: Fri, 20 Nov 2026 14:04:01 +0000
+Message-ID: <590871.patch.ce52efe51e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <590871@nixpkgs.nixlore.dev>
 References: <590871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/331680bf0f86c373ce295cdee84f3733bb69e1a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/ce52efe51e1fc0c522dd01d3634beb52761ff4e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2dead256c260..15e81e236479 100644
+index 15e81e236479..e3f1a546f94e 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -127,8 +127,8 @@ in
-       "sha256-lqJ71yBDBos/5y0fUH5qClF6nbaAz1/Xw01VjBtXuss=";
+@@ -171,8 +171,8 @@ in
+       "sha256-ptCCuAhNA7Wlw2yYqKHU3w8YwgGpl204dWllHSBMQR4=";
  
-   mypy-boto3-appstream =
--    buildMypyBoto3Package "appstream" "1.44.5"
--      "sha256-Q12mK1AsJnO9TKJAaPVGIeLO06yozmJ/0fn/J6nFzgc=";
-+    buildMypyBoto3Package "appstream" "1.44.7"
-+      "sha256-AiC7/d5474al9VHUA4xKzMNlc8ntEzTUV7AQQFcFGME=";
+   mypy-boto3-braket =
+-    buildMypyBoto3Package "braket" "1.44.0"
+-      "sha256-aQhTdAcGRSH/h0PxSXrZov015MiYS7RrFHn+yfeiWOs=";
++    buildMypyBoto3Package "braket" "1.44.6"
++      "sha256-cYRWpMF4qCfTKptVywTExN+NL5jRtJfh04nYKKkKRl0=";
  
-   mypy-boto3-appsync =
-     buildMypyBoto3Package "appsync" "1.44.0"
+   mypy-boto3-budgets =
+     buildMypyBoto3Package "budgets" "1.44.0"
