@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.adv_cmds: update license
-Date: Sat, 14 Nov 2026 15:45:26 +0000
-Message-ID: <555120.merged.1794671126@nixpkgs.nixlore.dev>
-In-Reply-To: <555120@nixpkgs.nixlore.dev>
-References: <555120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 7.4.13 -> 7.4.14
+Date: Fri, 20 Nov 2026 16:20:59 +0000
+Message-ID: <555262.closed.1795191659@nixpkgs.nixlore.dev>
+In-Reply-To: <555262@nixpkgs.nixlore.dev>
+References: <555262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555120
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6478fee3e8fa040a2ff68420bb351fdc402e1f72.
+Closed without merging.
