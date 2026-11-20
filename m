@@ -1,31 +1,17 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gav: add iedame to maintainers
-Date: Fri, 20 Nov 2026 23:20:11 +0000
-Message-ID: <591064.patch.90cdf3f80f77@nixpkgs.nixlore.dev>
-In-Reply-To: <591064@nixpkgs.nixlore.dev>
-References: <591064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc622Bootstrap: init at 6.2.2
+Date: Fri, 20 Nov 2026 23:20:59 +0000
+Message-ID: <591060.c7053047429@nixpkgs.nixlore.dev>
+In-Reply-To: <591060@nixpkgs.nixlore.dev>
+References: <591060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591064/commits/90cdf3f80f77e9f5ee1c7464ec7edf9cb3f1bed7
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591060#issuecomment-7053047429
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ga/gav/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> This depends on [#570645](https://github.com/NixOS/nixpkgs/pull/570645). Do you want to wait for that PR first (this PR will need to be rebased afterwards) or address comments made there in this PR?
 
-diff --git a/pkgs/by-name/ga/gav/package.nix b/pkgs/by-name/ga/gav/package.nix
-index 275385ceb727..5126dc1bda6c 100644
---- a/pkgs/by-name/ga/gav/package.nix
-+++ b/pkgs/by-name/ga/gav/package.nix
-@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "gav";
-     homepage = "https://github.com/ctrl-z-bg/gav";
-     license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ iedame ];
-     platforms = lib.platforms.linux;
-   };
- })
+Either way is fine for me, but I do think it'd be easier to review for this PR if #570645 is merged first.  I'll link it in the PR description.
