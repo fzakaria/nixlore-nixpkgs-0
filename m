@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.termgraph: 0.7.6 -> 0.8.1
-Date: Sat, 14 Nov 2026 23:01:02 +0000
-Message-ID: <579920.merged.1794697262@nixpkgs.nixlore.dev>
-In-Reply-To: <579920@nixpkgs.nixlore.dev>
-References: <579920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwin: 0.9.0 -> 0.10.0, add greaka as maintainer
+Date: Fri, 20 Nov 2026 18:16:17 +0000
+Message-ID: <579989.r5997389626@nixpkgs.nixlore.dev>
+In-Reply-To: <579989@nixpkgs.nixlore.dev>
+References: <579989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579920
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579989#pullrequestreview-5997389626
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dbee7a3238207e2007b3a3f4acad84a5368e9f8.
+Diff LGTM. Still need to verify this compiles and fixes the issue with updating `windows.sdk`.
