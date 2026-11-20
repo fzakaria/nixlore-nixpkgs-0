@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] frigate: add hailo8l support
-Date: Fri, 20 Nov 2026 23:52:30 +0000
-Message-ID: <588853.reopened.1795218750@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 23:53:06 +0000
+Message-ID: <588853.closed.1795218786@nixpkgs.nixlore.dev>
 In-Reply-To: <588853@nixpkgs.nixlore.dev>
 References: <588853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
