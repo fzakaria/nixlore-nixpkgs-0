@@ -1,32 +1,42 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustfs: add big-parallel to requiredSystemFeatures
-Date: Fri, 20 Nov 2026 21:56:49 +0000
-Message-ID: <591025.patch.a1468d64be86@nixpkgs.nixlore.dev>
-In-Reply-To: <591025@nixpkgs.nixlore.dev>
-References: <591025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openomf: modernize, fix icons hash
+Date: Fri, 20 Nov 2026 21:58:03 +0000
+Message-ID: <591022.c7051602640@nixpkgs.nixlore.dev>
+In-Reply-To: <591022@nixpkgs.nixlore.dev>
+References: <591022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591025/commits/a1468d64be86f3e925e64ea2c9c280c407d2cf4c
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591022#issuecomment-7051602640
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustfs/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustfs/package.nix b/pkgs/by-name/ru/rustfs/package.nix
-index 65b2c750df95..14fce238ffbc 100644
---- a/pkgs/by-name/ru/rustfs/package.nix
-+++ b/pkgs/by-name/ru/rustfs/package.nix
-@@ -110,6 +110,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     });
-   };
- 
-+  # can take over 5 hours on 2 cores and can consume significant RAM
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-   meta = {
-     description = "S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph";
-     homepage = "https://github.com/rustfs/rustfs";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 591022`
+Commit: [`96ba8f493599b93077e16224f233a5f53f548f1f`](https://github.com/NixOS/nixpkgs/commit/96ba8f493599b93077e16224f233a5f53f548f1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96ba8f493599b93077e16224f233a5f53f548f1f..pull/591022/head))
+Merge: [`81e02e7b5d031032611b55466895b639f3cec02c`](https://github.com/NixOS/nixpkgs/commit/81e02e7b5d031032611b55466895b639f3cec02c)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/44823921151/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- openomf
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- openomf
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- openomf
