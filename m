@@ -1,51 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: 0.12.0 -> 0.13.0
-Date: Fri, 20 Nov 2026 08:32:44 +0000
-Message-ID: <590768.patch.5ccaa2eeac76@nixpkgs.nixlore.dev>
-In-Reply-To: <590768@nixpkgs.nixlore.dev>
-References: <590768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wealthfolio-server: 3.13.0 -> 3.13.1
+Date: Fri, 20 Nov 2026 08:39:47 +0000
+Message-ID: <590769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590768/commits/5ccaa2eeac76c7df0891d8e6e56d55752ccc4d47
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590769
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uutils/coreutils/compare/0.12.0...0.13.0
+Various bug fixes : https://github.com/wealthfolio/wealthfolio/releases/tag/v3.13.1
 
-Changelog: https://github.com/uutils/coreutils/releases/tag/0.13.0
+Updated with the update script at `pkgs/by-name/we/wealthfolio-server/update.sh`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 41a7573ef6a0..a5f984b7f24e 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -19,14 +19,14 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uutils-coreutils";
--  version = "0.12.0";
-+  version = "0.13.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = finalAttrs.version;
--    hash = "sha256-/Zi7/vh8hwniMxa+keYjW7KBeq3Xg2rqDlqyN2GOZN4=";
-+    hash = "sha256-H6/WCCXekLIzL73t7S8pWxIIWh5ZH3FNXubZvJwxBB8=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-aLnQOXiQD9IL6ZiBi/ENF0aHud0kCyHZrnetkV+ZTFE=";
-+    hash = "sha256-62QcoeiM0NPqcq2vY/jfYgsH74KwDuJoVmHbiTgYMhE=";
-   };
- 
-   buildInputs = lib.optionals selinuxSupport [
+GitHub: https://github.com/NixOS/nixpkgs/pull/590769
+base-commit: 4ae25df2c68d889251c436d487553bc8f4e12030
