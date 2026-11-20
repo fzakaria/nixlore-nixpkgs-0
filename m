@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zxing-cpp: enable example binaries
-Date: Thu, 19 Nov 2026 19:55:48 +0000
-Message-ID: <586875.c7020544772@nixpkgs.nixlore.dev>
-In-Reply-To: <586875@nixpkgs.nixlore.dev>
-References: <586875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 4.5.8 -> 5.1.0
+Date: Fri, 20 Nov 2026 04:52:25 +0000
+Message-ID: <586876.c7030780828@nixpkgs.nixlore.dev>
+In-Reply-To: <586876@nixpkgs.nixlore.dev>
+References: <586876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586875#issuecomment-7020544772
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586876#issuecomment-7030780828
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also implement https://github.com/NixOS/nixpkgs/pull/590167#pullrequestreview-5982270773?
+You didn’t update those hashes. Use nix-update or similar
