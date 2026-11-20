@@ -1,86 +1,32 @@
-From: "Shun Ueda" <git@shunueda.org>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] tree-sitter-grammars: allow grammar sources to reference each other
-Date: Fri, 20 Nov 2026 18:46:41 +0000
-Message-ID: <590959.patch.14d8ceeaac4c@nixpkgs.nixlore.dev>
-In-Reply-To: <590959@nixpkgs.nixlore.dev>
-References: <590959@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/38] cargo-typify: enable structuredAttrs
+Date: Fri, 20 Nov 2026 18:46:42 +0000
+Message-ID: <590958.patch.593199250be6@nixpkgs.nixlore.dev>
+In-Reply-To: <590958@nixpkgs.nixlore.dev>
+References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/14d8ceeaac4c04f8a7c9b2c36d1d8a99fd20e90a
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/593199250be6596610f7761d9214c9484a28df10
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/tr/tree-sitter/grammars/README.md | 13 +++++++++++++
- .../tr/tree-sitter/grammars/default.nix        | 18 ++++++++++--------
- .../tree-sitter/grammars/grammar-sources.nix   |  2 +-
- 3 files changed, 24 insertions(+), 9 deletions(-)
+ pkgs/by-name/ca/cargo-typify/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/README.md b/pkgs/by-name/tr/tree-sitter/grammars/README.md
-index 623c581c63ec..640a5b11f7be 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/README.md
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/README.md
-@@ -87,6 +87,19 @@ To use [other fetchers](https://nixos.org/manual/nixpkgs/unstable/#chap-pkgs-fet
- }
- ```
- 
-+## Grammars Sharing a Source
-+
-+Some repositories provide more than one grammar (e.g. `ocaml` and `ocaml_interface`).
-+Rather than duplicating fields, derive the extra grammar from the primary entry through `self`:
-+
-+```nix
-+{
-+  ocaml-interface = self.ocaml // {
-+    language = "ocaml_interface";
-+  };
-+}
-+```
-+
- ## Modifying Build Behaviour
- 
- Additional attributes in the grammar definition are forwarded to `buildGrammar`, and then to `mkDerivation`.
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/default.nix b/pkgs/by-name/tr/tree-sitter/grammars/default.nix
-index a9a3dffcc78f..8d7c20a174c8 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/default.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/default.nix
-@@ -13,14 +13,16 @@ let
-   /**
-     Set of grammar sources. See ./grammar-sources.nix to define a new grammar.
-   */
--  grammar-sources = import ./grammar-sources.nix {
--    inherit
--      lib
--      fetchpatch
--      fetchFromGitLab
--      stdenv
--      ;
--  };
-+  grammar-sources = lib.fix (
-+    import ./grammar-sources.nix {
-+      inherit
-+        lib
-+        fetchpatch
-+        fetchFromGitLab
-+        stdenv
-+        ;
-+    }
-+  );
- 
-   /**
-     Parse a flakeref style string to { type, owner, repo, ref }
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 190bc35aa113..6b7da3190db8 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -5,7 +5,7 @@
-   stdenv,
+diff --git a/pkgs/by-name/ca/cargo-typify/package.nix b/pkgs/by-name/ca/cargo-typify/package.nix
+index 69989d628e87..f6bf24a97447 100644
+--- a/pkgs/by-name/ca/cargo-typify/package.nix
++++ b/pkgs/by-name/ca/cargo-typify/package.nix
+@@ -8,6 +8,8 @@
  }:
  
--{
-+self: {
+ rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
+   pname = "cargo-typify";
+   version = "0.8.0";
  
-   ada = {
-     version = "0.9.0";
