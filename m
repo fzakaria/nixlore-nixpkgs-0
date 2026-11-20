@@ -1,25 +1,30 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxel: fix build with gcc16
-Date: Fri, 20 Nov 2026 17:37:14 +0000
-Message-ID: <590625.rc4645691574@nixpkgs.nixlore.dev>
-In-Reply-To: <590625.rc4645037208@nixpkgs.nixlore.dev>
-References: <590625@nixpkgs.nixlore.dev> <590625.rc4645037208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmi: 2.0.0 -> 2.0.2
+Date: Fri, 20 Nov 2026 17:40:04 +0000
+Message-ID: <590682.c7046404269@nixpkgs.nixlore.dev>
+In-Reply-To: <590682@nixpkgs.nixlore.dev>
+References: <590682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590625#discussion_r4645691574
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590682#issuecomment-7046404269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goxel/package.nix b/pkgs/by-name/go/goxel/package.nix
-> @@ -32,6 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
->      libpng
->    ];
->  
-> +  # Drop blanket -Werror, which breaks on new GCC warnings (Arch builds with werror=n too)
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace-fail "mode=release" "mode=release werror=no"
+@iamanaws wants to merge this PR.
 
-Thank you for the review and sorry for the drive-by without fully understanding the problem. I will have a look at scons (which is new to me) and will update the PR.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
