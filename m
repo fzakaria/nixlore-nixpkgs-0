@@ -1,29 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vacask: 0.3.3 -> 0.3.4
-Date: Fri, 20 Nov 2026 11:19:35 +0000
-Message-ID: <590780.rc4641803850@nixpkgs.nixlore.dev>
-In-Reply-To: <590780.rc4641677648@nixpkgs.nixlore.dev>
-References: <590780@nixpkgs.nixlore.dev> <590780.rc4641677648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] frankenphp: 1.13.5 -> 1.13.6
+Date: Fri, 20 Nov 2026 11:21:36 +0000
+Message-ID: <590819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590780#discussion_r4641803850
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vacask/package.nix b/pkgs/by-name/va/vacask/package.nix
-> @@ -58,15 +60,14 @@ in
-> [...]
->    strictDeps = true;
->  
-> -  src = fetchFromCodeberg {
-> -    owner = "arpadbuermen";
-> -    repo = "VACASK";
-> -    tag = "_${finalAttrs.version}";
-> -    hash = "sha256-eU3SuJPqxqc8QO5k4Jb/9zc8V2JQ1VP1bPEoJ6KCi/c=";
-> +  src = fetchgit {
+Bot-based backport to `release-26.05`, triggered by a label in #590658.
 
-https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44714812678/job/136215468211#step:6:4215
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-git clone with codeberg works whereas fetching a release tarball doesn't.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590819
+base-commit: 5c44d5a72263d6f4395024f049a6ccee48244e26
