@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rexi: 1.2.1-unstable-2026-06-23 -> 1.2.1
-Date: Fri, 20 Nov 2026 21:14:06 +0000
-Message-ID: <590736.c7050774329@nixpkgs.nixlore.dev>
-In-Reply-To: <590736@nixpkgs.nixlore.dev>
-References: <590736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.grafana_grafana: 4.53.0 -> 4.55.0
+Date: Fri, 20 Nov 2026 21:16:11 +0000
+Message-ID: <590748.c7050816546@nixpkgs.nixlore.dev>
+In-Reply-To: <590748@nixpkgs.nixlore.dev>
+References: <590748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590736#issuecomment-7050774329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590748#issuecomment-7050816546
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590736`
-Commit: [`f65430697b38cf83ac6d18540108a43ef113f41e`](https://github.com/NixOS/nixpkgs/commit/f65430697b38cf83ac6d18540108a43ef113f41e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f65430697b38cf83ac6d18540108a43ef113f41e..pull/590736/head))
-Merge: [`75bb05871383451d8a46cc92d5c049859cee389a`](https://github.com/NixOS/nixpkgs/commit/75bb05871383451d8a46cc92d5c049859cee389a)
+Command: `nixpkgs-review pr 590748`
+Commit: [`0bb2e6f3401f59cd57bda838205ef2a129a06fa8`](https://github.com/NixOS/nixpkgs/commit/0bb2e6f3401f59cd57bda838205ef2a129a06fa8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bb2e6f3401f59cd57bda838205ef2a129a06fa8..pull/590748/head))
+Merge: [`6a45e2f3386c893b9f6e8b41667e35628bd6db76`](https://github.com/NixOS/nixpkgs/commit/6a45e2f3386c893b9f6e8b41667e35628bd6db76)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44817746130/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44817194510/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rwrd5glimv7z1qd0ddnwk4m9wlz78484-rexi-1.2.1 \
-  /nix/store/lxp68lphxbdn4wah8dwha4cqfvaja19n-rexi-1.2.1-dist
+  /nix/store/qnrsi6r5wkciyn46lphd4hkiny5swp1w-terraform-provider-grafana-4.55.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8fpjjsyj4bj0j1laz5bd7mi87an0g32p-rexi-1.2.1-dist \
-  /nix/store/vfxip604b5y05zkcm1cv3g2i0bg2jvym-rexi-1.2.1
+  /nix/store/7wyzpwd9agl67b2191y544r1lbr2ayyh-terraform-provider-grafana-4.55.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,26 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/h5zdi29vdng454y5k8cg207x493r2mnf-rexi-1.2.1-dist \
-  /nix/store/q4r4xbsmjx0yiydmblp3v6yv3wkv1j33-rexi-1.2.1
+  /nix/store/m024n1bx6j578galilvinmdpsx4q6yfc-terraform-provider-grafana-4.55.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rexi
+- terraform-providers.grafana_grafana
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- rexi
+- terraform-providers.grafana_grafana
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- rexi
+- terraform-providers.grafana_grafana
