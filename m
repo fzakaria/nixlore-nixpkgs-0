@@ -1,39 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jgopel" <jgopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-dbbackup: 5.4.0 -> 5.4.1
-Date: Fri, 20 Nov 2026 16:41:10 +0000
-Message-ID: <590907.patch.6877e3d99ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <590907@nixpkgs.nixlore.dev>
-References: <590907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: Disable daemon left behind after build
+Date: Fri, 20 Nov 2026 16:42:49 +0000
+Message-ID: <590908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590907/commits/6877e3d99ebe464c85ce58c64564a6496425a7a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590908
+X-GitHub-Login: jgopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-dbbackup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prior to this commit, when `grafana` build it leaves behind a daemon for
+Nx (not a typo), Grafana's build system. In a build on a multi-user
+`nix` install, this is not much of a problem because the daemon will
+automatically kill anything left over after a build, but on a
+single-user `nix` install there is no daemon to do this cleanup and so
+the build fails because there are leftover processes. I originally
+encountered this on a single-user `nix` installation in a CI pipeline.
 
-diff --git a/pkgs/development/python-modules/django-dbbackup/default.nix b/pkgs/development/python-modules/django-dbbackup/default.nix
-index aa040de1dadd..3bf37fa68f47 100644
---- a/pkgs/development/python-modules/django-dbbackup/default.nix
-+++ b/pkgs/development/python-modules/django-dbbackup/default.nix
-@@ -14,14 +14,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "django-dbbackup";
--  version = "5.4.0";
-+  version = "5.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Archmonger";
-     repo = "django-dbbackup";
-     tag = finalAttrs.version;
--    hash = "sha256-SmpeD44XXlxsb/bgWvDK1PDMRKNAF3jX0ebmQ34KIvM=";
-+    hash = "sha256-iW+KR5Q7V58FxI7qg0sytN8ZKtw/daGmdH67Lkldw3A=";
-   };
- 
-   build-system = [ hatchling ];
+This daemon's purpose is to monitor for additional file changes to
+update the build graph to speed up future builds. Grafana automatically
+disables Nx in Docker containers and CI environments, per
+https://nx.dev/docs/reference/nx-daemon#daemon-behavior-in-containers.
+Given how similar the `nix` usecase is to the use cases in which Grafana
+already disables the daemon, this commit disables it during nix builds.
+
+This issue was RCA'd by Opus 5.5. I developed the fix, researched the
+details of Nx, and wrote the commit note by hand. Opus 5.5 then assisted
+in ensuring this worked as-expected across Darwin and Linux.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590908
+base-commit: 365f43543543080ad3ad85e5b90de58d86dd95f5
