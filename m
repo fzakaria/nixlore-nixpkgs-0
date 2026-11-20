@@ -1,54 +1,30 @@
-From: "Nicola Squartini" <tensor5@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unsloth-desktop: 0.1.916-beta -> 0.1.920-beta
-Date: Fri, 20 Nov 2026 18:16:32 +0000
-Message-ID: <590944.patch.d48b660a1dd9@nixpkgs.nixlore.dev>
-In-Reply-To: <590944@nixpkgs.nixlore.dev>
-References: <590944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 40.0.1 -> 40.0.2
+Date: Fri, 20 Nov 2026 18:17:48 +0000
+Message-ID: <590931.c7047222272@nixpkgs.nixlore.dev>
+In-Reply-To: <590931@nixpkgs.nixlore.dev>
+References: <590931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590944/commits/d48b660a1dd99b9dd0da45e8309f54a7f68dd159
-X-GitHub-Login: tensor5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590931#issuecomment-7047222272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unsloth-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/un/unsloth-desktop/package.nix b/pkgs/by-name/un/unsloth-desktop/package.nix
-index e78c892bbfde..81ac2860fded 100644
---- a/pkgs/by-name/un/unsloth-desktop/package.nix
-+++ b/pkgs/by-name/un/unsloth-desktop/package.nix
-@@ -24,7 +24,7 @@
- }:
- 
- let
--  version = "0.1.916-beta";
-+  version = "0.1.920-beta";
- 
-   unsloth-desktop-unwrapped = rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "unsloth-desktop-unwrapped";
-@@ -34,19 +34,19 @@ let
-       owner = "unslothai";
-       repo = "unsloth";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-/vrAV950EfvCnZlG6rW/y40S1jL3RDGkVicun2HCyp0=";
-+      hash = "sha256-B/qQ+JZ5qEzwWxu7uCdN3xyPrG8LHYeSqvFjzqjpYBk=";
-     };
- 
-     cargoRoot = "studio/src-tauri";
-     buildAndTestSubdir = finalAttrs.cargoRoot;
--    cargoHash = "sha256-LxEmOwuXJEQpUzixaD3z43ZoIiyinjnMn/s0Ksr9VGY=";
-+    cargoHash = "sha256-1LzuiDSCOE8t0gAeOwoR0pby5P2X+4b9hv4Ori5aHzY=";
- 
-     npmRoot = "studio/frontend";
-     npmDeps = fetchNpmDeps {
-       name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-       inherit (finalAttrs) src;
-       sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
--      hash = "sha256-W+yBYFeW5Tm+aMiF+hWjWwq7J15pv8nZ7tgzizpBTYg=";
-+      hash = "sha256-65LFAlJTKWoT15K2JvJVjZOtY2ECuqJlvy/G4YCWB0U=";
-     };
- 
-     cargoBuildFlags = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
