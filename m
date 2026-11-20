@@ -1,50 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: 0.4.28 -> 0.4.29
-Date: Fri, 20 Nov 2026 11:52:59 +0000
-Message-ID: <590811.c7038857222@nixpkgs.nixlore.dev>
-In-Reply-To: <590811@nixpkgs.nixlore.dev>
-References: <590811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] duktape: enable strictDeps, enable structuredAttrs, add testMetaPkgConfig
+Date: Fri, 20 Nov 2026 11:54:20 +0000
+Message-ID: <590830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590811#issuecomment-7038857222
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590830
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+No change in CA hash of the output (when cherry-picked onto master).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+## Things done
 
-Command: `nixpkgs-review pr 590811 -a repath-studio.tests`
-Commit: [`4b65adb5371c6311f267c6e670a63e92ff7bee58`](https://github.com/NixOS/nixpkgs/commit/4b65adb5371c6311f267c6e670a63e92ff7bee58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b65adb5371c6311f267c6e670a63e92ff7bee58..pull/590811/head))
-Merge: [`1664ca557ed3452acae525b9b36db0b747cbb4c4`](https://github.com/NixOS/nixpkgs/commit/1664ca557ed3452acae525b9b36db0b747cbb4c4)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44725338819/attempts/2
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- repath-studio
-- repath-studio.tests.repath-studio
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- repath-studio
-- repath-studio.tests.repath-studio
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- repath-studio.tests.repath-studio
-
-  :white_check_mark: 1 package built:
-
-- repath-studio
+GitHub: https://github.com/NixOS/nixpkgs/pull/590830
+base-commit: 1f1054baeb61441c47472750293d9d6bde71e6e8
