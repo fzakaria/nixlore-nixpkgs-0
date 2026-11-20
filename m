@@ -1,21 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app: add vulkan-loader, wayland and libxkbcommon to runtime libraries
-Date: Fri, 20 Nov 2026 16:50:53 +0000
-Message-ID: <590892.r5996272864@nixpkgs.nixlore.dev>
-In-Reply-To: <590892@nixpkgs.nixlore.dev>
-References: <590892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zstd: add meta.identifiers.cpeParts
+Date: Fri, 20 Nov 2026 16:51:37 +0000
+Message-ID: <590906.merged.1795193497@nixpkgs.nixlore.dev>
+In-Reply-To: <590906@nixpkgs.nixlore.dev>
+References: <590906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590892#pullrequestreview-5996272864
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590906
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-SGTM.
-
-Also matches with 10508dabe4d9b7e053b4093bff427eef5613bc6c and 83839bbf26407522540d6e682dbffc6cb6a424c8.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into release-26.05 as 0aa781e01dbeaee6b8b0d68e379d37b722332c17.
