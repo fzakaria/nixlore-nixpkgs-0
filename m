@@ -1,67 +1,108 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.torch: add nvplSupport and uccSupport; find CUDA for JIT compilation
-Date: Fri, 20 Nov 2026 03:52:44 +0000
-Message-ID: <590726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.torch: add nvplSupport
+Date: Fri, 20 Nov 2026 03:52:45 +0000
+Message-ID: <590726.patch.98c4e1beca9a@nixpkgs.nixlore.dev>
+In-Reply-To: <590726@nixpkgs.nixlore.dev>
+References: <590726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590726/commits/98c4e1beca9aae813f11428f48b10d09c30e2f34
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Five changes to `python3Packages.torch`'s source build, from a downstream build of NVIDIA's NGC PyTorch containers on Nixpkgs. Each commit message has the details and links to torch's v2.15.0 sources.
+Add an off-by-default option to use the NVIDIA Performance Libraries
+(cudaPackages.nvpl_blas and cudaPackages.nvpl_lapack) for BLAS and LAPACK
+on aarch64-linux, as NVIDIA's NGC PyTorch containers and the aarch64 CUDA
+wheels do.
 
-- **`nvplSupport`** (off by default): BLAS and LAPACK from NVPL (`cudaPackages.nvpl_blas`, `nvpl_lapack`) on aarch64-linux, as NGC's containers and the aarch64 CUDA wheels use. torch's CMake supports `BLAS=NVPL` directly. The package is marked broken where `nvpl_blas` isn't available (`lib.meta.availableOn`), which today means anywhere but aarch64-linux.
-- **`uccSupport`** (off by default): c10d's UCC process group against Nixpkgs' `ucc` and `ucx` (torch only supports a system UCC). Marked broken where `ucc` isn't available (Linux only).
-- **CUDA for JIT compilation without a toolkit prefix**: `torch.utils.cpp_extension` and Inductor's CUDA/CUTLASS backends assume one CUDA prefix. The patch defaults `CUDA_HOME` to the `cuda_nvcc` torch was built with, adds the other CUDA packages' include and library directories (`lib.makeSearchPathOutput`, `lib.makeLibraryPath`) when that default is in use (a user's `CUDA_HOME`/`CUDA_PATH` still wins), and points Inductor's `cutlass_dir` at a store path with the parts of torch's CUTLASS it reads. This adds those headers and the CUTLASS subset to torch's closure when `cudaSupport` is on. The substituted values are `passthru.cudaJitPaths`, read through `finalAttrs`, so a build carrying its own version of the patch (e.g. on another torch commit) can reuse them; `cutlassDir` follows an overridden `src`.
-- **Inductor's "is not comparable" crash after loop merging** (https://github.com/pytorch/pytorch/issues/200379): fetchpatch of https://github.com/pytorch/pytorch/pull/202487 (open upstream); 2.15.0 is affected.
-- **`USE_LLVM_BOLT` off explicitly**: since 2.15.0, aarch64 CUDA builds BOLT libtorch whenever an `llvm-bolt` >= 21 is on `PATH`. Nothing puts one there today, so outputs don't change, but it shouldn't depend on `PATH`.
+torch's CMake supports this directly: with BLAS=NVPL (forwarded to CMake
+by cmake/EnvVarForwarding.cmake), cmake/Dependencies.cmake links
+nvpl::blas_lp64_omp from find_package(NVPL_BLAS), and
+cmake/Modules/FindLAPACK.cmake follows BLAS_INFO to nvpl::lapack_lp64_omp
+from find_package(NVPL_LAPACK):
+https://github.com/pytorch/pytorch/blob/v2.15.0/cmake/Dependencies.cmake#L233-L239
+https://github.com/pytorch/pytorch/blob/v2.15.0/cmake/Modules/FindLAPACK.cmake#L99-L104
 
-The two options leave the default drvPath unchanged (evaluated with `cudaSupport = true` on x86_64-linux and aarch64-linux). With `nvplSupport`, the package evaluates on aarch64-linux and is marked broken on x86_64-linux. With `uccSupport`, it evaluates on both. The two patches apply to v2.15.0 (`patch --dry-run`; the JIT-paths patch was rebased for one hunk).
+passthru.blasProvider reports NVPL BLAS when it's enabled, and the MKL
+rpath patch keys off the same value. Builds for other platforms are marked
+broken.
 
-**Not built yet**, hence the draft: torch hasn't been built from this branch on either platform. The same changes (the JIT-paths patch before its rebase) are built and used downstream on a newer torch commit (`875d8155`, NGC 26.10), on x86_64-linux (RTX 4090) and aarch64-linux (GB10).
-
-Overlaps: textual conflicts with https://github.com/NixOS/nixpkgs/pull/562708 (`env`, `buildInputs`, `propagatedCxxBuildInputs`) and https://github.com/NixOS/nixpkgs/pull/581462 (both add a patch after `clang19-template-warning.patch`); no semantic conflict.
-
-Prepared with an AI assistant (Claude Code), as the commits' `Co-Authored-By` trailers say.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590726
-base-commit: 03ede13f38b92103bb546b22253755d56cf37b71
+ .../python-modules/torch/source/default.nix   | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index cf054210a34b..2acd67cfe3f8 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -97,6 +97,8 @@
+   # virtual pkg that consistently instantiates blas across nixpkgs
+   # See https://github.com/NixOS/nixpkgs/pull/83888
+   blas,
++  # Use the NVIDIA Performance Libraries for BLAS and LAPACK instead of `blas`.
++  nvplSupport ? false,
+ 
+   # dependencies for torch.utils.tensorboard
+   pillow,
+@@ -127,6 +129,8 @@ let
+ 
+   setBool = v: if v then "1" else "0";
+ 
++  blasProvider = if nvplSupport then cudaPackages.nvpl_blas else blas.provider;
++
+   # Compiler and build tool used at runtime by torch.compile and torch.utils.cpp_extension
+   cxx = lib.getExe' targetPackages.stdenv.cc "${targetPackages.stdenv.cc.targetPrefix}c++";
+   ninjaExe = lib.getExe targetPackages.ninja;
+@@ -258,6 +262,8 @@ let
+   brokenConditions = attrsets.filterAttrs (_: cond: cond) {
+     "CUDA and ROCm are mutually exclusive" = cudaSupport && rocmSupport;
+     "CUDA is not targeting Linux" = cudaSupport && !stdenv.hostPlatform.isLinux;
++    "NVPL is not available on the host platform" =
++      nvplSupport && !lib.meta.availableOn stdenv.hostPlatform cudaPackages.nvpl_blas;
+     "Unsupported CUDA version" =
+       cudaSupport
+       && !(builtins.elem cudaPackages.cudaMajorVersion [
+@@ -342,7 +348,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+       hash = "sha256-PFj8RihqeKTAogoCt59ikTbQ8wwpPJvUXGFlpBs8gE0=";
+     })
+   ]
+-  ++ lib.optionals (lib.getName blas.provider == "mkl") [
++  ++ lib.optionals (lib.getName blasProvider == "mkl") [
+     # The CMake install tries to add some hardcoded rpaths, incompatible
+     # with the Nix store, which fails. Simply remove this step to get
+     # rpaths that point to the Nix store.
+@@ -571,6 +577,11 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+   // lib.optionalAttrs vulkanSupport {
+     VULKAN_SDK = shaderc.bin;
+   }
++  // lib.optionalAttrs nvplSupport {
++    # cmake/Dependencies.cmake links nvpl::blas_lp64_omp from find_package(NVPL_BLAS);
++    # cmake/Modules/FindLAPACK.cmake then uses nvpl::lapack_lp64_omp from find_package(NVPL_LAPACK).
++    BLAS = "NVPL";
++  }
+   // lib.optionalAttrs rocmSupport {
+     AOTRITON_INSTALLED_PREFIX = "${rocmPackages.aotriton}";
+     # Don't copy AOTriton to output, load from AOTriton package
+@@ -645,8 +656,8 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+   ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
+ 
+   buildInputs = [
+-    blas
+-    blas.provider
++    (if nvplSupport then cudaPackages.nvpl_blas else blas)
++    (if nvplSupport then cudaPackages.nvpl_lapack else blas.provider)
+   ]
+   # Including openmp leads to two copies being used on ARM, which segfaults.
+   # https://github.com/pytorch/pytorch/issues/149201#issuecomment-2776842320
+@@ -846,7 +857,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+       ;
+     cudaCapabilities = if cudaSupport then supportedCudaCapabilities else [ ];
+     # At least for 1.10.2 `torch.fft` is unavailable unless BLAS provider is MKL. This attribute allows for easy detection of its availability.
+-    blasProvider = blas.provider;
++    inherit blasProvider;
+     triton = _tritonEffective;
+     # To help debug when a package is broken due to CUDA support
+     inherit brokenConditions;
