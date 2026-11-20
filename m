@@ -1,39 +1,32 @@
-From: "Shun Ueda" <git@shunueda.org>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] tree-sitter-grammars.tree-sitter-markdown-inline: share source with markdown
-Date: Fri, 20 Nov 2026 18:46:43 +0000
-Message-ID: <590959.patch.34b8960714e8@nixpkgs.nixlore.dev>
-In-Reply-To: <590959@nixpkgs.nixlore.dev>
-References: <590959@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/38] dblab: enable structuredAttrs
+Date: Fri, 20 Nov 2026 18:46:44 +0000
+Message-ID: <590958.patch.387f1cb3951f@nixpkgs.nixlore.dev>
+In-Reply-To: <590958@nixpkgs.nixlore.dev>
+References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/34b8960714e8bf087bd52a7d65fec0bb9c32b10c
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/387f1cb3951f9b0b9f2e7dac8ba9bb8994523bde
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/by-name/db/dblab/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index e5788ff32888..77dfda72e8b4 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -1858,15 +1858,9 @@ self: {
-     };
-   };
+diff --git a/pkgs/by-name/db/dblab/package.nix b/pkgs/by-name/db/dblab/package.nix
+index 3ea2e1896911..584a0d23958e 100644
+--- a/pkgs/by-name/db/dblab/package.nix
++++ b/pkgs/by-name/db/dblab/package.nix
+@@ -6,6 +6,8 @@
+ }:
  
--  markdown-inline = {
-+  markdown-inline = self.markdown // {
-     language = "markdown_inline";
--    version = "0.5.4";
--    url = "github:tree-sitter-grammars/tree-sitter-markdown";
--    hash = "sha256-8T5EiN8t6nMaKndAxff1hl2DIAhTQY/58oavD9ZrJ5c=";
-     location = "tree-sitter-markdown-inline";
--    meta = {
--      license = lib.licenses.mit;
--    };
-   };
+ buildGoModule (finalAttrs: {
++  __structuredAttrs = true;
++
+   pname = "dblab";
+   version = "0.55.1";
  
-   matlab = {
