@@ -1,52 +1,39 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] noctalia: 5.5.0 -> 5.6.0; noctalia-greeter: 1.7.0 -> 1.7.1
-Date: Fri, 20 Nov 2026 16:06:58 +0000
-Message-ID: <590898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] noctalia: 5.5.0 -> 5.6.0
+Date: Fri, 20 Nov 2026 16:06:59 +0000
+Message-ID: <590898.patch.d708c5789cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <590898@nixpkgs.nixlore.dev>
+References: <590898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590898/commits/d708c5789cbeff8165499288af861014effb5c00
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://noctalia.dev/changelogs/v5.6.0
-Greeter has no changelog
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590898
-base-commit: 4c018136cccd7e494a0d6fa329ba2fe56369094e
+ pkgs/by-name/no/noctalia/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+index 9cbd8a7ebd38..04dc046635c2 100644
+--- a/pkgs/by-name/no/noctalia/package.nix
++++ b/pkgs/by-name/no/noctalia/package.nix
+@@ -58,13 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "noctalia";
+-  version = "5.5.0";
++  version = "5.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "noctalia-dev";
+     repo = "noctalia";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JFT5v+NFN6j/5nDZ5oKizflUsGJNMvwCOdt+4zZ0IX8=";
++    hash = "sha256-3Bt4df3TM7shQGxQbSDBjYk74oemNvRl4KT3DmLZGF4=";
+   };
+ 
+   strictDeps = true;
