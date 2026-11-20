@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylacus: 1.28.0 -> 1.28.1
-Date: Fri, 20 Nov 2026 17:29:01 +0000
-Message-ID: <590912.merged.1795195741@nixpkgs.nixlore.dev>
-In-Reply-To: <590912@nixpkgs.nixlore.dev>
-References: <590912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.13.0 -> 3.0.1
+Date: Fri, 20 Nov 2026 18:03:51 +0000
+Message-ID: <590890.c7046926474@nixpkgs.nixlore.dev>
+In-Reply-To: <590890@nixpkgs.nixlore.dev>
+References: <590890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590912
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590890#issuecomment-7046926474
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51ad96b8790302e486b8a18b8af115aa51f377e7.
+You can already update to [v3.0.1](https://github.com/lklynet/aurral/releases/tag/v3.0.1)...
