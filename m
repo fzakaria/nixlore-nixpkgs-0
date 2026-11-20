@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sort: 2.1.4 -> 2.1.5
-Date: Fri, 20 Nov 2026 21:53:38 +0000
-Message-ID: <590667.c7051519775@nixpkgs.nixlore.dev>
-In-Reply-To: <590667@nixpkgs.nixlore.dev>
-References: <590667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink1-tool: 2.5.0 -> 2.6.0
+Date: Fri, 20 Nov 2026 21:53:50 +0000
+Message-ID: <590665.c7051523512@nixpkgs.nixlore.dev>
+In-Reply-To: <590665@nixpkgs.nixlore.dev>
+References: <590665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590667#issuecomment-7051519775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590665#issuecomment-7051523512
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590667`
-Commit: [`2d081a1c7a1d1499f1ea54cb47953a365c5ae348`](https://github.com/NixOS/nixpkgs/commit/2d081a1c7a1d1499f1ea54cb47953a365c5ae348) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d081a1c7a1d1499f1ea54cb47953a365c5ae348..pull/590667/head))
-Merge: [`973f6809958f276009b9ab86ae8781b90048c2a3`](https://github.com/NixOS/nixpkgs/commit/973f6809958f276009b9ab86ae8781b90048c2a3)
+Command: `nixpkgs-review pr 590665`
+Commit: [`876655510eb64ee6da415e47d270dd12538da6d9`](https://github.com/NixOS/nixpkgs/commit/876655510eb64ee6da415e47d270dd12538da6d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/876655510eb64ee6da415e47d270dd12538da6d9..pull/590665/head))
+Merge: [`fe5da714bb4d843913a6aeffe7a4dce51ef34559`](https://github.com/NixOS/nixpkgs/commit/fe5da714bb4d843913a6aeffe7a4dce51ef34559)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44823320584/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44823566293/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/41zmlw43r9fmbhxan9qxg20qyx85kz25-cargo-sort-2.1.5
+  /nix/store/l7l5hkccwlwc7zdhqiwvrbf4543aaxfp-blink1-2.6.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ngrwndpfa603mv9l17yv4gcdr4w1dblj-cargo-sort-2.1.5
+  /nix/store/9k6j0xiahlhnrbxqxxiz9irl0a3v1yv1-blink1-2.6.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jfi7awqjfljfk04vcq34b8j16zz9n5x8-cargo-sort-2.1.5
+  /nix/store/22sif7gvlri2cc9zicszj6q0m4hhy0my-blink1-2.6.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cargo-sort
+- blink1-tool
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- cargo-sort
+- blink1-tool
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- cargo-sort
+- blink1-tool
