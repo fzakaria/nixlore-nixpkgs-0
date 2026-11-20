@@ -1,47 +1,51 @@
-From: "Isa" <hi@f2k1.de>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etherpad-lite: 3.3.19 -> 3.3.20
-Date: Fri, 20 Nov 2026 14:33:41 +0000
-Message-ID: <590882.patch.4c9af68f768c@nixpkgs.nixlore.dev>
-In-Reply-To: <590882@nixpkgs.nixlore.dev>
-References: <590882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arf: 0.7.1 -> 0.7.2
+Date: Fri, 20 Nov 2026 14:34:11 +0000
+Message-ID: <590883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590882/commits/4c9af68f768c03e864dc52b6b4559e5179829111
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590883
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etherpad-lite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/eitsupi/arf/releases/tag/v0.7.2
 
-diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
-index 36bbf17d0be2..630fb226c451 100644
---- a/pkgs/by-name/et/etherpad-lite/package.nix
-+++ b/pkgs/by-name/et/etherpad-lite/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "etherpad-lite";
--  version = "3.3.19";
-+  version = "3.3.20";
- 
-   src = fetchFromGitHub {
-     owner = "ether";
-     repo = "etherpad";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6esxmveU6Dw0z11L9y09ja3Mg5syZJYwrtU0kyWwe2o=";
-+    hash = "sha256-u76b3aD//TjHRrtPHxGDwBdavsnrupIE1LDPwx8By9s=";
-   };
- 
-   patches = [
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
--    hash = "sha256-KL91GyFTn2pDwiQcDOHLrdNi9XKF91+NiNCCvoqloN8=";
-+    hash = "sha256-wCI1/RYjU7e8aklysnGqrDnkBWWwcLXP9XhmhXsB9ik=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590883
+base-commit: 31e3445fb0445df2313db0faf9cd2c62b1c0501c
