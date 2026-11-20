@@ -1,38 +1,42 @@
-From: "Shun Ueda" <git@shunueda.org>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] tree-sitter-grammars.tree-sitter-org-nvim: share source with org
-Date: Fri, 20 Nov 2026 18:46:45 +0000
-Message-ID: <590959.patch.7761843bdb24@nixpkgs.nixlore.dev>
-In-Reply-To: <590959@nixpkgs.nixlore.dev>
-References: <590959@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/38] fairywren: enable structuredAttrs, strictDeps, and restrict to Linux
+Date: Fri, 20 Nov 2026 18:46:46 +0000
+Message-ID: <590958.patch.38100af43664@nixpkgs.nixlore.dev>
+In-Reply-To: <590958@nixpkgs.nixlore.dev>
+References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/7761843bdb2460b346708aec4865282773098d93
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/38100af43664c71a15782af6ffabfd940ec94902
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/fa/fairywren/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 19c1e12d1b6d..cf33be35c342 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2157,12 +2157,9 @@ self: {
-     };
-   };
+diff --git a/pkgs/by-name/fa/fairywren/package.nix b/pkgs/by-name/fa/fairywren/package.nix
+index 84e033aed791..56ce6ada2a4b 100644
+--- a/pkgs/by-name/fa/fairywren/package.nix
++++ b/pkgs/by-name/fa/fairywren/package.nix
+@@ -21,6 +21,9 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
  
--  org-nvim = {
--    version = "2.0.4";
--    url = "github:nvim-orgmode/tree-sitter-org";
--    hash = "sha256-76ImC8GMW+yAKG++AHryUi+MYTmtJ5ogygC+bgNMErA=";
--    meta = {
--      license = lib.licenses.mit;
-+  org-nvim = self.org // {
-+    meta = self.org.meta // {
-+      maintainers = [ ];
-     };
-   };
+   stdenvNoCC.mkDerivation
+   {
++    __structuredAttrs = true;
++    strictDeps = true;
++
+     inherit pname;
+     version = "0-unstable-2026-11-01";
  
+@@ -59,7 +62,7 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
+       description = "FairyWren Icon Set";
+       homepage = "https://gitlab.com/FreshDoctor/FairyWren-Icons";
+       maintainers = with lib.maintainers; [ iamanaws ];
+-      platforms = lib.platforms.all;
++      platforms = lib.platforms.linux;
+       license = lib.licenses.gpl3Plus;
+     };
+   }
