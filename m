@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Tenshock" <Tenshock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: fix darwin build
-Date: Thu, 19 Nov 2026 22:20:21 +0000
-Message-ID: <587315.merged.1795126821@nixpkgs.nixlore.dev>
-In-Reply-To: <587315@nixpkgs.nixlore.dev>
-References: <587315@nixpkgs.nixlore.dev>
+Subject: Re: fwupd: shutdown hook fails with exit status 1 because /bin/sh is unavailable
+Date: Fri, 20 Nov 2026 11:05:25 +0000
+Message-ID: <587307.c7037932273@nixpkgs.nixlore.dev>
+In-Reply-To: <587307@nixpkgs.nixlore.dev>
+References: <587307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587315
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587307#issuecomment-7037932273
+X-GitHub-Login: Tenshock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dff2293f030572a176a0883747cc96f150fd9ee8.
+Closing as fixed upstream. [fwupd 2.1.10](https://github.com/fwupd/fwupd/releases/tag/2.1.10) removed the delayed-activation shutdown hook, so there is no `fwupd.shutdown` shebang to patch.
+>This release fixes the following bugs:
+>- [...]
+>- Remove now-unused delayed activation shutdown
+
+The NixOS system build passed with `services.fwupd.enable = true` after removing the local workaround.
