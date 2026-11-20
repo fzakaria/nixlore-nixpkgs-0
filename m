@@ -1,49 +1,75 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rocqPackages; backports from Rocq Platform
-Date: Fri, 20 Nov 2026 10:31:29 +0000
-Message-ID: <590801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rocqPackages.corn: 8.20.0 -> 9.2.0
+Date: Fri, 20 Nov 2026 10:31:30 +0000
+Message-ID: <590801.patch.a3d6b91d88ce@nixpkgs.nixlore.dev>
+In-Reply-To: <590801@nixpkgs.nixlore.dev>
+References: <590801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590801/commits/a3d6b91d88ce785145f5b4d16e112dc1b8be1283
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590801
-base-commit: bacf73b39bd32c8e8c9b9e2a82899cbfb0b15696
+ .../development/rocq-modules/corn/default.nix | 37 +++++++------------
+ 1 file changed, 13 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/rocq-modules/corn/default.nix b/pkgs/development/rocq-modules/corn/default.nix
+index 56141662db9e..b93d9d2f47b1 100644
+--- a/pkgs/development/rocq-modules/corn/default.nix
++++ b/pkgs/development/rocq-modules/corn/default.nix
+@@ -12,32 +12,19 @@
+   pname = "corn";
+   inherit version;
+   defaultVersion =
++    let
++      case = case: out: { inherit case out; };
++    in
+     with lib.versions;
+     lib.switch coq.coq-version [
+-      {
+-        case = (range "8.18" "8.20");
+-        out = "8.20.0";
+-      }
+-      {
+-        case = (range "8.17" "8.20");
+-        out = "8.19.0";
+-      }
+-      {
+-        case = (range "8.14" "8.18");
+-        out = "8.18.0";
+-      }
+-      {
+-        case = (range "8.11" "8.17");
+-        out = "8.16.0";
+-      }
+-      {
+-        case = (range "8.7" "8.15");
+-        out = "8.13.0";
+-      }
+-      {
+-        case = "8.6";
+-        out = "8.8.1";
+-      }
++      (case (range "8.19" "9.2") "9.2.0")
++      (case (range "8.18" "9.0") "9.0.0")
++      (case (range "8.18" "8.20") "8.20.0")
++      (case (range "8.17" "8.20") "8.19.0")
++      (case (range "8.14" "8.18") "8.18.0")
++      (case (range "8.11" "8.17") "8.16.0")
++      (case (range "8.7" "8.15") "8.13.0")
++      (case (range "8.6" "8.6") "8.8.1")
+     ] null;
+   release = {
+     "8.8.1".hash = "sha256:0gh32j0f18vv5lmf6nb87nr5450w6ai06rhrnvlx2wwi79gv10wp";
+@@ -47,6 +34,8 @@
+     "8.18.0".hash = "sha256-ow3mfarZ1PvBGf5WLnI8LdF3E+8A6fN7cOcXHrZJLo0=";
+     "8.19.0".hash = "sha256-h5MlfRuv2hTbxGmpLUEGQO1YqQTwUNEHZzCfvdOU1TA=";
+     "8.20.0".hash = "sha256-tl68REU6xTbSOzhPucQPd9A3YnnaMNbSY8gl4Seyp10=";
++    "9.0.0".hash = "sha256-MF1PBo+JBwa0019tFktF3JNNGn7QuJJKUgxJ3Zba19k=";
++    "9.2.0".hash = "sha256-I1r/ADtAK2AHfK/IBhgiKuUtl6zusE3+gD5zKS1YAj4=";
+   };
+ 
+   configureScript = "./configure.sh";
