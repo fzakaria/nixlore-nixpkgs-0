@@ -1,27 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 23:52:54 +0000
-Message-ID: <553364.rc4593343387@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585443251@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585443251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
+Date: Fri, 20 Nov 2026 03:13:20 +0000
+Message-ID: <553137.c7029212483@nixpkgs.nixlore.dev>
+In-Reply-To: <553137@nixpkgs.nixlore.dev>
+References: <553137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4593343387
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#issuecomment-7029212483
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +    seen: type: subDocs:
-> +    let
-> +      name = toLower (type.name or "");
-> +      desc = type.description or (type.name or "");
-> +      nested = type.nestedTypes or { };
-> +      mkRef = desc: {
-> +        schema = {
-> +          "$ref" = "#/$defs/${escapeJsonPointer desc}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You mean if distinct options with identical generic descriptions collide in `$defs`, namespacing them by option path like `#/$defs/services.foo.submodule` ?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8015
