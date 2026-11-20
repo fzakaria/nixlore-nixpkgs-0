@@ -1,71 +1,24 @@
-From: "yunfachi" <git@ynf.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nix-secrets-activate: init at 0.6.2
-Date: Fri, 20 Nov 2026 23:13:02 +0000
-Message-ID: <591061.patch.9020fae5ac0f@nixpkgs.nixlore.dev>
-In-Reply-To: <591061@nixpkgs.nixlore.dev>
-References: <591061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] dovecot_2_3: mark insecure
+Date: Fri, 20 Nov 2026 23:15:13 +0000
+Message-ID: <591062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591061/commits/9020fae5ac0f519ef6a21173a86b8f68b5c33019
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ni/nix-secrets-activate/package.nix       | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-secrets-activate/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #590955.
 
-diff --git a/pkgs/by-name/ni/nix-secrets-activate/package.nix b/pkgs/by-name/ni/nix-secrets-activate/package.nix
-new file mode 100644
-index 000000000000..08d2edf1e56f
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-secrets-activate/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  makeBinaryWrapper,
-+  symlinkJoin,
-+  callPackage,
-+  nix-secrets-activate-unwrapped,
-+  # TODO: https://github.com/unnamed-systems/nix-secrets/issues/40
-+  age,
-+  extraPackages ? [ age ],
-+}:
-+let
-+  wrapperArgs = lib.optionals (extraPackages != [ ]) [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath extraPackages)
-+  ];
-+in
-+symlinkJoin {
-+  pname = "nix-secrets-activate";
-+  inherit (nix-secrets-activate-unwrapped) version;
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  paths = [ nix-secrets-activate-unwrapped ];
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  postBuild = lib.optionalString (wrapperArgs != [ ]) ''
-+    wrapProgram "$out/bin/${nix-secrets-activate-unwrapped.meta.mainProgram}" ${lib.escapeShellArgs wrapperArgs}
-+  '';
-+
-+  passthru.unwrapped = nix-secrets-activate-unwrapped;
-+
-+  meta = {
-+    # Manually inherit fields to keep `meta.position` pointing to this file.
-+    inherit (nix-secrets-activate-unwrapped.meta)
-+      description
-+      homepage
-+      license
-+      maintainers
-+      mainProgram
-+      platforms
-+      ;
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591062
+base-commit: 3f9fa84f0b8fb90f39422b1c11cd2fcf63dfb6a8
