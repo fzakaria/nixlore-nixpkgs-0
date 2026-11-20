@@ -1,52 +1,51 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openur-ffmpeg: freeze ffmpeg version
-Date: Fri, 20 Nov 2026 13:50:54 +0000
-Message-ID: <590867.patch.661c47520ace@nixpkgs.nixlore.dev>
-In-Reply-To: <590867@nixpkgs.nixlore.dev>
-References: <590867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] at-spi2-core: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Fri, 20 Nov 2026 13:51:04 +0000
+Message-ID: <590868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590867/commits/661c47520acef1bafe8a1ef9989412fa97a45384
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590868
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openur-ffmpeg/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master / with separateDebugInfo disabled since that breaks CA).
 
-diff --git a/pkgs/by-name/op/openur-ffmpeg/package.nix b/pkgs/by-name/op/openur-ffmpeg/package.nix
-index ce80b6722d5c..85e33339de5a 100644
---- a/pkgs/by-name/op/openur-ffmpeg/package.nix
-+++ b/pkgs/by-name/op/openur-ffmpeg/package.nix
-@@ -1,15 +1,17 @@
- {
--  ffmpeg_9-headless,
-+  ffmpeg-headless,
-   fetchpatch2,
-   lib,
- }:
- 
- let
-   version = "9.0.2.508";
-+  ffmpegVersion = "9.0.2";
- in
- 
--(ffmpeg_9-headless.override {
--  inherit version;
-+(ffmpeg-headless.override {
-+  version = ffmpegVersion;
-+  hash = "sha256-/c6cVfMSF6JJxCuJs58bxBlmBXDJ+jbnC4pELB97Qb0=";
- 
-   buildFfmpeg = false;
-   buildFfplay = false;
-@@ -70,6 +72,8 @@ in
- }).overrideAttrs
-   (old: {
-     pname = "openur-ffmpeg";
-+    inherit version;
-+    __intentionallyOverridingVersion = true;
- 
-     patches = old.patches ++ [
-       (fetchpatch2 {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590868
+base-commit: 818aefcde7a5488f8bcddc68f89605c0173ec3ed
