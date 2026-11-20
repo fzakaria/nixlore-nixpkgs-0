@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.particle: 1.1.0 -> 1.1.1
-Date: Fri, 20 Nov 2026 01:43:34 +0000
-Message-ID: <590701.patch.f86b64dfa746@nixpkgs.nixlore.dev>
-In-Reply-To: <590701@nixpkgs.nixlore.dev>
-References: <590701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepods: 0.2.5 -> 1.0.4
+Date: Fri, 20 Nov 2026 01:45:05 +0000
+Message-ID: <590699.c7027769543@nixpkgs.nixlore.dev>
+In-Reply-To: <590699@nixpkgs.nixlore.dev>
+References: <590699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590701/commits/f86b64dfa746b85dc03aabf33540bf33f379a228
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590699#issuecomment-7027769543
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/particle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/particle/default.nix b/pkgs/development/python-modules/particle/default.nix
-index 8f434aaa2260..2aa18c0389c2 100644
---- a/pkgs/development/python-modules/particle/default.nix
-+++ b/pkgs/development/python-modules/particle/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "particle";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vVUWXeV1TgjXyRN9lrrc2lVA+PYBTeyWgMlrd4LmzSY=";
-+    hash = "sha256-1xRWIZaduxGQsyeYNXwmlaO0taKDgLKQrZ79WVMNqSs=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590699`
+Commit: `f481619ac08134c2d807d3536c4a187617f3dc4c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librepods
