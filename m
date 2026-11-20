@@ -1,27 +1,17 @@
-From: "temidaradev" <temidaradev@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.0.1
-Date: Fri, 20 Nov 2026 09:04:01 +0000
-Message-ID: <590474.rc4640472834@nixpkgs.nixlore.dev>
-In-Reply-To: <590474.rc4638863769@nixpkgs.nixlore.dev>
-References: <590474@nixpkgs.nixlore.dev> <590474.rc4638863769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: warn on usage of mingw aliases
+Date: Fri, 20 Nov 2026 10:30:54 +0000
+Message-ID: <590502.r5991213866@nixpkgs.nixlore.dev>
+In-Reply-To: <590502@nixpkgs.nixlore.dev>
+References: <590502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4640472834
-X-GitHub-Login: temidaradev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590502#pullrequestreview-5991213866
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
-> @@ -2,61 +2,88 @@
-> [...]
-> +
-> +  # Kopuz embeds its source plugins as WASI Preview 2 components.
-> +  wasiPkgs = import pkgs.path {
-> +    localSystem = stdenv.buildPlatform;
-> +    crossSystem = lib.systems.examples.wasm32-wasip1 // {
-> +      rust.rustcTarget = "wasm32-wasip2";
-> +    };
-> +  };
+Approved.
 
-hmm yeah ur right i will change it soon
+Reviewed-by: qweered <qweered@users.noreply.github.com>
