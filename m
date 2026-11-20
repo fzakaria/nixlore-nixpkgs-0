@@ -1,36 +1,56 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/throne: allow resolve1.flush-caches action
-Date: Fri, 20 Nov 2026 09:35:00 +0000
-Message-ID: <590781.patch.a38bd5bc24bc@nixpkgs.nixlore.dev>
-In-Reply-To: <590781@nixpkgs.nixlore.dev>
-References: <590781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] codediff-watcher: init at 0.28.1
+Date: Fri, 20 Nov 2026 09:38:09 +0000
+Message-ID: <590782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590781/commits/a38bd5bc24bc9b00d76f05abd46c70bbf166d0dd
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590782
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/throne.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+- **codediff-watcher: init at 0.28.1**
+- **vimPlugins.codediff-nvim: use codediff-watcher**
 
-diff --git a/nixos/modules/programs/throne.nix b/nixos/modules/programs/throne.nix
-index a64178c77757..633d09f13cdc 100644
---- a/nixos/modules/programs/throne.nix
-+++ b/nixos/modules/programs/throne.nix
-@@ -72,10 +72,11 @@ in
-           ''
-             polkit.addRule(function(action, subject) {
-               const allowedActionIds = [
-+                "org.freedesktop.resolve1.flush-caches",
-                 "org.freedesktop.resolve1.revert",
--                "org.freedesktop.resolve1.set-domains",
-                 "org.freedesktop.resolve1.set-default-route",
--                "org.freedesktop.resolve1.set-dns-servers"
-+                "org.freedesktop.resolve1.set-dns-servers",
-+                "org.freedesktop.resolve1.set-domains"
-               ];
- 
-               if (allowedActionIds.indexOf(action.id) !== -1) {
+Add `codediff-watcher`, the watcher used by [codediff.nvim](https://github.com/esmuellert/codediff.nvim) to refresh its explorer on worktree and `.git` changes.
+
+When the plugin cannot find this watcher in its own directory or on `$PATH`, it downloads a prebuilt binary from github to `/nix/store/` at runtime, which is not acceptable for NixOS. `vimPlugins.codediff-nvim` now links the watcher we built into the plugin root, so no runtime download happens.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590782
+base-commit: 243dd8d7ed5a61bb43fdc529d5ae568776935320
