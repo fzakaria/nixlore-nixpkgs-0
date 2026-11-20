@@ -1,60 +1,23 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixtools: enable strictDeps, enable structuredAttrs
-Date: Fri, 20 Nov 2026 17:09:29 +0000
-Message-ID: <590873.c7045712969@nixpkgs.nixlore.dev>
-In-Reply-To: <590873@nixpkgs.nixlore.dev>
-References: <590873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.19 -> 3.3.20
+Date: Fri, 20 Nov 2026 17:11:43 +0000
+Message-ID: <590882.r5996547367@nixpkgs.nixlore.dev>
+In-Reply-To: <590882@nixpkgs.nixlore.dev>
+References: <590882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590873#issuecomment-7045712969
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590882#pullrequestreview-5996547367
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks okay to me. (Though the darwin build really should just be marked as broken or the plattform setting adjusted. I don't really see the point of having it available for darwin anyway).
 
-Command: `nixpkgs-review pr 590873 --package unixtools`
-Commit: `afa5726174c9be1b094bdd3f601375d12dc03b1a`
+Could i ask you not to review request me? I'm not a maintainer for this package and i currently don't plan on being one. :see_no_evil:
 
----
-### `x86_64-linux`
+If i am in the mood to review something i am confident i will find these PRs. And if not i would prefer not to get Mails over this and see an unfinished task.
 
-  ✅ 34 packages built:
-
-- unixtools.arp
-- unixtools.getent
-- unixtools.getconf
-- unixtools.hexdump
-- unixtools.hostname
-- unixtools.ifconfig
-- unixtools.killall
-- unixtools.locale
-- unixtools.getopt
-- unixtools.more
-- unixtools.mount
-- unixtools.net-tools
-- unixtools.netstat
-- unixtools.ping
-- unixtools.procps
-- unixtools.ps
-- unixtools.quota
-- unixtools.route
-- unixtools.script
-- unixtools.sysctl
-- unixtools.top
-- unixtools.umount
-- unixtools.util-linux
-- unixtools.wall
-- unixtools.watch
-- unixtools.whereis
-- unixtools.write
-- unixtools.xxd
-- unixtools.column
-- unixtools.fdisk
-- unixtools.eject
-- unixtools.col
-- unixtools.logger
-- unixtools.fsck
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
