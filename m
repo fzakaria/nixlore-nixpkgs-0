@@ -1,19 +1,15 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sillytavern: 1.19.0 -> 1.19.1
-Date: Fri, 20 Nov 2026 12:13:13 +0000
-Message-ID: <590745.r5992460258@nixpkgs.nixlore.dev>
-In-Reply-To: <590745@nixpkgs.nixlore.dev>
-References: <590745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: 4.8.2 -> 4.8.4
+Date: Fri, 20 Nov 2026 12:34:40 +0000
+Message-ID: <590724.merged.1795178080@nixpkgs.nixlore.dev>
+In-Reply-To: <590724@nixpkgs.nixlore.dev>
+References: <590724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590745#pullrequestreview-5992460258
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590724
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/user-attachments/assets/d3100884-24fe-46fe-a061-cad90c600660
-
-Reviewed-by: Notarin <Notarin@users.noreply.github.com>
+Merged into master as d2e945a1983ae68e71dd0de98eea7fa9cefa95f6.
