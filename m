@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh-relay: 1.4.1 -> 1.5.0
-Date: Fri, 20 Nov 2026 23:25:17 +0000
-Message-ID: <590270.c7053118998@nixpkgs.nixlore.dev>
-In-Reply-To: <590270@nixpkgs.nixlore.dev>
-References: <590270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-dns-server: 1.4.1 -> 1.5.0
+Date: Fri, 20 Nov 2026 23:41:14 +0000
+Message-ID: <590269.c7053378540@nixpkgs.nixlore.dev>
+In-Reply-To: <590269@nixpkgs.nixlore.dev>
+References: <590269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590270#issuecomment-7053118998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590269#issuecomment-7053378540
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590270`
-Commit: [`ac5dac3d99d57fcbd407ba9f7b4a9d9b9b018bae`](https://github.com/NixOS/nixpkgs/commit/ac5dac3d99d57fcbd407ba9f7b4a9d9b9b018bae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac5dac3d99d57fcbd407ba9f7b4a9d9b9b018bae..pull/590270/head))
-Merge: [`16b6cdc28cf4f12f096a40fcebaa39759e2b6860`](https://github.com/NixOS/nixpkgs/commit/16b6cdc28cf4f12f096a40fcebaa39759e2b6860)
+Command: `nixpkgs-review pr 590269`
+Commit: [`e0ebad758a00912d201765cad7350fb3e3d9ff63`](https://github.com/NixOS/nixpkgs/commit/e0ebad758a00912d201765cad7350fb3e3d9ff63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0ebad758a00912d201765cad7350fb3e3d9ff63..pull/590269/head))
+Merge: [`e036c88f9991515449e95e8692978e55006434bb`](https://github.com/NixOS/nixpkgs/commit/e036c88f9991515449e95e8692978e55006434bb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44832677006/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44832768257/attempts/1
 
 Download packages from cache:
 
@@ -62,8 +62,8 @@ nix-store -r \
 
   :white_check_mark: 2 packages built:
 
-- iroh-dns-server
 - iroh-relay
+- iroh-dns-server
 
 ---
 ### `aarch64-linux`
