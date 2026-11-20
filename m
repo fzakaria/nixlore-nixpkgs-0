@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] python3Packages.mypy-boto3-iam: 1.44.3 -> 1.44.7
-Date: Fri, 20 Nov 2026 14:04:11 +0000
-Message-ID: <590871.patch.7abe8eecd8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] python3Packages.mypy-boto3-inspector2: 1.44.5 -> 1.44.7
+Date: Fri, 20 Nov 2026 14:04:12 +0000
+Message-ID: <590871.patch.737dcf9483bd@nixpkgs.nixlore.dev>
 In-Reply-To: <590871@nixpkgs.nixlore.dev>
 References: <590871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/7abe8eecd8a68685e5dd6b3c6461e7c9bbfc449f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/737dcf9483bd0d28c8f877e4e83d579243ff3dd0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 09697b1d0b86..ba40a87c43bc 100644
+index ba40a87c43bc..62e01b611f48 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -602,8 +602,8 @@ in
-       "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
+@@ -622,8 +622,8 @@ in
+       "sha256-vb/GJXHTedWJecZWILJzAObi5GCpLRnSuu0MmQcx51o=";
  
-   mypy-boto3-iam =
--    buildMypyBoto3Package "iam" "1.44.3"
--      "sha256-Fli5N1D5G4ifaUgA02zAxrDateYqdom8N6RtKBTEOj8=";
-+    buildMypyBoto3Package "iam" "1.44.7"
-+      "sha256-DW9yuaXJAuipt32jS2UKCNk96oFrFPzvSRSh7IU2QCA=";
+   mypy-boto3-inspector2 =
+-    buildMypyBoto3Package "inspector2" "1.44.5"
+-      "sha256-d7blJEeZl6yq/+6loo4IZljfqWqhnvPQquDKUYNiQnI=";
++    buildMypyBoto3Package "inspector2" "1.44.7"
++      "sha256-6YTdjzdNZk6Klby1ohOlWoRiZfVYWy5Lbp+A8BH//rA=";
  
-   mypy-boto3-identitystore =
-     buildMypyBoto3Package "identitystore" "1.44.1"
+   mypy-boto3-internetmonitor =
+     buildMypyBoto3Package "internetmonitor" "1.44.0"
