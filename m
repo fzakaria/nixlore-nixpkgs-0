@@ -1,53 +1,42 @@
-From: "Takishima" <Takishima@users.noreply.github.com>
+From: "Damien Nguyen" <ngn.damien@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckdb: move static libraries to the static output
-Date: Fri, 20 Nov 2026 23:30:14 +0000
-Message-ID: <591069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckdb: move static libraries to a static output
+Date: Fri, 20 Nov 2026 23:30:15 +0000
+Message-ID: <591069.patch.25a2bd090afb@nixpkgs.nixlore.dev>
+In-Reply-To: <591069@nixpkgs.nixlore.dev>
+References: <591069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591069/commits/25a2bd090afb2f23211143f64047ba80c7beb20d
 X-GitHub-Login: Takishima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Move the static libraries to the `$static` output
-
-This prevents consumers of `duckdb` that mostly linked against the shared libraries to also pull in the static libraries (some static libraries are 80+MB)
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591069
-base-commit: 53d8856dcb901c1d27cddef3dd79bb2669b45723
+ pkgs/by-name/du/duckdb/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+index 5985ccc6f280..1395c453ceb5 100644
+--- a/pkgs/by-name/du/duckdb/package.nix
++++ b/pkgs/by-name/du/duckdb/package.nix
+@@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "lib"
+     "dev"
++    "static"
+   ];
+ 
+   nativeBuildInputs = [
+@@ -190,6 +191,11 @@ stdenv.mkDerivation (finalAttrs: {
+       runHook postInstallCheck
+     '';
+ 
++  postFixup = ''
++    moveToOutput "lib/*.a" "$static"
++    sed -i "s|$lib/lib/\(lib[[:alnum:]_]*\.a\)|$static/lib/\1|g" "$dev"/lib/cmake/DuckDB/*.cmake
++  '';
++
+   passthru.updateScript = ./update.sh;
+   passthru.pythonHash = versions.python_hash;
+ 
