@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.13.5 -> 1.13.6
-Date: Fri, 20 Nov 2026 11:21:37 +0000
-Message-ID: <590819.patch.68c57031392c@nixpkgs.nixlore.dev>
-In-Reply-To: <590819@nixpkgs.nixlore.dev>
-References: <590819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgdog: 0.1.65 -> 0.1.66
+Date: Fri, 20 Nov 2026 11:24:17 +0000
+Message-ID: <590820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590819/commits/68c57031392cbebc4f79af372dbd78eb670a68de
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590820
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3056990ab7fc85522cb82115467911ec3d09b3f)
----
- pkgs/by-name/fr/frankenphp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/pgdogdev/pgdog/releases/tag/v0.1.66
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index 0d7a8565c3da..3e90b5348dd2 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "frankenphp";
--  version = "1.13.5";
-+  version = "1.13.6";
- 
-   src = fetchFromGitHub {
-     owner = "php";
-     repo = "frankenphp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QVDomvFyWS7/IvjRCP6OshuY4j78Awv8Anx7/LJS8Ok=";
-+    hash = "sha256-8V/yfi4z8rqe+8MARDLkwGVZ+mT6DcH2KaDRJeuWzpM=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/caddy";
-@@ -44,7 +44,7 @@ buildGo127Module (finalAttrs: {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-zqnBEKHw0VPvIoP1eX6uKlhDaVCyjicxQlr7uXcEyeQ=";
-+  vendorHash = "sha256-Kzntw2a7YnkKFP9xe/mSG6v5LwisiAWKwSurSvPdbkw=";
- 
-   buildInputs = [
-     phpUnwrapped
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590820
+base-commit: ca51f480b84b1a09c250324c6843cd70b88d7a0e
