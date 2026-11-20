@@ -1,56 +1,65 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codediff-watcher: init at 0.28.1
-Date: Fri, 20 Nov 2026 09:38:09 +0000
-Message-ID: <590782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] codediff-watcher: init at 0.28.1
+Date: Fri, 20 Nov 2026 09:38:10 +0000
+Message-ID: <590782.patch.cc399997d71c@nixpkgs.nixlore.dev>
+In-Reply-To: <590782@nixpkgs.nixlore.dev>
+References: <590782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590782/commits/cc399997d71c12c71f79462203e3f20454108c36
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **codediff-watcher: init at 0.28.1**
-- **vimPlugins.codediff-nvim: use codediff-watcher**
-
-Add `codediff-watcher`, the watcher used by [codediff.nvim](https://github.com/esmuellert/codediff.nvim) to refresh its explorer on worktree and `.git` changes.
-
-When the plugin cannot find this watcher in its own directory or on `$PATH`, it downloads a prebuilt binary from github to `/nix/store/` at runtime, which is not acceptable for NixOS. `vimPlugins.codediff-nvim` now links the watcher we built into the plugin root, so no runtime download happens.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590782
-base-commit: 243dd8d7ed5a61bb43fdc529d5ae568776935320
+ pkgs/by-name/co/codediff-watcher/package.nix | 40 ++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/co/codediff-watcher/package.nix
+
+diff --git a/pkgs/by-name/co/codediff-watcher/package.nix b/pkgs/by-name/co/codediff-watcher/package.nix
+new file mode 100644
+index 000000000000..6bb2342d5298
+--- /dev/null
++++ b/pkgs/by-name/co/codediff-watcher/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  git,
++  versionCheckHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "codediff-watcher";
++  version = "0.28.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "esmuellert";
++    repo = "codediff";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kI/dGVlKc0XcAViCP8kzuqE90YEaKZ1eJsncV0esEtw=";
++  };
++
++  cargoHash = "sha256-gQKJPoZdV9XtFHbove8NXZEGdwaJQDVeZfrgtYd2iIA=";
++
++  buildAndTestSubdir = "crates/watcher";
++
++  nativeCheckInputs = [ git ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Native repository watcher for codediff.nvim";
++    homepage = "https://github.com/esmuellert/codediff";
++    license = lib.licenses.mit;
++    mainProgram = "codediff-watcher";
++    maintainers = with lib.maintainers; [ moraxyc ];
++  };
++})
