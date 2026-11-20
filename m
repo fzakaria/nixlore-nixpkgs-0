@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] aws-lc: 5.14.0 -> 5.15.0
-Date: Fri, 20 Nov 2026 04:00:11 +0000
-Message-ID: <590459.merged.1795147211@nixpkgs.nixlore.dev>
-In-Reply-To: <590459@nixpkgs.nixlore.dev>
-References: <590459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] electron_{43,44,45}: updates
+Date: Fri, 20 Nov 2026 11:08:48 +0000
+Message-ID: <590350.c7038002547@nixpkgs.nixlore.dev>
+In-Reply-To: <590350@nixpkgs.nixlore.dev>
+References: <590350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590459
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350#issuecomment-7038002547
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 024345d9c4fb78e33caf8688c514035e486e5093.
+[electron-unwrapped-43.8.12.log](https://github.com/user-attachments/files/35143201/electron-unwrapped-43.8.12.log)
