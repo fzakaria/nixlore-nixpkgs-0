@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] python3Packages.mypy-boto3-connect: 1.44.5 -> 1.44.7
-Date: Fri, 20 Nov 2026 14:04:07 +0000
-Message-ID: <590871.patch.0189e308cf76@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] python3Packages.mypy-boto3-connectcases: 1.44.5 -> 1.44.7
+Date: Fri, 20 Nov 2026 14:04:08 +0000
+Message-ID: <590871.patch.8bd5a2098966@nixpkgs.nixlore.dev>
 In-Reply-To: <590871@nixpkgs.nixlore.dev>
 References: <590871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/0189e308cf763a27e8d9802fa2fa1e3d20d143cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871/commits/8bd5a209896696ccf0608871fb5e181c2ae18df7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2908fd92cf4d..0211561d942e 100644
+index 0211561d942e..125b02a9943e 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -335,8 +335,8 @@ in
-       "sha256-/2LcLw4BMuZiq3tkMOhBYreupKRyPKW9p2clPd9cPL8=";
+@@ -347,8 +347,8 @@ in
+       "sha256-oMkYi9sdfVRKku+v9dLckwviD7yHl8Pg6oAL1Z9QZnM=";
  
-   mypy-boto3-connect =
--    buildMypyBoto3Package "connect" "1.44.5"
--      "sha256-mSUWneAxouH5DtUefhA9UWYisvy2RsXrsQbfLq6ar8w=";
-+    buildMypyBoto3Package "connect" "1.44.7"
-+      "sha256-TFQufv5rM+s9rM/Udr9uK6lhBhIp9XQxDLeqdbzTjY8=";
+   mypy-boto3-connectcases =
+-    buildMypyBoto3Package "connectcases" "1.44.5"
+-      "sha256-nGliFG6v/Z3zXFIWp2J1GD8+0XT4yO3whu//yRtMGvs=";
++    buildMypyBoto3Package "connectcases" "1.44.7"
++      "sha256-Uphvp8M2PLJ68BVJa5O0so4usEi50hfKa+RSPfnqy3U=";
  
-   mypy-boto3-connect-contact-lens =
-     buildMypyBoto3Package "connect-contact-lens" "1.44.5"
+   mypy-boto3-connectparticipant =
+     buildMypyBoto3Package "connectparticipant" "1.44.0"
