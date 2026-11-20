@@ -1,79 +1,52 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unzip: add patches for DSA-6440-1
-Date: Fri, 20 Nov 2026 17:02:56 +0000
-Message-ID: <590921.patch.62b8c7e411b0@nixpkgs.nixlore.dev>
-In-Reply-To: <590921@nixpkgs.nixlore.dev>
-References: <590921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gradio: add CPE information
+Date: Fri, 20 Nov 2026 17:05:18 +0000
+Message-ID: <590922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590921/commits/62b8c7e411b0522f3c77fd033d26b162d8f4f78b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590922
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the fixes Debian shipped with DSA-6440-1:
+This info was proposed by repology.
+gradio is broken atm, but that is due to mcp
 
-- https://bugs.debian.org/1142904
-- https://bugs.debian.org/1142905
-- https://bugs.debian.org/1142906
+## Things done
 
-We pull in some additional bug fix patches to make the security
-patches apply cleanly.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-See: https://www.debian.org/security/2026/dsa-6440
-(cherry picked from commit d87a3893cc236b751bab07ed177de2bc894e4b10)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/un/unzip/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
-
-diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
-index b7fadb0c48a7..c1f3d9b7812d 100644
---- a/pkgs/by-name/un/unzip/package.nix
-+++ b/pkgs/by-name/un/unzip/package.nix
-@@ -86,6 +86,45 @@ stdenv.mkDerivation (finalAttrs: {
-     # configure script to fail to detect errno and the directory libraries on Darwin.
-     ./implicit-declarations-fix.patch
-     ./CVE-2021-4217.patch
-+    # The next two patches are prerequisites for can-2026-2034440.patch, but are
-+    # also useful in their own right.
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/689212
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "fix-uid-gid-handling.patch";
-+      hash = "sha256-jMLUyZcEdGxiz/RmhJbHKaZgH6MNno2WHCAx14aRTDM=";
-+    })
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/842993
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "restore-unix-timestamps-accurately.patch";
-+      hash = "sha256-nD3CZkz2+DoOIBCngyK5Aw1UHPfZwxIzMxA+ouAe6gE=";
-+    })
-+    # The three patches below patch this vulnerability:
-+    # https://www.debian.org/security/2026/dsa-6440
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/1142904
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "can-2026-2034440.patch";
-+      hash = "sha256-PrJ5DhVFTIUDTEtF5UC+x2a847oM5SwYz6OdlG95fZw=";
-+    })
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/1142905
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "can-2026-2034443.patch";
-+      hash = "sha256-lMrngOnBLGFJEzI0oTdYwWX+AMxL7d9951vpjQUpvLc=";
-+    })
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/1142906
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "can-2026-2034442.patch";
-+      hash = "sha256-3rXixqyb0WmUnBIoejXa2J/xodxoe9B87ql6E6K8r3s=";
-+    })
-   ]
-   ++ lib.optional enableNLS (fetchurl {
-     url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/unzip/files/unzip-6.0-natspec.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
+GitHub: https://github.com/NixOS/nixpkgs/pull/590922
+base-commit: 6e6e5feb98a0739928bcfcc239f4d7d1d7e74bc0
