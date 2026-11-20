@@ -1,31 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quark-engine: 25.6.1 -> 26.11.1, python3Packages.dextrace: init at 26.9.1
-Date: Fri, 20 Nov 2026 19:22:41 +0000
-Message-ID: <590968.c7048564770@nixpkgs.nixlore.dev>
-In-Reply-To: <590968@nixpkgs.nixlore.dev>
-References: <590968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.34.1 -> 15.37.0
+Date: Fri, 20 Nov 2026 19:23:01 +0000
+Message-ID: <590960.r5998173200@nixpkgs.nixlore.dev>
+In-Reply-To: <590960@nixpkgs.nixlore.dev>
+References: <590960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590968#issuecomment-7048564770
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590960#pullrequestreview-5998173200
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Update bot log: https://nixpkgs-update-logs.nixos.org/firebase-tools/2026-11-20.log
 
-Command: `nixpkgs-review pr 590968`
-Commit: `4df0ac944269e5c2d004095b46b9bc12c3f28293`
+LGTM!
 
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.dextrace
-- python314Packages.dextrace
-- quark-engine
-- jadx
-- apkleaks
+Reviewed-by: iedame <iedame@users.noreply.github.com>
