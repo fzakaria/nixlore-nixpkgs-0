@@ -1,69 +1,35 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [26.05] bazarr: 1.6.0 -> 1.6.2, patch CVE-2026-130156 and GHSA-cf4p-fcvr-78pp
-Date: Fri, 20 Nov 2026 17:47:26 +0000
-Message-ID: <590938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] bazarr: add connor-grady as maintainer
+Date: Fri, 20 Nov 2026 17:47:27 +0000
+Message-ID: <590938.patch.0c358b190976@nixpkgs.nixlore.dev>
+In-Reply-To: <590938@nixpkgs.nixlore.dev>
+References: <590938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590938/commits/0c358b19097685b34742ec359291572a0884e458
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This syncs bazarr on 26.05  with master, with one exception. Closes #590430, for real this time.
-
-Cherry-picked from:
-- #540070
-- #558701
-- #565160
-  - GHSA-jcpg-cp8q-738f
-- #567382
-  - GHSA-2p5v-r635-q9hv
-  - GHSA-mpj5-vvxw-pvr4
-- 10a3913ed535 from #571813
-- #577583
-- #587448
-- #590743
-  - CVE-2026-130156/GHSA-2876-64fx-p4m9
-  - GHSA-cf4p-fcvr-78pp
-
-Not picked:
-- 630bb40cfeeb from #571869, because it relies on #543976, which did not get backported to 26.05.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 43c8fbda22a8f0457e8806d580ab1d4a13fc9e6a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590938
-base-commit: 0aa781e01dbeaee6b8b0d68e379d37b722332c17
+ pkgs/by-name/ba/bazarr/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
+index fcb85a166a8b..d6186b59ea8a 100644
+--- a/pkgs/by-name/ba/bazarr/package.nix
++++ b/pkgs/by-name/ba/bazarr/package.nix
+@@ -68,7 +68,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.bazarr.media/";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ diogotcorreia ];
++    maintainers = with lib.maintainers; [
++      connor-grady
++      diogotcorreia
++    ];
+     mainProgram = "bazarr";
+     platforms = lib.platforms.all;
+   };
