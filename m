@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] qtwebengine: distrust eMudhra certificates
-Date: Fri, 20 Nov 2026 07:34:39 +0000
-Message-ID: <590522.merged.1795160079@nixpkgs.nixlore.dev>
-In-Reply-To: <590522@nixpkgs.nixlore.dev>
-References: <590522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] firefox-beta: drop
+Date: Fri, 20 Nov 2026 07:37:30 +0000
+Message-ID: <590476.rc4639745787@nixpkgs.nixlore.dev>
+In-Reply-To: <590476.rc4629984411@nixpkgs.nixlore.dev>
+References: <590476@nixpkgs.nixlore.dev> <590476.rc4629984411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590522
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590476#discussion_r4639745787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5a64151ea47b8068e1ab0f7054c173890207b5c2.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -725,7 +725,9 @@ mapAliases {
+>    fingerd_bsd = throw "'fingerd_bsd' has been renamed to/replaced by 'bsd-fingerd'"; # Converted to throw 2025-10-27
+>    fira-code-nerdfont = throw "'fira-code-nerdfont' has been renamed to/replaced by 'nerd-fonts.fira-code'"; # Converted to throw 2025-10-27
+>    firebird_2_5 = throw "'firebird_2_5' has been removed as it has reached end-of-life and does not build."; # Added 2025-06-10
+> +  firefox-beta = warnAlias "'firefox-beta' has been removed as it has a too large maintaince overhead while not providing enough benefits. Please use 'firefox'" firefox; # Added 2026-09-28
+
+Moved to https://github.com/NixOS/nixpkgs/pull/590757
