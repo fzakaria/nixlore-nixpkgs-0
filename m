@@ -1,51 +1,49 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prjxray: backport the bitread use-after-free fix
-Date: Fri, 20 Nov 2026 00:56:26 +0000
-Message-ID: <590687.patch.94f72ae4ef2d@nixpkgs.nixlore.dev>
-In-Reply-To: <590687@nixpkgs.nixlore.dev>
-References: <590687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailmap: add talal
+Date: Fri, 20 Nov 2026 00:57:13 +0000
+Message-ID: <590688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590687/commits/94f72ae4ef2d53e7e7d55aa12d2740ef60066dba
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590688
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bitread, and so bit2fasm, crashed on every bitstream: the input was
-unmapped before it was parsed.
+Unified my email addresses.
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/prjxray/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/pr/prjxray/package.nix b/pkgs/by-name/pr/prjxray/package.nix
-index 3a1d743dd2d0..a137b01e8543 100644
---- a/pkgs/by-name/pr/prjxray/package.nix
-+++ b/pkgs/by-name/pr/prjxray/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   python3Packages,
- }:
-@@ -19,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-KrPYNm8ooh49WGiJOqZD1dYgptUYNRP/jKU9C4gvgiw=";
-   };
- 
-+  patches = [
-+    # bitread used the bitstream after unmapping it and crashed on every input.
-+    (fetchpatch {
-+      url = "https://github.com/openXC7/prjxray/commit/89cad4ca985af22411604a6a65ec8d2a5395afa2.patch";
-+      hash = "sha256-e+IXqWdNzvYV0W9D4uiwz6u1yyPbFqw/JSassFrcbAU=";
-+    })
-+  ];
-+
-   strictDeps = true;
-   __structuredAttrs = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/590688
+base-commit: 04a3b89cf59a9323a4cedbe9e7c8b29ef017730a
