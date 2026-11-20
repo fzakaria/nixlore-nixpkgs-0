@@ -1,17 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/resolvconf: check if posix acl is supported or fallback
-Date: Fri, 20 Nov 2026 07:53:00 +0000
-Message-ID: <586540.r5989235500@nixpkgs.nixlore.dev>
-In-Reply-To: <586540@nixpkgs.nixlore.dev>
-References: <586540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: clean up and adopt
+Date: Fri, 20 Nov 2026 07:53:19 +0000
+Message-ID: <586542.c7033746469@nixpkgs.nixlore.dev>
+In-Reply-To: <586542@nixpkgs.nixlore.dev>
+References: <586542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586540#pullrequestreview-5989235500
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586542#issuecomment-7033746469
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
+silly me
