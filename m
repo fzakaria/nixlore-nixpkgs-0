@@ -1,17 +1,15 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raffi: 0.26.0 -> 0.28.0
-Date: Fri, 20 Nov 2026 19:46:06 +0000
-Message-ID: <590779.r5998442021@nixpkgs.nixlore.dev>
-In-Reply-To: <590779@nixpkgs.nixlore.dev>
-References: <590779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 8.14.7 -> 8.14.8, 9.9.1 -> 9.9.2
+Date: Fri, 20 Nov 2026 19:54:00 +0000
+Message-ID: <590843.merged.1795204440@nixpkgs.nixlore.dev>
+In-Reply-To: <590843@nixpkgs.nixlore.dev>
+References: <590843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590779#pullrequestreview-5998442021
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590843
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aos <aos@users.noreply.github.com>
+Merged into master as 0620241eb2034447e9ff81c710ae987c2b5e6487.
