@@ -1,26 +1,51 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidndkPkgs: 27 -> 30, androidndkPkgs_27: drop, androidndkPkgs_30: init
-Date: Fri, 20 Nov 2026 14:24:22 +0000
-Message-ID: <590878.rc4643574600@nixpkgs.nixlore.dev>
-In-Reply-To: <590878.patch.c6a751564cb4@nixpkgs.nixlore.dev>
-References: <590878@nixpkgs.nixlore.dev> <590878.patch.c6a751564cb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig: drop remaining reference to llvmPackages_18
+Date: Fri, 20 Nov 2026 14:29:04 +0000
+Message-ID: <590880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590878#discussion_r4643574600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590880
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
-> @@ -53,7 +53,7 @@ let
->  in
->  
->  lib.recurseIntoAttrs {
-> -  "27" = makeNdkPkgs "27.0.12077973" pkgs.llvmPackages_18;
->    "28" = makeNdkPkgs "28.0.13004108" pkgs.llvmPackages_19;
->    "29" = makeNdkPkgs "29.0.14206865" pkgs.llvmPackages_21;
+missed this in #589933 since my lsp didn't pick it up >.> woops, my bad
 
-28 and 29 are also eol, since 30 is the latest lts. we can drop those here as well if y'all wish.
+## Things done
 
-fair warning, we will likely come for 28 in the coming months in an effort to drop llvm 19 for 27.05.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590880
+base-commit: 31e3445fb0445df2313db0faf9cd2c62b1c0501c
