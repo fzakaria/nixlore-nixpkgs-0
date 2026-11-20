@@ -1,22 +1,15 @@
-From: "galabovaa" <galabovaa@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.highs-lp: add galabovaa and thielema as maintainers
-Date: Fri, 20 Nov 2026 21:15:35 +0000
-Message-ID: <590450.rc4647819874@nixpkgs.nixlore.dev>
-In-Reply-To: <590450.rc4646534191@nixpkgs.nixlore.dev>
-References: <590450@nixpkgs.nixlore.dev> <590450.rc4646534191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenoh-c: clean
+Date: Fri, 20 Nov 2026 21:16:25 +0000
+Message-ID: <590392.merged.1795209385@nixpkgs.nixlore.dev>
+In-Reply-To: <590392@nixpkgs.nixlore.dev>
+References: <590392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590450#discussion_r4647819874
-X-GitHub-Login: galabovaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590392
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-> @@ -481,6 +483,7 @@ package-maintainers:
->      - gnuplot
->      - group-by-date
->      - guarded-allocation
-> +    - highs-lp
-
-Yes
+Merged into master as f89c9dc18ca832610a68dd2d12d8b2f943d0478c.
