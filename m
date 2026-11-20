@@ -1,21 +1,23 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zstd: add meta.identifiers.cpeParts
-Date: Fri, 20 Nov 2026 16:27:55 +0000
-Message-ID: <590900.r5995960386@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 16:29:21 +0000
+Message-ID: <590900.r5995978852@nixpkgs.nixlore.dev>
 In-Reply-To: <590900@nixpkgs.nixlore.dev>
 References: <590900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590900#pullrequestreview-5995960386
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590900#pullrequestreview-5995978852
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks correct
+LGTM!
+```
+nix-instantiate --eval -A zstd.meta.identifiers.cpe
+"cpe:2.3:a:facebook:zstandard:1.5.7:*:*:*:*:*:*:*"
+```
 
-no need for staging-26.11 backport manually, periodics are doing master -> staging-next-26.11 -> staging-26.11 right now (when they don't fail due to conflicts, anyway)
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
