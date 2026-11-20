@@ -1,15 +1,35 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.3.4191.44 -> 8.3.4191.47
-Date: Fri, 20 Nov 2026 23:44:41 +0000
-Message-ID: <591000.c7053438403@nixpkgs.nixlore.dev>
-In-Reply-To: <591000@nixpkgs.nixlore.dev>
-References: <591000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.lead: init at 1.0.6-unstable-2026-10-08
+Date: Fri, 20 Nov 2026 23:49:29 +0000
+Message-ID: <591040.c7053515461@nixpkgs.nixlore.dev>
+In-Reply-To: <591040@nixpkgs.nixlore.dev>
+References: <591040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591000#issuecomment-7053438403
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591040#issuecomment-7053515461
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591040`
+Commit: `e1e0c3930d7d97872b32d34e38505875696eb5c5`
+
+---
+### `x86_64-linux`
+
+  ⏩ 3 packages marked as broken and skipped:
+
+- postgresql19Packages.lead
+- postgresql16Packages.lead
+- postgresql15Packages.lead
+
+  ✅ 3 packages built:
+
+- cargo-pgrx_0_19_1
+- postgresql17Packages.lead
+- postgresqlPackages.lead (postgresql18Packages.lead)
