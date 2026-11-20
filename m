@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: add SEV-SNP support
-Date: Fri, 20 Nov 2026 19:31:56 +0000
-Message-ID: <590802.r5998273588@nixpkgs.nixlore.dev>
-In-Reply-To: <590802@nixpkgs.nixlore.dev>
-References: <590802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.5.12 -> 1.5.13
+Date: Fri, 20 Nov 2026 19:33:00 +0000
+Message-ID: <590828.r5998286258@nixpkgs.nixlore.dev>
+In-Reply-To: <590828@nixpkgs.nixlore.dev>
+References: <590828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590802#pullrequestreview-5998273588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590828#pullrequestreview-5998286258
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
