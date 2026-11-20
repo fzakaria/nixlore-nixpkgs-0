@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] postfixadmin: 4.0.5 -> 4.0.7
-Date: Fri, 20 Nov 2026 09:05:39 +0000
-Message-ID: <590640.merged.1795165539@nixpkgs.nixlore.dev>
-In-Reply-To: <590640@nixpkgs.nixlore.dev>
-References: <590640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: fix build on aarch64-linux
+Date: Fri, 20 Nov 2026 09:47:36 +0000
+Message-ID: <590660.c7036374823@nixpkgs.nixlore.dev>
+In-Reply-To: <590660@nixpkgs.nixlore.dev>
+References: <590660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590640
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590660#issuecomment-7036374823
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 42c043a7e428a1f2097b62683609383288601b53.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590660`
+Commit: `1c0c3981529c99ff8acafd071390a851ce7b7be4`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- rmlint
