@@ -1,49 +1,49 @@
 From: "Alex Ionescu" <github@ionescu.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] owntracks-recorder: add updateScript
-Date: Fri, 20 Nov 2026 10:22:29 +0000
-Message-ID: <590798.patch.2c8c5f6c509a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] owntracks-recorder: 1.0.1 -> 1.0.7
+Date: Fri, 20 Nov 2026 10:22:30 +0000
+Message-ID: <590798.patch.04165a262948@nixpkgs.nixlore.dev>
 In-Reply-To: <590798@nixpkgs.nixlore.dev>
 References: <590798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590798/commits/2c8c5f6c509ac9334c1a07271552ddb5836efa16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590798/commits/04165a26294843f2bba3e015874b15e644b4f5d7
 X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ow/owntracks-recorder/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/ow/owntracks-recorder/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ow/owntracks-recorder/package.nix b/pkgs/by-name/ow/owntracks-recorder/package.nix
-index 8f88f22977ca..9f027cdce828 100644
+index 9f027cdce828..a659d1ffd17a 100644
 --- a/pkgs/by-name/ow/owntracks-recorder/package.nix
 +++ b/pkgs/by-name/ow/owntracks-recorder/package.nix
-@@ -13,6 +13,7 @@
-   libconfig,
-   testers,
-   owntracks-recorder,
-+  nix-update-script,
- }:
- let
-   lua = lua5_2_compat;
-@@ -71,10 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+@@ -21,13 +21,13 @@ in
  
--  passthru.tests.version = testers.testVersion {
--    package = owntracks-recorder;
--    command = "ocat --version";
--    version = finalAttrs.version;
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = owntracks-recorder;
-+      command = "ocat --version";
-+      version = finalAttrs.version;
-+    };
-+
-+    updateScript = nix-update-script { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "owntracks-recorder";
+-  version = "1.0.1";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "owntracks";
+     repo = "recorder";
+     rev = finalAttrs.version;
+-    hash = "sha256-/nLt8R8s3k6MQhtMXOLUDluuU7eNwZGYh5/km8tXtiE=";
++    hash = "sha256-kob2hKz8sgMhJbZP7kE7Seo4n2+TAw0a8Pd2c73ptJs=";
    };
  
-   meta = {
+   nativeBuildInputs = [
+@@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.getDev libsodium)
+   ];
+ 
++  # Upstream only links in `libm` when `WITH_LUA = no`, and otherwise expects lua's pkg-config to provide it.
++  # The lua pkg-config in nixpkgs doesn't provide it, so we have to link it in explictily.
++  makeFlags = [ "LIBLM=yes" ];
++
+   configurePhase = ''
+     runHook preConfigure
+ 
