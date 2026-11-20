@@ -1,10 +1,12 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] openbao: 2.6.5 -> 2.6.6
-Date: Fri, 20 Nov 2026 00:09:38 +0000
-Message-ID: <590677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbao: 2.6.5 -> 2.6.6
+Date: Fri, 20 Nov 2026 00:09:39 +0000
+Message-ID: <590677.patch.1a6f7a666bb6@nixpkgs.nixlore.dev>
+In-Reply-To: <590677@nixpkgs.nixlore.dev>
+References: <590677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590677/commits/1a6f7a666bb644f48f7c02b094307c154aced3e9
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +16,32 @@ https://github.com/openbao/openbao/releases/tag/v2.6.6
 
 diff: https://github.com/openbao/openbao/compare/v2.6.5...v2.6.6
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Not-cherry-picked-because: openbao 2.7.x on master is a breaking change
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590677
-base-commit: 93b899d381314d134b3cac5576d8b3bd255670fd
+ pkgs/by-name/op/openbao/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 4fc4558b58ad..92e6f6ab23d1 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -14,16 +14,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openbao";
+-  version = "2.6.5";
++  version = "2.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "openbao";
+     repo = "openbao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3he42gk7A0jk8lSEaiHlIigh0x/xxlZHUu2QQvDxOeg=";
++    hash = "sha256-Dj8d3Ku2PDI+zKgv70SS3LBv43XifU+mqU0hTuvPmnw=";
+   };
+ 
+-  vendorHash = "sha256-uHJi6s3IAAqZ7q3Gu3BrJIIoJpnlPpbRcIzVZoccaHM=";
++  vendorHash = "sha256-m5FXBoliWqf46tkS4DIjsusBQNyGt8B3pqhdfJ+YpSo=";
+ 
+   proxyVendor = true;
+ 
