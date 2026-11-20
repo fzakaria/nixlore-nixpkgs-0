@@ -1,33 +1,54 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gradio: add CPE information
-Date: Fri, 20 Nov 2026 17:05:19 +0000
-Message-ID: <590922.patch.21876fbd3174@nixpkgs.nixlore.dev>
-In-Reply-To: <590922@nixpkgs.nixlore.dev>
-References: <590922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spade: fix homepage
+Date: Fri, 20 Nov 2026 17:09:35 +0000
+Message-ID: <590923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590922/commits/21876fbd31748b5e3d3a2bfe9143cbf6474894c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590923
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gradio is broken atm, but that is due to mcp
----
- pkgs/development/python-modules/gradio/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- **spade: fix homepage**
+- **swim: fix homepage**
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index 710928ee543c..fddedb289a05 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -492,6 +492,9 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/gradio-app/gradio/releases/tag/${finalAttrs.src.tag}";
-     description = "Python library for easily interacting with trained machine learning models";
-     license = lib.licenses.asl20;
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gradio_project" finalAttrs.version // {
-+      target_sw = "python";
-+    };
-     maintainers = with lib.maintainers; [ pbsds ];
-   };
- })
+Saw the error on repology
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590923
+base-commit: 0d43da39e2d89599122d49532f9d5640983f70dd
