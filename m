@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.13.5 -> 1.13.6
-Date: Fri, 20 Nov 2026 11:21:38 +0000
-Message-ID: <590658.c7038257233@nixpkgs.nixlore.dev>
-In-Reply-To: <590658@nixpkgs.nixlore.dev>
-References: <590658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ec2-metadata-fetcher: bound the IMDS fetch
+Date: Fri, 20 Nov 2026 12:45:29 +0000
+Message-ID: <590664.r5992864857@nixpkgs.nixlore.dev>
+In-Reply-To: <590664@nixpkgs.nixlore.dev>
+References: <590664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590658#issuecomment-7038257233
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590664#pullrequestreview-5992864857
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #590819
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
