@@ -1,83 +1,56 @@
-From: "takeaship" <spiral.spirit.spider@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apm-cli: remove runtime script workaround
-Date: Fri, 20 Nov 2026 10:10:13 +0000
-Message-ID: <590795.patch.21238dfb9c95@nixpkgs.nixlore.dev>
-In-Reply-To: <590795@nixpkgs.nixlore.dev>
-References: <590795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmg: 0.9.0 -> 0.9.1
+Date: Fri, 20 Nov 2026 10:12:14 +0000
+Message-ID: <590796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590795/commits/21238dfb9c95ef730bebaab4df991124cc3119a2
-X-GitHub-Login: takeaship
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590796
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#558404 added a Nixpkgs-specific workaround to install scripts/runtime/*
-and scripts/github-token-helper.sh, patch RuntimeManager's repo_root, and
-verify script loading in postInstallCheck while waiting for an upstream
-wheel packaging fix (microsoft/apm#3084, microsoft/apm#2764).
+Update bot log: https://nixpkgs-update-logs.nixos.org/rmg/2026-11-17.log
 
-Upstream has closed microsoft/apm#3084 and microsoft/apm#2764 as not
-planned because the experimental `apm run` / `apm runtime setup` execution
-paths are being deprecated rather than expanded in the Python wheel.
+Release: https://github.com/Rosalie241/RMG/releases/tag/v0.9.1
+Changelog: https://github.com/Rosalie241/RMG/compare/v0.9.0...v0.9.1
 
-Remove the downstream workaround so apm-cli matches the official Python
-wheel and does not break when upstream deprecates or removes the runtime
-setup scripts.
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ap/apm-cli/package.nix | 29 -----------------------------
- 1 file changed, 29 deletions(-)
-
-diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
-index b77642aefbd9..3f20d9acc79f 100644
---- a/pkgs/by-name/ap/apm-cli/package.nix
-+++ b/pkgs/by-name/ap/apm-cli/package.nix
-@@ -17,13 +17,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-bMitX/+lDi1ba+TuorfYdN5eSJb0U/vrDuEGLelDwxw=";
-   };
- 
--  postPatch = ''
--    # The wheel does not include scripts/, so RuntimeManager's
--    # repository-relative fallback does not work after installation.
--    substituteInPlace src/apm_cli/runtime/manager.py \
--      --replace-fail 'repo_root = current_file.parent.parent.parent.parent  # Go up to repo root' 'repo_root = Path("${placeholder "out"}/share/apm-cli")'
--  '';
--
-   pythonRelaxDeps = [
-     "websockets"
-   ];
-@@ -80,34 +73,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "apm_cli"
-   ];
- 
--  postInstall = ''
--    install -Dm755 -t "$out/share/apm-cli/scripts/runtime" scripts/runtime/*
--    install -Dm755 -t "$out/share/apm-cli/scripts" scripts/github-token-helper.sh
--  '';
--
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
- 
-   doInstallCheck = true;
- 
--  postInstallCheck = ''
--        test -f "$out/share/apm-cli/scripts/runtime/setup-common.sh"
--        test -f "$out/share/apm-cli/scripts/github-token-helper.sh"
--
--        ${python3Packages.python.interpreter} - <<'PY'
--    from apm_cli.runtime.manager import RuntimeManager
--
--    manager = RuntimeManager()
--
--    assert manager.get_common_script()
--    assert manager.get_token_helper_script()
--
--    for runtime_info in manager.supported_runtimes.values():
--        assert manager.get_embedded_script(runtime_info["script"])
--    PY
--  '';
--
-   meta = {
-     description = "Agent Package Manager";
-     homepage = "https://github.com/microsoft/apm";
+GitHub: https://github.com/NixOS/nixpkgs/pull/590796
+base-commit: 442319e5331ba78e69b2d8cd08f790601a736a1a
