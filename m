@@ -1,21 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbml-ui: init at 0.2.1
-Date: Fri, 20 Nov 2026 00:38:51 +0000
-Message-ID: <588271.c7026574755@nixpkgs.nixlore.dev>
-In-Reply-To: <588271@nixpkgs.nixlore.dev>
-References: <588271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nextcloud: rework tests
+Date: Fri, 20 Nov 2026 11:31:06 +0000
+Message-ID: <588299.merged.1795174266@nixpkgs.nixlore.dev>
+In-Reply-To: <588299@nixpkgs.nixlore.dev>
+References: <588299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271#issuecomment-7026574755
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588299
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben @RaitoBezarius 
-
-It is exactly these kinds of responses that turn away new contributors and maintainers.
-
-@Redhawk18 has added themselves as a maintainer, does that not contradict the claim in increases the maintenance burden?
-
-I see nothing wrong with the derivation itself, otherwise.
+Merged into master as 4ae25df2c68d889251c436d487553bc8f4e12030.
