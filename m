@@ -1,16 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kmymoney
-Date: Fri, 20 Nov 2026 01:13:21 +0000
-Message-ID: <590671.c7027257432@nixpkgs.nixlore.dev>
-In-Reply-To: <590671@nixpkgs.nixlore.dev>
-References: <590671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.7.2 -> 2.7.3
+Date: Fri, 20 Nov 2026 01:13:53 +0000
+Message-ID: <590672.r5986057080@nixpkgs.nixlore.dev>
+In-Reply-To: <590672@nixpkgs.nixlore.dev>
+References: <590672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590671#issuecomment-7027257432
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590672#pullrequestreview-5986057080
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created upstream issue at Woob:
-[woob/woob#869](https://gitlab.com/woob/woob/-/work_items/869): drop dependency on python-jose
+Approved.
+
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
