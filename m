@@ -1,24 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 8.14.7 -> 8.14.8, 9.9.1 -> 9.9.2
-Date: Fri, 20 Nov 2026 19:34:24 +0000
-Message-ID: <590843.c7048799498@nixpkgs.nixlore.dev>
-In-Reply-To: <590843@nixpkgs.nixlore.dev>
-References: <590843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 5.9.0 -> 5.10.1
+Date: Fri, 20 Nov 2026 19:36:29 +0000
+Message-ID: <590857.merged.1795203389@nixpkgs.nixlore.dev>
+In-Reply-To: <590857@nixpkgs.nixlore.dev>
+References: <590857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590843#issuecomment-7048799498
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run the dependencies update script for all packages that changes in #588504. It resulted in no changes, so it looks like the deps.json stay unchanged this time.
-
-FTR here is the fish shell code that I ran based on the changes from #588504:
-
-```fish
-for pkg in "cogfly" "grimmory" "jabref" "keyguard" "modrinth-app-unwrapped" "pkl-lsp" "pkl" "rush-lyrics" "schildi-revenge" "signal-cli" "velocity"
-      eval (nom-build -A $pkg.mitmCache.updateScript)
-      git ci -am "$pkg: update deps.json after Gradle update"
-  end
-```
+Merged into master as 79f50ed9fbbb2477d332e19e45c51f255e1fa1da.
