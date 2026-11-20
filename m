@@ -1,57 +1,54 @@
 From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dovecot_2_3: mark as insecure
-Date: Fri, 20 Nov 2026 18:42:17 +0000
-Message-ID: <590955.patch.2cfd276b6fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dovecot_pigeonhole_0_5: mark as insecure
+Date: Fri, 20 Nov 2026 18:42:18 +0000
+Message-ID: <590955.patch.48d6dacc0628@nixpkgs.nixlore.dev>
 In-Reply-To: <590955@nixpkgs.nixlore.dev>
 References: <590955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590955/commits/2cfd276b6fab6c5b134ead51f8168c0d2fcb948c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590955/commits/48d6dacc062880af308661b3079d3ada613dd413
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dovecot CE 2.3 is end of life upstream.
-No 2.3 release has been made since 2.3.21.1 (2024-08),
-while NVD matches 16 CVEs published so far in 2026 to 2.3.21.1
-(one of them rated critical).
+Pigeonhole 0.5 is the Sieve plugin release line for Dovecot CE 2.3,
+which is end of life upstream. No 0.5 release has been made since
+0.5.21.1 (2024-08), and it can only be used with the insecure
+dovecot_2_3 anyway.
 ---
- pkgs/by-name/do/dovecot/2.3.nix     | 3 +++
- pkgs/by-name/do/dovecot/generic.nix | 2 ++
+ pkgs/by-name/do/dovecot_pigeonhole/0.5.nix     | 3 +++
+ pkgs/by-name/do/dovecot_pigeonhole/generic.nix | 2 ++
  2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/do/dovecot/2.3.nix b/pkgs/by-name/do/dovecot/2.3.nix
-index 3b8ad371034e..aed9dcb70dd2 100644
---- a/pkgs/by-name/do/dovecot/2.3.nix
-+++ b/pkgs/by-name/do/dovecot/2.3.nix
-@@ -1,6 +1,9 @@
- import ./generic.nix {
-   version = "2.3.21.1";
-   hash = "sha256-1THBB401r6AnZbnHGhIq+o+nR8v94O0mIX68Pv0miiE=";
+diff --git a/pkgs/by-name/do/dovecot_pigeonhole/0.5.nix b/pkgs/by-name/do/dovecot_pigeonhole/0.5.nix
+index 4de2e7419269..fa4f51eff910 100644
+--- a/pkgs/by-name/do/dovecot_pigeonhole/0.5.nix
++++ b/pkgs/by-name/do/dovecot_pigeonhole/0.5.nix
+@@ -7,4 +7,7 @@ import ./generic.nix {
+     }:
+     "https://pigeonhole.dovecot.org/releases/${dovecotMajorMinor}/dovecot-${dovecotMajorMinor}-pigeonhole-${version}.tar.gz";
+   hash = "sha256-andOWZmgWYIPATEk0V+mHmReL+quG81azwPkBMoo9OE=";
 +  knownVulnerabilities = [
-+    "Dovecot CE 2.3 is end of life upstream and has had no release since 2.3.21.1 (2024-08), which is affected by later CVEs. Consider switching to pkgs.dovecot (2.4.x)."
++    "Pigeonhole 0.5 is the Sieve plugin for Dovecot CE 2.3, which is end of life upstream. It has had no release since 0.5.21.1 (2024-08). Consider switching to pkgs.dovecot_pigeonhole (2.4.x)."
 +  ];
-   patches = fetchpatch: [
-     # Fix loading extended modules.
-     ./load-extended-modules.patch
-diff --git a/pkgs/by-name/do/dovecot/generic.nix b/pkgs/by-name/do/dovecot/generic.nix
-index 9beeb953ff2b..623b839b89bd 100644
---- a/pkgs/by-name/do/dovecot/generic.nix
-+++ b/pkgs/by-name/do/dovecot/generic.nix
-@@ -2,6 +2,7 @@
-   version,
+ }
+diff --git a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
+index c429d132dba4..1a75cb0711d3 100644
+--- a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
++++ b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
+@@ -3,6 +3,7 @@
+   url,
    hash,
-   patches,
+   patches ? _: [ ],
 +  knownVulnerabilities ? [ ],
  }:
  {
-   autoreconfHook,
-@@ -249,6 +250,7 @@ stdenv.mkDerivation (finalAttrs: {
+   lib,
+@@ -97,5 +98,6 @@ stdenv.mkDerivation (finalAttrs: {
        prince213
      ];
      platforms = lib.platforms.unix;
 +    inherit knownVulnerabilities;
    };
-   passthru = {
-     inherit dovecot_pigeonhole;
+ })
