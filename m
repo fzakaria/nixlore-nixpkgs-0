@@ -1,31 +1,51 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "corps-fini" <corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swim: fix homepage
-Date: Fri, 20 Nov 2026 17:09:37 +0000
-Message-ID: <590923.patch.d87be3ebf9b1@nixpkgs.nixlore.dev>
-In-Reply-To: <590923@nixpkgs.nixlore.dev>
-References: <590923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-classic: 8.3.0 -> 8.3.1
+Date: Fri, 20 Nov 2026 17:12:21 +0000
+Message-ID: <590924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590923/commits/d87be3ebf9b1bd9d2c24187314245cb700383b6e
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590924
+X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swim/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Release notes: https://git.sr.ht/~sircmpwn/vim-classic/refs/v8.3.1.
 
-diff --git a/pkgs/by-name/sw/swim/package.nix b/pkgs/by-name/sw/swim/package.nix
-index 3ab497adcaf4..2036eaf86d1d 100644
---- a/pkgs/by-name/sw/swim/package.nix
-+++ b/pkgs/by-name/sw/swim/package.nix
-@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = {
-     description = "Build tool for spade";
--    homepage = "https://codeberg.com/spade-lang/swim";
-+    homepage = "https://codeberg.org/spade-lang/swim";
-     changelog = "https://codeberg.org/spade-lang/swim/src/branch/main/CHANGELOG.md";
-     license = lib.licenses.eupl12;
-     maintainers = with lib.maintainers; [ pbsds ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590924
+base-commit: b42ae2c50b79a52d3aa5c0d0807054adde9c88b1
