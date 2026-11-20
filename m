@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "applejag" <applejag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pa-notify: 1.5.0 -> 1.6.1
-Date: Fri, 20 Nov 2026 03:57:15 +0000
-Message-ID: <590614.merged.1795147035@nixpkgs.nixlore.dev>
-In-Reply-To: <590614@nixpkgs.nixlore.dev>
-References: <590614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-schema: 2.6.0 -> 2.6.1
+Date: Fri, 20 Nov 2026 05:45:33 +0000
+Message-ID: <590679.r5988099325@nixpkgs.nixlore.dev>
+In-Reply-To: <590679@nixpkgs.nixlore.dev>
+References: <590679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590614
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590679#pullrequestreview-5988099325
+X-GitHub-Login: applejag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bfd6228da58c06b7f19ab7e95bb5bf9b5ff44c7.
+Approved.
+
+Reviewed-by: applejag <applejag@users.noreply.github.com>
