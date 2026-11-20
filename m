@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xgrammar: 0.2.8 -> 0.2.9
-Date: Fri, 20 Nov 2026 04:01:36 +0000
-Message-ID: <590729.patch.d17dc373e68d@nixpkgs.nixlore.dev>
-In-Reply-To: <590729@nixpkgs.nixlore.dev>
-References: <590729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.164.2 -> 1.165.0
+Date: Fri, 20 Nov 2026 04:04:01 +0000
+Message-ID: <590730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590729/commits/d17dc373e68df15a008d63662ce95bab997534fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xgrammar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #589972.
 
-diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
-index e0a9f6a924e9..df26f1419ece 100644
---- a/pkgs/development/python-modules/xgrammar/default.nix
-+++ b/pkgs/development/python-modules/xgrammar/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "xgrammar";
--  version = "0.2.8";
-+  version = "0.2.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "xgrammar";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Ff/CLdSjq8ammfci+Eu9hY4433e7csf8EeGu2X9B2rI=";
-+    hash = "sha256-XqNH4UU76Obk9p/KjoUOT9EKKsiJoSCQRuJ7vFBud5s=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590730
+base-commit: ab5c18fdedfc8f9bbc9d773f10a540790e2787a7
