@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libffcall: 2.5 -> 2.6
-Date: Fri, 20 Nov 2026 15:34:11 +0000
-Message-ID: <590891.patch.686a2bbb1f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <590891@nixpkgs.nixlore.dev>
-References: <590891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.13.0 -> 3.0.1
+Date: Fri, 20 Nov 2026 15:35:02 +0000
+Message-ID: <590890.r5995216354@nixpkgs.nixlore.dev>
+In-Reply-To: <590890@nixpkgs.nixlore.dev>
+References: <590890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590891/commits/686a2bbb1f4f44a2c72969aab5b4fd601c2004da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590890#pullrequestreview-5995216354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libffcall/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/li/libffcall/package.nix b/pkgs/by-name/li/libffcall/package.nix
-index 308b8691d04d..74cb2c47fe96 100644
---- a/pkgs/by-name/li/libffcall/package.nix
-+++ b/pkgs/by-name/li/libffcall/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libffcall";
--  version = "2.5";
-+  version = "2.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/libffcall/libffcall-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-f0IglrQEmLE4kJOVWCXxQbtn7WAUJJ2IQAlGPceEaHk=";
-+    sha256 = "sha256-fjlR1kKhiEra9/FcYN8b+PveaG2qn6ad8aUURxuM/zk=";
-   };
- 
-   enableParallelBuilding = false;
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
