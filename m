@@ -1,15 +1,28 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interlude: 0.7.28.2 -> 0.7.28.9
-Date: Thu, 19 Nov 2026 20:44:35 +0000
-Message-ID: <584776.merged.1795121075@nixpkgs.nixlore.dev>
-In-Reply-To: <584776@nixpkgs.nixlore.dev>
-References: <584776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] heroic{,-unwrapped}: modernize, add tests, cleanup
+Date: Fri, 20 Nov 2026 23:38:49 +0000
+Message-ID: <584805.c7053335677@nixpkgs.nixlore.dev>
+In-Reply-To: <584805@nixpkgs.nixlore.dev>
+References: <584805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584776
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584805#issuecomment-7053335677
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbd471b62543e90365b1259ede2a05109d6ab7d9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584805`
+Commit: `43982266b4f58c8fe9d392a73e142860b7c12d2c`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- heroic-unwrapped
+- heroic
