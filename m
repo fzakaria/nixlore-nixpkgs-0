@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.zxing-cpp: 3.1.1 -> 3.2.0-rc1
-Date: Fri, 20 Nov 2026 12:06:35 +0000
-Message-ID: <590167.closed.1795176395@nixpkgs.nixlore.dev>
-In-Reply-To: <590167@nixpkgs.nixlore.dev>
-References: <590167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.22.2 -> 19.0.0
+Date: Fri, 20 Nov 2026 13:01:24 +0000
+Message-ID: <590215.rc4642733178@nixpkgs.nixlore.dev>
+In-Reply-To: <590215.rc4624240138@nixpkgs.nixlore.dev>
+References: <590215@nixpkgs.nixlore.dev> <590215.rc4624240138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590167
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590215#discussion_r4642733178
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
+> @@ -131,8 +131,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
+> +
+> +  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux (
+> +    [
+> +      "${lib.getLib libpulseaudio}/lib"
+> +      "${lib.getLib alsa-lib}/lib"
+> +    ]
+> +    ++ lib.optionals pipewireSupport [ "${lib.getLib pipewire}/lib" ]
+
+I actually use omp more on systems that aren’t desktops than are. Even on the desktops I’ve never used the features that need audio…
