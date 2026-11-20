@@ -1,34 +1,45 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] magnum: init magnum graphics engine and plugins
-Date: Fri, 20 Nov 2026 13:14:04 +0000
-Message-ID: <583190.rc4642853178@nixpkgs.nixlore.dev>
-In-Reply-To: <583190.patch.dfcd43e0b01b@nixpkgs.nixlore.dev>
-References: <583190@nixpkgs.nixlore.dev> <583190.patch.dfcd43e0b01b@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 13:17:26 +0000
+Message-ID: <583190.rc4642886762@nixpkgs.nixlore.dev>
+In-Reply-To: <583190.patch.15095cc184f3@nixpkgs.nixlore.dev>
+References: <583190@nixpkgs.nixlore.dev> <583190.patch.15095cc184f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4642853178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583190#discussion_r4642886762
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magnum-examples/package.nix b/pkgs/by-name/ma/magnum-examples/package.nix
-> @@ -0,0 +1,218 @@
+> diff --git a/pkgs/by-name/ma/magnum/package.nix b/pkgs/by-name/ma/magnum/package.nix
+> @@ -0,0 +1,156 @@
 > [...]
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "Examples for the Magnum C++11 graphics engine";
-> +    homepage = "https://github.com/mosra/magnum-examples";
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
+> +        withGlxContext
+> +        withObjImporter
+> +        withSdl2Application
+> +        withVulkan
+> +        withWindowlessGlxApplication
+> +        # keep-sorted end
+> +        ;
+> +    };
 
 ```suggestion
-  meta = {
-    description = "Examples for the Magnum C++11 graphics engine";
-    homepage = "https://github.com/mosra/magnum-examples";
-    license = lib.licenses.mit;
-    maintainers = [ lib.maintainers.arntanguy ];
-    platforms = lib.platforms.unix ++ lib.platforms.windows;
+  passthru = {
+    inherit
+      # keep-sorted start case=no numeric=no block=yes
+      withAnyImageImporter
+      withAnySceneImporter
+      withAudio
+      withGlfwApplication
+      withGlxApplication
+      withGlxContext
+      withObjImporter
+      withSdl2Application
+      withVulkan
+      withWindowlessGlxApplication
+      # keep-sorted end
+      ;
 ```
+
+I don't see the point of `args` here. Did you find that in other places ?
