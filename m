@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satochip-utils: 0.4.1 -> 0.4.2
-Date: Fri, 20 Nov 2026 13:04:12 +0000
-Message-ID: <590850.c7040245443@nixpkgs.nixlore.dev>
-In-Reply-To: <590850@nixpkgs.nixlore.dev>
-References: <590850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 8.14.7 -> 8.14.8, 9.9.1 -> 9.9.2
+Date: Fri, 20 Nov 2026 13:05:09 +0000
+Message-ID: <590843.c7040264216@nixpkgs.nixlore.dev>
+In-Reply-To: <590843@nixpkgs.nixlore.dev>
+References: <590843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590850#issuecomment-7040245443
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590843#issuecomment-7040264216
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Did you check for deps.json updates in dependent packages?
