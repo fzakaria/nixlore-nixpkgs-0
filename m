@@ -1,60 +1,87 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gav: 0.9.0 -> 0.9.1, adopt
-Date: Fri, 20 Nov 2026 23:20:08 +0000
-Message-ID: <591064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gav: 0.9.0 -> 0.9.1
+Date: Fri, 20 Nov 2026 23:20:09 +0000
+Message-ID: <591064.patch.30e9ace8fefb@nixpkgs.nixlore.dev>
+In-Reply-To: <591064@nixpkgs.nixlore.dev>
+References: <591064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591064/commits/30e9ace8fefb92f9a54f75a3e231c5d3edd9bebc
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/gav/2026-11-10.log
-
-Release: https://github.com/ctrl-z-bg/gav/releases/tag/v0.9.1
-Changelog: https://github.com/ctrl-z-bg/gav/compare/v0.9.0...v0.9.1
-
-Upstream moved from sourceforge to GitHub, confirmed as official by checking the authors names and email addresses, which match previous release tarball. Also see https://sourceforge.net/p/gav/bugs/7/#e5f7
-
-Debian already uses that repository as source. Includes a patch by Trofi and adopt commit.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591064
-base-commit: 6ae15396a92318fab8ad7f1a13200f9b60670ab1
+ pkgs/by-name/ga/gav/gcc.patch   | 12 ------------
+ pkgs/by-name/ga/gav/package.nix | 15 ++++++++-------
+ 2 files changed, 8 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/by-name/ga/gav/gcc.patch
+
+diff --git a/pkgs/by-name/ga/gav/gcc.patch b/pkgs/by-name/ga/gav/gcc.patch
+deleted file mode 100644
+index eb4c64727bce..000000000000
+--- a/pkgs/by-name/ga/gav/gcc.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/aarg.h b/aarg.h
+-index a212870..907671c 100644
+---- a/aarg.h
+-+++ b/aarg.h
+-@@ -5,6 +5,7 @@
+- #include <stdlib.h>
+- #include <stdio.h>
+- #include <unistd.h>
+-+#include <string.h>
+- #include <map>
+- #include <string>
+- #include <sstream>
+diff --git a/pkgs/by-name/ga/gav/package.nix b/pkgs/by-name/ga/gav/package.nix
+index 829f65c86793..a0bd1215c312 100644
+--- a/pkgs/by-name/ga/gav/package.nix
++++ b/pkgs/by-name/ga/gav/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   SDL,
+   SDL_image,
+   SDL_mixer,
+@@ -10,11 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gav";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/gav/gav-${finalAttrs.version}.tar.gz";
+-    sha256 = "8f0deb8b2cd775b339229054f4f282583a4cfbcba9d27a6213cf910bab944f3e";
++  src = fetchFromGitHub {
++    owner = "ctrl-z-bg";
++    repo = "gav";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-79V5ILPndYu1xZ6YTUU/HtenE7pj+Y+hhVnDF2VStM4=";
+   };
+ 
+   prePatch = ''
+@@ -23,7 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -e "s@/usr@$out@" -i Theme.h
+   '';
+ 
+-  patches = [ ./gcc.patch ];
+   buildInputs = [
+     SDL
+     SDL_image
+@@ -34,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Remake of AV Arcade Volleyball";
+     mainProgram = "gav";
+-    homepage = "https://gav.sourceforge.net/";
++    homepage = "https://github.com/ctrl-z-bg/gav";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+   };
