@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] brave, brave-origin: 1.99.57 -> 1.100.58
-Date: Fri, 20 Nov 2026 12:36:50 +0000
-Message-ID: <590610.merged.1795178210@nixpkgs.nixlore.dev>
-In-Reply-To: <590610@nixpkgs.nixlore.dev>
-References: <590610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codediff: init at 0.28.1
+Date: Fri, 20 Nov 2026 13:22:29 +0000
+Message-ID: <590580.rc4642936056@nixpkgs.nixlore.dev>
+In-Reply-To: <590580.rc4641155753@nixpkgs.nixlore.dev>
+References: <590580@nixpkgs.nixlore.dev> <590580.rc4641155753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590610
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4642936056
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6038dc99534b538a3c13a048ea029e694b7c961b.
+> diff --git a/pkgs/by-name/co/codediff/package.nix b/pkgs/by-name/co/codediff/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  pkg-config,
+> +  rustPlatform,
+> +  useMoldLinker,
+> +  withMold ? clangStdenv.hostPlatform.isLinux,
+> +}:
+> +
+> +let
+> +  stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
+
+Oh right, I'm dumb sorry. I didn't read it carefully enough.
