@@ -1,43 +1,75 @@
 From: "Daniel Drack" <daniel.drack@fullstacks.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] copybara: 20261026 -> 20261116
-Date: Fri, 20 Nov 2026 13:21:19 +0000
-Message-ID: <590858.patch.4205e806170b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] copybara: add Darwin install check and migration test
+Date: Fri, 20 Nov 2026 13:21:20 +0000
+Message-ID: <590858.patch.b1733209ed3c@nixpkgs.nixlore.dev>
 In-Reply-To: <590858@nixpkgs.nixlore.dev>
 References: <590858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590858/commits/4205e806170b4c99208f0a0f96f2991389481a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590858/commits/b1733209ed3c5f14125a37f47ae201e4a43d2216
 X-GitHub-Login: DrackThor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/google/copybara/releases/tag/v20261116
-
-Assisted-by: Claude Code (Claude Opus 5.5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Enable the version check on Darwin with a temporary Java user home, and add a folder migration passthru test.
 ---
- pkgs/by-name/co/copybara/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/copybara/package.nix | 35 ++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-index f577704c39fe..86544fda8ed5 100644
+index 86544fda8ed5..32667a75179b 100644
 --- a/pkgs/by-name/co/copybara/package.nix
 +++ b/pkgs/by-name/co/copybara/package.nix
-@@ -14,14 +14,14 @@
+@@ -11,6 +11,7 @@
+   which,
+   versionCheckHook,
+   nix-update-script,
++  runCommand,
  }:
  stdenv.mkDerivation (finalAttrs: {
    pname = "copybara";
--  version = "20261026";
-+  version = "20261116";
+@@ -52,11 +53,41 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   strictDeps = true;
-   __structuredAttrs = true;
+-  doInstallCheck = !stdenv.hostPlatform.isDarwin;
++  doInstallCheck = true;
++  # java takes user.home from passwd (/var/empty in the darwin sandbox), not $HOME
++  preInstallCheck = ''
++    export HOME=$TMPDIR
++    export JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
++  '';
++  # string, not list: with __structuredAttrs versionCheckHook only reads the first array element
++  versionCheckKeepEnvironment = "HOME JAVA_TOOL_OPTIONS";
+   versionCheckProgramArg = "version";
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
-   src = fetchurl {
-     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
--    hash = "sha256-GWnzQXqnUyJrU4EnBbGrKj+VZOS5ZMCw97a3HHVIiSM=";
-+    hash = "sha256-UMOwFXdw866OaGvovu5ZrsitUlLSWc0nfW0rjhjRsGY=";
-   };
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.folder-migration =
++      runCommand "copybara-test-folder-migration" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
++        ''
++          export HOME=$TMPDIR
++          # java takes user.home from passwd, not $HOME
++          export JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
++          mkdir origin
++          echo "hello foo" > origin/file.txt
++          cat > copy.bara.sky <<'SKY'
++          core.workflow(
++              name = "default",
++              origin = folder.origin(),
++              destination = folder.destination(),
++              authoring = authoring.overwrite("Test <test@example.com>"),
++              transformations = [core.replace(before = "foo", after = "bar")],
++          )
++          SKY
++          copybara migrate copy.bara.sky default "$PWD/origin" --folder-dir dest
++          grep -qx "hello bar" dest/file.txt
++          touch $out
++        '';
++  };
  
-   nativeBuildInputs = [
+   meta = {
+     description = "Tool for transforming and moving code between repositories";
