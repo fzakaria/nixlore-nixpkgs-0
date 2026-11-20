@@ -1,68 +1,30 @@
-From: "Filippo-Galli" <filippo.galli.cr@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
-Date: Thu, 19 Nov 2026 14:59:16 +0000
-Message-ID: <590487.patch.32bb82f27e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <590487@nixpkgs.nixlore.dev>
-References: <590487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cloudpickle: 3.1.2 -> 3.1.3
+Date: Fri, 20 Nov 2026 13:10:27 +0000
+Message-ID: <590487.rc4642816491@nixpkgs.nixlore.dev>
+In-Reply-To: <590487.patch.32bb82f27e3c@nixpkgs.nixlore.dev>
+References: <590487@nixpkgs.nixlore.dev> <590487.patch.32bb82f27e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487/commits/32bb82f27e3cabdc9987516678808af9276063b0
-X-GitHub-Login: Filippo-Galli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590487#discussion_r4642816491
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120131027.FPzSZ-WJnwrGWto5uR8aA287PyfKO58kvQkZBcI4UTs@z>
 
----
- .../python-modules/cloudpickle/default.nix         | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
+> @@ -7,40 +7,45 @@
+> [...]
+> -    # ModuleNotFoundError: No module named 'psutil'
+> -    # (because _make_cwd_env() overwrites $PYTHONPATH)
+> -    "tests/cloudpickle_test.py"
+> -  ];
+> -
+>    meta = {
+> -    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${src.tag}/CHANGES.md";
+> +    changelog = "https://github.com/cloudpipe/cloudpickle/blob/v${finalAttrs.version}/CHANGES.md";
 
-diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
-index 9905acef56e2..55a7d3e7984d 100644
---- a/pkgs/development/python-modules/cloudpickle/default.nix
-+++ b/pkgs/development/python-modules/cloudpickle/default.nix
-@@ -7,24 +7,26 @@
-   flit-core,
- 
-   # tests
-+  psutil,
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cloudpickle";
--  version = "3.1.2";
-+  version = "3.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloudpipe";
-     repo = "cloudpickle";
--    tag = "v${version}";
--    hash = "sha256-BsCOEpNCNqq8PS+SdbzF1wq0LXEmtcHJs0pdt2qFw/w=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3GEmsJ/tFaVCcXsldYrItZJ2gE7Z2tPYrzdk+zVzlnU=";
-   };
- 
-   build-system = [ flit-core ];
- 
-   nativeCheckInputs = [
-+    psutil
-     pytestCheckHook
-   ];
- 
-@@ -37,7 +39,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${src.tag}/CHANGES.md";
-+    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${finalAttrs.src.rev}/CHANGES.md";
-     description = "Extended pickling support for Python objects";
-     homepage = "https://github.com/cloudpipe/cloudpickle";
-     license = lib.licenses.bsd3;
-@@ -45,4 +47,4 @@ buildPythonPackage rec {
-       lib.maintainers.Filippo-Galli
-     ];
-   };
--}
-+})
+```suggestion
+    changelog = "https://github.com/cloudpipe/cloudpickle/blob/v${finalAttrs.src.tag}/CHANGES.md";
+```
