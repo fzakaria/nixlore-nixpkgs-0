@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.231.0 -> 0.232.0
-Date: Fri, 20 Nov 2026 00:34:25 +0000
-Message-ID: <590659.c7026477259@nixpkgs.nixlore.dev>
-In-Reply-To: <590659@nixpkgs.nixlore.dev>
-References: <590659@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kmymoney
+Date: Fri, 20 Nov 2026 00:35:49 +0000
+Message-ID: <590671.c7026510082@nixpkgs.nixlore.dev>
+In-Reply-To: <590671@nixpkgs.nixlore.dev>
+References: <590671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590659#issuecomment-7026477259
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590671#issuecomment-7026510082
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd wants to merge this PR.
+The failure comes from kmymoney -> woob -> python-jose. python-jose was marked insecure in #584106 (see #583046), and it's basically abandoned upstream with open unfixed vulns (mpdavis/python-jose#398, mpdavis/python-jose#414, mpdavis/python-jose#413), so fixing it isn't viable.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: xrelkd is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+woob also looks abandoned (last release 3.7, 29 oct 2024), so waiting for it to drop python-jose isn't realistic either. its core never uses jose, only two bank modules do, just to read unverified claims, so i'm swapping it for pyjwt in woob. builds fine here, will open a pr.
