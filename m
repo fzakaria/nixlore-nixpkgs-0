@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gwyddion: 2.71 -> 3.12
-Date: Thu, 19 Nov 2026 22:05:22 +0000
-Message-ID: <587132.merged.1795125922@nixpkgs.nixlore.dev>
-In-Reply-To: <587132@nixpkgs.nixlore.dev>
-References: <587132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libipt: 2.2 -> 2.2.1
+Date: Fri, 20 Nov 2026 05:20:30 +0000
+Message-ID: <587079.merged.1795152030@nixpkgs.nixlore.dev>
+In-Reply-To: <587079@nixpkgs.nixlore.dev>
+References: <587079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587132
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587079
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9736c9da7725b5c7d351ad522ff644c9c5b2157b.
+Merged into staging as 123531b21ada7d3f79a7a9775c3360b218259093.
