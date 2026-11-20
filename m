@@ -1,45 +1,30 @@
-From: "samir" <samirbgno@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meshcentral: unpin nodejs_22
-Date: Fri, 20 Nov 2026 02:36:36 +0000
-Message-ID: <590715.patch.2e64b05809c0@nixpkgs.nixlore.dev>
-In-Reply-To: <590715@nixpkgs.nixlore.dev>
-References: <590715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catacombgl: init at 0.5.7-beta
+Date: Fri, 20 Nov 2026 02:38:33 +0000
+Message-ID: <590713.c7028601146@nixpkgs.nixlore.dev>
+In-Reply-To: <590713@nixpkgs.nixlore.dev>
+References: <590713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590715/commits/2e64b05809c048d87f6b3a990cd04e0c828cc19f
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590713#issuecomment-7028601146
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meshcentral/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/meshcentral/package.nix b/pkgs/by-name/me/meshcentral/package.nix
-index 486572052d15..da04f17215be 100644
---- a/pkgs/by-name/me/meshcentral/package.nix
-+++ b/pkgs/by-name/me/meshcentral/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  nodejs_22,
-+  nodejs,
- }:
- 
- buildNpmPackage (finalAttrs: {
-@@ -17,10 +17,9 @@ buildNpmPackage (finalAttrs: {
-   };
- 
-   npmDepsHash = "sha256-7AajJbMRirj1diuSIHC8MgYMChsZfvq1t+IBk0y/46Y=";
--  # Using the npmDeps with a newer nodejs causes `npm ci` errors, also upstream
--  # states they stick to the LTS version of nodejs:
--  # https://meshcentral.com/docs/MeshCentral2InstallGuide.pdf
--  nodejs = nodejs_22;
-+
-+  # node-gyp needs distutils
-+  nativeBuildInputs = [ (nodejs.python.withPackages (ps: [ ps.setuptools ])) ];
- 
-   patches = [
-     ./fix-js-include-paths.patch
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590713`
+Commit: [`5527402105b803b72d2e8c6f1b89163fd4c90a3f`](https://github.com/NixOS/nixpkgs/commit/5527402105b803b72d2e8c6f1b89163fd4c90a3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5527402105b803b72d2e8c6f1b89163fd4c90a3f..pull/590713/head))
+Merge: [`6f67a4e54cf1f25bf413172e4f6a848657365b29`](https://github.com/NixOS/nixpkgs/commit/6f67a4e54cf1f25bf413172e4f6a848657365b29)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/44661314631/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- catacombgl
