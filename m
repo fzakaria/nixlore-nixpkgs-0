@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgig: 4.6.0 -> 4.6.1
-Date: Fri, 20 Nov 2026 21:46:36 +0000
-Message-ID: <590188.c7051391738@nixpkgs.nixlore.dev>
-In-Reply-To: <590188@nixpkgs.nixlore.dev>
-References: <590188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugin: 2025.0.1 -> 2026.0.0
+Date: Fri, 20 Nov 2026 22:26:19 +0000
+Message-ID: <590192.c7052114580@nixpkgs.nixlore.dev>
+In-Reply-To: <590192@nixpkgs.nixlore.dev>
+References: <590192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590188#issuecomment-7051391738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590192#issuecomment-7052114580
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590188`
-Commit: [`7cf205dd7c509ce38de3e4e7464e916013a5d080`](https://github.com/NixOS/nixpkgs/commit/7cf205dd7c509ce38de3e4e7464e916013a5d080) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cf205dd7c509ce38de3e4e7464e916013a5d080..pull/590188/head))
-Merge: [`4fa3b5403e1e90f5379da4ae3511019a63f6219c`](https://github.com/NixOS/nixpkgs/commit/4fa3b5403e1e90f5379da4ae3511019a63f6219c)
+Command: `nixpkgs-review pr 590192`
+Commit: [`25c86badc95f1f0393263c118a6086c1eefca863`](https://github.com/NixOS/nixpkgs/commit/25c86badc95f1f0393263c118a6086c1eefca863) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25c86badc95f1f0393263c118a6086c1eefca863..pull/590192/head))
+Merge: [`6eb8893ceb6f446c16fefe932ad0c896f188c442`](https://github.com/NixOS/nixpkgs/commit/6eb8893ceb6f446c16fefe932ad0c896f188c442)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44818351763/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44818225971/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rq3bpy2lnr57889jjygs4xz8ahvnc2m3-gigedit-1.2.1 \
-  /nix/store/vanfmrh84q86x1vn11w78z2yf1yiyksq-qsampler-1.0.3 \
-  /nix/store/5li1pzvic6lc9m21qxqz0rn3hxi6l5x3-linuxsampler-2.3.1 \
-  /nix/store/izw8va2222844qnm8ay5zf61c7q1vn9q-lmms-1.2.2-unstable-2026-04-21 \
-  /nix/store/snvkzfh6zqs2mi2vdf1p4f81kjgvwg9q-libgig-4.6.1 \
-  /nix/store/hajm1j3p37skpkcaa92qdcmfccbzbzsv-lmms-1.2.2-unstable-2026-04-21
+  /nix/store/jcknv7ghgvj3bwdcmwkl87b0r1ss9g82-hugin-2026.0.0 \
+  /nix/store/g9a6q7450ww3dfd69mhsa27qkvxwbk14-digikam-9.1.0
 ```
 - `aarch64-linux`
 ```shell
@@ -47,32 +43,21 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vs4nchvdgi8kqg909m6pgi03q7lwczs0-qsampler-1.0.3 \
-  /nix/store/800mspjhdpp0z78df3w945343jwgwkhp-lmms-1.2.2-unstable-2026-04-21 \
-  /nix/store/waxxshvbgz54aa8fskiv8pbf7q5q1h72-libgig-4.6.1
+  /nix/store/nyy5mmxha2id51ixjz5hjm4s7f2z42jf-hugin-2026.0.0 \
+  /nix/store/wy6vis0llk6a5k1dcwdz8jdpq6i8dmjy-digikam-9.1.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- libgig
-- linuxsampler
-- gigedit
-- qsampler
-- lmms
-- lmms-full
+- hugin
+- digikam
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- linuxsampler
-- gigedit
-
-  :white_check_mark: 3 packages built:
-
-- libgig
-- qsampler
-- lmms
+- hugin
+- digikam
