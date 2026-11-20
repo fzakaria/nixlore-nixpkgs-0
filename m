@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lookout: 0.3.11 -> 0.4.2
-Date: Thu, 19 Nov 2026 23:39:57 +0000
-Message-ID: <590560.c7025347331@nixpkgs.nixlore.dev>
-In-Reply-To: <590560@nixpkgs.nixlore.dev>
-References: <590560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufin: 0.18.0 -> 0.19.0 and move to rufin organization
+Date: Fri, 20 Nov 2026 00:01:55 +0000
+Message-ID: <590574.c7025746027@nixpkgs.nixlore.dev>
+In-Reply-To: <590574@nixpkgs.nixlore.dev>
+References: <590574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590560#issuecomment-7025347331
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590574#issuecomment-7025746027
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw, you can force-push instead of opening new PRs ;)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590574`
+Commit: `7f975f61452ea8059484380f927e637adf059a85`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rufin
