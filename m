@@ -1,30 +1,52 @@
 From: "Long Huynh Huu" <long@putputlaw.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] tracy: add davidkern as maintainer
-Date: Fri, 20 Nov 2026 15:06:53 +0000
-Message-ID: <590887.patch.0d4893e477d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] tracy: enable __structuredAttrs and strictDeps
+Date: Fri, 20 Nov 2026 15:06:54 +0000
+Message-ID: <590887.patch.d2d179e78afc@nixpkgs.nixlore.dev>
 In-Reply-To: <590887@nixpkgs.nixlore.dev>
 References: <590887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887/commits/0d4893e477d84908bf7800e36f0fb6ff18ca0b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887/commits/d2d179e78afc18c181482f715d8595b4b57dff73
 X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/tracy/package-versions.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/tr/tracy/package-versions.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/tr/tracy/package-versions.nix b/pkgs/by-name/tr/tracy/package-versions.nix
-index 7209d58ecbaa..d11552a2588f 100644
+index d11552a2588f..7749d347f22e 100644
 --- a/pkgs/by-name/tr/tracy/package-versions.nix
 +++ b/pkgs/by-name/tr/tracy/package-versions.nix
-@@ -187,6 +187,7 @@ let
-         maintainers = with lib.maintainers; [
-           mpickering
-           nagisa
-+          davidkern
-         ];
-         platforms = lib.platforms.linux ++ lib.optionals (!withWayland) lib.platforms.darwin;
-       };
+@@ -116,6 +116,9 @@ let
+         glfw
+       ];
+ 
++      strictDeps = true;
++      __structuredAttrs = true;
++
+       cmakeFlags = [
+         (lib.cmakeBool "DOWNLOAD_CAPSTONE" false)
+         (lib.cmakeBool "TRACY_STATIC" false)
+@@ -143,14 +146,14 @@ let
+         # The workaround is to first configure the profiler since it includes all of the
+         # dependencies and then short-circuit the patch command for the remaining projects.
+         ''
+-          cmake -B profiler/build -S profiler $cmakeFlags
++          cmake -B profiler/build -S profiler ''${cmakeFlags[@]}
+ 
+           appendToVar cmakeFlags -DPATCH_EXECUTABLE=${coreutils}/bin/true
+ 
+-          cmake -B capture/build -S capture $cmakeFlags
+-          cmake -B csvexport/build -S csvexport $cmakeFlags
+-          cmake -B import/build -S import $cmakeFlags
+-          cmake -B update/build -S update $cmakeFlags
++          cmake -B capture/build -S capture ''${cmakeFlags[@]}
++          cmake -B csvexport/build -S csvexport ''${cmakeFlags[@]}
++          cmake -B import/build -S import ''${cmakeFlags[@]}
++          cmake -B update/build -S update ''${cmakeFlags[@]}
+         '';
+ 
+       postBuild = ''
