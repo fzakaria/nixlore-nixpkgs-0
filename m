@@ -1,27 +1,19 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "benjaminbugl" <benjaminbugl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peergos: 1.41.0 -> 1.43.0
-Date: Thu, 19 Nov 2026 20:41:38 +0000
-Message-ID: <589492.c7021652218@nixpkgs.nixlore.dev>
-In-Reply-To: <589492@nixpkgs.nixlore.dev>
-References: <589492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: Add resumable flag
+Date: Fri, 20 Nov 2026 06:58:39 +0000
+Message-ID: <589505.c7032787548@nixpkgs.nixlore.dev>
+In-Reply-To: <589505@nixpkgs.nixlore.dev>
+References: <589505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589492#issuecomment-7021652218
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505#issuecomment-7032787548
+X-GitHub-Login: benjaminbugl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+So about the checkboxes up top. Should I just leave the ones that are not relevant unchecked or check them?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+And what do I do about e.g. the linux-aarch64 checkbox? I don't have such a system. I also don't believe, that the changes are different across different systems.
 
-Command: `nixpkgs-review pr 589492`
-Commit: `38f8e47953b63b7373b5ad942edc74fc3938446e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- peergos
+Also is there a way to run all nixos tests with one command? The documentation about that is a little meh.
