@@ -1,15 +1,23 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmpd: init at 0.19.0
-Date: Wed, 18 Nov 2026 18:53:43 +0000
-Message-ID: <586668.merged.1795028023@nixpkgs.nixlore.dev>
-In-Reply-To: <586668@nixpkgs.nixlore.dev>
-References: <586668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aeskeyfind: update homepage to archive.org
+Date: Fri, 20 Nov 2026 09:01:09 +0000
+Message-ID: <586669.rc4640443938@nixpkgs.nixlore.dev>
+In-Reply-To: <586669.rc4574157904@nixpkgs.nixlore.dev>
+References: <586669@nixpkgs.nixlore.dev> <586669.rc4574157904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586668
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586669#discussion_r4640443938
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8b12040d6c26c3b1896772a610a198ba4a0c3bc.
+> diff --git a/pkgs/by-name/ae/aeskeyfind/package.nix b/pkgs/by-name/ae/aeskeyfind/package.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "Locates 128-bit and 256-bit AES keys in a captured memory image";
+>      mainProgram = "aeskeyfind";
+> -    homepage = "https://citp.princeton.edu/our-work/memory/";
+> +    homepage = "https://web.archive.org/web/20260828170444/https://citp.princeton.edu/our-work/memory/";
+
+i update the page to : https://web.archive.org/web/20250206021520/https://citp.princeton.edu/our-work/memory/
