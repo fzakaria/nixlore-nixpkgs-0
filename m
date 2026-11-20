@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Thu, 19 Nov 2026 19:50:42 +0000
-Message-ID: <588573.c7020426659@nixpkgs.nixlore.dev>
-In-Reply-To: <588573@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev>
+Subject: Re: gnupatch: questionable `ed` dependency
+Date: Fri, 20 Nov 2026 22:24:11 +0000
+Message-ID: <588597.c7052075829@nixpkgs.nixlore.dev>
+In-Reply-To: <588597@nixpkgs.nixlore.dev>
+References: <588597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#issuecomment-7020426659
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588597#issuecomment-7052075829
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I don't know how to choose a (significantly) larger set.  (except that the packages should have .meta.maintainers)
+Done in #591011
