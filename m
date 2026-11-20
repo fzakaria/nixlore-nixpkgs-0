@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hoomd-blue: 7.2.1 -> 7.2.2
-Date: Fri, 20 Nov 2026 07:03:59 +0000
-Message-ID: <590754.patch.82d40a85d844@nixpkgs.nixlore.dev>
-In-Reply-To: <590754@nixpkgs.nixlore.dev>
-References: <590754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.328 -> 2.1.329
+Date: Fri, 20 Nov 2026 07:05:07 +0000
+Message-ID: <590755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590754/commits/82d40a85d84480a66d1cfcc7861006632258dada
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590755
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hoomd-blue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/pkgs/development/python-modules/hoomd-blue/default.nix b/pkgs/development/python-modules/hoomd-blue/default.nix
-index cd155803c41a..6b166e2198b0 100644
---- a/pkgs/development/python-modules/hoomd-blue/default.nix
-+++ b/pkgs/development/python-modules/hoomd-blue/default.nix
-@@ -26,7 +26,7 @@
-   withMpi ? false,
- }:
- buildPythonPackage (finalAttrs: {
--  version = "7.2.1";
-+  version = "7.2.2";
-   pname = "hoomd-blue";
-   pyproject = false; # build with cmake
- 
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "glotzerlab";
-     repo = "hoomd-blue";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nRANjVcKyttXzofEJWpriCaI1MN2XIns5bVcrQ2jOC0=";
-+    hash = "sha256-t4/tcTtBq8rxF2/QkAtrKEJ9fW/exKnEtQ7Oddx+IqY=";
-     fetchSubmodules = true;
-   };
- 
+Bump claude-code and vscode-extensions.anthropic.claude-code to 2.1.329 in lockstep. The extension's updater currently fails on the two-part `vscode.version` (`1.146`); its hashes were produced by `update.nix` with the fix from #589363 applied locally and not committed.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590755
+base-commit: b758f1622588b4d5ce019971748a68be80e5943c
