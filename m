@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd: build jimtcl without SDL support for OpenOCD
-Date: Fri, 20 Nov 2026 19:07:47 +0000
-Message-ID: <590933.merged.1795201667@nixpkgs.nixlore.dev>
-In-Reply-To: <590933@nixpkgs.nixlore.dev>
-References: <590933@nixpkgs.nixlore.dev>
+Subject: Re: vectorscan: execute popcnt instruction on machine not supporting it.
+Date: Fri, 20 Nov 2026 19:11:11 +0000
+Message-ID: <590951.c7048323735@nixpkgs.nixlore.dev>
+In-Reply-To: <590951@nixpkgs.nixlore.dev>
+References: <590951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590933
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7048323735
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 731b96c8af8bc78f14d8dd8a03d0be833d4a76da.
+It might be that SSE4.2 enable automatically popcnt, which is weird, as this is not documented in the doc https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
