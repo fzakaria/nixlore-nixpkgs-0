@@ -1,38 +1,33 @@
-From: "Shun Ueda" <git@shunueda.org>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] tree-sitter-grammars.tree-sitter-ssh-client-config: 2026.8.20 -> 2026.10.29, share source with sshclientconfig
-Date: Fri, 20 Nov 2026 18:46:50 +0000
-Message-ID: <590959.patch.e5d4d057b4a9@nixpkgs.nixlore.dev>
-In-Reply-To: <590959@nixpkgs.nixlore.dev>
-References: <590959@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/38] kuyen-icons: enable structuredAttrs and strictDeps
+Date: Fri, 20 Nov 2026 18:46:51 +0000
+Message-ID: <590958.patch.6d108a7d3561@nixpkgs.nixlore.dev>
+In-Reply-To: <590958@nixpkgs.nixlore.dev>
+References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/e5d4d057b4a96513ac6fd343a19721d51705e6b4
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/6d108a7d3561aac5db340c9f30a34ef8529801f8
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/ku/kuyen-icons/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 8539ec639ebf..b0eb02ed3411 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2903,11 +2903,10 @@ self: {
-     };
-   };
+diff --git a/pkgs/by-name/ku/kuyen-icons/package.nix b/pkgs/by-name/ku/kuyen-icons/package.nix
+index 9b753777d182..83122c419a86 100644
+--- a/pkgs/by-name/ku/kuyen-icons/package.nix
++++ b/pkgs/by-name/ku/kuyen-icons/package.nix
+@@ -6,6 +6,9 @@
+ }:
  
--  ssh-client-config = rec {
--    version = "2026.8.20";
--    url = "github:metio/tree-sitter-ssh-client-config?ref=${version}";
--    hash = "sha256-uwiDL2Rc2kW7TiRqtjmAocceLJOFT/9yDtR4c1IU7PI=";
--    meta.license = lib.licenses.cc0;
-+  ssh-client-config = self.sshclientconfig // {
-+    meta = self.sshclientconfig.meta // {
-+      maintainers = [ ];
-+    };
-   };
+ stdenvNoCC.mkDerivation {
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   pname = "kuyen-icons";
+   version = "2.0"; # https://www.opendesktop.org/p/1290492/
  
-   strace = {
