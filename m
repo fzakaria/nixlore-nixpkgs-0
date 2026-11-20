@@ -1,22 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] firefox-beta: drop
-Date: Fri, 20 Nov 2026 07:37:30 +0000
-Message-ID: <590476.rc4639745787@nixpkgs.nixlore.dev>
-In-Reply-To: <590476.rc4629984411@nixpkgs.nixlore.dev>
-References: <590476@nixpkgs.nixlore.dev> <590476.rc4629984411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi: revert disable-publishing options to .conf's defaults
+Date: Fri, 20 Nov 2026 08:11:37 +0000
+Message-ID: <590507.c7034084338@nixpkgs.nixlore.dev>
+In-Reply-To: <590507@nixpkgs.nixlore.dev>
+References: <590507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590476#discussion_r4639745787
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590507#issuecomment-7034084338
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -725,7 +725,9 @@ mapAliases {
->    fingerd_bsd = throw "'fingerd_bsd' has been renamed to/replaced by 'bsd-fingerd'"; # Converted to throw 2025-10-27
->    fira-code-nerdfont = throw "'fira-code-nerdfont' has been renamed to/replaced by 'nerd-fonts.fira-code'"; # Converted to throw 2025-10-27
->    firebird_2_5 = throw "'firebird_2_5' has been removed as it has reached end-of-life and does not build."; # Added 2025-06-10
-> +  firefox-beta = warnAlias "'firefox-beta' has been removed as it has a too large maintaince overhead while not providing enough benefits. Please use 'firefox'" firefox; # Added 2026-09-28
+## :white_check_mark: `nixpkgs-review` result
 
-Moved to https://github.com/NixOS/nixpkgs/pull/590757
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590507 --package nixosTests.avahi --package nixosTests.avahi-with-resolved`
+Commit: [`ffe10bdb9a7c0b36e98deeea37d1bb9c0e7c47fa`](https://github.com/NixOS/nixpkgs/commit/ffe10bdb9a7c0b36e98deeea37d1bb9c0e7c47fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffe10bdb9a7c0b36e98deeea37d1bb9c0e7c47fa..pull/590507/head))
+Merge: [`7bab457ca5aa9dedcf284237ab2c8839fa62b64f`](https://github.com/NixOS/nixpkgs/commit/7bab457ca5aa9dedcf284237ab2c8839fa62b64f)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/44700288365/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.avahi-with-resolved
+- nixosTests.avahi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.avahi-with-resolved
+- nixosTests.avahi
