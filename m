@@ -1,15 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: patch CVE-2026-130156 and GHSA-cf4p-fcvr-78pp
-Date: Fri, 20 Nov 2026 16:50:06 +0000
-Message-ID: <590743.c7045285967@nixpkgs.nixlore.dev>
-In-Reply-To: <590743@nixpkgs.nixlore.dev>
-References: <590743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.328 -> 2.1.329
+Date: Fri, 20 Nov 2026 17:16:54 +0000
+Message-ID: <590755.merged.1795195014@nixpkgs.nixlore.dev>
+In-Reply-To: <590755@nixpkgs.nixlore.dev>
+References: <590755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590743#issuecomment-7045285967
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590755
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On it! We should be able to just cherry pick everything stable has missed into a single backport. There haven't been any breaking changes to the package that I know of in the past two patch releases.
+Merged into master as 7a72e5c8b995fc1d2ca00762331a54deaba304de.
