@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: 0.56.1 -> 0.58.0
-Date: Fri, 20 Nov 2026 23:09:55 +0000
-Message-ID: <590272.c7052861174@nixpkgs.nixlore.dev>
-In-Reply-To: <590272@nixpkgs.nixlore.dev>
-References: <590272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-relay: 1.4.1 -> 1.5.0
+Date: Fri, 20 Nov 2026 23:25:17 +0000
+Message-ID: <590270.c7053118998@nixpkgs.nixlore.dev>
+In-Reply-To: <590270@nixpkgs.nixlore.dev>
+References: <590270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590272#issuecomment-7052861174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590270#issuecomment-7053118998
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590272`
-Commit: [`30657acc02e6da2b5b7f3842183b9faba949e8b0`](https://github.com/NixOS/nixpkgs/commit/30657acc02e6da2b5b7f3842183b9faba949e8b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30657acc02e6da2b5b7f3842183b9faba949e8b0..pull/590272/head))
-Merge: [`7b4283f571e819ecf503a10fbae690fe85362ed3`](https://github.com/NixOS/nixpkgs/commit/7b4283f571e819ecf503a10fbae690fe85362ed3)
+Command: `nixpkgs-review pr 590270`
+Commit: [`ac5dac3d99d57fcbd407ba9f7b4a9d9b9b018bae`](https://github.com/NixOS/nixpkgs/commit/ac5dac3d99d57fcbd407ba9f7b4a9d9b9b018bae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac5dac3d99d57fcbd407ba9f7b4a9d9b9b018bae..pull/590270/head))
+Merge: [`16b6cdc28cf4f12f096a40fcebaa39759e2b6860`](https://github.com/NixOS/nixpkgs/commit/16b6cdc28cf4f12f096a40fcebaa39759e2b6860)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44832592551/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44832677006/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/r89p1p59g1b13ma1dahh82ncmvnzybiz-orchard-0.58.0
+  /nix/store/48vsi669lzypyrhm50vvajy8mcgabxsb-iroh-relay-1.5.0 \
+  /nix/store/9dc5m2yhb2r9imc6axml8kf5lrf9580q-iroh-dns-server-1.5.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jhkj03hc7ci2f6wzx9dvivj0700yni41-orchard-0.58.0
+  /nix/store/7mgp9w7pv593wh2m7761djnnrid4dc4w-iroh-dns-server-1.5.0 \
+  /nix/store/0k6igf49d9vlky65s2fhnry5cnb64zn0-iroh-relay-1.5.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +54,29 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4s0yk9c0y1wkahsc945c8vb4ydqqfzwc-orchard-0.58.0
+  /nix/store/gszw2qs79ma7jgb9kgj4g5jmmapdlklk-iroh-relay-1.5.0 \
+  /nix/store/2xb0nbv0gi2r7hmn6z0x53g5yr8ziszp-iroh-dns-server-1.5.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- orchard
+- iroh-dns-server
+- iroh-relay
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- orchard
+- iroh-dns-server
+- iroh-relay
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- orchard
+- iroh-dns-server
+- iroh-relay
