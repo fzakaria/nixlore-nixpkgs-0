@@ -1,31 +1,36 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vacask: 0.3.3 -> 0.3.4
-Date: Fri, 20 Nov 2026 11:28:49 +0000
-Message-ID: <590780.rc4641886170@nixpkgs.nixlore.dev>
-In-Reply-To: <590780.patch.81975b560970@nixpkgs.nixlore.dev>
-References: <590780@nixpkgs.nixlore.dev> <590780.patch.81975b560970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] frankenphp: 1.13.5 -> 1.13.6
+Date: Fri, 20 Nov 2026 11:29:00 +0000
+Message-ID: <590819.c7038397094@nixpkgs.nixlore.dev>
+In-Reply-To: <590819@nixpkgs.nixlore.dev>
+References: <590819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590780#discussion_r4641886170
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590819#issuecomment-7038397094
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vacask/package.nix b/pkgs/by-name/va/vacask/package.nix
-> @@ -58,15 +60,14 @@ in
-> [...]
-> -  src = fetchFromCodeberg {
-> -    owner = "arpadbuermen";
-> -    repo = "VACASK";
-> -    tag = "_${finalAttrs.version}";
-> -    hash = "sha256-eU3SuJPqxqc8QO5k4Jb/9zc8V2JQ1VP1bPEoJ6KCi/c=";
-> +  src = fetchgit {
-> +    url = "https://codeberg.org/arpadbuermen/VACASK.git";
-> +    rev = "_${finalAttrs.version}";
+## :white_check_mark: `nixpkgs-review` result
 
-We should still keep using `tag` to guard against branches with the same name.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-```suggestion
-    tag = "_${finalAttrs.version}";
-```
+Command: `nixpkgs-review pr 590819`
+Commit: [`68c57031392cbebc4f79af372dbd78eb670a68de`](https://github.com/NixOS/nixpkgs/commit/68c57031392cbebc4f79af372dbd78eb670a68de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68c57031392cbebc4f79af372dbd78eb670a68de..pull/590819/head))
+Merge: [`fd750e7e12973addf77d8e512183fd3dd282f728`](https://github.com/NixOS/nixpkgs/commit/fd750e7e12973addf77d8e512183fd3dd282f728)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/44727130387/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
