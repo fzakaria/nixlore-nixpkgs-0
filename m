@@ -1,19 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.posit.shiny: init at 1.5.1
-Date: Fri, 20 Nov 2026 08:50:17 +0000
-Message-ID: <574476.r5989846117@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 11:33:10 +0000
+Message-ID: <574476.c7038479182@nixpkgs.nixlore.dev>
 In-Reply-To: <574476@nixpkgs.nixlore.dev>
 References: <574476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574476#pullrequestreview-5989846117
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574476#issuecomment-7038479182
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved following the successful run of `nixpkgs-review`. This pull request looks good to me.
-
-Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3522
