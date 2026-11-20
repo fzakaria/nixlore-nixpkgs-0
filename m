@@ -1,87 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.diskcache-community: init at 5.8.5
-Date: Fri, 20 Nov 2026 13:52:03 +0000
-Message-ID: <590869.patch.56af29b8b704@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.pysigma: 1.5.0 -> 2.1.0
+Date: Fri, 20 Nov 2026 13:52:04 +0000
+Message-ID: <590869.patch.c4908ad46ae0@nixpkgs.nixlore.dev>
 In-Reply-To: <590869@nixpkgs.nixlore.dev>
 References: <590869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590869/commits/56af29b8b70481b1f022dcbf624d697d855ec09e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590869/commits/c4908ad46ae003dfe7da209a7d5f35ed2eea664f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disk and file backed persistent cache
-
-https://github.com/secondwindoss/diskcache-community
+Changelog: https://github.com/SigmaHQ/pySigma/releases/tag/v2.1.0
 ---
- .../diskcache-community/default.nix           | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/diskcache-community/default.nix
+ .../python-modules/pysigma/default.nix        | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diskcache-community/default.nix b/pkgs/development/python-modules/diskcache-community/default.nix
-new file mode 100644
-index 000000000000..f251ed06a015
---- /dev/null
-+++ b/pkgs/development/python-modules/diskcache-community/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pytest-cov-stub,
-+  pytest-django,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "diskcache-community";
-+  version = "5.8.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "secondwindoss";
-+    repo = "diskcache-community";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MTSCyGPmt4UFuvgdz01ECLcwtuUwv8yXiA4o4piaLGc=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytest-django
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "diskcache_community" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Disk and file backed persistent cache";
-+    homepage = "https://github.com/secondwindoss/diskcache-community";
-+    changelog = "https://github.com/secondwindoss/diskcache-community/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c13168922aaa..a9186bf2d873 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4512,6 +4512,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
+index 7fd0a72ee7b6..05e97fdbd78b 100644
+--- a/pkgs/development/python-modules/pysigma/default.nix
++++ b/pkgs/development/python-modules/pysigma/default.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   buildPythonPackage,
+-  diskcache-stubs,
+-  diskcache,
++  diskcache-community,
+   fetchFromGitHub,
+   jinja2,
+   jq,
+   packaging,
++  google-re2,
+   poetry-core,
+   pyparsing,
+   pytestCheckHook,
+@@ -19,37 +19,31 @@
  
-   diskcache = callPackage ../development/python-modules/diskcache { };
+ buildPythonPackage (finalAttrs: {
+   pname = "pysigma";
+-  version = "1.5.0";
++  version = "2.1.0";
+   pyproject = true;
  
-+  diskcache-community = callPackage ../development/python-modules/diskcache-community { };
-+
-   diskcache-stubs = callPackage ../development/python-modules/diskcache-stubs { };
+   src = fetchFromGitHub {
+     owner = "SigmaHQ";
+     repo = "pySigma";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7U8XoXejRV3gP31PuhlEEg03YlzRdHKkfkWkDm/zRd4=";
++    hash = "sha256-g3oUFDYMao9NIzPEvhvWM9sFirbiiHNX771QbFqthgw=";
+   };
  
-   disnake = callPackage ../development/python-modules/disnake { };
+-  pythonRelaxDeps = [
+-    "diskcache-stubs"
+-    "jinja2"
+-    "packaging"
+-    "pyparsing"
+-    "types-pyyaml"
+-  ];
++  pythonRelaxDeps = [ "types-pyyaml" ];
+ 
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+-    diskcache
+-    diskcache-stubs
++    diskcache-community
+     jinja2
+     jq
++    google-re2
+     packaging
+     pyparsing
+     pyyaml
+     requests
+-    types-pyyaml
+     typing-extensions
++    types-pyyaml
+   ];
+ 
+   nativeCheckInputs = [
