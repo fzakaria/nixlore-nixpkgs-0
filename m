@@ -1,15 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: use Markers systemd unit property
-Date: Wed, 11 Nov 2026 22:47:35 +0000
-Message-ID: <439222.closed.1794437255@nixpkgs.nixlore.dev>
-In-Reply-To: <439222@nixpkgs.nixlore.dev>
-References: <439222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Reapply "stdenv: Add CPE fields to meta"
+Date: Fri, 20 Nov 2026 12:56:51 +0000
+Message-ID: <439074.c7040100966@nixpkgs.nixlore.dev>
+In-Reply-To: <439074@nixpkgs.nixlore.dev>
+References: <439074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439222
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-7040100966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-60/81357/1
