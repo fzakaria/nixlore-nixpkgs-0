@@ -1,35 +1,27 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftPackages.swift-collections: ensure there is enough room for install names on Darwin
-Date: Fri, 20 Nov 2026 18:56:33 +0000
-Message-ID: <590962.patch.5b0748384e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <590962@nixpkgs.nixlore.dev>
-References: <590962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tree-sitter-grammars: deduplicate shared grammar sources
+Date: Fri, 20 Nov 2026 18:57:59 +0000
+Message-ID: <590959.rc4646478476@nixpkgs.nixlore.dev>
+In-Reply-To: <590959.patch.14d8ceeaac4c@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev> <590959.patch.14d8ceeaac4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590962/commits/5b0748384e8e2011c7c3fb508e01c3da0a27def8
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959#discussion_r4646478476
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../swift/by-name/sw/swift-collections/package.nix          | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/tr/tree-sitter/grammars/default.nix b/pkgs/by-name/tr/tree-sitter/grammars/default.nix
+> @@ -13,14 +13,16 @@ let
+> [...]
+> -    inherit
+> -      lib
+> -      fetchpatch
+> -      fetchFromGitLab
+> -      stdenv
+> -      ;
+> -  };
+> +  grammar-sources = lib.fix (
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
-index a7095f1aa9b7..9f13abf0adb4 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
-@@ -33,6 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Avoid the following error when running `install_name_tool`:
-+    #    changing install names or rpaths can't be redone for: <some exe> (for architecture arm64) because larger updated load commands do not fit
-+    NIX_LDFLAGS = "-headerpad_max_install_names";
-+  };
-+
-   cmakeFlags = [
-     # Defaults to not building shared libs on Linux.
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+This could also use makeScope
