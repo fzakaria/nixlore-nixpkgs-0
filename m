@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.frigate: 5.15.6 -> 5.15.7
-Date: Fri, 20 Nov 2026 10:46:12 +0000
-Message-ID: <590807.patch.b27f828d8cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <590807@nixpkgs.nixlore.dev>
-References: <590807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibm-plex: 0-unstable-2026-07-30 -> 0-unstable-2026-11-18, update update script
+Date: Fri, 20 Nov 2026 10:49:01 +0000
+Message-ID: <590790.r5991428707@nixpkgs.nixlore.dev>
+In-Reply-To: <590790@nixpkgs.nixlore.dev>
+References: <590790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590807/commits/b27f828d8cdbefec53e7c5eb14e419eb348ac7b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590790#pullrequestreview-5991428707
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/frigate/package.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/frigate/package.nix b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
-index b5de4d08b39b..edfa5f32e27c 100644
---- a/pkgs/servers/home-assistant/custom-components/frigate/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
-@@ -19,13 +19,13 @@
- buildHomeAssistantComponent rec {
-   owner = "blakeblackshear";
-   domain = "frigate";
--  version = "5.15.6";
-+  version = "5.15.7";
- 
-   src = fetchFromGitHub {
-     owner = "blakeblackshear";
-     repo = "frigate-hass-integration";
-     tag = "v${version}";
--    hash = "sha256-xh8+X4C6QCb2Y4fbo60xCX3QuXEktbopB2DbOTfzAhA=";
-+    hash = "sha256-I1KDxZp4K6bAA+iOCangy9XK7gx68rcElgCunJiQlso=";
-   };
- 
-   patches = [
+Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>
