@@ -1,37 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 157.0.8103.78-1 -> 158.0.8127.36-1
-Date: Fri, 20 Nov 2026 19:20:10 +0000
-Message-ID: <590934.r5998137451@nixpkgs.nixlore.dev>
-In-Reply-To: <590934@nixpkgs.nixlore.dev>
-References: <590934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchSwiftPMDeps: support binary targets and nested local packages
+Date: Fri, 20 Nov 2026 19:20:45 +0000
+Message-ID: <590919.rc4646694191@nixpkgs.nixlore.dev>
+In-Reply-To: <590919.patch.af5305720dd8@nixpkgs.nixlore.dev>
+References: <590919@nixpkgs.nixlore.dev> <590919.patch.af5305720dd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590934#pullrequestreview-5998137451
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590919#discussion_r4646694191
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/swift/by-name/fe/fetchSwiftPMDeps/package.nix b/pkgs/development/compilers/swift/by-name/fe/fetchSwiftPMDeps/package.nix
+> @@ -38,6 +39,8 @@ let
+>          jq
+>          prefetch-swiftpm-deps
+>        ]
+> +      # `swift package dump-package` needs the SDK on Darwin
+> +      ++ lib.optional stdenvNoCC.hostPlatform.isDarwin swift
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/87ydjkip81glphbgzvsb3aifdklp8b7g-vm-test-run-chromium-ungoogled
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590934`
-Commit: `16efc765f0e0b95e3244de4907edbf2a12c4c1f8`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- ungoogled-chromium
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Maybe I’m missing something, but I don’t see where `swift package dump-package` is being invoked in `fetchSwiftPMDeps`. `prefetch-swiftpm-deps` already has `swift` as a dependency. Shouldn’t that be sufficient?
