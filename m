@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gav: 0.9.0 -> 0.9.1
-Date: Fri, 20 Nov 2026 23:20:09 +0000
-Message-ID: <591064.patch.30e9ace8fefb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gav: fix crash at startup
+Date: Fri, 20 Nov 2026 23:20:10 +0000
+Message-ID: <591064.patch.02cf81b6198f@nixpkgs.nixlore.dev>
 In-Reply-To: <591064@nixpkgs.nixlore.dev>
 References: <591064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591064/commits/30e9ace8fefb92f9a54f75a3e231c5d3edd9bebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591064/commits/02cf81b6198ff8097ee23d862aa16df4c078a02a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,74 +14,85 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ga/gav/gcc.patch   | 12 ------------
- pkgs/by-name/ga/gav/package.nix | 15 ++++++++-------
- 2 files changed, 8 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/by-name/ga/gav/gcc.patch
+ .../ga/gav/fix-sound-path-overflow.patch      | 54 +++++++++++++++++++
+ pkgs/by-name/ga/gav/package.nix               |  6 +++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gav/fix-sound-path-overflow.patch
 
-diff --git a/pkgs/by-name/ga/gav/gcc.patch b/pkgs/by-name/ga/gav/gcc.patch
-deleted file mode 100644
-index eb4c64727bce..000000000000
---- a/pkgs/by-name/ga/gav/gcc.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/aarg.h b/aarg.h
--index a212870..907671c 100644
----- a/aarg.h
--+++ b/aarg.h
--@@ -5,6 +5,7 @@
-- #include <stdlib.h>
-- #include <stdio.h>
-- #include <unistd.h>
--+#include <string.h>
-- #include <map>
-- #include <string>
-- #include <sstream>
+diff --git a/pkgs/by-name/ga/gav/fix-sound-path-overflow.patch b/pkgs/by-name/ga/gav/fix-sound-path-overflow.patch
+new file mode 100644
+index 000000000000..dd3ab9f62800
+--- /dev/null
++++ b/pkgs/by-name/ga/gav/fix-sound-path-overflow.patch
+@@ -0,0 +1,54 @@
++From 7908378841e5deb09ed1ed9f8a0f5b3a736240a4 Mon Sep 17 00:00:00 2001
++From: Sergei Trofimovich <slyich@gmail.com>
++Date: Tue, 26 Apr 2022 23:49:26 +0100
++Subject: [PATCH] SoundMgr.cpp: give more bytes to theme path
++
++On NixOS package prefixes are a bit longer than usual /usr.
++This causes stack overflow at path creation time:
++
++```
++(gdb) bt
++0  0x00007ffff7a7fadf in __pthread_kill_implementation () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++1  0x00007ffff7a35062 in raise () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++2  0x00007ffff7a2045c in abort () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++3  0x00007ffff7a74418 in __libc_message () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++4  0x00007ffff7b0e532 in __fortify_fail () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++5  0x00007ffff7b0d060 in __chk_fail () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++6  0x00007ffff7a6d849 in _IO_str_chk_overflow () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++7  0x00007ffff7a78141 in _IO_default_xsputn () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++8  0x00007ffff7a63828 in __vfprintf_internal () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++9  0x00007ffff7a6d8de in __vsprintf_internal () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++10 0x00007ffff7b0cc09 in __sprintf_chk () from /nix/store/ayrsyv7npr0lcbann4k9lxr19x813f0z-glibc-2.34-115/lib/libc.so.6
++11 0x0000000000410e32 in sprintf (__fmt=0x42330d "%s/%s", __s=0x7fffffffca20 "/nix/store/vc5ayghmfk04mzsxaz1w2dh2w31g70nv-gav-0.9.1/share/games/gav/themes/../sounds/partialnet.w")
++   at /nix/store/pvn23vycg674bj6nypjcfyhqbr85rqxa-glibc-2.34-115-dev/include/bits/stdio2.h:38
++12 SoundMgr::SoundMgr (this=this@entry=0x479b80, dir=dir@entry=0x4bc340 "/nix/store/vc5ayghmfk04mzsxaz1w2dh2w31g70nv-gav-0.9.1/share/games/gav/themes/classic/sounds",
++   defdir=defdir@entry=0x4bc400 "/nix/store/vc5ayghmfk04mzsxaz1w2dh2w31g70nv-gav-0.9.1/share/games/gav/themes/../sounds") at SoundMgr.cpp:59
++13 0x0000000000417801 in Theme::Theme (this=0x48f7a0, name=...) at /build/gav/Theme.h:187
++14 0x000000000041398a in applyConfiguration () at main.cpp:138
++15 0x00000000004057b3 in main (argc=<optimized out>, argv=<optimized out>) at main.cpp:215
++```
++
++The change uses gav constant to specify expected path.
++---
++ SoundMgr.cpp | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/SoundMgr.cpp b/SoundMgr.cpp
++index 9d7a588..e20b09a 100644
++--- a/SoundMgr.cpp
+++++ b/SoundMgr.cpp
++@@ -51,12 +51,12 @@ SoundMgr::SoundMgr(const char *dir, const char *defdir)
++   if ( dir && stat(dir, &sbuf) )
++     actualdir = defdir;
++ 
++-  char fname[100];
+++  char fname[MAXPATHLENGTH];
++ 
++   int sndidx = 0;
++   for ( sndidx = SND_BOUNCE; sound_fnames[sndidx] && (sndidx <= SND_BACKGROUND_MENU);
++ 	sndidx++ ) {
++-    sprintf(fname, "%s/%s", actualdir, sound_fnames[sndidx]);
+++    snprintf(fname, MAXPATHLENGTH, "%s/%s", actualdir, sound_fnames[sndidx]);
++     FILE *fp = fopen(fname, "r");
++     if ( !fp ) continue;
++     printf("sound: %s\n", fname);
 diff --git a/pkgs/by-name/ga/gav/package.nix b/pkgs/by-name/ga/gav/package.nix
-index 829f65c86793..a0bd1215c312 100644
+index a0bd1215c312..275385ceb727 100644
 --- a/pkgs/by-name/ga/gav/package.nix
 +++ b/pkgs/by-name/ga/gav/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   SDL,
-   SDL_image,
-   SDL_mixer,
-@@ -10,11 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gav";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/gav/gav-${finalAttrs.version}.tar.gz";
--    sha256 = "8f0deb8b2cd775b339229054f4f282583a4cfbcba9d27a6213cf910bab944f3e";
-+  src = fetchFromGitHub {
-+    owner = "ctrl-z-bg";
-+    repo = "gav";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-79V5ILPndYu1xZ6YTUU/HtenE7pj+Y+hhVnDF2VStM4=";
-   };
- 
-   prePatch = ''
-@@ -23,7 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
      sed -e "s@/usr@$out@" -i Theme.h
    '';
  
--  patches = [ ./gcc.patch ];
++  patches = [
++    # Fix crash at startup: theme sound paths in the Nix store overflow a 100-byte buffer
++    # https://github.com/ctrl-z-bg/gav/pull/1
++    ./fix-sound-path-overflow.patch
++  ];
++
    buildInputs = [
      SDL
      SDL_image
-@@ -34,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Remake of AV Arcade Volleyball";
-     mainProgram = "gav";
--    homepage = "https://gav.sourceforge.net/";
-+    homepage = "https://github.com/ctrl-z-bg/gav";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-   };
