@@ -1,45 +1,44 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scdoc: enable structuredAttrs
-Date: Fri, 20 Nov 2026 11:45:17 +0000
-Message-ID: <590829.patch.5be6d5db0072@nixpkgs.nixlore.dev>
-In-Reply-To: <590829@nixpkgs.nixlore.dev>
-References: <590829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.65 -> 0.1.66
+Date: Fri, 20 Nov 2026 11:50:48 +0000
+Message-ID: <590820.c7038816174@nixpkgs.nixlore.dev>
+In-Reply-To: <590820@nixpkgs.nixlore.dev>
+References: <590820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590829/commits/5be6d5db0072e6425dd85ca686ce03d5972f0212
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590820#issuecomment-7038816174
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scdoc/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scdoc/package.nix b/pkgs/by-name/sc/scdoc/package.nix
-index 94c995619f1a..d8686743425f 100644
---- a/pkgs/by-name/sc/scdoc/package.nix
-+++ b/pkgs/by-name/sc/scdoc/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "scdoc";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Tjafa7m+YcUTryYHnW2EF0yaXPRc3uNzWdeEucCdEso=";
-   };
- 
-@@ -33,10 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Simple man page generator written in C99 for POSIX systems";
-     homepage = "https://git.sr.ht/~sircmpwn/scdoc";
--    changelog = "https://git.sr.ht/~sircmpwn/scdoc/refs/${finalAttrs.src.rev}";
-+    changelog = "https://git.sr.ht/~sircmpwn/scdoc/refs/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     mainProgram = "scdoc";
-     maintainers = [ ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590820`
+Commit: [`bae111d332a90435c663ac362a749992dcf4b9b9`](https://github.com/NixOS/nixpkgs/commit/bae111d332a90435c663ac362a749992dcf4b9b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bae111d332a90435c663ac362a749992dcf4b9b9..pull/590820/head))
+Merge: [`9928a5be54f0b51ad755b00f09fa24005adba770`](https://github.com/NixOS/nixpkgs/commit/9928a5be54f0b51ad755b00f09fa24005adba770)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/44727446726/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgdog
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgdog
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgdog
