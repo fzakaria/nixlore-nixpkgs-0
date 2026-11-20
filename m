@@ -1,243 +1,322 @@
 From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kernel: package kernel selftests harness
-Date: Fri, 20 Nov 2026 14:17:08 +0000
-Message-ID: <590876.patch.3b092572e0ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.kernel-generic: add kernel selftests
+Date: Fri, 20 Nov 2026 14:17:09 +0000
+Message-ID: <590876.patch.1cba438a081f@nixpkgs.nixlore.dev>
 In-Reply-To: <590876@nixpkgs.nixlore.dev>
 References: <590876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590876/commits/3b092572e0ea39e77e15aa82a8cbbb4f7c1f7d66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590876/commits/1cba438a081f1c00295bda4692dd2a0662b3bd1f
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/build.nix     |   9 +-
- pkgs/os-specific/linux/kernel/selftests.nix | 178 ++++++++++++++++++++
- 2 files changed, 185 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/kernel/selftests.nix
+ nixos/tests/kernel-generic/default.nix   |   2 +
+ nixos/tests/kernel-generic/selftests.nix | 284 +++++++++++++++++++++++
+ 2 files changed, 286 insertions(+)
+ create mode 100644 nixos/tests/kernel-generic/selftests.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 03b32b17ba74..260262239ee7 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -25,6 +25,7 @@
-   rustPlatform,
-   makeSetupHook,
-   xz,
-+  callPackage,
- }:
+diff --git a/nixos/tests/kernel-generic/default.nix b/nixos/tests/kernel-generic/default.nix
+index 615b9c33abb0..cb23139bccdc 100644
+--- a/nixos/tests/kernel-generic/default.nix
++++ b/nixos/tests/kernel-generic/default.nix
+@@ -94,5 +94,7 @@ mapAttrs (_: lP: testsForLinuxPackages lP) kernels
+     configfiles = mapAttrs (_: lP: lP.kernel.configfile) kernels;
  
- let
-@@ -189,7 +190,7 @@ lib.makeOverridable (
-         "install";
-   in
- 
--  stdenv.mkDerivation {
-+  stdenv.mkDerivation (finalAttrs: {
-     inherit pname version src;
- 
-     __structuredAttrs = true;
-@@ -585,6 +586,10 @@ lib.makeOverridable (
-       kernelOlder = lib.versionOlder baseVersion;
-       kernelAtLeast = lib.versionAtLeast baseVersion;
-       inherit installTargetFor;
-+      selftests = callPackage ./selftests.nix {
-+        inherit src version isModular;
-+        kernelPackage = finalAttrs.finalPackage;
-+      };
-     };
- 
-     installTargets = [
-@@ -630,5 +635,5 @@ lib.makeOverridable (
-       };
-     }
-     // extraMeta;
--  }
-+  })
- )
-diff --git a/pkgs/os-specific/linux/kernel/selftests.nix b/pkgs/os-specific/linux/kernel/selftests.nix
+     testsForKernel = kernel: testsForLinuxPackages (patchedPkgs.linuxPackagesFor kernel);
++
++    selftestsForKernel = kernel: import ./selftests.nix args (pkgs.linuxPackagesFor kernel);
+   };
+ }
+diff --git a/nixos/tests/kernel-generic/selftests.nix b/nixos/tests/kernel-generic/selftests.nix
 new file mode 100644
-index 000000000000..b0717477c209
+index 000000000000..070735c598b0
 --- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/selftests.nix
-@@ -0,0 +1,178 @@
-+{
-+  version,
-+  src,
-+  isModular,
-+  kernelPackage,
++++ b/nixos/tests/kernel-generic/selftests.nix
+@@ -0,0 +1,284 @@
++args: linuxPackages:
++(import ../make-test-python.nix (
++  { pkgs, lib, ... }:
++  let
++    disabledTests = [
++      # Failing tests
++      "alsa:utimer-test"
++      "capabilities:test_execve"
++      "cgroup:test_freezer"
++      "cgroup:test_kmem"
++      "clone3:clone3_cap_checkpoint_restore"
++      "core:unshare_test"
++      "damon:sysfs_no_op_commit_break.py"
++      "damon:sysfs_update_schemes_tried_regions_wss_estimation.py"
++      "damon:sysfs.py"
++      "devices/probe:test_discoverable_devices.py"
++      "drivers/dma-buf:udmabuf"
++      "drivers/net:hds.py"
++      "drivers/net:netpoll_basic.py"
++      "drivers/net:ping.py"
++      "drivers/net:psp.py"
++      "drivers/net:xdp.py"
++      "drivers/ntsync:ntsync"
++      "exec:execveat"
++      "exec:non-regular"
++      "filesystems/overlayfs:set_layers_via_fds"
++      "hid:hid-apple.sh"
++      "hid:hid-core.sh"
++      "hid:hid-gamepad.sh"
++      "hid:hid-ite.sh"
++      "hid:hid-keyboard.sh"
++      "hid:hid-mouse.sh"
++      "hid:hid-multitouch.sh"
++      "hid:hid-sony.sh"
++      "hid:hid-tablet.sh"
++      "hid:hid-wacom.sh"
++      "iommu:iommufd"
++      "kvm:dirty_log_page_splitting_test"
++      "kvm:memslot_perf_test"
++      "landlock:fs_test"
++      "landlock:scoped_abstract_unix_test"
++      "memfd:run_fuse_test.sh"
++      "mount_setattr:mount_setattr_test"
++      "mseal_system_mappings:sysmap_is_sealed"
++      "nci:nci_dev"
++      "net:gre_gso.sh"
++      "net:pmtu.sh"
++      "net:rtnetlink.sh"
++      "net:test_bpf.sh"
++      "net:test_ingress_egress_chaining.sh"
++      "net:test_vxlan_fdb_changelink.sh"
++      "net/forwarding:dual_vxlan_bridge.sh"
++      "net/forwarding:gre_custom_multipath_hash.sh"
++      "net/forwarding:gre_inner_v4_multipath.sh"
++      "net/forwarding:gre_inner_v6_multipath.sh"
++      "net/forwarding:gre_multipath_nh_res.sh"
++      "net/forwarding:gre_multipath_nh.sh"
++      "net/forwarding:gre_multipath.sh"
++      "net/forwarding:ip6gre_custom_multipath_hash.sh"
++      "net/forwarding:ip6gre_flat_key.sh"
++      "net/forwarding:ip6gre_flat_keys.sh"
++      "net/forwarding:ip6gre_flat.sh"
++      "net/forwarding:ip6gre_hier_key.sh"
++      "net/forwarding:ip6gre_hier_keys.sh"
++      "net/forwarding:ip6gre_hier.sh"
++      "net/forwarding:ip6gre_inner_v4_multipath.sh"
++      "net/forwarding:ip6gre_inner_v6_multipath.sh"
++      "net/forwarding:ipip_flat_gre_key.sh"
++      "net/forwarding:ipip_flat_gre_keys.sh"
++      "net/forwarding:ipip_flat_gre.sh"
++      "net/forwarding:ipip_hier_gre_key.sh"
++      "net/forwarding:ipip_hier_gre_keys.sh"
++      "net/forwarding:ipip_hier_gre.sh"
++      "net/forwarding:min_max_mtu.sh"
++      "net/forwarding:mirror_gre_bound.sh"
++      "net/forwarding:mirror_gre_bridge_1d_vlan.sh"
++      "net/forwarding:mirror_gre_bridge_1d.sh"
++      "net/forwarding:mirror_gre_bridge_1q.sh"
++      "net/forwarding:mirror_gre_changes.sh"
++      "net/forwarding:mirror_gre_flower.sh"
++      "net/forwarding:mirror_gre_neigh.sh"
++      "net/forwarding:mirror_gre_nh.sh"
++      "net/forwarding:mirror_gre_vlan_bridge_1q.sh"
++      "net/forwarding:mirror_gre.sh"
++      "net/forwarding:q_in_vni_ipv6.sh"
++      "net/forwarding:q_in_vni.sh"
++      "net/forwarding:router_bridge_1d.sh"
++      "net/forwarding:router_bridge_pvid_vlan_upper.sh"
++      "net/forwarding:router_bridge_vlan_upper_pvid.sh"
++      "net/forwarding:router_bridge_vlan_upper.sh"
++      "net/forwarding:router_bridge_vlan.sh"
++      "net/forwarding:router_bridge.sh"
++      "net/forwarding:router_broadcast.sh"
++      "net/forwarding:router_mpath_nh.sh"
++      "net/forwarding:router_nh.sh"
++      "net/forwarding:router_vid_1.sh"
++      "net/forwarding:router.sh"
++      "net/forwarding:sch_ets.sh"
++      "net/forwarding:tc_flower_l2_miss.sh"
++      "net/forwarding:tc_flower.sh"
++      "net/forwarding:vxlan_asymmetric_ipv6.sh"
++      "net/forwarding:vxlan_asymmetric.sh"
++      "net/forwarding:vxlan_bridge_1d_ipv6.sh"
++      "net/forwarding:vxlan_bridge_1d_port_8472_ipv6.sh"
++      "net/forwarding:vxlan_bridge_1d_port_8472.sh"
++      "net/forwarding:vxlan_bridge_1d.sh"
++      "net/forwarding:vxlan_bridge_1q_ipv6.sh"
++      "net/forwarding:vxlan_bridge_1q_mc_ul.sh"
++      "net/forwarding:vxlan_bridge_1q_port_8472_ipv6.sh"
++      "net/forwarding:vxlan_bridge_1q_port_8472.sh"
++      "net/forwarding:vxlan_bridge_1q.sh"
++      "net/forwarding:vxlan_reserved.sh"
++      "net/forwarding:vxlan_symmetric_ipv6.sh"
++      "net/forwarding:vxlan_symmetric.sh"
++      "net/netfilter:conntrack_icmp_related.sh"
++      "net/netfilter:nft_zones_many.sh"
++      "net/openvswitch:openvswitch.sh"
++      "net/ovpn:test-chachapoly.sh"
++      "net/ovpn:test-close-socket-tcp.sh"
++      "net/ovpn:test-close-socket.sh"
++      "net/ovpn:test-float.sh"
++      "net/ovpn:test-large-mtu.sh"
++      "net/ovpn:test-tcp.sh"
++      "net/ovpn:test.sh"
++      "net/packetdrill:tcp_blocking_blocking-write.pkt"
++      "net/packetdrill:tcp_nagle_https_client.pkt"
++      "net/packetdrill:tcp_rcv_big_endseq.pkt"
++      "net/packetdrill:tcp_rcv_toobig.pkt"
++      "net/rds:run.sh"
++      "openat2:resolve_test"
++      "pci_endpoint:pci_endpoint_test"
++      "perf_events:remove_on_exec"
++      "pid_namespace:pid_max"
++      "prctl:set-anon-vma-name-test"
++      "proc:read"
++      "pstore:pstore_tests"
++      "ptrace:vmaccess"
++      "rseq:syscall_errors_test"
++      "seccomp:seccomp_benchmark"
++      "sgx:test_sgx"
++      "splice:short_splice_read.sh"
++      "tc-testing:tdc.sh"
++      "tdx:tdx_guest_test"
++      "thermal/intel/power_floor:power_floor_test"
++      "thermal/intel/workload_hint:workload_hint_test"
++      "ublk:test_generic_01.sh"
++      "ublk:test_generic_02.sh"
++      "ublk:test_generic_03.sh"
++      "ublk:test_generic_04.sh"
++      "ublk:test_generic_05.sh"
++      "ublk:test_generic_06.sh"
++      "ublk:test_generic_07.sh"
++      "ublk:test_generic_08.sh"
++      "ublk:test_generic_09.sh"
++      "ublk:test_generic_10.sh"
++      "ublk:test_generic_11.sh"
++      "ublk:test_generic_12.sh"
++      "ublk:test_generic_13.sh"
++      "ublk:test_loop_01.sh"
++      "ublk:test_loop_02.sh"
++      "ublk:test_loop_03.sh"
++      "ublk:test_loop_04.sh"
++      "ublk:test_loop_05.sh"
++      "ublk:test_null_01.sh"
++      "ublk:test_null_02.sh"
++      "ublk:test_stress_01.sh"
++      "ublk:test_stress_02.sh"
++      "ublk:test_stress_03.sh"
++      "ublk:test_stress_04.sh"
++      "ublk:test_stress_05.sh"
++      "ublk:test_stripe_01.sh"
++      "ublk:test_stripe_02.sh"
++      "ublk:test_stripe_03.sh"
++      "ublk:test_stripe_04.sh"
++      "uevent:uevent_filtering"
++      "x86/bugs:its_indirect_alignment.py"
++      "x86/bugs:its_permutations.py"
++      "x86/bugs:its_ret_alignment.py"
++      # Tests with issues
++      # gets stuck
++      "net/forwarding:tc_actions.sh"
++      "kexec:test_kexec_jump"
++      "kexec:test_kexec_jump.sh"
++      # makes system unresponsive
++      "breakpoints:step_after_suspend_test"
++      # terminates execution of system
++      "cgroup:test_cpu"
++      "cgroup:test_memcontrol"
++      "cgroup:test_zswap"
++      "filesystems:file_stressor"
++      # with_stress.sh: /usr/bin/true doesnt exist
++      "cgroup:test_stress.sh"
++      # takes long
++      "connector:proc_filter"
++      "drivers/net:napi_id.py"
++      "kvm:demand_paging_test"
++      "net:fcnal-ipv4.sh"
++      "net:fcnal-ipv6.sh"
++      "net/mptcp:mptcp_join.sh"
++      "pidfd:pidfd_test"
++      "rseq:run_param_test.sh"
++      "mm:run_vmtests.sh"
++      "x86:test_shadow_stack_64"
++      "net:ipv6_route_update_soft_lockup.sh"
++      # secure boot mode not enabled
++      "kexec:test_kexec_load.sh"
++      # missing addr2line
++      "kvm:fix_hypercall_test"
++      "kvm:msrs_test"
++      # too much resources
++      "kvm:mmu_stress_test"
++      "net:fib_nexthops.sh"
 +
-+  lib,
-+  stdenv,
-+  liburing,
-+  libnl,
-+  bpftrace,
-+  libcap,
-+  numactl,
-+  libcap_ng,
-+  fuse,
-+  alsa-lib,
-+  python3,
-+  libmnl,
-+  libbpf,
-+  popt,
-+  pkg-config,
-+  mbedtls,
-+  llvmPackages,
-+  coreutils,
-+  elfutils,
-+  zlib,
-+  openssl,
-+  rsync,
-+  buildPackages,
-+  hid-tools,
-+  bash,
-+  ...
-+}:
++    ];
++    disabledTestsFile = pkgs.writeText "disabled-tests.txt" (lib.concatStringsSep "\n" disabledTests);
++  in
++  {
++    name = "kernel-${linuxPackages.kernel.version}-selftests";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [
++        joaosreis
++      ];
++    };
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  name = "linux-${version}-kselftests";
++    globalTimeout = 9500;
 +
-+  inherit src;
++    nodes.machine = {
++      boot.kernelPackages = linuxPackages;
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++      virtualisation = {
++        memorySize = 8 * 1024;
++      };
 +
-+  buildInputs = [
-+    liburing
-+    libnl
-+    bpftrace
-+    libcap
-+    numactl
-+    libcap_ng
-+    fuse
-+    alsa-lib
-+    elfutils
-+    zlib
-+    libmnl
-+    openssl
-+    libbpf
-+    popt
-+    mbedtls
-+  ]
-+  # A handful of selftests (e.g. bpf, landlock, exec, x86) link some of
-+  # their binaries with `-static`, which requires glibc's static
-+  # archives. `stdenv.cc.libc` (the dynamic glibc) must be listed
-+  # *before* `stdenv.cc.libc.static` here: buildInputs are added to
-+  # NIX_LDFLAGS as `-L` flags in order, and since static glibc's output
-+  # only contains `.a` files (no `.so`), putting it first would make
-+  # the linker pick the static libc for every binary -- including
-+  # dynamically-linked host tools like the kernel's own `fixdep` --
-+  # which breaks at runtime with an IFUNC circular dependency error.
-+  # Listing the dynamic glibc first ensures `ld` resolves `libc.so`
-+  # there for ordinary links, while `-static` links (which only look
-+  # for `.a` files) still fall through to the static archive.
-+  ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [
-+    stdenv.cc.libc
-+    stdenv.cc.libc.static
-+  ];
++      environment.systemPackages = with pkgs; [
++        (writeShellScriptBin "run-kernel-selftests" ''
++          cp -r ${lib.getLib linuxPackages.kernel.passthru.selftests} /root/selftests
++          cd /root/selftests
++          ./run_kselftest.sh -l > all_tests.txt
++          grep -vxFf ${disabledTestsFile} all_tests.txt > kselftest-list.txt
++          ./run_kselftest.sh
++        '')
++        (writeShellScriptBin "ping6" ''
++          exec ${iputils}/bin/ping "$@"
++        '')
++        rsync
++        llvmPackages.llvm
++        jq
++        ethtool
++        (python3.withPackages (ps: [
++          ps.pytest
++          ps.pytest-tap
++          hid-tools
++        ]))
++        linuxPackages.cpupower
++        netsniff-ng
++        smcroute
++        tcpdump
++        netperf
++        tshark
++        ndisc6
++        iproute2
++        nmap
++        nftables
++        packetdrill
++        dropwatch
++        socat
++        iperf3
++        pesign
++        binutils
++        bc
++        inetutils
++        fuse
++        conntrack-tools
++        procps
++        systemd
++      ];
++    };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    rsync
-+    llvmPackages.llvm
-+    (python3.withPackages (ps: [
-+      ps.pyyaml
-+      ps.jsonschema
-+      ps.pytest
-+      ps.pytest-tap
-+      hid-tools
-+    ]))
-+  ];
-+
-+  env = {
-+    # BPF programs used by some selftests (e.g. hid, bpf) are compiled
-+    # with clang for the `bpf` target. Use the unwrapped compiler, as
-+    # cc-wrapper injects flags (hardening, --gcc-toolchain) that
-+    # `clang --target=bpf` rejects under -Werror, but still let it find
-+    # the libc and Linux uapi headers as it would on a FHS system.
-+    CLANG = buildPackages.writeShellScript "clang-bpf" ''
-+      exec ${lib.getExe' buildPackages.llvmPackages.clang-unwrapped "clang"} \
-+        -idirafter ${lib.getDev stdenv.cc.libc}/include "$@"
++    testScript = ''
++      machine.succeed("run-kernel-selftests > >(systemd-cat -t TEST) 2>&1")
 +    '';
++    interactive.sshBackdoor.enable = true;
 +  }
-+  // lib.optionalAttrs isModular {
-+    # BPF-based selftests generate vmlinux.h from the BTF of the kernel
-+    # they are built for.
-+    VMLINUX_BTF = "${kernelPackage.dev}/vmlinux";
-+  };
-+
-+  # Several selftests (and the libbpf they vendor) are built with
-+  # `-O0 -Werror`, which turns _FORTIFY_SOURCE's "requires compiling
-+  # with optimization" warning into an error.
-+  # Some selftests (e.g. size/get_size) are linked `-static
-+  # -nostartfiles`; the stack protector would pull in
-+  # `__stack_chk_fail` and with it libc's startup code, which then
-+  # fails to link.
-+  hardeningDisable = [
-+    "fortify"
-+    "stackprotector"
-+  ];
-+
-+  postPatch = ''
-+    # Several selftest build steps invoke generated/vendored scripts
-+    # (e.g. scripts/bpf_doc.py) directly, before the standard fixup
-+    # phase would normally patch their `#!/usr/bin/env ...` shebangs,
-+    # so do it upfront here.
-+    patchShebangs scripts tools
-+
-+    # tools/testing/selftests/ublk/kublk.h includes <linux/io_uring.h>
-+    # before <liburing.h>. liburing's bundled copy of io_uring.h is
-+    # guarded by the same macro (LINUX_IO_URING_H) as the kernel's own
-+    # uapi header, so whichever is included first "wins". Since
-+    # liburing (2.14) defines newer flags (e.g. IORING_SETUP_SQE_MIXED)
-+    # that aren't in this kernel's uapi header yet, including the
-+    # kernel header first causes liburing.h to see those flags as
-+    # undeclared. Swap the order so liburing's complete definitions
-+    # take precedence.
-+    substituteInPlace tools/testing/selftests/ublk/kublk.h \
-+      --replace-fail $'#include <linux/io_uring.h>\n#include <liburing.h>' \
-+                     $'#include <liburing.h>\n#include <linux/io_uring.h>'
-+
-+    # Some stable kernels backported unix_listen.c, which relies on
-+    # lib.mk adding the selftests dir to the include path, without the
-+    # lib.mk change that does so.
-+    if [ -f tools/testing/selftests/net/af_unix/unix_listen.c ]; then
-+      substituteInPlace tools/testing/selftests/net/af_unix/unix_listen.c \
-+        --replace-quiet '#include "kselftest_harness.h"' '#include "../../kselftest_harness.h"'
-+    fi
-+
-+    substituteInPlace tools/testing/selftests/cgroup/with_stress.sh \
-+      --replace-quiet '/usr/bin/true' '${lib.getExe' coreutils "true"}'
-+
-+    substituteInPlace \
-+      tools/testing/selftests/net/packetdrill/tcp_sendfile_sendfile-simple.pkt \
-+      --replace-quiet '/bin/rm' '${lib.getExe' coreutils "rm"}' \
-+      --replace-quiet '/bin/dd' '${lib.getExe' coreutils "dd"}'
-+
-+    substituteInPlace \
-+      tools/testing/selftests/net/packetdrill/set_sysctls.py \
-+      --replace-quiet '/bin/bash' '${lib.getExe' bash "bash"}'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    make headers
-+    make -C tools/testing/selftests FORCE_TARGETS=1
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    make -C tools/testing/selftests install INSTALL_PATH=$out
-+
-+    patchShebangs $out
-+
-+    runHook postInstall
-+  '';
-+})
++) args)
