@@ -1,66 +1,17 @@
-From: "cktiel" <tiel@tuta.io>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.chardet: 6.0.0 -> 7.2.0
-Date: Fri, 20 Nov 2026 10:27:24 +0000
-Message-ID: <590800.patch.6d140d0264be@nixpkgs.nixlore.dev>
-In-Reply-To: <590800@nixpkgs.nixlore.dev>
-References: <590800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.99 -> 0.0.107
+Date: Fri, 20 Nov 2026 10:29:27 +0000
+Message-ID: <590785.c7037231224@nixpkgs.nixlore.dev>
+In-Reply-To: <590785@nixpkgs.nixlore.dev>
+References: <590785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590800/commits/6d140d0264beb2ba3a435f682283e12fa4262cc6
-X-GitHub-Login: cktiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590785#issuecomment-7037231224
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/chardet/default.nix        | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+I was hesitating to update ty because 0.0.100 is already merged into staging branch. So I thought we would have to wait for staging to meet staging-nixos before we continue updating.
 
-diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
-index 1e6bf432037e..b4f4ac25ae5b 100644
---- a/pkgs/development/python-modules/chardet/default.nix
-+++ b/pkgs/development/python-modules/chardet/default.nix
-@@ -9,19 +9,30 @@
-   pytest-xdist,
-   pytestCheckHook,
- }:
--
-+let
-+  test-data = fetchFromGitHub {
-+    owner = "chardet";
-+    repo = "test-data";
-+    tag = "7.7.0";
-+    hash = "sha256-JZjRfUb+8a1crXbCxmcT2ZzWvNt+Ln6fM0c18kUrDsY=";
-+  };
-+in
- buildPythonPackage (finalAttrs: {
-   pname = "chardet";
--  version = "6.0.0.post1";
-+  version = "7.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chardet";
-     repo = "chardet";
-     tag = finalAttrs.version;
--    hash = "sha256-7G998L4VRvNiGBBNAxPJB27lI2DtL1lTteowUH2NBDk=";
-+    hash = "sha256-AwyQ5+vNMINdkJBHHq8dBa4br3TA4hpYMK9E82zrC6U=";
-   };
- 
-+  patchPhase = ''
-+    ln -s ${test-data} tests/data
-+  '';
-+
-   build-system = [
-     hatch-vcs
-     hatchling
-@@ -46,7 +57,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Universal encoding detector";
-     mainProgram = "chardetect";
-     homepage = "https://github.com/chardet/chardet";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = [ ];
-+    license = lib.licenses.bsd0;
-+    maintainers = with lib.maintainers; [ cktiel ];
-   };
- })
+Not sure though. So maybe this is fine either way.
