@@ -1,32 +1,39 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Shun Ueda" <git@shunueda.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/38] cargo-wizard: enable structuredAttrs
+Subject: [PATCH 03/10] tree-sitter-grammars.tree-sitter-markdown-inline: share source with markdown
 Date: Fri, 20 Nov 2026 18:46:43 +0000
-Message-ID: <590958.patch.c6f012d836f9@nixpkgs.nixlore.dev>
-In-Reply-To: <590958@nixpkgs.nixlore.dev>
-References: <590958@nixpkgs.nixlore.dev>
+Message-ID: <590959.patch.34b8960714e8@nixpkgs.nixlore.dev>
+In-Reply-To: <590959@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/c6f012d836f925662075391251e5fe704ba296e8
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/34b8960714e8bf087bd52a7d65fec0bb9c32b10c
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/ca/cargo-wizard/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-wizard/package.nix b/pkgs/by-name/ca/cargo-wizard/package.nix
-index 99d2cbfc3067..432b464d1dc6 100644
---- a/pkgs/by-name/ca/cargo-wizard/package.nix
-+++ b/pkgs/by-name/ca/cargo-wizard/package.nix
-@@ -6,6 +6,8 @@
- }:
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index e5788ff32888..77dfda72e8b4 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -1858,15 +1858,9 @@ self: {
+     };
+   };
  
- rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-   pname = "cargo-wizard";
-   version = "0.2.3";
+-  markdown-inline = {
++  markdown-inline = self.markdown // {
+     language = "markdown_inline";
+-    version = "0.5.4";
+-    url = "github:tree-sitter-grammars/tree-sitter-markdown";
+-    hash = "sha256-8T5EiN8t6nMaKndAxff1hl2DIAhTQY/58oavD9ZrJ5c=";
+     location = "tree-sitter-markdown-inline";
+-    meta = {
+-      license = lib.licenses.mit;
+-    };
+   };
  
+   matlab = {
