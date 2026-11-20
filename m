@@ -1,27 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arf: 0.7.1 -> 0.7.2
-Date: Fri, 20 Nov 2026 14:40:33 +0000
-Message-ID: <590883.c7042328375@nixpkgs.nixlore.dev>
-In-Reply-To: <590883@nixpkgs.nixlore.dev>
-References: <590883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: drop remaining reference to llvmPackages_18
+Date: Fri, 20 Nov 2026 14:42:26 +0000
+Message-ID: <590880.merged.1795185746@nixpkgs.nixlore.dev>
+In-Reply-To: <590880@nixpkgs.nixlore.dev>
+References: <590880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590883#issuecomment-7042328375
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590880
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590883`
-Commit: `b6892d82ba0feea1ace70ea52af365049678b6b3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arf
+Merged into master as 9e60d31b1e5e2706690a34708f112493dfcff14c.
