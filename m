@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-unwrapped: 2.1.0 -> 2.1.1
-Date: Fri, 20 Nov 2026 15:13:27 +0000
-Message-ID: <590827.r5994916779@nixpkgs.nixlore.dev>
-In-Reply-To: <590827@nixpkgs.nixlore.dev>
-References: <590827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocqPackages; backports from Rocq Platform
+Date: Fri, 20 Nov 2026 15:14:59 +0000
+Message-ID: <590801.merged.1795187699@nixpkgs.nixlore.dev>
+In-Reply-To: <590801@nixpkgs.nixlore.dev>
+References: <590801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590827#pullrequestreview-5994916779
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590801
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Merged into master as 9a980eae3aa924649c4960c72af51c52b568f5ef.
