@@ -1,23 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbml-ui: init at 0.2.1
-Date: Fri, 20 Nov 2026 16:14:13 +0000
-Message-ID: <588271.c7044473873@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 18:30:13 +0000
+Message-ID: <588271.c7047481222@nixpkgs.nixlore.dev>
 In-Reply-To: <588271@nixpkgs.nixlore.dev>
 References: <588271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271#issuecomment-7044473873
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271#issuecomment-7047481222
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @siraben @RaitoBezarius
-> 
-> It is exactly these kinds of responses that turn away new contributors and maintainers.
+The issue is not AI. The issue is that the contributing guidelines state that new packages need to have realistic users beyond their niche, and that the project is not immature. This is a week-old project, and submitting it for inclusion would make it one of the shortest creation-to-inclusion timelines ever. Also, I do not see this package having been included in any other repositories at present.
 
-Thank you. I don't see a response from other maintainers so I assume cowardice. Nevertheless I'm too busy with my job to play whack a mole with people with more time. I'd open a new issue about concrete definitions but the same character traits that lead to this pr being closed would closed that issue as well. 
-
-I generally find these discussions as distasteful because it someone with too much time on their hands gets a rise out of being mean to other contributors. If this is how the governance is run, I need to get involved because this is how you kill a project. 
-
-Also since its obvious this is an undertone of the whole conversation, you can ban AI. Go through the official process, don't just project on people.
+It is good that you would be willing to maintain the definition, but at least some period to wait to see some adoption/maintenance is what is being implied with the guide and community consensus is preferred.
