@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php: enable strictDeps and __structuredAttrs on unwrapped derivation
-Date: Fri, 20 Nov 2026 16:13:05 +0000
-Message-ID: <574046.closed.1795191185@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 16:13:07 +0000
+Message-ID: <574046.reopened.1795191187@nixpkgs.nixlore.dev>
 In-Reply-To: <574046@nixpkgs.nixlore.dev>
 References: <574046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
