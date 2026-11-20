@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mykiwi" <mykiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.103.4 -> 2.103.6
-Date: Fri, 20 Nov 2026 08:02:52 +0000
-Message-ID: <590619.merged.1795161772@nixpkgs.nixlore.dev>
-In-Reply-To: <590619@nixpkgs.nixlore.dev>
-References: <590619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.13.5 -> 1.13.6
+Date: Fri, 20 Nov 2026 08:54:54 +0000
+Message-ID: <590658.r5989905859@nixpkgs.nixlore.dev>
+In-Reply-To: <590658@nixpkgs.nixlore.dev>
+References: <590658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590658#pullrequestreview-5989905859
+X-GitHub-Login: mykiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 295c0f0f46d6f477319fcee4781617d0c3f5bcd4.
+Approved.
+
+Reviewed-by: mykiwi <mykiwi@users.noreply.github.com>
