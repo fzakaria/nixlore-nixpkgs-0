@@ -1,61 +1,104 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inochi-creator: fix build with ldc 1.42+
-Date: Fri, 20 Nov 2026 18:21:14 +0000
-Message-ID: <590947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inochi-creator: fix build with ldc 1.42+
+Date: Fri, 20 Nov 2026 18:21:15 +0000
+Message-ID: <590947.patch.48821975b02e@nixpkgs.nixlore.dev>
+In-Reply-To: <590947@nixpkgs.nixlore.dev>
+References: <590947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590947/commits/48821975b02e109b6df389c42fa10564533dbe46
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-
-IIRC the package built fine on ldc 1.41
-
-The error message on ldc 1.42 is:
-`Error: Runtime function 'objc_opt_isKindOfClass' was not found`
-
-On ldc 1.43 the message is a bit more helpful:
-`Error: Internal Compiler Error: dynamic cast to 'creator.viewport.common.mesheditor.tools.point.PointTool' should have been lowered by the frontend`
-
-Based on the new error message I was able to figure out a fix for the build.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590947
-base-commit: a2d0c46693cf0a88a2811dfa0cbc8d5f6084f912
+ .../inochi2d/creator-fix-ternary-cast.patch   | 64 +++++++++++++++++++
+ pkgs/applications/misc/inochi2d/default.nix   |  3 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/applications/misc/inochi2d/creator-fix-ternary-cast.patch
+
+diff --git a/pkgs/applications/misc/inochi2d/creator-fix-ternary-cast.patch b/pkgs/applications/misc/inochi2d/creator-fix-ternary-cast.patch
+new file mode 100644
+index 000000000000..d0f3e93c32db
+--- /dev/null
++++ b/pkgs/applications/misc/inochi2d/creator-fix-ternary-cast.patch
+@@ -0,0 +1,64 @@
++diff --git a/source/creator/viewport/common/mesheditor/operations/drawable.d b/source/creator/viewport/common/mesheditor/operations/drawable.d
++index 7af0863..a0283d3 100644
++--- a/source/creator/viewport/common/mesheditor/operations/drawable.d
+++++ b/source/creator/viewport/common/mesheditor/operations/drawable.d
++@@ -488,7 +488,10 @@ protected:
++             return;
++         deformation = drawable.deformation.dup;
++         auto param = incArmedParameter();
++-        auto binding = cast(DeformationParameterBinding)(param? param.getBinding(drawable, "deform"): null);
+++        DeformationParameterBinding binding = null;
+++        if (param) {
+++            binding = cast(DeformationParameterBinding)param.getBinding(drawable, "deform");
+++        }
++         if (binding is null) {
++             deformation = drawable.deformation.dup;
++             
++diff --git a/source/creator/viewport/common/mesheditor/tools/brush.d b/source/creator/viewport/common/mesheditor/tools/brush.d
++index 5e07411..0d76db9 100644
++--- a/source/creator/viewport/common/mesheditor/tools/brush.d
+++++ b/source/creator/viewport/common/mesheditor/tools/brush.d
++@@ -248,7 +248,10 @@ class BrushToolInfo : ToolInfoBase!BrushTool {
++     bool displayToolOptions(bool deformOnly, VertexToolMode toolMode, IncMeshEditorOne[Node] editors) {
++         igPushStyleVar(ImGuiStyleVar.ItemSpacing, ImVec2(0, 0));
++         igPushStyleVar(ImGuiStyleVar.WindowPadding, ImVec2(4, 4));
++-        auto brushTool = cast(BrushTool)(editors.length == 0 ? null: editors.values()[0].getTool());
+++        BrushTool brushTool = null;
+++        if (editors.length != 0) {
+++            brushTool = cast(BrushTool)editors.values()[0].getTool();
+++        }
++             igBeginGroup();
++                 if (incButtonColored("", ImVec2(0, 0), (brushTool !is null && !brushTool.getFlow())? ImVec4.init : ImVec4(0.6, 0.6, 0.6, 1))) { // path definition
++                     foreach (e; editors) {
++diff --git a/source/creator/viewport/common/mesheditor/tools/pathdeform.d b/source/creator/viewport/common/mesheditor/tools/pathdeform.d
++index c7c4072..5600183 100644
++--- a/source/creator/viewport/common/mesheditor/tools/pathdeform.d
+++++ b/source/creator/viewport/common/mesheditor/tools/pathdeform.d
++@@ -403,7 +403,10 @@ class PathDeformToolInfo : ToolInfoBase!PathDeformTool {
++     bool displayToolOptions(bool deformOnly, VertexToolMode toolMode, IncMeshEditorOne[Node] editors) { 
++         igPushStyleVar(ImGuiStyleVar.ItemSpacing, ImVec2(0, 0));
++         igPushStyleVar(ImGuiStyleVar.WindowPadding, ImVec2(4, 4));
++-        auto deformTool = cast(PathDeformTool)(editors.length == 0 ? null: editors.values()[0].getTool());
+++        PathDeformTool deformTool = null;
+++        if (editors.length != 0) {
+++            deformTool = cast(PathDeformTool)editors.values()[0].getTool();
+++        }
++         igBeginGroup();
++             if (incButtonColored("", ImVec2(0, 0), (deformTool !is null && deformTool.mode == PathDeformTool.Mode.Define)? ImVec4.init : ImVec4(0.6, 0.6, 0.6, 1))) { // path definition
++                 foreach (e; editors) {
++diff --git a/source/creator/viewport/common/mesheditor/tools/point.d b/source/creator/viewport/common/mesheditor/tools/point.d
++index c56543a..973b5fa 100644
++--- a/source/creator/viewport/common/mesheditor/tools/point.d
+++++ b/source/creator/viewport/common/mesheditor/tools/point.d
++@@ -481,7 +481,10 @@ class PointToolInfo : ToolInfoBase!PointTool {
++         if (deformOnly) {
++ 
++         } else {
++-            auto pointTool = cast(PointTool)(editors.length == 0 ? null: editors.values()[0].getTool());
+++            PointTool pointTool = null;
+++            if (editors.length != 0) {
+++                pointTool = cast(PointTool)editors.values()[0].getTool();
+++            }
++             igBeginGroup();
++                 if (incButtonColored("", ImVec2(0, 0), (pointTool !is null && !pointTool.isAutoConnect())? ImVec4.init : ImVec4(0.6, 0.6, 0.6, 1))) {
++                 foreach (e; editors) {
+diff --git a/pkgs/applications/misc/inochi2d/default.nix b/pkgs/applications/misc/inochi2d/default.nix
+index 2f0cbd505617..8dc59b02ac00 100644
+--- a/pkgs/applications/misc/inochi2d/default.nix
++++ b/pkgs/applications/misc/inochi2d/default.nix
+@@ -40,6 +40,9 @@ in
+       })
+       # Change how duplicate locales differentiate themselves (the store paths were too long)
+       ./translations.patch
++
++      # fixes built with ldc 1.42+
++      ./creator-fix-ternary-cast.patch
+     ];
+ 
+     meta = {
