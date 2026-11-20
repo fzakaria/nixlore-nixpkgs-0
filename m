@@ -1,63 +1,40 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ghc: use quick flavour on loongarch64-linux
-Date: Fri, 20 Nov 2026 22:29:01 +0000
-Message-ID: <591044.patch.d9300dd352d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.{alex,doctemplates}: disable optimization with quick flavour
+Date: Fri, 20 Nov 2026 22:29:02 +0000
+Message-ID: <591044.patch.4249ee668be8@nixpkgs.nixlore.dev>
 In-Reply-To: <591044@nixpkgs.nixlore.dev>
 References: <591044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044/commits/d9300dd352d3b927571149ba88fdbe8fc3b93866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044/commits/4249ee668be809a6b9bd6ea629bdb4817cb42da9
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/ghc/common-hadrian.nix           | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 4fcdf3f1e462..d726f7bf80f3 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -59,9 +59,22 @@
-   enableRelocatedStaticLibs ?
-     stdenv.targetPlatform != stdenv.hostPlatform && !stdenv.targetPlatform.isWindows,
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d3a6ce78a1d5..2de78568fbf7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1338,8 +1338,17 @@ with haskellLib;
+   alex = overrideCabal (drv: {
+     testSystemDepends = (drv.testSystemDepends or [ ]) ++ [ pkgs.which ];
+     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
++    configureFlags =
++      (drv.configureFlags or [ ])
++      ++ lib.optional ((super.ghc.baseFlavour or null) == "quick") "--disable-optimization";
+   }) super.alex;
  
-+  # Base Hadrian flavour to use.
-+  # TODO(@sternenseemann): does using the static flavour make sense?
-+  baseFlavour ?
-+    if
-+      useLLVM
-+      && stdenv.targetPlatform.isLoongArch64
-+      && stdenv.targetPlatform.isLinux
-+      && lib.versionAtLeast version "9.12"
-+    then
-+      "quick"
-+    else
-+      "release",
++  doctemplates = overrideCabal (drv: {
++    configureFlags =
++      (drv.configureFlags or [ ])
++      ++ lib.optional ((super.ghc.baseFlavour or null) == "quick") "--disable-optimization";
++  }) super.doctemplates;
 +
-   # Exceeds Hydra output limit (at the time of writing ~3GB) when cross compiled to riscv64.
-   # A riscv64 cross-compiler fits into the limit comfortably.
--  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64,
-+  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64 && baseFlavour != "quick",
- 
-   # Whether to build dynamic libs for the standard library (on the target
-   # platform). Static libs are always built.
-@@ -103,8 +116,6 @@
-   # transformers as accepted by hadrian.
-   ghcFlavour ?
-     let
--      # TODO(@sternenseemann): does using the static flavour make sense?
--      baseFlavour = "release";
-       # Note: in case hadrian's flavour transformers cease being expressive
-       # enough for us, we'll need to resort to defining a "nixpkgs" flavour
-       # in hadrianUserSettings and using that instead.
-@@ -928,6 +939,7 @@ stdenv.mkDerivation (
-       inherit llvmPackages;
-       inherit enableShared;
-       inherit enableProfiledLibs;
-+      inherit baseFlavour;
-       inherit hasHaddock;
- 
-       # Expose hadrian used for bootstrapping, for debugging purposes
+   # 2025-01-27: allow aeson >= 2.2, 9.8 versions of text and bytestring
+   dhall-json = doJailbreak super.dhall-json;
+   # 2025-02-10: jailbreak due to aeson < 2.2, hnix < 0.17, transformers < 0.6, turtle < 1.6
