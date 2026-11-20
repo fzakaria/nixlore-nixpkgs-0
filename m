@@ -1,19 +1,27 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] brave, brave-origin: 1.99.57 -> 1.100.58
-Date: Fri, 20 Nov 2026 00:49:55 +0000
-Message-ID: <590610.r5985848461@nixpkgs.nixlore.dev>
-In-Reply-To: <590610@nixpkgs.nixlore.dev>
-References: <590610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codediff: init at 0.28.1
+Date: Fri, 20 Nov 2026 07:42:12 +0000
+Message-ID: <590580.c7033554034@nixpkgs.nixlore.dev>
+In-Reply-To: <590580@nixpkgs.nixlore.dev>
+References: <590580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590610#pullrequestreview-5985848461
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590580#issuecomment-7033554034
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM. Built both variants from this branch and tested on nixos-unstable.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
+Command: `nixpkgs-review pr 590580`
+Commit: `1daa6295bacb8ce79c2e35a241d489a62c1d638a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- codediff
