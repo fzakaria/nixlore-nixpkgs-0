@@ -1,37 +1,22 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibm-plex: 0-unstable-2026-07-30 -> 0-unstable-2026-11-18, update update script
-Date: Fri, 20 Nov 2026 10:08:03 +0000
-Message-ID: <590790.c7036804184@nixpkgs.nixlore.dev>
-In-Reply-To: <590790@nixpkgs.nixlore.dev>
-References: <590790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.99 -> 0.0.107
+Date: Fri, 20 Nov 2026 10:08:30 +0000
+Message-ID: <590785.r5990945774@nixpkgs.nixlore.dev>
+In-Reply-To: <590785@nixpkgs.nixlore.dev>
+References: <590785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590790#issuecomment-7036804184
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590785#pullrequestreview-5990945774
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cfdf0d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/cfdf0d5f6310cbedcb462c52cd0f7e9dc9e5b713))
-
-Command: `nixpkgs-review pr 590790`
-Commit: [`c4caeabc47162d3b897f18d597e7b780219a8629`](https://github.com/NixOS/nixpkgs/commit/c4caeabc47162d3b897f18d597e7b780219a8629) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4caeabc47162d3b897f18d597e7b780219a8629..pull/590790/head))
-Merge: [`bf2cf22ced4daac48f98e9514b783eae5eafa64b`](https://github.com/NixOS/nixpkgs/commit/bf2cf22ced4daac48f98e9514b783eae5eafa64b)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44716297296/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ibm-plex
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ibm-plex
+The PR's base branch is set to `master`, but 20 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto 366a331bb0e947921775e79dc27a6d55b1b1be3a 01974cac29ca5c9ebf926de079749ba54425cf35
+  git push --force-with-lease
+  ```
