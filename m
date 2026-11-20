@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.home-connect-async: 0.8.6 -> 0.8.8
-Date: Wed, 18 Nov 2026 09:25:45 +0000
-Message-ID: <581345.closed.1794993945@nixpkgs.nixlore.dev>
-In-Reply-To: <581345@nixpkgs.nixlore.dev>
-References: <581345@nixpkgs.nixlore.dev>
+Subject: Re: nixos/phpfpm: `php-fpm` silencing workers' log in stderr with php-fpm config `catch_workers_output = true`
+Date: Fri, 20 Nov 2026 04:11:58 +0000
+Message-ID: <581292.c7030169570@nixpkgs.nixlore.dev>
+In-Reply-To: <581292@nixpkgs.nixlore.dev>
+References: <581292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581292#issuecomment-7030169570
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Two related vulnerabilities that fixed in #590475:
+- CVE-2026-129291 GHSA-jm4m-qfqx-967m affects php-fpm config `catch_workers_output = yes`
+- CVE-2026-129496 GHSA-gr4f-wgx5-jpfv affects php config `error_log = /path/to/file`
