@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] git-sync: 0-unstable-2025-06-26 -> 0-unstable-2025-09-10, fix update script, add self to maintainers
-Date: Fri, 20 Nov 2026 22:57:48 +0000
-Message-ID: <591056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] git-sync: fix update script to use --version=branch
+Date: Fri, 20 Nov 2026 22:57:49 +0000
+Message-ID: <591056.patch.3e5dc25f97d4@nixpkgs.nixlore.dev>
+In-Reply-To: <591056@nixpkgs.nixlore.dev>
+References: <591056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591056/commits/3e5dc25f97d4e605e2d73192f887e7dcc3a11183
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591016.
+nix-update-script needs to be explicitly told that this is
+an unstable/rolling-release package via the --version=branch flag.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1c4a28f6e49de18a092b5df0dc925eb0b03a96af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591056
-base-commit: a2109524265a9eff3a25140dc607981080069f90
+ pkgs/by-name/gi/git-sync/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/git-sync/package.nix b/pkgs/by-name/gi/git-sync/package.nix
+index 5f0f274d88ea..fe869a188a09 100644
+--- a/pkgs/by-name/gi/git-sync/package.nix
++++ b/pkgs/by-name/gi/git-sync/package.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation {
+     '';
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+   };
+ 
+   meta = {
