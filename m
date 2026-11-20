@@ -1,15 +1,15 @@
-From: "temidaradev" <temidaradev@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.0.1
-Date: Fri, 20 Nov 2026 13:13:24 +0000
-Message-ID: <590474.c7040433645@nixpkgs.nixlore.dev>
-In-Reply-To: <590474@nixpkgs.nixlore.dev>
-References: <590474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.80 -> 1.0.0
+Date: Fri, 20 Nov 2026 15:29:44 +0000
+Message-ID: <590508.c7043451440@nixpkgs.nixlore.dev>
+In-Reply-To: <590508@nixpkgs.nixlore.dev>
+References: <590508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#issuecomment-7040433645
-X-GitHub-Login: temidaradev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590508#issuecomment-7043451440
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Review Changes are Assisted By: gpt-6.2-sol
+Yes. Please read the PR description.
