@@ -1,15 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Takishima" <Takishima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupatch: provide ed at runtime, enable tests on musl
-Date: Fri, 20 Nov 2026 22:21:26 +0000
-Message-ID: <591011.merged.1795213286@nixpkgs.nixlore.dev>
-In-Reply-To: <591011@nixpkgs.nixlore.dev>
-References: <591011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dohq-artifactory: 1.0.1 -> 1.0.2
+Date: Fri, 20 Nov 2026 22:21:52 +0000
+Message-ID: <591033.c7052034134@nixpkgs.nixlore.dev>
+In-Reply-To: <591033@nixpkgs.nixlore.dev>
+References: <591033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591011
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591033#issuecomment-7052034134
+X-GitHub-Login: Takishima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b1f88cb87a5e9ad86b422276970e090fd6bb3871.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591033`
+Commit: `3c5494862926e730b068edb5466b4c1ed3243bfd`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.dohq-artifactory
+- python314Packages.dohq-artifactory
