@@ -1,38 +1,32 @@
-From: "Shun Ueda" <git@shunueda.org>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] tree-sitter-grammars.tree-sitter-ocaml-interface: 0.24.2 -> 0.25.0, share source with ocaml
-Date: Fri, 20 Nov 2026 18:46:49 +0000
-Message-ID: <590959.patch.23564e6d232c@nixpkgs.nixlore.dev>
-In-Reply-To: <590959@nixpkgs.nixlore.dev>
-References: <590959@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] hwatch: enable structuredAttrs
+Date: Fri, 20 Nov 2026 18:46:50 +0000
+Message-ID: <590958.patch.d96f88e29c37@nixpkgs.nixlore.dev>
+In-Reply-To: <590958@nixpkgs.nixlore.dev>
+References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/23564e6d232c4cdbef0c9ec037207b4f2c0812d1
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/d96f88e29c37116e3bdd2382ff1b4fc21462793f
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/by-name/hw/hwatch/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 655dd3f26859..8539ec639ebf 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2029,14 +2029,8 @@ self: {
-     };
-   };
+diff --git a/pkgs/by-name/hw/hwatch/package.nix b/pkgs/by-name/hw/hwatch/package.nix
+index 6366b58731fc..da30656b6e1e 100644
+--- a/pkgs/by-name/hw/hwatch/package.nix
++++ b/pkgs/by-name/hw/hwatch/package.nix
+@@ -9,6 +9,8 @@
+ }:
  
--  ocaml-interface = {
-+  ocaml-interface = self.ocaml // {
-     language = "ocaml_interface";
--    version = "0.24.2";
--    url = "github:tree-sitter/tree-sitter-ocaml";
--    hash = "sha256-fRC7sd/INCESwYCiRsuOJkOnqWnNUpjwrNoEzlaOscA=";
--    meta = {
--      license = lib.licenses.mit;
--    };
-   };
+ rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
+   pname = "hwatch";
+   version = "0.4.2";
  
-   ocamllex = {
