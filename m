@@ -1,55 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uutils-coreutils: 0.12.0 -> 0.13.0
-Date: Fri, 20 Nov 2026 08:32:43 +0000
-Message-ID: <590768@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] angie-console-light: 1.8.2 -> 1.9.1
+Date: Fri, 20 Nov 2026 08:32:44 +0000
+Message-ID: <590767.patch.827c3936343f@nixpkgs.nixlore.dev>
+In-Reply-To: <590767@nixpkgs.nixlore.dev>
+References: <590767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590768
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590767/commits/827c3936343fd78a4eda488630389aa36bd39f77
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Diff: https://github.com/uutils/coreutils/compare/0.12.0...0.13.0
-Changelog: https://github.com/uutils/coreutils/releases/tag/0.13.0
-
-cc @siraben @matthiasbeyer
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590768
-base-commit: d969f33cd3c1bd4f4c5d74ae826132120fa508c6
+ pkgs/by-name/an/angie-console-light/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/an/angie-console-light/package.nix b/pkgs/by-name/an/angie-console-light/package.nix
+index 9f65a6e57ae4..d5fb8c618b08 100644
+--- a/pkgs/by-name/an/angie-console-light/package.nix
++++ b/pkgs/by-name/an/angie-console-light/package.nix
+@@ -6,12 +6,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.8.2";
++  version = "1.9.1";
+   pname = "angie-console-light";
+ 
+   src = fetchurl {
+     url = "https://download.angie.software/files/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-q27UPgWvOoEXa8Ih3sEFuoO7u5gvLtpoe7ZJYMmZtRc=";
++    hash = "sha256-HjY9s8NVqVQvWAVeI/OX4udrZz67PgctOy4BD9oVWLE=";
+   };
+ 
+   outputs = [
