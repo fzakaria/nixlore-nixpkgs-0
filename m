@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: 0.9.8 -> 0.10.0
-Date: Sun, 15 Nov 2026 20:18:39 +0000
-Message-ID: <583982.merged.1794773919@nixpkgs.nixlore.dev>
-In-Reply-To: <583982@nixpkgs.nixlore.dev>
-References: <583982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/zammad: various refactorings
+Date: Fri, 20 Nov 2026 16:25:30 +0000
+Message-ID: <583972.rc4644915528@nixpkgs.nixlore.dev>
+In-Reply-To: <583972.patch.25c2188438e2@nixpkgs.nixlore.dev>
+References: <583972@nixpkgs.nixlore.dev> <583972.patch.25c2188438e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583982
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583972#discussion_r4644915528
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76400bc686b0b6ad906f68ca385531a11f135704.
+> diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+
+This can presumably also be `ExecStart`?
