@@ -1,15 +1,26 @@
-From: "fvasquez" <fvasquez@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/greetd: start a session without shadow's login PAM service
-Date: Fri, 20 Nov 2026 23:52:02 +0000
-Message-ID: <587932.c7053558385@nixpkgs.nixlore.dev>
-In-Reply-To: <587932@nixpkgs.nixlore.dev>
-References: <587932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-gui: 1.98.5 -> 1.104.7
+Date: Fri, 20 Nov 2026 23:52:26 +0000
+Message-ID: <587925.c7053565167@nixpkgs.nixlore.dev>
+In-Reply-To: <587925@nixpkgs.nixlore.dev>
+References: <587925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587932#issuecomment-7053558385
-X-GitHub-Login: fvasquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587925#issuecomment-7053565167
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor could you please take a look and merge if appropriate? :)
+> > (works around a `bundleIdentifier` issue).
+> 
+> what issue is that?
+
+It's broken on `master` today.
+
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#tailscale-gui
+$ ./result/bin/tailscale
+Tailscale/BundleIdentifiers.swift:47: Fatal error: The current bundleIdentifier is unknown to the registry
+zsh: trace trap  ./result/bin/tailscale
+```
