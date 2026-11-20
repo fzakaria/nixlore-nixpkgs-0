@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlabform: 6.3.2 -> 6.3.3
-Date: Fri, 20 Nov 2026 21:10:45 +0000
-Message-ID: <590964.merged.1795209045@nixpkgs.nixlore.dev>
-In-Reply-To: <590964@nixpkgs.nixlore.dev>
-References: <590964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip-go: 0.2.9 -> 0.2.10
+Date: Fri, 20 Nov 2026 21:11:58 +0000
+Message-ID: <590971.merged.1795209118@nixpkgs.nixlore.dev>
+In-Reply-To: <590971@nixpkgs.nixlore.dev>
+References: <590971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590964
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a7691cf3339c543a118d5444420332aee806b9c.
+Merged into master as 1aad679432a9aeae101490392f3780d16da958bf.
