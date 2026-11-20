@@ -1,15 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_librepods_0.2.5_=E2=86=92_1.0.4?=
-Date: Fri, 20 Nov 2026 06:03:11 +0000
-Message-ID: <590683.closed.1795154591@nixpkgs.nixlore.dev>
-In-Reply-To: <590683@nixpkgs.nixlore.dev>
-References: <590683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugin-flannel: 1.9.1-flannel3 -> 1.10.0-flannel1
+Date: Fri, 20 Nov 2026 06:18:43 +0000
+Message-ID: <590666.r5988367194@nixpkgs.nixlore.dev>
+In-Reply-To: <590666@nixpkgs.nixlore.dev>
+References: <590666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590683
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590666#pullrequestreview-5988367194
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: antoineco <antoineco@users.noreply.github.com>
