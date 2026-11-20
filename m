@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlabform: 6.3.2 -> 6.3.3
-Date: Fri, 20 Nov 2026 20:58:39 +0000
-Message-ID: <590964.r5999299815@nixpkgs.nixlore.dev>
-In-Reply-To: <590964@nixpkgs.nixlore.dev>
-References: <590964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.13.2 -> 0.13.3
+Date: Fri, 20 Nov 2026 21:00:54 +0000
+Message-ID: <590975.merged.1795208454@nixpkgs.nixlore.dev>
+In-Reply-To: <590975@nixpkgs.nixlore.dev>
+References: <590975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590964#pullrequestreview-5999299815
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 6b6ff4c816c135b8de5f719711c2abeb537b745a.
