@@ -1,42 +1,45 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Shun Ueda" <git@shunueda.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/38] fairywren: enable structuredAttrs, strictDeps, and restrict to Linux
+Subject: [PATCH 06/10] tree-sitter-grammars.tree-sitter-wat: share source with wast
 Date: Fri, 20 Nov 2026 18:46:46 +0000
-Message-ID: <590958.patch.38100af43664@nixpkgs.nixlore.dev>
-In-Reply-To: <590958@nixpkgs.nixlore.dev>
-References: <590958@nixpkgs.nixlore.dev>
+Message-ID: <590959.patch.b73c36d74d20@nixpkgs.nixlore.dev>
+In-Reply-To: <590959@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/38100af43664c71a15782af6ffabfd940ec94902
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959/commits/b73c36d74d204427d255673554de1d0611166d20
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/fa/fairywren/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../tr/tree-sitter/grammars/grammar-sources.nix   | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fairywren/package.nix b/pkgs/by-name/fa/fairywren/package.nix
-index 84e033aed791..56ce6ada2a4b 100644
---- a/pkgs/by-name/fa/fairywren/package.nix
-+++ b/pkgs/by-name/fa/fairywren/package.nix
-@@ -21,6 +21,9 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
- 
-   stdenvNoCC.mkDerivation
-   {
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-     inherit pname;
-     version = "0-unstable-2026-11-01";
- 
-@@ -59,7 +62,7 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
-       description = "FairyWren Icon Set";
-       homepage = "https://gitlab.com/FreshDoctor/FairyWren-Icons";
-       maintainers = with lib.maintainers; [ iamanaws ];
--      platforms = lib.platforms.all;
-+      platforms = lib.platforms.linux;
-       license = lib.licenses.gpl3Plus;
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index cf33be35c342..5a4043b2ba5b 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -3463,21 +3463,8 @@ self: {
      };
-   }
+   };
+ 
+-  wat = {
+-    version = "0-unstable-2022-05-17";
+-    url = "github:wasm-lsp/tree-sitter-wasm";
+-    rev = "2ca28a9f9d709847bf7a3de0942a84e912f59088";
+-    hash = "sha256-a1l4RsGpRQfUxEjwewyKiV0G7J2DHZW6+y1HnjREYAs=";
++  wat = self.wast // {
+     location = "wat";
+-    meta = {
+-      license = with lib.licenses; [
+-        asl20
+-        llvm-exception
+-      ];
+-      maintainers = with lib.maintainers; [
+-        aciceri
+-      ];
+-    };
+   };
+ 
+   werk = {
