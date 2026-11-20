@@ -1,51 +1,35 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftPackages.swift-collections: ensure there is enough room for install names on Darwin
-Date: Fri, 20 Nov 2026 18:56:32 +0000
-Message-ID: <590962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.swift-collections: ensure there is enough room for install names on Darwin
+Date: Fri, 20 Nov 2026 18:56:33 +0000
+Message-ID: <590962.patch.5b0748384e8e@nixpkgs.nixlore.dev>
+In-Reply-To: <590962@nixpkgs.nixlore.dev>
+References: <590962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590962/commits/5b0748384e8e2011c7c3fb508e01c3da0a27def8
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have caught this in https://github.com/NixOS/nixpkgs/pull/588334. Darwin needs to ensure there’s enough space to fix up the install names.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590962
-base-commit: edf1214a22f3a3515003947b149cbe3281b1f3d3
+ .../swift/by-name/sw/swift-collections/package.nix          | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
+index a7095f1aa9b7..9f13abf0adb4 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
+@@ -33,6 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # Avoid the following error when running `install_name_tool`:
++    #    changing install names or rpaths can't be redone for: <some exe> (for architecture arm64) because larger updated load commands do not fit
++    NIX_LDFLAGS = "-headerpad_max_install_names";
++  };
++
+   cmakeFlags = [
+     # Defaults to not building shared libs on Linux.
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
