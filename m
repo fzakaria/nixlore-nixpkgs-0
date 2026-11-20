@@ -1,80 +1,78 @@
 From: "yunfachi" <git@ynf.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nix-secrets-unwrapped: init at 0.6.2
-Date: Fri, 20 Nov 2026 23:12:59 +0000
-Message-ID: <591061.patch.6090a0966709@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nix-secrets: init at 0.6.2
+Date: Fri, 20 Nov 2026 23:13:00 +0000
+Message-ID: <591061.patch.8489a89e86fd@nixpkgs.nixlore.dev>
 In-Reply-To: <591061@nixpkgs.nixlore.dev>
 References: <591061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591061/commits/6090a0966709baedafd3f4680acf56448f56e8a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591061/commits/8489a89e86fd6cf6909111fb16d4237d7421eaa8
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nix-secrets-unwrapped/package.nix      | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-secrets-unwrapped/package.nix
+ pkgs/by-name/ni/nix-secrets/package.nix | 53 +++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nix-secrets/package.nix
 
-diff --git a/pkgs/by-name/ni/nix-secrets-unwrapped/package.nix b/pkgs/by-name/ni/nix-secrets-unwrapped/package.nix
+diff --git a/pkgs/by-name/ni/nix-secrets/package.nix b/pkgs/by-name/ni/nix-secrets/package.nix
 new file mode 100644
-index 000000000000..61ea3c92e181
+index 000000000000..a1d3fcbd1125
 --- /dev/null
-+++ b/pkgs/by-name/ni/nix-secrets-unwrapped/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/ni/nix-secrets/package.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
++  makeBinaryWrapper,
++  symlinkJoin,
++  callPackage,
++  nix-secrets-unwrapped,
++  nixBuildCommand ? null,
++  # TODO: https://github.com/unnamed-systems/nix-secrets/issues/40
++  age,
++  extraPackages ? [ age ],
 +}:
-+rustPlatform.buildRustPackage (self: {
-+  pname = "nix-secrets-unwrapped";
-+  version = "0.6.2";
-+
++let
++  wrapperArgs =
++    lib.optionals (extraPackages != [ ]) [
++      "--prefix"
++      "PATH"
++      ":"
++      (lib.makeBinPath extraPackages)
++    ]
++    ++ lib.optionals (nixBuildCommand != null) [
++      "--set-default"
++      "NIX_SECRETS_NIX_BUILD_COMMAND"
++      nixBuildCommand
++    ];
++in
++symlinkJoin {
++  pname = "nix-secrets";
++  inherit (nix-secrets-unwrapped) version;
 +  __structuredAttrs = true;
++  strictDeps = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "unnamed-systems";
-+    repo = "nix-secrets";
-+    tag = "v${self.version}";
-+    hash = "sha256-xwQP4fLPmXt67fMc5BaSKgrfsaSbv8tR+Z7kTSn6OqY=";
-+  };
-+  cargoBuildFlags = [
-+    "-p"
-+    "nix-secrets-cli"
-+  ];
-+  cargoTestFlags = [
-+    "-p"
-+    "nix-secrets-cli"
-+  ];
++  paths = [ nix-secrets-unwrapped ];
 +
-+  cargoHash = "sha256-CUAdxsPoCOMDPkE9dIodSPVnKndY787P4f+BX7+XLZs=";
++  nativeBuildInputs = [ makeBinaryWrapper ];
 +
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    exe="$out/bin/${self.meta.mainProgram}"
-+
-+    installShellCompletion --cmd ${self.meta.mainProgram} \
-+      --bash <(COMPLETE=bash $exe) \
-+      --fish <(COMPLETE=fish $exe) \
-+      --zsh <(COMPLETE=zsh $exe)
++  postBuild = lib.optionalString (wrapperArgs != [ ]) ''
++    wrapProgram "$out/bin/${nix-secrets-unwrapped.meta.mainProgram}" ${lib.escapeShellArgs wrapperArgs}
 +  '';
 +
-+  passthru.updateScript = nix-update-script { };
++  passthru.unwrapped = nix-secrets-unwrapped;
 +
 +  meta = {
-+    description = "Postmodern secrets manager for NixOS";
-+    homepage = "https://github.com/unnamed-systems/nix-secrets";
-+    license = lib.licenses.eupl12;
-+    maintainers = [
-+      lib.maintainers.bananad3v
-+      lib.maintainers.yunfachi
-+    ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "nix-secrets";
++    # Manually inherit fields to keep `meta.position` pointing to this file.
++    inherit (nix-secrets-unwrapped.meta)
++      description
++      homepage
++      license
++      maintainers
++      mainProgram
++      platforms
++      ;
 +  };
-+})
++}
