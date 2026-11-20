@@ -1,45 +1,95 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arf: 0.7.1 -> 0.7.2
-Date: Fri, 20 Nov 2026 14:34:12 +0000
-Message-ID: <590883.patch.b6892d82ba0f@nixpkgs.nixlore.dev>
-In-Reply-To: <590883@nixpkgs.nixlore.dev>
-References: <590883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] python3Packages.mypy-boto3-*: updates
+Date: Fri, 20 Nov 2026 14:35:42 +0000
+Message-ID: <590871.c7042222232@nixpkgs.nixlore.dev>
+In-Reply-To: <590871@nixpkgs.nixlore.dev>
+References: <590871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590883/commits/b6892d82ba0feea1ace70ea52af365049678b6b3
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590871#issuecomment-7042222232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eitsupi/arf/releases/tag/v0.7.2
----
- pkgs/by-name/ar/arf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arf/package.nix b/pkgs/by-name/ar/arf/package.nix
-index 022140492e06..6ca92605ce97 100644
---- a/pkgs/by-name/ar/arf/package.nix
-+++ b/pkgs/by-name/ar/arf/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arf";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   __structuredAttrs = true;
- 
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "eitsupi";
-     repo = "arf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hjBkxz88scra3eO5kH3aCykcRqmrxz4+mQMpYrdrqA4=";
-+    hash = "sha256-zrS9CabsxCBRHGW/DscM8T+0yYRcIAQDSuDc+sbxiB0=";
-   };
- 
--  cargoHash = "sha256-nG3IJuR7OuVgQ4PaclNhWFWesVtwdUTK1rBJMIE0lf0=";
-+  cargoHash = "sha256-ZF1MbluiYu4X3q2HRCcqS40fJiJjU3nlP/EFjSVH41g=";
- 
-   # Some tests spawn `/usr/bin/env` to relaunch arf with modified environment,
-   # which does not exist inside the build sandbox.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590871`
+Commit: `cd0c0991079bc76f06414c41156f21dd48da1d86`
+
+---
+### `x86_64-linux`
+
+  ✅ 69 packages built:
+
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-cleanrooms
+- python313Packages.mypy-boto3-iam
+- python313Packages.mypy-boto3-inspector2
+- python313Packages.mypy-boto3-kafka
+- python313Packages.mypy-boto3-lakeformation
+- python313Packages.mypy-boto3-lambda
+- python313Packages.mypy-boto3-marketplace-catalog
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-neptune
+- python313Packages.mypy-boto3-polly
+- python313Packages.mypy-boto3-rds
+- python313Packages.mypy-boto3-rolesanywhere
+- python313Packages.mypy-boto3-route53
+- python313Packages.mypy-boto3-route53resolver
+- python313Packages.mypy-boto3-s3
+- python313Packages.mypy-boto3-sesv2
+- python313Packages.mypy-boto3-sts
+- python313Packages.mypy-boto3-support
+- python313Packages.mypy-boto3-wafv2
+- python313Packages.mypy-boto3-cloudformation
+- python314Packages.boto3-stubs
+- python313Packages.mypy-boto3-health
+- python313Packages.mypy-boto3-appstream
+- aws-sam-cli
+- python314Packages.mypy-boto3-appstream
+- python313Packages.mypy-boto3-acm
+- python313Packages.mypy-boto3-cognito-idp
+- python313Packages.mypy-boto3-cloudfront
+- python314Packages.mypy-boto3-cloudformation
+- python313Packages.dependency-injector
+- python314Packages.mypy-boto3-cognito-idp
+- python313Packages.mypy-boto3-connectcases
+- python314Packages.dependency-injector
+- python314Packages.mypy-boto3-acm
+- python314Packages.mypy-boto3-health
+- python314Packages.mypy-boto3-iam
+- python314Packages.mypy-boto3-inspector2
+- python314Packages.mypy-boto3-kafka
+- python314Packages.mypy-boto3-lakeformation
+- python314Packages.mypy-boto3-lambda
+- python314Packages.mypy-boto3-marketplace-catalog
+- python314Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-neptune
+- python314Packages.mypy-boto3-polly
+- python314Packages.mypy-boto3-rds
+- python314Packages.mypy-boto3-rolesanywhere
+- python314Packages.mypy-boto3-route53
+- python314Packages.mypy-boto3-route53resolver
+- python314Packages.mypy-boto3-s3
+- python314Packages.mypy-boto3-sesv2
+- python314Packages.mypy-boto3-sts
+- python314Packages.mypy-boto3-support
+- python314Packages.mypy-boto3-wafv2
+- python314Packages.mypy-boto3-cloudfront
+- python313Packages.mypy-boto3-braket
+- python314Packages.mypy-boto3-ce
+- python314Packages.mypy-boto3-braket
+- python314Packages.mypy-boto3-cleanrooms
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-elbv2
+- python314Packages.mypy-boto3-connectcases
+- python313Packages.mypy-boto3-ce
+- python314Packages.mypy-boto3-connect
+- python314Packages.mypy-boto3-elbv2
+- python313Packages.codecarbon
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.pytorch-bench
