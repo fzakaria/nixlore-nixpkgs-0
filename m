@@ -1,62 +1,32 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Mike cm" <mikecmcleod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aerosandbox: fix PyPI wheel fetch
-Date: Fri, 20 Nov 2026 12:58:37 +0000
-Message-ID: <590847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aerosandbox: fix PyPI wheel fetch
+Date: Fri, 20 Nov 2026 12:58:38 +0000
+Message-ID: <590847.patch.f46a1c73ba4b@nixpkgs.nixlore.dev>
+In-Reply-To: <590847@nixpkgs.nixlore.dev>
+References: <590847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590847/commits/f46a1c73ba4b37be1a6b0873a894e012ebdb42cf
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-The AeroSandbox 4.2.10 wheel is published with a lowercase filename:
-
-`aerosandbox-4.2.10-py3-none-any.whl`
-
-The package expression used `pname = "AeroSandbox"` with `fetchPypi`, resulting in a legacy URL that returns 404. Changing the fetcher's project name to lowercase fixes the URL.
-
-Also updated the hash to match the published wheel.
-
-Verified:
-- The previous URL returns HTTP 404.
-- The lowercase URL redirects to the published wheel.
-- The wheel hash matches the updated Nix hash.
-- Local build succeeds with `nix build -L .#python3Packages.aerosandbox`.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590847
-base-commit: fffeeef92db9efbe06d0b25928fbaf2b706e0913
+ pkgs/development/python-modules/aerosandbox/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/aerosandbox/default.nix b/pkgs/development/python-modules/aerosandbox/default.nix
+index d01f6fcbf888..652d866777f4 100644
+--- a/pkgs/development/python-modules/aerosandbox/default.nix
++++ b/pkgs/development/python-modules/aerosandbox/default.nix
+@@ -22,7 +22,8 @@ buildPythonPackage (finalAttrs: {
+   format = "wheel";
+ 
+   src = fetchPypi {
+-    inherit (finalAttrs) pname version;
++    pname = "aerosandbox";
++    inherit (finalAttrs) version;
+     format = "wheel";
+ 
+     python = "py3";
