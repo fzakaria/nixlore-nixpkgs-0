@@ -1,76 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1794124830-gd53e62 -> 0.0.1795176040-g0dd132
-Date: Fri, 20 Nov 2026 20:39:01 +0000
-Message-ID: <590902.c7050078329@nixpkgs.nixlore.dev>
-In-Reply-To: <590902@nixpkgs.nixlore.dev>
-References: <590902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.13.0 -> 3.0.1
+Date: Fri, 20 Nov 2026 20:40:58 +0000
+Message-ID: <590890.c7050116993@nixpkgs.nixlore.dev>
+In-Reply-To: <590890@nixpkgs.nixlore.dev>
+References: <590890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590902#issuecomment-7050078329
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590890#issuecomment-7050116993
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2354ed1`](https://github.com/Defelo/nixpkgs-review-gha/commit/2354ed12d51ef9093a24090c8dc4952740412734))
 
-Command: `nixpkgs-review pr 590902`
-Commit: [`d9e141e2eacd852d4dfacb8ae0608a40b8526be9`](https://github.com/NixOS/nixpkgs/commit/d9e141e2eacd852d4dfacb8ae0608a40b8526be9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9e141e2eacd852d4dfacb8ae0608a40b8526be9..pull/590902/head))
-Merge: [`6f8fea3ce17d6c130545539b8901e12625aef2e8`](https://github.com/NixOS/nixpkgs/commit/6f8fea3ce17d6c130545539b8901e12625aef2e8)
+Command: `nixpkgs-review pr 590890`
+Commit: [`676c046a0c387dcd5fc2a396144a7906b5c119ee`](https://github.com/NixOS/nixpkgs/commit/676c046a0c387dcd5fc2a396144a7906b5c119ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/676c046a0c387dcd5fc2a396144a7906b5c119ee..pull/590890/head))
+Merge: [`8a893214c352b1421d860ede78f2590bb26d66c6`](https://github.com/NixOS/nixpkgs/commit/8a893214c352b1421d860ede78f2590bb26d66c6)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44811761139/attempts/1
+Triggered by @staticdev (1446633)
+Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/44811803522/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2vjj8wc65wi6056bp59ycjjff90pf33j-amp-cli-0.0.1795176040-g0dd132
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/4398mfpmhhsg75gbbsxqg5vig26j7mfn-amp-cli-0.0.1795176040-g0dd132
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/9lzi361srv6xckvi3sw9bf0irx8rbcaq-amp-cli-0.0.1795176040-g0dd132
-```
 ---
 ### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
 
-  :white_check_mark: 1 package built:
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
 
-- amp-cli
+- aurral
+- nixpkgs-manual
 
 ---
 ### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
 
-  :white_check_mark: 1 package built:
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
 
-- amp-cli
+- aurral
+- nixpkgs-manual
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- amp-cli
+- nixpkgs-manual
