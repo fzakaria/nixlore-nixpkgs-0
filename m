@@ -1,17 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
-Date: Fri, 20 Nov 2026 02:32:47 +0000
-Message-ID: <573155.c7028513004@nixpkgs.nixlore.dev>
-In-Reply-To: <573155@nixpkgs.nixlore.dev>
-References: <573155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovsx: init at 1.4.0
+Date: Fri, 20 Nov 2026 16:15:51 +0000
+Message-ID: <573130.rc4644806741@nixpkgs.nixlore.dev>
+In-Reply-To: <573130.patch.611d0dd7e18f@nixpkgs.nixlore.dev>
+References: <573130@nixpkgs.nixlore.dev> <573130.patch.611d0dd7e18f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#issuecomment-7028513004
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573130#discussion_r4644806741
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DerGuteMoritz could you change the target branch to staging?  The plan is to target staging for egg updates in the future as discussed here: https://github.com/NixOS/nixpkgs/pull/587760#issuecomment-6910339552.
+> diff --git a/pkgs/by-name/ov/ovsx/package.nix b/pkgs/by-name/ov/ovsx/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib/ovsx
+> +    cp -r bin $out/lib/ovsx
+> +    cp -r lib $out/lib/ovsx
+> +    cp -r package.json $out/lib/ovsx
+> +    cp -r node_modules $out/lib/ovsx
 
-We should keep it based on an old version of master (that's already been merged to staging), as it is now, so you don't need to rebase or push anything.
+Should and can we prune dev dependencies?
