@@ -1,12 +1,12 @@
 From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anomaly-hex: 3.3.0 -> 3.4.0, add aarch64-darwin support
-Date: Fri, 20 Nov 2026 07:57:06 +0000
-Message-ID: <590251.r5989275419@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 07:57:31 +0000
+Message-ID: <590251.r5989279382@nixpkgs.nixlore.dev>
 In-Reply-To: <590251@nixpkgs.nixlore.dev>
 References: <590251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590251#pullrequestreview-5989275419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590251#pullrequestreview-5989279382
 X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
