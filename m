@@ -1,19 +1,27 @@
 From: "robertoschiavone" <robertoschiavone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsx: 1.4.5 -> 1.5.0
-Date: Fri, 20 Nov 2026 14:23:00 +0000
-Message-ID: <590845.r5994149614@nixpkgs.nixlore.dev>
-In-Reply-To: <590845@nixpkgs.nixlore.dev>
-References: <590845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashgbx: 5.1 -> 5.2.1
+Date: Fri, 20 Nov 2026 14:23:03 +0000
+Message-ID: <590859.c7041936252@nixpkgs.nixlore.dev>
+In-Reply-To: <590859@nixpkgs.nixlore.dev>
+References: <590859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590845#pullrequestreview-5994149614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590859#issuecomment-7041936252
 X-GitHub-Login: robertoschiavone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: robertoschiavone <robertoschiavone@users.noreply.github.com>
+Command: `nixpkgs-review pr 590859`
+Commit: `9870f8c9d3533b3a178b644253f4b893880497cc`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- flashgbx
