@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: fix ROCm MPI install checks without a GPU
-Date: Fri, 20 Nov 2026 05:04:50 +0000
-Message-ID: <572343.merged.1795151090@nixpkgs.nixlore.dev>
-In-Reply-To: <572343@nixpkgs.nixlore.dev>
-References: <572343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {phosh, phoc, phosh-mobile-settings}: 0.54.0 -> 0.59.0
+Date: Fri, 20 Nov 2026 10:59:28 +0000
+Message-ID: <572284.c7037814999@nixpkgs.nixlore.dev>
+In-Reply-To: <572284@nixpkgs.nixlore.dev>
+References: <572284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572343
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572284#issuecomment-7037814999
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9136487147f0b160f370b0148f4a804f69e184ea.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8019
