@@ -1,57 +1,61 @@
-From: "winston" <hey@winston.sh>
+From: "kerwmy" <kerwmy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {,python3Packages.}wasmtime: 50.0.1 -> 51.0.0
-Date: Fri, 20 Nov 2026 17:21:07 +0000
-Message-ID: <590928.patch.97ba7df13065@nixpkgs.nixlore.dev>
-In-Reply-To: <590928@nixpkgs.nixlore.dev>
-References: <590928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_marktext_0.17.0_=E2=86=92_0.23.0?=
+Date: Fri, 20 Nov 2026 17:21:23 +0000
+Message-ID: <590929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590928/commits/97ba7df13065f02f6f310074015432db0507f32e
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590929
+X-GitHub-Login: kerwmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- pkgs/by-name/wa/wasmtime/python.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 41d70d6a2ffa..06461fe74b89 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -29,9 +29,9 @@ let
-       cargoHash = "sha256-wLU/Y2rrOGW3pucBlhgShc1/pkN1Pm9L1u7x2alFUNE=";
-     };
-     main = {
--      version = "50.0.1";
--      hash = "sha256-M9WcDyxyBYxDyzDKe2KgdPraCIQHDp1DIPH1m5emRHE=";
--      cargoHash = "sha256-MIXFZtLQHDHX9e/mJMpSbzj8GlqLpTn4jYdNyw9B/uo=";
-+      version = "51.0.0";
-+      hash = "sha256-hROwfTF1d8GqrTBiyzC6CZjGf4T2GlEAV8r7LJgXzlg=";
-+      cargoHash = "sha256-58vWC7dGupYs+RUBD6dYxIIuki1CHkNm4t65lu2EC18=";
-     };
-   };
-   source = sources.${variant};
-diff --git a/pkgs/by-name/wa/wasmtime/python.nix b/pkgs/by-name/wa/wasmtime/python.nix
-index 4777164d4abd..3347f7ba927f 100644
---- a/pkgs/by-name/wa/wasmtime/python.nix
-+++ b/pkgs/by-name/wa/wasmtime/python.nix
-@@ -18,14 +18,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "wasmtime";
--  version = "50.0.1";
-+  version = "51.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasmtime-py";
-     tag = finalAttrs.version;
--    hash = "sha256-23o2AcWZdchz88LUQaBudZifh1GH1eO6eMW0MHPEtbg=";
-+    hash = "sha256-jNGG7pab6JFZ/elyhDD19Vw5hX90JQzRrEkfmwsbTyI=";
-   };
- 
-   postPatch = ''
+- Stable (26.05)
+
+### Package name
+
+marktext
+
+### Upstream version
+
+0.23.0
+
+### Nixpkgs version
+
+0.19.1
+
+### Changelog
+
+https://github.com/marktext/marktext/releases/tag/v0.23.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@nh2 @eduarrrd @Bot-wxt1221 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/590929
