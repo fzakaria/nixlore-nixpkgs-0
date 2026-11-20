@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhomfly: 1.04 -> 1.05
-Date: Fri, 20 Nov 2026 23:38:27 +0000
-Message-ID: <590747.c7053329353@nixpkgs.nixlore.dev>
-In-Reply-To: <590747@nixpkgs.nixlore.dev>
-References: <590747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xgrammar: 0.2.8 -> 0.2.9
+Date: Fri, 20 Nov 2026 23:47:40 +0000
+Message-ID: <590729.c7053487051@nixpkgs.nixlore.dev>
+In-Reply-To: <590729@nixpkgs.nixlore.dev>
+References: <590729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590747#issuecomment-7053329353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590729#issuecomment-7053487051
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590747`
-Commit: [`5598bca0f1d51d27f9263eb13dd74b24d5042780`](https://github.com/NixOS/nixpkgs/commit/5598bca0f1d51d27f9263eb13dd74b24d5042780) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5598bca0f1d51d27f9263eb13dd74b24d5042780..pull/590747/head))
-Merge: [`cf79b8882e11f04051d05fb64a227ccd1ef0b94c`](https://github.com/NixOS/nixpkgs/commit/cf79b8882e11f04051d05fb64a227ccd1ef0b94c)
+Command: `nixpkgs-review pr 590729`
+Commit: [`d17dc373e68df15a008d63662ce95bab997534fc`](https://github.com/NixOS/nixpkgs/commit/d17dc373e68df15a008d63662ce95bab997534fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d17dc373e68df15a008d63662ce95bab997534fc..pull/590729/head))
+Merge: [`c56f87fda96c7465052d3d2e22e38bbca860ae8e`](https://github.com/NixOS/nixpkgs/commit/c56f87fda96c7465052d3d2e22e38bbca860ae8e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44817301508/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44818916594/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9xpglyqhz6xqjnpcgbh1lbcfbw9y5nhh-sage-10.9 \
-  /nix/store/a21nfzdgknbbm37qk2y9y36s3lszrg5l-libhomfly-1.05 \
-  /nix/store/wwdycb8yld1i6plnf05wgh45iq6w6msl-sage-10.9
+  /nix/store/svjmny85cdazycmvrc3bkdmxmiig5krh-python3.13-vllm-0.34.0 \
+  /nix/store/krbnmg7w82yk2l8z2529djqcb9c2f5hg-python3.13-kserve-0.21.0 \
+  /nix/store/advk9i7y6a4vbq9hmd61kkda5fd7zd0p-python3.13-vllm-0.34.0 \
+  /nix/store/ds11aq8fciwb5cqcx3ssmd1wqqv47y8g-python3.13-xgrammar-0.2.9-dist \
+  /nix/store/ljz75srrsh8j3p1gkbff65qaxxz90237-python3.13-vllm-0.34.0-dist \
+  /nix/store/96maqchla2gkk9sl5w3a98hq86qy5cfc-python3.14-xgrammar-0.2.9 \
+  /nix/store/f6xxgg1lnan0rfm5j43dmkj1d6rw10a9-python3.14-xgrammar-0.2.9-dist \
+  /nix/store/0j4g05lqd4hlda85gs6wb1sb8gi6d18x-python3.13-vllm-0.34.0-dist \
+  /nix/store/i2dca0sr8bz1z7b733ip2kdc7ykf9zzw-python3.13-kserve-0.21.0-dist \
+  /nix/store/c3fz26z1h8rr9mwcjr5z2j0rdbzxibzw-python3.13-xgrammar-0.2.9
 ```
 - `aarch64-linux`
 ```shell
@@ -44,7 +51,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vbln39913w71k5p0sgfix4yaa4n8smsp-libhomfly-1.05
+  /nix/store/d5q95w39mv2z4lyas484kz5r3pzgsfga-python3.14-xgrammar-0.2.9-dist \
+  /nix/store/0fmmscxjp8afv4rz1cvmf2ly2kh1h154-python3.14-xgrammar-0.2.9 \
+  /nix/store/f27dx45h3wpj8irjy2mxdbpacz34nlf5-python3.13-xgrammar-0.2.9 \
+  /nix/store/ldl1nlm6hwvd6phqc88l7p3m5cd27i29-python3.13-xgrammar-0.2.9-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,37 +64,38 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/sivbhb29h9iw2zlrqgrl2a6iaynj86sr-libhomfly-1.05
+  /nix/store/s173j6k136pqhbljn2zvvsaf66gnnj0w-python3.14-xgrammar-0.2.9 \
+  /nix/store/1ir2bdw4r0g5f6m4niwc6wa7m0pyskj7-python3.13-xgrammar-0.2.9-dist \
+  /nix/store/0bndw4hyyisggvgfb9h11v193hcx5g98-python3.14-xgrammar-0.2.9-dist \
+  /nix/store/kccxgyq8ka1ibc1vj9qrslbz5qplay26-python3.13-xgrammar-0.2.9
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :x: 1 package failed to build:
 
-- libhomfly
-- sage
-- sageWithDoc
+- python313Packages.torchrl
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.vllm
+- python313Packages.xgrammar
+- python313Packages.kserve
+- vllm
+- python314Packages.xgrammar
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- sage
-- sageWithDoc
-
-  :white_check_mark: 1 package built:
-
-- libhomfly
+- python313Packages.xgrammar
+- python314Packages.xgrammar
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- sage
-- sageWithDoc
-
-  :white_check_mark: 1 package built:
-
-- libhomfly
+- python313Packages.xgrammar
+- python314Packages.xgrammar
