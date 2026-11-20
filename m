@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphhopper: refresh dependencies for Maven 3.10.1
-Date: Fri, 20 Nov 2026 17:21:21 +0000
-Message-ID: <590061.merged.1795195281@nixpkgs.nixlore.dev>
-In-Reply-To: <590061@nixpkgs.nixlore.dev>
-References: <590061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: ignore pnpm-lock.yaml in all directories
+Date: Fri, 20 Nov 2026 19:35:38 +0000
+Message-ID: <590057.rc4646832809@nixpkgs.nixlore.dev>
+In-Reply-To: <590057.rc4628875080@nixpkgs.nixlore.dev>
+References: <590057@nixpkgs.nixlore.dev> <590057.rc4628875080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590061
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590057#discussion_r4646832809
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ecbe6511af5b023b66685d1d80e22a37f6ae3d2.
+> diff --git a/ci/treefmt.nix b/ci/treefmt.nix
+> @@ -16,7 +16,7 @@
+>        "*.patch"
+>        "*.diff"
+>        "package-lock.json"
+> -      "pnpm-lock.yaml"
+> +      "*/pnpm-lock.yaml"
+
+It seems like it works just with a single `*` already. You can use my PR to test this: https://github.com/NixOS/nixpkgs/pull/569968
