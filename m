@@ -1,90 +1,48 @@
-From: "Dzung Nguyen" <dzung@ambierhq.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skigard: init at 0.1.1
-Date: Fri, 20 Nov 2026 09:53:17 +0000
-Message-ID: <590787.patch.efce45c1b464@nixpkgs.nixlore.dev>
-In-Reply-To: <590787@nixpkgs.nixlore.dev>
-References: <590787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otp-migration-tool: init at 0.1.0
+Date: Fri, 20 Nov 2026 09:54:31 +0000
+Message-ID: <590784.c7036527757@nixpkgs.nixlore.dev>
+In-Reply-To: <590784@nixpkgs.nixlore.dev>
+References: <590784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590787/commits/efce45c1b464672e962b8625a693abd7a36acb6a
-X-GitHub-Login: pexea12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590784#issuecomment-7036527757
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (Anthropic claude-sonnet-5-5)
----
- pkgs/by-name/sk/skigard/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/sk/skigard/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sk/skigard/package.nix b/pkgs/by-name/sk/skigard/package.nix
-new file mode 100644
-index 000000000000..91a76c7c900e
---- /dev/null
-+++ b/pkgs/by-name/sk/skigard/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  stdenv,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "skigard";
-+  version = "0.1.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ambierhq";
-+    repo = "skigard";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-pfan8utVwoFkuC7JWzyALHbJmfdZaOEV1spixMrEiYk=";
-+  };
-+
-+  # go.mod asks for go 1.27.4, nixpkgs has 1.27.3 (GOTOOLCHAIN=local). skigard builds with 1.27.3; drop this when nixpkgs' Go catches up.
-+  postPatch = ''
-+    substituteInPlace go.mod --replace-fail "go 1.27.4" "go 1.27.3"
-+  '';
-+
-+  vendorHash = "sha256-pbA/AlBz3cQYRTMnQ/qBPcinYOKokrBLNhkbRTq54gE=";
-+
-+  subPackages = [ "cmd/skigard" ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/ambierhq/skigard/internal/cli.Version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd skigard \
-+      --bash <($out/bin/skigard completion bash) \
-+      --zsh <($out/bin/skigard completion zsh) \
-+      --fish <($out/bin/skigard completion fish)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Lockfile and review gate for agent skills";
-+    homepage = "https://github.com/ambierhq/skigard";
-+    changelog = "https://github.com/ambierhq/skigard/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "skigard";
-+    maintainers = with lib.maintainers; [ pexea12 ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590784`
+Commit: [`14b9d0d27fed4573816011cd498a06d516defed4`](https://github.com/NixOS/nixpkgs/commit/14b9d0d27fed4573816011cd498a06d516defed4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14b9d0d27fed4573816011cd498a06d516defed4..pull/590784/head))
+Merge: [`b0844a53af4eaf1fa27de3a707c8bbfef0af5368`](https://github.com/NixOS/nixpkgs/commit/b0844a53af4eaf1fa27de3a707c8bbfef0af5368)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/44713729683/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otp-migration-tool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otp-migration-tool
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- otp-migration-tool
