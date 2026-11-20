@@ -1,42 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.shiny: 1.7.0 -> 1.9.0
-Date: Fri, 20 Nov 2026 13:37:57 +0000
-Message-ID: <590863.patch.8d759baf2934@nixpkgs.nixlore.dev>
-In-Reply-To: <590863@nixpkgs.nixlore.dev>
-References: <590863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pango: enable strictDeps, enable structuredAttrs, modernize
+Date: Fri, 20 Nov 2026 13:41:09 +0000
+Message-ID: <590864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590863/commits/8d759baf2934b94cec8fe081840d115adbed952d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590864
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/posit-dev/py-shiny/compare/v1.7.0...v1.9.0
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-Changelog: https://github.com/posit-dev/py-shiny/blob/v1.9.0/CHANGELOG.md
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/shiny/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
-index 7fbb4164db45..e31c1b588c2b 100644
---- a/pkgs/development/python-modules/shiny/default.nix
-+++ b/pkgs/development/python-modules/shiny/default.nix
-@@ -49,14 +49,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "shiny";
--  version = "1.7.0";
-+  version = "1.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "posit-dev";
-     repo = "py-shiny";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4DnWfJS3vb2AASXyhLBcYhBh4LjLihTEIylm2ChWNtk=";
-+    hash = "sha256-KhjMAfpvkEmgOEiW8fL+zPLKC5LXYtZ0bA7eK89dFlc=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/590864
+base-commit: 9333dbeb4a926e09831b23f40a38b4ad4f4fc1e0
