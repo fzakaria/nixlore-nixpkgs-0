@@ -1,15 +1,15 @@
 From: "fvasquez" <fvasquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/pam-file-contents: drop yescrypt from expected chfn rules
-Date: Fri, 20 Nov 2026 22:17:10 +0000
-Message-ID: <587918.reopened.1795213030@nixpkgs.nixlore.dev>
-In-Reply-To: <587918@nixpkgs.nixlore.dev>
-References: <587918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/greetd: start a session without shadow's login PAM service
+Date: Fri, 20 Nov 2026 22:27:17 +0000
+Message-ID: <587932.closed.1795213637@nixpkgs.nixlore.dev>
+In-Reply-To: <587932@nixpkgs.nixlore.dev>
+References: <587932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587932
 X-GitHub-Login: fvasquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
