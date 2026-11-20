@@ -1,23 +1,21 @@
-From: "BoilingSoup" <BoilingSoup@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbml-ui: init at 0.2.1
-Date: Wed, 18 Nov 2026 18:29:57 +0000
-Message-ID: <588271.c6987791474@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 00:38:51 +0000
+Message-ID: <588271.c7026574755@nixpkgs.nixlore.dev>
 In-Reply-To: <588271@nixpkgs.nixlore.dev>
 References: <588271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271#issuecomment-6987791474
-X-GitHub-Login: BoilingSoup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271#issuecomment-7026574755
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi I am the owner of [DBML-UI](https://github.com/BoilingSoup/DBML-UI)
+@siraben @RaitoBezarius 
 
-I don't really have a horse in this race, but regarding:
-> a repo created 6 days ago doesn't have anything matured or stabilized
+It is exactly these kinds of responses that turn away new contributors and maintainers.
 
-I'd retort that the large majority of the logic is very mature and battle tested as it is https://github.com/holistics/dbml engine directly embedded (not ported) into my app.
-What I created is mostly a convenient view + basic editing layer that runs locally without a cloud account.
+@Redhawk18 has added themselves as a maintainer, does that not contradict the claim in increases the maintenance burden?
 
-So while my repo is relatively new, the surface I would consider not mature is very small.
+I see nothing wrong with the derivation itself, otherwise.
