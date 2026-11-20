@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Kyubai" <Kyubai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sillytavern: 1.19.0 -> 1.19.1
-Date: Fri, 20 Nov 2026 14:56:33 +0000
-Message-ID: <590745.merged.1795186593@nixpkgs.nixlore.dev>
-In-Reply-To: <590745@nixpkgs.nixlore.dev>
-References: <590745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dfir-ntfs: 1.1.19 -> 1.1.20
+Date: Fri, 20 Nov 2026 15:43:05 +0000
+Message-ID: <590689.c7043764197@nixpkgs.nixlore.dev>
+In-Reply-To: <590689@nixpkgs.nixlore.dev>
+References: <590689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590745
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590689#issuecomment-7043764197
+X-GitHub-Login: Kyubai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9bef7423411d035b4ddca04ac2189b80da5dd3f.
+@NixOS/nixpkgs-merge-bot merge
