@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/38] antu-icons: enable structuredAttrs and strictDeps
-Date: Fri, 20 Nov 2026 18:46:36 +0000
-Message-ID: <590958.patch.6bc15e640340@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/38] aseprite: enable structuredAttrs and strictDeps
+Date: Fri, 20 Nov 2026 18:46:37 +0000
+Message-ID: <590958.patch.6b6da6e972b7@nixpkgs.nixlore.dev>
 In-Reply-To: <590958@nixpkgs.nixlore.dev>
 References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/6bc15e6403402b6722f99be701c626d097ddd123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958/commits/6b6da6e972b7377d36f5d7f9762ebc18fd39e4b2
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/an/antu-icons/package.nix | 3 +++
+ pkgs/by-name/as/aseprite/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/an/antu-icons/package.nix b/pkgs/by-name/an/antu-icons/package.nix
-index 19b8322b5128..9309fb50ed03 100644
---- a/pkgs/by-name/an/antu-icons/package.nix
-+++ b/pkgs/by-name/an/antu-icons/package.nix
-@@ -6,6 +6,9 @@
+diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
+index a04b5ccc69ad..45af216664a3 100644
+--- a/pkgs/by-name/as/aseprite/package.nix
++++ b/pkgs/by-name/as/aseprite/package.nix
+@@ -33,6 +33,9 @@
  }:
  
- stdenvNoCC.mkDerivation {
+ clangStdenv.mkDerivation (finalAttrs: {
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-   pname = "antu-icons";
-   version = "2.0"; # https://www.opendesktop.org/p/1188266/
+   pname = "aseprite";
+   version = "1.3.18.6";
  
