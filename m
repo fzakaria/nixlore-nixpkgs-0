@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptcpdump: 0.37.1 -> 0.37.2
-Date: Fri, 20 Nov 2026 23:57:06 +0000
-Message-ID: <591078.patch.b8a92fab9abf@nixpkgs.nixlore.dev>
-In-Reply-To: <591078@nixpkgs.nixlore.dev>
-References: <591078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.3.4191.44 -> 8.3.4191.47
+Date: Fri, 20 Nov 2026 23:57:16 +0000
+Message-ID: <591079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591078/commits/b8a92fab9abf074baa16e01310b476f4cbe8466d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pt/ptcpdump/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #591000.
 
-diff --git a/pkgs/by-name/pt/ptcpdump/package.nix b/pkgs/by-name/pt/ptcpdump/package.nix
-index 42c2b95fedfb..7420c97b88fa 100644
---- a/pkgs/by-name/pt/ptcpdump/package.nix
-+++ b/pkgs/by-name/pt/ptcpdump/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ptcpdump";
--  version = "0.37.1";
-+  version = "0.37.2";
- 
-   src = fetchFromGitHub {
-     owner = "mozillazg";
-     repo = "ptcpdump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oLO7dYMWKv7uDt4UbtQtdsK1fny0O7Zfnb5QsmTMAA4=";
-+    hash = "sha256-Q7uUEOfC4P/7KtHl2d8YI7GLZyCkI7ogTXuIj3i46WM=";
-   };
- 
-   vendorHash = null;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591079
+base-commit: 3f9fa84f0b8fb90f39422b1c11cd2fcf63dfb6a8
