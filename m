@@ -1,93 +1,75 @@
-From: "euxane" <euxane.trangirard@euxane.eu>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.sponsorblock: drop
-Date: Fri, 20 Nov 2026 19:39:35 +0000
-Message-ID: <590978.patch.3c7d9c961b16@nixpkgs.nixlore.dev>
-In-Reply-To: <590978@nixpkgs.nixlore.dev>
-References: <590978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tree-sitter-grammars: deduplicate shared grammar sources
+Date: Fri, 20 Nov 2026 19:40:31 +0000
+Message-ID: <590959.c7048922657@nixpkgs.nixlore.dev>
+In-Reply-To: <590959@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590978/commits/3c7d9c961b1600c8253eccf2feb3198199cde42b
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959#issuecomment-7048922657
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more activity in upstream's repo since 2023-01.
-sponsorblock-minimal is a maintained alternative in nixpkgs
-that covers its main use (segment skipping).
----
- pkgs/by-name/mp/mpv/scripts.nix              |  1 +
- pkgs/by-name/mp/mpv/scripts/sponsorblock.nix | 52 --------------------
- 2 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 pkgs/by-name/mp/mpv/scripts/sponsorblock.nix
+## :white_check_mark: `nixpkgs-review` result for [#590959](https://github.com/NixOS/nixpkgs/pull/590959)
 
-diff --git a/pkgs/by-name/mp/mpv/scripts.nix b/pkgs/by-name/mp/mpv/scripts.nix
-index 073b91ca60ec..13a5af8d78ac 100644
---- a/pkgs/by-name/mp/mpv/scripts.nix
-+++ b/pkgs/by-name/mp/mpv/scripts.nix
-@@ -111,6 +111,7 @@ let
-       seekTo
-       ; # added 2024-11-28
-     mpv-cheatsheet = throw "'mpv-cheatsheet' is no longer maintained, use 'mpv-cheatsheet-ng' instead"; # added 2026-02-13
-+    sponsorblock = throw "'sponsorblock' is no longer maintained, use 'sponsorblock-minimal' instead"; # added 2026-11-20
-     youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
-   };
- in
-diff --git a/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix b/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix
-deleted file mode 100644
-index b65646c079a5..000000000000
---- a/pkgs/by-name/mp/mpv/scripts/sponsorblock.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  buildLua,
--  fetchFromGitHub,
--  fetchpatch,
--  python3,
--  nix-update-script,
--}:
--
--# Usage: `pkgs.mpv.override { scripts = [ pkgs.mpvScripts.sponsorblock ]; }`
--buildLua {
--  pname = "mpv_sponsorblock";
--  version = "0-unstable-2023-01-30";
--
--  src = fetchFromGitHub {
--    owner = "po5";
--    repo = "mpv_sponsorblock";
--    rev = "7785c1477103f2fafabfd65fdcf28ef26e6d7f0d";
--    sha256 = "sha256-iUXaTWWFEdxhxClu2NYbQcThlvYty3A2dEYGooeAVAQ=";
--  };
--
--  patches = [
--    # Use XDG_DATA_HOME and XDG_CACHE_HOME if defined for UID and DB
--    # Necessary to avoid sponsorblock to write in the nix store at runtime.
--    # https://github.com/po5/mpv_sponsorblock/pull/17
--    (fetchpatch {
--      url = "https://github.com/po5/mpv_sponsorblock/pull/17/commits/e65b360a7d03a3430b4829e457a6670b2f617b09.patch";
--      sha256 = "00wv0pvbz0dz2ibka66zhl2jk0pil4pyv6ipjfz37i81q6szyhs5";
--    })
--    (fetchpatch {
--      url = "https://github.com/po5/mpv_sponsorblock/pull/17/commits/3832304d959205e99120a14c0560ed3c37104b08.patch";
--      sha256 = "149ffvn714n2m3mqs8mgrbs24bcr74kqfkx7wyql36ndhm88xd2z";
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace sponsorblock.lua \
--      --replace-fail "python3" "${lib.getExe python3}" \
--      --replace-fail 'mp.find_config_file("scripts")' "\"$out/share/mpv/scripts\""
--  '';
--
--  extraScriptsToCopy = [ "sponsorblock_shared" ];
--
--  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
--
--  meta = {
--    description = "Script for mpv to skip sponsored segments of YouTube videos";
--    homepage = "https://github.com/po5/mpv_sponsorblock";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ euxane ];
--  };
--}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590959`
+Commit: [`91077295d291d20a9e4e033f425ecf84a7d7d8f0`](https://github.com/NixOS/nixpkgs/commit/91077295d291d20a9e4e033f425ecf84a7d7d8f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91077295d291d20a9e4e033f425ecf84a7d7d8f0..pull/590959/head))
+Merge: [`eeeddc33829e11a370f4ea3618f5c4d9b1a9b7de`](https://github.com/NixOS/nixpkgs/commit/eeeddc33829e11a370f4ea3618f5c4d9b1a9b7de)
+
+Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/44796096512/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- evil-helix
+- helix
+- diffsitter
+- python314Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- tree-sitter-grammars.tree-sitter-ocaml-interface
+- tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- steelix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- evil-helix
+- helix
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- tree-sitter-grammars.tree-sitter-ocaml-interface
+- tree-sitter-grammars.tree-sitter-ssh-client-config
+- python314Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- steelix
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- diffsitter
+- evil-helix
+- helix
+- python313Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python314Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- steelix
+- tree-sitter-grammars.tree-sitter-ocaml-interface
+- tree-sitter-grammars.tree-sitter-ssh-client-config
