@@ -1,15 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 2.15.0 -> 2.16.0
-Date: Fri, 20 Nov 2026 12:07:31 +0000
-Message-ID: <590327.closed.1795176451@nixpkgs.nixlore.dev>
-In-Reply-To: <590327@nixpkgs.nixlore.dev>
-References: <590327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: 1.1.414 -> 1.1.415
+Date: Fri, 20 Nov 2026 12:25:43 +0000
+Message-ID: <590284.c7039496395@nixpkgs.nixlore.dev>
+In-Reply-To: <590284@nixpkgs.nixlore.dev>
+References: <590284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590327
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590284#issuecomment-7039496395
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
