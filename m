@@ -1,12 +1,12 @@
 From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codediff: init at 0.28.1
-Date: Fri, 20 Nov 2026 10:24:50 +0000
-Message-ID: <590580.rc4641290305@nixpkgs.nixlore.dev>
-In-Reply-To: <590580.rc4641155753@nixpkgs.nixlore.dev>
-References: <590580@nixpkgs.nixlore.dev> <590580.rc4641155753@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 10:26:01 +0000
+Message-ID: <590580.rc4641301433@nixpkgs.nixlore.dev>
+In-Reply-To: <590580.rc4641157735@nixpkgs.nixlore.dev>
+References: <590580@nixpkgs.nixlore.dev> <590580.rc4641157735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4641290305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4641301433
 X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/co/codediff/package.nix b/pkgs/by-name/co/codediff/package.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +  pkg-config,
-> +  rustPlatform,
-> +  useMoldLinker,
-> +  withMold ? clangStdenv.hostPlatform.isLinux,
 > +}:
 > +
 > +let
 > +  stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
+> +in
+> +rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
+> +  pname = "codediff";
+> +  version = "0.28.1";
 
-What make you think that? 
-
-When mold is enabled (`withMold = true`) it wrap `clangStdenv` with `useMoldLinker`
+By reading https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4641164877 it seems the be Yes
