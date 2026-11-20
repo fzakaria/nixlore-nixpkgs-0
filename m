@@ -1,34 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.pysigma-backend-loki: disabled failing tests
-Date: Fri, 20 Nov 2026 13:52:10 +0000
-Message-ID: <590869.patch.495f2455a806@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.pysigma-backend-elasticsearch: relax pysigma
+Date: Fri, 20 Nov 2026 13:52:11 +0000
+Message-ID: <590869.patch.68d841602a95@nixpkgs.nixlore.dev>
 In-Reply-To: <590869@nixpkgs.nixlore.dev>
 References: <590869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590869/commits/495f2455a806fda2f14e150f44bd03a02d26b7ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590869/commits/68d841602a95ab2342566cde9252e45c94ce82ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-backend-loki/default.nix          | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../pysigma-backend-elasticsearch/default.nix               | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-loki/default.nix b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-index 3b581156a713..dd4b8bfcff7d 100644
---- a/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-@@ -34,6 +34,11 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_backend_loki_field_modifiers.py"
+diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
+index 0bd54cafaffe..aae35172be9a 100644
+--- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
+@@ -22,6 +22,8 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-47jvbbgCtsJC8q7rZVLyZNL77/fcwyQzBup9HVUNY8g=";
+   };
+ 
++  pythonRelaxDeps = [ "pysigma" ];
++
+   build-system = [ poetry-core ];
+ 
+   dependencies = [ pysigma ];
+@@ -33,10 +35,10 @@ buildPythonPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
    ];
  
-+  disabledTests = [
-+    # Tests are out-dated
-+    "test_loki_temporal_correlation_nested"
-+  ];
-+
+-  # Starting with 2.0.0 all tests require network access
++  # All tests require network access
+   doCheck = false;
+ 
+-  #pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
++  pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
+ 
    meta = {
-     description = "Library to support the loki backend for pySigma";
-     homepage = "https://github.com/grafana/pySigma-backend-loki";
+     description = "Library to support Elasticsearch for pySigma";
