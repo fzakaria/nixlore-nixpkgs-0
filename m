@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-telegram-bot: 22.7 -> 22.8
-Date: Wed, 18 Nov 2026 12:35:30 +0000
-Message-ID: <569373.merged.1795005330@nixpkgs.nixlore.dev>
-In-Reply-To: <569373@nixpkgs.nixlore.dev>
-References: <569373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.tide: 6.2.0 -> 7.1.2
+Date: Fri, 20 Nov 2026 05:47:49 +0000
+Message-ID: <569146.c7031641463@nixpkgs.nixlore.dev>
+In-Reply-To: <569146@nixpkgs.nixlore.dev>
+References: <569146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569146#issuecomment-7031641463
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00bcfaab69994a5436b916ffcd30392332e3f919.
+The original/current repo recently got a new release.
