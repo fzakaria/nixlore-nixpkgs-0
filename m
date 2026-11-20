@@ -1,39 +1,27 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "temidaradev" <temidaradev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: revert disable-publishing options to .conf's defaults
-Date: Fri, 20 Nov 2026 08:11:37 +0000
-Message-ID: <590507.c7034084338@nixpkgs.nixlore.dev>
-In-Reply-To: <590507@nixpkgs.nixlore.dev>
-References: <590507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.0.1
+Date: Fri, 20 Nov 2026 09:04:01 +0000
+Message-ID: <590474.rc4640472834@nixpkgs.nixlore.dev>
+In-Reply-To: <590474.rc4638863769@nixpkgs.nixlore.dev>
+References: <590474@nixpkgs.nixlore.dev> <590474.rc4638863769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590507#issuecomment-7034084338
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4640472834
+X-GitHub-Login: temidaradev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
+> @@ -2,61 +2,88 @@
+> [...]
+> +
+> +  # Kopuz embeds its source plugins as WASI Preview 2 components.
+> +  wasiPkgs = import pkgs.path {
+> +    localSystem = stdenv.buildPlatform;
+> +    crossSystem = lib.systems.examples.wasm32-wasip1 // {
+> +      rust.rustcTarget = "wasm32-wasip2";
+> +    };
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
-
-Command: `nixpkgs-review pr 590507 --package nixosTests.avahi --package nixosTests.avahi-with-resolved`
-Commit: [`ffe10bdb9a7c0b36e98deeea37d1bb9c0e7c47fa`](https://github.com/NixOS/nixpkgs/commit/ffe10bdb9a7c0b36e98deeea37d1bb9c0e7c47fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffe10bdb9a7c0b36e98deeea37d1bb9c0e7c47fa..pull/590507/head))
-Merge: [`7bab457ca5aa9dedcf284237ab2c8839fa62b64f`](https://github.com/NixOS/nixpkgs/commit/7bab457ca5aa9dedcf284237ab2c8839fa62b64f)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/44700288365/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.avahi-with-resolved
-- nixosTests.avahi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.avahi-with-resolved
-- nixosTests.avahi
+hmm yeah ur right i will change it soon
