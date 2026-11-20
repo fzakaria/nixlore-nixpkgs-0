@@ -1,17 +1,25 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orca-slicer: 2.4.2 -> 2.5.3
-Date: Fri, 20 Nov 2026 02:38:11 +0000
-Message-ID: <588520.c7028595473@nixpkgs.nixlore.dev>
-In-Reply-To: <588520@nixpkgs.nixlore.dev>
-References: <588520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.34.1 -> 1.35.0
+Date: Fri, 20 Nov 2026 11:04:14 +0000
+Message-ID: <588483.r5991648696@nixpkgs.nixlore.dev>
+In-Reply-To: <588483@nixpkgs.nixlore.dev>
+References: <588483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588520#issuecomment-7028595473
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588483#pullrequestreview-5991648696
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on x86_64-linux (NixOS unstable, NVIDIA, Plasma Wayland) and it runs fine (still need WEBKIT_DISABLE_DMABUF_RENDERER=1 or the UI jumps all over).
+Approved.
 
-Once you get the CI issues resolved I'd be happy to +1 my review.
+Looks good.
+
+Checks I did
+- [x] Checked upstream, no breaking changes, only new features and dependency updates.
+- [x] Diff is only version and hashes.
+- [x] Package builds on x-86_64 linux
+- [x] `nixpkgs-review` was already run, all packages build successfully.
+
+Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
