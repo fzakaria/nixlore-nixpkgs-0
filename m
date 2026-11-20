@@ -1,27 +1,19 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codediff: init at 0.28.1
-Date: Fri, 20 Nov 2026 10:26:01 +0000
-Message-ID: <590580.rc4641301433@nixpkgs.nixlore.dev>
-In-Reply-To: <590580.rc4641157735@nixpkgs.nixlore.dev>
-References: <590580@nixpkgs.nixlore.dev> <590580.rc4641157735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pelican-panel: 1.0.0-rc.3 -> 1.0.0-rc.4 & nixos/pelican: disable update feature
+Date: Fri, 20 Nov 2026 10:28:24 +0000
+Message-ID: <590581.r5991185365@nixpkgs.nixlore.dev>
+In-Reply-To: <590581@nixpkgs.nixlore.dev>
+References: <590581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4641301433
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590581#pullrequestreview-5991185365
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codediff/package.nix b/pkgs/by-name/co/codediff/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +}:
-> +
-> +let
-> +  stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
-> +in
-> +rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
-> +  pname = "codediff";
-> +  version = "0.28.1";
+Approved.
 
-By reading https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4641164877 it seems the be Yes
+Looks good
+
+Reviewed-by: oskardotglobal <oskardotglobal@users.noreply.github.com>
