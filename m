@@ -1,27 +1,44 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchSwiftPMDeps: support binary targets and nested local packages
-Date: Fri, 20 Nov 2026 19:24:24 +0000
-Message-ID: <590919.rc4646728390@nixpkgs.nixlore.dev>
-In-Reply-To: <590919.patch.af5305720dd8@nixpkgs.nixlore.dev>
-References: <590919@nixpkgs.nixlore.dev> <590919.patch.af5305720dd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fx: 40.0.1 -> 40.0.2
+Date: Fri, 20 Nov 2026 19:25:41 +0000
+Message-ID: <590954.c7048625659@nixpkgs.nixlore.dev>
+In-Reply-To: <590954@nixpkgs.nixlore.dev>
+References: <590954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590919#discussion_r4646728390
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590954#issuecomment-7048625659
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/pr/prefetch-swiftpm-deps/prefetch-swiftpm-deps.sh b/pkgs/development/compilers/swift/by-name/pr/prefetch-swiftpm-deps/prefetch-swiftpm-deps.sh
-> @@ -0,0 +1,103 @@
-> [...]
-> +
-> +jq --raw-output0 '.pins[] | select(.kind == "remoteSourceControl")' < "$stagingResolved" | while IFS= read -r -d "" pin; do
-> +  url=$(jq --raw-output '.location' <<< "$pin")
-> +  name=$(basename "$url" .git)
-> +  rev=$(jq --raw-output '.state.revision' <<< "$pin")
-> +  nix-prefetch-git --builder --quiet --fetch-submodules --url "$url" --rev "$rev" --out "$dest/Packages/$name"
-> +
-> +  if grep -q binaryTarget "$dest/Packages/$name/Package.swift"; then
+## `nixpkgs-review` result
 
-I don’t suppose there’s a better way to detect binary targets? I’m guessing not. `swift package dump-package` just lists the target by name without indicating it’s a binary target.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 590954`
+Commit: [`9d92d622a957710612f487b7f7eeb49e16e85ead`](https://github.com/NixOS/nixpkgs/commit/9d92d622a957710612f487b7f7eeb49e16e85ead) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d92d622a957710612f487b7f7eeb49e16e85ead..pull/590954/head))
+Merge: [`af0d51af68c47308217686e758d73efe328f6e07`](https://github.com/NixOS/nixpkgs/commit/af0d51af68c47308217686e758d73efe328f6e07)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44796174297/attempts/3
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
