@@ -1,17 +1,15 @@
-From: "Takishima" <Takishima@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aligator: fix uninitialised nu in FiniteDifferenceHelper
-Date: Fri, 20 Nov 2026 23:52:56 +0000
-Message-ID: <591018.c7053572789@nixpkgs.nixlore.dev>
-In-Reply-To: <591018@nixpkgs.nixlore.dev>
-References: <591018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.3.4191.44 -> 8.3.4191.47
+Date: Fri, 20 Nov 2026 23:56:58 +0000
+Message-ID: <591000.merged.1795219018@nixpkgs.nixlore.dev>
+In-Reply-To: <591000@nixpkgs.nixlore.dev>
+References: <591000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591018#issuecomment-7053572789
-X-GitHub-Login: Takishima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream
-Issue: https://github.com/Simple-Robotics/aligator/issues/423
-PR: https://github.com/Simple-Robotics/aligator/pull/422
+Merged into master as 1950c73a6e0a47c78227cab0515f3ed6f7f8c804.
