@@ -1,17 +1,15 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-big-picture: 1.3.0 -> 1.4.2
-Date: Fri, 20 Nov 2026 09:29:44 +0000
-Message-ID: <590775.r5990424176@nixpkgs.nixlore.dev>
-In-Reply-To: <590775@nixpkgs.nixlore.dev>
-References: <590775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-eco: 0.1.8 -> 0.4.0
+Date: Fri, 20 Nov 2026 09:30:15 +0000
+Message-ID: <590772.closed.1795167015@nixpkgs.nixlore.dev>
+In-Reply-To: <590772@nixpkgs.nixlore.dev>
+References: <590772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590775#pullrequestreview-5990424176
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590772
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nthorne <nthorne@users.noreply.github.com>
+Closed without merging.
