@@ -1,15 +1,16 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yasm: enable strictDeps, enable structuredAttrs
-Date: Wed, 18 Nov 2026 20:25:55 +0000
-Message-ID: <584754.merged.1795033555@nixpkgs.nixlore.dev>
-In-Reply-To: <584754@nixpkgs.nixlore.dev>
-References: <584754@nixpkgs.nixlore.dev>
+Subject: Re: nixos/vesktop: vencord.useSystem broken
+Date: Fri, 20 Nov 2026 00:47:19 +0000
+Message-ID: <584740.c7026747103@nixpkgs.nixlore.dev>
+In-Reply-To: <584740@nixpkgs.nixlore.dev>
+References: <584740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584754
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584740#issuecomment-7026747103
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5198d8e9fff6757787584479a0cb4d3382bea2fd.
+Hey, I can confirm that this issue has been resolved in the current nixos-unstable branch (04906337b6d53e8bb0eaf0470ae9f070a4d4eb55).
+Have a great day!
