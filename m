@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.virtualjaguar: 3.12.0 -> 3.13.1
-Date: Fri, 20 Nov 2026 16:27:03 +0000
-Message-ID: <590903.patch.1e223dce5799@nixpkgs.nixlore.dev>
-In-Reply-To: <590903@nixpkgs.nixlore.dev>
-References: <590903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: add meta.identifiers.cpeParts
+Date: Fri, 20 Nov 2026 16:27:55 +0000
+Message-ID: <590900.r5995960386@nixpkgs.nixlore.dev>
+In-Reply-To: <590900@nixpkgs.nixlore.dev>
+References: <590900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590903/commits/1e223dce5799351826f53fd988cbc29912e17720
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590900#pullrequestreview-5995960386
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix b/pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix
-index 537af3b3cc3b..b4b0953f9bdb 100644
---- a/pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore (finalAttrs: {
-   core = "virtualjaguar";
--  version = "3.12.0";
-+  version = "3.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "virtualjaguar-libretro";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UaRk6BxjtMEoygyor1SwzCAhtMSz3GullKvvSqGztJw=";
-+    hash = "sha256-dF+uUy32ycieE+scQXfCMNzLqhW1Sad+4myR031J+rY=";
-   };
- 
-   postPatch = ''
+looks correct
+
+no need for staging-26.11 backport manually, periodics are doing master -> staging-next-26.11 -> staging-26.11 right now (when they don't fail due to conflicts, anyway)
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
