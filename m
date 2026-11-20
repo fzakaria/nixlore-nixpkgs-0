@@ -1,156 +1,48 @@
-From: "samir" <samirbgno@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno-bin: init at 4.3.0
-Date: Fri, 20 Nov 2026 20:58:11 +0000
-Message-ID: <590994.patch.287a60fc7781@nixpkgs.nixlore.dev>
-In-Reply-To: <590994@nixpkgs.nixlore.dev>
-References: <590994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlabform: 6.3.2 -> 6.3.3
+Date: Fri, 20 Nov 2026 20:58:37 +0000
+Message-ID: <590964.c7050463586@nixpkgs.nixlore.dev>
+In-Reply-To: <590964@nixpkgs.nixlore.dev>
+References: <590964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590994/commits/287a60fc7781753002b3f7dc6b5752eb95abff42
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590964#issuecomment-7050463586
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno-bin/package.nix | 131 ++++++++++++++++++++++++++
- 1 file changed, 131 insertions(+)
- create mode 100644 pkgs/by-name/br/bruno-bin/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/bruno-bin/package.nix b/pkgs/by-name/br/bruno-bin/package.nix
-new file mode 100644
-index 000000000000..1ceadf7d4189
---- /dev/null
-+++ b/pkgs/by-name/br/bruno-bin/package.nix
-@@ -0,0 +1,131 @@
-+{
-+  lib,
-+  stdenv,
-+  appimageTools,
-+  fetchurl,
-+  makeWrapper,
-+  unzip,
-+  writeShellScript,
-+  nix-update,
-+  jq,
-+  common-updater-scripts,
-+}:
-+
-+let
-+  pname = "bruno-bin";
-+  version = "4.3.0";
-+
-+  sources = {
-+    x86_64-linux = {
-+      url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x86_64_linux.AppImage";
-+      hash = "sha256-PDhrEAf2bYdcNKKlAgY/utZcZuN0CaMW6+UYeIsegLs=";
-+    };
-+    aarch64-linux = {
-+      url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_arm64_linux.AppImage";
-+      hash = "sha256-YEjDrrdmB8cd91WN7qg8/vnTPPJKY9qefFJoqxnRNGk=";
-+    };
-+    aarch64-darwin = {
-+      url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_arm64_mac.zip";
-+      hash = "sha256-jYenwh9cRyPSaXXBEEJZLVv1A+Hch6pbup6AZ+VR0tw=";
-+    };
-+  };
-+
-+  src = fetchurl {
-+    inherit
-+      (sources.${stdenv.hostPlatform.system}
-+        or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
-+      )
-+      url
-+      hash
-+      ;
-+  };
-+
-+  passthru = {
-+    updateScript = writeShellScript "update-bruno-bin" ''
-+      ${lib.getExe nix-update} bruno-bin --override-filename pkgs/by-name/br/bruno-bin/package.nix
-+      latestVersion=$(nix eval --log-format raw --raw --file default.nix bruno-bin.version)
-+      if [[ "$latestVersion" == "$UPDATE_NIX_OLD_VERSION" ]]; then
-+        exit 0
-+      fi
-+      systems=$(nix eval --json -f . bruno-bin.meta.platforms | ${lib.getExe jq} --raw-output '.[]')
-+      for system in $systems; do
-+        hash=$(nix store prefetch-file --json $(nix eval --raw -f . bruno-bin.src.url --system "$system") | ${lib.getExe jq} --raw-output .hash)
-+        ${lib.getExe' common-updater-scripts "update-source-version"} bruno-bin $latestVersion $hash --system=$system --ignore-same-version --ignore-same-hash
-+      done
-+    '';
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    inherit src;
-+  };
-+
-+  meta = {
-+    description = "Prebuilt Bruno API client, including the proprietary features of the official build";
-+    homepage = "https://www.usebruno.com";
-+    changelog = "https://github.com/usebruno/bruno/releases/tag/v${version}";
-+    # the source is MIT, but the official binaries bundle closed-source code
-+    license = lib.licenses.unfree;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    mainProgram = "bruno-bin";
-+    maintainers = with lib.maintainers; [ samirbgno ];
-+    platforms = builtins.attrNames sources;
-+  };
-+
-+  linux = appimageTools.wrapType2 (finalAttrs: {
-+    inherit
-+      pname
-+      version
-+      src
-+      meta
-+      passthru
-+      ;
-+
-+    nativeBuildInputs = [ makeWrapper ];
-+
-+    extraInstallCommands = ''
-+      wrapProgram $out/bin/bruno-bin \
-+        --add-flags "--no-sandbox" \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-+
-+      install -Dm444 ${finalAttrs.contents}/bruno.desktop $out/share/applications/bruno-bin.desktop
-+      substituteInPlace $out/share/applications/bruno-bin.desktop \
-+        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=bruno-bin' \
-+        --replace-fail 'Icon=bruno' 'Icon=bruno-bin'
-+
-+      for icon in ${finalAttrs.contents}/usr/share/icons/hicolor/*/apps/bruno.png; do
-+        size=$(basename $(dirname $(dirname "$icon")))
-+        install -Dm444 "$icon" "$out/share/icons/hicolor/$size/apps/bruno-bin.png"
-+      done
-+    '';
-+  });
-+
-+  darwin = stdenv.mkDerivation {
-+    inherit
-+      pname
-+      version
-+      src
-+      meta
-+      passthru
-+      ;
-+
-+    nativeBuildInputs = [
-+      makeWrapper
-+      unzip
-+    ];
-+
-+    sourceRoot = ".";
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/Applications $out/bin
-+      cp -R Bruno.app $out/Applications
-+      makeWrapper $out/Applications/Bruno.app/Contents/MacOS/Bruno $out/bin/bruno-bin
-+
-+      runHook postInstall
-+    '';
-+
-+    # the app is signed upstream, modifying it would break the signature
-+    dontFixup = true;
-+  };
-+in
-+if stdenv.hostPlatform.isDarwin then darwin else linux
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590964`
+Commit: [`f7e42ce9a6fef24205901cf87008df4ccee98f60`](https://github.com/NixOS/nixpkgs/commit/f7e42ce9a6fef24205901cf87008df4ccee98f60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7e42ce9a6fef24205901cf87008df4ccee98f60..pull/590964/head))
+Merge: [`e80c872addfdc5118c9eb98f429e995eddfcbd97`](https://github.com/NixOS/nixpkgs/commit/e80c872addfdc5118c9eb98f429e995eddfcbd97)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/44815429846/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlabform
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlabform
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitlabform
