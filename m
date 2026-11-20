@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: add powershell completions
-Date: Fri, 20 Nov 2026 04:20:49 +0000
-Message-ID: <590516.merged.1795148449@nixpkgs.nixlore.dev>
-In-Reply-To: <590516@nixpkgs.nixlore.dev>
-References: <590516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.0.1
+Date: Fri, 20 Nov 2026 05:31:32 +0000
+Message-ID: <590474.rc4638863769@nixpkgs.nixlore.dev>
+In-Reply-To: <590474.patch.16c81a743d8a@nixpkgs.nixlore.dev>
+References: <590474@nixpkgs.nixlore.dev> <590474.patch.16c81a743d8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590516
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4638863769
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec53bbee1eee40cee3f8fad9ff8a669a803172c0.
+> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
+> @@ -2,61 +2,88 @@
+> [...]
+> +
+> +  # Kopuz embeds its source plugins as WASI Preview 2 components.
+> +  wasiPkgs = import pkgs.path {
+> +    localSystem = stdenv.buildPlatform;
+> +    crossSystem = lib.systems.examples.wasm32-wasip1 // {
+> +      rust.rustcTarget = "wasm32-wasip2";
+> +    };
+> +  };
+
+Surely this could be `crossPkgs` or something. I don't think this is a Nixpkgs pattern. Did an AI agent come up with this one?
