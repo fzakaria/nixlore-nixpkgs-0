@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcl: 0.13.2 -> 0.13.3
-Date: Fri, 20 Nov 2026 19:31:49 +0000
-Message-ID: <590975.patch.90bd049e9440@nixpkgs.nixlore.dev>
-In-Reply-To: <590975@nixpkgs.nixlore.dev>
-References: <590975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gscan2pdf: drop
+Date: Fri, 20 Nov 2026 19:32:32 +0000
+Message-ID: <590976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590975/commits/90bd049e9440709ed23f061d604504b5a592a399
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590976
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kc/kcl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+gscan2pdf has been superseded upstream by scantpaper, a Python rewrite by the same author.
 
-diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
-index 4830454051d2..4ff1ecfce04b 100644
---- a/pkgs/by-name/kc/kcl/package.nix
-+++ b/pkgs/by-name/kc/kcl/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kcl";
--  version = "0.13.2";
-+  version = "0.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "kcl-lang";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NtFSCU1/iAgSaMAIuJQcyf7mBFJ6AHdgDXED1XO6DvI=";
-+    hash = "sha256-+Pu1xod8AKToxRTWICxjCBHlnkF0vEFGYFwXfhc9ckk=";
-   };
- 
-   vendorHash = "sha256-8QiD87wJfUVfQp9B0wMGNhvZIcLzPDDhFaV5sFvx7wA=";
+scantpaper reads gscan2pdf 2.x configuration files, so migration is straightforward.
+
+(On Debian, the gscan2pdf package is now a transitional package that starts scantpaper.)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590976
+base-commit: bc29f6c1b85d66262fadc6a37d52c0f6216afe39
