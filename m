@@ -1,87 +1,49 @@
-From: "adamwett" <adamwettreich@icloud.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wtx: init at 1.0.1
-Date: Fri, 20 Nov 2026 16:52:15 +0000
-Message-ID: <590915.patch.03c426f7cdbb@nixpkgs.nixlore.dev>
-In-Reply-To: <590915@nixpkgs.nixlore.dev>
-References: <590915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] entire: 0.13.3 -> 0.13.4
+Date: Fri, 20 Nov 2026 16:55:26 +0000
+Message-ID: <590917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590915/commits/03c426f7cdbbab63eb9f9b2b33ab3cd3ab7d724a
-X-GitHub-Login: adamwett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590917
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: omp (Claude Code) with anthropic/claude-opus-5-5
----
- pkgs/by-name/wt/wtx/package.nix | 61 +++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/wt/wtx/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/wt/wtx/package.nix b/pkgs/by-name/wt/wtx/package.nix
-new file mode 100644
-index 000000000000..2627eb648670
---- /dev/null
-+++ b/pkgs/by-name/wt/wtx/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  git,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "wtx";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "bkildow";
-+    repo = "wtx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/MwKxKptFbwp3Kjsj0r+NQn5+SpCaz7NMH79BW9yCg8=";
-+  };
-+
-+  vendorHash = "sha256-ZlZmC2FwPv7RFUIUpyMA80iHNrOIbAMDpVObXJ2VSuY=";
-+
-+  __structuredAttrs = true;
-+
-+  # e2e runs generated `#!/usr/bin/env bash` scripts and needs bash's `complete` builtin;
-+  # the sandbox has neither /usr/bin/env nor interactive bash
-+  excludedPackages = [ "e2e" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/bkildow/wtx/cmd.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = [ git ];
-+
-+  # Executes a generated `#!/usr/bin/env bash` script; the Linux sandbox has no /usr/bin/env
-+  checkFlags = [ "-skip=^TestWriteStarterScripts$" ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd wtx \
-+      --bash <($out/bin/wtx completion bash) \
-+      --fish <($out/bin/wtx completion fish) \
-+      --zsh <($out/bin/wtx completion zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Git worktree manager CLI";
-+    homepage = "https://github.com/bkildow/wtx";
-+    changelog = "https://github.com/bkildow/wtx/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ adamwett ];
-+    mainProgram = "wtx";
-+  };
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590917
+base-commit: d11520e161cd76b33548fec504baebad5df5d49b
