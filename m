@@ -1,27 +1,19 @@
 From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gist: 6.0.0 -> 6.1.0
-Date: Fri, 20 Nov 2026 12:28:57 +0000
-Message-ID: <590777.c7039560497@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 12:31:04 +0000
+Message-ID: <590777.r5992672846@nixpkgs.nixlore.dev>
 In-Reply-To: <590777@nixpkgs.nixlore.dev>
 References: <590777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590777#issuecomment-7039560497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590777#pullrequestreview-5992672846
 X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+built on aarch64-darwin, ran `gist --version` ✅
 
-Command: `nixpkgs-review pr 590777`
-Commit: `ec154179316bf806ad3bffb553046d10834ff43e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gist
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
