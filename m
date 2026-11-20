@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satochip-utils: 0.4.1 -> 0.4.2
-Date: Fri, 20 Nov 2026 13:02:01 +0000
-Message-ID: <590850.patch.f6fb98b71085@nixpkgs.nixlore.dev>
-In-Reply-To: <590850@nixpkgs.nixlore.dev>
-References: <590850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: 3.99.9 -> 3.100.0
+Date: Fri, 20 Nov 2026 13:03:36 +0000
+Message-ID: <590851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590850/commits/f6fb98b710854ec1fb6384fe8d2c8c0ff480b730
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/satochip-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/trufflesecurity/trufflehog/compare/v3.99.9...v3.100.0
 
-diff --git a/pkgs/by-name/sa/satochip-utils/package.nix b/pkgs/by-name/sa/satochip-utils/package.nix
-index 19e8a325c4b7..cc39e83dbca8 100644
---- a/pkgs/by-name/sa/satochip-utils/package.nix
-+++ b/pkgs/by-name/sa/satochip-utils/package.nix
-@@ -9,7 +9,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "satochip-utils";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "Toporin";
-     repo = "Satochip-Utils";
-     tag = "v${version}";
--    hash = "sha256-/Qx9bETVOzGljXJSFAY1iUc1OoEtcNU3rKIhOD0ZDKY=";
-+    hash = "sha256-w/ZdP5EZngD2TenGTzYLKK6zuvNfI89AoPYLFOYpza8=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.100.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590851
+base-commit: 32e50b15749bdbd8a81559234850c1c31f72f4ae
