@@ -1,15 +1,15 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vectorscan: execute popcnt instruction on machine not supporting it.
-Date: Fri, 20 Nov 2026 20:07:46 +0000
-Message-ID: <590951.c7049464931@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 20:09:24 +0000
+Message-ID: <590951.c7049497608@nixpkgs.nixlore.dev>
 In-Reply-To: <590951@nixpkgs.nixlore.dev>
 References: <590951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7049464931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7049497608
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing the cflags you posted above removes them from the function you posted in the OP. I'll push that patch at least since that is a soundness fix.
+Looks like with those flags vpopcntq exists somewhere in the binary, though I'm going to assume it's from simde
