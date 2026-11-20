@@ -1,17 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extension-update: accept X.Y vscode.version
-Date: Thu, 19 Nov 2026 23:30:33 +0000
-Message-ID: <589363.r5985085609@nixpkgs.nixlore.dev>
-In-Reply-To: <589363@nixpkgs.nixlore.dev>
-References: <589363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.20.1 -> 1.20.2
+Date: Fri, 20 Nov 2026 04:03:37 +0000
+Message-ID: <589388.merged.1795147417@nixpkgs.nixlore.dev>
+In-Reply-To: <589388@nixpkgs.nixlore.dev>
+References: <589388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589363#pullrequestreview-5985085609
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589388
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Merged into master as 06fc3193c8d00af875458e7fb1ba3f53d9dc37ab.
