@@ -1,12 +1,12 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] p2poolv2: init at 0.18.0
-Date: Fri, 20 Nov 2026 16:19:57 +0000
-Message-ID: <586845.rc4644855442@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 16:20:00 +0000
+Message-ID: <586845.rc4644855994@nixpkgs.nixlore.dev>
 In-Reply-To: <586845.patch.ef2b8ca564ae@nixpkgs.nixlore.dev>
 References: <586845@nixpkgs.nixlore.dev> <586845.patch.ef2b8ca564ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#discussion_r4644855442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#discussion_r4644855994
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  __structuredAttrs = true;
-> +  pname = "p2poolv2";
-> +  version = "v0.18.0";
 > +  useNextest = true;
 > +
 > +  cargoTestFlags = [ "--no-fail-fast" ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "p2poolv2";
+> +    repo = "p2poolv2";
+> +    tag = "${finalAttrs.version}";
 
-I think this should be removed.
+Add the `v` back here, with `"v${finalAttrs.version}"`
