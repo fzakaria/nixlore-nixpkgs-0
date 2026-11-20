@@ -1,54 +1,57 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] repath-studio: 0.4.28 -> 0.4.29
-Date: Fri, 20 Nov 2026 10:53:24 +0000
-Message-ID: <590811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] repath-studio: 0.4.28 -> 0.4.29
+Date: Fri, 20 Nov 2026 10:53:25 +0000
+Message-ID: <590811.patch.4b65adb5371c@nixpkgs.nixlore.dev>
+In-Reply-To: <590811@nixpkgs.nixlore.dev>
+References: <590811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590811/commits/4b65adb5371c6311f267c6e670a63e92ff7bee58
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous update: https://github.com/NixOS/nixpkgs/pull/582169
-
-Changelog: https://github.com/repath-studio/repath-studio/releases/tag/v0.4.29
-Diff: https://github.com/repath-studio/repath-studio/compare/v0.4.28...v0.4.29
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590811
-base-commit: 82c1a99e0e78677af20b75cdbfbcd53c24737e79
+ pkgs/by-name/re/repath-studio/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
+index 76ef144e8315..38fac11868d1 100644
+--- a/pkgs/by-name/re/repath-studio/package.nix
++++ b/pkgs/by-name/re/repath-studio/package.nix
+@@ -60,13 +60,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "repath-studio";
+-  version = "0.4.28";
++  version = "0.4.29";
+ 
+   src = fetchFromGitHub {
+     owner = "repath-studio";
+     repo = "repath-studio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-w9GAr+M+9m70ad1zflIQtfIklzu9gpH60Q8BJRSrF/A=";
++    hash = "sha256-DRlJ0Bjz02C9J/IDaMhb9f67Lh0c5mdtLMVFSJ3tfX8=";
+   };
+ 
+   patches = [
+@@ -82,7 +82,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   makeCacheWritable = true;
+ 
+-  npmDepsHash = "sha256-PJv7JXqjvY+BKvjRR5unANvNaGqib24Xy/eaMVZF5rc=";
++  npmDepsHash = "sha256-BSM/iQH70EVBk1N4824yZEVT9gAxH0W0HKYMQjl7KdI=";
+ 
+   nativeBuildInputs = [
+     finalAttrs.passthru.clojureWithHome
+@@ -259,7 +259,7 @@ buildNpmPackage (finalAttrs: {
+ 
+       dontFixup = true;
+ 
+-      outputHash = "sha256-j5SIIcAAyMh8nHbeEilHE+WFFy6oB5ifDTBJsBLYt0c=";
++      outputHash = "sha256-27DpHr8HxXU4QrGe1k09qiPNm3FsC9g5gkqn2Dqdv0U=";
+       outputHashMode = "recursive";
+       outputHashAlgo = "sha256";
+     };
