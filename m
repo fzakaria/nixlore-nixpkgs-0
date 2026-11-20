@@ -1,15 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tcb: enable strictDeps, enable structuredAttrs, modernize
-Date: Fri, 20 Nov 2026 11:18:24 +0000
-Message-ID: <589006.merged.1795173504@nixpkgs.nixlore.dev>
-In-Reply-To: <589006@nixpkgs.nixlore.dev>
-References: <589006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: only add libstdc++ to the fhsenv, not all of gcc
+Date: Fri, 20 Nov 2026 15:42:48 +0000
+Message-ID: <588991.r5995326269@nixpkgs.nixlore.dev>
+In-Reply-To: <588991@nixpkgs.nixlore.dev>
+References: <588991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589006
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588991#pullrequestreview-5995326269
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a8b95deaa789a32ea1a096222112686caba98110.
+Approved.
+
+lgtm, tested locally
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
