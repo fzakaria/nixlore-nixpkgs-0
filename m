@@ -1,52 +1,102 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {lomiri,lomiri-qt6}.qqc2-suru-style: 0.20260619 -> 0.20261113
-Date: Fri, 20 Nov 2026 13:15:21 +0000
-Message-ID: <590853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {lomiri,lomiri-qt6}.qqc2-suru-style: 0.20260619 -> 0.20261113
+Date: Fri, 20 Nov 2026 13:15:22 +0000
+Message-ID: <590853.patch.071e71dd1a21@nixpkgs.nixlore.dev>
+In-Reply-To: <590853@nixpkgs.nixlore.dev>
+References: <590853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590853/commits/071e71dd1a215e5118f8ef5e5edcc754c841b6d7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/qqc2-suru-style/-/blob/0.20261113/ChangeLog
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590853
-base-commit: 343969156f7401346912a6e8a377336d9245ee5b
+ .../applications/morph-browser/default.nix       | 16 ++++++++++++++++
+ .../lomiri/qml/qqc2-suru-style/default.nix       | 16 ++++++++++++----
+ 2 files changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/lomiri/applications/morph-browser/default.nix b/pkgs/desktops/lomiri/applications/morph-browser/default.nix
+index 1dc3f7fe49d4..803db9f52c00 100644
+--- a/pkgs/desktops/lomiri/applications/morph-browser/default.nix
++++ b/pkgs/desktops/lomiri/applications/morph-browser/default.nix
+@@ -62,6 +62,22 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace doc/CMakeLists.txt \
+       --replace-fail 'COMMAND ''${QDOC_BIN} -qt5' 'COMMAND ''${QDOC_BIN}'
+   ''
++  # Needed for compat with qqc2-suru-style >=0.20261113
++  # https://gitlab.com/ubports/development/core/morph-browser/-/merge_requests/675
++  + ''
++    substituteInPlace \
++      src/app/qml-qt6/ContentExportDialog.qml \
++      src/app/browserapplication.cpp \
++      --replace-fail \
++        'QtQuick.Controls.Suru' \
++        'Suru'
++
++    substituteInPlace \
++      src/app/qml-qt6/ContentExportDialog.qml \
++      --replace-fail \
++        'Suru 2.2' \
++        'Suru 1.0'
++  ''
+   + lib.optionalString (!withDocumentation) ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail 'add_subdirectory(doc)' 'message(WARNING "[Nix] Not building documentation")'
+diff --git a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
+index 46d4edb0f148..6297cdd7c817 100644
+--- a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
++++ b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
+@@ -13,6 +13,7 @@
+   qtquickcontrols2 ? null,
+ 
+   # Qt6-only
++  morph-browser ? null,
+   qt5compat ? null,
+ }:
+ 
+@@ -21,17 +22,17 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qqc2-suru-style";
+-  version = "0.20260619";
++  version = "0.20261113";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/qqc2-suru-style";
+     tag = finalAttrs.version;
+-    hash = "sha256-yGm3rBKS1DKrpIVerfZVn5j0keGlQXr7nn6lSmI8xEw=";
++    hash = "sha256-jXan9hgibJROb+vkfqBRGZh3ve57BNIoxeKyQYeOxzI=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace qqc2-suru/suru.pri \
++    substituteInPlace qqc2-suru/suru.pro \
+       --replace-fail '$$[QT_INSTALL_QML]' "$out/${qtbase.qtQmlPrefix}"
+ 
+     substituteInPlace CMakeLists.txt \
+@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+         '${qtbase.qtQmlPrefix}'
+   '';
+ 
++  __structuredAttrs = true;
++
+   # QMake can't find Qt modules from buildInputs
+   strictDeps = withQt6;
+ 
+@@ -67,7 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
+   # QML plugin
+   dontWrapQtApps = true;
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru = {
++    updateScript = gitUpdater { };
++  }
++  // lib.optionalAttrs withQt6 {
++    inherit (morph-browser.passthru) tests;
++  };
+ 
+   meta = {
+     description = "Suru Style for QtQuick Controls 2";
