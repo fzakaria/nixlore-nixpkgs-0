@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ios-webkit-debug-proxy: 1.9.2 -> 1.9.3
-Date: Fri, 20 Nov 2026 03:26:12 +0000
-Message-ID: <590722.patch.31e41369f4a7@nixpkgs.nixlore.dev>
-In-Reply-To: <590722@nixpkgs.nixlore.dev>
-References: <590722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coc-yank: unpin nodejs_22
+Date: Fri, 20 Nov 2026 03:29:00 +0000
+Message-ID: <590723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590722/commits/31e41369f4a72e320807f172e5e2282fe49c49a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590723
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/io/ios-webkit-debug-proxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tracking: #581880.
 
-diff --git a/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix b/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix
-index 6cd96d0d9d74..52a0c93255df 100644
---- a/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix
-+++ b/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ios-webkit-debug-proxy";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "google";
-     repo = "ios-webkit-debug-proxy";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-42hNAMokjfo7Vi1xclFcjUmioMFQW64HYTMvvTVk5hY=";
-+    hash = "sha256-L3rD6BqdSSTNJiCxHTjgglQDZuqdQJv0GOvbPepHsC4=";
-   };
- 
-   patches = [
+Drop the nodejs_22 pin so it builds with the default nodejs again. upstream's package-lock.json is missing the optional @esbuild/* entries and npm 11 refuses it, so i'm shipping a regenerated lockfile in the package dir. also adopting it since it had no maintainers.
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590723
+base-commit: 56cb4aa734e07e622c02d5c6fc0c3746fa79761a
