@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems: warn on usage of mingw aliases
-Date: Fri, 20 Nov 2026 10:30:54 +0000
-Message-ID: <590502.r5991213866@nixpkgs.nixlore.dev>
-In-Reply-To: <590502@nixpkgs.nixlore.dev>
-References: <590502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: set meta.mainProgram on Linux
+Date: Fri, 20 Nov 2026 10:38:01 +0000
+Message-ID: <590488.c7037398898@nixpkgs.nixlore.dev>
+In-Reply-To: <590488@nixpkgs.nixlore.dev>
+References: <590488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590502#pullrequestreview-5991213866
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590488#issuecomment-7037398898
+X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+ok i did that
