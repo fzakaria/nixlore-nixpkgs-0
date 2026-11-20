@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omp: 18.22.2 -> 19.0.0
-Date: Fri, 20 Nov 2026 13:01:24 +0000
-Message-ID: <590215.rc4642733178@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 14:44:45 +0000
+Message-ID: <590215.rc4643792962@nixpkgs.nixlore.dev>
 In-Reply-To: <590215.rc4624240138@nixpkgs.nixlore.dev>
 References: <590215@nixpkgs.nixlore.dev> <590215.rc4624240138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590215#discussion_r4642733178
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590215#discussion_r4643792962
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +    ++ lib.optionals pipewireSupport [ "${lib.getLib pipewire}/lib" ]
 
-I actually use omp more on systems that aren’t desktops than are. Even on the desktops I’ve never used the features that need audio…
+Interesting, okay
+
+Maybe it could be disabled there by default, and a nixos program could make it automatically detect if pipewire would already be installed
