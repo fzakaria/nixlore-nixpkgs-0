@@ -1,15 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] podofo: 1.1.2 -> 1.1.3
-Date: Thu, 19 Nov 2026 21:32:15 +0000
-Message-ID: <590316.merged.1795123935@nixpkgs.nixlore.dev>
-In-Reply-To: <590316@nixpkgs.nixlore.dev>
-References: <590316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.licenses: allow marking licenses as patent-encumbered
+Date: Fri, 20 Nov 2026 11:00:27 +0000
+Message-ID: <590298.r5991595157@nixpkgs.nixlore.dev>
+In-Reply-To: <590298@nixpkgs.nixlore.dev>
+References: <590298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590316
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590298#pullrequestreview-5991595157
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as aa99270a320f5830afec0abbeabac3ee3a2de104.
+Changes requested.
+
+The license itself is free, software using it are maybe under a patent, but that issue also exists with lots of other license that we have in this license marked as free.
+
+Also, others like the FSF, Fedora and Arch Linux also see this license as free.
+
+Probably should have a separate way to indicate if a package is patent encumbered. Maybe a `licenses.needsPatentGrant` or a `meta.patent`?
