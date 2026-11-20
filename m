@@ -1,51 +1,56 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vala: add pkgConfigModules/testMetaPkgConfig
-Date: Fri, 20 Nov 2026 18:37:02 +0000
-Message-ID: <590952.patch.6a7a1cd89023@nixpkgs.nixlore.dev>
-In-Reply-To: <590952@nixpkgs.nixlore.dev>
-References: <590952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gate: 0.65.0 -> 0.82.3
+Date: Fri, 20 Nov 2026 18:38:27 +0000
+Message-ID: <590953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590952/commits/6a7a1cd890230dc9e140f1fea84fee5ac8aa6558
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590953
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vala/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Update bot log: https://nixpkgs-update-logs.nixos.org/gate/2026-11-10.log
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 127ec93d07c5..81eddfbf960d 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -19,6 +19,7 @@
-   replaceVars,
-   vala,
-   gobject-introspection,
-+  testers,
- }:
- 
- let
-@@ -112,6 +113,7 @@ let
-           packageName = "vala";
-           freeze = true;
-         };
-+        tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-       };
- 
-       __structuredAttrs = true;
-@@ -130,6 +132,12 @@ let
-           lib.teams.gnome
-           lib.teams.pantheon
-         ];
-+        pkgConfigModules = [
-+          "vapigen"
-+          "libvala-${lib.versions.majorMinor finalAttrs.version}"
-+          "valadoc-${lib.versions.majorMinor finalAttrs.version}"
-+          "vapigen-${lib.versions.majorMinor finalAttrs.version}"
-+        ];
-       };
-     })
-   );
+Release: https://github.com/minekube/gate/releases/tag/v0.82.3
+Changelog: https://github.com/minekube/gate/compare/v0.65.0...v0.82.3
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590953
+base-commit: 34901f88279ba451a2850662b0c41357f3a112a1
