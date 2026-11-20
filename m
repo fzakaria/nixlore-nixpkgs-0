@@ -1,18 +1,31 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "Takishima" <Takishima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot_2_3: mark insecure
-Date: Fri, 20 Nov 2026 18:50:37 +0000
-Message-ID: <590955.c7047904716@nixpkgs.nixlore.dev>
-In-Reply-To: <590955@nixpkgs.nixlore.dev>
-References: <590955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd: build jimtcl without SDL support for OpenOCD
+Date: Fri, 20 Nov 2026 18:51:20 +0000
+Message-ID: <590933.c7047918824@nixpkgs.nixlore.dev>
+In-Reply-To: <590933@nixpkgs.nixlore.dev>
+References: <590933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590955#issuecomment-7047904716
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590933#issuecomment-7047918824
+X-GitHub-Login: Takishima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, the module and its `services.dovecot2.package` also still default to
-`pkgs.dovecot_2_3` for `stateVersion < 26.05`.
-That might be worth removing for NixOS release 26.11 (perhaps along with the
-old package in a separate PR)?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590933`
+Commit: `7d812c9a6e9a15fa170d128d894c7645a466331d`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- go-away
+- openocd
+- openocd-adi
+- openocd-rp2040
+- tinygo
