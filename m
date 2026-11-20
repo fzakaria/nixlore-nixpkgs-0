@@ -1,17 +1,17 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Fri, 20 Nov 2026 12:22:45 +0000
-Message-ID: <587981.c7039434174@nixpkgs.nixlore.dev>
-In-Reply-To: <587981@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 18.19841.1
+Date: Fri, 20 Nov 2026 17:12:40 +0000
+Message-ID: <587988.c7045782504@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#issuecomment-7039434174
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7045782504
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could you review again, please?
+Thank you for the reviews @recutita @FraioVeio. It seems that local VM Cowork option is no longer available since October 6th, and only remains in the package for compatibility with sessions started before it, I'm changing the default to false, and renaming to withLocalCowork.
 
-Also, I see that the 27.05 release notes file was added. Should I move the module announcement there?
+I'm also applying the suggested corrections about the libraries. And after reviewing the package statically, I found out that libuuid and libXtst are listed as Depends, and libayatana-appindicator as Recommends, but neither is ever used. I also tested basic software functionality and found no attempt to load them in the logs. Not sure if nixpkgs has a policy about this, I'm removing them for cleanliness, though the first 2 would add nothing to the closure size and the last one only 1.1 MiB.
