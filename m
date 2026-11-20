@@ -1,44 +1,50 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.65 -> 0.1.66
-Date: Fri, 20 Nov 2026 11:50:48 +0000
-Message-ID: <590820.c7038816174@nixpkgs.nixlore.dev>
-In-Reply-To: <590820@nixpkgs.nixlore.dev>
-References: <590820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: 0.4.28 -> 0.4.29
+Date: Fri, 20 Nov 2026 11:52:59 +0000
+Message-ID: <590811.c7038857222@nixpkgs.nixlore.dev>
+In-Reply-To: <590811@nixpkgs.nixlore.dev>
+References: <590811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590820#issuecomment-7038816174
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590811#issuecomment-7038857222
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
 
-Command: `nixpkgs-review pr 590820`
-Commit: [`bae111d332a90435c663ac362a749992dcf4b9b9`](https://github.com/NixOS/nixpkgs/commit/bae111d332a90435c663ac362a749992dcf4b9b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bae111d332a90435c663ac362a749992dcf4b9b9..pull/590820/head))
-Merge: [`9928a5be54f0b51ad755b00f09fa24005adba770`](https://github.com/NixOS/nixpkgs/commit/9928a5be54f0b51ad755b00f09fa24005adba770)
+Command: `nixpkgs-review pr 590811 -a repath-studio.tests`
+Commit: [`4b65adb5371c6311f267c6e670a63e92ff7bee58`](https://github.com/NixOS/nixpkgs/commit/4b65adb5371c6311f267c6e670a63e92ff7bee58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b65adb5371c6311f267c6e670a63e92ff7bee58..pull/590811/head))
+Merge: [`1664ca557ed3452acae525b9b36db0b747cbb4c4`](https://github.com/NixOS/nixpkgs/commit/1664ca557ed3452acae525b9b36db0b747cbb4c4)
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/44727446726/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44725338819/attempts/2
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- pgdog
+- repath-studio
+- repath-studio.tests.repath-studio
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- pgdog
+- repath-studio
+- repath-studio.tests.repath-studio
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- repath-studio.tests.repath-studio
 
   :white_check_mark: 1 package built:
 
-- pgdog
+- repath-studio
