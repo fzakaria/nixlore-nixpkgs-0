@@ -1,53 +1,67 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mochi: use finalAttrs
-Date: Fri, 20 Nov 2026 21:59:43 +0000
-Message-ID: <591027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mochi: use finalAttrs
+Date: Fri, 20 Nov 2026 21:59:44 +0000
+Message-ID: <591027.patch.2e8655306b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <591027@nixpkgs.nixlore.dev>
+References: <591027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591027/commits/2e8655306b0b2e0995066a2f4cd0208430dca841
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools
-
-Part of https://github.com/NixOS/nixpkgs/issues/578068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591027
-base-commit: 6c07da38a4aa4e9a9116378ced3ad78070b3bf6b
+ pkgs/by-name/mo/mochi/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
+index 28098b9478ba..edcb79958e7c 100644
+--- a/pkgs/by-name/mo/mochi/package.nix
++++ b/pkgs/by-name/mo/mochi/package.nix
+@@ -14,7 +14,7 @@ let
+   pname = "mochi";
+   version = "26.10.1";
+ 
+-  linux = appimageTools.wrapType2 rec {
++  linux = appimageTools.wrapType2 (finalAttrs: {
+     inherit pname version meta;
+ 
+     src = fetchurl {
+@@ -22,20 +22,18 @@ let
+       hash = "sha256-dDF3R6KUoKWskMbFgRlQe6urgxJuv9PER/8hdc4Fkbg=";
+     };
+ 
+-    appimageContents = appimageTools.extract { inherit pname version src; };
+-
+     extraPkgs = pkgs: [ libxshmfence ];
+ 
+     extraInstallCommands = ''
+-      install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications/
+-      ${lib.getExe imagemagick} ${appimageContents}/${pname}.png -resize 512x512 ${pname}_512.png
+-      install -Dm444 ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+-      substituteInPlace $out/share/applications/${pname}.desktop \
+-        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=${pname}'
++      install -Dm444 ${finalAttrs.contents}/mochi.desktop -t $out/share/applications/
++      ${lib.getExe imagemagick} ${finalAttrs.contents}/mochi.png -resize 512x512 mochi_512.png
++      install -Dm444 mochi_512.png $out/share/icons/hicolor/512x512/apps/mochi.png
++      substituteInPlace $out/share/applications/mochi.desktop \
++        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=mochi'
+     '';
+ 
+     passthru.updateScript = ./update.sh;
+-  };
++  });
+ 
+   darwin = stdenv.mkDerivation {
+     inherit pname version meta;
+@@ -57,7 +55,7 @@ let
+ 
+       mkdir -p $out/{Applications,bin}
+       cp -a Mochi.app $out/Applications
+-      makeWrapper $out/Applications/Mochi.app/Contents/MacOS/Mochi $out/bin/${pname}
++      makeWrapper $out/Applications/Mochi.app/Contents/MacOS/Mochi $out/bin/mochi
+ 
+       runHook postInstall
+     '';
