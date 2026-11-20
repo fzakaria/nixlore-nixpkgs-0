@@ -1,17 +1,20 @@
-From: "42LoCo42" <42LoCo42@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] burpsuite: package overhaul, modernization
-Date: Thu, 19 Nov 2026 14:01:50 +0000
-Message-ID: <586838.r5976408454@nixpkgs.nixlore.dev>
-In-Reply-To: <586838@nixpkgs.nixlore.dev>
-References: <586838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p2poolv2: init at 0.18.0
+Date: Fri, 20 Nov 2026 16:19:41 +0000
+Message-ID: <586845.rc4644851725@nixpkgs.nixlore.dev>
+In-Reply-To: <586845.patch.ef2b8ca564ae@nixpkgs.nixlore.dev>
+References: <586845@nixpkgs.nixlore.dev> <586845.patch.ef2b8ca564ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#pullrequestreview-5976408454
-X-GitHub-Login: 42LoCo42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#discussion_r4644851725
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
+> @@ -0,0 +1,50 @@
+> +{
+> +  pkgs,
 
-Reviewed-by: 42LoCo42 <42LoCo42@users.noreply.github.com>
+Rather than taking `pkgs` as an argument, all dependencies referenced through `pkgs` should be explicit arguments.
