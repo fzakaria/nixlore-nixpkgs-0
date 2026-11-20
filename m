@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchSwiftPMDeps: support binary targets and nested local packages
-Date: Fri, 20 Nov 2026 19:28:14 +0000
-Message-ID: <590919.c7048675725@nixpkgs.nixlore.dev>
-In-Reply-To: <590919@nixpkgs.nixlore.dev>
-References: <590919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fx: 40.0.1 -> 40.0.2
+Date: Fri, 20 Nov 2026 19:30:12 +0000
+Message-ID: <590954.c7048715220@nixpkgs.nixlore.dev>
+In-Reply-To: <590954@nixpkgs.nixlore.dev>
+References: <590954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590919#issuecomment-7048675725
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590954#issuecomment-7048715220
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add tests for nested local packages and binary targets?
+@NixOS/nixpkgs-merge-bot merge
