@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_18: drop
-Date: Fri, 20 Nov 2026 19:22:34 +0000
-Message-ID: <590970.r5998167907@nixpkgs.nixlore.dev>
-In-Reply-To: <590970@nixpkgs.nixlore.dev>
-References: <590970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quark-engine: 25.6.1 -> 26.11.1, python3Packages.dextrace: init at 26.9.1
+Date: Fri, 20 Nov 2026 19:22:41 +0000
+Message-ID: <590968.c7048564770@nixpkgs.nixlore.dev>
+In-Reply-To: <590968@nixpkgs.nixlore.dev>
+References: <590968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590970#pullrequestreview-5998167907
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590968#issuecomment-7048564770
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 590968`
+Commit: `4df0ac944269e5c2d004095b46b9bc12c3f28293`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.dextrace
+- python314Packages.dextrace
+- quark-engine
+- jadx
+- apkleaks
