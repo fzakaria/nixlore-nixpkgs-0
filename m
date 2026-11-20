@@ -1,51 +1,38 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beamPackages.ex_doc: 0.40.4 -> 0.40.5
-Date: Fri, 20 Nov 2026 14:30:47 +0000
-Message-ID: <590881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages.ex_doc: 0.40.4 -> 0.40.5
+Date: Fri, 20 Nov 2026 14:30:48 +0000
+Message-ID: <590881.patch.567d41e07729@nixpkgs.nixlore.dev>
+In-Reply-To: <590881@nixpkgs.nixlore.dev>
+References: <590881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590881/commits/567d41e07729e225d8feca79a9333bca4cc8c8f1
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/elixir-lang/ex_doc/blob/v0.40.5/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590881
-base-commit: 31e3445fb0445df2313db0faf9cd2c62b1c0501c
+ pkgs/development/beam-modules/ex_doc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
+index 7c1013ae6768..04b0888db9b6 100644
+--- a/pkgs/development/beam-modules/ex_doc/default.nix
++++ b/pkgs/development/beam-modules/ex_doc/default.nix
+@@ -8,12 +8,12 @@
+ 
+ mixRelease (finalAttrs: {
+   pname = "ex_doc";
+-  version = "0.40.4";
++  version = "0.40.5";
+   src = fetchFromGitHub {
+     owner = "elixir-lang";
+     repo = "${finalAttrs.pname}";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wDdBjq62TX8m50LeszMx4f8nlUeMgElpKZ3imHNq7Hs=";
++    hash = "sha256-1TDR90T+PhGlZls31r9HvUTuZwZJZhAJaTQC29l65C4=";
+   };
+ 
+   escriptBinName = "ex_doc";
