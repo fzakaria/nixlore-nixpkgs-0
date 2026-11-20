@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: fix musl build by disabling use of sbrk()
-Date: Thu, 19 Nov 2026 23:56:16 +0000
-Message-ID: <590228.r5985332360@nixpkgs.nixlore.dev>
-In-Reply-To: <590228@nixpkgs.nixlore.dev>
-References: <590228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: 1.13.0 -> 1.13.1
+Date: Fri, 20 Nov 2026 03:57:15 +0000
+Message-ID: <590218.merged.1795147035@nixpkgs.nixlore.dev>
+In-Reply-To: <590218@nixpkgs.nixlore.dev>
+References: <590218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590228#pullrequestreview-5985332360
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590218
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as 0e7323291d8b44bfb5519f21ee3b8c4f72d73b11.
