@@ -1,31 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NeoNyaa" <NeoNyaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rexi: 1.2.1-unstable-2026-06-23 -> 1.2.1
-Date: Fri, 20 Nov 2026 04:39:00 +0000
-Message-ID: <590736.patch.f65430697b38@nixpkgs.nixlore.dev>
-In-Reply-To: <590736@nixpkgs.nixlore.dev>
-References: <590736@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_geode-cli_3.9.0_=E2=86=92_4.0.1?=
+Date: Fri, 20 Nov 2026 04:47:35 +0000
+Message-ID: <590737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590736/commits/f65430697b38cf83ac6d18540108a43ef113f41e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590737
+X-GitHub-Login: NeoNyaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rexi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/rexi/package.nix b/pkgs/by-name/re/rexi/package.nix
-index c3ec68b88149..c3af862d7270 100644
---- a/pkgs/by-name/re/rexi/package.nix
-+++ b/pkgs/by-name/re/rexi/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "rexi";
--  version = "1.2.1-unstable-2026-06-23";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+- Unstable (26.11)
+
+### Package name
+
+geode-cli
+
+### Upstream version
+
+4.0.1
+
+### Nixpkgs version
+
+3.9.0
+
+### Changelog
+
+https://github.com/geode-sdk/cli/releases#release-v4.0.0 & https://github.com/geode-sdk/cli/releases#release-v4.0.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@not-a-cowfr
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/590737
