@@ -1,53 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomi: 1.10.1 -> 1.11.0
-Date: Fri, 20 Nov 2026 17:20:40 +0000
-Message-ID: <590927.patch.ee55049ec794@nixpkgs.nixlore.dev>
-In-Reply-To: <590927@nixpkgs.nixlore.dev>
-References: <590927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {,python3Packages.}wasmtime: 50.0.1 -> 51.0.0
+Date: Fri, 20 Nov 2026 17:21:06 +0000
+Message-ID: <590928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590927/commits/ee55049ec7942e564a107abf8e3b00db7ec04b3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590928
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Release Notes: https://github.com/bytecodealliance/wasmtime/releases/v51.0.0
+Diff: https://github.com/bytecodealliance/wasmtime/compare/v50.0.1...v51.0.0
 
-diff --git a/pkgs/by-name/go/gomi/package.nix b/pkgs/by-name/go/gomi/package.nix
-index fbfb1af1cc28..fde88582bc81 100644
---- a/pkgs/by-name/go/gomi/package.nix
-+++ b/pkgs/by-name/go/gomi/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomi";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "babarot";
-     repo = "gomi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0ihj3HDMNGi/4w3fwQbIzc4b41SUyZI/Qvnp5z8RqLY=";
-+    hash = "sha256-6Jd5Yx5Gl1INo4dx6H7p/fQ4G/k4+4ULGcmzsJdQ5bI=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -24,12 +24,12 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-H0OTcWW7xn5QU6dYXT3XpZMJelSAcSqMT/msRiwm2Us=";
-+  vendorHash = "sha256-V2K9N7lbQuhk2bbRO0rGr3D/EV5Z34u2N8qbW4OhfwI=";
- 
-   subPackages = [ "." ];
- 
-   # Add version information fetched from the repository to ldflags.
--  # https://github.com/babarot/gomi/blob/v1.10.1/.goreleaser.yaml#L20-L22
-+  # https://github.com/babarot/gomi/blob/v1.11.0/.goreleaser.yaml#L20-L22
-   ldflags = [
-     "-X main.version=v${finalAttrs.version}"
-   ];
+Supersedes https://github.com/NixOS/nixpkgs/pull/590264
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590928
+base-commit: 12008c5c55b3396e47319bb11bb946fda353e003
