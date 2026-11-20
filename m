@@ -1,49 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python3Packages.pysigma: 1.5.0 -> 2.1.0, python3Packages.diskcache-community: init at 5.8.5
-Date: Fri, 20 Nov 2026 13:52:02 +0000
-Message-ID: <590869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.diskcache-community: init at 5.8.5
+Date: Fri, 20 Nov 2026 13:52:03 +0000
+Message-ID: <590869.patch.56af29b8b704@nixpkgs.nixlore.dev>
+In-Reply-To: <590869@nixpkgs.nixlore.dev>
+References: <590869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590869/commits/56af29b8b70481b1f022dcbf624d697d855ec09e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Disk and file backed persistent cache
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/secondwindoss/diskcache-community
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590869
-base-commit: fffeeef92db9efbe06d0b25928fbaf2b706e0913
+ .../diskcache-community/default.nix           | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/diskcache-community/default.nix
+
+diff --git a/pkgs/development/python-modules/diskcache-community/default.nix b/pkgs/development/python-modules/diskcache-community/default.nix
+new file mode 100644
+index 000000000000..f251ed06a015
+--- /dev/null
++++ b/pkgs/development/python-modules/diskcache-community/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  pytest-cov-stub,
++  pytest-django,
++  pytest-xdist,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "diskcache-community";
++  version = "5.8.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "secondwindoss";
++    repo = "diskcache-community";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MTSCyGPmt4UFuvgdz01ECLcwtuUwv8yXiA4o4piaLGc=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-django
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "diskcache_community" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Disk and file backed persistent cache";
++    homepage = "https://github.com/secondwindoss/diskcache-community";
++    changelog = "https://github.com/secondwindoss/diskcache-community/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c13168922aaa..a9186bf2d873 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4512,6 +4512,8 @@ self: super: with self; {
+ 
+   diskcache = callPackage ../development/python-modules/diskcache { };
+ 
++  diskcache-community = callPackage ../development/python-modules/diskcache-community { };
++
+   diskcache-stubs = callPackage ../development/python-modules/diskcache-stubs { };
+ 
+   disnake = callPackage ../development/python-modules/disnake { };
