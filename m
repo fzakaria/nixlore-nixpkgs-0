@@ -1,15 +1,15 @@
-From: "kalmenn" <kalmenn@users.noreply.github.com>
+From: "julianpoy" <julianpoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.pillow-jpls
-Date: Thu, 19 Nov 2026 05:21:38 +0000
-Message-ID: <582776.c7000538477@nixpkgs.nixlore.dev>
-In-Reply-To: <582776@nixpkgs.nixlore.dev>
-References: <582776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: add libraries needed for Remote Play Together to Steam environment
+Date: Fri, 20 Nov 2026 03:09:50 +0000
+Message-ID: <582780.c7029158839@nixpkgs.nixlore.dev>
+In-Reply-To: <582780@nixpkgs.nixlore.dev>
+References: <582780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582776#issuecomment-7000538477
-X-GitHub-Login: kalmenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582780#issuecomment-7029158839
+X-GitHub-Login: julianpoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks to have been fixed with 4ad534c10159f478d00961168e85743b74608ded
+I'm experiencing this as well. Can confirm that this fixes the issue.
