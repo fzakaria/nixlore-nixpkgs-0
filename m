@@ -1,62 +1,63 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc: fix loongarch64-linux build
-Date: Fri, 20 Nov 2026 22:29:00 +0000
-Message-ID: <591044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc: use quick flavour on loongarch64-linux
+Date: Fri, 20 Nov 2026 22:29:01 +0000
+Message-ID: <591044.patch.d9300dd352d3@nixpkgs.nixlore.dev>
+In-Reply-To: <591044@nixpkgs.nixlore.dev>
+References: <591044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044/commits/d9300dd352d3b927571149ba88fdbe8fc3b93866
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes the issue we encountered when building GHC 9.12 on loongarch64-linux: https://hydra.nix4loong.cn/build/55262/step/24/log/tail
-```
-Command line: /nix/store/0mhwkdqxr44288gxphcpyy9hfnxk2vnv-python3-3.14.10/bin/python3 /build/ghc-9.12.4.20261102-source/docs/users_guide/compare-flags.py --doc-flags _build/doc/html/users_guide/ghc-flags.txt --ghc /build/ghc-9.12.4.20261102-source/_build/stage1/bin/ghc
-===> Command failed with error code: 1
-ghc: internal error: scavenge_stack: weird activation record found on stack: 1275068909
-    (GHC version 9.12.4.20261102 for loongarch64_unknown_linux)
-    Please report this as a GHC bug:  https://www.haskell.org/ghc/reportabug
-```
-The workaround is to use the quick flavour, as initially reported at https://gitlab.haskell.org/ghc/ghc/-/work_items/25594 for riscv64 and s390x. We suspect these architectures might need the same workaround, which will be a one-line fix after this PR.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-6986298573.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591044
-base-commit: b29df482d521a3a52cb3d2eae1180bab2c5fe35b
+ .../compilers/ghc/common-hadrian.nix           | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 4fcdf3f1e462..d726f7bf80f3 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -59,9 +59,22 @@
+   enableRelocatedStaticLibs ?
+     stdenv.targetPlatform != stdenv.hostPlatform && !stdenv.targetPlatform.isWindows,
+ 
++  # Base Hadrian flavour to use.
++  # TODO(@sternenseemann): does using the static flavour make sense?
++  baseFlavour ?
++    if
++      useLLVM
++      && stdenv.targetPlatform.isLoongArch64
++      && stdenv.targetPlatform.isLinux
++      && lib.versionAtLeast version "9.12"
++    then
++      "quick"
++    else
++      "release",
++
+   # Exceeds Hydra output limit (at the time of writing ~3GB) when cross compiled to riscv64.
+   # A riscv64 cross-compiler fits into the limit comfortably.
+-  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64,
++  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64 && baseFlavour != "quick",
+ 
+   # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+@@ -103,8 +116,6 @@
+   # transformers as accepted by hadrian.
+   ghcFlavour ?
+     let
+-      # TODO(@sternenseemann): does using the static flavour make sense?
+-      baseFlavour = "release";
+       # Note: in case hadrian's flavour transformers cease being expressive
+       # enough for us, we'll need to resort to defining a "nixpkgs" flavour
+       # in hadrianUserSettings and using that instead.
+@@ -928,6 +939,7 @@ stdenv.mkDerivation (
+       inherit llvmPackages;
+       inherit enableShared;
+       inherit enableProfiledLibs;
++      inherit baseFlavour;
+       inherit hasHaddock;
+ 
+       # Expose hadrian used for bootstrapping, for debugging purposes
