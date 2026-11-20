@@ -1,53 +1,44 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whisparr_2: 2.2.0-develop.404 -> 2.3.0-release.455
-Date: Fri, 20 Nov 2026 20:27:17 +0000
-Message-ID: <590985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] whisparr_2: use openur-ffmpeg
+Date: Fri, 20 Nov 2026 20:27:18 +0000
+Message-ID: <590985.patch.4d31e7a6e955@nixpkgs.nixlore.dev>
+In-Reply-To: <590985@nixpkgs.nixlore.dev>
+References: <590985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590985/commits/4d31e7a6e955ced92ef5243f4f8e89d3fcef164d
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [changelog](https://github.com/Whisparr/Whisparr/compare/v2.2.0-develop.404...v2.3.0-release.455)
-- moves to the release branch instead of develop
-- replaces `ffmpeg-headless` with `openur-ffmpeg`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590985
-base-commit: aea7c6326bd3248138f5ae2629ed06d05edaef3b
+ pkgs/by-name/wh/whisparr_2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whisparr_2/package.nix b/pkgs/by-name/wh/whisparr_2/package.nix
+index d9b177ccc24a..3c7bcbabf9b8 100644
+--- a/pkgs/by-name/wh/whisparr_2/package.nix
++++ b/pkgs/by-name/wh/whisparr_2/package.nix
+@@ -3,11 +3,11 @@
+   dotnetCorePackages,
+   fetchFromGitHub,
+   fetchYarnDeps,
+-  ffmpeg-headless,
+   lib,
+   nix-update-script,
+   nixosTests,
+   nodejs-slim_24,
++  openur-ffmpeg,
+   sqlite,
+   stdenvNoCC,
+   writeText,
+@@ -16,7 +16,7 @@
+ }:
+ let
+   inherit (stdenvNoCC.hostPlatform.extensions) sharedLibrary;
+-  ffprobe = lib.getExe' ffmpeg-headless "ffprobe";
++  ffprobe = lib.getExe' openur-ffmpeg "ffprobe";
+   libsqlite3 = "${lib.getLib sqlite}/lib/libsqlite3${sharedLibrary}";
+   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
+ in
