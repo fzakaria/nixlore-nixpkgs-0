@@ -1,52 +1,117 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catacombgl: init at 0.5.7-beta
-Date: Fri, 20 Nov 2026 02:30:01 +0000
-Message-ID: <590713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catacombgl: init at 0.5.7-beta
+Date: Fri, 20 Nov 2026 02:30:02 +0000
+Message-ID: <590713.patch.5527402105b8@nixpkgs.nixlore.dev>
+In-Reply-To: <590713@nixpkgs.nixlore.dev>
+References: <590713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590713/commits/5527402105b803b72d2e8c6f1b89163fd4c90a3f
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-- Init [catacombgl](https://github.com/ArnoAnsems/CatacombGL)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590713
-base-commit: 930bfa77d4825bcfc391f022fed6f462eb999482
+ pkgs/by-name/ca/catacombgl/package.nix | 92 ++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ca/catacombgl/package.nix
+
+diff --git a/pkgs/by-name/ca/catacombgl/package.nix b/pkgs/by-name/ca/catacombgl/package.nix
+new file mode 100644
+index 000000000000..6bafd9688b52
+--- /dev/null
++++ b/pkgs/by-name/ca/catacombgl/package.nix
+@@ -0,0 +1,92 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  SDL2,
++  cmake,
++  copyDesktopItems,
++  ctestCheckHook,
++  gtest,
++  icoutils,
++  libGL,
++  makeDesktopItem,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "catacombgl";
++  version = "0.5.7-beta";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "ArnoAnsems";
++    repo = "CatacombGL";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XoWbjx3aqUSj3iPI3nZq6+Ky2u4XorrffWTZKAToYkw=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    copyDesktopItems
++    icoutils
++  ];
++
++  buildInputs = [
++    SDL2
++    libGL
++  ];
++
++  cmakeFlags = [ (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck) ];
++
++  doCheck = true;
++  nativeCheckInputs = [ ctestCheckHook ];
++  checkInputs = [ gtest ];
++
++  postInstall = ''
++    for size in 16 24 32 48 128; do
++      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
++      icotool --extract --width $size \
++        --output $out/share/icons/hicolor/''${size}x''${size}/apps/catacombgl.png \
++        $src/res/win/CatacombGL.ico
++    done
++  '';
++
++  ctestFlags = [
++    "--test-dir"
++    "src/Test"
++    "--no-tests=error"
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "catacombgl";
++      categories = [
++        "Game"
++        "ActionGame"
++      ];
++      comment = "Source port of Catacomb 3-D and the Catacomb Adventure Series";
++      desktopName = "CatacombGL";
++      exec = "CatacombGL";
++      icon = "catacombgl";
++    })
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "unstable"
++    ];
++  };
++
++  meta = {
++    description = "Source port of Catacomb 3-D and the Catacomb Adventure Series with OpenGL rendering";
++    homepage = "https://github.com/ArnoAnsems/CatacombGL";
++    changelog = "https://github.com/ArnoAnsems/CatacombGL/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.linux;
++    mainProgram = "CatacombGL";
++  };
++})
