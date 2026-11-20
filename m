@@ -1,100 +1,80 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] whisparr_3: use openur-ffmpeg
-Date: Fri, 20 Nov 2026 23:43:14 +0000
-Message-ID: <591073.patch.0c9e0dd868a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] whisparr_3: link against nixpkgs sqlite
+Date: Fri, 20 Nov 2026 23:43:15 +0000
+Message-ID: <591073.patch.7b701b052a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <591073@nixpkgs.nixlore.dev>
 References: <591073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591073/commits/0c9e0dd868a877da02c9b16fc19aee70d4b61df7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591073/commits/7b701b052a7e0b0373f0b168921327ed2f902566
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wh/whisparr_3/deps.json   |  5 -----
- pkgs/by-name/wh/whisparr_3/package.nix | 23 ++++++++++++++++-------
- 2 files changed, 16 insertions(+), 12 deletions(-)
+ pkgs/by-name/wh/whisparr_3/deps.json   | 5 -----
+ pkgs/by-name/wh/whisparr_3/package.nix | 6 ++++++
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/wh/whisparr_3/deps.json b/pkgs/by-name/wh/whisparr_3/deps.json
-index 8b565b0da6db..ca214a7d15c7 100644
+index ca214a7d15c7..6ac3e19809a5 100644
 --- a/pkgs/by-name/wh/whisparr_3/deps.json
 +++ b/pkgs/by-name/wh/whisparr_3/deps.json
-@@ -580,11 +580,6 @@
-     "version": "5.5.0.45",
-     "hash": "sha256-qAFidvqAlWs9PqIkCRzqLntyQb6JP5dV74iEjxvoByk="
+@@ -620,11 +620,6 @@
+     "version": "1.4.2",
+     "hash": "sha256-/giVqikworG2XKqfN9uLyjUSXr35zBuZ2FX2r8X/WUY="
    },
 -  {
--    "pname": "Openur.FFprobeStatic",
--    "version": "9.0.2.508",
--    "hash": "sha256-t0Wt2qnASgd8sL116Gl9qRW3TNTsB7mD6TAwvdTdEEE="
+-    "pname": "SourceGear.sqlite3",
+-    "version": "3.53.4",
+-    "hash": "sha256-PrKw/AkB++CbeDloscGwAurHh4BT/kfTCed9ImgBDZo="
 -  },
    {
-     "pname": "Polly",
-     "version": "8.8.0",
+     "pname": "Swashbuckle.AspNetCore.Annotations",
+     "version": "10.3.0",
 diff --git a/pkgs/by-name/wh/whisparr_3/package.nix b/pkgs/by-name/wh/whisparr_3/package.nix
-index fa27d9012a07..bfc9bc1decde 100644
+index bfc9bc1decde..c4e0694cebc3 100644
 --- a/pkgs/by-name/wh/whisparr_3/package.nix
 +++ b/pkgs/by-name/wh/whisparr_3/package.nix
-@@ -8,13 +8,16 @@
-   nix-update-script,
+@@ -9,13 +9,16 @@
    nixosTests,
    nodejs-slim_24,
--  servarr-ffmpeg,
-+  openur-ffmpeg,
+   openur-ffmpeg,
++  sqlite,
    stdenvNoCC,
--  withFFmpeg ? true,
    writeText,
    yarnBuildHook,
    yarnConfigHook,
  }:
-+let
-+  ffprobe = lib.getExe' openur-ffmpeg "ffprobe";
-+  rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
-+in
+ let
++  inherit (stdenvNoCC.hostPlatform.extensions) sharedLibrary;
+   ffprobe = lib.getExe' openur-ffmpeg "ffprobe";
++  libsqlite3 = "${lib.getLib sqlite}/lib/libsqlite3${sharedLibrary}";
+   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
+ in
  buildDotnetModule (finalAttrs: {
-   pname = "whisparr";
-   version = "3.6.5-release.1886";
-@@ -42,16 +45,18 @@ buildDotnetModule (finalAttrs: {
-     })
-   ];
+@@ -48,6 +51,7 @@ buildDotnetModule (finalAttrs: {
+   postPatch = ''
+     dotnet package remove Openur.FFprobeStatic --project src/NzbDrone.Core/Whisparr.Core.csproj
+     dotnet package remove Openur.FFprobeStatic --project src/NzbDrone.Test.Common/Whisparr.Test.Common.csproj
++    dotnet package remove SourceGear.sqlite3 --project src/NzbDrone.Common/Whisparr.Common.csproj
+     mv src/NuGet.config NuGet.Config
+   '';
  
--  postPatch = "mv src/NuGet.config NuGet.Config";
-+  postPatch = ''
-+    dotnet package remove Openur.FFprobeStatic --project src/NzbDrone.Core/Whisparr.Core.csproj
-+    dotnet package remove Openur.FFprobeStatic --project src/NzbDrone.Test.Common/Whisparr.Test.Common.csproj
-+    mv src/NuGet.config NuGet.Config
-+  '';
- 
-   installPath = "${placeholder "out"}/lib/whisparr/bin";
- 
-   postInstall = ''
+@@ -57,6 +61,7 @@ buildDotnetModule (finalAttrs: {
      cp -a ${finalAttrs.passthru.frontend} $dotnetInstallPath/UI
      cp ${finalAttrs.passthru.package_info} $dotnetInstallPath/../package_info
--  ''
--  + lib.optionalString withFFmpeg ''
--    ln -sf ${lib.getExe' servarr-ffmpeg "ffprobe"} $dotnetInstallPath/ffprobe
-+    ln -s ${ffprobe} "$dotnetInstallPath"/ffprobe
+     ln -s ${ffprobe} "$dotnetInstallPath"/ffprobe
++    ln -s ${libsqlite3} "$dotnetInstallPath"/libe_sqlite3${sharedLibrary}
    '';
  
    dotnet-sdk = dotnetCorePackages.sdk_10_0_1xx;
-@@ -71,13 +76,17 @@ buildDotnetModule (finalAttrs: {
-     "--property:AssemblyVersion=${finalAttrs.versionForDotnet}"
-     "--property:Copyright=Copyright whisparr.com (${finalAttrs.meta.license.fullName})"
-     "--property:EnableAnalyzers=false"
-+    "--property:RuntimeIdentifier=${rid}"
-     "--property:TargetFramework=net10.0"
-   ];
+@@ -85,6 +90,7 @@ buildDotnetModule (finalAttrs: {
  
-   __darwinAllowLocalNetworking = true;
-   doCheck = true;
- 
--  preCheck = lib.optionalString stdenvNoCC.buildPlatform.isDarwin ''
-+  preCheck = ''
-+    ln -s ${ffprobe} _tests/net10.0/${rid}/ffprobe
-+  ''
-+  + lib.optionalString stdenvNoCC.buildPlatform.isDarwin ''
+   preCheck = ''
+     ln -s ${ffprobe} _tests/net10.0/${rid}/ffprobe
++    ln -s ${libsqlite3} _tests/net10.0/${rid}/libe_sqlite3${sharedLibrary}
+   ''
+   + lib.optionalString stdenvNoCC.buildPlatform.isDarwin ''
      export CFFIXED_USER_HOME="$HOME"
-   '';
- 
