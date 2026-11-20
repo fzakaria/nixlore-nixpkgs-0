@@ -1,38 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycoin: disable test requiring network
-Date: Fri, 20 Nov 2026 22:28:15 +0000
-Message-ID: <591034.c7052150150@nixpkgs.nixlore.dev>
-In-Reply-To: <591034@nixpkgs.nixlore.dev>
-References: <591034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretix: 2026.9.2 -> 2026.9.3
+Date: Fri, 20 Nov 2026 22:28:23 +0000
+Message-ID: <591043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591034#issuecomment-7052150150
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591043
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://pretix.eu/about/en/blog/20261120-release-2026-9-3-adyen/ https://github.com/pretix/pretix/compare/v2026.9.2...v2026.9.3
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Fixes:
+CVE-2026-131163, CVE-2026-131164, CVE-2026-131165, CVE-2026-131166, CVE-2026-131167, CVE-2026-131168, CVE-2026-131169, CVE-2026-131170
 
-Command: `nixpkgs-review pr 591034`
-Commit: [`a4945655e9305eb2395051cbf28c418753e19a47`](https://github.com/NixOS/nixpkgs/commit/a4945655e9305eb2395051cbf28c418753e19a47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4945655e9305eb2395051cbf28c418753e19a47..pull/591034/head))
-Merge: [`3d039bc6b76f60a9950eb57d851c92119d540ac0`](https://github.com/NixOS/nixpkgs/commit/3d039bc6b76f60a9950eb57d851c92119d540ac0)
+## Things done
 
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44828625576/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- pycoin (python314Packages.pycoin)
-- python313Packages.pycoin
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- pycoin (python314Packages.pycoin)
-- python313Packages.pycoin
+GitHub: https://github.com/NixOS/nixpkgs/pull/591043
+base-commit: 0b9dcd2e9a6d0ce1ddb6c1bc0d31cb9a5e4176e5
