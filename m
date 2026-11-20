@@ -1,276 +1,62 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cairo: enable structuredAttrs, use literal package name in url, remove let
-Date: Fri, 20 Nov 2026 12:57:11 +0000
-Message-ID: <590846.patch.ab07b34e0a31@nixpkgs.nixlore.dev>
-In-Reply-To: <590846@nixpkgs.nixlore.dev>
-References: <590846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aerosandbox: fix PyPI wheel fetch
+Date: Fri, 20 Nov 2026 12:58:37 +0000
+Message-ID: <590847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590846/commits/ab07b34e0a318adc8a77c3cb1b29d7a955fbc93b
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590847
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With only 'version' remaining it seems unnecessary.
+## Things done
+The AeroSandbox 4.2.10 wheel is published with a lowercase filename:
 
-Huge diff because of nixfmt / whitespace.
+`aerosandbox-4.2.10-py3-none-any.whl`
+
+The package expression used `pname = "AeroSandbox"` with `fetchPypi`, resulting in a legacy URL that returns 404. Changing the fetcher's project name to lowercase fixes the URL.
+
+Also updated the hash to match the published wheel.
+
+Verified:
+- The previous URL returns HTTP 404.
+- The lowercase URL redirects to the published wheel.
+- The wheel hash matches the updated Nix hash.
+- Local build succeeds with `nix build -L .#python3Packages.aerosandbox`.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ca/cairo/package.nix | 245 +++++++++++++++---------------
- 1 file changed, 122 insertions(+), 123 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cairo/package.nix b/pkgs/by-name/ca/cairo/package.nix
-index fb386ce70652..56e215fb4334 100644
---- a/pkgs/by-name/ca/cairo/package.nix
-+++ b/pkgs/by-name/ca/cairo/package.nix
-@@ -27,128 +27,127 @@
- let
-   inherit (lib) optional optionals;
- in
--stdenv.mkDerivation (
--  finalAttrs:
--  let
--    inherit (finalAttrs) pname version;
--  in
--  {
--    pname = "cairo";
--    version = "1.18.6";
--
--    src = fetchurl {
--      url = "https://cairographics.org/${
--        if lib.mod (builtins.fromJSON (lib.versions.minor version)) 2 == 0 then "releases" else "snapshots"
--      }/${pname}-${version}.tar.xz";
--      hash = "sha256-HHZzCBdDN6dGlNoPPsBpwnFFIWOh70VAlkxQwwHxV9Q=";
--    };
--
--    outputs = [
--      "out"
--      "dev"
--      "devdoc"
--    ];
--    outputBin = "dev"; # very small
--    separateDebugInfo = true;
--
--    nativeBuildInputs = [
--      gtk-doc
--      meson
--      ninja
--      pkg-config
--      python3
--    ];
--
--    buildInputs = [
--      docbook_xsl
--      lzo
--    ];
--
--    propagatedBuildInputs = [
--      fontconfig
--      freetype
--      pixman
--      libpng
--      zlib
--    ]
--    ++ optionals x11Support [
--      libxext
--      libxrender
--    ]
--    ++ optionals xcbSupport [ libxcb ]
--    ++ optional gobjectSupport glib; # TODO: maybe liblzo but what would it be for here?
--
--    strictDeps = true;
--
--    mesonFlags = [
--      "-Dgtk_doc=true"
--
--      # error: #error config.h must be included before this header
--      "-Dsymbol-lookup=disabled"
--
--      # Only used in tests, causes a dependency cycle
--      "-Dspectre=disabled"
--
--      (lib.mesonEnable "glib" gobjectSupport)
--      (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
--      (lib.mesonEnable "xlib" x11Support)
--      (lib.mesonEnable "xcb" xcbSupport)
--    ]
--    ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--      "--cross-file=${builtins.toFile "cross-file.conf" ''
--        [properties]
--        ipc_rmid_deferred_release = ${
--          {
--            linux = "true";
--            freebsd = "true";
--          }
--          .${stdenv.hostPlatform.parsed.kernel.name} or "false"
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cairo";
-+  version = "1.18.6";
-+
-+  src = fetchurl {
-+    url = "https://cairographics.org/${
-+      if lib.mod (builtins.fromJSON (lib.versions.minor finalAttrs.version)) 2 == 0 then
-+        "releases"
-+      else
-+        "snapshots"
-+    }/cairo-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-HHZzCBdDN6dGlNoPPsBpwnFFIWOh70VAlkxQwwHxV9Q=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "devdoc"
-+  ];
-+  outputBin = "dev"; # very small
-+  separateDebugInfo = true;
-+
-+  nativeBuildInputs = [
-+    gtk-doc
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    docbook_xsl
-+    lzo
-+  ];
-+
-+  propagatedBuildInputs = [
-+    fontconfig
-+    freetype
-+    pixman
-+    libpng
-+    zlib
-+  ]
-+  ++ optionals x11Support [
-+    libxext
-+    libxrender
-+  ]
-+  ++ optionals xcbSupport [ libxcb ]
-+  ++ optional gobjectSupport glib; # TODO: maybe liblzo but what would it be for here?
-+
-+  strictDeps = true;
-+
-+  mesonFlags = [
-+    "-Dgtk_doc=true"
-+
-+    # error: #error config.h must be included before this header
-+    "-Dsymbol-lookup=disabled"
-+
-+    # Only used in tests, causes a dependency cycle
-+    "-Dspectre=disabled"
-+
-+    (lib.mesonEnable "glib" gobjectSupport)
-+    (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
-+    (lib.mesonEnable "xlib" x11Support)
-+    (lib.mesonEnable "xcb" xcbSupport)
-+  ]
-+  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    "--cross-file=${builtins.toFile "cross-file.conf" ''
-+      [properties]
-+      ipc_rmid_deferred_release = ${
-+        {
-+          linux = "true";
-+          freebsd = "true";
-         }
--      ''}"
--    ];
--
--    preConfigure = ''
--      patchShebangs version.py
-+        .${stdenv.hostPlatform.parsed.kernel.name} or "false"
-+      }
-+    ''}"
-+  ];
-+
-+  preConfigure = ''
-+    patchShebangs version.py
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = false; # fails
-+
-+  postInstall = ''
-+    # Work around broken `Requires.private' that prevents Freetype
-+    # `-I' flags to be propagated.
-+    sed -i "$out/lib/pkgconfig/cairo.pc" \
-+        -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype.dev}/include/freetype2 -I${freetype.dev}/include|g'
-+  '';
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "2D graphics library with support for multiple output devices";
-+    mainProgram = "cairo-trace";
-+    longDescription = ''
-+      Cairo is a 2D graphics library with support for multiple output
-+      devices.  Currently supported output targets include the X
-+      Window System, XCB, Quartz, Win32, image buffers, PostScript,
-+      PDF, and SVG file output.
-+
-+      Cairo is designed to produce consistent output on all output
-+      media while taking advantage of display hardware acceleration
-+      when available (e.g., through the X Render Extension).
-     '';
--
--    enableParallelBuilding = true;
--
--    doCheck = false; # fails
--
--    postInstall = ''
--      # Work around broken `Requires.private' that prevents Freetype
--      # `-I' flags to be propagated.
--      sed -i "$out/lib/pkgconfig/cairo.pc" \
--          -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype.dev}/include/freetype2 -I${freetype.dev}/include|g'
--    '';
--
--    passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--
--    meta = {
--      description = "2D graphics library with support for multiple output devices";
--      mainProgram = "cairo-trace";
--      longDescription = ''
--        Cairo is a 2D graphics library with support for multiple output
--        devices.  Currently supported output targets include the X
--        Window System, XCB, Quartz, Win32, image buffers, PostScript,
--        PDF, and SVG file output.
--
--        Cairo is designed to produce consistent output on all output
--        media while taking advantage of display hardware acceleration
--        when available (e.g., through the X Render Extension).
--      '';
--      homepage = "http://cairographics.org/";
--      license = with lib.licenses; [
--        lgpl2Plus
--        mpl10
--      ];
--      pkgConfigModules = [
--        "cairo-pdf"
--        "cairo-ps"
--        "cairo-svg"
--      ]
--      ++ lib.optional gobjectSupport "cairo-gobject";
--      platforms = lib.platforms.all;
--    };
--  }
--)
-+    homepage = "http://cairographics.org/";
-+    license = with lib.licenses; [
-+      lgpl2Plus
-+      mpl10
-+    ];
-+    pkgConfigModules = [
-+      "cairo-pdf"
-+      "cairo-ps"
-+      "cairo-svg"
-+    ]
-+    ++ lib.optional gobjectSupport "cairo-gobject";
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/590847
+base-commit: fffeeef92db9efbe06d0b25928fbaf2b706e0913
