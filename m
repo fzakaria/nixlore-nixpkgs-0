@@ -1,52 +1,45 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meshcentral: unpin nodejs_22
-Date: Fri, 20 Nov 2026 02:36:35 +0000
-Message-ID: <590715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meshcentral: unpin nodejs_22
+Date: Fri, 20 Nov 2026 02:36:36 +0000
+Message-ID: <590715.patch.2e64b05809c0@nixpkgs.nixlore.dev>
+In-Reply-To: <590715@nixpkgs.nixlore.dev>
+References: <590715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590715/commits/2e64b05809c048d87f6b3a990cd04e0c828cc19f
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #581880.
-
-Unpins nodejs_22 since it's eol, it builds and runs fine with the default nodejs and the same npmDepsHash.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590715
-base-commit: 9718a921f721ac094ab77de49ab67855804b4fe5
+ pkgs/by-name/me/meshcentral/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/me/meshcentral/package.nix b/pkgs/by-name/me/meshcentral/package.nix
+index 486572052d15..da04f17215be 100644
+--- a/pkgs/by-name/me/meshcentral/package.nix
++++ b/pkgs/by-name/me/meshcentral/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  nodejs_22,
++  nodejs,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -17,10 +17,9 @@ buildNpmPackage (finalAttrs: {
+   };
+ 
+   npmDepsHash = "sha256-7AajJbMRirj1diuSIHC8MgYMChsZfvq1t+IBk0y/46Y=";
+-  # Using the npmDeps with a newer nodejs causes `npm ci` errors, also upstream
+-  # states they stick to the LTS version of nodejs:
+-  # https://meshcentral.com/docs/MeshCentral2InstallGuide.pdf
+-  nodejs = nodejs_22;
++
++  # node-gyp needs distutils
++  nativeBuildInputs = [ (nodejs.python.withPackages (ps: [ ps.setuptools ])) ];
+ 
+   patches = [
+     ./fix-js-include-paths.patch
