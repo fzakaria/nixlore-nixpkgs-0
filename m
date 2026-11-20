@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.104.0 -> 2.105.0
-Date: Fri, 20 Nov 2026 03:33:33 +0000
-Message-ID: <590706.c7029513925@nixpkgs.nixlore.dev>
-In-Reply-To: <590706@nixpkgs.nixlore.dev>
-References: <590706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coc-yank: unpin nodejs_22
+Date: Fri, 20 Nov 2026 03:36:07 +0000
+Message-ID: <590723.c7029552383@nixpkgs.nixlore.dev>
+In-Reply-To: <590723@nixpkgs.nixlore.dev>
+References: <590723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590706#issuecomment-7029513925
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590723#issuecomment-7029552383
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 590706 --tests`
-Commit: `6e453b6612fd9ed898c57c65df0952c57124c85f`
+Command: `nixpkgs-review pr 590723`
+Commit: `82d5e2caf8b3e337827e1e83118bfecda876d70d`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  ✅ 12 packages built:
+  ✅ 2 packages built:
 
-- gh (github-cli)
-- gh-gonest
-- glab-tui
-- gh-f
-- gh-contribs
-- gh-signoff
-- gh-notify
-- octorus
-- ghui
-- gitfetch
-- gsd
-- t3code
-
----
-### `aarch64-darwin`
-
-  ✅ 12 packages built:
-
-- gh (github-cli)
-- gh-f
-- gh-notify
-- gh-contribs
-- glab-tui
-- octorus
-- gh-signoff
-- gh-gonest
-- gitfetch
-- gsd
-- ghui
-- t3code
+- coc-yank
+- vimPlugins.coc-yank
