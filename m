@@ -1,20 +1,24 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.aotriton: fix hydra log exhaustion
-Date: Fri, 20 Nov 2026 13:30:13 +0000
-Message-ID: <590778.r5993445001@nixpkgs.nixlore.dev>
-In-Reply-To: <590778@nixpkgs.nixlore.dev>
-References: <590778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitlab: 19.5.6 -> 19.5.8
+Date: Fri, 20 Nov 2026 13:31:50 +0000
+Message-ID: <590861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590778#pullrequestreview-5993445001
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #590764.
 
-finished building aotriton, raw log size is 41.37 MiB, within hydra limits
-thanks!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: jys1670 <jys1670@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590861
+base-commit: 6038dc99534b538a3c13a048ea029e694b7c961b
