@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.13.3 -> 0.13.4
-Date: Fri, 20 Nov 2026 17:49:31 +0000
-Message-ID: <590917.c7046628756@nixpkgs.nixlore.dev>
-In-Reply-To: <590917@nixpkgs.nixlore.dev>
-References: <590917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {,python3Packages.}wasmtime: 50.0.1 -> 51.0.0
+Date: Fri, 20 Nov 2026 17:52:58 +0000
+Message-ID: <590928.c7046699460@nixpkgs.nixlore.dev>
+In-Reply-To: <590928@nixpkgs.nixlore.dev>
+References: <590928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590917#issuecomment-7046628756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590928#issuecomment-7046699460
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
 
-Command: `nixpkgs-review pr 590917`
-Commit: [`a453d1d3ceaca896a0e49a871046b9916579d680`](https://github.com/NixOS/nixpkgs/commit/a453d1d3ceaca896a0e49a871046b9916579d680) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a453d1d3ceaca896a0e49a871046b9916579d680..pull/590917/head))
-Merge: [`cf92585a0c0835de84240c6616b1477045ac0109`](https://github.com/NixOS/nixpkgs/commit/cf92585a0c0835de84240c6616b1477045ac0109)
+Command: `nixpkgs-review pr 590928`
+Commit: [`97ba7df13065f02f6f310074015432db0507f32e`](https://github.com/NixOS/nixpkgs/commit/97ba7df13065f02f6f310074015432db0507f32e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97ba7df13065f02f6f310074015432db0507f32e..pull/590928/head))
+Merge: [`5740cc11a8701326a065f2f78cc7305feb86f330`](https://github.com/NixOS/nixpkgs/commit/5740cc11a8701326a065f2f78cc7305feb86f330)
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/44781841417/attempts/2
+Triggered by @nekowinston (79978224)
+Logs: https://github.com/nekowinston/nixpkgs-review-gha/actions/runs/44783222931/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:white_check_mark: 21 packages built:
 
-- entire
+- python313Packages.itkwasm
+- python313Packages.itkwasm-downsample-emscripten
+- python313Packages.itkwasm-image-io
+- python313Packages.itkwasm-image-io-emscripten
+- python313Packages.itkwasm-image-io-wasi
+- python313Packages.itkwasm-downsample-wasi
+- python313Packages.itkwasm-downsample
+- python313Packages.wasmtime
+- python314Packages.itkwasm
+- python314Packages.itkwasm-downsample
+- python314Packages.itkwasm-downsample-emscripten
+- python314Packages.itkwasm-downsample-wasi
+- python314Packages.itkwasm-image-io
+- python314Packages.itkwasm-image-io-emscripten
+- python314Packages.itkwasm-image-io-wasi
+- python313Packages.ngff-zarr
+- python314Packages.ngff-zarr
+- python314Packages.wasmtime
+- wasmtime
+- python313Packages.multiscale-spatial-image
+- python314Packages.multiscale-spatial-image
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:white_check_mark: 17 packages built:
 
-- entire
+- python313Packages.itkwasm
+- python313Packages.itkwasm-downsample-emscripten
+- python313Packages.itkwasm-image-io
+- python313Packages.itkwasm-image-io-emscripten
+- python313Packages.itkwasm-image-io-wasi
+- python313Packages.wasmtime
+- python313Packages.itkwasm-downsample-wasi
+- python313Packages.itkwasm-downsample
+- python314Packages.itkwasm
+- python314Packages.itkwasm-downsample-emscripten
+- python314Packages.itkwasm-downsample-wasi
+- python314Packages.itkwasm-downsample
+- python314Packages.itkwasm-image-io-emscripten
+- python314Packages.wasmtime
+- wasmtime
+- python314Packages.itkwasm-image-io-wasi
+- python314Packages.itkwasm-image-io
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:white_check_mark: 17 packages built:
 
-- entire
+- python313Packages.itkwasm
+- python313Packages.itkwasm-downsample
+- python313Packages.itkwasm-downsample-emscripten
+- python313Packages.itkwasm-downsample-wasi
+- python313Packages.itkwasm-image-io
+- python313Packages.itkwasm-image-io-emscripten
+- python313Packages.itkwasm-image-io-wasi
+- python313Packages.wasmtime
+- python314Packages.itkwasm
+- python314Packages.itkwasm-downsample
+- python314Packages.itkwasm-downsample-emscripten
+- python314Packages.itkwasm-downsample-wasi
+- python314Packages.itkwasm-image-io
+- python314Packages.itkwasm-image-io-emscripten
+- python314Packages.itkwasm-image-io-wasi
+- python314Packages.wasmtime
+- wasmtime
