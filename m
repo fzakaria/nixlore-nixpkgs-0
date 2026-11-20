@@ -1,51 +1,41 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildVscode: add extraPostPatch argument
-Date: Fri, 20 Nov 2026 21:17:10 +0000
-Message-ID: <591002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildVscode: add extraPostPatch argument
+Date: Fri, 20 Nov 2026 21:17:11 +0000
+Message-ID: <591002.patch.f8516a46788d@nixpkgs.nixlore.dev>
+In-Reply-To: <591002@nixpkgs.nixlore.dev>
+References: <591002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591002/commits/f8516a46788de3c8e8024bf4d46616a597503e27
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-motivation https://github.com/NixOS/nixpkgs/pull/589441
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591002
-base-commit: 23e44b305f868fd448148a14ee3cfad49ba2270e
+ pkgs/applications/editors/vscode/generic.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 0d4f23929221..19918a547544 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -77,6 +77,8 @@
+ 
+   extraNativeBuildInputs ? [ ],
+ 
++  extraPostPatch ? "",
++
+   # Customize FHS environment
+   # Function that takes default buildFHSEnv arguments and returns modified arguments
+   customizeFHSEnv ? args: args,
+@@ -492,7 +494,8 @@ stdenv.mkDerivation (
+           ''
+             chmod +x ${vscodeRipgrep}
+           ''
+-      );
++      )
++      + extraPostPatch;
+ 
+     postFixup = lib.optionalString stdenv.hostPlatform.isLinux (
+       ''
