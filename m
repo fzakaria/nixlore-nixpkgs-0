@@ -1,27 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] methane: add riscv64-linux support
-Date: Fri, 20 Nov 2026 08:26:21 +0000
-Message-ID: <574262.c7034360011@nixpkgs.nixlore.dev>
-In-Reply-To: <574262@nixpkgs.nixlore.dev>
-References: <574262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.posit.shiny: init at 1.5.1
+Date: Fri, 20 Nov 2026 08:50:17 +0000
+Message-ID: <574476.r5989846117@nixpkgs.nixlore.dev>
+In-Reply-To: <574476@nixpkgs.nixlore.dev>
+References: <574476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574262#issuecomment-7034360011
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574476#pullrequestreview-5989846117
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved following the successful run of `nixpkgs-review`. This pull request looks good to me.
 
-Command: `nixpkgs-review pr 574262 --package pkgsCross.riscv64.methane`
-Commit: `12319cb781fb1a37887d7bc267e29bd0245cdf19`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsCross.riscv64.methane
+Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
