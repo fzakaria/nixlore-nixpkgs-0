@@ -1,58 +1,50 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] bazarr: 1.6.0 -> 1.6.1
-Date: Fri, 20 Nov 2026 17:47:30 +0000
-Message-ID: <590938.patch.68f6da4c3773@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] bazarr: 1.6.1 -> 1.6.2
+Date: Fri, 20 Nov 2026 17:47:31 +0000
+Message-ID: <590938.patch.e641c618ab2b@nixpkgs.nixlore.dev>
 In-Reply-To: <590938@nixpkgs.nixlore.dev>
 References: <590938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590938/commits/68f6da4c377365133b635714838c8128508fe9ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590938/commits/e641c618ab2b0051fc2e0fbd0b779b6b02f834d0
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99b212d6c7fe7c484515a5579a1a7fb3652bb20b)
+https://github.com/morpheus65535/bazarr/releases/tag/v1.6.2
+
+(cherry picked from commit 9871fe9f1a1dc9fd3cca15c488c29a705041df99)
 ---
- pkgs/by-name/ba/bazarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ba/bazarr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-index b984bf389e43..2ef6fec81732 100644
+index 2ef6fec81732..fa97f688597d 100644
 --- a/pkgs/by-name/ba/bazarr/package.nix
 +++ b/pkgs/by-name/ba/bazarr/package.nix
-@@ -6,19 +6,19 @@
-   lib,
-   nix-update-script,
-   nixosTests,
--  nodejs_22,
-+  nodejs_24,
-   python313Packages,
-   unar,
+@@ -12,13 +12,13 @@
  }:
  python313Packages.buildPythonApplication (finalAttrs: {
    pname = "bazarr";
--  version = "1.6.0";
-+  version = "1.6.1";
+-  version = "1.6.1";
++  version = "1.6.2";
  
    src = fetchFromGitHub {
      owner = "morpheus65535";
      repo = "bazarr";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-r3H0JEcGYzQOTHVR/zONmtOIF+LnJd+qn2pcAj8vdOA=";
-+    hash = "sha256-m9429gSt9xrA3N9w6eIBtHmQWOZDiRKIsu52fusQutU=";
+-    hash = "sha256-m9429gSt9xrA3N9w6eIBtHmQWOZDiRKIsu52fusQutU=";
++    hash = "sha256-5bhNbLfuL1wzraO3UypRRstC1+ULTaFVNJC++Qov6AE=";
    };
  
    dependencies = with python313Packages; [
-@@ -74,9 +74,9 @@ python313Packages.buildPythonApplication (finalAttrs: {
+@@ -76,7 +76,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
  
-       sourceRoot = "${finalAttrs.src.name}/frontend";
+       nodejs = nodejs_24;
  
--      nodejs = nodejs_22;
-+      nodejs = nodejs_24;
- 
--      npmDepsHash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
-+      npmDepsHash = "sha256-82hLGQBuymU7DhDn+aYQIay1cVR+d4E3nU+ZNhJ8xJ0=";
+-      npmDepsHash = "sha256-82hLGQBuymU7DhDn+aYQIay1cVR+d4E3nU+ZNhJ8xJ0=";
++      npmDepsHash = "sha256-uvUXk5+/WOfFRuBnC/SQOkau+0uIkJ4OTofMXckmwzw=";
  
        nativeBuildInputs = [ dart-sass ];
  
