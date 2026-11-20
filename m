@@ -1,50 +1,66 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] bazarr: 1.6.1 -> 1.6.2
-Date: Fri, 20 Nov 2026 17:47:31 +0000
-Message-ID: <590938.patch.e641c618ab2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] bazarr: unpin Python
+Date: Fri, 20 Nov 2026 17:47:32 +0000
+Message-ID: <590938.patch.5689f3f7abe5@nixpkgs.nixlore.dev>
 In-Reply-To: <590938@nixpkgs.nixlore.dev>
 References: <590938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590938/commits/e641c618ab2b0051fc2e0fbd0b779b6b02f834d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590938/commits/5689f3f7abe55625c9a80b27549f10b1917839d6
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/morpheus65535/bazarr/releases/tag/v1.6.2
+Some of the 3.13 dependencies no longer build, and we really shouldn't
+be doing this anyway.
 
-(cherry picked from commit 9871fe9f1a1dc9fd3cca15c488c29a705041df99)
+(cherry picked from commit 10a3913ed535a2b25d198569e3c7a6d0bc8f67fb)
 ---
- pkgs/by-name/ba/bazarr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/bazarr/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-index 2ef6fec81732..fa97f688597d 100644
+index fa97f688597d..fc109ebf8334 100644
 --- a/pkgs/by-name/ba/bazarr/package.nix
 +++ b/pkgs/by-name/ba/bazarr/package.nix
-@@ -12,13 +12,13 @@
+@@ -7,10 +7,10 @@
+   nix-update-script,
+   nixosTests,
+   nodejs_24,
+-  python313Packages,
++  python3Packages,
+   unar,
  }:
- python313Packages.buildPythonApplication (finalAttrs: {
+-python313Packages.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
    pname = "bazarr";
--  version = "1.6.1";
-+  version = "1.6.2";
+   version = "1.6.2";
  
-   src = fetchFromGitHub {
-     owner = "morpheus65535";
-     repo = "bazarr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m9429gSt9xrA3N9w6eIBtHmQWOZDiRKIsu52fusQutU=";
-+    hash = "sha256-5bhNbLfuL1wzraO3UypRRstC1+ULTaFVNJC++Qov6AE=";
+@@ -21,7 +21,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-5bhNbLfuL1wzraO3UypRRstC1+ULTaFVNJC++Qov6AE=";
    };
  
-   dependencies = with python313Packages; [
-@@ -76,7 +76,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
+-  dependencies = with python313Packages; [
++  dependencies = with python3Packages; [
+     lxml
+     numpy
+     pillow
+@@ -53,7 +53,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
+       }
+     }" > $out/lib/bazarr/package_info
  
-       nodejs = nodejs_24;
+-    makeWrapper ${lib.getExe python313Packages.python} $out/bin/bazarr \
++    makeWrapper ${lib.getExe python3Packages.python} $out/bin/bazarr \
+       --add-flags $out/lib/bazarr/bazarr.py \
+       --prefix PATH : ${
+         lib.makeBinPath [
+@@ -61,7 +61,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
+           unar
+         ]
+       } \
+-      --prefix PYTHONPATH : ${python313Packages.makePythonPath finalAttrs.passthru.dependencies} \
++      --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \
+       --set PYTHONNOUSERSITE true
  
--      npmDepsHash = "sha256-82hLGQBuymU7DhDn+aYQIay1cVR+d4E3nU+ZNhJ8xJ0=";
-+      npmDepsHash = "sha256-uvUXk5+/WOfFRuBnC/SQOkau+0uIkJ4OTofMXckmwzw=";
- 
-       nativeBuildInputs = [ dart-sass ];
- 
+     runHook postInstall
