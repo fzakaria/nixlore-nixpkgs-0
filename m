@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
-Date: Thu, 19 Nov 2026 19:38:59 +0000
-Message-ID: <572290.c7020136900@nixpkgs.nixlore.dev>
-In-Reply-To: <572290@nixpkgs.nixlore.dev>
-References: <572290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: fix ROCm MPI install checks without a GPU
+Date: Fri, 20 Nov 2026 04:56:07 +0000
+Message-ID: <572343.r5987708236@nixpkgs.nixlore.dev>
+In-Reply-To: <572343@nixpkgs.nixlore.dev>
+References: <572343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#issuecomment-7020136900
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572343#pullrequestreview-5987708236
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this description [was] drafted with AI coding tools
+Approved.
 
-This currently violates our AI/automation policy, which was recently adapted to disallow LLM output in PR descriptions or commit messages. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose.
+Reviewed-by: qbisi <qbisi@users.noreply.github.com>
