@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmt32emu: 2.8.5 -> 2.8.6
-Date: Fri, 20 Nov 2026 22:32:22 +0000
-Message-ID: <590590.c7052224044@nixpkgs.nixlore.dev>
-In-Reply-To: <590590@nixpkgs.nixlore.dev>
-References: <590590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lib50: 3.2.2 -> 3.2.3
+Date: Fri, 20 Nov 2026 22:32:40 +0000
+Message-ID: <590568.c7052230186@nixpkgs.nixlore.dev>
+In-Reply-To: <590568@nixpkgs.nixlore.dev>
+References: <590568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590590#issuecomment-7052224044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590568#issuecomment-7052230186
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 590590`
-Commit: [`258310ad0a47fb17133a3a763cbb3436f19fe929`](https://github.com/NixOS/nixpkgs/commit/258310ad0a47fb17133a3a763cbb3436f19fe929) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/258310ad0a47fb17133a3a763cbb3436f19fe929..pull/590590/head))
-Merge: [`22d9c9b8532f3de8df878852c922ad3ad1ca7db8`](https://github.com/NixOS/nixpkgs/commit/22d9c9b8532f3de8df878852c922ad3ad1ca7db8)
+Command: `nixpkgs-review pr 590568`
+Commit: [`ba21a072841396c95fc5065d42760281ad769176`](https://github.com/NixOS/nixpkgs/commit/ba21a072841396c95fc5065d42760281ad769176) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba21a072841396c95fc5065d42760281ad769176..pull/590568/head))
+Merge: [`035ef67e046d6de4be535612047d486368e90d3b`](https://github.com/NixOS/nixpkgs/commit/035ef67e046d6de4be535612047d486368e90d3b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44827222638/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44828854385/attempts/1
 
 Download packages from cache:
 
@@ -32,15 +32,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mv2jh15fznyvqax51vsph7837fb93yy7-libmt32emu-2.8.6-dev \
-  /nix/store/nf49hm8zjqw8j60i5x2rx5zn3la43cds-exult-1.12.1 \
-  /nix/store/0c9vg4jq5grwm6qnxj7ycss9rrgp59hl-libmt32emu-2.8.6 \
-  /nix/store/36bc06kc6103lszjl9gvvhhamlh8d26a-exult-1.12.1-man \
-  /nix/store/03v681fxff3nb6k12w93fhl6swz704m8-dosbox-staging-0.82.2 \
-  /nix/store/d5f4kzi88jcqiz8x5jbplp2q3lcgm09d-dosbox-staging-0.82.2-man \
-  /nix/store/rlfrkz55gng74c5svmv8z8aavfpkfjyw-mt32emu-smf2wav-1.9.4 \
-  /nix/store/aksz9nddyc4a3h5ca6nrf4q6caxmy03j-exult-1.12.1-doc \
-  /nix/store/mql5y8vl2a46g51xfxkwbfcilsg130hf-mt32emu-qt-1.12.3
+  /nix/store/1plbazlvlfrhi4haid0b4g93kdl2mh6k-check50-3.4.0 \
+  /nix/store/1jbg6hgxpp9hmwpy35wspzwspsdfs6v0-python3.14-lib50-3.2.3-dist \
+  /nix/store/6y2l96dma6b0qmg2nms4d48c4l44m1h3-python3.13-lib50-3.2.3 \
+  /nix/store/5b9x4sn4wx78blakx7qmybcpzlmvnh0b-python3.14-lib50-3.2.3 \
+  /nix/store/567x0i3bx4mwgiaflxx8yhnlmkc87xl1-submit50-3.2.1-dist \
+  /nix/store/l4c9s376plj12c43vmgmrq7m0sdjsysa-compare50-1.2.13 \
+  /nix/store/c5z1i0rzmrkh0qa41w7rklwg0sxmy6rg-python3.13-lib50-3.2.3-dist \
+  /nix/store/w497c2hcwmkf42adanfjb9wksd3yqd98-compare50-1.2.13-dist \
+  /nix/store/nln3b9gd48q75jj4pfy6fz231vv0zga2-check50-3.4.0-dist \
+  /nix/store/8lqrw3xgmb47wab1jhyppj4wd42vvmr6-submit50-3.2.1
 ```
 - `aarch64-linux`
 ```shell
@@ -50,15 +51,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/maxpswr50cg9gv1j6wdaj5r4i5n7xsk1-exult-1.12.1-doc \
-  /nix/store/mcwj81vs4ias1xwzkbdmvxv8zg14bnvb-exult-1.12.1 \
-  /nix/store/bvizzfg92pjr93kkwzvzhqia13wy3mpl-dosbox-staging-0.82.2-man \
-  /nix/store/r6fk1rq0m3x95bb8dnkwy8c8w11gif4q-mt32emu-qt-1.12.3 \
-  /nix/store/q8rngvmvndcs9pq5q2c5mgfhw34ywpwd-mt32emu-smf2wav-1.9.4 \
-  /nix/store/alqlrcwgf8xfcabknbmjq8rqmm3z9v0y-exult-1.12.1-man \
-  /nix/store/1spvflp7q9cjyvcr2ijjgqbvhrb33yj5-libmt32emu-2.8.6-dev \
-  /nix/store/grq5l0xj2yb5agqm1lcca4j32ha99l62-libmt32emu-2.8.6 \
-  /nix/store/ahva7bilbxpwnh55crjzgb7hgl883s5m-dosbox-staging-0.82.2
+  /nix/store/ynb3gzff8kzn70ibrd1y4psxmvjalrfm-compare50-1.2.13 \
+  /nix/store/psg0ymsjiah9s5xr8qmi273xsjlppjyx-python3.14-lib50-3.2.3 \
+  /nix/store/ys3fj8ha5yh71vpc04x6zz90akj7rik4-check50-3.4.0-dist \
+  /nix/store/923fc20ha1hyc0wwwqwxzwq4c52s5b39-submit50-3.2.1 \
+  /nix/store/r4611dngf4gwfc8j4lg2rwjc0ckffbkm-check50-3.4.0 \
+  /nix/store/c8znj9gp4adn0firrpj774qd70f7iak4-python3.14-lib50-3.2.3-dist \
+  /nix/store/haj97qawzkm5w7l8lkcr8637a5kjmb2m-submit50-3.2.1-dist \
+  /nix/store/67vf0wgzfrcgf7kny437hjm7fi54yg6k-python3.13-lib50-3.2.3 \
+  /nix/store/xq6lngqhsb8k6b1xiljh4mnvdd4yszg9-compare50-1.2.13-dist \
+  /nix/store/p12cppmf85a6d75vzswbpj04l9ggxxpa-python3.13-lib50-3.2.3-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -68,45 +70,46 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hpz8w0sj45kaa90fg1p7wyxk5cdkcby8-dosbox-staging-0.82.2 \
-  /nix/store/mhwbgwx5nn83m0h5x25rbcsa5288ycgk-exult-1.12.1-doc \
-  /nix/store/yaazvdc96zxl71f40kdj19z1sy5f76wl-exult-1.12.1 \
-  /nix/store/xgln569pmwm2x6c25prd9b83qjxvcbr9-libmt32emu-2.8.6 \
-  /nix/store/684dlx3i1c8fslw7fq0659bg5781pfpz-mt32emu-qt-1.12.3 \
-  /nix/store/59yna3jxm08x46m7rrw522ivdlykpb5q-libmt32emu-2.8.6-dev \
-  /nix/store/svcvl3m7fps58qcdf0ar6iwn9y5ngyg7-exult-1.12.1-man \
-  /nix/store/pbyv4bh6hjdanz631r8sym94yfm6dz9w-dosbox-staging-0.82.2-man \
-  /nix/store/zl0y4yjp29sim2v5yp2lbyd8lzjjpbqr-mt32emu-smf2wav-1.9.4
+  /nix/store/yxjqwpxy2yhh66di01if4n6hj78yzj66-python3.14-lib50-3.2.3-dist \
+  /nix/store/v9lzz390naixs4d8ahkb14zdggwk87p3-python3.14-lib50-3.2.3 \
+  /nix/store/358rfxrqxdshdcadcvc5629nizgmllpd-submit50-3.2.1-dist \
+  /nix/store/rjhjhmf7d22iqijxvj417q3wkz216cd5-compare50-1.2.13 \
+  /nix/store/bqbr4sa23imy8dgb52093vcg4aig2jmy-check50-3.4.0-dist \
+  /nix/store/424n86vb5g607c7h5kzm7j0kr853vmb1-python3.13-lib50-3.2.3-dist \
+  /nix/store/k39jsvhddmr0nkd9c84yg7ckvffz9wkg-submit50-3.2.1 \
+  /nix/store/m0wrfm3cwzid4p57p7x3c0pbjadxv42x-python3.13-lib50-3.2.3 \
+  /nix/store/q2mj10xf3l9sw23r4c88aqs4q22a94fi-check50-3.4.0 \
+  /nix/store/11sm6v9dsnj0s5bbikl6ik8m0rqz7p3h-compare50-1.2.13-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- libmt32emu
-- dosbox-staging
-- mt32emu-smf2wav
-- exult
-- mt32emu-qt
+- python313Packages.lib50
+- check50
+- submit50
+- python314Packages.lib50
+- compare50
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 5 packages built:
 
-- libmt32emu
-- exult
-- mt32emu-smf2wav
-- mt32emu-qt
-- dosbox-staging
+- python313Packages.lib50
+- check50
+- submit50
+- python314Packages.lib50
+- compare50
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 5 packages built:
 
-- dosbox-staging
-- exult
-- libmt32emu
-- mt32emu-qt
-- mt32emu-smf2wav
+- check50
+- compare50
+- python313Packages.lib50
+- python314Packages.lib50
+- submit50
