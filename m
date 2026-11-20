@@ -1,15 +1,24 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vectorscan: execute popcnt instruction on machine not supporting it.
-Date: Fri, 20 Nov 2026 18:40:16 +0000
-Message-ID: <590951.c7047685745@nixpkgs.nixlore.dev>
-In-Reply-To: <590951@nixpkgs.nixlore.dev>
-References: <590951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fx: 40.0.1 -> 40.0.2
+Date: Fri, 20 Nov 2026 18:41:38 +0000
+Message-ID: <590954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7047685745
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1st: It appears that SIMDE is only relevant as far as SSE goes, and that popcnt is actually not part of SSE4.2 in itself.
+Bot-based backport to `release-26.05`, triggered by a label in #590931.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590954
+base-commit: 0aa781e01dbeaee6b8b0d68e379d37b722332c17
