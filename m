@@ -1,19 +1,19 @@
-From: "dnlzro" <dnlzro@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mole-cleaner: 1.58.0 -> 1.74.0
-Date: Sat, 21 Nov 2026 13:17:46 +0000
-Message-ID: <590211.c7063168707@nixpkgs.nixlore.dev>
-In-Reply-To: <590211@nixpkgs.nixlore.dev>
-References: <590211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.6.9 -> 4.6.10
+Date: Sat, 21 Nov 2026 14:15:37 +0000
+Message-ID: <590193.r6005862638@nixpkgs.nixlore.dev>
+In-Reply-To: <590193@nixpkgs.nixlore.dev>
+References: <590193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590211#issuecomment-7063168707
-X-GitHub-Login: dnlzro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590193#pullrequestreview-6005862638
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for tracking that down! I didn't catch the test failures because I didn't build with the sandbox enabled on my machine (sorry, this is my first-time contributing to `nixpkgs`).
+Approved.
 
-It looks like only two of the three `TestGetDirectorySizeFromDu*` tests fail, so I skipped those two and left the third running. 
+Builds and runs, and the revdeps build errors are not regressions from this PR.
 
-I've now checked my work with a sandboxed build on aarch64-darwin, and it builds as expected. Should be good to go now :)
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
