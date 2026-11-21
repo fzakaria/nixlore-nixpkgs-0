@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ostermayer" <ostermayer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charge-lnd: 0.3.1 -> 0.3.2
-Date: Sat, 21 Nov 2026 13:46:56 +0000
-Message-ID: <591318.patch.287b7e41f2fb@nixpkgs.nixlore.dev>
-In-Reply-To: <591318@nixpkgs.nixlore.dev>
-References: <591318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/duplicity: restrict the archive dir and make the first backup work
+Date: Sat, 21 Nov 2026 13:47:00 +0000
+Message-ID: <591319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591318/commits/287b7e41f2fb9440cdbbe0f1baf7ccfce29ac8f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591319
 X-GitHub-Login: ostermayer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d1c1ce165b8579006229d2061fa25b202dbeb7a)
----
- pkgs/by-name/ch/charge-lnd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I reviewed and tested this code, which I prepared with Claude Code.
 
-diff --git a/pkgs/by-name/ch/charge-lnd/package.nix b/pkgs/by-name/ch/charge-lnd/package.nix
-index e2e2c034c16c..dcc9eab1fe94 100644
---- a/pkgs/by-name/ch/charge-lnd/package.nix
-+++ b/pkgs/by-name/ch/charge-lnd/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "charge-lnd";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "accumulator";
-     repo = "charge-lnd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rACpIHVVq4q3iOEJgJbslCzEcP3qYrc3rZQ85YJfzoQ=";
-+    hash = "sha256-tnCdTautTQMzMrCvcbLC8AJApb3MQ/ImacK6u6BGr8s=";
-   };
- 
-   build-system = with python3Packages; [
+## Changes
+
+- Restrict duplicity archive directory and file permissions so local users cannot read backup manifests.
+- Make the first duplicity backup work when `fullIfOlderThan = "never"`.
+
+## Impact
+
+- Protects backup metadata and improves backup reliability.
+
+## Validation
+
+- duplicity: before-and-after VM tests for permissions and initial backup creation.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591319
+base-commit: c476bd8a554ab9ed57b472abe998e1954748a792
