@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch3d: unbreak
-Date: Sat, 21 Nov 2026 09:37:23 +0000
-Message-ID: <589965.merged.1795253843@nixpkgs.nixlore.dev>
-In-Reply-To: <589965@nixpkgs.nixlore.dev>
-References: <589965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solarus-quest-editor: fix build with Qt 6.12
+Date: Sat, 21 Nov 2026 14:59:56 +0000
+Message-ID: <589951.r6006152968@nixpkgs.nixlore.dev>
+In-Reply-To: <589951@nixpkgs.nixlore.dev>
+References: <589951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589965
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589951#pullrequestreview-6006152968
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8e455019a943ccccbe5f0c5eeed1b1c2d12e3f6.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
