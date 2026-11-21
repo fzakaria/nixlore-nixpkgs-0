@@ -1,52 +1,39 @@
-From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
+From: "Brandon Chinn" <brandonchinn178@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] hooky: 1.0.7 -> 1.0.10
-Date: Sat, 21 Nov 2026 00:32:06 +0000
-Message-ID: <591097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] hooky: 1.0.7 -> 1.0.8
+Date: Sat, 21 Nov 2026 00:32:07 +0000
+Message-ID: <591097.patch.e7aed32a787e@nixpkgs.nixlore.dev>
+In-Reply-To: <591097@nixpkgs.nixlore.dev>
+References: <591097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591097/commits/e7aed32a787ed8d510c5fb20baf5a60a0cc5209a
 X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Upgrade hooky to latest 1.0.10 version
-2. Patched `concurrent-output` for some runtime fixes
-3. I also just pushed `hooky` to Hackage, so I also refactored the derivation in preparation for using `haskellPackages.hooky`
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591097
-base-commit: 845605a556aaa3c8ce996ed14b0936f7a6faa02e
+ pkgs/by-name/ho/hooky/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ho/hooky/package.nix b/pkgs/by-name/ho/hooky/package.nix
+index 295024e6b38f..0aeb118ab304 100644
+--- a/pkgs/by-name/ho/hooky/package.nix
++++ b/pkgs/by-name/ho/hooky/package.nix
+@@ -14,13 +14,13 @@ haskell.lib.compose.justStaticExecutables (
+     { mkDerivation }:
+     mkDerivation {
+       pname = "hooky";
+-      version = "1.0.7";
++      version = "1.0.8";
+ 
+       src = fetchFromGitHub {
+         owner = "brandonchinn178";
+         repo = "hooky";
+-        rev = "24359d44a05b9c0f3615f40b13456157112de33c";
+-        hash = "sha256-zPS0z3tyxCm4vlXNrkScysfyMaj67RaKhoi7x00uGis=";
++        rev = "31a81c6a699912c5181ce3d38e7981d3e4f279ff";
++        hash = "sha256-je5yL8D6JXO7JvxnwyoWkSRqpcx3RynbT9BMx8sfYT8=";
+       };
+ 
+       isLibrary = true;
