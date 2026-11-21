@@ -1,74 +1,93 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RabbitMQ: AMQP 1.0 post-body properties bypass user-ID validation and reach consumers
-Date: Sat, 21 Nov 2026 13:19:49 +0000
-Message-ID: <591304@nixpkgs.nixlore.dev>
+Subject: perlPackages.ConvertASN1: security issues < 0.37
+Date: Sat, 21 Nov 2026 13:20:39 +0000
+Message-ID: <591305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591305
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3603)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3604)
 
-## [CVE-2026-121714](https://tracker.security.nixos.org/suggestions/by-id/77041) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121714))
+## [CVE-2026-126682](https://tracker.security.nixos.org/suggestions/by-id/76846) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126682))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N
-- CVSS version (CVSS): 4.0
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**RabbitMQ: AMQP 1.0 post-body properties bypass user-ID validation and reach consumers**
-RabbitMQ is a messaging and streaming broker. In the affected revision identified by the advisory, the AMQP 1.0 server_mode parser in deps/amqp10_common/src/amqp10_binary_parser.erl stops at the first body section and preserves the remaining bytes in bare_and_footer without validating message-section order. An authenticated publisher with write permission can place a properties section carrying a forged user-id after the body, causing rabbit_access_control:check_user_id/2 to see no user-id while permissive downstream AMQP 1.0 decoders or AMQP 0-9-1 conversion through classic and quorum queues expose the forged identity. Applications that rely on RabbitMQ-validated user-id metadata can therefore accept attacker-controlled publisher attribution. Strict consumers that reject out-of-order sections are not vulnerable to identity spoofing, and the issue does not bypass broker routing or destination authorization. This issue is fixed in version 4.3.5.
+**Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via exponent-notation string in INTEGER encoding**
+Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via exponent-notation string in INTEGER encoding.
+
+The encoder routes any value with abs >= 2**31 to i2osp without validating that it is an integer. A string in exponent notation such as "1e8000" passes that threshold. Math::BigInt expands it to an 8001-digit integer, and i2osp's per-octet conversion loop is quadratic in that size.
+
+An attacker who controls encoded INTEGER values can exhaust CPU with a short exponent-notation string.
 
 ### References
 
-- [https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-6588-rqcr-59pw](https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-6588-rqcr-59pw) (`x_refsource_CONFIRM`)
-- [https://github.com/rabbitmq/rabbitmq-server/pull/17049](https://github.com/rabbitmq/rabbitmq-server/pull/17049) (`x_refsource_MISC`)
-- [https://github.com/rabbitmq/rabbitmq-server/commit/918d8de2705b8a425c73f52cb2ddb14e6a1f4978](https://github.com/rabbitmq/rabbitmq-server/commit/918d8de2705b8a425c73f52cb2ddb14e6a1f4978) (`x_refsource_MISC`)
-- [https://github.com/rabbitmq/rabbitmq-server/commit/c3dec83d4c0da4a589c1d179b4fff6f4965301d1](https://github.com/rabbitmq/rabbitmq-server/commit/c3dec83d4c0da4a589c1d179b4fff6f4965301d1) (`x_refsource_MISC`)
-- [https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.3.5](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.3.5) (`x_refsource_MISC`)
+- https://github.com/cpan-authors/perl-Convert-ASN1/commit/f259213110a90f38cfd1c7e7ff6789178ce9105f.patch (`patch`)
+- https://metacpan.org/release/TIMLEGGE/Convert-ASN1-0.37/changes (`release-notes`)
+- https://github.com/cpan-authors/perl-Convert-ASN1/issues (`issue-tracking`)
+
+## [CVE-2026-126540](https://tracker.security.nixos.org/suggestions/by-id/77052) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126540))
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via quadratic bigint loop in os2ip**
+Convert::ASN1 versions before 0.37 for Perl allow CPU exhaustion via quadratic bigint loop in os2ip.
+
+Every INTEGER or ENUMERATED longer than four content octets reaches os2ip, which iterates over each content octet with $result = ($result * 256) + $octet. Each multiplication operates on a bigint that grows by one octet per step, so decoding an n-octet value takes O(n^2) bigint work. Nothing limits content length before this loop runs.
+
+An attacker who controls the decoded data can exhaust CPU with a single oversized INTEGER or ENUMERATED value.
+
+### References
+
+- https://github.com/cpan-authors/perl-Convert-ASN1/commit/49b362c527e0af05fca9be1e97e4a340d95afa75.patch (`patch`)
+- https://metacpan.org/release/TIMLEGGE/Convert-ASN1-0.37/changes (`release-notes`)
+- https://github.com/cpan-authors/perl-Convert-ASN1/issues (`issue-tracking`)
 
 ## Affected packages
 
-- `rabbitmq-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rabbitmq-server+in%3Atitle))
-  - 4.3.1@master
-  - 4.2.9@release-26.05
-
-## Affected package maintainers
-
-@samueltardieu
+- `perlPackages.ConvertASN1` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.ConvertASN1+in%3Atitle))
+  - 0.34@master
+  - 0.34@release-26.05
+- `perl5Packages.ConvertASN1` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.ConvertASN1+in%3Atitle))
+  - 0.34@master
+  - 0.34@release-26.05
 
 # Next steps
 
@@ -76,4 +95,4 @@ RabbitMQ is a messaging and streaming broker. In the affected revision identifie
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/591304
+GitHub: https://github.com/NixOS/nixpkgs/issues/591305
