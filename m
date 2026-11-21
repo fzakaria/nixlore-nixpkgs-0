@@ -1,65 +1,67 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] haskell.packages.ghc914.cabal-install: drop process/semaphore-compat overrides
-Date: Sat, 21 Nov 2026 12:32:43 +0000
-Message-ID: <591265.patch.284a09a6323a@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] haskell.packages.ghc914.ghc-exactprint: fix build with GHC 9.14.2
+Date: Sat, 21 Nov 2026 12:32:44 +0000
+Message-ID: <591265.patch.089fc4ff53fb@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/284a09a6323ae7f97b65b43129c444ba00d10f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/089fc4ff53fb9f3aec660947e6bd34b4c8549f34
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC 9.14.2 bundles process 1.6.30.0 and semaphore-compat 2.0.1, which
-satisfy the bounds of Cabal 3.18 and cabal-install 3.18, so the
-overrides (and the dontCheck workarounds for mixed process versions)
-are no longer needed.
+GHC 9.14.2 moved the SourceText of ActiveBefore/ActiveAfter into
+ActivationAnn. Apply the pending upstream fix from
+https://github.com/alanz/ghc-exactprint/pull/146.
 ---
- .../configuration-ghc-9.14.x.nix              | 32 -------------------
- 1 file changed, 32 deletions(-)
+ .../configuration-ghc-9.14.x.nix              | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 68e40f7456aa..c55a2caba085 100644
+index c55a2caba085..b84c5939bae9 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -101,38 +101,6 @@ with haskellLib;
-   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_14_1_20251220;
-   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_14_2_0;
+@@ -84,17 +84,30 @@ with haskellLib;
+   # Version upgrades
+   #
  
--  # Cabal 3.18 excludes process 1.6.26.1, which ships with GHC 9.14.1.
--  # Use a newer process for Cabal 3.18 and for everything in the
--  # cabal-install closure that depends on process directly.
--  Cabal_3_18_2_0 = super.Cabal_3_18_2_0.override {
--    process = self.process_1_6_30_0;
--  };
--  inherit
--    (
--      let
--        withNewProcess = pkg: pkg.override { process = self.process_1_6_30_0; };
--        processOverlay = cself: csuper: {
--          echo = withNewProcess csuper.echo;
--          edit-distance = withNewProcess csuper.edit-distance;
--          hooks-exe = withNewProcess csuper.hooks-exe;
--          open-browser = withNewProcess csuper.open-browser;
--          # Test suites depend on tasty, which links the GHC-bundled process
--          hackage-security = dontCheck csuper.hackage-security;
--        };
--      in
--      {
--        cabal-install = (super.cabal-install.overrideScope processOverlay).override {
--          process = self.process_1_6_30_0;
--          # GHC 9.14 ships semaphore-compat 1.0.0, cabal-install 3.18 needs >= 2.0.1
--          semaphore-compat = self.semaphore-compat_2_0_1;
--        };
--        cabal-install-solver = dontCheck (super.cabal-install-solver.overrideScope processOverlay);
--      }
--    )
--    cabal-install
--    cabal-install-solver
--    ;
--
-   # hlint does not support GHC 9.14 yet, it requires ghc-lib-parser 9.12
-   # https://github.com/ndmitchell/hlint/issues/1672
-   hlint = markBroken super.hlint;
+-  ghc-exactprint_1_14_3_0 = addBuildDepends [
+-    # cabal2nix drops conditional block: impl (ghc >= 9.14)
+-    self.containers
+-    self.Diff
+-    self.directory
+-    self.filepath
+-    self.ghc-paths
+-    self.silently
+-    self.syb
+-    self.HUnit
+-  ] super.ghc-exactprint_1_14_3_0;
++  ghc-exactprint_1_14_3_0 =
++    addBuildDepends
++      [
++        # cabal2nix drops conditional block: impl (ghc >= 9.14)
++        self.containers
++        self.Diff
++        self.directory
++        self.filepath
++        self.ghc-paths
++        self.silently
++        self.syb
++        self.HUnit
++      ]
++      (
++        appendPatches [
++          # Adapt to the ActivationAnn/Activation changes in GHC 9.14.2
++          # https://github.com/alanz/ghc-exactprint/pull/146
++          (pkgs.fetchpatch {
++            name = "ghc-exactprint-ghc-9.14.2.patch";
++            url = "https://github.com/alanz/ghc-exactprint/commit/b952abe53adb0d0fbf1333cb6f9dc3a2abe67a6c.patch";
++            hash = "sha256-QkYopFRombbloO4IAGOPTqtyWX8vMLaTNbbdCIx/x+o=";
++          })
++        ] super.ghc-exactprint_1_14_3_0
++      );
+ 
+   ghc-exactprint = doDistribute self.ghc-exactprint_1_14_3_0;
+   ghc-lib = doDistribute self.ghc-lib_9_14_1_20251220;
