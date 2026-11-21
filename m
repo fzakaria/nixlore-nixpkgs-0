@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nvimgcodec: 0.10.0 -> 0.10.1
-Date: Sat, 21 Nov 2026 14:47:48 +0000
-Message-ID: <591348.patch.195795de5707@nixpkgs.nixlore.dev>
-In-Reply-To: <591348@nixpkgs.nixlore.dev>
-References: <591348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goose-cli, goose-desktop: 1.55.0 -> 1.60.2
+Date: Sat, 21 Nov 2026 14:48:41 +0000
+Message-ID: <591349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591348/commits/195795de570724fbe85a6dbd87b5f48ea81ecdb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591349
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/nvimgcodec.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release: https://github.com/aaif-goose/goose/releases/tag/v1.60.2
+Diff: https://github.com/aaif-goose/goose/compare/v1.55.0...v1.60.2
 
-diff --git a/pkgs/development/cuda-modules/packages/nvimgcodec.nix b/pkgs/development/cuda-modules/packages/nvimgcodec.nix
-index 21d4a99f4506..4e8300b4a4a6 100644
---- a/pkgs/development/cuda-modules/packages/nvimgcodec.nix
-+++ b/pkgs/development/cuda-modules/packages/nvimgcodec.nix
-@@ -30,13 +30,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "nvimgcodec";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nvImageCodec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3k/xZutiSqDkmDT1pSmDX8YwDDnYp7VgfUx1loWW9a8=";
-+    hash = "sha256-7ROY34GLX9N2e1DdvbuNxIcFuvh6K+LaHEHWDAFycus=";
-   };
- 
-   # Use the NVTX and Boost.Preprocessor headers of Nixpkgs instead of the submodules (external/NVTX and
+Replaces #590680, #589446
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591349
+base-commit: 28f41ebbed8bf646c7d6bf59ef843e17bf168e76
