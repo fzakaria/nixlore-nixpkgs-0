@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] html2pdf: 0.9.1 -> 0.10.1
-Date: Sat, 21 Nov 2026 19:30:46 +0000
-Message-ID: <591433.patch.79e09991ca30@nixpkgs.nixlore.dev>
-In-Reply-To: <591433@nixpkgs.nixlore.dev>
-References: <591433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] gomuks-desktop: init at 26.07
+Date: Sat, 21 Nov 2026 19:32:38 +0000
+Message-ID: <591427.c7068096799@nixpkgs.nixlore.dev>
+In-Reply-To: <591427@nixpkgs.nixlore.dev>
+References: <591427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591433/commits/79e09991ca3059906783a884699ebeafa1688102
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591427#issuecomment-7068096799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/html2pdf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thetayloredman wants to merge this PR.
 
-diff --git a/pkgs/by-name/ht/html2pdf/package.nix b/pkgs/by-name/ht/html2pdf/package.nix
-index 9f0ce4a3a58a..6f59161c3ab8 100644
---- a/pkgs/by-name/ht/html2pdf/package.nix
-+++ b/pkgs/by-name/ht/html2pdf/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "html2pdf";
--  version = "0.9.1";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "ilaborie";
-     repo = "html2pdf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oWdRsataxxC9JDal+jnLJMWmtbEIb2PnPEQ1IPZhFu0=";
-+    hash = "sha256-NKT4IflP2LWt8b4Y+1F0a509VTtmuIqP9Da6fyp1oMk=";
-   };
- 
--  cargoHash = "sha256-f/wYPuUq2YOC9QOIvwdkIQCTcGTureSdQ9M9mbXtbSY=";
-+  cargoHash = "sha256-4/i67E9HCFD5VbGiEu+9JCzIR0d73InjZHUJdXfU8+4=";
- 
-   # Avoiding "rustfmt not found" error in auto_generate_cdp.
-   # ref: https://github.com/mdrokz/auto_generate_cdp/pull/8
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thetayloredman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
