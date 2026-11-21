@@ -1,66 +1,34 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sockseek: 3.0.6 -> 3.1.0
-Date: Sat, 21 Nov 2026 01:44:31 +0000
-Message-ID: <590290.c7055355042@nixpkgs.nixlore.dev>
-In-Reply-To: <590290@nixpkgs.nixlore.dev>
-References: <590290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.drag: 0-unstable-2026-09-08 -> 0-unstable-2026-11-17
+Date: Sat, 21 Nov 2026 09:32:53 +0000
+Message-ID: <590312.c7060652537@nixpkgs.nixlore.dev>
+In-Reply-To: <590312@nixpkgs.nixlore.dev>
+References: <590312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590290#issuecomment-7055355042
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590312#issuecomment-7060652537
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 590290`
-Commit: [`1ace81803fbcf14269fb169cba85ab91545dde13`](https://github.com/NixOS/nixpkgs/commit/1ace81803fbcf14269fb169cba85ab91545dde13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ace81803fbcf14269fb169cba85ab91545dde13..pull/590290/head))
-Merge: [`f976b0c435048429d759c91a283875b38b90e68c`](https://github.com/NixOS/nixpkgs/commit/f976b0c435048429d759c91a283875b38b90e68c)
+Command: `nixpkgs-review pr 590312`
+Commit: `dd14696c97d4461489d7c55251a93250142a90b2`
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44831974050/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hpj0k65aqagy003066fmz7i2sfi2kbln-sockseek-3.1.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/0g35g6vsh71n2jh40bma7shayiq3gzbi-sockseek-3.1.0
-```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sockseek
+- yaziPlugins.drag
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- sockseek
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- sockseek
+- yaziPlugins.drag
