@@ -1,72 +1,51 @@
-From: "Mitchell Skaggs" <skaggsm333@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediafire_rs: init at 0.2.3
-Date: Sat, 21 Nov 2026 20:29:51 +0000
-Message-ID: <591453.patch.aff6b7f49fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <591453@nixpkgs.nixlore.dev>
-References: <591453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cliproxyapi: 8.0.75 -> 8.1.4
+Date: Sat, 21 Nov 2026 20:29:52 +0000
+Message-ID: <591454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591453/commits/aff6b7f49fe8e98980f37f5355d72606ca343c24
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591454
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mediafire_rs/package.nix | 47 ++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/me/mediafire_rs/package.nix
+https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.4
 
-diff --git a/pkgs/by-name/me/mediafire_rs/package.nix b/pkgs/by-name/me/mediafire_rs/package.nix
-new file mode 100644
-index 000000000000..080a4804359e
---- /dev/null
-+++ b/pkgs/by-name/me/mediafire_rs/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mediafire_rs";
-+  version = "0.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "NicKoehler";
-+    repo = finalAttrs.pname;
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-21X19KRIWAIJ6AU0a/UJeytIphbN6tQ8Q0+Kx9QnefQ=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  cargoHash = "sha256-DenxW5MuK8uVhD08us+Kthun9jr88+Oc/wI3L7GyqT8=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Bulk MediaFire downloader";
-+    homepage = "https://github.com/NicKoehler/mediafire_rs";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ magneticflux- ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "mdrs";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591454
+base-commit: 35aae783da597ade51b29ffaac0db4e659a56702
