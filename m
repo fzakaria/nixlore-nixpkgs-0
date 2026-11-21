@@ -1,41 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.python-backoff: pin to pytest 9.1
-Date: Sat, 21 Nov 2026 22:08:11 +0000
-Message-ID: <591501.patch.43c92026ab9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.holidays: 0.107 -> 0.108
+Date: Sat, 21 Nov 2026 22:08:12 +0000
+Message-ID: <591501.patch.82f3e1b7b30d@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/43c92026ab9af7bb51afce412d6be8a15cbd4841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/82f3e1b7b30d7098d280535f7c8878993a864d1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+https://github.com/vacanza/holidays/blob/v0.108/CHANGES.md
 ---
- pkgs/development/python-modules/python-backoff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/holidays/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-backoff/default.nix b/pkgs/development/python-modules/python-backoff/default.nix
-index 1f885be78edc..9ec837b20e31 100644
---- a/pkgs/development/python-modules/python-backoff/default.nix
-+++ b/pkgs/development/python-modules/python-backoff/default.nix
-@@ -5,7 +5,7 @@
-   hatchling,
-   lib,
-   pytest-asyncio,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   requests,
-   responses,
- }:
-@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index a181f902f0a8..5daf99de0fbc 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -51,6 +51,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ python-dateutil ];
+ 
++  pythonRelaxDeps = [ "python-dateutil" ];
++
    nativeCheckInputs = [
-     dirty-equals
-     pytest-asyncio
--    pytestCheckHook
-+    pytest9_1CheckHook
-     requests
-     responses
-   ];
+     importlib-metadata
+     numpy
