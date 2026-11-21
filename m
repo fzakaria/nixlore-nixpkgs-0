@@ -1,19 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] owntracks-recorder: 1.0.1 -> 1.0.7; add updateScript
-Date: Sat, 21 Nov 2026 15:56:14 +0000
-Message-ID: <591361.r6006405165@nixpkgs.nixlore.dev>
-In-Reply-To: <591361@nixpkgs.nixlore.dev>
-References: <591361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: fix build and test dependencies
+Date: Sat, 21 Nov 2026 15:57:05 +0000
+Message-ID: <591368.c7065263412@nixpkgs.nixlore.dev>
+In-Reply-To: <591368@nixpkgs.nixlore.dev>
+References: <591368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591361#pullrequestreview-6006405165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591368#issuecomment-7065263412
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Command: `nixpkgs-review pr 591368`
+Commit: `c4cd2eaf7afbfdb2466f97253884460bb9909877`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- zeroclaw
