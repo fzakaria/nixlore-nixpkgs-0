@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mshr-h.veriloghdl: 1.29.0 -> 1.29.1
-Date: Sat, 21 Nov 2026 15:54:17 +0000
-Message-ID: <591190.r6006398537@nixpkgs.nixlore.dev>
-In-Reply-To: <591190@nixpkgs.nixlore.dev>
-References: <591190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calf: 0.90.6 -> 0.90.9
+Date: Sat, 21 Nov 2026 15:55:09 +0000
+Message-ID: <591147.merged.1795276509@nixpkgs.nixlore.dev>
+In-Reply-To: <591147@nixpkgs.nixlore.dev>
+References: <591147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591190#pullrequestreview-6006398537
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into master as 6f1373ff7009fc3d79f48ccc526bbf6289474d12.
