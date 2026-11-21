@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dnspython: 2.9.1 -> 2.9.2
-Date: Sat, 21 Nov 2026 13:06:03 +0000
-Message-ID: <591186.c7063026925@nixpkgs.nixlore.dev>
-In-Reply-To: <591186@nixpkgs.nixlore.dev>
-References: <591186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhit: init at 2.0.4
+Date: Sat, 21 Nov 2026 13:13:16 +0000
+Message-ID: <591246.c7063111584@nixpkgs.nixlore.dev>
+In-Reply-To: <591246@nixpkgs.nixlore.dev>
+References: <591246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591186#issuecomment-7063026925
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591246#issuecomment-7063111584
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Could you try again?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591246`
+Commit: `c8dc4bf2a2d8623c92c987e896810207fe52fb67`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rhit
