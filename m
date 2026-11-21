@@ -1,15 +1,15 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rsync: fix pkgsStatic build
-Date: Fri, 20 Nov 2026 18:02:19 +0000
-Message-ID: <586590.c7046894914@nixpkgs.nixlore.dev>
-In-Reply-To: <586590@nixpkgs.nixlore.dev>
-References: <586590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faircamp: 1.7.0 -> 2.0.2
+Date: Sat, 21 Nov 2026 15:56:25 +0000
+Message-ID: <586604.merged.1795276585@nixpkgs.nixlore.dev>
+In-Reply-To: <586604@nixpkgs.nixlore.dev>
+References: <586604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586590#issuecomment-7046894914
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586604
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode This PR now only contains the `pkgsStatic` fixes against staging (IDN/`-lunistring`, `t_acl` snprintf workaround, skipping `hardlinks-emlink-recovery` when cross-compiling). The `pkgsStatic` checks still need `locale` from #590650, so they'll pass once staging-next is merged back into staging.
+Merged into master as 61f62b61bc86ab245c9142ab818ed1eb0f160328.
