@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] _3proxy: 1.0.3 -> 1.0.4
-Date: Sat, 21 Nov 2026 19:39:22 +0000
-Message-ID: <591437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _3proxy: 1.0.3 -> 1.0.4
+Date: Sat, 21 Nov 2026 19:39:23 +0000
+Message-ID: <591437.patch.08cc2a3fafcf@nixpkgs.nixlore.dev>
+In-Reply-To: <591437@nixpkgs.nixlore.dev>
+References: <591437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591437/commits/08cc2a3fafcf8b81594fe4fbf82d009932549560
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591425.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ff67b694d4f4ad24f434752771cac6d4739e61c5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591437
-base-commit: ed3f8cab86972c892eeaf8d4b17746dc3d1e0cde
+ pkgs/by-name/_3/_3proxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/_3/_3proxy/package.nix b/pkgs/by-name/_3/_3proxy/package.nix
+index a7c469c0002d..f7bf2bc5776e 100644
+--- a/pkgs/by-name/_3/_3proxy/package.nix
++++ b/pkgs/by-name/_3/_3proxy/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "3proxy";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "3proxy";
+     repo = "3proxy";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-Q10/2arGQTBmjyGv7w4g38eKeM2LRtX4VOk5frO+1fE=";
++    sha256 = "sha256-E6tKBr1eOLuKJhcuC2V4ymePXQc0qrO1RHF91JYkNUE=";
+   };
+ 
+   buildInputs = [
