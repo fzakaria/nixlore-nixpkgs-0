@@ -1,26 +1,34 @@
-From: "thomX75" <thomX75@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsuae-launcher: 3.1.70 -> 3.2.35
-Date: Sat, 21 Nov 2026 23:10:34 +0000
-Message-ID: <591446.c7070695984@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 23:18:49 +0000
+Message-ID: <591446.c7070789867@nixpkgs.nixlore.dev>
 In-Reply-To: <591446@nixpkgs.nixlore.dev>
 References: <591446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591446#issuecomment-7070695984
-X-GitHub-Login: thomX75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591446#issuecomment-7070789867
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, switched to fetchFromGitHub (tag v3.2.35).
+## :x: `nixpkgs-review` result
 
-I compared the installed output with the previous build from the release
-tarball: ignoring compiled .pyc files, all installed files are identical.
-The only differences are the egg-info directory name (the git checkout's
-setup.py seems to use a different package name than the tarball's), an
-extra top-level __init__.py from the repository, and the wrapper script
-(which embeds its own store path). The launcher starts and works.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
 
-Unrelated to this change: at startup it prints import errors for
-`lhafile` and `distutils` (removed in Python 3.12). The previous build
-printed the same, so nothing regressed.
+Command: `nixpkgs-review pr 591446`
+Commit: [`a7c7664db3633bf3d11881ebe11000ad7141f8c8`](https://github.com/NixOS/nixpkgs/commit/a7c7664db3633bf3d11881ebe11000ad7141f8c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7c7664db3633bf3d11881ebe11000ad7141f8c8..pull/591446/head))
+Merge: [`399ca8edf722ae9f9f1a01d277c4664d94680a07`](https://github.com/NixOS/nixpkgs/commit/399ca8edf722ae9f9f1a01d277c4664d94680a07)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/44960698501/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- fsuae-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
