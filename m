@@ -1,73 +1,56 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-cli: 1.44.21 -> 1.46.3
-Date: Sat, 21 Nov 2026 09:08:31 +0000
-Message-ID: <591215.patch.7ff93146d522@nixpkgs.nixlore.dev>
-In-Reply-To: <591215@nixpkgs.nixlore.dev>
-References: <591215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrpack-install: 0.16.10 -> 0.23.1
+Date: Sat, 21 Nov 2026 09:08:44 +0000
+Message-ID: <591216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591215/commits/7ff93146d5221cf6793e6aa4fa822545e66adeda
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591216
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awscli/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/mrpack-install/2026-11-10.log
 
-diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
-index 7eb4ed29690a..d2cc4bede471 100644
---- a/pkgs/by-name/aw/awscli/package.nix
-+++ b/pkgs/by-name/aw/awscli/package.nix
-@@ -5,8 +5,6 @@
-   groff,
-   less,
-   nix-update-script,
--  testers,
--  awscli,
-   versionCheckHook,
- }:
- 
-@@ -15,14 +13,14 @@ let
-     pname = "awscli";
-     # N.B: if you change this, change botocore and boto3 to a matching version too
-     # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
--    version = "1.44.21";
-+    version = "1.46.3";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "aws";
-       repo = "aws-cli";
-       tag = finalAttrs.version;
--      hash = "sha256-yQFK1YjehmACZGMXfMQLc5OiiIGDO08OtwFSpaRyi58=";
-+      hash = "sha256-0QtGw6bWjs8u/9GjQzBh37yAu7aFJ57EX+2oiOJvbIk=";
-     };
- 
-     pythonRelaxDeps = [
-@@ -36,13 +34,13 @@ let
-     ];
- 
-     dependencies = with python3Packages; [
--      botocore
-       docutils
--      s3transfer
-       pyyaml
-       colorama
-       rsa
--
-+      jmespath
-+      python-dateutil
-+      urllib3
-       groff
-       less
-     ];
-@@ -62,7 +60,6 @@ let
-     installCheckPhase = ''
-       runHook preInstallCheck
- 
--      $out/bin/aws --version | grep "${python3Packages.botocore.version}"
-       $out/bin/aws --version | grep "${finalAttrs.version}"
- 
-       runHook postInstallCheck
+Release: https://github.com/nothub/mrpack-install/releases/tag/v0.23.0
+Changelog: https://github.com/nothub/mrpack-install/compare/v0.16.10...v0.23.0
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591216
+base-commit: b6b35a08154b27b19c9fb97c890ec8c6d3e02bb1
