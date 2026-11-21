@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: Add apple-sdk_26 to buildInputs on Darwin
-Date: Sat, 21 Nov 2026 12:37:18 +0000
-Message-ID: <591131.r6005222522@nixpkgs.nixlore.dev>
-In-Reply-To: <591131@nixpkgs.nixlore.dev>
-References: <591131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: fix native TLS root loading in Darwin checks
+Date: Sat, 21 Nov 2026 12:39:49 +0000
+Message-ID: <591101.c7062723379@nixpkgs.nixlore.dev>
+In-Reply-To: <591101@nixpkgs.nixlore.dev>
+References: <591101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591131#pullrequestreview-6005222522
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591101#issuecomment-7062723379
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+@chojs23 it might be a good idea to run nixpkgs-review, to ensure it builds on mac. I'm on x86_64 linux
