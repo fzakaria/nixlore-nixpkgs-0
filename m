@@ -1,34 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3packages.grpcio-tools: relax cython constraint
-Date: Sat, 21 Nov 2026 22:08:48 +0000
-Message-ID: <591501.patch.1ae706964879@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.prawcore: pin to flit-core 3.x
+Date: Sat, 21 Nov 2026 22:08:49 +0000
+Message-ID: <591501.patch.7af6f643f3ab@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/1ae70696487916676d7d981a1d3eefd2d9539434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/7af6f643f3ab7ad34d39aa94df19f422c09e4cf4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio-tools/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/prawcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index 6d49dbc03413..2cef8e2c9b64 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -22,6 +22,11 @@ buildPythonPackage rec {
-     hash = "sha256-1vHuIToH3pRiyQ7l3r5KeN/yAwag+zlKZdSLL5T+MaE=";
+diff --git a/pkgs/development/python-modules/prawcore/default.nix b/pkgs/development/python-modules/prawcore/default.nix
+index 22c34f8302dd..e9b53c5e3496 100644
+--- a/pkgs/development/python-modules/prawcore/default.nix
++++ b/pkgs/development/python-modules/prawcore/default.nix
+@@ -5,7 +5,7 @@
+   betamax-serializers,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  flit-core_3,
+   mock,
+   pytestCheckHook,
+   requests,
+@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-tECZRx6VgyiJDKHvj4Rf1sknFqUhz3sDFEsAMOeB7/g=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "Cython~=3.2" Cython
-+  '';
-+
-   outputs = [
-     "out"
-     "dev"
+-  nativeBuildInputs = [ flit-core ];
++  nativeBuildInputs = [ flit-core_3 ];
+ 
+   propagatedBuildInputs = [ requests ];
+ 
