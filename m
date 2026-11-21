@@ -1,48 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.grpahql-relay: relax graphql-core constraint
-Date: Sat, 21 Nov 2026 22:08:21 +0000
-Message-ID: <591501.patch.d7227d5c47c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.libvalkey: 4.1.0 -> 4.2.1
+Date: Sat, 21 Nov 2026 22:08:22 +0000
+Message-ID: <591501.patch.b2745fbf686e@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/d7227d5c47c2f105118d803c59a39f03aaac6079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/b2745fbf686e1d50e51d15b7fbe24e9d423a4e6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/valkey-io/libvalkey-py/releases/tag/v4.2.1
 ---
- .../python-modules/graphql-relay/default.nix          | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/libvalkey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graphql-relay/default.nix b/pkgs/development/python-modules/graphql-relay/default.nix
-index a007d735ca66..7ea4359152fc 100644
---- a/pkgs/development/python-modules/graphql-relay/default.nix
-+++ b/pkgs/development/python-modules/graphql-relay/default.nix
-@@ -36,9 +36,11 @@ buildPythonPackage rec {
-       --replace ', "setuptools>=59,<70"' ""
-   '';
+diff --git a/pkgs/development/python-modules/libvalkey/default.nix b/pkgs/development/python-modules/libvalkey/default.nix
+index 20ccf0cbfa98..ec2c9a233742 100644
+--- a/pkgs/development/python-modules/libvalkey/default.nix
++++ b/pkgs/development/python-modules/libvalkey/default.nix
+@@ -8,7 +8,7 @@
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+ buildPythonPackage (finalAttrs: {
+   pname = "libvalkey";
+-  version = "4.1.0";
++  version = "4.2.1";
+   pyproject = true;
  
--  propagatedBuildInputs = [ graphql-core ];
-+  dependencies = [ graphql-core ];
-+
-+  pythonRelaxDeps = [ "graphql-core" ];
+   src = fetchFromGitHub {
+@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "libvalkey-py";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-L8qbJxMbYL/0fujzm5aRQAD/gm8UO8USgiwsLeMs6Ag=";
++    hash = "sha256-stIm8+RN/qO2NB9QQg4jw6zMvpwGwg9DN5VKIoRzbrg=";
+   };
  
-   nativeCheckInputs = [
-     pytest-asyncio
-@@ -46,6 +48,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # broke with graphql-core 3.3
-+    "requires_an_argument"
-+  ];
-+
-   pythonImportsCheck = [ "graphql_relay" ];
- 
-   meta = {
+   build-system = [ setuptools ];
