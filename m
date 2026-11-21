@@ -1,18 +1,25 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.19 -> 3.3.20
-Date: Sat, 21 Nov 2026 18:38:33 +0000
-Message-ID: <590882.c7067403727@nixpkgs.nixlore.dev>
-In-Reply-To: <590882@nixpkgs.nixlore.dev>
-References: <590882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.13.0 -> 3.0.1
+Date: Sat, 21 Nov 2026 18:41:38 +0000
+Message-ID: <590890.rc4654343665@nixpkgs.nixlore.dev>
+In-Reply-To: <590890.r6007271585@nixpkgs.nixlore.dev>
+References: <590890@nixpkgs.nixlore.dev> <590890.r6007271585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590882#issuecomment-7067403727
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590890#discussion_r4654343665
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could i ask you not to review request me? I'm not a maintainer for this package and i currently don't plan on being one. 🙈
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -9,7 +9,15 @@
+> 
+> -- Create the first release note entry in this section!
+> +- `aurral` 3.0.1 removes Last.fm support, Lidarr mode, and the `AUTH_USER`/`AUTH_PASSWORD` environment variables.
+> +  Complete database migrations on Aurral 2.x before upgrading.
+> +  Back up the data directory before upgrading.
+> +  To downgrade, restore the pre-upgrade database.
+> +  Manage users in the application.
 
-In a previous PR, you raised concerns that updates aren't being handled sufficiently. Of course, you aren't the maintainer, but I’m pushing the updates as a maintainer. And given that you also have the ability to merge this is a perfect opportunity to show that things can also be done better than previously. 
-But okay, I'll not request a review/merge from you in future.
+Let's be a bit more explicit about the impact: say smth to the effect of: _if you currently use `AUTH_PASSWORD`, create admin user in UI before upgrade_.
