@@ -1,32 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.hass-nabucasa: ignore failing snapshot test
-Date: Sat, 21 Nov 2026 22:08:52 +0000
-Message-ID: <591501.patch.eb23f526ee2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.aiosqlite: pin to flit-core 3.x
+Date: Sat, 21 Nov 2026 22:08:53 +0000
+Message-ID: <591501.patch.a18ea02d3c57@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/eb23f526ee2fe04dba1f58c4c067e2f7aa28b9c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/a18ea02d3c5754e0fe231e00f8ea9b29aadffb8c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/aiosqlite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index 1a0a4862ede4..7d9d7aa88e9a 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -84,6 +84,9 @@ buildPythonPackage (finalAttrs: {
-     xmltodict
-   ];
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
+index e455e58a845c..1ff4954ea68f 100644
+--- a/pkgs/development/python-modules/aiosqlite/default.nix
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  flit-core_3,
+   pytestCheckHook,
+ }:
  
-+  # Snapshot 'test_upload_exceptions_while_uploading[putmockargs7-msg7]' does not exist!
-+  pytestFlags = [ "--snapshot-update" ];
-+
-   pythonImportsCheck = [ "hass_nabucasa" ];
+@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-voOOFo1OwaRQ3JsDHlBrngP+8ajf0kTNKXJyOaJiTs4=";
+   };
  
-   meta = {
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
