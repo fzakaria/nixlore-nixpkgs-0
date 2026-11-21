@@ -1,78 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.jinxed: init at 2.1.0
-Date: Sat, 21 Nov 2026 22:08:26 +0000
-Message-ID: <591501.patch.fabfdb0d6844@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.blessed: 1.25-unstable-2025-12-05 -> 1.52
+Date: Sat, 21 Nov 2026 22:08:27 +0000
+Message-ID: <591501.patch.4813f8ca4327@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/fabfdb0d6844464a9cdbcb04341f6035a8631148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/4813f8ca43276f452c152dc7f2a97d6ec739d427
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for blessed.
 ---
- .../python-modules/jinxed/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/jinxed/default.nix
+ .../python-modules/blessed/default.nix        | 35 +++++++++----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jinxed/default.nix b/pkgs/development/python-modules/jinxed/default.nix
-new file mode 100644
-index 000000000000..8ada1e1d3e93
---- /dev/null
-+++ b/pkgs/development/python-modules/jinxed/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
-+  blessed,
-+}:
-+
+diff --git a/pkgs/development/python-modules/blessed/default.nix b/pkgs/development/python-modules/blessed/default.nix
+index 82c357dfdb8a..443efbcaf5ca 100644
+--- a/pkgs/development/python-modules/blessed/default.nix
++++ b/pkgs/development/python-modules/blessed/default.nix
+@@ -3,45 +3,41 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  flit-core_3,
++  jinxed,
+   wcwidth,
+-  six,
++  pytest-codspeed,
++  pytest-cov-stub,
++  pytest-xdist,
+   pytestCheckHook,
+-  mock,
+-  glibcLocales,
+ }:
+ 
+-buildPythonPackage {
 +buildPythonPackage (finalAttrs: {
-+  pname = "jinxed";
-+  version = "2.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Rockhopper-Technologies";
-+    repo = "jinxed";
+   pname = "blessed";
+-  # We need https://github.com/jquast/blessed/pull/311 to fix 3.13
+-  version = "1.25-unstable-2025-12-05";
++  version = "1.52";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jquast";
+     repo = "blessed";
+-    rev = "cee680ff7fb3ad31f42ae98582ba74629f1fd6b0";
+-    hash = "sha256-4K1W0LXJKkb2wKE6D+IkX3oI5KxkpKbO661W/VTHgts=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-XnyB5gkTEBsfF7Spz6M0lDSiSL56krD8d3J5r2r4Gf0=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "jinxed" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = {
-+    description = "Jinxed Terminal Library";
-+    homepage = "https://github.com/Rockhopper-Technologies/jinxed";
-+    changelog = "https://github.com/Rockhopper-Technologies/jinxed/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      mpl20
-+    ];
-+    inherit (blessed.meta) maintainers;
-+  };
++    hash = "sha256-pAa6AY9lWUbjjGF0v0+7ChfCDxwNQFDV7WM7P5rfLVQ=";
+   };
+ 
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   dependencies = [
++    jinxed
+     wcwidth
+-    six
+   ];
+ 
+   nativeCheckInputs = [
++    pytest-codspeed
++    pytest-cov-stub
++    pytest-xdist
+     pytestCheckHook
+-    mock
+-    glibcLocales
+   ];
+ 
+-  # Default tox.ini parameters not needed
+-  preCheck = ''
+-    rm tox.ini
+-  '';
+-
+   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+     # Fail with several AssertionError
+     "tests/test_sixel.py"
+@@ -49,8 +45,9 @@ buildPythonPackage {
+ 
+   meta = {
+     homepage = "https://github.com/jquast/blessed";
++    changelog = "https://github.com/jquast/blessed/releases/tag/${finalAttrs.src.tag}";
+     description = "Thin, practical wrapper around terminal capabilities in Python";
+     maintainers = with lib.maintainers; [ eqyiel ];
+     license = lib.licenses.mit;
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b1fc2fee4b3e..456e86f88542 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8964,6 +8964,8 @@ self: super: with self; {
- 
-   jinja2-time = callPackage ../development/python-modules/jinja2-time { };
- 
-+  jinxed = callPackage ../development/python-modules/jinxed { };
-+
-   jira = callPackage ../development/python-modules/jira { };
- 
-   jishaku = callPackage ../development/python-modules/jishaku { };
