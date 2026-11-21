@@ -1,16 +1,21 @@
-From: "body20002" <body20002@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-termfilechooser: set sysconfdir to /etc
-Date: Sat, 21 Nov 2026 21:22:38 +0000
-Message-ID: <591443.c7069429767@nixpkgs.nixlore.dev>
-In-Reply-To: <591443@nixpkgs.nixlore.dev>
-References: <591443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove byteflavour
+Date: Sat, 21 Nov 2026 21:30:59 +0000
+Message-ID: <591423.r6008279085@nixpkgs.nixlore.dev>
+In-Reply-To: <591423@nixpkgs.nixlore.dev>
+References: <591423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591443#issuecomment-7069429767
-X-GitHub-Login: body20002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591423#pullrequestreview-6008279085
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you test if the user specific config work?
-And if there are 2 configs, one user local and the other is system-wide which one it uses?
+Approved.
+
+Thanks a lot for doing this cleanup yourself!
+
+Should you ever be interested in maintaining something again you're welcome to add yourself again.
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
