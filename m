@@ -1,13 +1,13 @@
-From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-{tool,uefi-stub}: init at 1.2.0
-Date: Fri, 20 Nov 2026 15:37:50 +0000
-Message-ID: <496059.rc4644381539@nixpkgs.nixlore.dev>
-In-Reply-To: <496059.patch.8027dc88eaf1@nixpkgs.nixlore.dev>
-References: <496059@nixpkgs.nixlore.dev> <496059.patch.8027dc88eaf1@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 01:48:44 +0000
+Message-ID: <496059.rc4649776325@nixpkgs.nixlore.dev>
+In-Reply-To: <496059.rc4644381539@nixpkgs.nixlore.dev>
+References: <496059@nixpkgs.nixlore.dev> <496059.rc4644381539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496059#discussion_r4644381539
-X-GitHub-Login: DDoSolitary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496059#discussion_r4649776325
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Does not support MSVC style options yet (?).
 > +  auditable = false;
 
-I'm trying to build another uefi application using nixpkgs and encountered the same linker and auditable errors. I think this should be added to nixpkgs's general build support code instead of as per-package fixes.
+That sounds reasonable to me, but I think the Rust team would be more qualified to decide whether and how to do it
