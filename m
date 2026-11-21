@@ -1,84 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.progressbar2: 4.6.0 -> 4.7.0
-Date: Sat, 21 Nov 2026 22:08:25 +0000
-Message-ID: <591501.patch.5ce30f4eac46@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.jinxed: init at 2.1.0
+Date: Sat, 21 Nov 2026 22:08:26 +0000
+Message-ID: <591501.patch.fabfdb0d6844@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/5ce30f4eac46eebb3da1010385161a54aa21cbef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/fabfdb0d6844464a9cdbcb04341f6035a8631148
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wolph/python-progressbar/releases/tag/v4.7.0
+New dependency for blessed.
 ---
- .../python-modules/progressbar2/default.nix   | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../python-modules/jinxed/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jinxed/default.nix
 
-diff --git a/pkgs/development/python-modules/progressbar2/default.nix b/pkgs/development/python-modules/progressbar2/default.nix
-index 26ecb766a153..19614fb6a323 100644
---- a/pkgs/development/python-modules/progressbar2/default.nix
-+++ b/pkgs/development/python-modules/progressbar2/default.nix
-@@ -3,6 +3,8 @@
-   buildPythonPackage,
-   dill,
-   fetchPypi,
-+  freezegun,
-+  markupsafe,
-   pytest-freezegun,
-   pytestCheckHook,
-   python-utils,
-@@ -12,16 +14,20 @@
- 
- buildPythonPackage rec {
-   pname = "progressbar2";
--  version = "4.6.0";
-+  version = "4.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/kjIlVqEQor3e/8mQrpHBB4bj3yGelt8yU+LwlWo8M8=";
-+    hash = "sha256-9BIkObANykFCT3h+pRSEeGhdJldCB4wcfD7eMfBr0AE=";
-   };
- 
-   postPatch = ''
-     sed -i "/-cov/d" pytest.ini
+diff --git a/pkgs/development/python-modules/jinxed/default.nix b/pkgs/development/python-modules/jinxed/default.nix
+new file mode 100644
+index 000000000000..8ada1e1d3e93
+--- /dev/null
++++ b/pkgs/development/python-modules/jinxed/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++  blessed,
++}:
 +
-+    # replace unwrapped interpreter call with wrapped entrypoint
-+    substituteInPlace tests/test_progressbar_command.py \
-+      --replace-fail "sys.executable, '-m', 'progressbar'" "'progressbar'"
-   '';
- 
-   build-system = [
-@@ -29,16 +35,27 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [ python-utils ];
-+  dependencies = [ python-utils ];
- 
-   nativeCheckInputs = [
-     dill
-+    markupsafe
-+    freezegun
-     pytest-freezegun
-     pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [ "progressbar" ];
- 
-+  preCheck = ''
-+    export PATH=$PATH:$out/bin
-+  '';
++buildPythonPackage (finalAttrs: {
++  pname = "jinxed";
++  version = "2.1.0";
++  pyproject = true;
 +
-+  disabledTests = [
-+    # overhead isn't always low on build infra
-+    "test_iterator_overhead_is_low"
-+  ];
++  src = fetchFromGitHub {
++    owner = "Rockhopper-Technologies";
++    repo = "jinxed";
++    tag = finalAttrs.version;
++    hash = "sha256-XnyB5gkTEBsfF7Spz6M0lDSiSL56krD8d3J5r2r4Gf0=";
++  };
 +
-   disabledTestPaths = [
-     # Doesn't work in the sandbox
-     "tests/test_readme_demos.py"
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "jinxed" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Jinxed Terminal Library";
++    homepage = "https://github.com/Rockhopper-Technologies/jinxed";
++    changelog = "https://github.com/Rockhopper-Technologies/jinxed/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      mit
++      mpl20
++    ];
++    inherit (blessed.meta) maintainers;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b1fc2fee4b3e..456e86f88542 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8964,6 +8964,8 @@ self: super: with self; {
+ 
+   jinja2-time = callPackage ../development/python-modules/jinja2-time { };
+ 
++  jinxed = callPackage ../development/python-modules/jinxed { };
++
+   jira = callPackage ../development/python-modules/jira { };
+ 
+   jishaku = callPackage ../development/python-modules/jishaku { };
