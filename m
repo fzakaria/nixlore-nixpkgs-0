@@ -1,15 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 3.0.1 -> 3.1.0
-Date: Thu, 19 Nov 2026 15:32:01 +0000
-Message-ID: <589712.closed.1795102321@nixpkgs.nixlore.dev>
-In-Reply-To: <589712@nixpkgs.nixlore.dev>
-References: <589712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.1.2 -> 2.1.4
+Date: Sat, 21 Nov 2026 16:38:27 +0000
+Message-ID: <589719.merged.1795279107@nixpkgs.nixlore.dev>
+In-Reply-To: <589719@nixpkgs.nixlore.dev>
+References: <589719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589712
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589719
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8303fde2703db8dbf64dc0c1b9acfa72e7312400.
