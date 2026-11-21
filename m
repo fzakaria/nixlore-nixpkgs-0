@@ -1,61 +1,35 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.heudiconv: 1.5.1 -> 1.6.0
-Date: Sat, 21 Nov 2026 22:37:42 +0000
-Message-ID: <591506.patch.9c3e511d3ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] heudiconv: init at python314Packages.heudiconv.version (1.6.0)
+Date: Sat, 21 Nov 2026 22:37:43 +0000
+Message-ID: <591506.patch.c082ca63c9db@nixpkgs.nixlore.dev>
 In-Reply-To: <591506@nixpkgs.nixlore.dev>
 References: <591506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591506/commits/9c3e511d3ced74a2e0f64f891b22a78ce5ce6a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591506/commits/c082ca63c9db8cb3eef0593d8820b39bdfb42bd6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/heudiconv/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/by-name/he/heudiconv/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+ create mode 100644 pkgs/by-name/he/heudiconv/package.nix
 
-diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
-index fcb5d177f69f..46a676cda175 100644
---- a/pkgs/development/python-modules/heudiconv/default.nix
-+++ b/pkgs/development/python-modules/heudiconv/default.nix
-@@ -18,14 +18,14 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "heudiconv";
--  version = "1.5.1";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-EO3iKhFs7U/ekueeUK8PRif6NFcV6xoDIMC+9js0Q8o=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-ZLhlw11bOSEpZf17WXckn8/9nzAEkuRjNhGLYLIks6k=";
-   };
- 
-   postPatch = ''
-@@ -61,6 +61,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # No such file or directory
-     "test_bvals_are_zero"
-+    "test_convert_multiorient"
-+    "test_convert_multiorient_nonunique"
- 
-     # tries to access internet
-     "test_partial_xa_conversion"
-@@ -69,8 +71,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Flexible DICOM converter for organizing imaging data";
-     homepage = "https://heudiconv.readthedocs.io";
--    changelog = "https://github.com/nipy/heudiconv/releases/tag/v${version}";
-+    changelog = "https://github.com/nipy/heudiconv/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+diff --git a/pkgs/by-name/he/heudiconv/package.nix b/pkgs/by-name/he/heudiconv/package.nix
+new file mode 100644
+index 000000000000..b99c9c2796ed
+--- /dev/null
++++ b/pkgs/by-name/he/heudiconv/package.nix
+@@ -0,0 +1,10 @@
++{
++  python3Packages,
++}:
++
++python3Packages.toPythonApplication (
++  python3Packages.heudiconv.overridePythonAttrs (old: {
++    # for --with-prov option:
++    dependencies = old.dependencies ++ [ python3Packages.rdflib ];
++  })
++)
