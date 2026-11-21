@@ -1,51 +1,55 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pretty-midi: init at 0.2.11.post0
-Date: Sat, 21 Nov 2026 12:43:12 +0000
-Message-ID: <591270.patch.3dec58525765@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.dettato: init at 2.0.0-unstable-2026-11-20
+Date: Sat, 21 Nov 2026 12:43:13 +0000
+Message-ID: <591270.patch.5ac4f2f124ea@nixpkgs.nixlore.dev>
 In-Reply-To: <591270@nixpkgs.nixlore.dev>
 References: <591270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591270/commits/3dec585257651a5d2018308d907c0ca4d5882c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591270/commits/5ac4f2f124eaa6ab00488b669b785b670b3ed1f0
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pretty-midi/default.nix    | 42 +++++++++++++++++++
+ .../python-modules/dettato/default.nix        | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pretty-midi/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dettato/default.nix
 
-diff --git a/pkgs/development/python-modules/pretty-midi/default.nix b/pkgs/development/python-modules/pretty-midi/default.nix
+diff --git a/pkgs/development/python-modules/dettato/default.nix b/pkgs/development/python-modules/dettato/default.nix
 new file mode 100644
-index 000000000000..70c3eab3db76
+index 000000000000..07daf8876faa
 --- /dev/null
-+++ b/pkgs/development/python-modules/pretty-midi/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/dettato/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  wheel,
++  torch,
 +  numpy,
-+  mido,
-+  six,
-+  importlib-resources,
++  scipy,
++  soundfile,
++  soxr,
++  pretty-midi,
++  huggingface-hub,
++  safetensors,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pretty-midi";
-+  version = "0.2.11";
++  pname = "dettato";
++  version = "2.0.0-unstable-2026-11-20";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "craffel";
-+    repo = "pretty-midi";
-+    tag = finalAttrs.version;
-+    hash = "sha256-hkhthjTLWVVMHEhWi63rh6hAOZZ6fVMwbBhYvC9xXc8=";
++    owner = "kobimusic";
++    repo = "dettato";
++    rev = "9b724251794f2bbd5eaa43e54734e5a251829130";
++    hash = "sha256-r11uQaEN9VJmqCZX2+cK9KsWAjHdS/UxHevceKWn7CE=";
 +  };
 +
 +  build-system = [
@@ -53,29 +57,33 @@ index 000000000000..70c3eab3db76
 +  ];
 +
 +  dependencies = [
++    torch
 +    numpy
-+    mido
-+    six
-+    importlib-resources
++    scipy
++    soundfile
++    soxr
++    pretty-midi
++    huggingface-hub
++    safetensors
 +  ];
 +
 +  meta = {
-+    description = "Functions and classes for handling MIDI data conveniently";
-+    homepage = "https://github.com/craffel/pretty-midi/";
-+    license = lib.licenses.mit;
++    description = "Multi-instrument audio-to-MIDI transcriber";
++    homepage = "https://github.com/kobimusic/dettato";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ astro ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c14af3d24d3f..8da3de49a22c 100644
+index 8da3de49a22c..c31f78794a3a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14236,6 +14236,8 @@ self: super: with self; {
+@@ -4412,6 +4412,8 @@ self: super: with self; {
  
-   pretty-errors = callPackage ../development/python-modules/pretty-errors { };
+   detect-secrets = callPackage ../development/python-modules/detect-secrets { };
  
-+  pretty-midi = callPackage ../development/python-modules/pretty-midi { };
++  dettato = callPackage ../development/python-modules/dettato { };
 +
-   prettytable = callPackage ../development/python-modules/prettytable { };
+   developer-disk-image = callPackage ../development/python-modules/developer-disk-image { };
  
-   price-parser = callPackage ../development/python-modules/price-parser { };
+   devgoldyutils = callPackage ../development/python-modules/devgoldyutils { };
