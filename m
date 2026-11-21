@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: fix SetMem() calls with gnu-efi >= 3.0.18
-Date: Sat, 21 Nov 2026 16:34:19 +0000
-Message-ID: <588305.merged.1795278859@nixpkgs.nixlore.dev>
-In-Reply-To: <588305@nixpkgs.nixlore.dev>
-References: <588305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/problems: add problems.licenseless
+Date: Sat, 21 Nov 2026 19:23:42 +0000
+Message-ID: <588311.c7067988881@nixpkgs.nixlore.dev>
+In-Reply-To: <588311@nixpkgs.nixlore.dev>
+References: <588311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588305
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588311#issuecomment-7067988881
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90933264d9d88bc6280b48671c49e230c3b488f8.
+Converting to draft again for now, I have some preliminary ideas on how to maybe tackle the underlying problem (missing licenses in Nixpkgs) another way.
