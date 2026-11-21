@@ -1,17 +1,27 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino*: 2026.4.0 -> 2026.4.1; python3Packages.ai-edge-litert: 2.1.6 -> 2.3.0
-Date: Sat, 21 Nov 2026 05:00:15 +0000
-Message-ID: <590603.c7057616172@nixpkgs.nixlore.dev>
-In-Reply-To: <590603@nixpkgs.nixlore.dev>
-References: <590603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codediff: init at 0.28.1
+Date: Sat, 21 Nov 2026 11:07:30 +0000
+Message-ID: <590580.rc4652152422@nixpkgs.nixlore.dev>
+In-Reply-To: <590580.patch.70fed8e03a22@nixpkgs.nixlore.dev>
+References: <590580@nixpkgs.nixlore.dev> <590580.patch.70fed8e03a22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590603#issuecomment-7057616172
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590580#discussion_r4652152422
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openvinotoolkit/openvino#39798 (still open) fixes the onnxruntime failure. I backported it to 2026.4.1, and onnxruntime at 4f40bd76 then builds with its checkPhase passing. The 222 failures from the review on #589326 all depend on onnxruntime, though I only built onnxruntime itself.
+> diff --git a/pkgs/by-name/co/codediff/package.nix b/pkgs/by-name/co/codediff/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  cargoHash = "sha256-gQKJPoZdV9XtFHbove8NXZEGdwaJQDVeZfrgtYd2iIA=";
+> +
+> +  # Build only the shipped binaries; `xtask` is dev-only tooling.
+> +  cargoBuildFlags = [
+> +    "--bin"
+> +    "codediff"
+> +    "--bin"
+> +    "codediff-watcher"
 
-The bug is in the CPU plugin and is already in 2026.4.0. openvinotoolkit/openvino#37998 made the ONNX frontend use MatMulNBits' `g_idx`, which gives every weight its own scale, and the CPU plugin gets that case wrong: bad results with 1 to 4 input rows, SIGFPE from 5 rows up. Tested on x86_64 with AVX2.
+I am not sure what to do with https://github.com/NixOS/nixpkgs/pull/590782 now, ideally we would have that in a single PR
