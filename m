@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorcraft: add macOS bundle
-Date: Sat, 21 Nov 2026 10:24:05 +0000
-Message-ID: <582005.c7061207898@nixpkgs.nixlore.dev>
-In-Reply-To: <582005@nixpkgs.nixlore.dev>
-References: <582005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordcraft: add macOS bundle and disable failing tests
+Date: Sat, 21 Nov 2026 10:24:06 +0000
+Message-ID: <582006.c7061208231@nixpkgs.nixlore.dev>
+In-Reply-To: <582006@nixpkgs.nixlore.dev>
+References: <582006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582005#issuecomment-7061207898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582006#issuecomment-7061208231
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
