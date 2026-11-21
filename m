@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alsa-plugins: use ffmpeg-headless
-Date: Sat, 21 Nov 2026 00:06:29 +0000
-Message-ID: <591049.closed.1795219589@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 00:06:31 +0000
+Message-ID: <591049.reopened.1795219591@nixpkgs.nixlore.dev>
 In-Reply-To: <591049@nixpkgs.nixlore.dev>
 References: <591049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
