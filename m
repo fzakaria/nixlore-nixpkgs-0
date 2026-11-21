@@ -1,51 +1,55 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlib-ng: run tests, clean up cmake
-Date: Sat, 21 Nov 2026 21:56:39 +0000
-Message-ID: <591492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib-ng: run tests, clean up cmake
+Date: Sat, 21 Nov 2026 21:56:40 +0000
+Message-ID: <591492.patch.0e73d8763021@nixpkgs.nixlore.dev>
+In-Reply-To: <591492@nixpkgs.nixlore.dev>
+References: <591492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591492/commits/0e73d87630214c7fe6c9886a5eca5773f1dd3f65
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's no reason not to be running tests. while we're at it, use the cmake flag string helpers to pass flags nicely, as well as drop the flags for freebsd as we're on llvm 21 by default now, which is >libcxx 20.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (+ `pkgsStatic`)
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+there's simply no good reason not to be running tests. also, use the
+cmake flag string helpers to pass flags nicely, as well as drop the
+flags for freebsd as we're on llvm 21 by default now, which is >libcxx
+20.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591492
-base-commit: c772b52506678594d504a364344977b143e3ed49
+ pkgs/by-name/zl/zlib-ng/package.nix | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
+index 5bf6295a3e2c..0a82d3058dbe 100644
+--- a/pkgs/by-name/zl/zlib-ng/package.nix
++++ b/pkgs/by-name/zl/zlib-ng/package.nix
+@@ -31,20 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  env = lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
+-    # This can be removed when we switch to libcxx from llvm 20
+-    # https://github.com/llvm/llvm-project/pull/122361
+-    NIX_CFLAGS_COMPILE = "-D_XOPEN_SOURCE=700";
+-  };
+-
+-  buildInputs = [ gtest ];
+-
+   cmakeFlags = [
+-    "-DCMAKE_INSTALL_PREFIX=/"
+-    "-DBUILD_SHARED_LIBS=ON"
+-    "-DINSTALL_UTILS=OFF"
+-  ]
+-  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ];
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++    (lib.cmakeBool "INSTALL_UTILS" false)
++    (lib.cmakeBool "ZLIB_COMPAT" withZlibCompat)
++    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "/")
++  ];
++
++  doCheck = true;
++  checkInputs = [ gtest ];
+ 
+   __structuredAttrs = true;
+ 
