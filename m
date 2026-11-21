@@ -1,17 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.10.4 -> 1.10.5
-Date: Sat, 21 Nov 2026 10:05:11 +0000
-Message-ID: <591197.r6004525470@nixpkgs.nixlore.dev>
-In-Reply-To: <591197@nixpkgs.nixlore.dev>
-References: <591197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: Add apple-sdk_26 to buildInputs on Darwin
+Date: Sat, 21 Nov 2026 10:06:26 +0000
+Message-ID: <591131.r6004529230@nixpkgs.nixlore.dev>
+In-Reply-To: <591131@nixpkgs.nixlore.dev>
+References: <591131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591197#pullrequestreview-6004525470
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591131#pullrequestreview-6004529230
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+LGTM if it fixes the battery issues
+
+Reviewed-by: schembriaiden <schembriaiden@users.noreply.github.com>
