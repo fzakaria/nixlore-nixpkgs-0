@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lkl: enable structuredAttrs & strictDeps
-Date: Sat, 21 Nov 2026 12:07:18 +0000
-Message-ID: <591257.closed.1795262838@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 12:07:20 +0000
+Message-ID: <591257.reopened.1795262840@nixpkgs.nixlore.dev>
 In-Reply-To: <591257@nixpkgs.nixlore.dev>
 References: <591257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
