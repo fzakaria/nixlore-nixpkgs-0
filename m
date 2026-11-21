@@ -1,36 +1,160 @@
 From: "Johannes Preiser" <jocraft2010@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add jocraft2010
-Date: Sat, 21 Nov 2026 17:25:21 +0000
-Message-ID: <591384.patch.c6bb627a1c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] usdb-syncer: init at 0.26.0
+Date: Sat, 21 Nov 2026 17:25:22 +0000
+Message-ID: <591384.patch.9a755be11adc@nixpkgs.nixlore.dev>
 In-Reply-To: <591384@nixpkgs.nixlore.dev>
 References: <591384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591384/commits/c6bb627a1c5c598dc62aaba66bfba847e15b481d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591384/commits/9a755be11adc21ef27963d6049aa0a41b7f92ae1
 X-GitHub-Login: JoCraft2010
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: ChatGPT (GPT-6)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/us/usdb-syncer/package.nix | 134 ++++++++++++++++++++++++
+ 1 file changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/us/usdb-syncer/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 962d97a37d24..5e8a55bba6e5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14067,6 +14067,13 @@
-     githubId = 123136424;
-     name = "Joachim Susatiyo";
-   };
-+  jocraft2010 = {
-+    email = "jocraft2010@gmail.com";
-+    matrix = "@jocraft2010:matrix.org";
-+    github = "JoCraft2010";
-+    githubId = 73117032;
-+    name = "Johannes Preiser";
+diff --git a/pkgs/by-name/us/usdb-syncer/package.nix b/pkgs/by-name/us/usdb-syncer/package.nix
+new file mode 100644
+index 000000000000..539498e99271
+--- /dev/null
++++ b/pkgs/by-name/us/usdb-syncer/package.nix
+@@ -0,0 +1,134 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  deno,
++  ffmpeg,
++  qt6,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "usdb-syncer";
++  version = "0.26.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bohning";
++    repo = "usdb_syncer";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9u4FqWadJqPhlRpeXe5XIjTD1PEOSZCS/d1fy1mamIU=";
 +  };
-   joedevivo = {
-     github = "joedevivo";
-     githubId = 55951;
++
++  build-system = with python3Packages; [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    attrs
++    beautifulsoup4
++    diff-match-patch
++    fake-useragent
++    ffmpeg-normalize
++    filetype
++    flask
++    keyring
++    lxml
++    mutagen
++    numpy
++    packaging
++    pillow
++    platformdirs
++    pyside6
++    qrcode
++    reportlab
++    requests
++    send2trash
++    sounddevice
++    soundfile
++    unidecode
++    yt-dlp
++  ];
++
++  nativeBuildInputs = [
++    deno
++    qt6.qtbase
++    qt6.wrapQtAppsHook
++  ];
++
++  # Make external runtime tools available when the app is launched.
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      deno
++      ffmpeg
++    ])
++  ];
++
++  # Deno is an external executable, not a Python module.
++  pythonRemoveDeps = [ "deno" ];
++
++  # Nixpkgs provides newer versions than the upstream constraints
++  # currently allow. The newer versions have been tested and work correctly,
++  # so the upstream restrictions are unnecessarily strict here.
++  pythonRelaxDeps = [
++    "pyside6"
++    "soundfile"
++  ];
++
++  pythonImportsCheck = [
++    "usdb_syncer"
++    "usdb_syncer.gui"
++    "usdb_syncer.gui.forms.ExternalDepsDialog"
++  ];
++
++  # Generate Python modules from Qt Designer UI and resource files.
++  preBuild = ''
++    FORMS="src/usdb_syncer/gui/forms"
++    RESOURCES="src/usdb_syncer/gui/resources/qt"
++
++    UIC="${qt6.qtbase}/libexec/uic"
++    RCC="${qt6.qtbase}/libexec/rcc"
++
++    if [ ! -x "$UIC" ] || [ ! -x "$RCC" ]; then
++      echo "ERROR: Qt UI/resource generators not found"
++      exit 1
++    fi
++
++    while IFS= read -r -d "" ui; do
++      output="''${ui%.ui}.py"
++      echo "Generating $output"
++      "$UIC" -g python --from-imports "$ui" -o "$output"
++    done < <(find "$FORMS" -name '*.ui' -print0)
++
++    qrc=$(find "$RESOURCES" -name '*.qrc' -print -quit)
++
++    if [ -z "$qrc" ]; then
++      echo "ERROR: No Qt resource file found under $RESOURCES"
++      exit 1
++    fi
++
++    echo "Generating $FORMS/resources_rc.py from $qrc"
++    "$RCC" -g python "$qrc" -o "$FORMS/resources_rc.py"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "An app to download and synchronize UltraStar songs hosted on USDB.";
++    homepage = "https://github.com/bohning/usdb_syncer";
++    changelog = "https://github.com/bohning/usdb_syncer/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = with lib.licenses; [
++      gpl3Only # USDB Syncer
++      cc-by-30 # Default Icons
++      asl20 # Material Design Icons
++    ];
++    maintainers = with lib.maintainers; [
++      jocraft2010
++    ];
++    mainProgram = "usdb_syncer";
++  };
++})
