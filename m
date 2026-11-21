@@ -1,19 +1,29 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ols: dev-2026-10 -> dev-2026-11
-Date: Sat, 21 Nov 2026 10:35:22 +0000
-Message-ID: <591206.r6004679527@nixpkgs.nixlore.dev>
-In-Reply-To: <591206@nixpkgs.nixlore.dev>
-References: <591206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luau: 0.738 -> 0.748
+Date: Sat, 21 Nov 2026 10:35:37 +0000
+Message-ID: <591236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591206#pullrequestreview-6004679527
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591236
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update __luau__ from 0.738 to 0.748.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+- Add `python3` to `nativeBuildInputs` (required by CMake configure phase since 0.748).
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Built locally with `nix-build -A luau` (passed `Luau.UnitTest` and `Luau.Conformance`).
+  - [x] Verified binary with `./result/bin/luau -h`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591236
+base-commit: 8452650e296d7af943552e889d75d7c515bba392
