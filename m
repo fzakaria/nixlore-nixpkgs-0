@@ -1,15 +1,15 @@
-From: "iJustLeyxo" <iJustLeyxo@users.noreply.github.com>
+From: "CrisAutomata" <CrisAutomata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
-Date: Fri, 20 Nov 2026 19:46:55 +0000
-Message-ID: <557780.c7049052705@nixpkgs.nixlore.dev>
-In-Reply-To: <557780@nixpkgs.nixlore.dev>
-References: <557780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paper-design: init at 0.5.6
+Date: Sat, 21 Nov 2026 04:37:22 +0000
+Message-ID: <557946.closed.1795235842@nixpkgs.nixlore.dev>
+In-Reply-To: <557946@nixpkgs.nixlore.dev>
+References: <557946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#issuecomment-7049052705
-X-GitHub-Login: iJustLeyxo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557946
+X-GitHub-Login: CrisAutomata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShowhyT The previous batch of checks failed because the runner failed to download some npm dependencies. I triggered a new one by rebasing on master and then force-pushing.
+Closed without merging.
