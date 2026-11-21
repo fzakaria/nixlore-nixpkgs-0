@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea: security issues < 28.4.0
-Date: Sat, 21 Nov 2026 18:30:08 +0000
-Message-ID: <591251.c7067301232@nixpkgs.nixlore.dev>
-In-Reply-To: <591251@nixpkgs.nixlore.dev>
-References: <591251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: disable timing-sensitive test
+Date: Sat, 21 Nov 2026 18:48:50 +0000
+Message-ID: <591160.merged.1795286930@nixpkgs.nixlore.dev>
+In-Reply-To: <591160@nixpkgs.nixlore.dev>
+References: <591160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591251#issuecomment-7067301232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591160
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#588977
+Merged into master as 4de495421e9674dbb12847e8ed2950ef60bd45a3.
