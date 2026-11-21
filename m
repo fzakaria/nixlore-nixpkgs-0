@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddev: 1.25.5 -> 1.25.6
-Date: Sat, 21 Nov 2026 01:11:06 +0000
-Message-ID: <591112.patch.a61683194b42@nixpkgs.nixlore.dev>
-In-Reply-To: <591112@nixpkgs.nixlore.dev>
-References: <591112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windows.sdk: 17.14.37411.7 -> 17.14.37906.3
+Date: Sat, 21 Nov 2026 01:11:12 +0000
+Message-ID: <591111.closed.1795223472@nixpkgs.nixlore.dev>
+In-Reply-To: <591111@nixpkgs.nixlore.dev>
+References: <591111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591112/commits/a61683194b42790c1c020bacbaf507f3498ceec3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591111
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddev/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
-index 4c98a8898fd6..1287aa22550d 100644
---- a/pkgs/by-name/dd/ddev/package.nix
-+++ b/pkgs/by-name/dd/ddev/package.nix
-@@ -20,13 +20,13 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "ddev";
--  version = "1.25.5";
-+  version = "1.25.6";
- 
-   src = fetchFromGitHub {
-     owner = "ddev";
-     repo = "ddev";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nc361cyYVOWCTLh1YsAXSFL3zTcctaOLfUkNhvs0wlQ=";
-+    hash = "sha256-d06qkO967YFRIhhiqYDFOpFIvFSfbrUqRTjRT9Nk0DU=";
-   };
- 
-   postPatch = ''
+Closed without merging.
