@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "archonik" <archonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boto3-stubs: 1.44.7 -> 1.44.9
-Date: Sat, 21 Nov 2026 16:24:54 +0000
-Message-ID: <591375.patch.951276509db0@nixpkgs.nixlore.dev>
-In-Reply-To: <591375@nixpkgs.nixlore.dev>
-References: <591375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.identify: move pytestCheckHook to nativeCheckInputs
+Date: Sat, 21 Nov 2026 16:25:13 +0000
+Message-ID: <591374.c7065633080@nixpkgs.nixlore.dev>
+In-Reply-To: <591374@nixpkgs.nixlore.dev>
+References: <591374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591375/commits/951276509db022dd26c10920e99e411256ad8aca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591374#issuecomment-7065633080
+X-GitHub-Login: archonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index d233905e232b..e3516c654832 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.44.7";
-+  version = "1.44.9";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-pNVjbt9HruPj65JUKSvLjdoPNdgi8MXWGYf6iLT4Z7E=";
-+    hash = "sha256-huqeRjvFsfuiuUOIgdPhoPqLAiPA53VABIVp3jOwHoA=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `5fe6bf25a86c7cf2b26587627d9848013850e11e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- check-jsonschema
+- jj-pre-push
+- pre-commit
+- python313Packages.identify
+- python314Packages.identify
+- tmuxPlugins.tmux-which-key
+- tt-smi
+- tt-system-tools
