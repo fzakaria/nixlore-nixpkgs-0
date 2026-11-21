@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appstream: 1.1.3 -> 1.2.3
-Date: Sat, 21 Nov 2026 00:04:30 +0000
-Message-ID: <560255.rc4649127770@nixpkgs.nixlore.dev>
-In-Reply-To: <560255.rc4648786848@nixpkgs.nixlore.dev>
-References: <560255@nixpkgs.nixlore.dev> <560255.rc4648786848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Sat, 21 Nov 2026 19:41:06 +0000
+Message-ID: <560397.c7068201720@nixpkgs.nixlore.dev>
+In-Reply-To: <560397@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560255#discussion_r4649127770
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#issuecomment-7068201720
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
-> @@ -103,32 +96,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      curl
->      cairo
-> -    gdk-pixbuf
->      pango
-> -    librsvg
->      bash-completion
-> +    vips
-> +    wayland
-
-fix in #591085
+I updated to the latest release, the package build! And I integrated your patch in it, thanks for it
