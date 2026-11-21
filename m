@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bambu-studio: fix missing web device_page
-Date: Sat, 21 Nov 2026 14:57:17 +0000
-Message-ID: <588571.rc4653263943@nixpkgs.nixlore.dev>
-In-Reply-To: <588571.patch.4f98870f9b03@nixpkgs.nixlore.dev>
-References: <588571@nixpkgs.nixlore.dev> <588571.patch.4f98870f9b03@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 15:01:18 +0000
+Message-ID: <588571.rc4653278189@nixpkgs.nixlore.dev>
+In-Reply-To: <588571.rc4653263943@nixpkgs.nixlore.dev>
+References: <588571@nixpkgs.nixlore.dev> <588571.rc4653263943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588571#discussion_r4653263943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588571#discussion_r4653278189
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/BambuStudio/web/device_page/dist
 > +    cp -r ${finalAttrs.passthru.device_page}/dist/* $out/share/BambuStudio/web/device_page/dist/
 
-```suggestion
-    mkdir -p $out/share/BambuStudio/web/device_page
-    cp -r --no-preserve=mode ${finalAttrs.passthru.device_page}/dist $out/share/BambuStudio/web/device_page/dist
-```
+we can copy the entire folder instead. Also, the permission got carried over, lets clear them too.
