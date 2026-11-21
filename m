@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: retry from 0.1 s, doubling up to 1 s
-Date: Sat, 21 Nov 2026 18:09:27 +0000
-Message-ID: <591014.closed.1795284567@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 18:09:29 +0000
+Message-ID: <591014.reopened.1795284569@nixpkgs.nixlore.dev>
 In-Reply-To: <591014@nixpkgs.nixlore.dev>
 References: <591014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
