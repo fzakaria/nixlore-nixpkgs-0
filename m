@@ -1,71 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: use finalAttrs
-Date: Sat, 21 Nov 2026 13:24:28 +0000
-Message-ID: <591306.patch.2f2d363f540d@nixpkgs.nixlore.dev>
-In-Reply-To: <591306@nixpkgs.nixlore.dev>
-References: <591306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot_pigeonhole: enable strictDeps & structuredAttrs
+Date: Sat, 21 Nov 2026 13:25:22 +0000
+Message-ID: <591307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591306/commits/2f2d363f540d58a5aad5c5e460e5ee69ddb57aa2
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591307
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../le/ledger-live-desktop/package.nix        | 23 +++++++------------
- 1 file changed, 8 insertions(+), 15 deletions(-)
+Identical output excluding IA hash as verified using diffoscope. `pkg-config` should obviously be a native input here.
 
-diff --git a/pkgs/by-name/le/ledger-live-desktop/package.nix b/pkgs/by-name/le/ledger-live-desktop/package.nix
-index a2e048363603..6f0507174872 100644
---- a/pkgs/by-name/le/ledger-live-desktop/package.nix
-+++ b/pkgs/by-name/le/ledger-live-desktop/package.nix
-@@ -6,35 +6,28 @@
-   imagemagick,
- }:
- 
--let
-+appimageTools.wrapType2 (finalAttrs: {
-   pname = "ledger-live-desktop";
-   version = "4.28.0";
- 
-   src = fetchurl {
--    url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
-+    url = "https://download.live.ledger.com/ledger-live-desktop-${finalAttrs.version}-linux-x86_64.AppImage";
-     hash = "sha256-kaRhYhfcI5aOXaAPt3QtFm4X+a2DTHRANbn+lmY4jZo=";
-   };
- 
--  appimageContents = appimageTools.extract {
--    inherit pname version src;
--  };
--in
--appimageTools.wrapType2 rec {
--  inherit pname version src;
--
-   nativeBuildInputs = [ makeWrapper ];
- 
-   extraInstallCommands = ''
--    install -m 444 -D ${appimageContents}/ledger-live-desktop.desktop $out/share/applications/ledger-live-desktop.desktop
--    install -m 444 -D ${appimageContents}/ledger-live-desktop.png $out/share/icons/hicolor/1024x1024/apps/ledger-live-desktop.png
--    ${imagemagick}/bin/convert ${appimageContents}/ledger-live-desktop.png -resize 512x512 ledger-live-desktop_512.png
-+    install -m 444 -D ${finalAttrs.contents}/ledger-live-desktop.desktop $out/share/applications/ledger-live-desktop.desktop
-+    install -m 444 -D ${finalAttrs.contents}/ledger-live-desktop.png $out/share/icons/hicolor/1024x1024/apps/ledger-live-desktop.png
-+    ${imagemagick}/bin/convert ${finalAttrs.contents}/ledger-live-desktop.png -resize 512x512 ledger-live-desktop_512.png
-     install -m 444 -D ledger-live-desktop_512.png $out/share/icons/hicolor/512x512/apps/ledger-live-desktop.png
- 
--    wrapProgram "$out/bin/${pname}" \
-+    wrapProgram "$out/bin/ledger-live-desktop" \
-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
- 
-     substituteInPlace $out/share/applications/ledger-live-desktop.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
-+      --replace 'Exec=AppRun' 'Exec=ledger-live-desktop'
-   '';
- 
-   meta = {
-@@ -52,4 +45,4 @@ appimageTools.wrapType2 rec {
-     mainProgram = "ledger-live-desktop";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591307
+base-commit: dd7d9b20b4482430d6912ba376e57d40c3ade48f
