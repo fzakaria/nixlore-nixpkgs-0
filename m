@@ -1,33 +1,30 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: enable dm-verity FEC and root hash signatures
-Date: Sat, 21 Nov 2026 04:38:36 +0000
-Message-ID: <591152.patch.5da589d78cef@nixpkgs.nixlore.dev>
-In-Reply-To: <591152@nixpkgs.nixlore.dev>
-References: <591152@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: paperless-ngx
+Date: Sat, 21 Nov 2026 04:41:35 +0000
+Message-ID: <591148.c7057419980@nixpkgs.nixlore.dev>
+In-Reply-To: <591148@nixpkgs.nixlore.dev>
+References: <591148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591152/commits/5da589d78cefb9aadb79ea659aba1ab8d4dec40e
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591148#issuecomment-7057419980
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> For the cached build you must set services.paperless.tesseractLanguages to null.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index cdd73b3b85ca..3d7e5a2159e6 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1195,6 +1195,9 @@ let
-         UNIX = yes; # Unix domain sockets.
- 
-         MD = yes; # Device mapper (RAID, LVM, etc.)
-+        DM_VERITY_FEC = yes;
-+        DM_VERITY_VERIFY_ROOTHASH_SIG = yes;
-+        DM_VERITY_VERIFY_ROOTHASH_SIG_SECONDARY_KEYRING = yes;
- 
-         # enable support for device trees and overlays
-         OF = option yes;
+Noted.
+
+> That error did not happen for me. Is it flaky and only happens sometimes?
+
+Hard to say. I did:
+
+```nix
+package = pkgs.paperless-ngx.overrideAttrs {
+      doCheck = false;
+    };
+```
+to try and skip the check phase, but I'm not sure if I had the right attribute - `nh` told me `pyTestCheckPhase` still ran. With the override it built fine, however.
+
+Otherwise it seemed pretty consistent; it happened every time I tried to switch across multiple different versions as mentioned above
