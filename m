@@ -1,15 +1,17 @@
-From: "kivikakk" <kivikakk@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 1.0.0 -> 1.1.0
-Date: Sat, 21 Nov 2026 23:47:18 +0000
-Message-ID: <591237.c7071105287@nixpkgs.nixlore.dev>
-In-Reply-To: <591237@nixpkgs.nixlore.dev>
-References: <591237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.siuba: fix build with pandas 3
+Date: Sat, 21 Nov 2026 23:57:34 +0000
+Message-ID: <591189.r6009001948@nixpkgs.nixlore.dev>
+In-Reply-To: <591189@nixpkgs.nixlore.dev>
+References: <591189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591237#issuecomment-7071105287
-X-GitHub-Login: kivikakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591189#pullrequestreview-6009001948
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm does this.
+Approved.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
