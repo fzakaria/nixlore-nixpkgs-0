@@ -1,8 +1,8 @@
 From: "StrawbDevEmma" <StrawbDevEmma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: niri: black screen/no output when started from display manager
-Date: Sat, 21 Nov 2026 09:58:14 +0000
-Message-ID: <518280.closed.1795255094@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 09:58:17 +0000
+Message-ID: <518280.reopened.1795255097@nixpkgs.nixlore.dev>
 In-Reply-To: <518280@nixpkgs.nixlore.dev>
 References: <518280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
