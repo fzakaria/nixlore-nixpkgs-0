@@ -1,33 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endgame-singularity: fix update script
-Date: Sat, 21 Nov 2026 18:39:26 +0000
-Message-ID: <591406.patch.7235cf52106b@nixpkgs.nixlore.dev>
-In-Reply-To: <591406@nixpkgs.nixlore.dev>
-References: <591406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zapzap: 6.5.2.4 -> 6.5.2.5
+Date: Sat, 21 Nov 2026 18:40:42 +0000
+Message-ID: <591407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591406/commits/7235cf52106b7d26a733702f07dfe487e6b7820f
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/en/endgame-singularity/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #538379.
 
-diff --git a/pkgs/by-name/en/endgame-singularity/package.nix b/pkgs/by-name/en/endgame-singularity/package.nix
-index 9241278a5905..8cd184df8832 100644
---- a/pkgs/by-name/en/endgame-singularity/package.nix
-+++ b/pkgs/by-name/en/endgame-singularity/package.nix
-@@ -31,6 +31,9 @@ python3.pkgs.buildPythonApplication {
-   srcs = [ main_src ] ++ lib.optional enableDefaultMusicPack music_src;
-   sourceRoot = main_src.name;
- 
-+  # Lets nix-update find the version and hash to update, as there is no single src
-+  passthru.src = main_src;
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace-fail "pygame>=2.5.2" "pygame-ce"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591407
+base-commit: 8ee399a686a21d548eb158bfa9f7234d61f1e231
