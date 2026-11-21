@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: 3.7.0 -> 3.13.11
-Date: Thu, 19 Nov 2026 13:53:34 +0000
-Message-ID: <539010.c7011120541@nixpkgs.nixlore.dev>
-In-Reply-To: <539010@nixpkgs.nixlore.dev>
-References: <539010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyline: init at 1.11.0
+Date: Sat, 21 Nov 2026 07:01:01 +0000
+Message-ID: <538842.c7058976579@nixpkgs.nixlore.dev>
+In-Reply-To: <538842@nixpkgs.nixlore.dev>
+References: <538842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539010#issuecomment-7011120541
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538842#issuecomment-7058976579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump to 3.15.13 please?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8025
