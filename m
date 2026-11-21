@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aaaaxy: update to 1.8.34 and add Darwin support
-Date: Sat, 21 Nov 2026 16:45:59 +0000
-Message-ID: <521773.rc4653733069@nixpkgs.nixlore.dev>
-In-Reply-To: <521773.patch.7c4803dd81bc@nixpkgs.nixlore.dev>
-References: <521773@nixpkgs.nixlore.dev> <521773.patch.7c4803dd81bc@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 16:46:16 +0000
+Message-ID: <521773.rc4653735077@nixpkgs.nixlore.dev>
+In-Reply-To: <521773.rc4653733069@nixpkgs.nixlore.dev>
+References: <521773@nixpkgs.nixlore.dev> <521773.rc4653733069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521773#discussion_r4653733069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521773#discussion_r4653735077
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          lib.makeLibraryPath [
 > +            libGL
 
-```suggestion
-            alsa-lib
-            libGL
-```
+without this, on a system with no PulseAudio server the game crashes at startup with `ALSA: oto: failed to load libasound: libasound.so: cannot open shared object file`
