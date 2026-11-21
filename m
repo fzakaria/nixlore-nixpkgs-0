@@ -1,17 +1,76 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 4.0.6 -> 4.0.8
-Date: Sat, 21 Nov 2026 21:57:34 +0000
-Message-ID: <591435.r6008464414@nixpkgs.nixlore.dev>
-In-Reply-To: <591435@nixpkgs.nixlore.dev>
-References: <591435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tailscale_tailscale: 0.29.3 -> 0.30.0
+Date: Sat, 21 Nov 2026 22:00:13 +0000
+Message-ID: <591409.c7069869631@nixpkgs.nixlore.dev>
+In-Reply-To: <591409@nixpkgs.nixlore.dev>
+References: <591409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591435#pullrequestreview-6008464414
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591409#issuecomment-7069869631
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 591409`
+Commit: [`12a83602b322d8617e6e3dccca68e33af863d4e0`](https://github.com/NixOS/nixpkgs/commit/12a83602b322d8617e6e3dccca68e33af863d4e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12a83602b322d8617e6e3dccca68e33af863d4e0..pull/591409/head))
+Merge: [`4301a078d911f027cca47459ff9fd8dd385d8fe1`](https://github.com/NixOS/nixpkgs/commit/4301a078d911f027cca47459ff9fd8dd385d8fe1)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953526776/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/96bw0pipwsjhapsrda057b2dd1aj3yw7-terraform-provider-tailscale-0.30.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/a2v3p3rpqzr91vlpygqk44lwhhbkn8lc-terraform-provider-tailscale-0.30.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/1h8n1hmj0qfgfp67y49piigd314fx93n-terraform-provider-tailscale-0.30.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.tailscale_tailscale
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.tailscale_tailscale
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.tailscale_tailscale
