@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gpgme: 2.2.0 -> 2.3.1
-Date: Sat, 21 Nov 2026 03:35:14 +0000
-Message-ID: <590854.closed.1795232114@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 03:35:17 +0000
+Message-ID: <590854.reopened.1795232117@nixpkgs.nixlore.dev>
 In-Reply-To: <590854@nixpkgs.nixlore.dev>
 References: <590854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
