@@ -1,44 +1,24 @@
-From: "ThePhoenix" <ThePhoenix@output.zone>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vesktop: add X11 libraries for uiohook-napi
-Date: Sat, 21 Nov 2026 05:09:22 +0000
-Message-ID: <591162.patch.bc0a78f3ea29@nixpkgs.nixlore.dev>
-In-Reply-To: <591162@nixpkgs.nixlore.dev>
-References: <591162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.11] gpgme: 2.2.0 -> 2.3.1
+Date: Sat, 21 Nov 2026 05:12:06 +0000
+Message-ID: <591163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591162/commits/bc0a78f3ea29a3c4c895bff51724d43da71105a0
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesktop/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `staging-26.11`, triggered by a label in #590854.
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 1524b6253ac5..0546f90c32a7 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -12,6 +12,10 @@
-   libicns,
-   pipewire,
-   libpulseaudio,
-+  libx11,
-+  libxrandr,
-+  libxt,
-+  libxtst,
-   autoPatchelfHook,
-   pnpm_12,
-   fetchPnpmDeps,
-@@ -73,6 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     libpulseaudio
-+    libx11
-+    libxrandr
-+    libxt
-+    libxtst
-     pipewire
-     (lib.getLib stdenv.cc.cc)
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591163
+base-commit: 155176b991e677bae11e2f587101084aa2bbb5d1
