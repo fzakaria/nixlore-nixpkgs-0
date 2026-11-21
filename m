@@ -1,78 +1,49 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tomlplusplus: 3.4.0 -> 3.5.1
-Date: Sat, 21 Nov 2026 17:06:17 +0000
-Message-ID: <591380.patch.8851d37f0024@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] noctalia: backport fix for tomlplusplus 3.5.0
+Date: Sat, 21 Nov 2026 17:06:18 +0000
+Message-ID: <591380.patch.0cb937470e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <591380@nixpkgs.nixlore.dev>
 References: <591380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591380/commits/8851d37f0024c5235259dbd8ee3a1573dc13c62e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591380/commits/0cb937470e9c8ac67ae58c38c26fb5ba5463f57a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/marzer/tomlplusplus/releases/tag/v3.5.0
-https://github.com/marzer/tomlplusplus/releases/tag/v3.5.1
-
-https://github.com/marzer/tomlplusplus/issues/328
+See https://github.com/noctalia-dev/noctalia/pull/5507
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/to/tomlplusplus/package.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/by-name/no/noctalia/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
-index 61f2adad6191..8ee0352488db 100644
---- a/pkgs/by-name/to/tomlplusplus/package.nix
-+++ b/pkgs/by-name/to/tomlplusplus/package.nix
-@@ -1,7 +1,6 @@
- {
-   cmake,
-   fetchFromGitHub,
--  fetchpatch2,
-   glibcLocales,
+diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+index 04dc046635c2..937d9c293dfa 100644
+--- a/pkgs/by-name/no/noctalia/package.nix
++++ b/pkgs/by-name/no/noctalia/package.nix
+@@ -2,6 +2,7 @@
    lib,
-   meson,
-@@ -14,7 +13,7 @@
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   nix-update-script,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tomlplusplus";
--  version = "3.4.0";
-+  version = "3.5.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -23,19 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "marzer";
-     repo = "tomlplusplus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h5tbO0Rv2tZezY58yUbyRVpsfRjY3i+5TPkkxr6La8M=";
-+    hash = "sha256-I10kkBxE5h052ZN2MfZVguk23XCxO/vQCeDkEXAcpto=";
+   # build
+@@ -67,6 +68,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-3Bt4df3TM7shQGxQbSDBjYk74oemNvRl4KT3DmLZGF4=";
    };
  
--  patches = [
--    # TODO: Remove this patch at the next update
--    # https://github.com/marzer/tomlplusplus/pull/233
--    (fetchpatch2 {
--      name = "tomlplusplus-install-example-programs.patch";
--      url = "https://github.com/marzer/tomlplusplus/commit/8128eb632325d1820f4d17dd8250dcda6ab07743.patch";
--      hash = "sha256-7m2P+e1/OASHrzm9LSy6RnayS/kGxFC82xOyGBGXeG0=";
--    })
--  ];
--
++  patches = [
++    # See https://github.com/noctalia-dev/noctalia/pull/5507
++    (fetchpatch2 {
++      name = "noctalia-tomlplusplus-3.5.0-compat.patch";
++      url = "https://github.com/noctalia-dev/noctalia/commit/3f790cf06ebc93284e571f43100e07cef3c8af0f.diff?full_index=1";
++      hash = "sha256-9kbqfImN5//uZGLCSQbyqxzBmUV2i1wKDdCl6EERFms=";
++    })
++  ];
++
+   strictDeps = true;
+ 
    nativeBuildInputs = [
-     meson
-     cmake
-@@ -48,8 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    "-Dbuild_tests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
--    "-Dbuild_examples=true"
-+    (lib.mesonBool "build_examples" true)
-+    (lib.mesonBool "build_lib" true) # build_tests and build_examples already imply build_lib
-+    (lib.mesonBool "build_tests" finalAttrs.finalPackage.doCheck)
-   ];
- 
-   # locale tests seem to only work with glibc
