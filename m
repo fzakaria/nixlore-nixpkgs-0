@@ -1,38 +1,32 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] haskellPackages.network: skip flaky ResourceVanished test
-Date: Sat, 21 Nov 2026 12:32:03 +0000
-Message-ID: <591265.patch.5b6a47ee49f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] haskellPackages.servant: allow quickcheck-instances >= 0.4
+Date: Sat, 21 Nov 2026 12:32:04 +0000
+Message-ID: <591265.patch.0e29e31d7e07@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/5b6a47ee49f7cf1082c45033a2d33055bfd50437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/0e29e31d7e07ad871a6d5e82930e29088324c068
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 56b0cb8014bb..b9e0aa671f65 100644
+index 56b0cb8014bb..a755fc2bf71a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -646,6 +646,15 @@ with haskellLib;
-   # Fixed upstream, but unreleased: https://github.com/fumieval/mason/pull/14
-   mason = (warnAfterVersion "0.2.6") (doJailbreak super.mason);
+@@ -1694,6 +1694,9 @@ with haskellLib;
+   servant-auth-server = doJailbreak super.servant-auth-server;
+   servant-openapi3 = doJailbreak super.servant-openapi3;
  
-+  network = overrideCabal (drv: {
-+    # Presumably flaky test added in 3.2.13.0 already fails in connect, reliably on busy machines
-+    # https://github.com/haskell/network/issues/666
-+    testFlags = drv.testFlags or [ ] ++ [
-+      "--skip"
-+      "/Network.Socket/a connection the peer resets/is reported as ResourceVanished/"
-+    ];
-+  }) super.network;
++  # Stale constraint on quickcheck-instances < 0.4
++  servant = warnAfterVersion "0.20.3.0" (doJailbreak super.servant);
 +
-   # Missing test file https://gitlab.com/dpwiz/hs-jpeg-turbo/-/issues/1
-   jpeg-turbo = dontCheck super.jpeg-turbo;
-   JuicyPixels-jpeg-turbo = dontCheck super.JuicyPixels-jpeg-turbo;
+   # 2026-06-29: allow doctest 0.25
+   # https://github.com/sellout/yaya/issues/91
+   yaya = doJailbreak super.yaya;
