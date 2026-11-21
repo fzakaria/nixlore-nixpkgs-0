@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html2pdf: 0.9.1 -> 0.10.1
-Date: Sat, 21 Nov 2026 21:55:34 +0000
-Message-ID: <591433.c7069816402@nixpkgs.nixlore.dev>
-In-Reply-To: <591433@nixpkgs.nixlore.dev>
-References: <591433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adhammer: 1.5.2 -> 1.6.1
+Date: Sat, 21 Nov 2026 21:56:15 +0000
+Message-ID: <591432.c7069824442@nixpkgs.nixlore.dev>
+In-Reply-To: <591432@nixpkgs.nixlore.dev>
+References: <591432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591433#issuecomment-7069816402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591432#issuecomment-7069824442
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 591433`
-Commit: [`79e09991ca3059906783a884699ebeafa1688102`](https://github.com/NixOS/nixpkgs/commit/79e09991ca3059906783a884699ebeafa1688102) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79e09991ca3059906783a884699ebeafa1688102..pull/591433/head))
-Merge: [`52ce9bf3a34250bcbfce1fb188579c3166d12fb7`](https://github.com/NixOS/nixpkgs/commit/52ce9bf3a34250bcbfce1fb188579c3166d12fb7)
+Command: `nixpkgs-review pr 591432`
+Commit: [`b3ad331609801fa8b32fd7f472f6ca516f0706ae`](https://github.com/NixOS/nixpkgs/commit/b3ad331609801fa8b32fd7f472f6ca516f0706ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3ad331609801fa8b32fd7f472f6ca516f0706ae..pull/591432/head))
+Merge: [`b31a5dba351dec2f18014bce9cabd35195b8331e`](https://github.com/NixOS/nixpkgs/commit/b31a5dba351dec2f18014bce9cabd35195b8331e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953020578/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953197539/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rzmkqpp5mvfykns1pniybfwc3rd41sr5-html2pdf-0.10.1
+  /nix/store/m90lxsid8710pjpmzigzfagglv182m22-adhammer-1.6.1
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y2rzfvqgga3lw77wv7kld08pl541m06p-html2pdf-0.10.1
+  /nix/store/idlqmn8243mv1szp7mqnqvzl4hkldgzx-adhammer-1.6.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zmvvd7n7yh4sqdislhilvqml5f58sbd4-html2pdf-0.10.1
+  /nix/store/7l7mazq3idd0dk7faj9kzb1ks23njgl9-adhammer-1.6.1
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- html2pdf
+- adhammer
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- html2pdf
+- adhammer
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- html2pdf
+- adhammer
