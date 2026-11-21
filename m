@@ -1,15 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages_10 init
-Date: Sat, 21 Nov 2026 01:31:21 +0000
-Message-ID: <578136.c7055172248@nixpkgs.nixlore.dev>
-In-Reply-To: <578136@nixpkgs.nixlore.dev>
-References: <578136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.class-doc: mark unsupported
+Date: Sat, 21 Nov 2026 06:32:24 +0000
+Message-ID: <578350.c7058672078@nixpkgs.nixlore.dev>
+In-Reply-To: <578350@nixpkgs.nixlore.dev>
+References: <578350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136#issuecomment-7055172248
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578350#issuecomment-7058672078
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova Resolved merge conflicts please have another look.
+fixed in #590004
