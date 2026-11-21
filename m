@@ -1,54 +1,86 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.batchgenerators: 0.25.1 -> 0.25.6
-Date: Sat, 21 Nov 2026 04:37:57 +0000
-Message-ID: <591150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.batchgenerators: 0.25.1 -> 0.25.6
+Date: Sat, 21 Nov 2026 04:37:58 +0000
+Message-ID: <591150.patch.775a55e81857@nixpkgs.nixlore.dev>
+In-Reply-To: <591150@nixpkgs.nixlore.dev>
+References: <591150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591150/commits/775a55e818575918ce782e54f2212599b9e4903c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine update. By removing the `future` dependency, allows the package to build with Python 3.14 and higher.
-
-[changelog](https://github.com/MIC-DKFZ/batchgenerators/releases/tag/v0.25.6)
-[diff](https://github.com/MIC-DKFZ/batchgenerators/compare/v0.25.1...v0.25.6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591150
-base-commit: 2786a2a72088ecf32aea5b3ec52099e6a7cff78f
+ .../batchgenerators/default.nix               | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
+index 61409228421b..7e8a8873fc75 100644
+--- a/pkgs/development/python-modules/batchgenerators/default.nix
++++ b/pkgs/development/python-modules/batchgenerators/default.nix
+@@ -4,8 +4,8 @@
+   fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
+-  future,
+   numpy,
++  pandas,
+   pillow,
+   scipy,
+   scikit-learn,
+@@ -13,23 +13,23 @@
+   threadpoolctl,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "batchgenerators";
+-  version = "0.25.1";
++  version = "0.25.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MIC-DKFZ";
+     repo = "batchgenerators";
+-    tag = "v${version}";
+-    hash = "sha256-lvsen2AFRwFjLMgxXBQ9/xxmCOBx2D2PBIl0KpOzR70=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Z4zeqFtYMB0l+kEtzQh++RvpAd6WSxXSzJOJ9NWPqnQ=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    future
+     numpy
++    pandas
+     pillow
+     scipy
+     scikit-learn
+@@ -37,14 +37,8 @@ buildPythonPackage rec {
+     threadpoolctl
+   ];
+ 
+-  # see https://github.com/MIC-DKFZ/batchgenerators/pull/78
+-  pythonRemoveDeps = [ "unittest2" ];
+-
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  # see https://github.com/MIC-DKFZ/batchgenerators/pull/78
+-  disabledTestPaths = [ "tests/test_axis_mirroring.py" ];
+-
+   pythonImportsCheck = [
+     "batchgenerators"
+     "batchgenerators.augmentations"
+@@ -57,7 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "2D and 3D image data augmentation for deep learning";
+     homepage = "https://github.com/MIC-DKFZ/batchgenerators";
++    changelog = "https://github.com/MIC-DKFZ/batchgenerators/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+-}
++})
