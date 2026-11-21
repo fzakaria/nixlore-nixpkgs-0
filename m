@@ -1,53 +1,78 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tomlplusplus: 3.4.0 -> 3.5.1
-Date: Sat, 21 Nov 2026 17:06:16 +0000
-Message-ID: <591380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tomlplusplus: 3.4.0 -> 3.5.1
+Date: Sat, 21 Nov 2026 17:06:17 +0000
+Message-ID: <591380.patch.8851d37f0024@nixpkgs.nixlore.dev>
+In-Reply-To: <591380@nixpkgs.nixlore.dev>
+References: <591380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591380/commits/8851d37f0024c5235259dbd8ee3a1573dc13c62e
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/marzer/tomlplusplus/releases/tag/v3.5.0
+https://github.com/marzer/tomlplusplus/releases/tag/v3.5.1
 
 https://github.com/marzer/tomlplusplus/issues/328
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591380
-base-commit: 1a381a0bad1a40bac6502676920c99f37623212b
+ pkgs/by-name/to/tomlplusplus/package.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
+index 61f2adad6191..8ee0352488db 100644
+--- a/pkgs/by-name/to/tomlplusplus/package.nix
++++ b/pkgs/by-name/to/tomlplusplus/package.nix
+@@ -1,7 +1,6 @@
+ {
+   cmake,
+   fetchFromGitHub,
+-  fetchpatch2,
+   glibcLocales,
+   lib,
+   meson,
+@@ -14,7 +13,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tomlplusplus";
+-  version = "3.4.0";
++  version = "3.5.1";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -23,19 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "marzer";
+     repo = "tomlplusplus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-h5tbO0Rv2tZezY58yUbyRVpsfRjY3i+5TPkkxr6La8M=";
++    hash = "sha256-I10kkBxE5h052ZN2MfZVguk23XCxO/vQCeDkEXAcpto=";
+   };
+ 
+-  patches = [
+-    # TODO: Remove this patch at the next update
+-    # https://github.com/marzer/tomlplusplus/pull/233
+-    (fetchpatch2 {
+-      name = "tomlplusplus-install-example-programs.patch";
+-      url = "https://github.com/marzer/tomlplusplus/commit/8128eb632325d1820f4d17dd8250dcda6ab07743.patch";
+-      hash = "sha256-7m2P+e1/OASHrzm9LSy6RnayS/kGxFC82xOyGBGXeG0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     cmake
+@@ -48,8 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    "-Dbuild_tests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+-    "-Dbuild_examples=true"
++    (lib.mesonBool "build_examples" true)
++    (lib.mesonBool "build_lib" true) # build_tests and build_examples already imply build_lib
++    (lib.mesonBool "build_tests" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+   # locale tests seem to only work with glibc
