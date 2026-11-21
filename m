@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ettercap: 0.8.5.1 -> 0.8.5.2
-Date: Sat, 21 Nov 2026 15:10:15 +0000
-Message-ID: <591354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ettercap: 0.8.5.1 -> 0.8.5.2
+Date: Sat, 21 Nov 2026 15:10:16 +0000
+Message-ID: <591354.patch.bc00c5f47574@nixpkgs.nixlore.dev>
+In-Reply-To: <591354@nixpkgs.nixlore.dev>
+References: <591354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591354/commits/bc00c5f475749deeead8eee37883618d7216747e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591149.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 88ca7e1eeabf5cf9f2d95a2ad99352bd5ee2aa83)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591354
-base-commit: b52236ebd0964cfeebf98735c0ca41415b4a67b1
+ pkgs/by-name/et/ettercap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/et/ettercap/package.nix b/pkgs/by-name/et/ettercap/package.nix
+index 96830948d44e..89f8140785ba 100644
+--- a/pkgs/by-name/et/ettercap/package.nix
++++ b/pkgs/by-name/et/ettercap/package.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ettercap";
+-  version = "0.8.5.1";
++  version = "0.8.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Ettercap";
+     repo = "ettercap";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HTHrQTHs3WKQXbfFbtVixACwEaiiYIivdqgaFHKIB3M=";
++    hash = "sha256-TebkIBTiyta2aZ8ZPxYW4367aAOHZxtVVb4pjP6aqPA=";
+   };
+ 
+   strictDeps = true;
