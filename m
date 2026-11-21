@@ -1,26 +1,21 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale-gui: 1.98.5 -> 1.104.7
-Date: Fri, 20 Nov 2026 23:52:26 +0000
-Message-ID: <587925.c7053565167@nixpkgs.nixlore.dev>
-In-Reply-To: <587925@nixpkgs.nixlore.dev>
-References: <587925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kernel: add boot.kernelPackagesExtensions option
+Date: Sat, 21 Nov 2026 03:59:57 +0000
+Message-ID: <587909.r6002689727@nixpkgs.nixlore.dev>
+In-Reply-To: <587909@nixpkgs.nixlore.dev>
+References: <587909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587925#issuecomment-7053565167
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587909#pullrequestreview-6002689727
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > (works around a `bundleIdentifier` issue).
-> 
-> what issue is that?
+Changes requested.
 
-It's broken on `master` today.
+> This option allows for modifying boot.kernelPackages without using nixpkgs.overlay.
 
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#tailscale-gui
-$ ./result/bin/tailscale
-Tailscale/BundleIdentifiers.swift:47: Fatal error: The current bundleIdentifier is unknown to the registry
-zsh: trace trap  ./result/bin/tailscale
-```
+> This is useful when setting nixpkgs.overlays is not desirable, such as when using a read-only nixpkgs package set.
+
+Don't think this is a good idea and also not sure about setting precedent for options like this elsewhere in the tree. TBH seems like a solution for self imposed problem? @NixOS/linux-kernel?
