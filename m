@@ -1,98 +1,66 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "jtrv" <jtrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-musubi: init at 0.47.1
-Date: Sat, 21 Nov 2026 18:56:43 +0000
-Message-ID: <591418.patch.69d06452ff35@nixpkgs.nixlore.dev>
-In-Reply-To: <591418@nixpkgs.nixlore.dev>
-References: <591418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tofi: 0.9.1 -> 0.9.1-unstable-2024-12-30
+Date: Sat, 21 Nov 2026 18:58:16 +0000
+Message-ID: <591419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591418/commits/69d06452ff35b771a7a9ba9e6eca4f70731f2021
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591419
+X-GitHub-Login: jtrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-musubi/package.nix | 73 +++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/jj/jj-musubi/package.nix
+tofi has had no release since v0.9.1 (April 2023), but upstream master has 23 commits on top of it, the last committed in December 2024. This moves the package to that commit.
 
-diff --git a/pkgs/by-name/jj/jj-musubi/package.nix b/pkgs/by-name/jj/jj-musubi/package.nix
-new file mode 100644
-index 000000000000..7fd0b2b7962a
---- /dev/null
-+++ b/pkgs/by-name/jj/jj-musubi/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  fetchFromGitHub,
-+  git,
-+  jujutsu,
-+  lean4,
-+  lib,
-+  nix-update-script,
-+  openssh,
-+  pkg-config,
-+  rustPlatform,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "jj-musubi";
-+  version = "0.47.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bos";
-+    repo = "jj-musubi";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hiQDJf6/08SDCNxs+vN7zC/EF+te/vf2Swi0HP7mfaY=";
-+  };
-+
-+  cargoHash = "sha256-gliTi21j3XqIMc7udbnMnU1JNu7SU9DsepeePG3jBXI=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    zstd
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+    jujutsu
-+    lean4
-+    openssh
-+  ];
-+
-+  checkFlags = [
-+    # The fake sudo script uses /bin/rm and other FHS paths unavailable in the sandbox,
-+    # so cleanup fails and leaves the installation marker behind.
-+    "--skip=login::process_tests::service_installation_tracks_success_and_keeps_services_separate"
-+  ];
-+
-+  env = {
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  postPatch = ''
-+    patchShebangs contrib/upgrade-from-source
-+  '';
-+
-+  doCheck = false;
-+  preCheck = ''
-+    cd formal
-+    lake build oracle
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Keep jj repos in sync across your machines, live";
-+    homepage = "https://github.com/bos/jj-musubi";
-+    changelog = "https://github.com/bos/jj-musubi/blob/v${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ bbigras ];
-+    mainProgram = "jj-musubi";
-+  };
-+})
+Diff: https://github.com/philj56/tofi/compare/v0.9.1...1eb6137572ab6c257ab6ab851d5d742167c18120
+
+Notable changes since 0.9.1:
+
+- New options `matching-algorithm`, `print-index` and `physical-keybindings`. Configs that use them, which upstream's current docs describe, fail on 0.9.1 with `Unknown option`.
+- More keybindings: Ctrl-f/b/g/h/m, Alt-h/j/k/l/n/p and Ctrl-[.
+- **Behaviour change:** tofi now exits non-zero when closed without making a selection (philj56/tofi@9a80833). Scripts that check the exit code may notice.
+- Error handling for `fopen()` on the drun cache (philj56/tofi@e2bed7e), and `access()` for executable checks (philj56/tofi@e918dd4).
+
+I also added `passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };` so the bot can track master until the next tag.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+Testing: built on x86_64-linux; a config using the new options is rejected by 0.9.1 and parsed by this build; I've been using this revision daily through an overlay. Not done: `nixpkgs-review`, aarch64.
+
+AI disclosure: I used Claude Code (Claude Opus 5.5) to prepare the update. I reviewed the diff and tested it myself.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591419
+base-commit: 03e979aeca1e4e4b4d05eae79a0e24191c70ac35
