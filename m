@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cortices" <cortices@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] python3Packages.lang{chain,graph,smith}-*: fixes
-Date: Fri, 20 Nov 2026 22:40:46 +0000
-Message-ID: <590152.merged.1795214446@nixpkgs.nixlore.dev>
-In-Reply-To: <590152@nixpkgs.nixlore.dev>
-References: <590152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.12 -> 3.4.13
+Date: Sat, 21 Nov 2026 00:23:30 +0000
+Message-ID: <590184.c7054051782@nixpkgs.nixlore.dev>
+In-Reply-To: <590184@nixpkgs.nixlore.dev>
+References: <590184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590184#issuecomment-7054051782
+X-GitHub-Login: cortices
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c0405e05343ac8ba676531315d0b1797058fe8b.
+I saw that the 3.3 and 4.0 ruby patches have landed in nixpkgs. is there anything we can do to get this security patch version in 26.05/unstable nixpkgs?
