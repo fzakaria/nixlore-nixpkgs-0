@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dnspython: 2.9.0 -> 2.9.1
-Date: Sat, 21 Nov 2026 05:27:35 +0000
-Message-ID: <581860.merged.1795238855@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 05:28:24 +0000
+Message-ID: <581860.c7057940143@nixpkgs.nixlore.dev>
 In-Reply-To: <581860@nixpkgs.nixlore.dev>
 References: <581860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581860
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581860#issuecomment-7057940143
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4764053c0047ecaf584dcd40924bf07a6c2b583f.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-581860-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-581860-to-staging-26.05
+git switch --create backport-581860-to-staging-26.05
+git cherry-pick -x 8fb7b3eace110935c3d762ec91ccd9c3bca5f069
+```
