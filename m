@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unsloth-desktop: 0.1.916-beta -> 0.1.920-beta
-Date: Sat, 21 Nov 2026 00:40:42 +0000
-Message-ID: <590944.merged.1795221642@nixpkgs.nixlore.dev>
-In-Reply-To: <590944@nixpkgs.nixlore.dev>
-References: <590944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: enable structuredAttrs
+Date: Sat, 21 Nov 2026 00:44:34 +0000
+Message-ID: <590956.r6001418616@nixpkgs.nixlore.dev>
+In-Reply-To: <590956@nixpkgs.nixlore.dev>
+References: <590956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590944
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590956#pullrequestreview-6001418616
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f50d3ca35724373f80ebb149b7cd44be21d51fe.
+Approved.
+
+No output or log difference in these `gobject-introspection-unwrapped,pkgsCross.aarch64-multiplatform.gobject-introspection-unwrapped,gobject-introspection,pkgsCross.aarch64-multiplatform.gobject-introspection,pkgsCross.aarch64-multiplatform.json-glib` but I would put it next to strictDeps
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
