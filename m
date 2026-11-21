@@ -1,20 +1,22 @@
-From: "TuxCoder" <TuxCoder@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: change mod_muc default to upstream
-Date: Sat, 21 Nov 2026 22:00:14 +0000
-Message-ID: <591294.c7069869780@nixpkgs.nixlore.dev>
-In-Reply-To: <591294@nixpkgs.nixlore.dev>
-References: <591294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.omegaconf: 2.3.1 -> 2.4.0
+Date: Sat, 21 Nov 2026 22:00:43 +0000
+Message-ID: <591340.rc4655206833@nixpkgs.nixlore.dev>
+In-Reply-To: <591340.patch.796d9506564c@nixpkgs.nixlore.dev>
+References: <591340@nixpkgs.nixlore.dev> <591340.patch.796d9506564c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591294#issuecomment-7069869780
-X-GitHub-Login: TuxCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591340#discussion_r4655206833
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the review
+> diff --git a/pkgs/development/python-modules/omegaconf/default.nix b/pkgs/development/python-modules/omegaconf/default.nix
+> @@ -67,6 +57,10 @@ buildPythonPackage (finalAttrs: {
+>    disabledTests = [
+>      # assert (1560791320562868035 == 1560791320562868035) == False
+>      "test_eq"
+> +    #tests use bash scripting
 
-I'm not so familiar with the nixos release notes.
-I added it into 26.11 as I think it should land there first.
-
-not sure how backporting will work.
+Why is use of bash is a problem?
