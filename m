@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
-Date: Sat, 21 Nov 2026 00:12:27 +0000
-Message-ID: <574139.c7053871019@nixpkgs.nixlore.dev>
-In-Reply-To: <574139@nixpkgs.nixlore.dev>
-References: <574139@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/virtualisation/podman: `virtualisation.podman.defaultNetwork.settings` written to a path podman no longer reads
+Date: Sat, 21 Nov 2026 21:24:30 +0000
+Message-ID: <574549.closed.1795296270@nixpkgs.nixlore.dev>
+In-Reply-To: <574549@nixpkgs.nixlore.dev>
+References: <574549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#issuecomment-7053871019
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574549
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The appimage is back. Please update to the latest and we'll get this merged.
+Closed as not planned.
