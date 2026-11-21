@@ -1,40 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.click-option-group: 0.5.9 -> 0.5.10
-Date: Sat, 21 Nov 2026 22:08:54 +0000
-Message-ID: <591501.patch.a2ea7f45cf8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.pyatv: fix build with pytest 9.1
+Date: Sat, 21 Nov 2026 22:08:55 +0000
+Message-ID: <591501.patch.6fc6809defcc@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/a2ea7f45cf8daeb64e26e3ba6f1e4fc9084de44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/6fc6809defcc0c41e87a16b88b12ba13a1ca4c44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/click-contrib/click-option-group/compare/v0.5.9...v0.5.10
 ---
- .../development/python-modules/click-option-group/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyatv/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click-option-group/default.nix b/pkgs/development/python-modules/click-option-group/default.nix
-index 6e6945989486..23a03255f6d1 100644
---- a/pkgs/development/python-modules/click-option-group/default.nix
-+++ b/pkgs/development/python-modules/click-option-group/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index 498e3a6bc087..06cde04d6c34 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -16,8 +16,7 @@
+   pytest-asyncio_0,
+   pytest-httpserver,
+   pytest-timeout,
+-  pytestCheckHook,
+-  pythonAtLeast,
++  pytest9_1CheckHook,
+   requests,
+   setuptools,
+   srptools,
+@@ -79,11 +78,14 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     deepdiff
+     pyfakefs
+-    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
++    (pytest-aiohttp.override {
++      pytest-asyncio = pytest-asyncio_0;
++      pytestCheckHook = pytest9_1CheckHook;
++    })
+     pytest-asyncio_0
+     pytest-httpserver
+     pytest-timeout
+-    pytestCheckHook
++    pytest9_1CheckHook
+   ];
  
- buildPythonPackage rec {
-   pname = "click-option-group";
--  version = "0.5.9";
-+  version = "0.5.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "click-contrib";
-     repo = "click-option-group";
-     tag = "v${version}";
--    hash = "sha256-ASzX80aZB3SQqz8AgDTJTE1jgY+MgA0P5yTW9m6+Ovk=";
-+    hash = "sha256-NfKQNF1YMz5YeEB8ypgscq7LLAc6LgCZ4PLe8EGOfZI=";
-   };
- 
-   build-system = [
+   disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
