@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libxml2_13: fix CVE-2026-76781
-Date: Sat, 21 Nov 2026 05:23:28 +0000
-Message-ID: <591169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2_13: fix CVE-2026-76781
+Date: Sat, 21 Nov 2026 05:23:29 +0000
+Message-ID: <591169.patch.c0bb05e7af5e@nixpkgs.nixlore.dev>
+In-Reply-To: <591169@nixpkgs.nixlore.dev>
+References: <591169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591169/commits/c0bb05e7af5ea39b23a67464f7cc34c417c2863f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #588819.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9009c1a116f76c49f0f806b5ff23d382d07c68cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591169
-base-commit: 637f1bd91ae45dbbca37940f1f0a455973399dc9
+ pkgs/development/libraries/libxml2/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 96b6611a298e..5894bb2d133f 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -44,6 +44,14 @@ let
+           hash = "sha256-DcPZl6rOuP6aycK+1EHUgPX4YWDAH+ctAZtOI48QO2Q=";
+           excludes = [ "test/catalogs/test.sh" ];
+         })
++
++        (fetchpatch {
++          name = "CVE-2026-76781.patch";
++          url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/c63248941708bc1d2e3a4292954593312212f6ca.patch";
++          hash = "sha256-Xz6quAmfKi0tsr3FLpF6w7S1aJUzKhPJ4EW7ig2aL8g=";
++          # other files are only test related and don't apply cleanly
++          includes = [ "catalog.c" ];
++        })
+       ];
+       freezeUpdateScript = true;
+       extraMeta = {
