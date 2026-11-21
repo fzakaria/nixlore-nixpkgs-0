@@ -1,108 +1,87 @@
-From: "tioan" <mail@tioan.org>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linode-api: remove
-Date: Sat, 21 Nov 2026 20:53:18 +0000
-Message-ID: <591465.patch.fd26368a96a5@nixpkgs.nixlore.dev>
-In-Reply-To: <591465@nixpkgs.nixlore.dev>
-References: <591465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_similarity: pg_similarity_1_0-unstable-2021-01-12 -> pg_similarity_1_0-unstable-2026-11-22
+Date: Sat, 21 Nov 2026 20:53:22 +0000
+Message-ID: <591466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591465/commits/fd26368a96a5fd99ea45aa0c472609e2f819c81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591466
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../python-modules/linode-api/default.nix     | 55 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 57 deletions(-)
- delete mode 100644 pkgs/development/python-modules/linode-api/default.nix
+## Description
 
-diff --git a/pkgs/development/python-modules/linode-api/default.nix b/pkgs/development/python-modules/linode-api/default.nix
-deleted file mode 100644
-index 66e419bf512d..000000000000
---- a/pkgs/development/python-modules/linode-api/default.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  requests,
--  polling,
--  deprecated,
--  pytestCheckHook,
--  mock,
--  httpretty,
--}:
--
--buildPythonPackage rec {
--  pname = "linode-api";
--  version = "5.46.0";
--  pyproject = true;
--
--  # Sources from Pypi exclude test fixtures
--  src = fetchFromGitHub {
--    owner = "linode";
--    repo = "linode_api4-python";
--    tag = "v${version}";
--    hash = "sha256-d9VgHHbyEcFHy3bM2KpuwUN3Su7ABYqYRWL+nOZ1Xd4=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    requests
--    polling
--    deprecated
--  ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    mock
--    httpretty
--  ];
--
--  disabledTestPaths = [
--    # needs api token
--    "test/integration"
--  ];
--
--  pythonImportsCheck = [ "linode_api4" ];
--
--  meta = {
--    description = "Python library for the Linode API v4";
--    homepage = "https://github.com/linode/linode_api4-python";
--    changelog = "https://github.com/linode/linode_api4-python/releases/tag/${src.tag}";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ glenns ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 1a14a54d3f3b..d3d7e7c5be33 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -415,6 +415,7 @@ mapAliases {
-   line_profiler = throw "'line_profiler' has been renamed to/replaced by 'line-profiler'"; # Converted to throw 2025-10-29
-   linear-garage-door = throw "'linear-garage-door' has been superseded by 'nice-go'"; # Added 2025-11-16
-   linear_operator = throw "'linear_operator' has been renamed to/replaced by 'linear-operator'"; # Converted to throw 2025-10-29
-+  linode-api = linode-api4; # added 2026-11-22
-   llama-cloud-services = throw "'llama-cloud-services' has been removed as it was deprecated upstream in favor of 'llama-cloud'"; # Added 2026-03-25
-   llama-index-embeddings-gemini = throw "'llama-index-embeddings-gemini' has been removed as it was deprecated upstream in favor of 'llama-index-embeddings-google-genai'"; # Added 2026-03-25
-   llama-index-embeddings-google = throw "'llama-index-embeddings-google' has been removed as it was deprecated upstream in favor of 'llama-index-embeddings-google-genai'"; # Added 2026-03-25
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6e613b6226b..e581d6eac1a3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10110,8 +10110,6 @@ self: super: with self; {
- 
-   linode = callPackage ../development/python-modules/linode { };
- 
--  linode-api = callPackage ../development/python-modules/linode-api { };
--
-   linode-api4 = callPackage ../development/python-modules/linode-api4 { };
- 
-   linode-metadata = callPackage ../development/python-modules/linode-metadata { };
+Updates pg_similarity to the current upstream master (`3a3ac5f5`). This also fixes the build with PostgreSQL 19.
+
+Originally this PR only added the then open upstream PR eulerto/pg_similarity#45 (`bits8` -> `uint8`) as a patch. Upstream merged it as `a6e2ac92` and continued working on the extension afterwards, so following the suggestion in the review I switched to an update instead.
+
+Upstream master contains both patches nixpkgs applied so far (PostgreSQL 16: `f7781ea5`, PostgreSQL 19: `a6e2ac92`), so they are dropped.
+
+There is still no new release tag upstream, only `pg_similarity_1_0`, so the version stays `pg_similarity_1_0-unstable-<date>`.
+
+Diff: https://github.com/eulerto/pg_similarity/compare/b9cb0a2d501b91e33cd1ef550b05483ca3563f71...3a3ac5f5aaadce22d0dc303475f73ba90dfcd7a6
+
+Notable upstream changes:
+
+- Behaviour change: the token-based functions (`block`, `cosine`, `dice`, `euclidean`, `jaccard`, `matchingcoefficient`, `mongeelkan`, `overlapcoefficient`, `qgram`) now return 1 when neither side has tokens and 0 when only one side has, instead of NaN. Their operators now return true when neither side has tokens.
+- `soundex` now raises `invalid_parameter_value` (SQLSTATE 22023) instead of an internal error for strings without letters.
+- `pg_similarity--unpackaged--1.0.sql` was removed (only relevant for upgrades from pre-9.1 contrib installs).
+- PostgreSQL 13 or later is required now; nixpkgs only ships 14 and later.
+- `palloc()` instead of `malloc()`, cancellable long-running functions, `PG_MODULE_MAGIC_EXT()` on PostgreSQL 18+, symbol hiding, schema-qualified catalog calls, fixed `make installcheck`.
+
+I also added a `passthru.tests.extension` (`postgresqlTestExtension`) that creates the extension and checks `lev()`, `hamming_text()`, the `~==` operator and the new non-NaN result of `jaccard('', '')`.
+
+Related to ZHF: #584347
+
+## Test results
+```
+x86_64-linux    postgresql{15,16,17,18,19}Packages.pg_similarity          built
+x86_64-linux    postgresql{15,16,17,18,19}Packages.pg_similarity.tests    passed
+aarch64-darwin  postgresql{15,16,17,18,19}Packages.pg_similarity          built
+```
+`passthru.tests` are Linux only, because `postgresqlTestHook` is not available on Darwin.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+
+AI disclosure: AI assistance was used in investigating and creating this update. The upstream changes, the Nix changes and the test results were reviewed by me.
+
+This description was written by me in German and machine-translated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591466
+base-commit: 556d135bea9f47b23614eda823c175b72b2d7465
