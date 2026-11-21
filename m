@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.4 -> 1.10.5
-Date: Sat, 21 Nov 2026 12:18:19 +0000
-Message-ID: <591234.c7062470717@nixpkgs.nixlore.dev>
-In-Reply-To: <591234@nixpkgs.nixlore.dev>
-References: <591234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.33.1 -> 1.34.0
+Date: Sat, 21 Nov 2026 12:18:20 +0000
+Message-ID: <591235.c7062470872@nixpkgs.nixlore.dev>
+In-Reply-To: <591235@nixpkgs.nixlore.dev>
+References: <591235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591234#issuecomment-7062470717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591235#issuecomment-7062470872
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
