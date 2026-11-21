@@ -1,79 +1,180 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: C-Blosc2 before 3.4.1 Heap Out-of-Bounds Read via frame_decompress_chunk
-Date: Sat, 21 Nov 2026 13:14:01 +0000
-Message-ID: <591299@nixpkgs.nixlore.dev>
+Subject: intellij-idea: 2026.3 version does not load libraries from jna.library.path
+Date: Sat, 21 Nov 2026 13:15:15 +0000
+Message-ID: <591300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591299
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591300
+X-GitHub-Login: adomixaszvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3599)
+### Nixpkgs version
 
-## [CVE-2026-133709](https://tracker.security.nixos.org/suggestions/by-id/77158) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133709))
+- Unstable (26.11)
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Describe the bug
 
-**C-Blosc2 before 3.4.1 Heap Out-of-Bounds Read via frame_decompress_chunk**
-C-Blosc2 before 3.4.1 contains a heap-based out-of-bounds read vulnerability in frame_decompress_chunk() because sparse frame chunk cbytes are not checked against the actual chunk file size. Attackers can supply a sparse frame directory with a truncated or crafted chunk file to crash applications or leak adjacent heap memory into decompressed output.
+When I try to open a table in database window the programs asks me for a password because it cannot open libsecret-1.so.0.
 
-### References
+### Steps to reproduce
 
-- https://github.com/Blosc/c-blosc2/pull/822 (`issue-tracking`, `patch`)
-- https://github.com/Blosc/c-blosc2/commit/b3fa6a2ab8eff77286ca295001d367efef56ca75 (`patch`)
-- https://github.com/Blosc/c-blosc2/blob/v3.4.0/blosc/frame.c (`technical-description`)
-- [c-blosc2 v3.4.1 Release Notes](https://github.com/Blosc/c-blosc2/releases/tag/v3.4.1) (`release-notes`)
-- [VulnCheck Advisory: C-Blosc2 before 3.4.1 Heap Out-of-Bounds Read via frame_decompress_chunk](https://www.vulncheck.com/advisories/c-blosc2-before-3.4.1-heap-out-of-bounds-read-via-frame-decompress-chunk) (`third-party-advisory`)
+1. Go to Appearance & Behavior -> System Settings -> Passwords
+2. Make sure `In native Keychain` is selected
+3. Click `Okay`
+4. Go to any toolbar which requires credentials. For example, click a table in database toolbar
+5. It asks for a password and shows a notification `Cannot use native keychain`, `In-memory password storage will be used.`
+6. `~/.cache/JetBrains/IntelliJIdea2026.3/log/idea.log` contains similar stacktrace like I posted below.
 
-## Affected packages
+### Minimal reproducer
+```nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/0bb8272318b4ca41bf0edc6224df3e3e3046b70d";
 
-- `c-blosc2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+c-blosc2+in%3Atitle))
-  - 3.5.0@master
-  - 2.23.1@release-26.05
+  outputs =
+    { nixpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+        config =
+          { lib, ... }:
+          {
+            allowUnfreePredicate =
+              pkg:
+              builtins.elem (lib.getName pkg) [
+                "intellij-idea"
+              ];
+          };
+      };
+    in
+    {
+      packages.${system}.default = pkgs.intellij-idea;
+    };
+}
+```
+### Expected behaviour
 
-## Affected package maintainers
+Intellij should load required libraries.
 
-@risicle
+### Screenshots
 
-# Next steps
+_No response_
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+### Relevant log output
+```console
+2026-11-20 19:07:44,869 [ 659442] SEVERE - #c.i.o.a.i.ExceptionsKt - Unhandled exception in ExecutionInitiator(USER)
+java.lang.NoClassDefFoundError: Could not initialize class com.intellij.credentialStore.SecretCredentialStore
+        at com.intellij.credentialStore.LinuxCredentialStoreFactory.create(NativeCredentialStoreWrapper.kt:134)
+        at com.intellij.ide.passwordSafe.impl.PasswordSafeImplKt.createPersistentCredentialStore(PasswordSafeImpl.kt:256)
+        at com.intellij.credentialStore.PasswordSafeConfigurableUi.doApply$lambda$0(PasswordSafeConfigurable.kt:168)
+        at com.intellij.credentialStore.PasswordSafeConfigurableUi$runUnderModalProgress$1$1.invokeSuspend(PasswordSafeConfigurable.kt:269)
+        at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+        at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+        at kotlinx.coroutines.internal.SoftLimitedDispatcher$Worker.run(SoftLimitedDispatcher.kt:171)
+        at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:100)
+        at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:725)
+        at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:1277)
+        at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:890)
+        at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:877)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.UnsatisfiedLinkError: libsecret-1.so.0: Cannot open library: libsecret-1.so.0 [in thread "AWT-EventQueue-0"]
+        at com.intellij.credentialStore.linux.LibSecret$Handles.load(LibSecret.java:223)
+        at com.intellij.credentialStore.linux.LibSecret$Handles.<clinit>(LibSecret.java:215)
+        at com.intellij.credentialStore.linux.LibSecret.dbusErrorQuark(LibSecret.java:50)
+        at com.intellij.credentialStore.SecretCredentialStore.<clinit>(linuxSecretLibrary.kt:24)
+        at com.intellij.credentialStore.LinuxCredentialStoreFactory.create(NativeCredentialStoreWrapper.kt:134)
+        at com.intellij.ide.passwordSafe.impl.PasswordSafeImplKt.createPersistentCredentialStore(PasswordSafeImpl.kt:256)
+        at com.intellij.ide.passwordSafe.impl.BasePasswordSafe.computeProvider(PasswordSafeImpl.kt:205)
+        at com.intellij.ide.passwordSafe.impl.BasePasswordSafe._currentProvider$lambda$0(PasswordSafeImpl.kt:56)
+        at com.intellij.util.concurrency.SynchronizedClearableLazy._get_value_$lambda$0$0(SynchronizedClearableLazy.kt:41)
+        at java.base/java.util.concurrent.atomic.AtomicReference.updateAndGet(AtomicReference.java:206)
+        at com.intellij.util.concurrency.SynchronizedClearableLazy.getValue(SynchronizedClearableLazy.kt:40)
+        at com.intellij.ide.passwordSafe.impl.BasePasswordSafe.getCurrentProvider(PasswordSafeImpl.kt:62)
+        at com.intellij.ide.passwordSafe.impl.BasePasswordSafe.get(PasswordSafeImpl.kt:109)
+        at com.intellij.database.access.DbCredentialManager.getImpl(DbCredentialManager.kt:25)
+        at com.intellij.database.access.DbCredentialManager.getPassword(DbCredentialManager.kt:15)
+        at com.intellij.database.access.DatabaseCredentials.loadPassword(DatabaseCredentials.kt:30)
+        at com.intellij.database.access.DatabaseCredentials.loadPassword$default(DatabaseCredentials.kt:27)
+```
+### Additional context
+
+Jetbrains announced that they are migrating from JNA to FFM [IntelliJ Platform transition from JNA to FFM for native access](https://platform.jetbrains.com/t/intellij-platform-transition-from-jna-to-ffm-for-native-access/5124). So it seems that libraries are not loaded from `jna.library.path` https://github.com/NixOS/nixpkgs/blob/0a9b4fa14e814a772865863be650b6c6fb383f84/pkgs/applications/editors/jetbrains/builder/linux.nix#L165-L172 . I have tried fixing it myself and it fixed the issue.
+```diff
+diff --git a/pkgs/by-name/in/intellij-idea/package.nix b/pkgs/by-name/in/intellij-idea/package.nix
+index 1aa174138f8c..a711224e85f9 100644
+--- a/pkgs/by-name/in/intellij-idea/package.nix
++++ b/pkgs/by-name/in/intellij-idea/package.nix
+@@ -1,14 +1,18 @@
+ {
+   # keep-sorted start
++  e2fsprogs,
+   fetchurl,
+   fsnotifier,
+   jetbrains,
+   jetbrains-libdbm,
+   lib,
++  libnotify,
++  libsecret,
+   lldb,
+   maven,
+   musl,
+   stdenv,
++  udev,
+   zlib,
+   # keep-sorted end
+ }:
+@@ -35,7 +39,15 @@ jetbrains.mkJetBrainsProduct {
+     else
+       null;
+ 
+-  extraLdPath = [ zlib ];
++  extraLdPath = [
++    # keep-sorted start
++    e2fsprogs
++    libnotify
++    libsecret
++    udev
++    zlib
++    # keep-sorted end
++  ];
+   extraWrapperArgs = [
+     ''--set M2_HOME "${maven}/maven"''
+     ''--set M2 "${maven}/maven/bin"''
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.64, NixOS, 26.11 (Zokor), 26.11.20261119.0bb8272`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `/nix/store/3i54wh5sxp6di244nvhll30wvx36ycjy-source`
+
+### Notify maintainers
+
+@gytis-ivaskevicius
+@tymscar
+@theCapypara
+@jamesward
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/591299
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/591300
