@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awakened-poe-trade: 3.29.108 -> 3.30.102
-Date: Sat, 21 Nov 2026 19:19:52 +0000
-Message-ID: <591026.merged.1795288792@nixpkgs.nixlore.dev>
-In-Reply-To: <591026@nixpkgs.nixlore.dev>
-References: <591026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openomf: modernize, fix icons hash
+Date: Sat, 21 Nov 2026 19:51:56 +0000
+Message-ID: <591022.merged.1795290716@nixpkgs.nixlore.dev>
+In-Reply-To: <591022@nixpkgs.nixlore.dev>
+References: <591022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591026
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591022
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82153c89fda690028ce4e289c7bfd79f4625d2d6.
+Merged into master as 7843d712b35794930de312a6b690060e96d62cc4.
