@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] treewide: fix more updateScripts that fail on every r-ryantm run
-Date: Thu, 12 Nov 2026 22:45:25 +0000
-Message-ID: <585926.merged.1794523525@nixpkgs.nixlore.dev>
-In-Reply-To: <585926@nixpkgs.nixlore.dev>
-References: <585926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nice-dcv-client: 2025.0.8846-1 -> 2026.0.14555-1
+Date: Sat, 21 Nov 2026 22:56:17 +0000
+Message-ID: <585922.c7070530374@nixpkgs.nixlore.dev>
+In-Reply-To: <585922@nixpkgs.nixlore.dev>
+References: <585922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585922#issuecomment-7070530374
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44d0540c5e3c2ddead89734f21001d19fabfcfbf.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585922`
+Commit: `4924b42d3eadd6203d8d30c5bce07ce6a39fa5f0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nice-dcv-client
