@@ -1,53 +1,70 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmeet: use finalAttrs
-Date: Sat, 21 Nov 2026 13:34:15 +0000
-Message-ID: <591310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmeet: use finalAttrs
+Date: Sat, 21 Nov 2026 13:34:16 +0000
+Message-ID: <591310.patch.af21728f7e25@nixpkgs.nixlore.dev>
+In-Reply-To: <591310@nixpkgs.nixlore.dev>
+References: <591310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591310/commits/af21728f7e25130a6804219234561bdb1b332c48
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools
-
-Part of https://github.com/NixOS/nixpkgs/issues/578068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591310
-base-commit: c476bd8a554ab9ed57b472abe998e1954748a792
+ pkgs/by-name/km/kmeet/package.nix | 30 +++++++++++++-----------------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/km/kmeet/package.nix b/pkgs/by-name/km/kmeet/package.nix
+index c93d3912a05a..0947b88d94ea 100644
+--- a/pkgs/by-name/km/kmeet/package.nix
++++ b/pkgs/by-name/km/kmeet/package.nix
+@@ -4,29 +4,25 @@
+   appimageTools,
+ }:
+ 
+-appimageTools.wrapType2 rec {
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "kmeet";
+   version = "2.1.0";
+ 
+   src = fetchurl {
+-    url = "https://download.storage5.infomaniak.com/meet/kmeet-desktop-${version}-linux-x86_64.AppImage";
+-    name = "kmeet-${version}.AppImage";
++    url = "https://download.storage5.infomaniak.com/meet/kmeet-desktop-${finalAttrs.version}-linux-x86_64.AppImage";
++    name = "kmeet-${finalAttrs.version}.AppImage";
+     hash = "sha256-VkiDS6r+myAu4CfC9RV2HVdoxnOLTHC4xqKSgqyZy30=";
+   };
+ 
+-  extraInstallCommands =
+-    let
+-      contents = appimageTools.extract { inherit pname version src; };
+-    in
+-    ''
+-      mkdir -p "$out/share/applications"
+-      mkdir -p "$out/share/lib/kmeet"
+-      cp -r ${contents}/{locales,resources} "$out/share/lib/kmeet"
+-      cp -r ${contents}/usr/* "$out"
+-      cp "${contents}/kMeet.desktop" "$out/share/applications/"
+-      mv "$out/bin/kmeet" "$out/bin/${meta.mainProgram}" || true
+-      substituteInPlace $out/share/applications/kMeet.desktop --replace 'Exec=AppRun' 'Exec=${meta.mainProgram}'
+-    '';
++  extraInstallCommands = ''
++    mkdir -p "$out/share/applications"
++    mkdir -p "$out/share/lib/kmeet"
++    cp -r ${finalAttrs.contents}/{locales,resources} "$out/share/lib/kmeet"
++    cp -r ${finalAttrs.contents}/usr/* "$out"
++    cp "${finalAttrs.contents}/kMeet.desktop" "$out/share/applications/"
++    mv "$out/bin/kmeet" "$out/bin/kmeet" || true
++    substituteInPlace $out/share/applications/kMeet.desktop --replace 'Exec=AppRun' 'Exec=kmeet'
++  '';
+ 
+   meta = {
+     description = "Organise secure online meetings via your web browser, your mobile, your tablet or your computer";
+@@ -41,4 +37,4 @@ appimageTools.wrapType2 rec {
+       computer.
+     '';
+   };
+-}
++})
