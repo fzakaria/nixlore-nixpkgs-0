@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go-migrate: adopt and modernize
-Date: Sat, 21 Nov 2026 14:29:41 +0000
-Message-ID: <585881.c7064128932@nixpkgs.nixlore.dev>
-In-Reply-To: <585881@nixpkgs.nixlore.dev>
-References: <585881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvmetcfg: 0.1.0 -> 0.2.0
+Date: Sat, 21 Nov 2026 18:26:36 +0000
+Message-ID: <585870.c7067258171@nixpkgs.nixlore.dev>
+In-Reply-To: <585870@nixpkgs.nixlore.dev>
+References: <585870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585881#issuecomment-7064128932
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870#issuecomment-7067258171
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585881 --tests`
-Commit: `2c155d3b45517bf063eabf8b37efadc84e023d58`
+Command: `nixpkgs-review pr 585870`
+Commit: `70ce1246eb81ca5a8f03427a0443cff645ab2614`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 tests built:
+  :white_check_mark: 1 package built:
 
-- go-migrate.tests.sqlite
-- go-migrate.tests.drivers
-
-  ✅ 1 package built:
-
-- go-migrate
-
----
-### `aarch64-linux`
-
-  ✅ 2 tests built:
-
-- go-migrate.tests.drivers
-- go-migrate.tests.sqlite
-
-  ✅ 1 package built:
-
-- go-migrate
-
----
-### `aarch64-darwin`
-
-  ✅ 2 tests built:
-
-- go-migrate.tests.drivers
-- go-migrate.tests.sqlite
-
-  ✅ 1 package built:
-
-- go-migrate
+- nvmetcfg
