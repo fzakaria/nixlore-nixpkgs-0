@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lemon Lam" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] warpgate: 0.30.4 -> 0.30.6
-Date: Sat, 21 Nov 2026 20:29:44 +0000
-Message-ID: <591452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] warpgate: 0.30.4 -> 0.30.6
+Date: Sat, 21 Nov 2026 20:29:45 +0000
+Message-ID: <591452.patch.c8a20b292980@nixpkgs.nixlore.dev>
+In-Reply-To: <591452@nixpkgs.nixlore.dev>
+References: <591452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591452/commits/c8a20b29298069294278eedfe31e27de8fa59052
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591258.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4917e5695801ca32700b079ff9ee4a839534b766)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591452
-base-commit: ed3f8cab86972c892eeaf8d4b17746dc3d1e0cde
+ pkgs/by-name/wa/warpgate/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
+index 6b9e85b68a10..efa6872cd91b 100644
+--- a/pkgs/by-name/wa/warpgate/package.nix
++++ b/pkgs/by-name/wa/warpgate/package.nix
+@@ -39,16 +39,16 @@ rustPlatform.buildRustPackage (
+   in
+   {
+     pname = "warpgate";
+-    version = "0.30.4";
++    version = "0.30.6";
+ 
+     src = fetchFromGitHub {
+       owner = "warp-tech";
+       repo = "warpgate";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-pj2nGp/7QK7es45RKhJAFBdyUQFS/8C58Kag5n7wHNg=";
++      hash = "sha256-XZr/Ikqhr7j27aJlIWp6J7PWxHb9MuIPM/KzoudI51g=";
+     };
+ 
+-    cargoHash = "sha256-zq3HwcJZ6PiC716Qdc0aq+yu5XfV09dPXlt415v0xI8=";
++    cargoHash = "sha256-ok5cIjoVlUEm0aMvFoiXaFFkegtlQfOusgQxyEv0R5E=";
+ 
+     patches = [
+       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
