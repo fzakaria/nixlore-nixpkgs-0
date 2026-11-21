@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alcom: 1.1.9 -> 1.1.10
-Date: Sat, 21 Nov 2026 08:11:30 +0000
-Message-ID: <591203.patch.a3bd5255b238@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] alcom: add update script
+Date: Sat, 21 Nov 2026 08:11:31 +0000
+Message-ID: <591203.patch.785e69787380@nixpkgs.nixlore.dev>
 In-Reply-To: <591203@nixpkgs.nixlore.dev>
 References: <591203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591203/commits/a3bd5255b2384b050f5fae489518cf29774219e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591203/commits/785e697873806885e61f5c844f2802fbb8fbe76b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/al/alcom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/alcom/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index ad33b614cac1..6b90c2cc3110 100644
+index 6b90c2cc3110..92fe61c8afb1 100644
 --- a/pkgs/by-name/al/alcom/package.nix
 +++ b/pkgs/by-name/al/alcom/package.nix
-@@ -22,12 +22,12 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alcom";
--  version = "1.1.9";
-+  version = "1.1.10";
-   src = fetchFromGitHub {
-     owner = "vrc-get";
-     repo = "vrc-get";
-     tag = "gui-v${finalAttrs.version}";
--    hash = "sha256-90FLIJDawG9KoVgk6jxrvwjnue7OJYAxMLLmNhsWlto=";
-+    hash = "sha256-qC9kCIIdXq9KmwBQyxSBg7jJ+37Oy4x9n7nGkd2zKNQ=";
+@@ -8,6 +8,7 @@
+   lib,
+   libsoup_3,
+   makeBinaryWrapper,
++  nix-update-script,
+   nodejs,
+   npmHooks,
+   openssl,
+@@ -69,6 +70,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
    };
+   npmRoot = subdir;
  
-   nativeBuildInputs = [
-@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
--  cargoHash = "sha256-h+tblYrLpuUwDDZV2rS3h9q2UuZtZ/5/S2rh4BzFnHg=";
-+  cargoHash = "sha256-i8pdbdnovEUILiD2bG15UjlOngSxlMEMCx6W6J1ExP0=";
-   buildFeatures = [ "no-self-updater" ];
-   buildAndTestSubdir = subdir;
- 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^gui-v([0-9.]+)$"
++    ];
++  };
++
+   meta = {
+     description = "Experimental GUI application to manage VRChat Unity Projects";
+     homepage = "https://github.com/vrc-get/vrc-get";
