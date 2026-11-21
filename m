@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0x48piraj" <0x48piraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cef-binary: patch ANGLE libraries only before CEF 152
-Date: Thu, 19 Nov 2026 16:27:40 +0000
-Message-ID: <571896.rc4631770835@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 19:55:53 +0000
+Message-ID: <571896.rc4654686900@nixpkgs.nixlore.dev>
 In-Reply-To: <571896.rc4415659384@nixpkgs.nixlore.dev>
 References: <571896@nixpkgs.nixlore.dev> <571896.rc4415659384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896#discussion_r4631770835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896#discussion_r4654686900
+X-GitHub-Login: 0x48piraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      patchelf --add-needed libGL.so.1 --set-rpath "${gl_rpath}" ${buildType}/libGLESv2.so
 > +    fi
 
-> What if we put the two patchelf calls behind like say a `withAngleLibs` argument that defaults to lib.versionOlder version "152" with no file check and obs-studio setting withAngleLibs = true in its own commit.
-
-I like that idea more. We want an hard error if anything regarding those files changes in the future.
+Done. The two patchelf calls are now behind `withAngleLibs ? lib.versionOlder version "152"` with no file check and obs-studio sets `withAngleLibs = true` in its own commit since its CEF 6533 still ships both libraries.
