@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dhcpcd: 10.3.2 -> 10.5.2
-Date: Sat, 21 Nov 2026 23:18:28 +0000
-Message-ID: <591315.r6008818309@nixpkgs.nixlore.dev>
-In-Reply-To: <591315@nixpkgs.nixlore.dev>
-References: <591315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payme: 1.3.1 -> 1.5.1
+Date: Sat, 21 Nov 2026 23:20:11 +0000
+Message-ID: <591312.merged.1795303211@nixpkgs.nixlore.dev>
+In-Reply-To: <591312@nixpkgs.nixlore.dev>
+References: <591312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591315#pullrequestreview-6008818309
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591312
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One small question, but non-blocking for me.
+Merged into master as 258f03ad1f536ba5ea149f97550e147c7560e5c4.
