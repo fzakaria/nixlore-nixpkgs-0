@@ -1,27 +1,17 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactrix: 0.5.0 -> 0.6.0
-Date: Sat, 21 Nov 2026 17:08:49 +0000
-Message-ID: <591378.c7066246498@nixpkgs.nixlore.dev>
-In-Reply-To: <591378@nixpkgs.nixlore.dev>
-References: <591378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cisco-packet-tracer_9: use finalAttrs, make version overridable
+Date: Sat, 21 Nov 2026 17:13:12 +0000
+Message-ID: <591343.r6006857047@nixpkgs.nixlore.dev>
+In-Reply-To: <591343@nixpkgs.nixlore.dev>
+References: <591343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591378#issuecomment-7066246498
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591343#pullrequestreview-6006857047
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 591378`
-Commit: `b4aeca72d2cd5a499e0d064138f87e1f35ae0492`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- mactrix
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
