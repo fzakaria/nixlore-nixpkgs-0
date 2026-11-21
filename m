@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zapzap: 6.5.2.1 -> 6.5.2.4
-Date: Sat, 21 Nov 2026 18:23:43 +0000
-Message-ID: <591401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapzap: 6.5.2.1 -> 6.5.2.4
+Date: Sat, 21 Nov 2026 18:23:44 +0000
+Message-ID: <591401.patch.0cd22bd16469@nixpkgs.nixlore.dev>
+In-Reply-To: <591401@nixpkgs.nixlore.dev>
+References: <591401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591401/commits/0cd22bd1646909b0d2b447232ccac38c61031cdd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535533.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 70faf259f57751ec79f839f2c5078cf540fd8044)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591401
-base-commit: cd9c2f68be6313a00902a1b4028cbd65efe04a41
+ pkgs/by-name/za/zapzap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+index 6dc58d202b3c..9190f5c1cf47 100644
+--- a/pkgs/by-name/za/zapzap/package.nix
++++ b/pkgs/by-name/za/zapzap/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "zapzap";
+-  version = "6.5.2.1";
++  version = "6.5.2.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rafatosta";
+     repo = "zapzap";
+     tag = finalAttrs.version;
+-    hash = "sha256-6W4Crf3zNRLOvBqnM6K9r2u8Z/lF4JnEse0ctMM+1m4=";
++    hash = "sha256-yig3goxiq/84RtuyRe97ZbzwDVJP5nTYpFQfR2YNvVE=";
+   };
+ 
+   nativeBuildInputs = [
