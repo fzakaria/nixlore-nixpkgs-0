@@ -1,79 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.gql: 4.0.0 -> 4.4.0
-Date: Sat, 21 Nov 2026 22:09:04 +0000
-Message-ID: <591501.patch.1b490fbb22ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.llvmlite: 0.49.0 -> 0.50.0
+Date: Sat, 21 Nov 2026 22:09:05 +0000
+Message-ID: <591501.patch.9e2357f9cdd0@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/1b490fbb22aea954a4adf4deae37e0a85743bc9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/9e2357f9cdd09aebd595ad33f186c3bbec93a29c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/graphql-python/gql/releases/tag/v4.4.0
+https://github.com/numba/llvmlite/blob/v0.50.0/CHANGE_LOG
 ---
- pkgs/development/python-modules/gql/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/llvmlite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gql/default.nix b/pkgs/development/python-modules/gql/default.nix
-index 2ece9094ad0f..b5e181ecdfa9 100644
---- a/pkgs/development/python-modules/gql/default.nix
-+++ b/pkgs/development/python-modules/gql/default.nix
-@@ -3,7 +3,6 @@
-   aiofiles,
-   aiohttp,
-   anyio,
--  backoff,
-   botocore,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -12,10 +11,11 @@
-   parse,
-   pytest-asyncio_0,
-   pytest-console-scripts,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   requests,
-   requests-toolbelt,
-   setuptools,
-+  tenacity,
-   vcrpy,
-   websockets,
-   yarl,
-@@ -23,22 +23,22 @@
+diff --git a/pkgs/development/python-modules/llvmlite/default.nix b/pkgs/development/python-modules/llvmlite/default.nix
+index 78f8b68c68be..f08f2c7a65f3 100644
+--- a/pkgs/development/python-modules/llvmlite/default.nix
++++ b/pkgs/development/python-modules/llvmlite/default.nix
+@@ -25,7 +25,7 @@ in
  
- buildPythonPackage rec {
-   pname = "gql";
--  version = "4.0.0";
-+  version = "4.4.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "llvmlite";
+-  version = "0.49.0";
++  version = "0.50.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "graphql-python";
-     repo = "gql";
-     tag = "v${version}";
--    hash = "sha256-bPdlFN6MRT6G9Mw2g2BBfsOGpQmT7pbRatpqa7CImSs=";
-+    hash = "sha256-JsW+bbMWa7lQcebbAczbfKS4uzmI8Q9uU/tvq6aoevE=";
+   disabled = isPyPy;
+@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "numba";
+     repo = "llvmlite";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AUte9llrcPl2z4ipkZ3PGeryDveZ9vj5oaBQtzGaT+w=";
++    hash = "sha256-JNnzfwMtQ2Hqdjs8QOr3KHFVulKCgkg0KHS9kDOvxSs=";
    };
  
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     anyio
--    backoff
-     graphql-core
-+    tenacity
-     yarl
-   ];
- 
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     parse
-     pytest-asyncio_0
-     pytest-console-scripts
--    pytestCheckHook
-+    pytest9_1CheckHook
-     vcrpy
-   ]
-   ++ optional-dependencies.all;
+   build-system = [
