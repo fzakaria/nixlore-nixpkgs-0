@@ -1,57 +1,76 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nbdkit: qcow2dec ZSTD heap over-read via incorrect input buffer size
-Date: Sat, 21 Nov 2026 13:03:30 +0000
-Message-ID: <591291@nixpkgs.nixlore.dev>
+Subject: SABnzbd through 5.1.3 Path Traversal via NZB Propername and Episodename Metadata
+Date: Sat, 21 Nov 2026 13:03:59 +0000
+Message-ID: <591292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591292
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3593)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3594)
 
-## [CVE-2026-130888](https://tracker.security.nixos.org/suggestions/by-id/76329) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-130888))
+## [CVE-2026-133238](https://tracker.security.nixos.org/suggestions/by-id/75689) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133238))
 
-**6.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
+**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**nbdkit: qcow2dec ZSTD heap over-read via incorrect input buffer size**
-A flaw was found in nbdkit. The qcow2dec filter's zstd_compressed_cluster() function incorrectly sets the ZSTD input buffer size to the uncompressed cluster size instead of the compressed buffer size. A crafted QCOW2 image with ZSTD-compressed clusters can trigger a heap over-read, leading to a denial of service and potentially exposing heap memory.
+**SABnzbd through 5.1.3 Path Traversal via NZB Propername and Episodename Metadata**
+SABnzbd through 5.1.3 contains a path traversal vulnerability in the Sorter that allows attackers to write files outside the Complete folder via crafted propername, episodename or job name (%dn) values. Attackers can supply a malicious NZB with '...' sequences that collapse to '..' after single-pass replacement, moving downloaded files into arbitrary directories writable by SABnzbd.
 
 ### References
 
-- https://gitlab.com/nbdkit/nbdkit/-/commit/c84da7612cff7a56d842ccfe96b2a9e19bf8fea4 (`patch`)
-- https://lists.libguestfs.org/archives/list/guestfs@lists.libguestfs.org/thread/LXZQCFZQQVSA2G47FMNQ3KJBMJBUVYJP/ (`mailing-list`)
-- https://bugzilla.redhat.com/show_bug.cgi?id=2575655 (`issue-tracking`)
-- https://bodhi.fedoraproject.org/updates/?packages=nbdkit (`vendor-advisory`)
+- [GitHub Security Advisory (GHSA-727m-c877-c8gf)](https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-727m-c877-c8gf) (`vendor-advisory`)
+- https://github.com/sabnzbd/sabnzbd/pull/3688 (`issue-tracking`, `patch`)
+- https://github.com/sabnzbd/sabnzbd/commit/c90ab4ee593220d58b9e849269fac846517b13bc (`patch`)
+- https://github.com/sabnzbd/sabnzbd/blob/5.1.3/sabnzbd/sorting.py#L400-L402 (`technical-description`)
+- https://github.com/sabnzbd/sabnzbd/blob/5.1.3/sabnzbd/filesystem.py#L325-L348 (`technical-description`)
+- https://github.com/sabnzbd/sabnzbd (`product`)
+- [VulnCheck Advisory: SABnzbd through 5.1.3 Path Traversal via NZB Propername and Episodename Metadata](https://www.vulncheck.com/advisories/sabnzbd-through-5.1.3-path-traversal-via-nzb-propername-and-episodename-metadata) (`third-party-advisory`)
 
 ## Affected packages
 
-- `nbdkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nbdkit+in%3Atitle))
-  - 1.48.0@master
-  - 1.44.1@release-26.05
+- `sabnzbd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+sabnzbd+in%3Atitle))
+  - 5.1.3@master
+  - 5.1.2@release-26.05
 
 ## Affected package maintainers
 
-@lukts30
+@jojosch
 
 # Next steps
 
@@ -59,4 +78,4 @@ A flaw was found in nbdkit. The qcow2dec filter's zstd_compressed_cluster() func
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/591291
+GitHub: https://github.com/NixOS/nixpkgs/issues/591292
