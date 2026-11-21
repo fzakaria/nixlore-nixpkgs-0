@@ -1,51 +1,36 @@
-From: "JoCraft2010" <JoCraft2010@users.noreply.github.com>
+From: "Johannes Preiser" <jocraft2010@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] usdb-syncer: init at 0.26.0
-Date: Sat, 21 Nov 2026 17:25:20 +0000
-Message-ID: <591384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add jocraft2010
+Date: Sat, 21 Nov 2026 17:25:21 +0000
+Message-ID: <591384.patch.c6bb627a1c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <591384@nixpkgs.nixlore.dev>
+References: <591384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591384/commits/c6bb627a1c5c598dc62aaba66bfba847e15b481d
 X-GitHub-Login: JoCraft2010
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[USDB Syncer](https://github.com/bohning/usdb_syncer) is an app to download and synchronize UltraStar songs from [USDB](https://usdb.animux.de/). It is compatible with the UltraStar Deluxe karaoke software which is already packaged in nixpkgs (ultrastardx).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591384
-base-commit: 032ebc7e7c307cf874aee95a6487e1433bf9a3f8
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 962d97a37d24..5e8a55bba6e5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14067,6 +14067,13 @@
+     githubId = 123136424;
+     name = "Joachim Susatiyo";
+   };
++  jocraft2010 = {
++    email = "jocraft2010@gmail.com";
++    matrix = "@jocraft2010:matrix.org";
++    github = "JoCraft2010";
++    githubId = 73117032;
++    name = "Johannes Preiser";
++  };
+   joedevivo = {
+     github = "joedevivo";
+     githubId = 55951;
