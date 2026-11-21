@@ -1,17 +1,18 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: 1.12.1 -> 1.15.0
-Date: Sat, 21 Nov 2026 00:04:52 +0000
-Message-ID: <586728.c7053756516@nixpkgs.nixlore.dev>
-In-Reply-To: <586728@nixpkgs.nixlore.dev>
-References: <586728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 13.0.0 -> 14.0.0
+Date: Sat, 21 Nov 2026 01:24:46 +0000
+Message-ID: <586727.r6001768321@nixpkgs.nixlore.dev>
+In-Reply-To: <586727@nixpkgs.nixlore.dev>
+References: <586727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586728#issuecomment-7053756516
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586727#pullrequestreview-6001768321
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs has had bots that run update scripts and automatically open thousands of pull requests with automated commit messages, for many years now. The rationale behind this is very simple: it makes it easier to maintain nixpkgs, which is the common goal that everyone contributing to nixpkgs shares. It dramatically reduces maintenance burden.
+Looks mostly fine, but I would like to clarify what role zeroconf is playing here. What purpose does adding it serve? Was it tested manually at all?
 
-Why is this any different?
+Side note
+Probably best at this point to let this get merged, once things are cleared up, then to make a separate PR for 14.0.0.
