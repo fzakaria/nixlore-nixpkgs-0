@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vermouth: 2.7.0 -> 2.8.0
-Date: Sat, 21 Nov 2026 14:37:43 +0000
-Message-ID: <591341.merged.1795271863@nixpkgs.nixlore.dev>
-In-Reply-To: <591341@nixpkgs.nixlore.dev>
-References: <591341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio: 6.1.4 -> 6.1.7
+Date: Sat, 21 Nov 2026 14:46:30 +0000
+Message-ID: <591328.r6006092056@nixpkgs.nixlore.dev>
+In-Reply-To: <591328@nixpkgs.nixlore.dev>
+References: <591328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591341
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591328#pullrequestreview-6006092056
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28f41ebbed8bf646c7d6bf59ef843e17bf168e76.
+Approved.
+
+Reviewed-by: bfortz <bfortz@users.noreply.github.com>
