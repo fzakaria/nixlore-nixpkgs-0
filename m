@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.plant: 2026.11.1 -> 2026.11.2
-Date: Sat, 21 Nov 2026 13:15:05 +0000
-Message-ID: <590697.merged.1795266905@nixpkgs.nixlore.dev>
-In-Reply-To: <590697@nixpkgs.nixlore.dev>
-References: <590697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dayon: 19.0.0 -> 19.0.1
+Date: Sat, 21 Nov 2026 15:55:09 +0000
+Message-ID: <590732.merged.1795276509@nixpkgs.nixlore.dev>
+In-Reply-To: <590732@nixpkgs.nixlore.dev>
+References: <590732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590697
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590732
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd7d9b20b4482430d6912ba376e57d40c3ade48f.
+Merged into master as 1241cef155354ebd0169e11bd91b838fd6c830a0.
