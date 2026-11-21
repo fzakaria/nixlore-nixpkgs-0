@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk_{4_1,6_0}: 2.54.2 -> 2.54.3
-Date: Sat, 21 Nov 2026 05:17:59 +0000
-Message-ID: <590126.c7057816248@nixpkgs.nixlore.dev>
-In-Reply-To: <590126@nixpkgs.nixlore.dev>
-References: <590126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redstore: use configureFlags instead of configureFlagsArray
+Date: Sat, 21 Nov 2026 12:54:30 +0000
+Message-ID: <590139.merged.1795265670@nixpkgs.nixlore.dev>
+In-Reply-To: <590139@nixpkgs.nixlore.dev>
+References: <590139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590126#issuecomment-7057816248
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590139
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-590126-to-release-26.05 origin/release-26.05
-cd .worktree/backport-590126-to-release-26.05
-git switch --create backport-590126-to-release-26.05
-git cherry-pick -x 1ffd8227d4e449dccad16baf0d0ae1710908d645
-```
+Merged into master as b4086cdae3a9da6085c6098fc380ae6056fb6b96.
