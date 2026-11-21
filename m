@@ -1,28 +1,55 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Gravydigger" <Gravydigger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.batchgenerators: 0.25.1 -> 0.25.6
-Date: Sat, 21 Nov 2026 04:45:11 +0000
-Message-ID: <591150.c7057459542@nixpkgs.nixlore.dev>
-In-Reply-To: <591150@nixpkgs.nixlore.dev>
-References: <591150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] frigate: add hailo8l support
+Date: Sat, 21 Nov 2026 04:46:11 +0000
+Message-ID: <591153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591150#issuecomment-7057459542
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153
+X-GitHub-Login: Gravydigger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://discourse.nixos.org/t/how-do-i-add-hailo-8l-drivers-to-nixos/81222
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Added hailort for Frigate. Based off https://github.com/NixOS/nixpkgs/pull/588853
 
-Command: `nixpkgs-review pr 591150`
-Commit: `775a55e818575918ce782e54f2212599b9e4903c`
+As per [automation/AI policy], claude.ai was used to understand cpp and cmake compilation errors.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.batchgenerators
-- python314Packages.batchgenerators
+GitHub: https://github.com/NixOS/nixpkgs/pull/591153
+base-commit: 370d65a0a130dcbb6790fc1c7ed01e79ef1dcd91
