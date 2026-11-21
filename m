@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidiaCtkPackages.nvidia-container-toolkit-docker: 1.20.1 -> 1.20.2
-Date: Fri, 20 Nov 2026 20:49:21 +0000
-Message-ID: <589387.merged.1795207761@nixpkgs.nixlore.dev>
-In-Reply-To: <589387@nixpkgs.nixlore.dev>
-References: <589387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvino: 2026.4.0 -> 2026.4.1
+Date: Sat, 21 Nov 2026 00:01:39 +0000
+Message-ID: <589326.c7053705332@nixpkgs.nixlore.dev>
+In-Reply-To: <589326@nixpkgs.nixlore.dev>
+References: <589326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589387
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589326#issuecomment-7053705332
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee19bcde5633fd6b4324b61f20d0b8a971f53d90.
+https://github.com/NixOS/nixpkgs/pull/590603#issuecomment-7023370666
