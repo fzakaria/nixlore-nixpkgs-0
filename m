@@ -1,15 +1,16 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intellij-idea: 2026.3 version does not load libraries from jna.library.path
-Date: Sat, 21 Nov 2026 16:58:13 +0000
-Message-ID: <591300.c7066105594@nixpkgs.nixlore.dev>
-In-Reply-To: <591300@nixpkgs.nixlore.dev>
-References: <591300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gargoyle: fix darwin build, adopt
+Date: Sat, 21 Nov 2026 17:19:20 +0000
+Message-ID: <591313.c7066388422@nixpkgs.nixlore.dev>
+In-Reply-To: <591313@nixpkgs.nixlore.dev>
+References: <591313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591300#issuecomment-7066105594
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591313#issuecomment-7066388422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, does this only affect Idea or all IDEs?
+Successfully created backport PR for `release-26.05`:
+- #591382
