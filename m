@@ -1,27 +1,26 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: fix missing web device_page
-Date: Sat, 21 Nov 2026 16:45:09 +0000
-Message-ID: <588571.c7065887962@nixpkgs.nixlore.dev>
-In-Reply-To: <588571@nixpkgs.nixlore.dev>
-References: <588571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-vpn: 2026.5 -> 2026.6
+Date: Sat, 21 Nov 2026 19:47:59 +0000
+Message-ID: <588603.rc4654656901@nixpkgs.nixlore.dev>
+In-Reply-To: <588603.patch.fff0cbd3bf33@nixpkgs.nixlore.dev>
+References: <588603@nixpkgs.nixlore.dev> <588603.patch.fff0cbd3bf33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588571#issuecomment-7065887962
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603#discussion_r4654656901
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
+> @@ -27,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      repo = "mullvadvpn-app";
+>      tag = finalAttrs.version;
+>      fetchSubmodules = true;
+> -    hash = "sha256-ZhXOzoAPIftwvdMskwC0kbwfjPTK3b+0pP9ZI/rNn4E=";
+> +    hash = "sha256-bnyzuYfD4G55BSVGbNYI6NrJK24L2t2pG6p7nLqfonc=";
+>    };
+>  
+>    cargoHash = "sha256-qOBCfswWGwP7pWvd0ZAKTX7kYSJTMeJ5z1jHYjHyWZs=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588571`
-Commit: `994767ab0404e54e868ee28e8b3ee4ca4c0ff9f9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bambu-studio
+I assumed this hash would also need updating?
