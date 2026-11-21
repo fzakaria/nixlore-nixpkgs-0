@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sigstore: relax sigstore-models
-Date: Sat, 21 Nov 2026 00:25:03 +0000
-Message-ID: <591095.patch.4a39f7fe4dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <591095@nixpkgs.nixlore.dev>
-References: <591095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.hailo8: init at 4.24.0; linuxPackages.hailo1x: init at 5.5.0
+Date: Sat, 21 Nov 2026 00:25:32 +0000
+Message-ID: <591081.merged.1795220732@nixpkgs.nixlore.dev>
+In-Reply-To: <591081@nixpkgs.nixlore.dev>
+References: <591081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591095/commits/4a39f7fe4dcbaa2267cace3d2196738fe802ffb5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591081
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sigstore/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
-index c1bde6218c26..913d6152c0bf 100644
---- a/pkgs/development/python-modules/sigstore/default.nix
-+++ b/pkgs/development/python-modules/sigstore/default.nix
-@@ -50,6 +50,7 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "rich"
-+    "sigstore-models"
-     "tuf"
-   ];
- 
+Merged into master as 29ce786efde6ad09c940c9a8c7e96f3417cfecad.
