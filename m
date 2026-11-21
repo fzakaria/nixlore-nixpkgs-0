@@ -1,51 +1,81 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeroclaw: fix build and test dependencies
-Date: Sat, 21 Nov 2026 15:51:07 +0000
-Message-ID: <591368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeroclaw: fix build and test dependencies
+Date: Sat, 21 Nov 2026 15:51:08 +0000
+Message-ID: <591368.patch.c4cd2eaf7afb@nixpkgs.nixlore.dev>
+In-Reply-To: <591368@nixpkgs.nixlore.dev>
+References: <591368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591368/commits/c4cd2eaf7afbfdb2466f97253884460bb9909877
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLM assisted.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: OpenAI GPT-6.1 Sol low in Paseo/0.16.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591368
-base-commit: c211968afac7594a933853ee0e56eb21ad64430f
+ pkgs/by-name/ze/zeroclaw/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
+index bfe2ea3456f9..153f31ad7bc3 100644
+--- a/pkgs/by-name/ze/zeroclaw/package.nix
++++ b/pkgs/by-name/ze/zeroclaw/package.nix
+@@ -7,10 +7,14 @@
+   nodejs,
+   pkg-config,
+   protobuf,
++  aws-lc,
+   sqlite,
+   writableTmpDirAsHomeHook,
+   gitMinimal,
+   jq,
++  python3,
++  expect,
++  curl,
+   versionCheckHook,
+   makeBinaryWrapper,
+   which,
+@@ -33,13 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # zerocode is a separate workspace member and expects the daemon beside it.
+   cargoBuildFlags = [
+     "--package"
+-    "zeroclawlabs"
++    "zeroclaw"
+     "--package"
+     "zerocode"
+   ]
+   ++ lib.optionals withMatrix [
+     "--features"
+-    "zeroclawlabs/channel-matrix"
++    "zeroclaw/channel-matrix"
+   ];
+   cargoTestFlags = finalAttrs.cargoBuildFlags;
+ 
+@@ -70,6 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     sqlite
+   ];
+ 
+@@ -80,11 +85,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     popd
+   '';
+ 
++  preCheck = ''
++    unset RUST_LOG
++  '';
++
+   # the release-workflow architecture tests shell out to scripts/release/*.sh
+   nativeCheckInputs = [
+     writableTmpDirAsHomeHook
+     gitMinimal
+     jq
++    python3
++    expect
++    curl
+     which
+   ];
+ 
