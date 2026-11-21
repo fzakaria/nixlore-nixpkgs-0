@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] m1n1: 2.0.0 -> 2.0.1
-Date: Sat, 21 Nov 2026 21:22:06 +0000
-Message-ID: <591481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] m1n1: 2.0.0 -> 2.0.1
+Date: Sat, 21 Nov 2026 21:22:07 +0000
+Message-ID: <591481.patch.e7641cdb4161@nixpkgs.nixlore.dev>
+In-Reply-To: <591481@nixpkgs.nixlore.dev>
+References: <591481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591481/commits/e7641cdb416131d6b0e5c9444820ba3b4c05431f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591436.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/AsahiLinux/m1n1/releases/tag/v2.0.1
+(cherry picked from commit 46731cbd8b0c79a558959c82a344bcbc5d2b7e04)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591481
-base-commit: a22daf2a50eeb547aa592c700e78239f3f2fd6e7
+ pkgs/by-name/m1/m1n1/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+index 7639597f1e72..e136fc83e3a0 100644
+--- a/pkgs/by-name/m1/m1n1/package.nix
++++ b/pkgs/by-name/m1/m1n1/package.nix
+@@ -31,13 +31,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "m1n1";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AsahiLinux";
+     repo = "m1n1";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-h+gRa1Msdbb7CCYWo2Wo5Q1MwPfIXBBBpdAGWLbRDdk=";
++    hash = "sha256-gDRCgDEOl87EbbZh0QMOQHPgY2YZSpLFgNsg8XzRuMk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
