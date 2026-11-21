@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.3 -> 23.1.5
-Date: Wed, 18 Nov 2026 00:03:43 +0000
-Message-ID: <582221.c6964714347@nixpkgs.nixlore.dev>
-In-Reply-To: <582221@nixpkgs.nixlore.dev>
-References: <582221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.28.0 -> 0.28.2
+Date: Sat, 21 Nov 2026 16:48:18 +0000
+Message-ID: <582217.c7065936978@nixpkgs.nixlore.dev>
+In-Reply-To: <582217@nixpkgs.nixlore.dev>
+References: <582217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582221#issuecomment-6964714347
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582217#issuecomment-7065936978
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #589696
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582217 --additional-package element-call.tests`
+Commit: `cb238437b0eb4a76b7c974a1fbf42366398dd920`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-call
+- element-call.tests.build
