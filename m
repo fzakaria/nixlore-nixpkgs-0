@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-aw: 1.0.1 -> 1.2.2
-Date: Sat, 21 Nov 2026 16:01:26 +0000
-Message-ID: <590993.merged.1795276886@nixpkgs.nixlore.dev>
-In-Reply-To: <590993@nixpkgs.nixlore.dev>
-References: <590993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tree-sitter-grammars: deduplicate shared grammar sources
+Date: Sat, 21 Nov 2026 16:14:07 +0000
+Message-ID: <590959.rc4653584504@nixpkgs.nixlore.dev>
+In-Reply-To: <590959.rc4648876793@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev> <590959.rc4648876793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590993
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959#discussion_r4653584504
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75ae4576f18bea0805a7aa4c03067d4c4c0ef047.
+> diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+> @@ -1123,11 +1102,7 @@
+> [...]
+> -  gotmpl = {
+> -    version = "0-unstable-2026-03-21";
+> -    url = "github:ngalaiko/tree-sitter-go-template";
+> -    rev = "aa71f63de226c5592dfbfc1f29949522d7c95fac";
+> -    hash = "sha256-QSzUyRDGdBH9TaG3YCHnJp12WcR8kdbsZFIk8I+JW1Y=";
+> +  gotmpl = self.go-template // {
+>      meta = {
+>        license = lib.licenses.mit;
+
+Sgtm. Changed
