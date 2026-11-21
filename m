@@ -1,27 +1,17 @@
-From: "qappell" <qappell@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.0
-Date: Fri, 20 Nov 2026 22:14:48 +0000
-Message-ID: <584562.rc4648315746@nixpkgs.nixlore.dev>
-In-Reply-To: <584562.rc4647456420@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev> <584562.rc4647456420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsoup_3: run tests by default on linux
+Date: Sat, 21 Nov 2026 05:55:15 +0000
+Message-ID: <584564.c7058262726@nixpkgs.nixlore.dev>
+In-Reply-To: <584564@nixpkgs.nixlore.dev>
+References: <584564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#discussion_r4648315746
-X-GitHub-Login: qappell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584564#issuecomment-7058262726
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-> @@ -145,15 +154,38 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    ffmpeg
-> +    (ffmpeg.overrideAttrs (prev: {
-> +      patches =
-> +        (prev.patches or [ ])
-> +        ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +          "${finalAttrs.src}/Meta/CMake/vcpkg/overlay-ports/ffmpeg/0101-vulkan-decode-dpb-distinct-no-drm-modifiers.patch"
-> +          "${finalAttrs.src}/Meta/CMake/vcpkg/overlay-ports/ffmpeg/0102-vulkan-av1-clear-unused-ref-frame-mvs.patch"
-> +        ];
-
-Moving the other patches into the ladybird directory too (like alongside nghttp2-response-header-tests.patch) or fetching them separately would at least avoid referencing ${finalAttrs.src}, so ffmpeg and curl don't have to rebuild on every Ladybird bump, I think.
+One test keeps failing on `pkgsi686Linux.libsoup_3` builds repeatedly:
+https://hydra.nixos.org/build/354380346/step/1/log/tail
+so I guess, we simply skip also this test on that platform?  Or all of them for lack of wanting to debug it in future as well?
