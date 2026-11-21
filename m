@@ -1,84 +1,65 @@
-From: "David McFarland" <corngood@corngood.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotnet: mark dotnet 8/9 insecure
-Date: Sat, 21 Nov 2026 18:05:45 +0000
-Message-ID: <591395.patch.4998b4885a80@nixpkgs.nixlore.dev>
-In-Reply-To: <591395@nixpkgs.nixlore.dev>
-References: <591395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.mypy-boto3-*: updates
+Date: Sat, 21 Nov 2026 18:06:19 +0000
+Message-ID: <591392.c7067004465@nixpkgs.nixlore.dev>
+In-Reply-To: <591392@nixpkgs.nixlore.dev>
+References: <591392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591395/commits/4998b4885a807aec1376917fd1aae1e405f8bcb5
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591392#issuecomment-7067004465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both are listed as end of support on 10 November 2026.
-https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
----
- .../compilers/dotnet/binary/build-dotnet.nix  | 32 +++++++++++++------
- pkgs/development/compilers/dotnet/default.nix | 10 +++---
- 2 files changed, 27 insertions(+), 15 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/dotnet/binary/build-dotnet.nix b/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
-index 73f9af2a0643..c3eb6efd9847 100644
---- a/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
-@@ -239,15 +239,27 @@ mkWrapper type (
-         binaryBytecode
-         binaryNativeCode
-       ];
--      knownVulnerabilities =
--        lib.optionals
--          (lib.elem (lib.head (lib.splitVersion version)) [
--            "6"
--            "7"
--          ])
--          [
--            "Dotnet SDK ${version} is EOL, please use 8.0 (LTS) or 9.0 (Current)"
--          ];
--    };
-+    }
-+    //
-+      lib.optionalAttrs
-+        (lib.elem (lib.head (lib.splitVersion version)) [
-+          "6"
-+          "7"
-+          "8"
-+          "9"
-+        ])
-+        (
-+          let
-+            message = "Dotnet SDK ${version} is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-+          in
-+          {
-+            problems.deprecated = {
-+              inherit message;
-+            };
-+            knownVulnerabilities = [
-+              message
-+            ];
-+          }
-+        );
-   })
- )
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 06a4a5c1125f..fda1f9b4f654 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -110,11 +110,11 @@ makeScopeWithSplicing' {
-       in
-       lib.optionalAttrs config.allowAliases {
-         # EOL
--        sdk_2_1 = throw "Dotnet SDK 2.1 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
--        sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
--        sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
--        sdk_3_1 = throw "Dotnet SDK 3.1 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
--        sdk_5_0 = throw "Dotnet SDK 5.0 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
-+        sdk_2_1 = throw "Dotnet SDK 2.1 is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-+        sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-+        sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-+        sdk_3_1 = throw "Dotnet SDK 3.1 is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-+        sdk_5_0 = throw "Dotnet SDK 5.0 is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-       }
-       // lib.mergeAttrsList [
-         dotnet_6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591392`
+Commit: `fb53fb4b66211dacadc44c3172f02fb1610c9064`
+
+---
+### `x86_64-linux`
+
+  ✅ 39 packages built:
+
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-ssm
+- python313Packages.mypy-boto3-textract
+- python313Packages.mypy-boto3-transcribe
+- python313Packages.mypy-boto3-wafv2
+- python314Packages.boto3-stubs
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-quicksight
+- python313Packages.mypy-boto3-ec2
+- aws-sam-cli
+- python313Packages.mypy-boto3-mediaconvert
+- python314Packages.mypy-boto3-backup
+- python314Packages.mypy-boto3-glue
+- python314Packages.mypy-boto3-mediaconvert
+- python314Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-backup
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-quicksight
+- python314Packages.mypy-boto3-network-firewall
+- python313Packages.mypy-boto3-fsx
+- python313Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-inspector2
+- python314Packages.mypy-boto3-transcribe
+- python314Packages.mypy-boto3-wafv2
+- python314Packages.mypy-boto3-textract
+- python314Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-omics
+- python313Packages.mypy-boto3-devicefarm
+- python314Packages.mypy-boto3-omics
+- python314Packages.mypy-boto3-ssm
+- python314Packages.mypy-boto3-devicefarm
+- python314Packages.mypy-boto3-fsx
+- python313Packages.mypy-boto3-inspector2
+- python313Packages.mypy-boto3-route53
+- python313Packages.mypy-boto3-network-firewall
+- python314Packages.mypy-boto3-route53
+- python313Packages.mypy-boto3-cloudfront
+- python314Packages.mypy-boto3-cloudfront
