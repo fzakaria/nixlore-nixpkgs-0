@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.hatari: 0-unstable-2026-11-06 -> 0-unstable-2026-11-13
-Date: Sat, 21 Nov 2026 12:06:23 +0000
-Message-ID: <591256.patch.8a9d17082b86@nixpkgs.nixlore.dev>
-In-Reply-To: <591256@nixpkgs.nixlore.dev>
-References: <591256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lkl: enable structuredAttrs & strictDeps
+Date: Sat, 21 Nov 2026 12:06:50 +0000
+Message-ID: <591257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591256/commits/8a9d17082b863d8581fd5ef14ad87fc6cc4c0088
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591257
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/hatari.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Having `"-C tools/lkl"` breaks with structured attrs, as the space gets escaped and `-C\ tools/lkl` gets passed to make and then doesn't get found due to make looking in a relative path starting with a space.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/hatari.nix b/pkgs/by-name/li/libretroPackages/cores/hatari.nix
-index 146ee7bc78d4..40e53dca1363 100644
---- a/pkgs/by-name/li/libretroPackages/cores/hatari.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/hatari.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "hatari";
--  version = "0-unstable-2026-11-06";
-+  version = "0-unstable-2026-11-13";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "hatari";
--    rev = "819c2f7fb2e3aaea5ce6a7db99836af3a985fcbd";
--    hash = "sha256-ncPdxJHn9wpRWDwWFEhv6fA5mKIWMlHE15toInOYc0g=";
-+    rev = "4edc56f4e2add886ed5406854d12f95fdfdf67b6";
-+    hash = "sha256-h8GM2gqxy327VZYZ07M4yvoh2BC6MPGe0Pxw2XqxOoA=";
-   };
- 
-   extraNativeBuildInputs = [ cmake ];
+With this fix, lkl builds identically excluding IA hash and an impurity due to system time leaking into the build.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591257
+base-commit: 7a2470c81735491d18d81264d2b1c1a3584f53cc
