@@ -1,46 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] braa: 0.82 -> 0.90.1
-Date: Sat, 21 Nov 2026 19:48:52 +0000
-Message-ID: <591431.c7068296976@nixpkgs.nixlore.dev>
-In-Reply-To: <591431@nixpkgs.nixlore.dev>
-References: <591431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.20 -> 3.3.21
+Date: Sat, 21 Nov 2026 19:49:00 +0000
+Message-ID: <591417.r6007766331@nixpkgs.nixlore.dev>
+In-Reply-To: <591417@nixpkgs.nixlore.dev>
+References: <591417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591431#issuecomment-7068296976
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591417#pullrequestreview-6007766331
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8b1d2b3`](https://github.com/Defelo/nixpkgs-review-gha/commit/8b1d2b3375bba23a16a3c366a275548be097dc64))
+## :white_check_mark: `nixpkgs-review` result for [#591417](https://github.com/NixOS/nixpkgs/pull/591417)
 
-Command: `nixpkgs-review pr 591431`
-Commit: [`4f66d36a218fcfbad2221f15247e6261377f681a`](https://github.com/NixOS/nixpkgs/commit/4f66d36a218fcfbad2221f15247e6261377f681a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f66d36a218fcfbad2221f15247e6261377f681a..pull/591431/head))
-Merge: [`87d6f672e895b23c9e2ca59d18d55ad613a479dd`](https://github.com/NixOS/nixpkgs/commit/87d6f672e895b23c9e2ca59d18d55ad613a479dd)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
 
-Triggered by @sachin-sankar (73470743)
-Logs: https://github.com/sachin-sankar/nixpkgs-review-gha/actions/runs/44941213513/attempts/2
+Command: `nixpkgs-review pr 591417`
+Commit: [`08706988e7e69c6f1391cf6385045d6af54246d9`](https://github.com/NixOS/nixpkgs/commit/08706988e7e69c6f1391cf6385045d6af54246d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08706988e7e69c6f1391cf6385045d6af54246d9..pull/591417/head))
+Merge: [`31c9b5092de429578d510a863b515b2139838e93`](https://github.com/NixOS/nixpkgs/commit/31c9b5092de429578d510a863b515b2139838e93)
+
+Logs: https://github.com/diogotcorreia/nixpkgs-review-gha/actions/runs/44941851718/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- braa
+  :white_check_mark: 1 package built:
+
+- etherpad-lite
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- braa
+  :white_check_mark: 1 package built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- etherpad-lite
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = false)
 
-- braa
+  :white_check_mark: 1 package built:
+
+- etherpad-lite
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
