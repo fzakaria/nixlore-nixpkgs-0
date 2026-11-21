@@ -1,77 +1,41 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blink1-tool: 2.5.0 -> 2.7.0
-Date: Fri, 20 Nov 2026 21:53:50 +0000
-Message-ID: <590665.c7051523512@nixpkgs.nixlore.dev>
-In-Reply-To: <590665@nixpkgs.nixlore.dev>
-References: <590665@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Sat, 21 Nov 2026 12:31:20 +0000
+Message-ID: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590665#issuecomment-7051523512
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120215350.sWtZOi3UJ-PMnu6QVEkE737LdjBWu6UowLVw_swV1e4@z>
+Message-ID: <20261121123120.gpkTJ3XPMxsA96SpwLs-GM-nlFvhPlk4kSPrvRRyZbE@z>
 
-## :white_check_mark: `nixpkgs-review` result
+### This Merge
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
 
-Command: `nixpkgs-review pr 590665`
-Commit: [`876655510eb64ee6da415e47d270dd12538da6d9`](https://github.com/NixOS/nixpkgs/commit/876655510eb64ee6da415e47d270dd12538da6d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/876655510eb64ee6da415e47d270dd12538da6d9..pull/590665/head))
-Merge: [`fe5da714bb4d843913a6aeffe7a4dce51ef34559`](https://github.com/NixOS/nixpkgs/commit/fe5da714bb4d843913a6aeffe7a4dce51ef34559)
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44823566293/attempts/1
+We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-Download packages from cache:
+### haskellPackages Workflow Summary
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/l7l5hkccwlwc7zdhqiwvrbf4543aaxfp-blink1-2.6.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/9k6j0xiahlhnrbxqxxiz9irl0a3v1yv1-blink1-2.6.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/22sif7gvlri2cc9zicszj6q0m4hhy0my-blink1-2.6.0
-```
----
-### `x86_64-linux`
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
 
-  :white_check_mark: 1 package built:
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
 
-- blink1-tool
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
-
-- blink1-tool
+This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- blink1-tool
+GitHub: https://github.com/NixOS/nixpkgs/pull/591265
+base-commit: d2eb3e51d14612e82fc602b83ab53d9ca0a1c067
