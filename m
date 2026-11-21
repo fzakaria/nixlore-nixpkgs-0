@@ -1,33 +1,30 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: mark dotnet 8/9 insecure
-Date: Sat, 21 Nov 2026 18:15:11 +0000
-Message-ID: <591395.rc4654250175@nixpkgs.nixlore.dev>
-In-Reply-To: <591395.patch.4998b4885a80@nixpkgs.nixlore.dev>
-References: <591395@nixpkgs.nixlore.dev> <591395.patch.4998b4885a80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamguard-cli: 0.18.4 -> 0.19.0
+Date: Sat, 21 Nov 2026 18:15:19 +0000
+Message-ID: <591385.c7067117523@nixpkgs.nixlore.dev>
+In-Reply-To: <591385@nixpkgs.nixlore.dev>
+References: <591385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591395#discussion_r4654250175
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591385#issuecomment-7067117523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/binary/build-dotnet.nix b/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
-> @@ -239,15 +239,27 @@ mkWrapper type (
-> [...]
-> +          "9"
-> +        ])
-> +        (
-> +          let
-> +            message = "Dotnet SDK ${version} is EOL, please use 10.0 (LTS) or 11.0 (Current)";
-> +          in
-> +          {
-> +            problems.deprecated = {
+@surfaceflinger wants to merge this PR.
 
-`problems.deprecated` seems like the right tool here:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: surfaceflinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: surfaceflinger is a maintainer of all touched packages on the master branch.
 
-> - "deprecated": The package relies on software which has reached its end of life.
-
-However, it doesn't break evaluation, and I can't find anywhere that uses it (outside of 'problems' tests), so for now I've left `knownVulnerabilities`.
-
-Advice on this would be appreciated.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
