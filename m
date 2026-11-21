@@ -1,52 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscodium: fix loongarch64-linux build
-Date: Sat, 21 Nov 2026 19:03:21 +0000
-Message-ID: <591421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscodium: fix loongarch64-linux build
+Date: Sat, 21 Nov 2026 19:03:22 +0000
+Message-ID: <591421.patch.e38770090bae@nixpkgs.nixlore.dev>
+In-Reply-To: <591421@nixpkgs.nixlore.dev>
+References: <591421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591421/commits/e38770090bae9d3d4298e215bb743567a6778904
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nix4loong.cn/build/56632/step/12/log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591421
-base-commit: 9b74401155f4a209fdf39f411b3df5fd80e1d3a3
+ pkgs/applications/editors/vscode/generic.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index d264a30cbdd9..dd4b4a9e5e1a 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -302,6 +302,11 @@ stdenv.mkDerivation (
+       libjpeg8.out
+       pipewire
+       libei
++    ]
++    # electron-loong64 currently uses link_pulseaudio = true,
++    # which adds a DT_NEEDED entry for libpulse.so.0
++    ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
++      libpulseaudio
+     ];
+ 
+     runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
