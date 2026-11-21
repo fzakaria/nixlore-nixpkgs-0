@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea-actions-runner: 3.1.0 -> 5.4.0
-Date: Sat, 21 Nov 2026 18:09:35 +0000
-Message-ID: <583690.rc4654227577@nixpkgs.nixlore.dev>
-In-Reply-To: <583690.patch.67af094f4e66@nixpkgs.nixlore.dev>
-References: <583690@nixpkgs.nixlore.dev> <583690.patch.67af094f4e66@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin: Malformed signature in the wrapper causes a SIGKILL instantly
+Date: Sat, 21 Nov 2026 23:15:11 +0000
+Message-ID: <583738.c7070748588@nixpkgs.nixlore.dev>
+In-Reply-To: <583738@nixpkgs.nixlore.dev>
+References: <583738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583690#discussion_r4654227577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583738#issuecomment-7070748588
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitea-actions-runner/package.nix b/pkgs/by-name/gi/gitea-actions-runner/package.nix
-> @@ -1,26 +1,26 @@
->  {
->    lib,
->    fetchFromGitea,
-> -  buildGoModule,
-> +  buildGo127Module,
+This is happening because they added a new entry in their Mach-O header that is unknown to LLVM. They patch their LLVM to handle it: https://github.com/mozilla-firefox/firefox/commit/1553fae0ec50872409a42b1bd14589a1f0f9a7a3 but we lack the patch. The patch was not sent to LLVM upstream.
 
-That is the default now and we can use buildGoModule again
+We can either handle it for firefox, or send it to LLVM upstream (and then backport in nixpkgs), or perhaps both...
