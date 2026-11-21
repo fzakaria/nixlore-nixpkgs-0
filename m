@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calf: 0.90.6 -> 0.90.9
-Date: Sat, 21 Nov 2026 04:42:04 +0000
-Message-ID: <591147.reopened.1795236124@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 04:42:13 +0000
+Message-ID: <591147.closed.1795236133@nixpkgs.nixlore.dev>
 In-Reply-To: <591147@nixpkgs.nixlore.dev>
 References: <591147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
