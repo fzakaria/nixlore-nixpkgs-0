@@ -1,36 +1,25 @@
-From: "davidkern" <davidkern@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tracy: 0.13.1 -> {0.14.1, 0.15.0}
-Date: Sat, 21 Nov 2026 20:09:41 +0000
-Message-ID: <590887.c7068548906@nixpkgs.nixlore.dev>
-In-Reply-To: <590887@nixpkgs.nixlore.dev>
-References: <590887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.13.0 -> 3.0.1
+Date: Sat, 21 Nov 2026 20:14:27 +0000
+Message-ID: <590890.rc4654769342@nixpkgs.nixlore.dev>
+In-Reply-To: <590890.patch.5cdc9d851641@nixpkgs.nixlore.dev>
+References: <590890@nixpkgs.nixlore.dev> <590890.patch.5cdc9d851641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#issuecomment-7068548906
-X-GitHub-Login: davidkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590890#discussion_r4654769342
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Few things, none required, but suggested:
+> diff --git a/nixos/tests/aurral.nix b/nixos/tests/aurral.nix
+> @@ -25,5 +25,13 @@
+>      machine.wait_for_open_port(3001)
+>  
+>      machine.succeed('curl --fail http://localhost:3001/api/health')
+> +
+> +    with subtest("Reaps orphaned download and plugin processes"):
 
----
-I'd suggest patching out `include(${CMAKE_CURRENT_LIST_DIR}/../cmake/manual.cmake)` from CMakeLists.txt entirely and just replace it with:
-```
-find_package(Python3 COMPONENTS Interpreter REQUIRED)
-find_program(TRACY_PANDOC pandoc)
-```
+The name of the test case claims something it doesn't test - that it reaps plugin processes. At no point we start any plugins here...
 
-Hopefully being more targeted will keep it applying in future versions?
-
----
-
-Originally we were going to keep three major releases around and have that documented in the README. I think we could drop 0.11 now? Though dropping 0.12 kind of feels too recent? Or maybe it should go too? Regardless, whatever gets dropped the README should get updated to whatever the rule actually is. I didn't expect there to be this many versions so soon!
-
----
-
-There is a whole table in the README that describes what version deps each tracy version gets and how we get them. That's now drifting so I think we should remove it from the README and if there is anything really important to know in those tables, just put them in comments in the version-specific definitions.
-
----
-
-And lastly - somehow I managed to add myself to the maintainers-list, but then I entirely missed putting myself in as a maintainer on this package. Could you add me to the package definition please?
+Honestly, this is another case where you are adding a check that doesn't test aurral behavior but instead the infrastructure around it (in previous cases it was systemd; now it's init). Why do we need this check here at all?
