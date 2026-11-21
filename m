@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unixodbcDrivers.mariadb: enable strictDeps, enable structuredAttrs, use finalAttrs
-Date: Sat, 21 Nov 2026 13:35:22 +0000
-Message-ID: <591311.patch.52c51eaeb38e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unixodbcDrivers.sqlite: enable strictDeps, enable structuredAttrs, use finalAttrs
+Date: Sat, 21 Nov 2026 13:35:23 +0000
+Message-ID: <591311.patch.efc27da52ba1@nixpkgs.nixlore.dev>
 In-Reply-To: <591311@nixpkgs.nixlore.dev>
 References: <591311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591311/commits/52c51eaeb38e603fa02ecb252a6dc4108cdace64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591311/commits/efc27da52ba10661472f5740f8550c8096b7f5e2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,49 +17,48 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-index 4a28ad1effdc..8804fa0a7331 100644
+index 8804fa0a7331..f51bff0d462b 100644
 --- a/pkgs/development/libraries/unixODBCDrivers/default.nix
 +++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
-@@ -45,14 +45,14 @@
+@@ -118,12 +118,12 @@
+     };
+   });
  
-   duckdb = duckdb-odbc;
+-  sqlite = stdenv.mkDerivation rec {
++  sqlite = stdenv.mkDerivation (finalAttrs: {
+     pname = "sqlite-connector-odbc";
+     version = "0.99991";
  
--  mariadb = stdenv.mkDerivation rec {
-+  mariadb = stdenv.mkDerivation (finalAttrs: {
-     pname = "mariadb-connector-odbc";
-     version = "3.2.6";
+     src = fetchurl {
+-      url = "http://www.ch-werner.de/sqliteodbc/sqliteodbc-${version}.tar.gz";
++      url = "http://www.ch-werner.de/sqliteodbc/sqliteodbc-${finalAttrs.version}.tar.gz";
+       hash = "sha256-TZStuNPN4fqUoorrDfzHvnMUW8383z1eIlQ02zHcilw=";
+     };
  
-     src = fetchFromGitHub {
-       owner = "mariadb-corporation";
-       repo = "mariadb-connector-odbc";
--      rev = version;
-+      tag = finalAttrs.version;
-       hash = "sha256-FdnA3/xDxnk2910LCMPWQTcUUSYfUsnnZ3Hqj0uey5s=";
-       # this driver only seems to build correctly when built against the mariadb-connect-c subrepo
-       # (see https://github.com/NixOS/nixpkgs/issues/73258)
-@@ -83,6 +83,8 @@
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ libkrb5 ];
+@@ -143,6 +143,8 @@
+       libxml2
+     ];
  
 +    strictDeps = true;
 +
-     cmakeFlags = [
-       "-DWITH_EXTERNAL_ZLIB=ON"
-       "-DODBC_LIB_DIR=${lib.getLib unixodbc}/lib"
-@@ -106,13 +108,15 @@
-       driver = "lib/libmaodbc${stdenv.hostPlatform.extensions.sharedLibrary}";
+     configureFlags = [
+       "--with-odbc=${unixodbc}"
+       "--with-sqlite3=${sqlite.dev}"
+@@ -163,6 +165,8 @@
+       driver = "lib/libsqlite3odbc.so";
      };
  
 +    __structuredAttrs = true;
 +
      meta = {
-       description = "MariaDB ODBC database driver";
-       homepage = "https://downloads.mariadb.org/connector-odbc/";
-       license = lib.licenses.gpl2;
-       platforms = lib.platforms.linux ++ lib.platforms.darwin;
+       description = "ODBC driver for SQLite";
+       homepage = "http://www.ch-werner.de/sqliteodbc";
+@@ -171,7 +175,7 @@
+       platforms = lib.platforms.unix;
+       maintainers = [ ];
      };
 -  };
 +  });
  
-   sqlite = stdenv.mkDerivation rec {
-     pname = "sqlite-connector-odbc";
+   msodbcsql17 = stdenv.mkDerivation rec {
+     pname = "msodbcsql17";
