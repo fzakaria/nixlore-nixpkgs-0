@@ -1,17 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.licenses: allow marking licenses as patent-encumbered
-Date: Sat, 21 Nov 2026 22:34:48 +0000
-Message-ID: <590298.c7070279997@nixpkgs.nixlore.dev>
-In-Reply-To: <590298@nixpkgs.nixlore.dev>
-References: <590298@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 23:24:21 +0000
+Message-ID: <590298.rc4655519788@nixpkgs.nixlore.dev>
+In-Reply-To: <590298.patch.9eaa87e017d1@nixpkgs.nixlore.dev>
+References: <590298@nixpkgs.nixlore.dev> <590298.patch.9eaa87e017d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590298#issuecomment-7070279997
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590298#discussion_r4655519788
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 thanks, i adjusted it to incorporate that.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -235,6 +261,21 @@ let
+> [...]
+> +  # }
+> +  allowPatentEncumberedPredicate = config.allowPatentEncumberedPredicate or (x: false);
+> +
+> +  # Check whether patent-encumbered packages are allowed and if not, whether the
+> +  # package is patent encumbered and is not explicitly allowed by the
+> +  # `allowPatentEncumberedPredicate` function.
+> +  hasDeniedPatentEncumbrance =
+> +    attrs: isPatentEncumbered attrs && !allowPatentEncumberedPredicate attrs;
 
-fwiw i changed the license in a second commit now, meaning the test for this feature now only passes on that commit (given it wants some such license).
+For performance reasons, this should check `config.allowPatentEncumberedPredicate` only once, and return a function based on it.
