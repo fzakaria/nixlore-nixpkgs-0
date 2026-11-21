@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maplibre-native: init at 0-unstable-2026-07-13
-Date: Sat, 21 Nov 2026 02:04:15 +0000
-Message-ID: <590987.c7055609295@nixpkgs.nixlore.dev>
-In-Reply-To: <590987@nixpkgs.nixlore.dev>
-References: <590987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tree-sitter-grammars: deduplicate shared grammar sources
+Date: Sat, 21 Nov 2026 04:24:43 +0000
+Message-ID: <590959.rc4650518853@nixpkgs.nixlore.dev>
+In-Reply-To: <590959.rc4648876793@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev> <590959.rc4648876793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590987#issuecomment-7055609295
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959#discussion_r4650518853
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream took the route of more elegant cleanups, so I couldn't `fetchpatch2` them anways. As such, there is no reason for this to wait --- we'll vendor a patch optimizing for small size rather than elegance, and link those PRs merely as evidence that the quick-and-dirty vendored patch is to be temporary.
+> diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+> @@ -1123,11 +1102,7 @@
+> [...]
+> -  gotmpl = {
+> -    version = "0-unstable-2026-03-21";
+> -    url = "github:ngalaiko/tree-sitter-go-template";
+> -    rev = "aa71f63de226c5592dfbfc1f29949522d7c95fac";
+> -    hash = "sha256-QSzUyRDGdBH9TaG3YCHnJp12WcR8kdbsZFIk8I+JW1Y=";
+> +  gotmpl = self.go-template // {
+>      meta = {
+>        license = lib.licenses.mit;
+
+Oh sorry I totally missed that in the description, my bad! I think your suggestion of overwriting the maintainers array like that instead is much clearer and more intuitive, that would be great to see!
