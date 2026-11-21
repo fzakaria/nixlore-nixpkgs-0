@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.7.5 -> 4.7.7
-Date: Sat, 21 Nov 2026 18:07:17 +0000
-Message-ID: <591364.r6007185958@nixpkgs.nixlore.dev>
-In-Reply-To: <591364@nixpkgs.nixlore.dev>
-References: <591364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] usdb-syncer: init at 0.26.0
+Date: Sat, 21 Nov 2026 18:08:14 +0000
+Message-ID: <591384.r6007089636@nixpkgs.nixlore.dev>
+In-Reply-To: <591384@nixpkgs.nixlore.dev>
+References: <591384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591364#pullrequestreview-6007185958
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591384#pullrequestreview-6007089636
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Changes requested.
