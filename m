@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clion,rider: add knownVulnerabilities; CVE-2026-111497
-Date: Sat, 21 Nov 2026 05:16:06 +0000
-Message-ID: <590462.c7057794051@nixpkgs.nixlore.dev>
-In-Reply-To: <590462@nixpkgs.nixlore.dev>
-References: <590462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cadical: 3.0.1 -> 3.1.0 and fix darwin build
+Date: Sat, 21 Nov 2026 12:57:45 +0000
+Message-ID: <590499.rc4652577796@nixpkgs.nixlore.dev>
+In-Reply-To: <590499.rc4631650640@nixpkgs.nixlore.dev>
+References: <590499@nixpkgs.nixlore.dev> <590499.rc4631650640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590462#issuecomment-7057794051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590499#discussion_r4652577796
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #591167
+> diff --git a/pkgs/by-name/ca/cadical/package.nix b/pkgs/by-name/ca/cadical/package.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      rev = "rel-${finalAttrs.version}";
+>      hash =
+>        {
+> -        "3.0.1" = "sha256-oHebG9VBtEnxmBpfP6A/f/UNIx2AXbLPs0NHPoNlZfY=";
+> +        "3.1.0" = "sha256-yXS0sLkTDOlaOAovoot3omE8ylHk8mYD3y5CptXbCQc=";
+>          "3.0.0" = "sha256-pymbSC6bwQQ0YCtJd3xWZiC22UEkFiKSLObSOnoQj9I=";
+
+Good point, I'll adjust that :+1:
