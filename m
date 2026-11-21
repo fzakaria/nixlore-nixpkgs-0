@@ -1,51 +1,90 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [26.05] gitea: 1.27.3 -> 28.4.0
-Date: Sat, 21 Nov 2026 21:00:32 +0000
-Message-ID: <591472@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] nixosTests.gitea: migrate to runTest
+Date: Sat, 21 Nov 2026 21:00:33 +0000
+Message-ID: <591472.patch.af35d45838d2@nixpkgs.nixlore.dev>
+In-Reply-To: <591472@nixpkgs.nixlore.dev>
+References: <591472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591472/commits/af35d45838d222e9dadb646bec92947b8843f6ef
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/591251
+0 test rebuilds too, nice!
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+(cherry picked from commit 09f6e2235cbbb153619386fba1f832650fd56534)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591472
-base-commit: a22daf2a50eeb547aa592c700e78239f3f2fd6e7
+ nixos/tests/all-tests.nix |  5 ++++-
+ nixos/tests/gitea.nix     | 19 +++++++++----------
+ 2 files changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3811aa921a09..2cd75eaae817 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -661,7 +661,10 @@ in
+   ghostunnel-modular = runTest ./ghostunnel-modular.nix;
+   git-pages-modular = runTest ./git-pages.nix;
+   gitdaemon = runTest ./gitdaemon.nix;
+-  gitea = handleTest ./gitea.nix { giteaPackage = pkgs.gitea; };
++  gitea = import ./gitea.nix {
++    inherit pkgs runTest;
++    inherit (pkgs) lib;
++  };
+   github-runner = runTest ./github-runner.nix;
+   gitlab = import ./gitlab {
+     inherit runTest;
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index eb16c4742993..7da87395cdab 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -1,12 +1,11 @@
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  giteaPackage ? pkgs.gitea,
+-  pkgs ? import ../.. { inherit system config; },
++  pkgs,
++  lib,
++  runTest,
++  ...
+ }:
+ 
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-with pkgs.lib;
++with lib;
+ 
+ let
+   ## gpg --faked-system-time='20230301T010000!' --quick-generate-key snakeoil ed25519 sign
+@@ -31,8 +30,8 @@ let
+   ];
+   makeGiteaTest =
+     type:
+-    nameValuePair type (makeTest {
+-      name = "${giteaPackage.pname}-${type}";
++    nameValuePair type (runTest {
++      name = "${pkgs.gitea.pname}-${type}";
+       meta.maintainers = with maintainers; [
+         aanderse
+         kolaente
+@@ -46,7 +45,7 @@ let
+             services.gitea = {
+               enable = true;
+               database = { inherit type; };
+-              package = giteaPackage;
++              package = pkgs.gitea;
+               metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
+               settings.service.DISABLE_REGISTRATION = true;
+               settings."repository.signing".SIGNING_KEY = signingPrivateKeyId;
+@@ -54,7 +53,7 @@ let
+               settings.metrics.ENABLED = true;
+             };
+             environment.systemPackages = [
+-              giteaPackage
++              pkgs.gitea
+               pkgs.gnupg
+               pkgs.jq
+             ];
