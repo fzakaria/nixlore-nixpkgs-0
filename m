@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint: 1.11.8 -> 2.0.1
-Date: Sat, 21 Nov 2026 05:18:15 +0000
-Message-ID: <590004.merged.1795238295@nixpkgs.nixlore.dev>
-In-Reply-To: <590004@nixpkgs.nixlore.dev>
-References: <590004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: do not use cmakeFlagsArray
+Date: Sat, 21 Nov 2026 19:54:15 +0000
+Message-ID: <589982.c7068361827@nixpkgs.nixlore.dev>
+In-Reply-To: <589982@nixpkgs.nixlore.dev>
+References: <589982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590004
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589982#issuecomment-7068361827
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ab1c40edad583ea8b8ea0bad8e6d2528421d99.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589982`
+Commit: `cafb2e3d7d5fa68be88710b6f172c23780622f7b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audacity
