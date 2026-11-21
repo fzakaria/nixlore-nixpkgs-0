@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flightradarapi: 1.6.3 -> 1.7.1
-Date: Sat, 21 Nov 2026 21:19:39 +0000
-Message-ID: <590965.merged.1795295979@nixpkgs.nixlore.dev>
-In-Reply-To: <590965@nixpkgs.nixlore.dev>
-References: <590965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tree-sitter-grammars: deduplicate shared grammar sources
+Date: Sat, 21 Nov 2026 22:33:17 +0000
+Message-ID: <590959.rc4655334034@nixpkgs.nixlore.dev>
+In-Reply-To: <590959.rc4648876793@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev> <590959.rc4648876793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959#discussion_r4655334034
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9396f7ba4c049675ddcc400c2f6f1fdc987428b.
+> diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+> @@ -1123,11 +1102,7 @@
+> [...]
+> -  gotmpl = {
+> -    version = "0-unstable-2026-03-21";
+> -    url = "github:ngalaiko/tree-sitter-go-template";
+> -    rev = "aa71f63de226c5592dfbfc1f29949522d7c95fac";
+> -    hash = "sha256-QSzUyRDGdBH9TaG3YCHnJp12WcR8kdbsZFIk8I+JW1Y=";
+> +  gotmpl = self.go-template // {
+>      meta = {
+>        license = lib.licenses.mit;
+
+Great! Looks good to me. :)
