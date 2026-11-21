@@ -1,57 +1,69 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/podman: add rootless docker cli subtest
-Date: Sat, 21 Nov 2026 15:36:02 +0000
-Message-ID: <591360.patch.ca5e8fdd8de8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/virtualisation/podman: fix account-utils edge-case
+Date: Sat, 21 Nov 2026 15:36:03 +0000
+Message-ID: <591360.patch.d0d7d43384e4@nixpkgs.nixlore.dev>
 In-Reply-To: <591360@nixpkgs.nixlore.dev>
 References: <591360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591360/commits/ca5e8fdd8de8678030a28ccbbc2be5f7393d7b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591360/commits/d0d7d43384e4d701b50bd0e2a4e8b591c6f8f5e0
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/podman/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+When a Podman API client (e.g. Docker Client) spawns a rootless container via the system service,
+it fails to find newuidmap/newgidmap because on an account-utils enabled system these are not in /run/wrappers.
 
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 30dd2c7a6564..38fe3ab7dd8d 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -61,6 +61,7 @@ in
-         users.users.alice = {
-           isNormalUser = true;
-           extraGroups = [ "podman" ];
-+          uid = 1000;
-         };
- 
-         users.users.mallory = {
-@@ -194,6 +195,26 @@ in
-         docker.succeed("docker stop sleeping")
-         docker.succeed("docker rm sleeping")
- 
-+    with subtest("Run rootless container via docker cli"):
-+        docker.succeed("loginctl enable-linger alice")
-+        docker.wait_for_unit("user@1000.service")
-+        docker.wait_for_unit("podman.socket", "alice")
-+
-+        def rootless_cmd(cmd: str) -> str:
-+            return docker.succeed(su_cmd(
-+                f"export DOCKER_HOST=unix:///run/user/1000/podman/podman.sock; {cmd}"
-+            ))
-+
-+        rootless_cmd("docker version")
-+        rootless_cmd("tar cv --files-from /dev/null | docker import - scratchimg")
-+        rootless_cmd(
-+          "docker run -d --name=sleeping -v /nix/store:/nix/store scratchimg ${lib.getExe pkgs.catatonit} -P"
-+        )
-+        rootless_cmd("docker ps | grep sleeping")
-+        rootless_cmd("podman ps | grep sleeping")
-+        rootless_cmd("docker stop sleeping")
-+        rootless_cmd("docker rm sleeping")
-+
-     with subtest("A podman non-member can not use the docker cli"):
-         docker.fail(su_cmd("docker version", user="mallory"))
- 
+This doesn't happen when podman is ran from a regular user shell because newuidmap and newgidmap are in PATH there.
+---
+ nixos/modules/virtualisation/podman/default.nix | 7 ++++++-
+ nixos/tests/all-tests.nix                       | 4 ++++
+ pkgs/by-name/po/podman/package.nix              | 1 +
+ 3 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+index fd6472d8ceb8..3fca7098e901 100644
+--- a/nixos/modules/virtualisation/podman/default.nix
++++ b/nixos/modules/virtualisation/podman/default.nix
+@@ -178,7 +178,12 @@ in
+             extraPackages =
+               cfg.extraPackages
+               ++ [
+-                "/run/wrappers" # setuid shadow
++                (
++                  if config.security.account-utils.enable then
++                    config.security.account-utils.package # non-suid newuidmap/newgidmap
++                  else
++                    "/run/wrappers" # setuid shadow
++                )
+                 config.systemd.package # To allow systemd-based container healthchecks
+               ]
+               ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4a264f802be2..7618abf947ed 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1513,6 +1513,10 @@ in
+   podman = runTest ./podman/default.nix;
+   podman-dns = runTest ./podman/dns.nix;
+   podman-tls-ghostunnel = runTest ./podman/tls-ghostunnel.nix;
++  podman-with-account-utils = runTest {
++    imports = [ ./podman/default.nix ];
++    defaults.security.account-utils.enable = true;
++  };
+   polaris = runTest ./polaris.nix;
+   pomerium = handleTestOn [ "x86_64-linux" ] ./pomerium.nix { };
+   portmaster = runTest ./portmaster.nix;
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index a39f9af71a87..85a71514f64a 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -151,6 +151,7 @@ buildGoModule (finalAttrs: {
+       # related modules
+       inherit (nixosTests)
+         podman
++        podman-with-account-utils
+         podman-dns
+         podman-tls-ghostunnel
+         ;
