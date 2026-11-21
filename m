@@ -1,51 +1,38 @@
-From: "smaeul" <smaeul@users.noreply.github.com>
+From: "Samuel Holland" <samuel@sholland.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arm-trusted-firmware: update and add armTrustedFirmwareRK3576
-Date: Sat, 21 Nov 2026 22:20:38 +0000
-Message-ID: <591503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arm-trusted-firmware: 2.14.0 -> 2.15.0
+Date: Sat, 21 Nov 2026 22:20:39 +0000
+Message-ID: <591503.patch.c43658ad549a@nixpkgs.nixlore.dev>
+In-Reply-To: <591503@nixpkgs.nixlore.dev>
+References: <591503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591503/commits/c43658ad549ae797f77e0b970aa42c05e238179b
 X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rockchip RK3576 now has good support in upstream TF-A and U-Boot, so `buildUBoot` works if the appropriate TF-A package is available. Since the RK3576 platform was introduced in TF-A version 2.15, a version bump is needed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591503
-base-commit: 44170d34e139e7d53c54d9f89b3767f4d8959925
+ pkgs/misc/arm-trusted-firmware/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index 29b946e54a1c..3fbd98e1903e 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -40,13 +40,13 @@ let
+       rec {
+ 
+         pname = "arm-trusted-firmware${lib.optionalString (platform != null) "-${platform}"}";
+-        version = "2.14.0";
++        version = "2.15.0";
+ 
+         src = fetchFromGitHub {
+           owner = "ARM-software";
+           repo = "arm-trusted-firmware";
+           tag = "v${version}";
+-          hash = "sha256-7imeQocGMSyGXTEhNs4s0bcDxZpbLSSkOyI7c5UxqVs=";
++          hash = "sha256-pFisArv6snepJ1qWmjckbr0O2Jg4WMhUkN3exgdyb+c=";
+         };
+ 
+         patches = lib.optionals deleteHDCPBlobBeforeBuild [
