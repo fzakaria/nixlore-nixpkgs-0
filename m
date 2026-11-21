@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revdiff: init at 1.15.0
-Date: Sat, 21 Nov 2026 00:51:14 +0000
-Message-ID: <587682.merged.1795222274@nixpkgs.nixlore.dev>
-In-Reply-To: <587682@nixpkgs.nixlore.dev>
-References: <587682@nixpkgs.nixlore.dev>
+Subject: Re: tree-sitter-grammars.tree-sitter-markdown{,-inline}: update scripts update wrong hashes
+Date: Sat, 21 Nov 2026 23:13:58 +0000
+Message-ID: <587680.c7070734893@nixpkgs.nixlore.dev>
+In-Reply-To: <587680@nixpkgs.nixlore.dev>
+References: <587680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587682
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587680#issuecomment-7070734893
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 048a125610313263d808ddd2c96fbced90e70cb0.
+I think the core issue here is resolved by #590959, does that look right?
