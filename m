@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.django-allauth: 65.21.1 -> 65.22.1
-Date: Sat, 21 Nov 2026 22:08:57 +0000
-Message-ID: <591501.patch.9da24c239607@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.treescope: pin to flit-core 3.x
+Date: Sat, 21 Nov 2026 22:08:58 +0000
+Message-ID: <591501.patch.a60a2c6cc311@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/9da24c239607838ccb43dc504215fa5e82c8bc03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/a60a2c6cc31140cd08cb72ff0d034fdd350dc7e4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/allauth/django-allauth/src/tag/65.22.1/ChangeLog.rst
 ---
- pkgs/development/python-modules/django-allauth/default.nix | 4 ++--
+ pkgs/development/python-modules/treescope/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 0b0e158c20cd..628b70f74d66 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -41,14 +41,14 @@
+diff --git a/pkgs/development/python-modules/treescope/default.nix b/pkgs/development/python-modules/treescope/default.nix
+index 72868cb1408f..a3756cd44d3b 100644
+--- a/pkgs/development/python-modules/treescope/default.nix
++++ b/pkgs/development/python-modules/treescope/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
  
- buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "65.21.1";
-+  version = "65.22.1";
-   pyproject = true;
+   # build-system
+-  flit-core,
++  flit-core_3,
  
-   src = fetchFromCodeberg {
-     owner = "allauth";
-     repo = "django-allauth";
-     tag = version;
--    hash = "sha256-SvlCyOTEAP64R3j56+kVIMTbcZR04xzeS+lvCMPuLRw=";
-+    hash = "sha256-nr7eryORqf5/ILW9blmI3BcGgpUuGiG4yPlS5TI3mY8=";
+   # dependencies
+   numpy,
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-tFv/hb+xgur/ntrJxDY2cZy8mwy9p9vhAwTlkUAQFu4=";
    };
  
-   nativeBuildInputs = [ gettext ];
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   dependencies = [ numpy ];
+ 
