@@ -1,47 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 3.99.0 -> 3.100.0
-Date: Sat, 21 Nov 2026 07:16:48 +0000
-Message-ID: <591192.patch.eebe812b0603@nixpkgs.nixlore.dev>
-In-Reply-To: <591192@nixpkgs.nixlore.dev>
-References: <591192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bigquery-emulator: fix build with Go 1.27
+Date: Sat, 21 Nov 2026 07:22:49 +0000
+Message-ID: <591193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591192/commits/eebe812b0603048a90356bcd3996aefc1e61e8b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591193
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 5095e8cb7594..9b590da669eb 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.99.0";
-+  version = "3.100.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-dwCFldH4UeDD9/msi+BdfF35Oz6bHdGZtcefGCp2PXo=";
-+    hash = "sha256-QmjganNelRxqu1R1E47NdLDXh59EkAsjk6Ip5blla4k=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     '';
-   };
- 
--  npmDepsHash = "sha256-9cZ5e+bk+CZ1CGgjf01aw45O/HMfefdoiNO+OLNgLgU=";
-+  npmDepsHash = "sha256-uSWdPSNE3/vnJZD8Yav5rOP1kzCo6gfbOHT5onS0SWU=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
+Fix build https://hydra.nixos.org/build/352570096
+
+This would fix the issue: https://github.com/goccy/bigquery-emulator/pull/497
+For now we can temporarily revert the http change that Go 1.27 enables: https://github.com/golang/net/commit/49810da71b9026da9e0d028a6ad8c7730c52d9c4
+
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591193
+base-commit: fed995f53d16f05a15d3df6ec7bf3b61590ee5eb
