@@ -1,15 +1,24 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ettercap: 0.8.5.1 -> 0.8.5.2
-Date: Sat, 21 Nov 2026 17:15:04 +0000
-Message-ID: <591354.merged.1795281304@nixpkgs.nixlore.dev>
-In-Reply-To: <591354@nixpkgs.nixlore.dev>
-References: <591354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] gargoyle: fix darwin build, adopt
+Date: Sat, 21 Nov 2026 17:19:18 +0000
+Message-ID: <591382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591354
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591382
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cd438274d2395d06373ce7afa65c425e0c560a00.
+Bot-based backport to `release-26.05`, triggered by a label in #591313.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591382
+base-commit: cd438274d2395d06373ce7afa65c425e0c560a00
