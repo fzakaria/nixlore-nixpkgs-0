@@ -1,12 +1,12 @@
 From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: import ptpython only in interactive mode
-Date: Sat, 21 Nov 2026 18:16:41 +0000
-Message-ID: <591012.r6007231228@nixpkgs.nixlore.dev>
-In-Reply-To: <591012@nixpkgs.nixlore.dev>
-References: <591012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: wake on the notify thread when a container is ready
+Date: Sat, 21 Nov 2026 18:16:44 +0000
+Message-ID: <591013.r6007231503@nixpkgs.nixlore.dev>
+In-Reply-To: <591013@nixpkgs.nixlore.dev>
+References: <591013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591012#pullrequestreview-6007231228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591013#pullrequestreview-6007231503
 X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
