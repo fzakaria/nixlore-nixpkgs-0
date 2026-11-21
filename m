@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wireshark: 4.6.9 -> 4.6.10
-Date: Sat, 21 Nov 2026 18:17:11 +0000
-Message-ID: <591396.r6007233465@nixpkgs.nixlore.dev>
-In-Reply-To: <591396@nixpkgs.nixlore.dev>
-References: <591396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.27.4 -> 1.27.5
+Date: Sat, 21 Nov 2026 18:18:20 +0000
+Message-ID: <591365.merged.1795285100@nixpkgs.nixlore.dev>
+In-Reply-To: <591365@nixpkgs.nixlore.dev>
+References: <591365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591396#pullrequestreview-6007233465
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591365
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 03fc570787b62feb71a5f5fd44bd48585b3c77f0.
