@@ -1,76 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.python-utils: 3.9.1 -> 4.2.0
-Date: Sat, 21 Nov 2026 22:08:24 +0000
-Message-ID: <591501.patch.c12eeb6beb9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.progressbar2: 4.6.0 -> 4.7.0
+Date: Sat, 21 Nov 2026 22:08:25 +0000
+Message-ID: <591501.patch.5ce30f4eac46@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/c12eeb6beb9db36b6e63312868470db4765e833c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/5ce30f4eac46eebb3da1010385161a54aa21cbef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wolph/python-utils/releases/tag/v4.2.0
-
-Pinned pytest at 9.1 due to
-
-> pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+https://github.com/wolph/python-progressbar/releases/tag/v4.7.0
 ---
- .../python-modules/python-utils/default.nix   | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../python-modules/progressbar2/default.nix   | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index c8597bd45145..18046a94ff17 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -2,32 +2,27 @@
-   lib,
+diff --git a/pkgs/development/python-modules/progressbar2/default.nix b/pkgs/development/python-modules/progressbar2/default.nix
+index 26ecb766a153..19614fb6a323 100644
+--- a/pkgs/development/python-modules/progressbar2/default.nix
++++ b/pkgs/development/python-modules/progressbar2/default.nix
+@@ -3,6 +3,8 @@
    buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
-+  uv-build,
-   loguru,
-   pytest-asyncio,
--  pytestCheckHook,
-+  pytest-cov-stub,
-+  pytest9_1CheckHook,
-   typing-extensions,
- }:
+   dill,
+   fetchPypi,
++  freezegun,
++  markupsafe,
+   pytest-freezegun,
+   pytestCheckHook,
+   python-utils,
+@@ -12,16 +14,20 @@
  
  buildPythonPackage rec {
-   pname = "python-utils";
--  version = "3.9.1";
-+  version = "4.2.0";
+   pname = "progressbar2";
+-  version = "4.6.0";
++  version = "4.7.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "WoLpH";
-     repo = "python-utils";
-     tag = "v${version}";
--    hash = "sha256-lzLzYI5jShfIwQqvfA8UtPjGawXE80ww7jb/gPzpeDo=";
-+    hash = "sha256-09srwxTzDJ12MB8qCyt9SXa9zB+nWRx+x9wWjEUIngE=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-/kjIlVqEQor3e/8mQrpHBB4bj3yGelt8yU+LwlWo8M8=";
++    hash = "sha256-9BIkObANykFCT3h+pRSEeGhdJldCB4wcfD7eMfBr0AE=";
    };
  
--  postPatch = ''
--    sed -i pytest.ini \
--      -e '/--cov/d' \
--      -e '/--mypy/d'
--  '';
--
--  build-system = [ setuptools ];
-+  build-system = [ uv-build ];
+   postPatch = ''
+     sed -i "/-cov/d" pytest.ini
++
++    # replace unwrapped interpreter call with wrapped entrypoint
++    substituteInPlace tests/test_progressbar_command.py \
++      --replace-fail "sys.executable, '-m', 'progressbar'" "'progressbar'"
+   '';
  
-   dependencies = [ typing-extensions ];
+   build-system = [
+@@ -29,16 +35,27 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
  
-@@ -37,7 +32,8 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [ python-utils ];
++  dependencies = [ python-utils ];
  
    nativeCheckInputs = [
-     pytest-asyncio
--    pytestCheckHook
-+    pytest-cov-stub
-+    pytest9_1CheckHook
-   ]
-   ++ optional-dependencies.loguru;
+     dill
++    markupsafe
++    freezegun
+     pytest-freezegun
+     pytestCheckHook
+   ];
  
+   pythonImportsCheck = [ "progressbar" ];
+ 
++  preCheck = ''
++    export PATH=$PATH:$out/bin
++  '';
++
++  disabledTests = [
++    # overhead isn't always low on build infra
++    "test_iterator_overhead_is_low"
++  ];
++
+   disabledTestPaths = [
+     # Doesn't work in the sandbox
+     "tests/test_readme_demos.py"
