@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calf: 0.90.6 -> 0.90.9
-Date: Sat, 21 Nov 2026 04:28:50 +0000
-Message-ID: <591147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calf: 0.90.6 -> 0.90.9
+Date: Sat, 21 Nov 2026 04:28:51 +0000
+Message-ID: <591147.patch.ff7d49c58a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <591147@nixpkgs.nixlore.dev>
+References: <591147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591147/commits/ff7d49c58a7a2ca72cee8c668603a3a17289e5d2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,42 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/calf-studio-gear/calf/compare/0.90.6...0.90.9
 
 Changelog: https://github.com/calf-studio-gear/calf/blob/0.90.9/ChangeLog
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591147
-base-commit: fd91c84c91008d1c2de2f268ddd1260d3bd1842f
+ pkgs/by-name/ca/calf/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/calf/package.nix b/pkgs/by-name/ca/calf/package.nix
+index 63f5a6de9b7e..d9d1134bf2db 100644
+--- a/pkgs/by-name/ca/calf/package.nix
++++ b/pkgs/by-name/ca/calf/package.nix
+@@ -13,15 +13,20 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "calf";
+-  version = "0.90.6";
++  version = "0.90.9";
+ 
+   src = fetchFromGitHub {
+     owner = "calf-studio-gear";
+     repo = "calf";
+     tag = finalAttrs.version;
+-    hash = "sha256-rcMuQFig6BrnyGFyvYaAHmOvabEHGl+1lMNfffLHn1w=";
++    hash = "sha256-ypSoKUeJC8EUc0a5xIYQ/7/mSQKjWLqM4h/UrDRzujs=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt src/CMakeLists.txt \
++      --replace-fail '"''${CMAKE_INSTALL_PREFIX}/''${CMAKE_INSTALL_LIBDIR}' '"''${CMAKE_INSTALL_FULL_LIBDIR}'
++  '';
++
+   outputs = [
+     "out"
+     "doc"
+@@ -47,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://calf-studio-gear.org";
++    changelog = "https://github.com/calf-studio-gear/calf/blob/${finalAttrs.src.tag}/ChangeLog";
+     description = "Set of high quality open source audio plugins for musicians";
+     license = lib.licenses.lgpl2;
+     maintainers = [ ];
