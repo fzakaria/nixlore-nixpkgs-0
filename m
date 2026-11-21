@@ -1,33 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cisco-packet-tracer_9: make version fields overridable
-Date: Sat, 21 Nov 2026 14:40:16 +0000
-Message-ID: <591343.patch.d656ae02af2b@nixpkgs.nixlore.dev>
-In-Reply-To: <591343@nixpkgs.nixlore.dev>
-References: <591343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] wayland{,-scanner,-protocols}: enable strictDeps, enable structuredAttrs, modernize
+Date: Sat, 21 Nov 2026 14:41:03 +0000
+Message-ID: <591344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591343/commits/d656ae02af2bdc743567b701db821c8e8d060c30
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591344
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cisco-packet-tracer_9/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No change in CA hashes of the outputs (cherry-picked per package onto master, with separateDebugInfo disabled because it breaks CA).
 
-diff --git a/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix b/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
-index d390fbe41ac3..ffd0690e87c3 100644
---- a/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
-+++ b/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
-@@ -58,8 +58,8 @@ appimageTools.wrapType2 (finalAttrs: {
-   extraInstallCommands = ''
-     mv $out/bin/cisco-packet-tracer $out/bin/packettracer9
- 
--    install -Dm444 ${finalAttrs.contents}/CiscoPacketTracer-9.0.1.desktop $out/share/applications/cisco-packet-tracer-9.desktop
--    install -Dm444 ${finalAttrs.contents}/CiscoPacketTracerPtsa-9.0.1.desktop $out/share/applications/cisco-packet-tracer-ptsa-9.desktop
-+    install -Dm444 ${finalAttrs.contents}/CiscoPacketTracer-${finalAttrs.version}.desktop $out/share/applications/cisco-packet-tracer-9.desktop
-+    install -Dm444 ${finalAttrs.contents}/CiscoPacketTracerPtsa-${finalAttrs.version}.desktop $out/share/applications/cisco-packet-tracer-ptsa-9.desktop
-     substituteInPlace $out/share/applications/* \
-       --replace-fail "Exec=@EXEC_PATH@" "Exec=packettracer9" \
-       --replace-fail "Icon=app" "Icon=cisco-packet-tracer-9"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591344
+base-commit: ade2f65880bac2e77855713f1f703e3c3ae2dd79
