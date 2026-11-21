@@ -1,17 +1,15 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icloudpd: 1.32.3 -> 1.34.0
-Date: Sat, 21 Nov 2026 09:56:26 +0000
-Message-ID: <591045.r6004493488@nixpkgs.nixlore.dev>
-In-Reply-To: <591045@nixpkgs.nixlore.dev>
-References: <591045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php86Extensions.datadog_trace: unmark broken
+Date: Sat, 21 Nov 2026 10:25:43 +0000
+Message-ID: <591032.merged.1795256743@nixpkgs.nixlore.dev>
+In-Reply-To: <591032@nixpkgs.nixlore.dev>
+References: <591032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591045#pullrequestreview-6004493488
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591032
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anpin <anpin@users.noreply.github.com>
+Merged into master as 1e1cea7214a1985ff10cc3b1ca655df648839e60.
