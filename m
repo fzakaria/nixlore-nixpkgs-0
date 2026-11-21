@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyglet: 2.1.16 -> 3.0.dev13
-Date: Mon, 09 Nov 2026 05:40:51 +0000
-Message-ID: <470144.c6733159969@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 07:40:20 +0000
+Message-ID: <470144.c7059408535@nixpkgs.nixlore.dev>
 In-Reply-To: <470144@nixpkgs.nixlore.dev>
 References: <470144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470144#issuecomment-6733159969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470144#issuecomment-7059408535
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.pyglet is: Cross-platform windowing and mul
 
 meta.homepage for python3Packages.pyglet is: http://www.pyglet.org/
 
-meta.changelog for python3Packages.pyglet is: https://github.com/pyglet/pyglet/blob/v3.0.dev12/RELEASE_NOTES
+meta.changelog for python3Packages.pyglet is: https://github.com/pyglet/pyglet/blob/v3.0.dev13/RELEASE_NOTES
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,14 +33,14 @@ meta.changelog for python3Packages.pyglet is: https://github.com/pyglet/pyglet/b
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.0.dev12 with grep in /nix/store/l00c9d7433lws2v4ls14fvli8ik6f1h9-python3.14-pyglet-3.0.dev12
-- found 3.0.dev12 in filename of file in /nix/store/l00c9d7433lws2v4ls14fvli8ik6f1h9-python3.14-pyglet-3.0.dev12
+- found 3.0.dev13 with grep in /nix/store/cdsxj7vsg1vw2vdrgg19304s5waizhpn-python3.14-pyglet-3.0.dev13
+- found 3.0.dev13 in filename of file in /nix/store/cdsxj7vsg1vw2vdrgg19304s5waizhpn-python3.14-pyglet-3.0.dev13
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-52 total rebuild path(s)
+53 total rebuild path(s)
 
 37 package rebuild(s)
 
@@ -88,7 +88,7 @@ wlr-layout-ui
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/l00c9d7433lws2v4ls14fvli8ik6f1h9-python3.14-pyglet-3.0.dev12 \
+nix-store -r /nix/store/cdsxj7vsg1vw2vdrgg19304s5waizhpn-python3.14-pyglet-3.0.dev13 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nixos.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nixos.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -100,16 +100,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.pyglet https://github.com/r-ryantm/nixpkgs/archive/74a518a408cdefecef22893bf572102b98e9d576.tar.gz
+nix-build -A python3Packages.pyglet https://github.com/r-ryantm/nixpkgs/archive/98ee8aa7f73e7192195cf1062b5802e2e41921e3.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/74a518a408cdefecef22893bf572102b98e9d576#python3Packages.pyglet
+nix build github:r-ryantm/nixpkgs/98ee8aa7f73e7192195cf1062b5802e2e41921e3#python3Packages.pyglet
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/l00c9d7433lws2v4ls14fvli8ik6f1h9-python3.14-pyglet-3.0.dev12
-ls -la /nix/store/l00c9d7433lws2v4ls14fvli8ik6f1h9-python3.14-pyglet-3.0.dev12/bin
+ls -la /nix/store/cdsxj7vsg1vw2vdrgg19304s5waizhpn-python3.14-pyglet-3.0.dev13
+ls -la /nix/store/cdsxj7vsg1vw2vdrgg19304s5waizhpn-python3.14-pyglet-3.0.dev13/bin
 ```
 ---
 
@@ -127,34 +127,34 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `74a518a408cdefecef22893bf572102b98e9d576`
+Commit: `98ee8aa7f73e7192195cf1062b5802e2e41921e3`
 
 ---
 ### `x86_64-linux`
 
   :x: 3 packages failed to build:
 
-- python313Packages.pyrender
 - python313Packages.gdsfactory
+- python313Packages.pyrender
 - python314Packages.pyrender
 
   :white_check_mark: 18 packages built:
 
 - displaycal
-- git-sim
-- printrun
 - manim-slides
+- printrun
 - manim
+- git-sim
 - python313Packages.manim
-- python313Packages.moderngl-window
 - python313Packages.pyglet
+- python313Packages.moderngl-window
 - python313Packages.pytmx
-- python314Packages.manim
 - python313Packages.manimgl
+- python314Packages.manim
 - python314Packages.moderngl-window
 - python314Packages.pyglet
-- python314Packages.manimgl
 - python314Packages.pytmx
+- python314Packages.manimgl
 - wlr-layout-ui
 - python313Packages.vmas
 - python314Packages.vmas
