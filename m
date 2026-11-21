@@ -1,39 +1,46 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgbm: 26.1.3 -> 26.3.1
-Date: Sat, 21 Nov 2026 10:51:17 +0000
-Message-ID: <591240.patch.22252514ac3d@nixpkgs.nixlore.dev>
-In-Reply-To: <591240@nixpkgs.nixlore.dev>
-References: <591240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoolap: fix build
+Date: Sat, 21 Nov 2026 10:51:19 +0000
+Message-ID: <591232.c7061510727@nixpkgs.nixlore.dev>
+In-Reply-To: <591232@nixpkgs.nixlore.dev>
+References: <591232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591240/commits/22252514ac3dc97998566e49513a87f75bbdd8b4
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591232#issuecomment-7061510727
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/gbm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/mesa/gbm.nix b/pkgs/development/libraries/mesa/gbm.nix
-index 99a181380226..46b60c6ef475 100644
---- a/pkgs/development/libraries/mesa/gbm.nix
-+++ b/pkgs/development/libraries/mesa/gbm.nix
-@@ -20,14 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # We don't use the versions from common.nix, because libgbm is a world rebuild,
-   # so the updates need to happen separately on staging.
--  version = "26.1.3";
-+  version = "26.3.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "mesa";
-     tag = "mesa-${finalAttrs.version}";
--    hash = "sha256-W2Ud9wmiIuDYMnFj8sK2SGAI1WayMCtdj7/7od/1Ql4=";
-+    hash = "sha256-wOftyyAhQT/gtCZrmVPnqkSPvUKJlSExTe0++5MZj44=";
-   };
- 
-   mesonAutoFeatures = "disabled";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 591232`
+Commit: [`67683ca8f2984f241dcac84e8addea3fe7858407`](https://github.com/NixOS/nixpkgs/commit/67683ca8f2984f241dcac84e8addea3fe7858407) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67683ca8f2984f241dcac84e8addea3fe7858407..pull/591232/head))
+Merge: [`35f787dadfd18896e2ba5974df644337f4fbc1be`](https://github.com/NixOS/nixpkgs/commit/35f787dadfd18896e2ba5974df644337f4fbc1be)
+
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/44894802665/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- stoolap
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- stoolap
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- stoolap
