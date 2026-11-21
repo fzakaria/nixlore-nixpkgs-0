@@ -1,53 +1,38 @@
-From: "ZariTen" <ZariTen@users.noreply.github.com>
+From: "ZariTen" <zariten0@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wonderbrushed: 0.45-beta.1 -> 0.45
-Date: Sat, 21 Nov 2026 22:43:06 +0000
-Message-ID: <591508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wonderbrushed: 0.45-beta.1 -> 0.45
+Date: Sat, 21 Nov 2026 22:43:07 +0000
+Message-ID: <591508.patch.afff5e0b8641@nixpkgs.nixlore.dev>
+In-Reply-To: <591508@nixpkgs.nixlore.dev>
+References: <591508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591508/commits/afff5e0b86410b5545ece7052e84391aca799495
 X-GitHub-Login: ZariTen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates wonderbrushed to 0.45
-
-https://github.com/Bhavneeth-Games/Wonderbrushed/releases/tag/v0.45
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591508
-base-commit: c0623a8e98b1a1d7d6feff63dc04033da2f46ce2
+ pkgs/by-name/wo/wonderbrushed/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wo/wonderbrushed/package.nix b/pkgs/by-name/wo/wonderbrushed/package.nix
+index b9bdc82170b4..e848b182bc70 100644
+--- a/pkgs/by-name/wo/wonderbrushed/package.nix
++++ b/pkgs/by-name/wo/wonderbrushed/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "wonderbrushed";
+-  version = "0.45-beta.1";
++  version = "0.45";
+ 
+   src = fetchFromGitHub {
+     owner = "Bhavneeth-Games";
+     repo = "Wonderbrushed";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-jyXeGFvNxov7NAY9jQp+gnhxBGFUI2dHX0tizlSTCAU=";
++    hash = "sha256-E5Wkm2O17PzRxt9oQcNuUpeRINpkCFowmHhT1svWNjo=";
+   };
+ 
+   strictDeps = true;
