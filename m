@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deviantintegral" <deviantintegral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chglog: 0.7.4 -> 0.7.6
-Date: Sat, 21 Nov 2026 02:01:55 +0000
-Message-ID: <591124.patch.2fea1f0ded71@nixpkgs.nixlore.dev>
-In-Reply-To: <591124@nixpkgs.nixlore.dev>
-References: <591124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: add patches for CVE-2026-119586
+Date: Sat, 21 Nov 2026 02:10:51 +0000
+Message-ID: <591125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591124/commits/2fea1f0ded719cd90a4400ab3e5df1fa30640fe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591125
+X-GitHub-Login: deviantintegral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chglog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backports fixes from sqlite for CVE-2026-119586 which have been committed but not released yet.
 
-diff --git a/pkgs/by-name/ch/chglog/package.nix b/pkgs/by-name/ch/chglog/package.nix
-index 13cdf3ab3485..8178b079c33d 100644
---- a/pkgs/by-name/ch/chglog/package.nix
-+++ b/pkgs/by-name/ch/chglog/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "chglog";
--  version = "0.7.4";
-+  version = "0.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = "chglog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gDTZFUaaAnv/eJ9ZoygUNvfJE8PJc5vcGhd+Qown0SY=";
-+    hash = "sha256-LTw4juhuinz69kkBCftrzQU63gREhlAmAqs3KAotIKQ=";
-   };
- 
--  vendorHash = "sha256-1IZJ/Mq1Oskm7UU0IYfGtOHBFwIzpTLn68OSD0K8hyM=";
-+  vendorHash = "sha256-XP3zEtHcXtVDVNXX2WR7n+eXDBLoa5KAPf+RtToaWo8=";
- 
-   ldflags = [
-     "-s"
+- https://sqlite.org/src/info/d684ccc9ec4e41d8
+- https://sqlite.org/src/info/f2be7c2a98f2dc65
+- https://sqlite.org/src/info/d486e997908bbd1b
+- https://sqlite.org/src/info/8981033053d69c0a
+
+The files are included in the PR as there doesn't seem to be an automation friendly method / CDN for downloading patches at build time.
+
+For reference, openSUSE has started this as well: https://build.opensuse.org/request/show/1398213
+
+I will mark this as draft until I've completed the checklist below and to give CI a chance to give me any feedback.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591125
+base-commit: 53b9fb5dc784f084b89ea8ac6c4221fdba010099
