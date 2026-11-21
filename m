@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-unstable: 2.27.4 -> 2.27.5
-Date: Sat, 21 Nov 2026 03:01:19 +0000
-Message-ID: <591123.c7056317257@nixpkgs.nixlore.dev>
-In-Reply-To: <591123@nixpkgs.nixlore.dev>
-References: <591123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: 4.2.9 -> 4.2.10
+Date: Sat, 21 Nov 2026 03:01:20 +0000
+Message-ID: <591122.c7056317434@nixpkgs.nixlore.dev>
+In-Reply-To: <591122@nixpkgs.nixlore.dev>
+References: <591122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591123#issuecomment-7056317257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591122#issuecomment-7056317434
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant wants to merge this PR.
+@Moraxyc wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eclairevoyant is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: eclairevoyant is a maintainer of all touched packages on the master branch.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
