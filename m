@@ -1,39 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytorch-pfn-extras: 0.9.0 -> 0.9.0.post1
-Date: Sat, 21 Nov 2026 20:37:31 +0000
-Message-ID: <591457.patch.c14b61e447aa@nixpkgs.nixlore.dev>
-In-Reply-To: <591457@nixpkgs.nixlore.dev>
-References: <591457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] basedpyright: 1.39.8 -> 1.40.2
+Date: Sat, 21 Nov 2026 20:40:50 +0000
+Message-ID: <591458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591457/commits/c14b61e447aa65b80c30334b8d543ea8d4afe1a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591458
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pytorch-pfn-extras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-index 84dd0b13b373..d99122a77387 100644
---- a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-+++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytorch-pfn-extras";
--  version = "0.9.0";
-+  version = "0.9.0.post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pfnet";
-     repo = "pytorch-pfn-extras";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4XS2Poa8lUQM0p3vks77e/HSlhaxbZOsORUyk4Iqvyw=";
-+    hash = "sha256-zPhkZfSMqAl+xEzUta2KK0r+5qAHnvBxHEVFJG3AAKY=";
-   };
- 
-   build-system = [ setuptools ];
+Update basedpyright from 1.39.8 to 1.40.2.
+
+Upstream switched from npm to pnpm and dropped package-lock.json, so the
+`buildNpmPackage` derivation fails at the `npmDeps` step with
+"No lock file!". This PR ports the package to pnpm:
+
+- `stdenv.mkDerivation` with `fetchPnpmDeps` (`fetcherVersion = 5`) and
+  `pnpmConfigHook`
+- `pnpm_11`, matching the `packageManager` field upstream
+- `pnpmWorkspaces = [ "basedpyright" "pyright-internal" ]`, because
+  `packages/pyright` bundles `../pyright-internal`
+- manual `buildPhase`/`installPhase`; the docstubs generation is unchanged
+- the `fsevents` handling from the old `postInstall` is dropped, because
+  the pnpm install layout doesn't leave a pruned node_modules to clean up
+
+Changelog: https://github.com/detachhead/basedpyright/releases/tag/v1.40.2
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591458
+base-commit: 85a433c8ec9c72de4205110086a121de3b0071c5
