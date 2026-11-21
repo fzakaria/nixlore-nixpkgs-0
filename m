@@ -1,26 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TuxCoder" <TuxCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prosody: change mod_muc default to upstream
-Date: Sat, 21 Nov 2026 21:54:22 +0000
-Message-ID: <591294.r6008444256@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 22:00:14 +0000
+Message-ID: <591294.c7069869780@nixpkgs.nixlore.dev>
 In-Reply-To: <591294@nixpkgs.nixlore.dev>
 References: <591294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591294#pullrequestreview-6008444256
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591294#issuecomment-7069869780
+X-GitHub-Login: TuxCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+@SuperSandro2000 thanks for the review
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+I'm not so familiar with the nixos release notes.
+I added it into 26.11 as I think it should land there first.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+not sure how backporting will work.
