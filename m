@@ -1,41 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python315Packages.commoncode: disable failing test
-Date: Sat, 21 Nov 2026 22:09:00 +0000
-Message-ID: <591501.patch.f771b69290c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] home-assistant: disable failing tests after httpx update
+Date: Sat, 21 Nov 2026 22:09:01 +0000
+Message-ID: <591501.patch.042830a29c24@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/f771b69290c3ba1f41483168404c0f0c9dacdce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/042830a29c24fef7046b15a1db67f1cf79051d87
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/commoncode/default.nix | 5 +++++
+ pkgs/servers/home-assistant/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
-index f1ed3a8774b5..7683dddc55ef 100644
---- a/pkgs/development/python-modules/commoncode/default.nix
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -8,6 +8,7 @@
-   fetchFromGitHub,
-   pytest-xdist,
-   pytestCheckHook,
-+  pythonAtLeast,
-   requests,
-   saneyaml,
-   setuptools-scm,
-@@ -55,6 +56,10 @@ buildPythonPackage (finalAttrs: {
-     "test_walk_can_walk_non_utf8_path_from_unicode_path"
-     "test_resource_iter_can_walk_non_utf8_path_from_unicode_path_with_dirs"
-   ]
-+  ++ lib.optionals (pythonAtLeast "3.15") [
-+    # tarfile.SpecialFileError: '6-FIFOTYPE' is a special file
-+    "test_get_type"
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # expected result is tailored towards the quirks of upstream's
-     # CI environment on darwin
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index ea5bb6f9c9fa..45121a04cf8b 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -398,6 +398,11 @@ python3Packages.buildPythonApplication rec {
+     "tests/test_main.py::test_validate_environment"
+     # flaky
+     "tests/test_bootstrap.py::test_setup_hass_takes_longer_than_log_slow_startup"
++    # tests broke in the httpx 2.13.1 -> 2.16.2 update
++    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
++    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
++    "tests/util/test_httpx2_ssl.py::test_create_ssl_context_without_trust_env"
++    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_does_not_read_ca_bundle"
+   ];
+ 
+   preCheck = ''
