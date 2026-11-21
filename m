@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.particle: 1.1.0 -> 1.1.1
-Date: Sat, 21 Nov 2026 17:30:19 +0000
-Message-ID: <590701.merged.1795282219@nixpkgs.nixlore.dev>
-In-Reply-To: <590701@nixpkgs.nixlore.dev>
-References: <590701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivliostyle: 11.2.0 -> 11.5.0
+Date: Sat, 21 Nov 2026 19:53:39 +0000
+Message-ID: <590742.c7068354693@nixpkgs.nixlore.dev>
+In-Reply-To: <590742@nixpkgs.nixlore.dev>
+References: <590742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590701
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590742#issuecomment-7068354693
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 194c2497851aaf8ffe045a07948d323366227357.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590742`
+Commit: `59252bfd477226413308eb3644e7b4a80c8bdcd4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vivliostyle
