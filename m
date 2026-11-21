@@ -1,51 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtk3: enable strictDeps, enable structuredAttrs, modernize
-Date: Sat, 21 Nov 2026 15:55:25 +0000
-Message-ID: <591369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gtk3: enable strictDeps
+Date: Sat, 21 Nov 2026 15:55:26 +0000
+Message-ID: <591369.patch.b58ad0edfdce@nixpkgs.nixlore.dev>
+In-Reply-To: <591369@nixpkgs.nixlore.dev>
+References: <591369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591369/commits/b58ad0edfdcefa7acd5a6f417f9a164317bff2a9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on top of master - diffoscope shows only path changes.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591369
-base-commit: 86ae00a6f3924513e7438c70349018ae0b06a94b
+ pkgs/by-name/gt/gtk3/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/gt/gtk3/package.nix b/pkgs/by-name/gt/gtk3/package.nix
+index cd16a9e5b312..c82ab825df6c 100644
+--- a/pkgs/by-name/gt/gtk3/package.nix
++++ b/pkgs/by-name/gt/gtk3/package.nix
+@@ -197,6 +197,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cups
+   ];
+ 
++  strictDeps = true;
++
+   mesonFlags = [
+     "-Dgtk_doc=${lib.boolToString withIntrospection}"
+     "-Dtests=false"
