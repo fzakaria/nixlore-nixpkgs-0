@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gargoyle: patch CVE-2026-131873 and CVE-2026-131874
-Date: Sat, 21 Nov 2026 23:28:16 +0000
-Message-ID: <591513.merged.1795303696@nixpkgs.nixlore.dev>
-In-Reply-To: <591513@nixpkgs.nixlore.dev>
-References: <591513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.venafi_venafi: 0.24.1 -> 0.24.2
+Date: Sat, 21 Nov 2026 23:34:46 +0000
+Message-ID: <591515.merged.1795304086@nixpkgs.nixlore.dev>
+In-Reply-To: <591515@nixpkgs.nixlore.dev>
+References: <591515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591513
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591515
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2dbc4075efb619e8b2a6513c4e759cb5e81f16cf.
+Merged into master as 342414c3be9098a87dd50b560e96842a1c79cb9f.
