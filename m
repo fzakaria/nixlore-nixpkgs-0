@@ -1,48 +1,57 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sdl3-image: pick patch for CVE-2026-117557
-Date: Sat, 21 Nov 2026 18:46:13 +0000
-Message-ID: <591411.patch.9def2611b43d@nixpkgs.nixlore.dev>
-In-Reply-To: <591411@nixpkgs.nixlore.dev>
-References: <591411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raylib-games: fix update script
+Date: Sat, 21 Nov 2026 18:47:53 +0000
+Message-ID: <591412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591411/commits/9def2611b43ddddf1ad09bf5e78bcfac62615349
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591412
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://nvd.nist.gov/vuln/detail/cve-2026-117557 and https://github.com/libsdl-org/SDL_image/issues/769 for details.
----
- pkgs/by-name/sd/sdl3-image/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Update bot log: https://nixpkgs-update-logs.nixos.org/raylib-games/2026-11-16.log
 
-diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
-index b57f6bb5d48c..b8b6658943e3 100644
---- a/pkgs/by-name/sd/sdl3-image/package.nix
-+++ b/pkgs/by-name/sd/sdl3-image/package.nix
-@@ -7,6 +7,7 @@
-   stdenv,
-   cmake,
-   fetchFromGitHub,
-+  fetchpatch,
-   validatePkgConfig,
-   libpng,
-   libjpeg,
-@@ -35,7 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-knu9AXyCrO9WDcJwu3+1MmkJDYkli5bbwnqpMErIIzs=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2026-117557.patch";
-+      url = "https://github.com/libsdl-org/SDL_image/commit/5cfbe85f3a783417eec4d5aa0660b40c2cff5292.patch";
-+      hash = "sha256-mcwXphjE5haGrWmH0oQBUY3TigJas4dRRD2Rd7PJ1vI=";
-+    })
-+  ];
-+
-   strictDeps = true;
-+  __structuredAttrs = true;
-   doCheck = true;
- 
-   nativeBuildInputs = [
+upstream has no tags or releases, and the package uses snapshot versions (0-unstable-<date>). Its nix-update-script only looks for tags or releases, so every bot run ended with “Please specify the version”
+
+This fixes it, tested by rolling back to an older commit and updating the package using the script.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591412
+base-commit: 22d99b7e001b62cd5da2e249d636aef5485c1a65
