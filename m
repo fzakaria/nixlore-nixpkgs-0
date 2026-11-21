@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tailscale: use daemon configuration file
-Date: Sat, 21 Nov 2026 17:13:53 +0000
-Message-ID: <591129.c7066315987@nixpkgs.nixlore.dev>
-In-Reply-To: <591129@nixpkgs.nixlore.dev>
-References: <591129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fladder: 0.11.1 -> 0.12.1
+Date: Sat, 21 Nov 2026 17:20:30 +0000
+Message-ID: <591227.c7066406265@nixpkgs.nixlore.dev>
+In-Reply-To: <591227@nixpkgs.nixlore.dev>
+References: <591227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591129#issuecomment-7066315987
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591227#issuecomment-7066406265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a good idea, but I'd like to potentially not start using it until it becomes more stable, since relying on an alpha format seems not the best to me.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8033
