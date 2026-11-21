@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conpass: 0.3.0 -> 0.3.1
-Date: Sat, 21 Nov 2026 08:47:13 +0000
-Message-ID: <591211.patch.1424d6b6adaf@nixpkgs.nixlore.dev>
-In-Reply-To: <591211@nixpkgs.nixlore.dev>
-References: <591211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: Add apple-sdk_26 to buildInputs on Darwin
+Date: Sat, 21 Nov 2026 08:48:32 +0000
+Message-ID: <591131.r6004240388@nixpkgs.nixlore.dev>
+In-Reply-To: <591131@nixpkgs.nixlore.dev>
+References: <591131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591211/commits/1424d6b6adafa2b93e8e036ce40e03f5083b20a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591131#pullrequestreview-6004240388
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/conpass/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream doesn't state they _require_ SDK 26, and we already default to a minimum of macOS 14, so I don't think this is _needed_. It's however a good idea to track the target SDK of upstream so I'm not opposed to this change either, I'll do some testing later today with this change.
 
-diff --git a/pkgs/by-name/co/conpass/package.nix b/pkgs/by-name/co/conpass/package.nix
-index 29fc21563077..8c33e6b0146d 100644
---- a/pkgs/by-name/co/conpass/package.nix
-+++ b/pkgs/by-name/co/conpass/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "conpass";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "login-securite";
-     repo = "conpass";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EXmmLL2z/jG3ThIyOXnJbYoorOg40HRhJ/74hN44NO4=";
-+    hash = "sha256-DFEB38oMvguYe3BNPidSl+HmZ3jZ1oy0XnwOqoNOd/Y=";
-   };
- 
-   build-system = with python3.pkgs; [ hatchling ];
+Edit: The motivation for upstream bumping the target SDK was to fix low battery performance issues on Apple Silicon devices, and we have dropped support for x86_64-darwin anyway so this is our only target now, so I'm leaning in favor.
