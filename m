@@ -1,25 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-ide: fix agent startup on Linux
-Date: Fri, 20 Nov 2026 21:18:33 +0000
-Message-ID: <589441.rc4647851454@nixpkgs.nixlore.dev>
-In-Reply-To: <589441.patch.bc6df77af83a@nixpkgs.nixlore.dev>
-References: <589441@nixpkgs.nixlore.dev> <589441.patch.bc6df77af83a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli, goose-desktop: 1.55.0 -> 1.59.2
+Date: Sat, 21 Nov 2026 15:08:59 +0000
+Message-ID: <589446.c7064645071@nixpkgs.nixlore.dev>
+In-Reply-To: <589446@nixpkgs.nixlore.dev>
+References: <589446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589441#discussion_r4647851454
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589446#issuecomment-7064645071
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antigravity-ide/package.nix b/pkgs/by-name/an/antigravity-ide/package.nix
-> @@ -27,9 +30,29 @@ buildVscode {
->    libraryName = "antigravity-ide";
->    iconName = "antigravity-ide";
->  
-> -  src = fetchurl { inherit (source) url sha256; };
-> +  src =
-> +    if hostPlatform.isLinux then
-> +      applyPatches {
-
-I've created https://github.com/NixOS/nixpkgs/pull/591002 to simplify this patching, we'll see how it goes. in mean time we can use this, assuming maintainers are ok with it
+I may have opened another pr updating it further + removing unused deps, its here: #591349. I may have to close this one, thanks for the pr!
