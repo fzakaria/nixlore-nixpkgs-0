@@ -1,26 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: remove verify key for matrix.org
-Date: Sat, 21 Nov 2026 15:31:31 +0000
-Message-ID: <591067.rc4653397658@nixpkgs.nixlore.dev>
-In-Reply-To: <591067.patch.234bff16d487@nixpkgs.nixlore.dev>
-References: <591067@nixpkgs.nixlore.dev> <591067.patch.234bff16d487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvfb: enable structuredAttrs
+Date: Sat, 21 Nov 2026 15:37:43 +0000
+Message-ID: <591071.r6006328459@nixpkgs.nixlore.dev>
+In-Reply-To: <591071@nixpkgs.nixlore.dev>
+References: <591071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591067#discussion_r4653397658
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591071#pullrequestreview-6006328459
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-> @@ -1169,9 +1169,10 @@ in
->                    );
->                    default = [
->                      {
-> +                      # https://matrix.org/_matrix/key/v2/server
->                        server_name = "matrix.org";
->                        verify_keys = {
-> -                        "ed25519:auto" = "Noi6WqcDj0QmPxCNQqgezwTlBKrfqehY1u2FyWP9uYw";
-> +                        "ed25519:a_RXGa" = "l8Hft5qXKn1vfHrg3p4+W8gELQVo8N13JkluMfmn2sQ";
+Approved.
 
-I'm wondering if trusting TLS is sufficient here as outlined in https://github.com/matrix-org/synapse/pull/5374#issue-453008332 .
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
