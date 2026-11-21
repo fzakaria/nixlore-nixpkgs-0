@@ -1,15 +1,15 @@
-From: "rohan-datar" <rohan-datar@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: 0.32.2 -> 0.33.1
-Date: Sat, 21 Nov 2026 17:27:27 +0000
-Message-ID: <589352.c7066495877@nixpkgs.nixlore.dev>
-In-Reply-To: <589352@nixpkgs.nixlore.dev>
-References: <589352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-10-26 -> 0-unstable-2026-11-16
+Date: Sat, 21 Nov 2026 21:02:57 +0000
+Message-ID: <589366.c7069197140@nixpkgs.nixlore.dev>
+In-Reply-To: <589366@nixpkgs.nixlore.dev>
+References: <589366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589352#issuecomment-7066495877
-X-GitHub-Login: rohan-datar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589366#issuecomment-7069197140
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hugolgst I rebased the MR. It should be good to merge now
+thanks @NickCao  !
