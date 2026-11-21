@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.webtest-aiohttp: pin to pytest 9.1
-Date: Sat, 21 Nov 2026 22:08:04 +0000
-Message-ID: <591501.patch.b5958e65a862@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.pytest-skip-slow: pin to flit-core 3.x
+Date: Sat, 21 Nov 2026 22:08:05 +0000
+Message-ID: <591501.patch.6122a4bafc92@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/b5958e65a862a252671b7f7be62ce801cea5ad09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/6122a4bafc927ec33e87136eea6d82e9632980ca
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
 ---
- pkgs/development/python-modules/webtest-aiohttp/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-skip-slow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/webtest-aiohttp/default.nix b/pkgs/development/python-modules/webtest-aiohttp/default.nix
-index f8dfdd4476c5..1f67e6751b49 100644
---- a/pkgs/development/python-modules/webtest-aiohttp/default.nix
-+++ b/pkgs/development/python-modules/webtest-aiohttp/default.nix
-@@ -6,7 +6,7 @@
-   fetchpatch,
-   pytest-aiohttp,
-   pytest-asyncio_0,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   setuptools,
-   webtest,
- }:
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytest-asyncio_0
-     pytest-aiohttp
--    pytestCheckHook
-+    pytest9_1CheckHook
-   ];
+diff --git a/pkgs/development/python-modules/pytest-skip-slow/default.nix b/pkgs/development/python-modules/pytest-skip-slow/default.nix
+index 96293165f5ec..3baa9443bcee 100644
+--- a/pkgs/development/python-modules/pytest-skip-slow/default.nix
++++ b/pkgs/development/python-modules/pytest-skip-slow/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  flit-core_3,
+   pytest,
+   pytestCheckHook,
+   nix-update-script,
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-6S41EjP8o9MRl7XMDF/P4MrTh6AMaQ9HsPDTm345NbA=";
+   };
  
-   pythonImportsCheck = [ "webtest_aiohttp" ];
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   buildInputs = [ pytest ];
+ 
