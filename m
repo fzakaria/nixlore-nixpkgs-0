@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gargoyle: patch CVE-2026-131873 and CVE-2026-131874
-Date: Sat, 21 Nov 2026 22:54:54 +0000
-Message-ID: <591259.c7070514638@nixpkgs.nixlore.dev>
-In-Reply-To: <591259@nixpkgs.nixlore.dev>
-References: <591259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payme: 1.3.1 -> 1.5.1
+Date: Sat, 21 Nov 2026 23:03:02 +0000
+Message-ID: <591312.c7070607804@nixpkgs.nixlore.dev>
+In-Reply-To: <591312@nixpkgs.nixlore.dev>
+References: <591312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591259#issuecomment-7070514638
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591312#issuecomment-7070607804
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #591513
+it seems you did not use the full merge command ;)
