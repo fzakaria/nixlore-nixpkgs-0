@@ -1,42 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pypitoken: 7.1.1 -> 7.2.1
-Date: Sat, 21 Nov 2026 09:36:09 +0000
-Message-ID: <591223.patch.40ee28266b92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pypitoken: migrate to finalAttrs
+Date: Sat, 21 Nov 2026 09:36:10 +0000
+Message-ID: <591223.patch.2dba438f6344@nixpkgs.nixlore.dev>
 In-Reply-To: <591223@nixpkgs.nixlore.dev>
 References: <591223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591223/commits/40ee28266b924a10894924521b757033bb10f248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591223/commits/2dba438f63446103f04a6674b026657263136e8b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ewjoachim/pypitoken/compare/7.1.1...7.2.1
-
-Changelog: https://github.com/ewjoachim/pypitoken/releases/tag/7.2.1
 ---
- pkgs/development/python-modules/pypitoken/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pypitoken/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pypitoken/default.nix b/pkgs/development/python-modules/pypitoken/default.nix
-index d32fd4b4ae7b..7f7c8e29d160 100644
+index 7f7c8e29d160..ec107683759f 100644
 --- a/pkgs/development/python-modules/pypitoken/default.nix
 +++ b/pkgs/development/python-modules/pypitoken/default.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   uv-dynamic-versioning,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pypitoken";
--  version = "7.1.1";
-+  version = "7.2.1";
+   version = "7.2.1";
    pyproject = true;
- 
+@@ -20,13 +20,13 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ewjoachim";
      repo = "pypitoken";
-     tag = version;
--    hash = "sha256-esn7Pbmpo4BAvLefOWMeQNEB0UYwBf9vgcuzmuGwH30=";
-+    hash = "sha256-0AtQH7fn4mgS+zH0RVla60u6kZb9H1xln6OsxDgSgIg=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-0AtQH7fn4mgS+zH0RVla60u6kZb9H1xln6OsxDgSgIg=";
    };
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
+   '';
+ 
+   build-system = [
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for generating and manipulating PyPI tokens";
+     homepage = "https://pypitoken.readthedocs.io/";
+-    changelog = "https://github.com/ewjoachim/pypitoken/releases/tag/${version}";
++    changelog = "https://github.com/ewjoachim/pypitoken/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
