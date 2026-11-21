@@ -1,15 +1,15 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyphen: refactor, update, and add new languages
-Date: Fri, 20 Nov 2026 16:27:40 +0000
-Message-ID: <584346.c7044781860@nixpkgs.nixlore.dev>
-In-Reply-To: <584346@nixpkgs.nixlore.dev>
-References: <584346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-libre: init at 1.3.0
+Date: Sat, 21 Nov 2026 15:44:49 +0000
+Message-ID: <584367.c7065111939@nixpkgs.nixlore.dev>
+In-Reply-To: <584367@nixpkgs.nixlore.dev>
+References: <584367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584346#issuecomment-7044781860
-X-GitHub-Login: ekhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584367#issuecomment-7065111939
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will work on it after school today. Thanks for reviewing!
+A new version of pocket-libre ([1.3.0](https://github.com/shahcolate/pocket-libre/releases/tag/v1.3.0)) was released, so I updated the version number in `package.nix` and updated the pull request title.
