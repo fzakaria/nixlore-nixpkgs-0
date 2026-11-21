@@ -1,40 +1,79 @@
-From: "emilylange" <git@emilylange.de>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 13.2.1 -> 13.2.2
-Date: Sat, 21 Nov 2026 20:51:25 +0000
-Message-ID: <591461.patch.cf65ac275a24@nixpkgs.nixlore.dev>
-In-Reply-To: <591461@nixpkgs.nixlore.dev>
-References: <591461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohttp-remotes: 1.3.0 -> 1.4.0
+Date: Sat, 21 Nov 2026 20:53:07 +0000
+Message-ID: <591462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591461/commits/cf65ac275a249e15aaac2a0e011cda09594da341
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591462
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.2
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 0b2dd3f30eea..2b44144ecc70 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -29,14 +29,14 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "13.2.1";
-+  version = "13.2.2";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/Cu4Zc00OdvwojfTah6NIH/S0sowGyyh0RXcBmfvi9M=";
-+    hash = "sha256-Px2sTJ9hTvShviLoQbmAtpMx1zSOWC1XeVagNg4fWiY=";
-   };
- 
-   vendorHash = "sha256-6ao0x5rPZmyrvvGVLTSTjtrV3UbTqeUeV0OpHDqriHc=";
+Update `aiohttp-remotes` to version 1.4.0.
+
+This update fixes a build failure on Hydra (ZHF). The previous tests `test_basic_auth_ok` and `test_basic_auth_wrong_creds` failed because `aiohttp` 3.14 marks `aiohttp.BasicAuth` as deprecated and upstream treats all warnings as errors.
+
+Version 1.4.0 fixes the problem and brings further improvements:
+
+* Passwords containing colons are supported by `BasicAuth`.
+* Duplicate log output for `UntrustedIP` is prevented.
+* Python 3.9 and 3.10 are no longer supported; Python 3.14 and 3.15 are added.
+* `typing-extensions` was removed as a runtime dependency.
+
+Since nixpkgs currently only provides `flit-core` 3.12, but the new version requires `flit_core >=4.1,<5`, this build requirement is temporarily relaxed in `postPatch`. With the available version 3.12, the package builds and passes its tests without errors. As soon as `flit-core` 4 is available in nixpkgs, this patch can be removed again.
+
+Related to ZHF: #584347
+
+## Test results
+```
+x86_64-linux    python313Packages.aiohttp-remotes        66 passed, 10 xfailed
+x86_64-linux    python314Packages.aiohttp-remotes        66 passed, 10 xfailed
+aarch64-darwin  python313Packages.aiohttp-remotes        66 passed, 10 xfailed
+aarch64-darwin  python314Packages.aiohttp-remotes        66 passed, 10 xfailed
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+
+AI disclosure: AI assistance was used in investigating and creating this fix. The bug analysis, the changes and the test results were reviewed.
+
+This description was written by me in German and machine-translated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591462
+base-commit: 7e3aa032bc273f31294d91f740b4cca4bcc1a7b6
