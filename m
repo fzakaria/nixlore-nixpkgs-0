@@ -1,76 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tailscale_tailscale: 0.29.3 -> 0.30.0
-Date: Sat, 21 Nov 2026 22:00:13 +0000
-Message-ID: <591409.c7069869631@nixpkgs.nixlore.dev>
-In-Reply-To: <591409@nixpkgs.nixlore.dev>
-References: <591409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-viewer: 1.18.1 -> 1.19.0
+Date: Sat, 21 Nov 2026 22:01:49 +0000
+Message-ID: <591408.c7069889253@nixpkgs.nixlore.dev>
+In-Reply-To: <591408@nixpkgs.nixlore.dev>
+References: <591408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591409#issuecomment-7069869631
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591408#issuecomment-7069889253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@dtomvan wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 591409`
-Commit: [`12a83602b322d8617e6e3dccca68e33af863d4e0`](https://github.com/NixOS/nixpkgs/commit/12a83602b322d8617e6e3dccca68e33af863d4e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12a83602b322d8617e6e3dccca68e33af863d4e0..pull/591409/head))
-Merge: [`4301a078d911f027cca47459ff9fd8dd385d8fe1`](https://github.com/NixOS/nixpkgs/commit/4301a078d911f027cca47459ff9fd8dd385d8fe1)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953526776/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/96bw0pipwsjhapsrda057b2dd1aj3yw7-terraform-provider-tailscale-0.30.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/a2v3p3rpqzr91vlpygqk44lwhhbkn8lc-terraform-provider-tailscale-0.30.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/1h8n1hmj0qfgfp67y49piigd314fx93n-terraform-provider-tailscale-0.30.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.tailscale_tailscale
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.tailscale_tailscale
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- terraform-providers.tailscale_tailscale
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
