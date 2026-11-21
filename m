@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Ionescu" <github@ionescu.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] owntracks-recorder: 1.0.1 -> 1.0.7; add updateScript
-Date: Sat, 21 Nov 2026 15:37:55 +0000
-Message-ID: <591361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] owntracks-recorder: add updateScript
+Date: Sat, 21 Nov 2026 15:37:56 +0000
+Message-ID: <591361.patch.0b501de4fc45@nixpkgs.nixlore.dev>
+In-Reply-To: <591361@nixpkgs.nixlore.dev>
+References: <591361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591361/commits/0b501de4fc45306aebd97fe2d0b132139c9700ef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #590798.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c8c5f6c509ac9334c1a07271552ddb5836efa16)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591361
-base-commit: b52236ebd0964cfeebf98735c0ca41415b4a67b1
+ pkgs/by-name/ow/owntracks-recorder/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ow/owntracks-recorder/package.nix b/pkgs/by-name/ow/owntracks-recorder/package.nix
+index f51552a24125..39a92e35e288 100644
+--- a/pkgs/by-name/ow/owntracks-recorder/package.nix
++++ b/pkgs/by-name/ow/owntracks-recorder/package.nix
+@@ -13,6 +13,7 @@
+   libconfig,
+   testers,
+   owntracks-recorder,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -68,10 +69,14 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = owntracks-recorder;
+-    command = "ocat --version";
+-    version = finalAttrs.version;
++  passthru = {
++    tests.version = testers.testVersion {
++      package = owntracks-recorder;
++      command = "ocat --version";
++      version = finalAttrs.version;
++    };
++
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {
