@@ -1,27 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhit: init at 2.0.4
-Date: Sat, 21 Nov 2026 13:13:16 +0000
-Message-ID: <591246.c7063111584@nixpkgs.nixlore.dev>
-In-Reply-To: <591246@nixpkgs.nixlore.dev>
-References: <591246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: fix native TLS root loading in Darwin checks
+Date: Sat, 21 Nov 2026 13:13:32 +0000
+Message-ID: <591101.r6005375577@nixpkgs.nixlore.dev>
+In-Reply-To: <591101@nixpkgs.nixlore.dev>
+References: <591101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591246#issuecomment-7063111584
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591101#pullrequestreview-6005375577
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 591246`
-Commit: `c8dc4bf2a2d8623c92c987e896810207fe52fb67`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rhit
+Reviewed-by: inomish <inomish@users.noreply.github.com>
