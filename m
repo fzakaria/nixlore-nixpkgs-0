@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeturCZ" <LeturCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leptosfmt: 0.1.33 -> 0.1.34
-Date: Sat, 21 Nov 2026 20:24:39 +0000
-Message-ID: <591450.patch.b5ee23bad9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <591450@nixpkgs.nixlore.dev>
-References: <591450@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_megatools_1.11.5_=E2=86=92_1.12.2?=
+Date: Sat, 21 Nov 2026 20:26:03 +0000
+Message-ID: <591451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591450/commits/b5ee23bad9a485fc22916bc7c6bbd934bef57486
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591451
+X-GitHub-Login: LeturCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leptosfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/le/leptosfmt/package.nix b/pkgs/by-name/le/leptosfmt/package.nix
-index 6ceab3be2094..5bce9ca1b994 100644
---- a/pkgs/by-name/le/leptosfmt/package.nix
-+++ b/pkgs/by-name/le/leptosfmt/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "leptosfmt";
--  version = "0.1.33";
-+  version = "0.1.34";
- 
-   src = fetchFromGitHub {
-     owner = "bram209";
-     repo = "leptosfmt";
-     tag = finalAttrs.version;
--    hash = "sha256-+trLQFU8oP45xHQ3DsEESQzQX2WpvQcfpgGC9o5ITcY=";
-+    hash = "sha256-0LLqjIiqP+/VpmGYifjt5wO5Yh7WCM9QkGOpVauveWk=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-m9426zuxp9GfbYoljW49BVgetLTqqcqGHCb7I+Yw+bc=";
-+  cargoHash = "sha256-Qhcj4NBEcD2FG7PRsiwc/cfSUFwObXizDlNPTPHv848=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+- Unstable (26.11)
+
+### Package name
+
+megatools
+
+### Upstream version
+
+1.12.2
+
+### Nixpkgs version
+
+1.11.5
+
+### Changelog
+
+https://xff.cz/megatools/builds/NEWS
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@viric @v-ji 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/591451
