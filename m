@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-toolbelt: 1.11.0 -> 1.12.0
-Date: Thu, 19 Nov 2026 03:27:37 +0000
-Message-ID: <561285.merged.1795058857@nixpkgs.nixlore.dev>
-In-Reply-To: <561285@nixpkgs.nixlore.dev>
-References: <561285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengrok: 1.14.17 -> 1.14.21
+Date: Sat, 21 Nov 2026 23:26:27 +0000
+Message-ID: <561332.merged.1795303587@nixpkgs.nixlore.dev>
+In-Reply-To: <561332@nixpkgs.nixlore.dev>
+References: <561332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561285
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561332
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9787ee000538f097aed6a0ebe5e0eb1281d5fa70.
+Merged into master as bb630ef91026fe0e752940989df831d869e8c68f.
