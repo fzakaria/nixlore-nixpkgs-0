@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] submit50: 3.2.1 -> 3.2.3
-Date: Sat, 21 Nov 2026 15:41:47 +0000
-Message-ID: <591198.closed.1795275707@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 15:41:48 +0000
+Message-ID: <591198.reopened.1795275708@nixpkgs.nixlore.dev>
 In-Reply-To: <591198@nixpkgs.nixlore.dev>
 References: <591198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
