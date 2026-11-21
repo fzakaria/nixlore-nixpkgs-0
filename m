@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protontricks: 1.15.0 -> 1.15.1
-Date: Sat, 21 Nov 2026 22:21:01 +0000
-Message-ID: <591387.merged.1795299661@nixpkgs.nixlore.dev>
-In-Reply-To: <591387@nixpkgs.nixlore.dev>
-References: <591387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowler: 5.50.0 -> 5.51.0
+Date: Sat, 21 Nov 2026 23:04:25 +0000
+Message-ID: <591393.merged.1795302265@nixpkgs.nixlore.dev>
+In-Reply-To: <591393@nixpkgs.nixlore.dev>
+References: <591393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591387
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ffd5169974643f0403116d885795c2ea2edae53.
+Merged into master as d3cb29ac5731ec6c24abde497332b71a3156afad.
