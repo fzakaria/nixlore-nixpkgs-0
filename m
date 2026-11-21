@@ -1,55 +1,41 @@
-From: "Gravydigger" <Gravydigger@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] frigate: add hailo8l support
-Date: Sat, 21 Nov 2026 04:46:11 +0000
-Message-ID: <591153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/frigate: add hailo8l detector support
+Date: Sat, 21 Nov 2026 04:46:12 +0000
+Message-ID: <591153.patch.bbf144055492@nixpkgs.nixlore.dev>
+In-Reply-To: <591153@nixpkgs.nixlore.dev>
+References: <591153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153/commits/bbf14405549220ecfbc84315851dc5bbbde6f49e
 X-GitHub-Login: Gravydigger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discourse.nixos.org/t/how-do-i-add-hailo-8l-drivers-to-nixos/81222
-
-Added hailort for Frigate. Based off https://github.com/NixOS/nixpkgs/pull/588853
-
-As per [automation/AI policy], claude.ai was used to understand cpp and cmake compilation errors.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Infers the required kernel driver and firmware from the detector config.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591153
-base-commit: 370d65a0a130dcbb6790fc1c7ed01e79ef1dcd91
+ nixos/modules/services/video/frigate.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 64410ee9d4b7..0e5f329e7e73 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -163,6 +163,7 @@ let
+     devicePrefix = "pci";
+   };
+   withCoral = withCoralPCI || withCoralUSB;
++  withHailo8l = hasDetector { type = "hailo8l"; };
+   withOpenVINO = hasDetector { type = "openvino"; };
+ in
+ 
+@@ -736,6 +737,9 @@ in
+       pcie.enable = mkDefault withCoralPCI;
+     };
+ 
++    boot.extraModulePackages = lib.optionals withHailo8l [ config.boot.kernelPackages.hailo8 ];
++    hardware.firmware = lib.optionals withHailo8l [ pkgs.hailo8-firmware ];
++
+     users.users.frigate = {
+       isSystemUser = true;
+       group = "frigate";
