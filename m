@@ -1,47 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iottack: 0.3.0 -> 0.4.0
-Date: Sat, 21 Nov 2026 22:53:38 +0000
-Message-ID: <591512.patch.87821da939fb@nixpkgs.nixlore.dev>
-In-Reply-To: <591512@nixpkgs.nixlore.dev>
-References: <591512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gargoyle: patch CVE-2026-131873 and CVE-2026-131874
+Date: Sat, 21 Nov 2026 22:54:51 +0000
+Message-ID: <591513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591512/commits/87821da939fb7e7e5740f8b772ecdcd3d6042836
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/inradii/iottack/compare/0.3.0...0.4.0
+Bot-based backport to `release-26.05`, triggered by a label in #591259.
 
-Changelog: https://github.com/inradii/iottack/releases/tag/0.4.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/io/iottack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/io/iottack/package.nix b/pkgs/by-name/io/iottack/package.nix
-index 5852d9fc3d66..780065f29807 100644
---- a/pkgs/by-name/io/iottack/package.nix
-+++ b/pkgs/by-name/io/iottack/package.nix
-@@ -14,7 +14,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iottack";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   __structuredAttrs = true;
- 
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "inradii";
-     repo = "iottack";
-     tag = finalAttrs.version;
--    hash = "sha256-cCSBkSTKjey2mpINbdM/hFUe3wGRo/N4apBQji9bRvc=";
-+    hash = "sha256-TkkFvrDLqPIjX4FDnoHZwFiAUxHTaNDzVk1kJXqFNvc=";
-   };
- 
--  cargoHash = "sha256-lV1Q386TW2Y8n3nZFcX0kxujyLjJBRfRsWmZs/xswq0=";
-+  cargoHash = "sha256-Z1ojN1de/f4xTIjAlYK1nlp5uL+hH7oPFY3emq13epc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/591513
+base-commit: 182212ae9d208e6396505b4080f3c2c4d9cd7c89
