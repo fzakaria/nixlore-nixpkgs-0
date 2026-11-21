@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyaml: 0.2.5 -> 0.2.6
-Date: Sat, 21 Nov 2026 08:01:30 +0000
-Message-ID: <591099.merged.1795248090@nixpkgs.nixlore.dev>
-In-Reply-To: <591099@nixpkgs.nixlore.dev>
-References: <591099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libyaml: 0.2.5 -> 0.2.6
+Date: Sat, 21 Nov 2026 08:01:57 +0000
+Message-ID: <591200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591099
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e5741ac095cedfb9ba0cecee669b7709d63f02de.
+Bot-based backport to `staging-26.05`, triggered by a label in #591099.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591200
+base-commit: 82ad1eddaee6a3b9ccf87581089d2915734ee9a4
