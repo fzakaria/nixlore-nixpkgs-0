@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sort: 2.1.4 -> 2.1.5
-Date: Sat, 21 Nov 2026 09:53:34 +0000
-Message-ID: <590667.r6004483749@nixpkgs.nixlore.dev>
-In-Reply-To: <590667@nixpkgs.nixlore.dev>
-References: <590667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 5.4.0 -> 5.5.0
+Date: Sat, 21 Nov 2026 09:53:51 +0000
+Message-ID: <590670.r6004484529@nixpkgs.nixlore.dev>
+In-Reply-To: <590670@nixpkgs.nixlore.dev>
+References: <590670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590667#pullrequestreview-6004483749
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590670#pullrequestreview-6004484529
+X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+LGTM 🤖
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: florian-sanders-cc <florian-sanders-cc@users.noreply.github.com>
