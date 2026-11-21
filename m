@@ -1,34 +1,53 @@
-From: "archonik" <archonik@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.identify: move pytestCheckHook to nativeCheckInputs
-Date: Sat, 21 Nov 2026 16:25:13 +0000
-Message-ID: <591374.c7065633080@nixpkgs.nixlore.dev>
-In-Reply-To: <591374@nixpkgs.nixlore.dev>
-References: <591374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] libsepol, libselinux: enable strictDeps, structuredAttrs, fix pkgConfigModules, add testMetaPkgConfig
+Date: Sat, 21 Nov 2026 16:25:53 +0000
+Message-ID: <591376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591374#issuecomment-7065633080
-X-GitHub-Login: archonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591376
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+No change in CA hashes of the outputs (when cherry-picked onto master per package).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The provided pkg-config modules are not the same between the two packages; this is now fixed and tested.
 
-Command: `nixpkgs-review`
-Commit: `5fe6bf25a86c7cf2b26587627d9848013850e11e`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- check-jsonschema
-- jj-pre-push
-- pre-commit
-- python313Packages.identify
-- python314Packages.identify
-- tmuxPlugins.tmux-which-key
-- tt-smi
-- tt-system-tools
+GitHub: https://github.com/NixOS/nixpkgs/pull/591376
+base-commit: 1f1054baeb61441c47472750293d9d6bde71e6e8
