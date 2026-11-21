@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hmac" <hmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Some unicode 17 -> 18 updates and package adoptions
-Date: Thu, 19 Nov 2026 22:47:47 +0000
-Message-ID: <587654.c7024373878@nixpkgs.nixlore.dev>
-In-Reply-To: <587654@nixpkgs.nixlore.dev>
-References: <587654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libopenshot: fix build on darwin
+Date: Sat, 21 Nov 2026 16:45:27 +0000
+Message-ID: <587660.c7065892604@nixpkgs.nixlore.dev>
+In-Reply-To: <587660@nixpkgs.nixlore.dev>
+References: <587660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587654#issuecomment-7024373878
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587660#issuecomment-7065892604
+X-GitHub-Login: hmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you look into gucharmap? https://hydra.nixos.org/build/352588846
+Good point. I've split the `libopenshot-qt` changes into a separate commmit.
