@@ -1,12 +1,12 @@
 From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: retry from 0.1 s, doubling up to 1 s
-Date: Sat, 21 Nov 2026 18:09:53 +0000
-Message-ID: <591014.r6007197387@nixpkgs.nixlore.dev>
-In-Reply-To: <591014@nixpkgs.nixlore.dev>
-References: <591014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: wake on the notify thread when a container is ready
+Date: Sat, 21 Nov 2026 18:09:57 +0000
+Message-ID: <591013.r6007197660@nixpkgs.nixlore.dev>
+In-Reply-To: <591013@nixpkgs.nixlore.dev>
+References: <591013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591014#pullrequestreview-6007197387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591013#pullrequestreview-6007197660
 X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
