@@ -1,13 +1,13 @@
-From: "prophetofxenu" <prophetofxenu@users.noreply.github.com>
+From: "BenZuckier" <BenZuckier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fluentd: add environmentFile option
-Date: Sat, 21 Nov 2026 00:54:42 +0000
-Message-ID: <575059.rc4649452257@nixpkgs.nixlore.dev>
-In-Reply-To: <575059.rc4646694303@nixpkgs.nixlore.dev>
-References: <575059@nixpkgs.nixlore.dev> <575059.rc4646694303@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 04:39:18 +0000
+Message-ID: <575059.rc4650576785@nixpkgs.nixlore.dev>
+In-Reply-To: <575059.patch.b9a15e585791@nixpkgs.nixlore.dev>
+References: <575059@nixpkgs.nixlore.dev> <575059.patch.b9a15e585791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575059#discussion_r4649452257
-X-GitHub-Login: prophetofxenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575059#discussion_r4650576785
+X-GitHub-Login: BenZuckier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,7 @@ Content-Transfer-Encoding: 8bit
 >          '';
 >        };
 > +
-> +      envFilePath = lib.mkOption {
+> +      environmentFile = lib.mkOption {
+> +        type = lib.types.nullOr lib.types.str;
 
-Fixed. Thank you for reviewing!
+consider `nonEmptyStr` or `externalPath`
