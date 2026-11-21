@@ -1,33 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.samuelcolvin.jinjahtml: 0.20.0 -> 0.21.0
-Date: Sat, 21 Nov 2026 07:33:41 +0000
-Message-ID: <591194.patch.156505e6a564@nixpkgs.nixlore.dev>
-In-Reply-To: <591194@nixpkgs.nixlore.dev>
-References: <591194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigquery-emulator: fix build with Go 1.27
+Date: Sat, 21 Nov 2026 07:35:26 +0000
+Message-ID: <591193.c7059357184@nixpkgs.nixlore.dev>
+In-Reply-To: <591193@nixpkgs.nixlore.dev>
+References: <591193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591194/commits/156505e6a56462308384382333c650531d2c517a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591193#issuecomment-7059357184
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5b758c3bfe0c..23e32872dbaa 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4201,8 +4201,8 @@ let
-         mktplcRef = {
-           name = "jinjahtml";
-           publisher = "samuelcolvin";
--          version = "0.20.0";
--          sha256 = "c000cbdc090b7d3d8df62a3c87a5d881c78aca5b490b3e591d9841d788a9aa93";
-+          version = "0.21.0";
-+          sha256 = "sha256-CNMXd3HLrViQSVtqKTGlbQUnti1VRvNl1ni+ZTp1534=";
-         };
-         meta = {
-           description = "Syntax highlighting for jinja(2) including HTML, Markdown, YAML, Ruby and LaTeX templates";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 591193`
+Commit: [`b8d1da885b0f615b637fb6509ddebbe25ed10aa0`](https://github.com/NixOS/nixpkgs/commit/b8d1da885b0f615b637fb6509ddebbe25ed10aa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8d1da885b0f615b637fb6509ddebbe25ed10aa0..pull/591193/head))
+Merge: [`7f5db769b4c5b1cc66af0ca7707cdf13a0b71d21`](https://github.com/NixOS/nixpkgs/commit/7f5db769b4c5b1cc66af0ca7707cdf13a0b71d21)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44880535266/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bigquery-emulator
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bigquery-emulator
