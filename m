@@ -1,98 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 8.35.0 -> 8.36.0
-Date: Sat, 21 Nov 2026 03:10:38 +0000
-Message-ID: <591136.patch.9c5ff6a9fe00@nixpkgs.nixlore.dev>
-In-Reply-To: <591136@nixpkgs.nixlore.dev>
-References: <591136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugs: fix the library build on Darwin
+Date: Sat, 21 Nov 2026 03:11:01 +0000
+Message-ID: <591107.c7056426517@nixpkgs.nixlore.dev>
+In-Reply-To: <591107@nixpkgs.nixlore.dev>
+References: <591107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591136/commits/9c5ff6a9fe00f5b8a3e391da15870a7077b96373
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591107#issuecomment-7056426517
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-desktop/libsignal-node.nix |  8 ++++----
- pkgs/by-name/si/signal-desktop/package.nix        | 10 +++++-----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-index cab0e2e6af2d..af9f6fb63dc3 100644
---- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-+++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-@@ -15,23 +15,23 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libsignal-node";
--  version = "0.106.0";
-+  version = "0.106.2";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RaUquKmEoZMR5ckRKyBThcc64mSz5tGXMN1k6svadBs=";
-+    hash = "sha256-r26OLvxgLqF6v3BZOQqTMCmZUiugPMjooLJZ3x9cNdE=";
-   };
- 
--  cargoHash = "sha256-EBRphqhYtc/KK/kS1enN7xREZqC+Ou5xN2BsY9X7nj4=";
-+  cargoHash = "sha256-h8ltw6YaoRA5LN/s2m3/AD9bYUCQy4Nf8kOpEfGlH+U=";
- 
-   npmRoot = "node";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-npm-deps";
-     inherit (finalAttrs) version src;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
--    hash = "sha256-vCFjkWflQVn70SvXWod4clkl8woYNuHA9ZCJ86TDEtg=";
-+    hash = "sha256-s/N6bPvabtBc8NNKHdK4fzv2bXtBMTXUUISYAjiA0Uk=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 48831f08fb77..6e1236245097 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -45,13 +45,13 @@ let
-   webrtc = callPackage ./webrtc.nix { ringrtcSrc = ringrtc.src; };
-   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
- 
--  version = "8.35.0";
-+  version = "8.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-REvgZ3xp/29kokMB/ThR3ZdPjqJfRC8PH7dJ5F+mrPQ=";
-+    hash = "sha256-DH5VuHCSlDfS+tnjx5nWmm6FAttEhli2Yf+ODk+XYTE=";
-     # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
-     # are fetched separately below.
-     postFetch = ''
-@@ -87,7 +87,7 @@ let
-         pnpm config set fetch-timeout 300000
-       '';
-       fetcherVersion = 5;
--      hash = "sha256-QTtGgkRFQMiOs+g/enYq5Kt3sytiUiAHnFy/vibA/qE=";
-+      hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
-     };
- 
-     nativeBuildInputs = [
-@@ -195,7 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pnpm config set fetch-timeout 300000
-     '';
-     fetcherVersion = 5;
--    hash = "sha256-QTtGgkRFQMiOs+g/enYq5Kt3sytiUiAHnFy/vibA/qE=";
-+    hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
-   };
- 
-   env = {
-@@ -203,7 +203,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SIGNAL_ENV = "production";
-     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
-     # We set the source-changed date to match the corresponding upstream release date.
--    SOURCE_DATE_EPOCH = 1794438623;
-+    SOURCE_DATE_EPOCH = 1795099114;
-   };
- 
-   preBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 591107`
+Commit: [`6bbb9b3abdf4b3a54e0b246e4e6b9152f99ae2a5`](https://github.com/NixOS/nixpkgs/commit/6bbb9b3abdf4b3a54e0b246e4e6b9152f99ae2a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bbb9b3abdf4b3a54e0b246e4e6b9152f99ae2a5..pull/591107/head))
+Merge: [`b01691af44ebc491442f32b92e0d8c3f3305068f`](https://github.com/NixOS/nixpkgs/commit/b01691af44ebc491442f32b92e0d8c3f3305068f)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44847599789/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/c92kh6cfwzyygy66dw56xnciapyc4v5d-microhs-0.15.4.0 \
+  /nix/store/44vz7f0vgxp9nzbnf139yvybzn9w12ww-microhs-0.15.4.0-hugs \
+  /nix/store/7i4davw5gmb98jhzw8xf1wq3nzza3n09-hugs98-2006-09
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/y98r42s1ih08sks365iljgb2zldrmbzi-microhs-0.15.4.0 \
+  /nix/store/zaffwjvcnh1mhapw1k1kps9qfgp0lj19-microhs-0.15.4.0-hugs \
+  /nix/store/cbigc1vb272x3h84a2h5i4qi2gv3j39d-hugs98-2006-09
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/95rr3sxh2bwbxy17g26i9dxav48i3s11-microhs-0.15.4.0 \
+  /nix/store/ka7vpd8h2kii16wqlx6kl0pwqdg5370v-hugs98-2006-09 \
+  /nix/store/a5mc55nd6pcwcwx8c39hpf7j6qi5mk8b-microhs-0.15.4.0-hugs
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- haskell.compiler.microhs-boot
+- microhs (haskell.compiler.microhs)
+- hugs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- haskell.compiler.microhs-boot
+- microhs (haskell.compiler.microhs)
+- hugs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- microhs (haskell.compiler.microhs)
+- haskell.compiler.microhs-boot
+- hugs
