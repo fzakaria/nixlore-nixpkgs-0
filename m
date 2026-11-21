@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Stable_version:_zapzap_6.5.2.1_=E2=86=92_7.5.1?=
-Date: Sat, 21 Nov 2026 15:36:21 +0000
-Message-ID: <591260.c7065005324@nixpkgs.nixlore.dev>
-In-Reply-To: <591260@nixpkgs.nixlore.dev>
-References: <591260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gargoyle: patch CVE-2026-131873 and CVE-2026-131874
+Date: Sat, 21 Nov 2026 15:41:18 +0000
+Message-ID: <591259.r6006347979@nixpkgs.nixlore.dev>
+In-Reply-To: <591259@nixpkgs.nixlore.dev>
+References: <591259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591260#issuecomment-7065005324
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591259#pullrequestreview-6006347979
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
