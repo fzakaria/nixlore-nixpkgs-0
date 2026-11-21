@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: remove obsolete desktop launcher rewrite
-Date: Sat, 21 Nov 2026 12:42:43 +0000
-Message-ID: <591096.merged.1795264963@nixpkgs.nixlore.dev>
-In-Reply-To: <591096@nixpkgs.nixlore.dev>
-References: <591096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nix-secrets: init at 0.6.2
+Date: Sat, 21 Nov 2026 13:56:59 +0000
+Message-ID: <591061.c7063702908@nixpkgs.nixlore.dev>
+In-Reply-To: <591061@nixpkgs.nixlore.dev>
+References: <591061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591096
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591061#issuecomment-7063702908
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 936db47af90aaaf8e8865e2f9208eb3daa8bd9b0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8030
