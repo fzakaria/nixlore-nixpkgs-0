@@ -1,92 +1,154 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.knx-telegram-store: 0.15.2 -> 0.16.0
-Date: Fri, 20 Nov 2026 22:53:38 +0000
-Message-ID: <590365.c7052593624@nixpkgs.nixlore.dev>
-In-Reply-To: <590365@nixpkgs.nixlore.dev>
-References: <590365@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.{matrix,mosaic,toffee}:_0.2.0_?= =?utf-8?q?=E2=86=92_0.3.0?=
+Date: Sat, 21 Nov 2026 03:54:43 +0000
+Message-ID: <590396.c7056910500@nixpkgs.nixlore.dev>
+In-Reply-To: <590396@nixpkgs.nixlore.dev>
+References: <590396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590365#issuecomment-7052593624
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590396#issuecomment-7056910500
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Review result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+I tested this PR with `nixpkgs-review` on aarch64-darwin at commit `5631e529`.
 
-Command: `nixpkgs-review pr 590365`
-Commit: [`b172078c8dfa4cb929e8d9f699a64458ff9351dc`](https://github.com/NixOS/nixpkgs/commit/b172078c8dfa4cb929e8d9f699a64458ff9351dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b172078c8dfa4cb929e8d9f699a64458ff9351dc..pull/590365/head))
-Merge: [`8d5a512bc7d6826758969e35d401801594daeb2f`](https://github.com/NixOS/nixpkgs/commit/8d5a512bc7d6826758969e35d401801594daeb2f)
+Result:
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44831228951/attempts/1
+* ✅ `ocamlPackages.toffee` builds successfully.
+* ❌ `ocamlPackages.matrix` fails.
+* ❌ The packages depending on it, `mosaic`, `console`, `console-eio`, `k7` and `nixtamal`, fail as well.
 
-Download packages from cache:
+However, the failure is not introduced by the update to 0.3.0: version 0.2.0 on `master` already fails on Hydra with the same problem (build [354003743](https://hydra.nixos.org/build/354003743)).
+So this PR does not make the situation on Darwin worse, but it does not fix the existing failure either.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fxpn8ap5ny7zv8mfmdrqq63i080mzkxw-python3.14-knx-telegram-store-0.16.0-dist \
-  /nix/store/i70krcjjggchrvgyif01mgza3szmfdkq-python3.13-knx-telegram-store-0.16.0-dist \
-  /nix/store/w4sq2bcap639h29ghggahwkf5wfcn528-python3.14-knx-telegram-store-0.16.0 \
-  /nix/store/l07vma9pmm3cyl9y07vvffci11b8agmc-python3.13-knx-telegram-store-0.16.0 \
-  /nix/store/22fdm5cy4wmnnk6pmjdp4ld1jxdyvgpw-homeassistant-test-knx-2026.11.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/957nrykn70vf29w22gj94x7p70j69g4v-python3.13-knx-telegram-store-0.16.0-dist \
-  /nix/store/khv3kqlysvp1k7g9a6jf477mrf09pb87-homeassistant-test-knx-2026.11.2 \
-  /nix/store/sv7b5p9rz928ljc640xgzzf3d1s5ys18-python3.14-knx-telegram-store-0.16.0 \
-  /nix/store/m5v62mnlyibpraajsk42yg8g4qxy4vlr-python3.14-knx-telegram-store-0.16.0-dist \
-  /nix/store/iz43zbcikjmkkh0qcs4w4whv4vwsmg31-python3.13-knx-telegram-store-0.16.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/lgqkaa14c15155zh3vywfpi9ahhbiydj-python3.13-knx-telegram-store-0.16.0 \
-  /nix/store/sgdmyl2zzz3gl3i2hr95pf2asahkylqs-python3.13-knx-telegram-store-0.16.0-dist \
-  /nix/store/z0n7k7rx4mqnkqibrwiiqk9694ihp3al-python3.14-knx-telegram-store-0.16.0 \
-  /nix/store/5ddby1i7n7j94y4vl0frv6x40xpw7y0f-python3.14-knx-telegram-store-0.16.0-dist
-```
+## Cause
+
+The failures occur in `packages/matrix/test/test_runtime_pty.ml`. Two tests are affected:
+
+* `Signals › SIGTSTP stops the job`
+* `Signals › continued in the background, it stops again`
+
+Both tests call `ps` to read the process status. Since `ps` is not available in the build environment, the calls fail with the following error:
+`Unix.Unix_error(Unix.ENOENT, "create_process", "ps")`
+
+The Darwin builders build without a sandbox, which is why the pty tests are actually run there.
+
+## Approach already tested
+
+I tried adding `ps` from nixpkgs (`ps-adv_cmds-237`) to `nativeCheckInputs`.
+However, this does not solve the problem. Instead, the tests still fail, this time with messages such as:
+`ps: time: requires entitlement`
+
+The reason appears to be that only the Apple-signed `/bin/ps` is allowed to access the required process information.
+Using `/bin/ps` directly, however, would be an impure dependency and therefore not a suitable solution for nixpkgs.
+
+## Suggestion
+
+@toastal: How would you prefer to proceed here?
+I see two possible approaches:
+
+1. Skip only the two affected tests on Darwin, provided this can be configured accordingly via windtrap or dune.
+2. Skip the pty signal tests on Darwin entirely.
+
+I would be happy to create a follow-up PR implementing either of these solutions if needed.
+Such a fix would also resolve the existing ZHF failure on master: #584347.
+
+## AI assistance
+
+Claude Code (Claude Opus 5.5) assisted with the analysis, the review build and testing the `ps` approach. I verified the results myself.
+This text was first written in German and then machine-translated. The German original is attached below as a collapsible section.
+
+Original (German)
+**Ergebnis des Reviews**
+Ich habe den PR mit `nixpkgs-review` auf aarch64-darwin mit Commit `5631e529` getestet.
+Ergebnis:
+
+* ✅ `ocamlPackages.toffee` baut erfolgreich.
+* ❌ `ocamlPackages.matrix` schlägt fehl.
+* ❌ Die davon abhängigen Pakete `mosaic`, `console`, `console-eio`, `k7` und `nixtamal` schlagen ebenfalls fehl.
+
+Der Fehler wird allerdings nicht durch die Aktualisierung auf 0.3.0 eingeführt: Bereits Version 0.2.0 auf `master` schlägt auf Hydra mit demselben Problem fehl (Build 354003743).
+Der PR verschlechtert die Situation auf Darwin somit nicht, behebt den bestehenden Fehler aber auch nicht.
+
+**Ursache**
+Die Fehler treten in `packages/matrix/test/test_runtime_pty.ml` auf. Betroffen sind zwei Tests:
+
+* `Signals › SIGTSTP stops the job`
+* `Signals › continued in the background, it stops again`
+
+Beide Tests rufen `ps` auf, um den Prozessstatus auszulesen. Da `ps` in der Build-Umgebung nicht verfügbar ist, schlagen die Aufrufe mit folgendem Fehler fehl:
+`Unix.Unix_error(Unix.ENOENT, "create_process", "ps")`
+Die Darwin-Builder bauen ohne Sandbox, weshalb die Pty-Tests dort tatsächlich ausgeführt werden.
+
+**Bereits getesteter Ansatz**
+Ich habe versucht, `ps` aus nixpkgs (`ps-adv_cmds-237`) zu den `nativeCheckInputs` hinzuzufügen.
+Das löst das Problem allerdings nicht. Stattdessen scheitern die Tests weiterhin, diesmal mit Meldungen wie:
+`ps: time: requires entitlement`
+Der Grund scheint zu sein, dass nur das von Apple signierte `/bin/ps` auf die benötigten Prozessinformationen zugreifen darf.
+`/bin/ps` direkt zu verwenden wäre allerdings eine unreine Abhängigkeit und daher keine geeignete Lösung für nixpkgs.
+
+**Vorschlag**
+@toastal: Wie würdest du hier am liebsten vorgehen?
+Ich sehe zwei mögliche Ansätze:
+
+1. Nur die beiden betroffenen Tests auf Darwin überspringen, sofern sich das über windtrap oder dune entsprechend konfigurieren lässt.
+2. Die Pty-Signal-Tests auf Darwin vollständig überspringen.
+
+Ich kann bei Bedarf gerne einen Folge-PR erstellen, der eine der beiden Lösungen umsetzt.
+Ein entsprechender Fix würde nebenbei auch den bestehenden ZHF-Fehler auf master beheben: #584347.
+
+**KI-Unterstützung**
+Claude Code (Claude Opus 5.5) hat bei der Analyse, dem Review-Build und dem Test des `ps`-Ansatzes unterstützt. Ich habe die Ergebnisse selbst überprüft.
+Der Text wurde zunächst auf Deutsch erstellt und anschließend maschinell übersetzt. Das deutsche Original ist unten als aufklappbarer Anhang beigefügt.
+
+nixpkgs-review report
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590396`
+Commit: `5631e52908b1a87d568b3a0d9e0c3274d3dc2e45`
+
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :x: 6 packages failed to build:
 
-- python314Packages.knx-telegram-store
-- python313Packages.knx-telegram-store
-- tests.home-assistant-components.knx
+- nixtamal
+- ocamlPackages.console (ocamlPackages_latest.console)
+- ocamlPackages.console-eio (ocamlPackages_latest.console-eio)
+- ocamlPackages.k7 (ocamlPackages_latest.k7)
+- ocamlPackages.matrix (ocamlPackages_latest.matrix)
+- ocamlPackages.mosaic (ocamlPackages_latest.mosaic)
 
----
-### `aarch64-linux`
+  :white_check_mark: 1 package built:
 
-  :white_check_mark: 3 packages built:
-
-- python314Packages.knx-telegram-store
-- python313Packages.knx-telegram-store
-- tests.home-assistant-components.knx
+- ocamlPackages.toffee (ocamlPackages_latest.toffee)
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+ocamlPackages.matrix
+<pre>
+(cd _build/default/packages/matrix/test/cli &amp;&amp; ./test_cli_pty.exe)
+matrix.cli.pty: 46 tests
+slow tests (12, over 1s):
+  3.5s  prompts › a choice
+  2.6s  prompts › a masked secret
+  2.5s  live › in the background
+  2.4s  prompts › a confirmation
+  2.0s  live › a tick
+  1.8s  outputs › quiet and json
+  1.8s  live › a child&#x27;s output
+  1.7s  prompts › lines held while asked
+  1.4s  live › a live inside a live
+  1.3s  live › Ctrl+S, then Ctrl+C
+  1.1s  live › lines above, the last frame stays
+  1.0s  outputs › how progress shows
 
-- python313Packages.knx-telegram-store
-- python314Packages.knx-telegram-store
+46 passed in 34.4s.
+Done: 99% (666/668, 2 left, 1 failed) (jobs: 1)
+                                               </pre>
