@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/minfeatures: init from minver.nix
-Date: Tue, 10 Nov 2026 18:07:00 +0000
-Message-ID: <433057.c6775228011@nixpkgs.nixlore.dev>
-In-Reply-To: <433057@nixpkgs.nixlore.dev>
-References: <433057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/zcfan: init
+Date: Sat, 21 Nov 2026 15:50:15 +0000
+Message-ID: <433230.r6006384559@nixpkgs.nixlore.dev>
+In-Reply-To: <433230@nixpkgs.nixlore.dev>
+References: <433230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433057#issuecomment-6775228011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433230#pullrequestreview-6006384559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for contributing to the documentation.
 
-https://discourse.nixos.org/t/from-argument-patterns-to-pattern-matching/81053/11
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
