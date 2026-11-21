@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsender: 1.6.4 -> 1.6.5
-Date: Sat, 21 Nov 2026 01:13:48 +0000
-Message-ID: <591114.patch.bf5c786448f1@nixpkgs.nixlore.dev>
-In-Reply-To: <591114@nixpkgs.nixlore.dev>
-References: <591114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] windows.sdk: 17.14.37411.7 -> 17.14.37906.3
+Date: Sat, 21 Nov 2026 01:15:11 +0000
+Message-ID: <591115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591114/commits/bf5c786448f1374cc3f7d176d2a3e88712527d9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591115
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gs/gsender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updates the `windows.sdk` to `17.14.37906.3`.
+Fixes `gnused` with missing headers on ucrt. See https://github.com/NixOS/nixpkgs/pull/591142 that is based on this pr.
 
-diff --git a/pkgs/by-name/gs/gsender/package.nix b/pkgs/by-name/gs/gsender/package.nix
-index 833a221124cb..6f6a51d913a8 100644
---- a/pkgs/by-name/gs/gsender/package.nix
-+++ b/pkgs/by-name/gs/gsender/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- appimageTools.wrapType2 (finalAttrs: {
--  version = "1.6.4";
-+  version = "1.6.5";
-   pname = "gsender";
- 
-   src = fetchurl {
-     url = "https://github.com/Sienci-Labs/gsender/releases/download/v${finalAttrs.version}/gSender-${finalAttrs.version}-Linux-Intel-64Bit.AppImage";
--    hash = "sha256-N8jAy5+2UPC7trtUF7kVztDA3aiFyHEAcyfcCobIRe4=";
-+    hash = "sha256-TyNpwJWdY8NO0BHznrsTPu/EbOh73Jih4BhkN8S7xZY=";
-   };
- 
-   extraInstallCommands = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591115
+base-commit: f94aa15442be86b35b0237aafb1f0b5780ffe360
