@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: wake on the notify thread when a container is ready
-Date: Sat, 21 Nov 2026 18:09:30 +0000
-Message-ID: <591013.closed.1795284570@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 18:09:32 +0000
+Message-ID: <591013.reopened.1795284572@nixpkgs.nixlore.dev>
 In-Reply-To: <591013@nixpkgs.nixlore.dev>
 References: <591013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
