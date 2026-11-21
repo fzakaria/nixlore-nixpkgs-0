@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dettato: init at 2.0.0
-Date: Sat, 21 Nov 2026 21:41:58 +0000
-Message-ID: <591270.rc4655131440@nixpkgs.nixlore.dev>
-In-Reply-To: <591270.patch.5ac4f2f124ea@nixpkgs.nixlore.dev>
-References: <591270@nixpkgs.nixlore.dev> <591270.patch.5ac4f2f124ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: change mod_muc default to upstream
+Date: Sat, 21 Nov 2026 21:54:22 +0000
+Message-ID: <591294.r6008444256@nixpkgs.nixlore.dev>
+In-Reply-To: <591294@nixpkgs.nixlore.dev>
+References: <591294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591270#discussion_r4655131440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591294#pullrequestreview-6008444256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dettato/default.nix b/pkgs/development/python-modules/dettato/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  soundfile,
-> +  soxr,
-> +  pretty-midi,
-> +  huggingface-hub,
-> +  safetensors,
-> +}:
-> +
-> +buildPythonPackage rec {
+Thanks for contributing to the documentation.
 
-```suggestion
-buildPythonPackage (finalAttrs: {
-```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
