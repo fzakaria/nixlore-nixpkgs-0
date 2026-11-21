@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dnspython: 2.9.1 -> 2.9.2
-Date: Sat, 21 Nov 2026 13:39:00 +0000
-Message-ID: <591186.c7063456855@nixpkgs.nixlore.dev>
-In-Reply-To: <591186@nixpkgs.nixlore.dev>
-References: <591186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 3.99.0 -> 3.100.0
+Date: Sat, 21 Nov 2026 13:49:41 +0000
+Message-ID: <591192.r6005652369@nixpkgs.nixlore.dev>
+In-Reply-To: <591192@nixpkgs.nixlore.dev>
+References: <591192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591186#issuecomment-7063456855
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591192#pullrequestreview-6005652369
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you mean to push again? Your request to try again came after the last build failure, but with no new code.
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
