@@ -1,17 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] classicube: 1.3.9 -> 1.4.0
-Date: Sat, 21 Nov 2026 16:12:40 +0000
-Message-ID: <590199.r6006492976@nixpkgs.nixlore.dev>
-In-Reply-To: <590199@nixpkgs.nixlore.dev>
-References: <590199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.6.9 -> 4.6.10
+Date: Sat, 21 Nov 2026 17:56:13 +0000
+Message-ID: <590193.c7066877703@nixpkgs.nixlore.dev>
+In-Reply-To: <590193@nixpkgs.nixlore.dev>
+References: <590193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590199#pullrequestreview-6006492976
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590193#issuecomment-7066877703
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Need to apply https://github.com/NixOS/nixpkgs/pull/591389 first.
