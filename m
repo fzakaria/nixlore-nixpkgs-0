@@ -1,48 +1,55 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "albertbogusz" <albertbogusz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.20 -> 3.3.21
-Date: Sat, 21 Nov 2026 19:49:00 +0000
-Message-ID: <591417.r6007766331@nixpkgs.nixlore.dev>
-In-Reply-To: <591417@nixpkgs.nixlore.dev>
-References: <591417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/limine: Add expandGenerations option
+Date: Sat, 21 Nov 2026 19:50:46 +0000
+Message-ID: <591438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591417#pullrequestreview-6007766331
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591438
+X-GitHub-Login: albertbogusz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adds `boot.loader.limine.expandGenerations` which controls whether the top-level generation directories/groups in the boot menu are expanded by default. Defaults to `true`, matching current behaviour.
 
-## :white_check_mark: `nixpkgs-review` result for [#591417](https://github.com/NixOS/nixpkgs/pull/591417)
+As per [Limine's config docs](https://github.com/limine-bootloader/limine/blob/trunk/CONFIG.md#menu-entries-and-sub-entries), a directory entry is expanded by default if its name is prefixed with `+`. When the option is `false`, the `+` is omitted.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+I've tested this on my machine by replacing the stock module with this diff. Disabling the option rightly makes the entry collapsed.
 
-Command: `nixpkgs-review pr 591417`
-Commit: [`08706988e7e69c6f1391cf6385045d6af54246d9`](https://github.com/NixOS/nixpkgs/commit/08706988e7e69c6f1391cf6385045d6af54246d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08706988e7e69c6f1391cf6385045d6af54246d9..pull/591417/head))
-Merge: [`31c9b5092de429578d510a863b515b2139838e93`](https://github.com/NixOS/nixpkgs/commit/31c9b5092de429578d510a863b515b2139838e93)
+## Things done
 
-Logs: https://github.com/diogotcorreia/nixpkgs-review-gha/actions/runs/44941851718/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- etherpad-lite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- etherpad-lite
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- etherpad-lite
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/591438
+base-commit: e5c6834eda1b7b3edaa216ab6d91a30355e5b4f6
