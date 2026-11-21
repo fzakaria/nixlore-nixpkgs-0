@@ -1,49 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineconemc: 11.1.1 -> 11.1.2
-Date: Sat, 21 Nov 2026 14:12:59 +0000
-Message-ID: <591327.c7063913338@nixpkgs.nixlore.dev>
-In-Reply-To: <591327@nixpkgs.nixlore.dev>
-References: <591327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deskreen: use finalAttrs
+Date: Sat, 21 Nov 2026 14:13:07 +0000
+Message-ID: <591336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591327#issuecomment-7063913338
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591336
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+use finalAttrs pattern in appimageTools
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8b1d2b3`](https://github.com/Defelo/nixpkgs-review-gha/commit/8b1d2b3375bba23a16a3c366a275548be097dc64))
+Part of https://github.com/NixOS/nixpkgs/issues/578068
 
-Command: `nixpkgs-review pr 591327`
-Commit: [`69e9cfe5ac5cc8d7bab36016080b016d4b7eceb0`](https://github.com/NixOS/nixpkgs/commit/69e9cfe5ac5cc8d7bab36016080b016d4b7eceb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69e9cfe5ac5cc8d7bab36016080b016d4b7eceb0..pull/591327/head))
-Merge: [`29d71284c3d403a954bfda9e56d5e9215d05ffe1`](https://github.com/NixOS/nixpkgs/commit/29d71284c3d403a954bfda9e56d5e9215d05ffe1)
+## Things done
 
-Triggered by @sachin-sankar (73470743)
-Logs: https://github.com/sachin-sankar/nixpkgs-review-gha/actions/runs/44911145205/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- pineconemc-unwrapped
-- pineconemc
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- pineconemc-unwrapped
-- pineconemc
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- pineconemc
-- pineconemc-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/591336
+base-commit: 2eadf6544c91931d8784f3dfbcd25e071e639eaa
