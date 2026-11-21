@@ -1,33 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.aotriton: fix build with Triton 3.9
-Date: Fri, 20 Nov 2026 23:33:39 +0000
-Message-ID: <589629.c7053252635@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 00:19:33 +0000
+Message-ID: <589629.c7053981531@nixpkgs.nixlore.dev>
 In-Reply-To: <589629@nixpkgs.nixlore.dev>
 References: <589629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589629#issuecomment-7053252635
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589629#issuecomment-7053981531
+X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're building this change locally here's an overlay to shorten the `aotriton` build:
+Unfortunately `supportedTargets'` in `aotriton` (as well as generally throughout `rocmPackages`) filters out many actually supported ISAs (for some reason), e.g. `gfx1103`, so people (at least me) already used to rebuild the needed part of ROCm set each time something changes.
 
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      rocmPackages = prev.rocmPackages.overrideScope (
-        rfinal: rprev: {
-          aotriton =
-            assert rprev.aotriton.version == "0.12b";
-            rprev.aotriton.override {
-              gpuTargets = [ "gfx1100" ]; # CHANGEME: should match the card(s) on the system you're building for
-            };
-        }
-      );
-    })
-  ];
-```
-
-Keep this only while `aotriton` isn't in `cache.nixos.org` or you'll be building every you switch.
+It'd be nice to have a more cleanly defined way `gpuTargets` are inherited between packages. Would have been even better if packages were taking only one target ISA, rather than a list, because the present way some packages do support an ISA, while their build input doesn't, which is very strange.
