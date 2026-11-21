@@ -1,15 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rdebugger.r-debugger: init at 0.5.6
-Date: Fri, 20 Nov 2026 16:15:17 +0000
-Message-ID: <571721.c7044499089@nixpkgs.nixlore.dev>
-In-Reply-To: <571721@nixpkgs.nixlore.dev>
-References: <571721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildJavaPackage: init
+Date: Sat, 21 Nov 2026 12:38:35 +0000
+Message-ID: <571763.rc4652507817@nixpkgs.nixlore.dev>
+In-Reply-To: <571763.patch.59a82b3fc551@nixpkgs.nixlore.dev>
+References: <571763@nixpkgs.nixlore.dev> <571763.patch.59a82b3fc551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571721#issuecomment-7044499089
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571763#discussion_r4652507817
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be better to have the extension living in its own folder, like you did with the previous PR.
+> diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+
+Adding the new h2 section changes the structure of the whole page/file.
+
+- h1: Java (this page is about Java)
+  - content about … ? First sentence says Ant-based Java packages.
+  - h2: `buildJavaPackage`
+    - content about `buildJavaPackage`
+
+The existing content should also be nested under an h2, so that it's on the same level as the new section:
+
+- h1: Java (this page is about Java)
+  - h2: XYZ
+    - content: Ant-based Java packages …
+  - h2: `buildJavaPackage`
+    - content: `buildJavaPackage`
