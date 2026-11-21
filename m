@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.70.2 -> 2.72.0
-Date: Sat, 21 Nov 2026 18:59:54 +0000
-Message-ID: <589021.merged.1795287594@nixpkgs.nixlore.dev>
-In-Reply-To: <589021@nixpkgs.nixlore.dev>
-References: <589021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.27.1 -> 0.27.2
+Date: Sat, 21 Nov 2026 23:38:31 +0000
+Message-ID: <589033.rc4655562279@nixpkgs.nixlore.dev>
+In-Reply-To: <589033.patch.d8b63803300d@nixpkgs.nixlore.dev>
+References: <589033@nixpkgs.nixlore.dev> <589033.patch.d8b63803300d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589033#discussion_r4655562279
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f114017d0879338dc028e5dadfea95f4178a74cd.
+> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+
+Note: I think we can remove this patch now, it should have already been included in v27.0.0.
