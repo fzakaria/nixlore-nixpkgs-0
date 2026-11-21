@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.tinyhtml5: pin to flit-core 3.x
-Date: Sat, 21 Nov 2026 22:08:07 +0000
-Message-ID: <591501.patch.2275e1e8d964@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.recurring-ical-events: relax python-dateutil constraint
+Date: Sat, 21 Nov 2026 22:08:08 +0000
+Message-ID: <591501.patch.7ade62cbc30d@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/2275e1e8d964ed6024171461ae88f1bc67bc79a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/7ade62cbc30de20777770033bb6af016c8da7ef9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tinyhtml5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/recurring-ical-events/default.nix           | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tinyhtml5/default.nix b/pkgs/development/python-modules/tinyhtml5/default.nix
-index 215c97897208..78a6e2744751 100644
---- a/pkgs/development/python-modules/tinyhtml5/default.nix
-+++ b/pkgs/development/python-modules/tinyhtml5/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
+index 5d2696e2e781..a5ea16712250 100644
+--- a/pkgs/development/python-modules/recurring-ical-events/default.nix
++++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
+@@ -2,7 +2,6 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
--  flit-core,
-+  flit-core_3,
-   webencodings,
-   pytestCheckHook,
- }:
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   };
- 
-   build-system = [
--    flit-core
-+    flit-core_3
+-  git,
+   hatch-vcs,
+   hatchling,
+   icalendar,
+@@ -44,6 +43,8 @@ buildPythonPackage rec {
+     x-wr-timezone
    ];
  
-   dependencies = [
++  pythonRelaxDeps = [ "python-dateutil" ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytz
