@@ -1,43 +1,37 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice: remove obsolete desktop launcher rewrite
-Date: Sat, 21 Nov 2026 00:31:11 +0000
-Message-ID: <591096.patch.89dceaebaa9e@nixpkgs.nixlore.dev>
-In-Reply-To: <591096@nixpkgs.nixlore.dev>
-References: <591096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 8.6.0 -> 8.6.1
+Date: Sat, 21 Nov 2026 00:32:06 +0000
+Message-ID: <591094.c7054190176@nixpkgs.nixlore.dev>
+In-Reply-To: <591094@nixpkgs.nixlore.dev>
+References: <591094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591096/commits/89dceaebaa9e8b52eeb5bdc61ae39aea29d30abf
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591094#issuecomment-7054190176
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/applications/office/libreoffice/wrapper.nix | 6 ------
- 1 file changed, 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
-index d03994364fb3..4f8f0652779d 100644
---- a/pkgs/applications/office/libreoffice/wrapper.nix
-+++ b/pkgs/applications/office/libreoffice/wrapper.nix
-@@ -24,8 +24,6 @@
- 
- let
-   inherit (unwrapped) version;
--  major = lib.versions.major version;
--  minor = lib.versions.minor version;
- 
-   makeWrapperArgs = builtins.concatStringsSep " " (
-     [
-@@ -165,10 +163,6 @@ runCommand "${unwrapped.name}-wrapped"
-           ln -s $dir $out/share/
-         fi
-       done
--      for f in $out/share/applications/*.desktop; do
--        substituteInPlace "$f" \
--          --replace "Exec=libreoffice${major}.${minor}" "Exec=soffice"
--      done
- 
-       mkdir -p $out/bin
-       mkdir -p $out/lib/libreoffice/program
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9cafccb`](https://github.com/Defelo/nixpkgs-review-gha/commit/9cafccbdd8e2be97ea309cb430e226cbfd56a7cc))
+
+Command: `nixpkgs-review pr 591094`
+Commit: [`13f399b43a4074f369aca45d029b9e56da8c0817`](https://github.com/NixOS/nixpkgs/commit/13f399b43a4074f369aca45d029b9e56da8c0817) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13f399b43a4074f369aca45d029b9e56da8c0817..pull/591094/head))
+Merge: [`c5eb37839da056de00a873e76fa632063354e7b9`](https://github.com/NixOS/nixpkgs/commit/c5eb37839da056de00a873e76fa632063354e7b9)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44843739523/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- naps2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- naps2
