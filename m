@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgfmt: 2.3.2 -> 2.3.5
-Date: Sat, 21 Nov 2026 23:44:05 +0000
-Message-ID: <591089.c7071069208@nixpkgs.nixlore.dev>
-In-Reply-To: <591089@nixpkgs.nixlore.dev>
-References: <591089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.22.1 -> 1.23.0
+Date: Sat, 21 Nov 2026 23:44:54 +0000
+Message-ID: <591092.c7071077786@nixpkgs.nixlore.dev>
+In-Reply-To: <591092@nixpkgs.nixlore.dev>
+References: <591092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591089#issuecomment-7071069208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591092#issuecomment-7071077786
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
 
-Command: `nixpkgs-review pr 591089`
-Commit: [`ed5a1beb39f7cbe7ff1ecf8e20b0c202b0223c47`](https://github.com/NixOS/nixpkgs/commit/ed5a1beb39f7cbe7ff1ecf8e20b0c202b0223c47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed5a1beb39f7cbe7ff1ecf8e20b0c202b0223c47..pull/591089/head))
-Merge: [`9420e76f3c5b1b6ea13ee785f811696965a0170f`](https://github.com/NixOS/nixpkgs/commit/9420e76f3c5b1b6ea13ee785f811696965a0170f)
+Command: `nixpkgs-review pr 591092`
+Commit: [`8749cb964d630674bcac1a28f4aa537b87d8e6b8`](https://github.com/NixOS/nixpkgs/commit/8749cb964d630674bcac1a28f4aa537b87d8e6b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8749cb964d630674bcac1a28f4aa537b87d8e6b8..pull/591092/head))
+Merge: [`fa43d3db75c42a6fac8d3a5c9b7ce83f72506aeb`](https://github.com/NixOS/nixpkgs/commit/fa43d3db75c42a6fac8d3a5c9b7ce83f72506aeb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44962479185/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44962333860/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/dwnjyi27iy0qvhwx07i934y055rbb8vc-pgfmt-2.3.4
+  /nix/store/blc7pcad3c0qq9f02sspqax504dkn3cq-openfga-1.23.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/22sc70i0p75dgmlc64pdsmnamz1xvirw-pgfmt-2.3.4
+  /nix/store/jd87n4aqxgad6xny11jbvcsibcarv2c2-openfga-1.23.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1pbhq6x81ickfgsh1780dfgybnrcklhn-pgfmt-2.3.4
+  /nix/store/q58wwfxnk265y9fbdj30xb24qiba95j8-openfga-1.23.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- pgfmt
+- openfga
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- pgfmt
+- openfga
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- pgfmt
+- openfga
