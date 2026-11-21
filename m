@@ -1,17 +1,25 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nanobind{,_3}: fix build on free-threaded Python
-Date: Sat, 21 Nov 2026 12:32:51 +0000
-Message-ID: <583989.r6005204078@nixpkgs.nixlore.dev>
-In-Reply-To: <583989@nixpkgs.nixlore.dev>
-References: <583989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/zammad: various refactorings
+Date: Sat, 21 Nov 2026 18:52:29 +0000
+Message-ID: <583972.rc4654394844@nixpkgs.nixlore.dev>
+In-Reply-To: <583972.rc4644951618@nixpkgs.nixlore.dev>
+References: <583972@nixpkgs.nixlore.dev> <583972.rc4644951618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583989#pullrequestreview-6005204078
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583972#discussion_r4654394844
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/zammad.nix b/nixos/tests/zammad.nix
+> @@ -8,26 +8,19 @@
+>      netali
+>    ];
+>  
+> -  nodes.machine = {
+> -    virtualisation = {
+> -      memorySize = 2048;
+> +  containers.machine = {
 
-Reviewed-by: trespaul <trespaul@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/478109
