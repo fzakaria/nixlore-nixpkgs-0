@@ -1,31 +1,63 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dart.sqlite3: add SQLCipher hashes for 3.9.1
-Date: Sat, 21 Nov 2026 10:04:04 +0000
-Message-ID: <591227.patch.4c807c6b3555@nixpkgs.nixlore.dev>
-In-Reply-To: <591227@nixpkgs.nixlore.dev>
-References: <591227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: use supported bug report substitutions
+Date: Sat, 21 Nov 2026 10:04:25 +0000
+Message-ID: <591228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591227/commits/4c807c6b35552fc4643e838b0943d63fc017169c
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591228
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/dart/package-source-builders/sqlite3/default.nix  | 2 ++
- 1 file changed, 2 insertions(+)
+## Summary
 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-index 8f92004ade96..cf592028703e 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-@@ -24,6 +24,8 @@ let
-         }.so";
-         sha256 =
-           {
-+            _3_9_1-aarch64-linux = "sha256-scnT0Lcjjc1YKwLNTbyh3x7FtN2HhpJaTauHQOZevVk=";
-+            _3_9_1-x86_64-linux = "sha256-4Dw8iqUZzlgb/4jXIDv37xAfh2dQrNTgp78s8FWq4PE=";
-             _3_7_0-aarch64-linux = "sha256-XzJyz2ThlbdsvsiORjJuTO2bzi4YbUuwqvC/dspnLvA=";
-             _3_7_0-x86_64-linux = "sha256-ncTXhpLnz7shUSvmBkmLknrRpxPAexho/wMEp1Sja3I=";
-             _3_5_0-aarch64-linux = "sha256-m2Op1KowdxErQ9nFa1+0TIshwjBSdXdrnlsyO4mULos=";
+`builder.sh` still uses the deprecated `--replace` option to rewrite the hardcoded `/bin/grep` and `/bin/ls` paths in `nvidia-bug-report.sh`.
+
+This change switches both substitutions to `--replace-warn`, preserving warnings when the expected strings are missing while avoiding the deprecation warning.
+
+## Testing
+
+Validated in an isolated `x86_64-linux` test using `nvidia-bug-report.sh` extracted from NVIDIA driver 615.78.08 and the Nixpkgs `stdenv` substitution functions.
+
+- The resulting script is byte-for-byte identical before and after the change.
+- `bash -n` passes.
+- The substitution deprecation warning is eliminated.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591228
+base-commit: 76f4ea09c7b35ce90fd3781d72e7069ee744c55b
