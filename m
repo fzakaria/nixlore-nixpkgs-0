@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.blastem: 0-unstable-2026-11-08 -> 0-unstable-2026-11-21
-Date: Sat, 21 Nov 2026 23:01:34 +0000
-Message-ID: <591487.c7070589907@nixpkgs.nixlore.dev>
-In-Reply-To: <591487@nixpkgs.nixlore.dev>
-References: <591487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldapin: 0.1.1 -> 0.1.2
+Date: Sat, 21 Nov 2026 23:02:09 +0000
+Message-ID: <591489.merged.1795302129@nixpkgs.nixlore.dev>
+In-Reply-To: <591489@nixpkgs.nixlore.dev>
+References: <591489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591487#issuecomment-7070589907
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591489
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 648697ecf88fd45b1b0b233cff31004d83c979c5.
