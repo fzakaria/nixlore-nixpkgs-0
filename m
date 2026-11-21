@@ -1,15 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.19 -> 3.3.20
-Date: Sat, 21 Nov 2026 18:45:25 +0000
-Message-ID: <590882.c7067489276@nixpkgs.nixlore.dev>
-In-Reply-To: <590882@nixpkgs.nixlore.dev>
-References: <590882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.13.0 -> 3.0.1
+Date: Sat, 21 Nov 2026 18:45:53 +0000
+Message-ID: <590890.rc4654363071@nixpkgs.nixlore.dev>
+In-Reply-To: <590890.r6007271585@nixpkgs.nixlore.dev>
+References: <590890@nixpkgs.nixlore.dev> <590890.r6007271585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590882#issuecomment-7067489276
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590890#discussion_r4654363071
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, i can understand the rationale from a maintainer perspective. I really just have to somewhat manage my inbox and workload. :)
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -16,7 +16,25 @@
+> [...]
+> +    };
+> +  }
+> +  ```
+> +
+> +  The module creates the library folder and grants Aurral access to it.
+> +  `LIBRARY_FOLDER` replaces the deprecated `DOWNLOAD_FOLDER`.
+> +  The module still supports `DOWNLOAD_FOLDER`.
+> +  Complete database migrations on Aurral 2.x before upgrading.
+
+We should be explicit that db migration to 2.13 should happen first. If a user is on 2.12 or below, then may have a problem.
