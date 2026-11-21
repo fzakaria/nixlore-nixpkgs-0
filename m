@@ -1,64 +1,34 @@
 From: "ostermayer" <ostermayer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/duplicity: restrict the archive dir and make the first backup work
-Date: Sat, 21 Nov 2026 13:47:00 +0000
-Message-ID: <591319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/duplicity: make the archive dir private
+Date: Sat, 21 Nov 2026 13:47:01 +0000
+Message-ID: <591319.patch.47ed830082bc@nixpkgs.nixlore.dev>
+In-Reply-To: <591319@nixpkgs.nixlore.dev>
+References: <591319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591319/commits/47ed830082bc8f75a009a595f9cac77c056b12db
 X-GitHub-Login: ostermayer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reviewed and tested this code, which I prepared with Claude Code.
-
-## Changes
-
-- Restrict duplicity archive directory and file permissions so local users cannot read backup manifests.
-- Make the first duplicity backup work when `fullIfOlderThan = "never"`.
-
-## Impact
-
-- Protects backup metadata and improves backup reliability.
-
-## Validation
-
-- duplicity: before-and-after VM tests for permissions and initial backup creation.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591319
-base-commit: c476bd8a554ab9ed57b472abe998e1954748a792
+ nixos/modules/services/backup/duplicity.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
+index b4d9c94748d5..9fce2e66d8a4 100644
+--- a/nixos/modules/services/backup/duplicity.nix
++++ b/nixos/modules/services/backup/duplicity.nix
+@@ -225,6 +225,10 @@ in
+           ProtectSystem = "strict";
+           ProtectHome = "read-only";
+           StateDirectory = baseNameOf stateDirectory;
++          # The archive dir holds unencrypted manifests and signatures, which
++          # list every backed-up path with its owner, mode and size.
++          StateDirectoryMode = "0700";
++          UMask = "0077";
+         }
+         // lib.optionalAttrs (localTarget != null) {
+           ReadWritePaths = localTarget;
