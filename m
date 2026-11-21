@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb: 2.32.0 -> 2.32.1
-Date: Sat, 21 Nov 2026 23:25:51 +0000
-Message-ID: <591473.merged.1795303551@nixpkgs.nixlore.dev>
-In-Reply-To: <591473@nixpkgs.nixlore.dev>
-References: <591473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] m1n1: 2.0.0 -> 2.0.1
+Date: Sat, 21 Nov 2026 23:36:32 +0000
+Message-ID: <591481.r6008877529@nixpkgs.nixlore.dev>
+In-Reply-To: <591481@nixpkgs.nixlore.dev>
+References: <591481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591473
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591481#pullrequestreview-6008877529
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f86b7e666f2e44082ddb793cd6b47639e1203179.
+Approved.
+
+LGTM, builds and runs on my M2 MBA
+
+Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
