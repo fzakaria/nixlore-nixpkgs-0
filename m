@@ -1,26 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake.setupHook: make parallel checking and installing follow parallel building
-Date: Sat, 21 Nov 2026 19:12:58 +0000
-Message-ID: <591426.r6007593078@nixpkgs.nixlore.dev>
-In-Reply-To: <591426@nixpkgs.nixlore.dev>
-References: <591426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gomuks-desktop: init at 26.07
+Date: Sat, 21 Nov 2026 19:19:14 +0000
+Message-ID: <591427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591426#pullrequestreview-6007593078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591427
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Bot-based backport to `release-26.05`, triggered by a label in #543940.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591427
+base-commit: ed3f8cab86972c892eeaf8d4b17746dc3d1e0cde
