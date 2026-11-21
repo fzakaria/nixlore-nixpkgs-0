@@ -1,36 +1,18 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.siuba: fix build with pandas 3
-Date: Sat, 21 Nov 2026 06:54:05 +0000
-Message-ID: <591189.patch.703a359baa4e@nixpkgs.nixlore.dev>
-In-Reply-To: <591189@nixpkgs.nixlore.dev>
-References: <591189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnused: fix build on MinGW
+Date: Sat, 21 Nov 2026 06:59:57 +0000
+Message-ID: <591142.c7058965418@nixpkgs.nixlore.dev>
+In-Reply-To: <591142@nixpkgs.nixlore.dev>
+References: <591142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591189/commits/703a359baa4e9a81154a3c04fb5bab11ca958195
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591142#issuecomment-7058965418
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/development/python-modules/siuba/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> We should not be mixing mingw and visual studio like that. What is the failure without the build inputs change?
 
-diff --git a/pkgs/development/python-modules/siuba/default.nix b/pkgs/development/python-modules/siuba/default.nix
-index 6a6819a57c2a..9906521d9506 100644
---- a/pkgs/development/python-modules/siuba/default.nix
-+++ b/pkgs/development/python-modules/siuba/default.nix
-@@ -27,6 +27,12 @@ buildPythonPackage rec {
-     hash = "sha256-rd/yQH3sbZqQAQ1AN44vChe30GMJuIlZj3Ccfv1m3lU=";
-   };
- 
-+  # Remove an unused import of a private module removed in pandas 3.
-+  postPatch = ''
-+    substituteInPlace siuba/dply/verbs.py \
-+      --replace-fail 'from pandas.core.reshape.util import cartesian_product' ""
-+  '';
-+
-   propagatedBuildInputs = [
-     numpy
-     pandas
+Just seems like updating the sdk fixes the issue. Huh
+I was getting: https://termbin.com/o5djq
