@@ -1,51 +1,64 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rhit: init at 2.0.4
-Date: Sat, 21 Nov 2026 11:26:37 +0000
-Message-ID: <591246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rhit: init at 2.0.4
+Date: Sat, 21 Nov 2026 11:26:38 +0000
+Message-ID: <591246.patch.c8dc4bf2a2d8@nixpkgs.nixlore.dev>
+In-Reply-To: <591246@nixpkgs.nixlore.dev>
+References: <591246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591246/commits/c8dc4bf2a2d8623c92c987e896810207fe52fb67
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [rhit](https://dystroy.org/rhit), an nginx log analyzer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591246
-base-commit: c5d64412a99962491c3d5fc1adf0c506276a32cc
+ pkgs/by-name/rh/rhit/package.nix | 39 ++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/rh/rhit/package.nix
+
+diff --git a/pkgs/by-name/rh/rhit/package.nix b/pkgs/by-name/rh/rhit/package.nix
+new file mode 100644
+index 000000000000..29b8f22b4e73
+--- /dev/null
++++ b/pkgs/by-name/rh/rhit/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rhit";
++  version = "2.0.4";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Canop";
++    repo = "rhit";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JPEtATa57/ODYTbandGQkDdE8yBAGu6uXXuGEMaVg58=";
++  };
++
++  cargoHash = "sha256-CfjZK9CqZC45rk0Gucl0K7El6QOOt2/DRv1gQK/QJx4=";
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://dystroy.org/rhit/";
++    description = "Nginx log explorer";
++    changelog = "https://github.com/Canop/rhit/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "rhit";
++  };
++})
