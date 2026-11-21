@@ -1,38 +1,27 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bigquery-emulator: fix build with Go 1.27
-Date: Sat, 21 Nov 2026 07:22:50 +0000
-Message-ID: <591193.patch.b8d1da885b0f@nixpkgs.nixlore.dev>
-In-Reply-To: <591193@nixpkgs.nixlore.dev>
-References: <591193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dnspython: 2.9.1 -> 2.9.2
+Date: Sat, 21 Nov 2026 07:32:25 +0000
+Message-ID: <591186.c7059325393@nixpkgs.nixlore.dev>
+In-Reply-To: <591186@nixpkgs.nixlore.dev>
+References: <591186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591193/commits/b8d1da885b0f615b637fb6509ddebbe25ed10aa0
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591186#issuecomment-7059325393
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/bi/bigquery-emulator/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bigquery-emulator/package.nix b/pkgs/by-name/bi/bigquery-emulator/package.nix
-index 8922c9217508..12513d38fddc 100644
---- a/pkgs/by-name/bi/bigquery-emulator/package.nix
-+++ b/pkgs/by-name/bi/bigquery-emulator/package.nix
-@@ -27,6 +27,14 @@ buildGoModule.override
-       rm -r internal/cmd/generator
-     '';
- 
-+    tags = [
-+      # grpc uses http2.TrailerPrefix, which x/net only defines on Go 1.27 with http2legacy
-+      # https://github.com/golang/net/commit/49810da71b9026da9e0d028a6ad8c7730c52d9c4
-+      # https://github.com/grpc/grpc-go/issues/9206
-+      # Drop once upstream bumps x/net: https://github.com/goccy/bigquery-emulator/pull/497
-+      "http2legacy"
-+    ];
-+
-     ldflags = [ "-s -w -X main.version=${finalAttrs.version} -X main.revision=v${finalAttrs.version}" ];
- 
-     doCheck = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591186 --package python3Packages.dnspython`
+Commit: `9e62e9d9bcf0e08dd7d5d25accf083247b0de590`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- python3Packages.dnspython
