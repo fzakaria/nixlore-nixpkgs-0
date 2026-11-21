@@ -1,10 +1,12 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dnspython: 2.9.1 -> 2.9.2
-Date: Sat, 21 Nov 2026 06:30:23 +0000
-Message-ID: <591186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dnspython: 2.9.1 -> 2.9.2
+Date: Sat, 21 Nov 2026 06:30:24 +0000
+Message-ID: <591186.patch.7f0ce4617646@nixpkgs.nixlore.dev>
+In-Reply-To: <591186@nixpkgs.nixlore.dev>
+References: <591186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591186/commits/7f0ce4617646270a5d585a93b351378d4a13c528
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,38 @@ Content-Transfer-Encoding: 8bit
 fixes CVE-2026-128089
 fixes #588144
 
-Should have been updated in #581860 but wasn't pushed from my local repo.
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591186
-base-commit: e5741ac095cedfb9ba0cecee669b7709d63f02de
+ pkgs/development/python-modules/dnspython/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+index bb314651e809..77fac35a27ec 100644
+--- a/pkgs/development/python-modules/dnspython/default.nix
++++ b/pkgs/development/python-modules/dnspython/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dnspython";
+-  version = "2.9.1";
++  version = "2.9.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rthalley";
+-    repo = pname;
++    repo = "dnspython";
+     tag = "v${version}";
+-    hash = "sha256-S5hVsKS3k9O9CIznNq6mFrsc94ypKwxHG+9kE+vCl7Y=";
++    hash = "sha256-SepJHOeSPixMeYKonfD3eWzaIvW+YaGgPyavUOWQdUo=";
+   };
+ 
+   build-system = [ uv-build ];
+@@ -47,6 +47,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     # dns.exception.SyntaxError: protocol not found
+     "test_misc_good_WKS_text"
++    "test_wks_bounds"
+   ];
+ 
+   postPatch = ''
