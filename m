@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.6.9 -> 4.6.10
-Date: Sat, 21 Nov 2026 14:22:45 +0000
-Message-ID: <590193.c7064035858@nixpkgs.nixlore.dev>
-In-Reply-To: <590193@nixpkgs.nixlore.dev>
-References: <590193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mole-cleaner: 1.58.0 -> 1.74.0
+Date: Sat, 21 Nov 2026 14:55:02 +0000
+Message-ID: <590211.c7064469285@nixpkgs.nixlore.dev>
+In-Reply-To: <590211@nixpkgs.nixlore.dev>
+References: <590211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590193#issuecomment-7064035858
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590211#issuecomment-7064469285
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## :white_check_mark: `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-590193-to-release-26.05 origin/release-26.05
-cd .worktree/backport-590193-to-release-26.05
-git switch --create backport-590193-to-release-26.05
-git cherry-pick -x 71957cfe2dc767e2f8b9d6192124f2a5c376199b
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590211`
+Commit: [`46b62693b30ce37c2900f6ec63feff14acecc10f`](https://github.com/NixOS/nixpkgs/commit/46b62693b30ce37c2900f6ec63feff14acecc10f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46b62693b30ce37c2900f6ec63feff14acecc10f..pull/590211/head))
+Merge: [`3a29a6ce49b3883732fec5b3433b30a5749cfaf2`](https://github.com/NixOS/nixpkgs/commit/3a29a6ce49b3883732fec5b3433b30a5749cfaf2)
+
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/44915983690/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mole-cleaner
