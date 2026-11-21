@@ -1,49 +1,82 @@
-From: "tuxcoder" <tuxcoder+git@o-g.at>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prosody: change mod_muc default to upstream
-Date: Sat, 21 Nov 2026 13:04:51 +0000
-Message-ID: <591294.patch.67dce4b0e5bf@nixpkgs.nixlore.dev>
-In-Reply-To: <591294@nixpkgs.nixlore.dev>
-References: <591294@nixpkgs.nixlore.dev>
+Subject: OSGeo shapelib dbfopen.c DBFCloneEmpty null pointer dereference
+Date: Sat, 21 Nov 2026 13:05:09 +0000
+Message-ID: <591295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591294/commits/67dce4b0e5bf28908d6fadd789d56baba2defa95
-X-GitHub-Login: TuxCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591295
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-roomDefaultPublic is in upstream config default false
-upstream commit: https://hg.prosody.im/trunk/rev/7277797a4988
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 4 ++++
- nixos/modules/services/networking/prosody.nix     | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3596)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index dae016bf8d0e..1648e3642f4c 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -20,6 +20,10 @@
- 
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
- 
-+- `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
-+  Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
-+  Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
-+
- - [](#opt-services.mealie.settings) has a proper type now:
-   - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
-   - Values other than booleans, ints, strings, paths or packages will be rejected.
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index 4a69906d2779..99b6cdd094df 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -389,7 +389,7 @@ let
-       # See https://prosody.im/doc/modules/mod_muc for more details.
-       roomDefaultPublic = mkOption {
-         type = types.bool;
--        default = true;
-+        default = false;
-         description = "If set, the MUC rooms will be public by default.";
-       };
-       roomDefaultMembersOnly = mkOption {
+## [CVE-2026-133217](https://tracker.security.nixos.org/suggestions/by-id/76221) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133217))
+
+**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): Not Defined (X)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+
+**OSGeo shapelib dbfopen.c DBFCloneEmpty null pointer dereference**
+A weakness has been identified in OSGeo shapelib up to 1.6.3. This vulnerability affects the function DBFCloneEmpty of the file dbfopen.c. This manipulation causes null pointer dereference. It is possible to launch the attack on the local host. Patch name: f79050a900d2a05529501b2b714b8f89067db071. It is recommended to apply a patch to fix this issue.
+
+### References
+
+- [VDB-440312 | OSGeo shapelib dbfopen.c DBFCloneEmpty null pointer dereference](https://vuldb.com/vuln/440312) (`vdb-entry`, `technical-description`)
+- [VDB-440312 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/440312/cti) (`permissions-required`, `signature`)
+- [CVE-2026-133217 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-133217) (`third-party-advisory`)
+- [Submit #1045787 | shapelib  shapelib 6e3ac42 NULL Pointer Dereference](https://vuldb.com/submit/1045787) (`third-party-advisory`)
+- https://github.com/OSGeo/shapelib/issues/196 (`issue-tracking`)
+- https://github.com/OSGeo/shapelib/pull/197 (`issue-tracking`, `patch`)
+- https://github.com/OSGeo/shapelib/commit/f79050a900d2a05529501b2b714b8f89067db071 (`patch`)
+- https://github.com/OSGeo/shapelib/ (`product`)
+
+## Affected packages
+
+- `shapelib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+shapelib+in%3Atitle))
+  - 1.6.3@master
+  - 1.6.3@release-26.05
+
+## Affected package maintainers
+
+@sikmir, @nh2, @autra, @nialov, @willcohen, @imincik, @l0b0
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/591295
