@@ -1,37 +1,26 @@
-From: "ostermayer" <ostermayer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tor: bind DataDirectory outside /var/lib/tor
-Date: Sat, 21 Nov 2026 13:47:17 +0000
-Message-ID: <591322.patch.8a746a74d0f6@nixpkgs.nixlore.dev>
-In-Reply-To: <591322@nixpkgs.nixlore.dev>
-References: <591322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dhcpcd: 10.3.2 -> 10.5.2
+Date: Sat, 21 Nov 2026 13:47:20 +0000
+Message-ID: <591315.r6005637989@nixpkgs.nixlore.dev>
+In-Reply-To: <591315@nixpkgs.nixlore.dev>
+References: <591315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591322/commits/8a746a74d0f6155823d15081cfff00b59fd5ddc4
-X-GitHub-Login: ostermayer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591315#pullrequestreview-6005637989
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- nixos/modules/services/security/tor.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-index 14a79e2ff7ad..ba253928b13a 100644
---- a/nixos/modules/services/security/tor.nix
-+++ b/nixos/modules/services/security/tor.nix
-@@ -1449,6 +1449,13 @@ in
-         RootDirectoryStartOnly = true;
-         #InaccessiblePaths = [ "-+${runDir}/root" ];
-         UMask = "0066";
-+        # The daemon runs in RootDirectory, which holds only the StateDirectory paths
-+        # and the binds below, so a DataDirectory outside stateDir must be bound in.
-+        BindPaths = lib.optional (
-+          cfg.settings.DataDirectory != null
-+          && cfg.settings.DataDirectory != stateDir
-+          && !lib.hasPrefix "${stateDir}/" cfg.settings.DataDirectory
-+        ) cfg.settings.DataDirectory;
-         BindReadOnlyPaths = [
-           "/etc"
-         ]
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
