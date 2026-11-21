@@ -1,58 +1,49 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "byteflavour" <byteflavour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-pangolin: 1.24.0 -> 1.27.1
-Date: Sat, 21 Nov 2026 19:06:33 +0000
-Message-ID: <591422.patch.8652e7dfe415@nixpkgs.nixlore.dev>
-In-Reply-To: <591422@nixpkgs.nixlore.dev>
-References: <591422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove byteflavour
+Date: Sat, 21 Nov 2026 19:06:59 +0000
+Message-ID: <591423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591422/commits/8652e7dfe415668a6e7fd96daef3f0f0a513d4b7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591423
+X-GitHub-Login: byteflavour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 477f54854ebbfb38a853d308309f18755acf54e7)
----
- pkgs/by-name/fo/fosrl-pangolin/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Removing byteflavour from the maintainers lists.
 
-diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-index ae1fdcc9569c..719ab20411b4 100644
---- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
-+++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-@@ -9,7 +9,7 @@
-   edition ? "oss",
-   environmentVariables ? { },
-   nixosTests,
--  nodejs_22,
-+  nodejs_24,
-   nix-update-script,
- }:
- 
-@@ -37,8 +37,7 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "pangolin";
--  version = "1.24.0";
--
-+  version = "1.27.1";
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
- 
-@@ -46,12 +45,12 @@ buildNpmPackage (finalAttrs: {
-     owner = "fosrl";
-     repo = "pangolin";
-     tag = finalAttrs.version;
--    hash = "sha256-EYyqT7yDz1KpkCyb1niOZcSNxkRMJ6LXjuAcXPhemgM=";
-+    hash = "sha256-2D9f2sb93c4eTPIH5k/7h6a5uewnha/8N2i2cH7vDiQ=";
-   };
- 
--  nodejs = nodejs_22;
-+  nodejs = nodejs_24;
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-nWlIy+1m6IJuGaXV3U1ampTL9Xvxj7jONuJ0ecGAU3g=";
-+  npmDepsHash = "sha256-seCi8vqvY/uYD3iVQx5FNxd9AsN6rLNl4ROZ3rbdT0U=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   nativeBuildInputs = [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591423
+base-commit: 1b5d96433fa419bde5c616837664d31c95d0c411
