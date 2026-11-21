@@ -1,76 +1,31 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dart.sqlcipher_flutter_libs: skip CMake patch for 0.7.0 and later
-Date: Sat, 21 Nov 2026 10:04:03 +0000
-Message-ID: <591227.patch.3ff346dd37e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dart.sqlite3: add SQLCipher hashes for 3.9.1
+Date: Sat, 21 Nov 2026 10:04:04 +0000
+Message-ID: <591227.patch.4c807c6b3555@nixpkgs.nixlore.dev>
 In-Reply-To: <591227@nixpkgs.nixlore.dev>
 References: <591227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591227/commits/3ff346dd37e827bf0e84fba6b68f920243d7fe91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591227/commits/4c807c6b35552fc4643e838b0943d63fc017169c
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sqlcipher_flutter_libs/default.nix        | 45 ++++++++++---------
- 1 file changed, 24 insertions(+), 21 deletions(-)
+ .../compilers/dart/package-source-builders/sqlite3/default.nix  | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-index ee889802b835..dc289d8bdf2b 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-@@ -28,29 +28,32 @@ let
-         v4_5_6 = "sha256-evZl3JUeyAfW0fGJ0EfFQs64Z/yRCZGeOeDGgXrFHFU=";
-       };
- in
--stdenv.mkDerivation rec {
--  pname = "sqlcipher_flutter_libs";
--  inherit version src;
--  inherit (src) passthru;
-+if lib.versionAtLeast version "0.7.0" then
-+  src
-+else
-+  stdenv.mkDerivation rec {
-+    pname = "sqlcipher_flutter_libs";
-+    inherit version src;
-+    inherit (src) passthru;
- 
--  installPhase = ''
--    runHook preInstall
-+    installPhase = ''
-+      runHook preInstall
- 
--    cp -r "$src" "$out"
--    _replace() {
--      # --replace-fail messes with the file if it fails (is empty afterwards) so we do this instead
--      if cat "$out/linux/CMakeLists.txt" | grep "$1" >/dev/null 2>/dev/null; then
--        substituteInPlace "$out/linux/CMakeLists.txt" --replace "$1" "file://$2"
--      else
--        return 2
--      fi
--    }
-+      cp -r "$src" "$out"
-+      _replace() {
-+        # --replace-fail messes with the file if it fails (is empty afterwards) so we do this instead
-+        if cat "$out/linux/CMakeLists.txt" | grep "$1" >/dev/null 2>/dev/null; then
-+          substituteInPlace "$out/linux/CMakeLists.txt" --replace "$1" "file://$2"
-+        else
-+          return 2
-+        fi
-+      }
- 
--    ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
--    (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
-+      ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
-+      (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
- 
--    runHook postInstall
--  '';
-+      runHook postInstall
-+    '';
- 
--  meta.sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
--}
-+    meta.sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+  }
+diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
+index 8f92004ade96..cf592028703e 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
+@@ -24,6 +24,8 @@ let
+         }.so";
+         sha256 =
+           {
++            _3_9_1-aarch64-linux = "sha256-scnT0Lcjjc1YKwLNTbyh3x7FtN2HhpJaTauHQOZevVk=";
++            _3_9_1-x86_64-linux = "sha256-4Dw8iqUZzlgb/4jXIDv37xAfh2dQrNTgp78s8FWq4PE=";
+             _3_7_0-aarch64-linux = "sha256-XzJyz2ThlbdsvsiORjJuTO2bzi4YbUuwqvC/dspnLvA=";
+             _3_7_0-x86_64-linux = "sha256-ncTXhpLnz7shUSvmBkmLknrRpxPAexho/wMEp1Sja3I=";
+             _3_5_0-aarch64-linux = "sha256-m2Op1KowdxErQ9nFa1+0TIshwjBSdXdrnlsyO4mULos=";
