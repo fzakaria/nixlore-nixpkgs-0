@@ -1,34 +1,53 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statix: 0.5.8-unstable-2026-07-17 -> 0.6.0-unstable-2026-11-20
-Date: Sat, 21 Nov 2026 13:06:03 +0000
-Message-ID: <591269.r6005348952@nixpkgs.nixlore.dev>
-In-Reply-To: <591269@nixpkgs.nixlore.dev>
-References: <591269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doxygen: enable strictDeps, enable structuredAttrs
+Date: Sat, 21 Nov 2026 13:11:54 +0000
+Message-ID: <591297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591269#pullrequestreview-6005348952
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591297
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-Looks good to me. Wondering why the version stays `0.5.8-unstable-<date>`  then statix Cargot.toml at `https://github.com/molybdenumsoftware/statix/blob/master/bin/Cargo.toml` says 0.6.0 though.
+Also built `doxygen.override { withGui = true; }` and ran the `doxywizard` executable.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 591269`
-Commit: `df84c163390f81f5cf773d69b3c64e4831328d90`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- statix
-- vimPlugins.statix
-
-Reviewed-by: luuumine <luuumine@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/591297
+base-commit: ade2f65880bac2e77855713f1f703e3c3ae2dd79
