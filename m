@@ -1,29 +1,40 @@
-From: "tioan" <tioan@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-blosc2: fix heap buffer overflow in zfp compressors
-Date: Sat, 21 Nov 2026 12:27:13 +0000
-Message-ID: <591157.c7062575835@nixpkgs.nixlore.dev>
-In-Reply-To: <591157@nixpkgs.nixlore.dev>
-References: <591157@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Sat, 21 Nov 2026 12:31:20 +0000
+Message-ID: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591157#issuecomment-7062575835
-X-GitHub-Login: tioan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're absolutely right, and I agree with your point. Disabling the test without properly investigating the failure would have risked hiding a real bug.
-I investigated the crash using Guard Malloc (`libgmalloc`) and LLDB. The investigation revealed an actual heap buffer overflow in the ZFP compressors in `blosc2-zfp.c`.
-The compressors checked whether the compressed output was smaller than the input, but failed to check whether it also fit into the actual output buffer. This could result in an out-of-bounds write during `memcpy()`, corrupting the heap.
-I've replaced the original approach with a proper fix. The patch adds the missing output-buffer size check to all three ZFP compressors. If the compressed data does not fit, the compressor returns 0, allowing Blosc to store the block uncompressed instead.
-I've also verified the fix on aarch64-darwin:
+### This Merge
 
-* All 1651 tests pass for the standard c-blosc2 variant.
-* All 1650 tests pass for the ZFP 8-bit variant, including `gen_plugins_corpus`.
-* hdf5plugin (Python 3.13 and 3.14), silx, python-blosc2 and tables build successfully.
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
 
-No tests are disabled anymore.
-I'll also report the underlying issue upstream to Blosc.
-Thanks for raising this concern.
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-Claude Code (Claude Opus 5.5) assisted with debugging, developing the patch and the test builds. I reviewed and understood the changes myself.
+We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591265
+base-commit: c06bf88ca89361d449c8a4848e09541d19fd0b52
