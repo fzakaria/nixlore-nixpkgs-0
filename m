@@ -1,110 +1,133 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] protontricks: 1.15.0 -> 1.15.1
-Date: Sat, 21 Nov 2026 17:44:03 +0000
-Message-ID: <591387.patch.a4dbb64da0a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] protontricks: patch winetricks to ignore expected popups
+Date: Sat, 21 Nov 2026 17:44:04 +0000
+Message-ID: <591387.patch.da77c94bc7d0@nixpkgs.nixlore.dev>
 In-Reply-To: <591387@nixpkgs.nixlore.dev>
 References: <591387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591387/commits/a4dbb64da0a8801724bdcbbf7dd41990f1951acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591387/commits/da77c94bc7d0f00ff256e39310277a3c8034a107
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/protontricks/package.nix      |  4 +-
- .../pr/protontricks/revert-vendored-vdf.patch | 41 +++++++++----------
- pkgs/by-name/pr/protontricks/steam-run.patch  |  2 +-
- 3 files changed, 22 insertions(+), 25 deletions(-)
+ .../protontricks/ignore-expected-popups.patch | 75 +++++++++++++++++++
+ pkgs/by-name/pr/protontricks/package.nix      | 12 ++-
+ 2 files changed, 85 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/pr/protontricks/ignore-expected-popups.patch
 
+diff --git a/pkgs/by-name/pr/protontricks/ignore-expected-popups.patch b/pkgs/by-name/pr/protontricks/ignore-expected-popups.patch
+new file mode 100644
+index 000000000000..af241b01ac28
+--- /dev/null
++++ b/pkgs/by-name/pr/protontricks/ignore-expected-popups.patch
+@@ -0,0 +1,75 @@
++diff --git a/src/winetricks b/src/winetricks
++index d0b0796..184847c 100755
++--- a/src/winetricks
+++++ b/src/winetricks
++@@ -228,12 +228,17 @@ w_askpermission()
++ }
++ 
++ # Display info message.  Time out quickly if user doesn't click.
++-w_info()
+++w_info_no_gui()
++ {
++     # If $WINETRICKS_SUPER_QUIET is set, w_info is a no-op:
++     if [ -z "${WINETRICKS_SUPER_QUIET}" ] ; then
++         printf '%s\n%b\n%s\n' "${W_TEXT_LINE}" "${@}" "${W_TEXT_LINE}" >&2
++     fi
+++}
+++
+++w_info()
+++{
+++    w_info_no_gui "${@}"
++ 
++     # kdialog doesn't allow a timeout unless you use --passivepopup
++     if test "${W_OPT_UNATTENDED}"; then
++@@ -252,12 +257,17 @@ w_info()
++ }
++ 
++ # Display warning message to stderr (since it is called inside redirected code)
++-w_warn()
+++w_warn_no_gui()
++ {
++     # If $WINETRICKS_SUPER_QUIET is set, w_warn is a no-op:
++     if [ -z "${WINETRICKS_SUPER_QUIET}" ] ; then
++         printf '%s\nwarning: %b\n%s\n' "${W_TEXT_LINE}" "${*}" "${W_TEXT_LINE}" >&2
++     fi
+++}
+++
+++w_warn()
+++{
+++    w_warn_no_gui "${@}"
++ 
++     # kdialog doesn't allow a timeout unless you use --passivepopup
++     if test "${W_OPT_UNATTENDED}"; then
++@@ -3073,7 +3083,7 @@ winetricks_get_platform()
++ winetricks_latest_version_check()
++ {
++     if [ "${WINETRICKS_LATEST_VERSION_CHECK}" = 'disabled' ] || [ -f "${WINETRICKS_CONFIG}/disable-latest-version-check" ] ; then
++-        w_info "winetricks latest version check update disabled"
+++        w_info_no_gui "winetricks latest version check update disabled"
++         return
++     # Used by ./src/release.sh, not for end users. Silently disables update check, without using $WINETRICKS_SUPER_QUIET
++     elif [ "${WINETRICKS_LATEST_VERSION_CHECK}" = 'development' ] ; then
++@@ -4726,16 +4736,16 @@ winetricks_set_wineprefix()
++ 
++         if [ "${W_NO_WIN64_WARNINGS}" = 0 ]; then
++             case ${LANG} in
++-                bg*) w_warn "Използвате 64-битова папка. Повечето програми са за 32-битова архитектура. Ако възникнат проблеми, моля, използвайте 32-битова папка, преди да ги докладвате." ;;
++-                fr*) w_warn "Vous utilisez un WINEPREFIX 64 bits. Notez que de nombreux verbes n'installent que des versions 32 bits des paquets. Si vous rencontrez des problèmes, veuillez refaire un test dans un WINEPREFIX 32 bits propre avant de signaler un bug." ;;
++-                ru*) w_warn "Вы используете 64-битный WINEPREFIX. Важно: многие ветки устанавливают только 32-битные версии пакетов. Если у вас возникли проблемы, пожалуйста, проверьте еще раз на чистом 32-битном WINEPREFIX до отправки отчета об ошибке." ;;
++-                pt*) w_warn "Você está usando um WINEPREFIX de 64-bit. Observe que muitos casos instalam apenas versões de pacotes de 32-bit. Se você encontrar problemas, teste novamente em um WINEPREFIX limpo de 32-bit antes de relatar um bug." ;;
++-                zh_CN*) w_warn "您正在使用 64 位的 WINEPREFIX。请注意，许多脚本（verbs）只安装 32 位版本的软件包。如果遇到问题，请先在干净的 32 位 WINEPREFIX 中重新测试，然后再报告错误。" ;;
++-                *) w_warn "You are using a 64-bit WINEPREFIX. Note that many verbs only install 32-bit versions of packages. If you encounter problems, please retest in a clean 32-bit WINEPREFIX before reporting a bug." ;;
+++                bg*) w_warn_no_gui "Използвате 64-битова папка. Повечето програми са за 32-битова архитектура. Ако възникнат проблеми, моля, използвайте 32-битова папка, преди да ги докладвате." ;;
+++                fr*) w_warn_no_gui "Vous utilisez un WINEPREFIX 64 bits. Notez que de nombreux verbes n'installent que des versions 32 bits des paquets. Si vous rencontrez des problèmes, veuillez refaire un test dans un WINEPREFIX 32 bits propre avant de signaler un bug." ;;
+++                ru*) w_warn_no_gui "Вы используете 64-битный WINEPREFIX. Важно: многие ветки устанавливают только 32-битные версии пакетов. Если у вас возникли проблемы, пожалуйста, проверьте еще раз на чистом 32-битном WINEPREFIX до отправки отчета об ошибке." ;;
+++                pt*) w_warn_no_gui "Você está usando um WINEPREFIX de 64-bit. Observe que muitos casos instalam apenas versões de pacotes de 32-bit. Se você encontrar problemas, teste novamente em um WINEPREFIX limpo de 32-bit antes de relatar um bug." ;;
+++                zh_CN*) w_warn_no_gui "您正在使用 64 位的 WINEPREFIX。请注意，许多脚本（verbs）只安装 32 位版本的软件包。如果遇到问题，请先在干净的 32 位 WINEPREFIX 中重新测试，然后再报告错误。" ;;
+++                *) w_warn_no_gui "You are using a 64-bit WINEPREFIX. Note that many verbs only install 32-bit versions of packages. If you encounter problems, please retest in a clean 32-bit WINEPREFIX before reporting a bug." ;;
++             esac
++ 
++             if [ "${_W_wow64_style}" = "new" ]; then
++-                w_warn "You appear to be using Wine's new wow64 mode. Note that this is EXPERIMENTAL and not yet fully supported. If reporting an issue, be sure to mention this."
+++                w_warn_no_gui "You appear to be using Wine's new wow64 mode. Note that this is EXPERIMENTAL and not yet fully supported. If reporting an issue, be sure to mention this."
++             elif [ "${_W_wow64_style}" = "unknown" ]; then
++                 w_warn "WoW64 type could not be detected."
++             fi
 diff --git a/pkgs/by-name/pr/protontricks/package.nix b/pkgs/by-name/pr/protontricks/package.nix
-index 7c56133cf359..1098ac1364a2 100644
+index 1098ac1364a2..1998275286ba 100644
 --- a/pkgs/by-name/pr/protontricks/package.nix
 +++ b/pkgs/by-name/pr/protontricks/package.nix
-@@ -24,14 +24,14 @@ let
+@@ -21,6 +21,13 @@ let
+           freetype
+         ];
+     }).run-free;
++
++  winetricks' = winetricks.overrideAttrs (attrs: {
++    patches = (attrs.patches or [ ]) ++ [
++      # Ignore expected popups for steam wine prefix (but still log to stderr)
++      ./ignore-expected-popups.patch
++    ];
++  });
  in
  python3Packages.buildPythonApplication (finalAttrs: {
    pname = "protontricks";
--  version = "1.15.0";
-+  version = "1.15.1";
-   pyproject = true;
+@@ -65,10 +72,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "PATH"
+     ":"
+     (lib.makeBinPath [
+-      winetricks
++      winetricks'
+       yad
+-    ]) # Steam Runtime does not work outside of steam-run, so don't use it
++    ])
  
-   src = fetchFromGitHub {
-     owner = "Matoking";
-     repo = "protontricks";
-     tag = finalAttrs.version;
--    hash = "sha256-+XD6RxQKXhrvJI3z3NBAhNP/KKHkUG+fGyvTkztH5G4=";
-+    hash = "sha256-3AS/19bhQhQjgt7a5/RDS0lvfRa6Ex8OI93e1v0pmyg=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/pr/protontricks/revert-vendored-vdf.patch b/pkgs/by-name/pr/protontricks/revert-vendored-vdf.patch
-index a3dc8f90220b..002fcf09875d 100644
---- a/pkgs/by-name/pr/protontricks/revert-vendored-vdf.patch
-+++ b/pkgs/by-name/pr/protontricks/revert-vendored-vdf.patch
-@@ -1,5 +1,5 @@
- diff --git a/src/protontricks/steam.py b/src/protontricks/steam.py
--index 9cff490..4e6f069 100644
-+index 986b878..db34fe8 100644
- --- a/src/protontricks/steam.py
- +++ b/src/protontricks/steam.py
- @@ -11,7 +11,6 @@ from pathlib import Path
-@@ -10,26 +10,23 @@ index 9cff490..4e6f069 100644
-  from .util import is_arm64, is_steam_deck, is_steam_frame, lower_dict
-  
-  __all__ = (
--@@ -651,19 +650,9 @@ def iter_appinfo_sections(path):
-- 
--             i += section_size
-- 
---            try:
---                vdf_d = vdf.binary_loads(
---                    data[i:i+vdf_section_size], key_table=key_table
---                )
---            except TypeError:
---                # System 'vdf' is too old and does not support 'key_table',
---                # use the bundled one instead. This is cursed, but it's
---                # so far the only reasonable option without a proper maintained
---                # release on PyPI.
---                vdf_d = vendored_binary_loads(
---                    data[i:i+vdf_section_size], key_table=key_table
---                )
-+@@ -597,18 +596,8 @@ def _appinfo_vdf_binary_loads(data, key_table):
-+     """
-+     Load binary VDF segment extracted from an appinfo.vdf file
-+     using a key table.
- -
--+            vdf_d = vdf.binary_loads(
--+                data[i:i+vdf_section_size], key_table=key_table
--+            )
--             vdf_d = lower_dict(vdf_d)
--             yield vdf_d
-+-    Not all distros provide a VDF library that support the new `key_table`
-+-    parameter, so use a vendored copy of vdf as a fallback.
-+     """
-+-    try:
-+-        return vdf.binary_loads(data, key_table=key_table)
-+-    except TypeError:
-+-        # System 'vdf' is too old and does not support 'key_table',
-+-        # use the bundled one instead. This is cursed, but it's
-+-        # so far the only reasonable option without a proper maintained
-+-        # release on PyPI.
-+-        return vendored_binary_loads(data, key_table=key_table)
-++    return vdf.binary_loads(data, key_table=key_table)
-+ 
-  
-+ def _iter_v40_appinfo(data, start):
-diff --git a/pkgs/by-name/pr/protontricks/steam-run.patch b/pkgs/by-name/pr/protontricks/steam-run.patch
-index 1e062de3a1ed..b7736ff2b1ab 100644
---- a/pkgs/by-name/pr/protontricks/steam-run.patch
-+++ b/pkgs/by-name/pr/protontricks/steam-run.patch
-@@ -42,7 +42,7 @@ index 9f0789b..7a4a88a 100644
-      )
-      lines = result.stdout.decode("utf-8").split("\n")
- diff --git a/tests/conftest.py b/tests/conftest.py
--index 2c39730..d78128f 100644
-+index 404758f..e4d8969 100644
- --- a/tests/conftest.py
- +++ b/tests/conftest.py
- @@ -179,7 +179,7 @@ def steam_runtime_dir(steam_dir):
++    # Steam Runtime does not work outside of steam-run, so don't use it
+     "--set"
+     "STEAM_RUNTIME"
+     "0"
