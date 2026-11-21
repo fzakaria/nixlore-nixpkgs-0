@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] owntracks-recorder: 1.0.1 -> 1.0.7; add updateScript
-Date: Sat, 21 Nov 2026 16:02:36 +0000
-Message-ID: <591361.merged.1795276956@nixpkgs.nixlore.dev>
-In-Reply-To: <591361@nixpkgs.nixlore.dev>
-References: <591361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.27.4 -> 1.27.5
+Date: Sat, 21 Nov 2026 16:08:10 +0000
+Message-ID: <591365.r6006464369@nixpkgs.nixlore.dev>
+In-Reply-To: <591365@nixpkgs.nixlore.dev>
+References: <591365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591361
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591365#pullrequestreview-6006464369
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cd1f81ef9de8c7c3f444d7d2ee807382e852ad4a.
+Approved.
+
+Reviewed-by: StarryReverie <StarryReverie@users.noreply.github.com>
