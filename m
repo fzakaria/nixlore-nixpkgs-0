@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgbm: 26.1.3 -> 26.3.1
-Date: Sat, 21 Nov 2026 10:52:10 +0000
-Message-ID: <591240.closed.1795258330@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 10:52:11 +0000
+Message-ID: <591240.reopened.1795258331@nixpkgs.nixlore.dev>
 In-Reply-To: <591240@nixpkgs.nixlore.dev>
 References: <591240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
