@@ -1,31 +1,63 @@
 From: "ostermayer" <ostermayer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresql-backup: order units after postgresql.target
-Date: Sat, 21 Nov 2026 13:47:06 +0000
-Message-ID: <591320.patch.53305dfced00@nixpkgs.nixlore.dev>
-In-Reply-To: <591320@nixpkgs.nixlore.dev>
-References: <591320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/firewall: reject the nftables package with the iptables backend
+Date: Sat, 21 Nov 2026 13:47:10 +0000
+Message-ID: <591321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591320/commits/53305dfced002053b46cd6b40938a481219ddcc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591321
 X-GitHub-Login: ostermayer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- nixos/modules/services/backup/postgresql-backup.nix | 1 +
- 1 file changed, 1 insertion(+)
+I reviewed and tested this code, which I prepared with Claude Code.
 
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index fb2c90f8b2e0..3b12d0fc65e5 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -36,6 +36,7 @@ let
-       description = "Backup of ${db} database(s)";
- 
-       requires = [ "postgresql.target" ];
-+      after = [ "postgresql.target" ];
- 
-       path = [
-         pkgs.coreutils
+## Changes
+
+- Reject the incompatible combination of nftables and the iptables firewall backend during evaluation.
+
+## Impact
+
+- Fails during evaluation for a firewall configuration that would otherwise leave the host unfiltered.
+
+## Validation
+
+- Firewall: evaluation matrix and `nixosTests.firewall`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591321
+base-commit: c476bd8a554ab9ed57b472abe998e1954748a792
