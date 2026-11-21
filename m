@@ -1,17 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhine-music: init at 1.3.25
-Date: Sat, 21 Nov 2026 11:34:47 +0000
-Message-ID: <587941.r6004881701@nixpkgs.nixlore.dev>
-In-Reply-To: <587941@nixpkgs.nixlore.dev>
-References: <587941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcd_3_5, etcd_3_6: fix test with Go 1.27
+Date: Sat, 21 Nov 2026 13:19:35 +0000
+Message-ID: <587960.c7063190604@nixpkgs.nixlore.dev>
+In-Reply-To: <587960@nixpkgs.nixlore.dev>
+References: <587960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587941#pullrequestreview-6004881701
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587960#issuecomment-7063190604
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for packaging this and welcome to nixpkgs! Left a few suggestions. And please try to write the PR body by yourself.
+@NixOS/nixpkgs-merge-bot merge
