@@ -1,52 +1,51 @@
-From: "Damien Nguyen" <ngn.damien@gmail.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] azure-cli-extensions.ml: init at 2.45.2
-Date: Sat, 21 Nov 2026 22:14:50 +0000
-Message-ID: <591502.patch.5be60eff4904@nixpkgs.nixlore.dev>
-In-Reply-To: <591502@nixpkgs.nixlore.dev>
-References: <591502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arm-trusted-firmware: update and add armTrustedFirmwareRK3576
+Date: Sat, 21 Nov 2026 22:20:38 +0000
+Message-ID: <591503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591502/commits/5be60eff4904e3e329334790501bd6e73573c18c
-X-GitHub-Login: Takishima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591503
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.2)
----
- .../az/azure-cli/extensions-manual.nix        | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Rockchip RK3576 now has good support in upstream TF-A and U-Boot, so `buildUBoot` works if the appropriate TF-A package is available. Since the RK3576 platform was introduced in TF-A version 2.15, a version bump is needed.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 879639500677..9fddc99d4ed0 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -275,6 +275,28 @@
-     meta.maintainers = with lib.maintainers; [ techknowlogick ];
-   };
- 
-+  ml = mkAzExtension rec {
-+    pname = "ml";
-+    version = "2.45.2";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/ml-${version}-py3-none-any.whl";
-+    hash = "sha256-SeUKgY/kqIuLSwq7UixhsgFj2FyCOUPJodxtJAWN1wg=";
-+    description = "Microsoft Azure Command-Line Tools AzureMachineLearningWorkspaces Extension";
-+    propagatedBuildInputs = with python3Packages; [
-+      azure-ai-ml
-+      azure-identity
-+      cryptography
-+      docker
-+    ];
-+    # Upstream pins exact versions of both
-+    pythonRelaxDeps = [
-+      "azure-ai-ml"
-+      "azure-identity"
-+    ];
-+    # Not in nixpkgs, and only needed to list virtual clusters
-+    pythonRemoveDeps = [ "azure-mgmt-resourcegraph" ];
-+    meta.maintainers = with lib.maintainers; [ takishima ];
-+  };
-+
-   rdbms-connect = mkAzExtension rec {
-     pname = "rdbms-connect";
-     version = "1.0.7";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591503
+base-commit: 44170d34e139e7d53c54d9f89b3767f4d8959925
