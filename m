@@ -1,76 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: 2.33.0 -> 2.33.3
-Date: Sat, 21 Nov 2026 22:16:49 +0000
-Message-ID: <591358.c7070067619@nixpkgs.nixlore.dev>
-In-Reply-To: <591358@nixpkgs.nixlore.dev>
-References: <591358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] gargoyle: fix darwin build, adopt
+Date: Sat, 21 Nov 2026 22:19:11 +0000
+Message-ID: <591382.merged.1795299551@nixpkgs.nixlore.dev>
+In-Reply-To: <591382@nixpkgs.nixlore.dev>
+References: <591382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591358#issuecomment-7070067619
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591382
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
-
-Command: `nixpkgs-review pr 591358`
-Commit: [`4ee694fdb35b20f2cd5480155f851d0e21a66a56`](https://github.com/NixOS/nixpkgs/commit/4ee694fdb35b20f2cd5480155f851d0e21a66a56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ee694fdb35b20f2cd5480155f851d0e21a66a56..pull/591358/head))
-Merge: [`6a77ad7e1210d963d8ab9a7017fc1a2c4cdb1727`](https://github.com/NixOS/nixpkgs/commit/6a77ad7e1210d963d8ab9a7017fc1a2c4cdb1727)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44954712725/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ii8rcwyz8bmglq8m6mami6j0xiliwgzk-telepresence2-2.33.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/0r8z7cfcpvspsdm35j8dgya13k4kvqbi-telepresence2-2.33.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/77nb5szjwlb1d794cvyh7a0pd443j73j-telepresence2-2.33.3
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- telepresence2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- telepresence2
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- telepresence2
+Merged into release-26.05 as 182212ae9d208e6396505b4080f3c2c4d9cd7c89.
