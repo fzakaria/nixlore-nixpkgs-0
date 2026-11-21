@@ -1,51 +1,84 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastmail-desktop: switch to finalAttrs.contents and appimageTools.wrapType2
-Date: Sat, 21 Nov 2026 15:07:42 +0000
-Message-ID: <591353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastmail-desktop: switch to appimageTools.wrapType2
+Date: Sat, 21 Nov 2026 15:07:43 +0000
+Message-ID: <591353.patch.f109960427fa@nixpkgs.nixlore.dev>
+In-Reply-To: <591353@nixpkgs.nixlore.dev>
+References: <591353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591353/commits/f109960427fac9b97fa3e2e2f05f3399d47c6723
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch to finalAttrs.contents by switching to appimageTools.wrapType2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Gemini 4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591353
-base-commit: d871c392798d174307f95d2fdd976f0b7a970b9b
+ pkgs/by-name/fa/fastmail-desktop/linux.nix | 29 +++++++++-------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/fa/fastmail-desktop/linux.nix b/pkgs/by-name/fa/fastmail-desktop/linux.nix
+index be76d141a3df..8608e5601006 100644
+--- a/pkgs/by-name/fa/fastmail-desktop/linux.nix
++++ b/pkgs/by-name/fa/fastmail-desktop/linux.nix
+@@ -11,14 +11,14 @@
+   makeWrapper,
+   electron,
+ }:
+-let
+-  appimageContents = appimageTools.extract { inherit pname version src; };
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  inherit pname version passthru;
+ 
+-  dontUnpack = true;
+-  dontBuild = true;
++appimageTools.wrapType2 (finalAttrs: {
++  inherit
++    pname
++    version
++    src
++    passthru
++    ;
+ 
+   strictDeps = true;
+ 
+@@ -27,24 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
++  extraInstallCommands = ''
+     mkdir -p "$out/opt"
+-    cp -r --no-preserve=mode "${appimageContents}/resources" "$out/opt/fastmail"
++    cp -r --no-preserve=mode "${finalAttrs.contents}/resources" "$out/opt/fastmail"
+     asar extract "$out/opt/fastmail/app.asar" "$out/opt/fastmail/app.asar.unpacked"
+     rm "$out/opt/fastmail/app.asar"
+ 
+-    install -Dt "$out/share/applications" "${appimageContents}/fastmail.desktop"
++    install -Dt "$out/share/applications" "${finalAttrs.contents}/fastmail.desktop"
+     substituteInPlace "$out/share/applications/fastmail.desktop" \
+       --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=fastmail %U" \
+       --replace-fail "Name=com.fastmail.Fastmail" "Name=Fastmail"
+ 
+     for res in 16 24 32 48 64 128 256 512 1024; do
+       resdir="''${res}x''${res}"
+-      mkdir -p "$out/share/icons/hicolor/$resdir/apps"
+-      cp -r --no-preserve=mode \
+-        "${appimageContents}/usr/share/icons/hicolor/$resdir/apps/fastmail.png" \
++      install -Dm444 \
++        "${finalAttrs.contents}/usr/share/icons/hicolor/$resdir/apps/fastmail.png" \
+         "$out/share/icons/hicolor/$resdir/apps/fastmail.png"
+     done
+ 
+@@ -54,8 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ (lib.getLib stdenv.cc.cc) ]}" \
+       --set-default ELECTRON_IS_DEV 0 \
+       --inherit-argv0
+-
+-    runHook postInstall
+   '';
+ 
+   meta = meta // {
