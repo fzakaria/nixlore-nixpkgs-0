@@ -1,24 +1,86 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] gargoyle: fix darwin build, adopt
-Date: Sat, 21 Nov 2026 17:19:18 +0000
-Message-ID: <591382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gargoyle: fix fonts and themes on darwin
+Date: Sat, 21 Nov 2026 17:19:19 +0000
+Message-ID: <591382.patch.e98174896669@nixpkgs.nixlore.dev>
+In-Reply-To: <591382@nixpkgs.nixlore.dev>
+References: <591382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591382/commits/e98174896669c569b274b7d77d70d2b6a0637294
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591313.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit d1904c50af8f90d19b1ca9d036ea9cfd0e86edd7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591382
-base-commit: cd438274d2395d06373ce7afa65c425e0c560a00
+ .../ga/gargoyle/macos-qt-datadir.patch        | 44 +++++++++++++++++++
+ pkgs/by-name/ga/gargoyle/package.nix          |  3 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gargoyle/macos-qt-datadir.patch
+
+diff --git a/pkgs/by-name/ga/gargoyle/macos-qt-datadir.patch b/pkgs/by-name/ga/gargoyle/macos-qt-datadir.patch
+new file mode 100644
+index 000000000000..f2531c73817e
+--- /dev/null
++++ b/pkgs/by-name/ga/gargoyle/macos-qt-datadir.patch
+@@ -0,0 +1,44 @@
++From a1b2c4b479ae545d857404197d2797b6ac7427ec Mon Sep 17 00:00:00 2001
++From: Rafael Ieda <git@ieda.me>
++Date: Sat, 21 Nov 2026 09:46:11 -0300
++Subject: [PATCH] macOS: Tell Qt builds outside the app bundle where data files
++ are
++
++---
++ garglk/CMakeLists.txt | 4 ++++
++ garglk/sysqt.cpp      | 4 +++-
++ 2 files changed, 7 insertions(+), 1 deletion(-)
++
++diff --git a/garglk/CMakeLists.txt b/garglk/CMakeLists.txt
++index 5682cecc..5eb98615 100644
++--- a/garglk/CMakeLists.txt
+++++ b/garglk/CMakeLists.txt
++@@ -135,6 +135,10 @@ warnings(garglk-common)
++ if(UNIX AND NOT APPLE)
++     target_compile_definitions(garglk-common PRIVATE "GARGLKINI=\"${GARGLKINI}\"")
++     target_compile_definitions(garglk-common PRIVATE "GARGLK_CONFIG_DATADIR=\"${CMAKE_INSTALL_FULL_DATAROOTDIR}/gargoyle\"")
+++elseif(APPLE AND NOT DIST_INSTALL)
+++    # Outside of the app bundle, fonts and themes are installed here (see
+++    # below), so Qt builds have to be told where to find them.
+++    target_compile_definitions(garglk-common PRIVATE "GARGLK_CONFIG_DATADIR=\"${CMAKE_INSTALL_FULL_DATAROOTDIR}/gargoyle\"")
++ endif()
++ 
++ if(DEFAULT_SOUNDFONT)
++diff --git a/garglk/sysqt.cpp b/garglk/sysqt.cpp
++index 0c52bbb2..3e096bd0 100644
++--- a/garglk/sysqt.cpp
+++++ b/garglk/sysqt.cpp
++@@ -1000,7 +1000,9 @@ std::vector<std::string> garglk::winthemedirs()
++     paths.push_back(QCoreApplication::applicationDirPath().toStdString() + "/themes");
++ #endif
++ 
++-#if GARGLK_CONFIG_APPIMAGE
+++#if GARGLK_CONFIG_APPIMAGE || defined(__APPLE__)
+++    // QStandardPaths doesn't know about these locations: AppImages keep
+++    // their data next to the binary, and on macOS it ignores XDG_DATA_DIRS.
++     paths.push_back(Format("{}/themes", garglk::windatadir()));
++ #endif
++ 
++-- 
++2.56.0
++
+diff --git a/pkgs/by-name/ga/gargoyle/package.nix b/pkgs/by-name/ga/gargoyle/package.nix
+index 3852a29212ad..4c950606e191 100644
+--- a/pkgs/by-name/ga/gargoyle/package.nix
++++ b/pkgs/by-name/ga/gargoyle/package.nix
+@@ -36,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
+       patch = "ftbfs_gcc14.patch";
+       hash = "sha256-eMx/RlUpq5Ez+1L8VZo40Y3h2ZKkqiQEmKTlkZRMXnI=";
+     })
++    # Let the Qt interface find its fonts and themes on darwin
++    # https://github.com/garglk/garglk/pull/1047
++    ./macos-qt-datadir.patch
+   ];
+ 
+   postPatch = ''
