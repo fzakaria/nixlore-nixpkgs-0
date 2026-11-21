@@ -1,17 +1,29 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: Add apple-sdk_26 to buildInputs on Darwin
-Date: Sat, 21 Nov 2026 08:48:32 +0000
-Message-ID: <591131.r6004240388@nixpkgs.nixlore.dev>
-In-Reply-To: <591131@nixpkgs.nixlore.dev>
-References: <591131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-regex: 2026.11.7.20261108 -> 2026.11.19.20261119
+Date: Sat, 21 Nov 2026 08:50:32 +0000
+Message-ID: <591134.c7060183272@nixpkgs.nixlore.dev>
+In-Reply-To: <591134@nixpkgs.nixlore.dev>
+References: <591134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591131#pullrequestreview-6004240388
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591134#issuecomment-7060183272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream doesn't state they _require_ SDK 26, and we already default to a minimum of macOS 14, so I don't think this is _needed_. It's however a good idea to track the target SDK of upstream so I'm not opposed to this change either, I'll do some testing later today with this change.
+@dwoffinden wants to merge this PR.
 
-Edit: The motivation for upstream bumping the target SDK was to fix low battery performance issues on Apple Silicon devices, and we have dropped support for x86_64-darwin anyway so this is our only target now, so I'm leaning in favor.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dwoffinden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
