@@ -1,25 +1,27 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.aotriton: fix build with Triton 3.9
-Date: Sat, 21 Nov 2026 01:18:31 +0000
-Message-ID: <589629.c7054992767@nixpkgs.nixlore.dev>
-In-Reply-To: <589629@nixpkgs.nixlore.dev>
-References: <589629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: Add `rules` attrset option
+Date: Sat, 21 Nov 2026 12:56:55 +0000
+Message-ID: <589625.rc4652575698@nixpkgs.nixlore.dev>
+In-Reply-To: <589625.rc4646937752@nixpkgs.nixlore.dev>
+References: <589625@nixpkgs.nixlore.dev> <589625.rc4646937752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589629#issuecomment-7054992767
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589625#discussion_r4652575698
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right you'd need a local checkout on nixpkgs + manual edit to fix that issue.
+> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+> @@ -22,11 +23,6 @@ let
+> [...]
+>    };
+>  
+> -  nixosRules = ''
+> -    # Needed for gpm.
+> -    SUBSYSTEM=="input", KERNEL=="mice", TAG+="systemd"
+> -  '';
+> -
+>    nixosInitrdRules = ''
 
-For `aotriton` not updating `supportedTargets'`was an oversight in the last version update. 
-
-I've done one pass in the past to make [clr.localGpuTargets](https://lunnova.dev/articles/nixos-nixpkgs-rocm-usage/) cover more things. Annoyingly different packages have different notions of what they support for `gpuTargets`. 
-
-Generally the `supportedTargets` list is defined by rocm with some packages correctly delegating to `rocm-cmake` to check before building. Centralizing isn't really on the cards as individual packages may further restrict what they support or have custom patches/code to widen the list beyond the rocm support matrix.
-
-`aotriton` supporting a fallback build when a no targets are in `supportedTargets` means the list need to be maintained during updates.
-
-Per ISA builds: https://github.com/NixOS/nixpkgs/issues/486613 has some documentation on possible work. The nixpkgs side likely won't move any time soon unless you're interested having a go. I know `rocblas` and `hipblaslt` can be made/forced to do per ISA + aggregate builds with work only in nixpkgs (different for each package of course). I haven't looked into others.
+I was hoping to do that in a separate PR, since it will change the type of `boot.initrd.services.udev.rules`. Unless merging options of type string + list of string works automagically. What do you think?
