@@ -1,32 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gargoyle: add iedame to maintainers
-Date: Sat, 21 Nov 2026 17:19:21 +0000
-Message-ID: <591382.patch.79ce24da7433@nixpkgs.nixlore.dev>
-In-Reply-To: <591382@nixpkgs.nixlore.dev>
-References: <591382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cisco-packet-tracer_9: use finalAttrs, make version overridable
+Date: Sat, 21 Nov 2026 17:19:31 +0000
+Message-ID: <591343.merged.1795281571@nixpkgs.nixlore.dev>
+In-Reply-To: <591343@nixpkgs.nixlore.dev>
+References: <591343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591382/commits/79ce24da743399d50bd6713323d9e3cb589bb60d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591343
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit a8be19e2eb4f8f46618312a3c14dc0b9eb277267)
----
- pkgs/by-name/ga/gargoyle/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ga/gargoyle/package.nix b/pkgs/by-name/ga/gargoyle/package.nix
-index 4d21d65e2702..0756e09357ee 100644
---- a/pkgs/by-name/ga/gargoyle/package.nix
-+++ b/pkgs/by-name/ga/gargoyle/package.nix
-@@ -82,6 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Interactive fiction interpreter GUI";
-     mainProgram = "gargoyle";
-     platforms = lib.platforms.unix;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-   };
- })
+Merged into master as 38a1036c624140b0cf78e0581635a1daa433d72e.
