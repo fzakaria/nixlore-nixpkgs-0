@@ -1,40 +1,37 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Revert "haskellPackages.network: skip flaky ResourceVanished test"
-Date: Sat, 21 Nov 2026 12:32:26 +0000
-Message-ID: <591265.patch.2e0e9e60c59f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] haskellPackages.jsaddle-warp: remove upstreamed patch
+Date: Sat, 21 Nov 2026 12:32:27 +0000
+Message-ID: <591265.patch.9f8eec0af8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/2e0e9e60c59f9235fc5e8ae51d499f63447480e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/9f8eec0af8bbe271720eab991c4e2b0f21e02ae5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5b6a47ee49f7cf1082c45033a2d33055bfd50437 after
-network was updated to > 3.2.14.0
 ---
- .../development/haskell-modules/configuration-common.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9d91168d399f..9a3f85b16cd9 100644
+index 9a3f85b16cd9..7fd7788a070b 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -638,15 +638,6 @@ with haskellLib;
-   # Fixed upstream, but unreleased: https://github.com/fumieval/mason/pull/14
-   mason = (warnAfterVersion "0.2.6") (doJailbreak super.mason);
+@@ -1716,14 +1716,6 @@ with haskellLib;
+   yaya-quickcheck = doJailbreak super.yaya-quickcheck;
+   yaya-unsafe = doJailbreak super.yaya-unsafe;
  
--  network = overrideCabal (drv: {
--    # Presumably flaky test added in 3.2.13.0 already fails in connect, reliably on busy machines
--    # https://github.com/haskell/network/issues/666
--    testFlags = drv.testFlags or [ ] ++ [
--      "--skip"
--      "/Network.Socket/a connection the peer resets/is reported as ResourceVanished/"
--    ];
--  }) super.network;
+-  # https://github.com/ghcjs/jsaddle/pull/165
+-  jsaddle-warp = appendPatch (fetchpatch {
+-    name = "add-threaded-flag";
+-    url = "https://github.com/ghcjs/jsaddle/commit/71942e99e33cec69bff307e6289d2b0e714f8279.patch";
+-    relative = "jsaddle-warp";
+-    sha256 = "sha256-mDztKB2rktARDA2gMM+zGyavnAEAlF1Ik23Ji52tGSE";
+-  }) super.jsaddle-warp;
 -
-   # Missing test file https://gitlab.com/dpwiz/hs-jpeg-turbo/-/issues/1
-   jpeg-turbo = dontCheck super.jpeg-turbo;
-   JuicyPixels-jpeg-turbo = dontCheck super.JuicyPixels-jpeg-turbo;
+   # https://github.com/fpco/http-reverse-proxy/pull/53/
+   http-reverse-proxy = appendPatch (fetchpatch {
+     name = "add-threaded-flag";
