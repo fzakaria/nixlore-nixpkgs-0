@@ -1,15 +1,18 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "philippswoboda" <philippswoboda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Stable_version:_zapzap_6.5.2.1_=E2=86=92_7.5.1?=
-Date: Sat, 21 Nov 2026 16:12:58 +0000
-Message-ID: <591260.c7065473354@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 16:17:10 +0000
+Message-ID: <591260.c7065528878@nixpkgs.nixlore.dev>
 In-Reply-To: <591260@nixpkgs.nixlore.dev>
 References: <591260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591260#issuecomment-7065473354
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591260#issuecomment-7065528878
+X-GitHub-Login: philippswoboda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are requesting a backport of a new major version to a stable branch. This is not something we usually do since major version are often breaking. Sometimes if the package maintainers want to, they will be backported under a new name (like `somepack_2_0`), but that is at the maintainers' discretion.
+Sorry the was a misunderstanding- I want that the stable release version is updated to the new version!!!
+Sorry I didn't want to confuse everybody!
+
+I changed the title so I hope nobody is confused anymore.
