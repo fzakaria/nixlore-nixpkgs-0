@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] gomuks-desktop: init at 26.07
-Date: Sat, 21 Nov 2026 19:19:14 +0000
-Message-ID: <591427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add logn
+Date: Sat, 21 Nov 2026 19:19:15 +0000
+Message-ID: <591427.patch.db5f4fc4ed05@nixpkgs.nixlore.dev>
+In-Reply-To: <591427@nixpkgs.nixlore.dev>
+References: <591427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591427/commits/db5f4fc4ed05d14191a2e9041d5ca82bb33bfeca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543940.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8a263e32ac63d7fd3ace65066b65177fa96d302d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591427
-base-commit: ed3f8cab86972c892eeaf8d4b17746dc3d1e0cde
+ maintainers/maintainer-list.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5cb4057273b9..4102dbba789f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15966,6 +15966,19 @@
+     github = "i-am-logger";
+     githubId = 1440852;
+   };
++  logn = {
++    name = "Logan Devine";
++    github = "thetayloredman";
++    githubId = 26350849;
++
++    email = "nixpkgs@zirco.dev";
++    matrix = "@logn:zirco.dev";
++    keys = [
++      {
++        fingerprint = "67FA AA65 5DBD 691E 7957  E095 1594 E544 D8F8 F21E";
++      }
++    ];
++  };
+   logo = {
+     email = "logo4poop@protonmail.com";
+     matrix = "@logo4poop:matrix.org";
