@@ -1,49 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresql19Packages.vectorchord: fix build; cargo-pgrx_0_19_4: init at 0.19.4
-Date: Sat, 21 Nov 2026 01:19:50 +0000
-Message-ID: <591118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-pgrx_0_19_4: init at 0.19.4
+Date: Sat, 21 Nov 2026 01:19:51 +0000
+Message-ID: <591118.patch.c7787187d59e@nixpkgs.nixlore.dev>
+In-Reply-To: <591118@nixpkgs.nixlore.dev>
+References: <591118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591118/commits/c7787187d59e002080a92e4015a0faa8b8a8f8a9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591118
-base-commit: 37cb830efb449bec101ff803877b953f899b3690
+ pkgs/development/tools/rust/cargo-pgrx/pinned.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix                   | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
+index 3173adc335ab..cda44b2eb2c6 100644
+--- a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
++++ b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
+@@ -35,4 +35,10 @@
+     hash = "sha256-D4rkD+Koetd5dc91RxO+R1v2km/DVb4HMhowK2hdyNY=";
+     cargoHash = "sha256-qUCQRbzA4me1lkNNO2kQtW4DOjiHTTrhmUnLkJ91QrY=";
+   };
++
++  cargo-pgrx_0_19_4 = {
++    version = "0.19.4";
++    hash = "sha256-ePwf0BrzjZGlYda8OBIZ15QBTtbDEu7I69lF/llA1v4=";
++    cargoHash = "sha256-ZUxcx6AXzv5IahiKl3YfqPh9A9PL/QbL6qcGBdp/hNc=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84975494cd37..38075f3ff3ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3754,6 +3754,7 @@ with pkgs;
+     cargo-pgrx_0_18_0
+     cargo-pgrx_0_19_0
+     cargo-pgrx_0_19_1
++    cargo-pgrx_0_19_4
+     cargo-pgrx
+     ;
+ 
