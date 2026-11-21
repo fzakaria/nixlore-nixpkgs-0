@@ -1,38 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disnake: fix build with pytest-asyncio 1.4
-Date: Sat, 21 Nov 2026 09:11:33 +0000
-Message-ID: <591214.c7060406413@nixpkgs.nixlore.dev>
-In-Reply-To: <591214@nixpkgs.nixlore.dev>
-References: <591214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 1.10.4 -> 1.10.5
+Date: Sat, 21 Nov 2026 09:14:06 +0000
+Message-ID: <591197.c7060435240@nixpkgs.nixlore.dev>
+In-Reply-To: <591197@nixpkgs.nixlore.dev>
+References: <591197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591214#issuecomment-7060406413
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591197#issuecomment-7060435240
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
 
-Command: `nixpkgs-review pr 591214`
-Commit: [`dae0ceae631b695254e250a83a3f16c7cebea8cf`](https://github.com/NixOS/nixpkgs/commit/dae0ceae631b695254e250a83a3f16c7cebea8cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dae0ceae631b695254e250a83a3f16c7cebea8cf..pull/591214/head))
-Merge: [`cd27c614ea8339e7348e7f2b19e0601420b7dd2d`](https://github.com/NixOS/nixpkgs/commit/cd27c614ea8339e7348e7f2b19e0601420b7dd2d)
+Command: `nixpkgs-review pr 591197`
+Commit: [`b4b9b300b7976ab082396609fb3e5dba0e94a114`](https://github.com/NixOS/nixpkgs/commit/b4b9b300b7976ab082396609fb3e5dba0e94a114) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4b9b300b7976ab082396609fb3e5dba0e94a114..pull/591197/head))
+Merge: [`a6809b8c78442c79f1ab7ed2a426b31691e73a68`](https://github.com/NixOS/nixpkgs/commit/a6809b8c78442c79f1ab7ed2a426b31691e73a68)
 
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44888135673/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44888122073/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- python314Packages.disnake
-- python313Packages.disnake
+  :white_check_mark: 1 package built:
+
+- gogup
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- python314Packages.disnake
-- python313Packages.disnake
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
