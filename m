@@ -1,22 +1,26 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkl: enable structuredAttrs & strictDeps
-Date: Sat, 21 Nov 2026 15:10:02 +0000
-Message-ID: <591257.rc4653314642@nixpkgs.nixlore.dev>
-In-Reply-To: <591257.rc4652668491@nixpkgs.nixlore.dev>
-References: <591257@nixpkgs.nixlore.dev> <591257.rc4652668491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payme: 1.3.1 -> 1.5.1
+Date: Sat, 21 Nov 2026 15:19:33 +0000
+Message-ID: <591312.r6006254322@nixpkgs.nixlore.dev>
+In-Reply-To: <591312@nixpkgs.nixlore.dev>
+References: <591312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591257#discussion_r4653314642
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591312#pullrequestreview-6006254322
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lk/lkl/package.nix b/pkgs/by-name/lk/lkl/package.nix
-> @@ -18,6 +18,9 @@ stdenv.mkDerivation {
->  
->    version = "2025-11-13";
->  
-> +  strictDeps = true;
+Approved.
 
-damn, i somehow scrolled over that, good catch
+LGTM.
+
+Tested locally and seems to work:
+
+```
+$ ./result/bin/payme --version
+payme version local (local), built manually
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>
