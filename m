@@ -1,53 +1,41 @@
-From: "philippswoboda" <philippswoboda@users.noreply.github.com>
+From: "DarkAngel-agents" <DarkAngel-agents@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Stable_version:_zapzap_6.5.2.1_=E2=86=92_7.5.1?=
-Date: Sat, 21 Nov 2026 12:14:54 +0000
-Message-ID: <591260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests.nvidia-component-versions: check component version propagation
+Date: Sat, 21 Nov 2026 12:19:39 +0000
+Message-ID: <591261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591260
-X-GitHub-Login: philippswoboda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591261
+X-GitHub-Login: DarkAngel-agents
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+Added evaluation tests for NVIDIA component version handling in Nixpkgs.
 
-zapzap
+The tests cover default versions, explicit overrides and source revisions for nvidia-settings, nvidia-persistenced and libXNVCtrl.
 
-### Version in unstable
+No changes to the NVIDIA packages themselves.
 
-7.5.1
+**Testing**
+- 20 evaluation combinations passed on x86_64-linux and aarch64-linux.
+- 26 deliberately broken cases correctly rejected.
+- nixfmt, regression checks and native test-only build passed.
+- All 40 NVIDIA production derivations remained unchanged.
 
-### Version in stable
+No NVIDIA driver download or build was required. aarch64 was evaluated, not built.
 
-6.5.2.1
+**Disclosure:** OpenAI assisted with English translation and drafting. Codex (gpt-6.1-sol), used alongside my custom agent harness with persistent project context, custom rules and automated verification, assisted with implementation and testing. I reviewed the code and results.
 
-### Reasoning for update
+## Things done
 
-Please also update the stable version since this version (6.5.2.1) is almost 5 to 6 months old and on the unstable channel it's already on version 7.5.1
-
-### Notify maintainers
-
-Please also update the stable version since this version (6.5.2.1) is almost 5 to 6 months old and on the unstable channel it's already on version 7.5.1
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- [x] Fits [[Nixpkgs contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Follows the [[automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] Tests in [[pkgs/test](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test)](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/591260
+GitHub: https://github.com/NixOS/nixpkgs/pull/591261
+base-commit: c3b998651c54ff8237b32d2e82055d372d76f140
