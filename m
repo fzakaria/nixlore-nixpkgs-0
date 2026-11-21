@@ -1,18 +1,19 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 13.0.0 -> 14.0.0
-Date: Sat, 21 Nov 2026 01:24:46 +0000
-Message-ID: <586727.r6001768321@nixpkgs.nixlore.dev>
-In-Reply-To: <586727@nixpkgs.nixlore.dev>
-References: <586727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix: 1.12.1 -> 1.15.0
+Date: Sat, 21 Nov 2026 08:41:57 +0000
+Message-ID: <586728.c7060090788@nixpkgs.nixlore.dev>
+In-Reply-To: <586728@nixpkgs.nixlore.dev>
+References: <586728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586727#pullrequestreview-6001768321
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586728#issuecomment-7060090788
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks mostly fine, but I would like to clarify what role zeroconf is playing here. What purpose does adding it serve? Was it tested manually at all?
+Part of being human is not being a pedantic asshole. Nixpkgs is a bazar. If you have a maintainer of an LLM-heavy tool maintaining that tool in nixpkgs with LLMs good for them. You don’t need to review their PRs especially for something as mundane as a version bump.
 
-Side note
-Probably best at this point to let this get merged, once things are cleared up, then to make a separate PR for 14.0.0.
+sure if those people start throwing LLM generated slop at other parts of the codebase that *youre* responsible for I understand you would get annoyed and it’s an obvious thing we want our policy to protect you against .
+
+but no policy can protect people who seek to be actively hurt.  Don’t stir up shit and expect it not to sting. Just my two cents.
