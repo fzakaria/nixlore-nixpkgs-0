@@ -1,36 +1,53 @@
-From: "prtzl" <matej.blagsic@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] throttled: add upower runtime dependency
-Date: Sat, 21 Nov 2026 22:44:21 +0000
-Message-ID: <591509.patch.bb5db41eb9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <591509@nixpkgs.nixlore.dev>
-References: <591509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyyaml: 6.0.3 -> 6.0.4
+Date: Sat, 21 Nov 2026 22:49:13 +0000
+Message-ID: <591510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591509/commits/bb5db41eb9d052622b387be1001e57683e80f9d6
-X-GitHub-Login: prtzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591510
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/throttled.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Diff: https://github.com/yaml/pyyaml/compare/6.0.3...6.0.4
 
-diff --git a/nixos/modules/services/hardware/throttled.nix b/nixos/modules/services/hardware/throttled.nix
-index 1e986becc3bb..6f917084fe29 100644
---- a/nixos/modules/services/hardware/throttled.nix
-+++ b/nixos/modules/services/hardware/throttled.nix
-@@ -25,9 +25,13 @@ in
-     # The upstream package has this in Install, but that's not enough, see the NixOS manual
-     systemd.services.throttled = {
-       wantedBy = [ "multi-user.target" ];
-+      requires = [ "upower.service" ];
-+      after = [ "upower.service" ];
-       restartTriggers = [ config.environment.etc."throttled.conf".source ];
-     };
- 
-+    services.upower.enable = true;
-+
-     environment.etc."throttled.conf".source =
-       if cfg.extraConfig != "" then
-         pkgs.writeText "throttled.conf" cfg.extraConfig
+Changelog: https://github.com/yaml/pyyaml/blob/refs/tags/6.0.4/CHANGES
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591510
+base-commit: c772b52506678594d504a364344977b143e3ed49
