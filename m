@@ -1,36 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python315Packages.tkinter: disable tests
-Date: Sat, 21 Nov 2026 22:08:34 +0000
-Message-ID: <591501.patch.90b87c629ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.cloudpathlib: pin to flit-core 3.x
+Date: Sat, 21 Nov 2026 22:08:35 +0000
+Message-ID: <591501.patch.ded44772e012@nixpkgs.nixlore.dev>
 In-Reply-To: <591501@nixpkgs.nixlore.dev>
 References: <591501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/90b87c629ae16c8416c8711caec36a2fc7ceb493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591501/commits/ded44772e012b0d94a0bd0c0284c605a8e433d38
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Traceback (most recent call last):
-  File "/build/Python-3.15.2/Lib/test/test_tkinter/support.py", line 24, in setUpClass
-    assert cls.wantobjects == int(support.get_resource_value('wantobjects'))
-                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
 ---
- pkgs/development/python-modules/tkinter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/cloudpathlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
-index 18aa72705dd5..aa3054351fd6 100644
---- a/pkgs/development/python-modules/tkinter/default.nix
-+++ b/pkgs/development/python-modules/tkinter/default.nix
-@@ -74,6 +74,8 @@ buildPythonPackage {
+diff --git a/pkgs/development/python-modules/cloudpathlib/default.nix b/pkgs/development/python-modules/cloudpathlib/default.nix
+index 96774ac32e3b..5e1b7b099af0 100644
+--- a/pkgs/development/python-modules/cloudpathlib/default.nix
++++ b/pkgs/development/python-modules/cloudpathlib/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
  
-   nativeCheckInputs = lib.optional stdenv.hostPlatform.isLinux xvfb-run;
+   # build-system
+-  flit-core,
++  flit-core_3,
  
-+  doCheck = pythonOlder "3.15"; # TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
-+
-   preCheck = ''
-     cd "$python_src"/Lib
-     export HOME=$TMPDIR
+   # optional-dependencies
+   azure-storage-blob,
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+         --replace-fail "--report-log reportlog.jsonl" ""
+     '';
+ 
+-  build-system = [ flit-core ];
++  build-system = [ flit-core_3 ];
+ 
+   optional-dependencies = {
+     all = optional-dependencies.azure ++ optional-dependencies.gs ++ optional-dependencies.s3;
