@@ -1,13 +1,13 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nix-secrets: init at 0.6.2
-Date: Sat, 21 Nov 2026 17:40:06 +0000
-Message-ID: <591061.rc4654080094@nixpkgs.nixlore.dev>
-In-Reply-To: <591061.patch.8489a89e86fd@nixpkgs.nixlore.dev>
-References: <591061@nixpkgs.nixlore.dev> <591061.patch.8489a89e86fd@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 18:09:13 +0000
+Message-ID: <591061.rc4654226239@nixpkgs.nixlore.dev>
+In-Reply-To: <591061.rc4654080094@nixpkgs.nixlore.dev>
+References: <591061@nixpkgs.nixlore.dev> <591061.rc4654080094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591061#discussion_r4654080094
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591061#discussion_r4654226239
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  callPackage,
 > +  unwrapped ? callPackage ./unwrapped.nix { },
 
-You should expose the unwrapped package in nixpkgs itself as `nix-secrets-unwrapped`.
+Sure
