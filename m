@@ -1,49 +1,41 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joaosreis@outlook.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundcraft: fix darwin build
-Date: Sat, 21 Nov 2026 14:03:35 +0000
-Message-ID: <591333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundcraft: fix darwin build
+Date: Sat, 21 Nov 2026 14:03:36 +0000
+Message-ID: <591333.patch.b0a6536a3d42@nixpkgs.nixlore.dev>
+In-Reply-To: <591333@nixpkgs.nixlore.dev>
+References: <591333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591333/commits/b0a6536a3d42dd787cdd3a6e5b2e2d3791f15989
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make buildInputs and postFixup platform platform dependent.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Make buildInputs and postFixup platform platform dependent
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591333
-base-commit: 2f81a89c9385da3ee415c204d1ca605103130cd2
+ pkgs/by-name/so/soundcraft/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/soundcraft/package.nix b/pkgs/by-name/so/soundcraft/package.nix
+index bd06db3ab4b6..e4509cdf1648 100644
+--- a/pkgs/by-name/so/soundcraft/package.nix
++++ b/pkgs/by-name/so/soundcraft/package.nix
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
+     libx11
+     libxcb
+@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cp -r assets/app-icon/hicolor $out/share/icons
+   '';
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     patchelf --set-rpath "${
+       lib.makeLibraryPath [
+         alsa-lib
