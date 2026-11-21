@@ -1,77 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OSGeo shapelib dbfopen.c DBFCloneEmpty null pointer dereference
-Date: Sat, 21 Nov 2026 13:05:09 +0000
-Message-ID: <591295@nixpkgs.nixlore.dev>
+Subject: aMQTT: Denial of Service (DoS) via Memory Leak in Unmanaged QoS 2 Session Handshakes
+Date: Sat, 21 Nov 2026 13:05:31 +0000
+Message-ID: <591296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591296
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3596)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3597)
 
-## [CVE-2026-133217](https://tracker.security.nixos.org/suggestions/by-id/76221) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133217))
+## [CVE-2026-130176](https://tracker.security.nixos.org/suggestions/by-id/76390) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-130176))
 
-**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): Not Defined (X)
-- Modified Attack Vector (MAV): Local (L)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**OSGeo shapelib dbfopen.c DBFCloneEmpty null pointer dereference**
-A weakness has been identified in OSGeo shapelib up to 1.6.3. This vulnerability affects the function DBFCloneEmpty of the file dbfopen.c. This manipulation causes null pointer dereference. It is possible to launch the attack on the local host. Patch name: f79050a900d2a05529501b2b714b8f89067db071. It is recommended to apply a patch to fix this issue.
+**aMQTT: Denial of Service (DoS) via Memory Leak in Unmanaged QoS 2 Session Handshakes**
+aMQTT is an open source MQTT broker and client. From 0.11.0 until 0.12.1, the QoS 2 transaction handler in amqtt/mqtt/protocol/handler.py, _handle_qos2_message_flow(), can retain transaction state and packet identifiers when a client disconnects before the handshake completes, unlike QoS 1 flows that expire after the default five-second timeout. A remote client can repeatedly begin QoS 2 flows and disconnect without maintaining long-lived connections; anonymous clients can do this with the default configuration, while authenticated deployments remain affected when a client may initiate QoS 2 flows. The retained state grows broker memory until resource exhaustion can terminate the process; no confidentiality or integrity impact is identified. This issue is fixed in version 0.12.1.
 
 ### References
 
-- [VDB-440312 | OSGeo shapelib dbfopen.c DBFCloneEmpty null pointer dereference](https://vuldb.com/vuln/440312) (`vdb-entry`, `technical-description`)
-- [VDB-440312 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/440312/cti) (`permissions-required`, `signature`)
-- [CVE-2026-133217 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-133217) (`third-party-advisory`)
-- [Submit #1045787 | shapelib  shapelib 6e3ac42 NULL Pointer Dereference](https://vuldb.com/submit/1045787) (`third-party-advisory`)
-- https://github.com/OSGeo/shapelib/issues/196 (`issue-tracking`)
-- https://github.com/OSGeo/shapelib/pull/197 (`issue-tracking`, `patch`)
-- https://github.com/OSGeo/shapelib/commit/f79050a900d2a05529501b2b714b8f89067db071 (`patch`)
-- https://github.com/OSGeo/shapelib/ (`product`)
+- [https://github.com/Yakifo/amqtt/security/advisories/GHSA-wcqj-wx85-c75p](https://github.com/Yakifo/amqtt/security/advisories/GHSA-wcqj-wx85-c75p) (`x_refsource_CONFIRM`)
+- [https://github.com/Yakifo/amqtt/pull/404](https://github.com/Yakifo/amqtt/pull/404) (`x_refsource_MISC`)
+- [https://github.com/Yakifo/amqtt/commit/2755fd801a6f95e9b73e11116948b57a95348466](https://github.com/Yakifo/amqtt/commit/2755fd801a6f95e9b73e11116948b57a95348466) (`x_refsource_MISC`)
+- [https://github.com/Yakifo/amqtt/commit/64a6f8c3ebc47640f2e092885c1d504c8f34f1af](https://github.com/Yakifo/amqtt/commit/64a6f8c3ebc47640f2e092885c1d504c8f34f1af) (`x_refsource_MISC`)
+- [https://github.com/Yakifo/amqtt/releases/tag/v0.12.1](https://github.com/Yakifo/amqtt/releases/tag/v0.12.1) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `shapelib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+shapelib+in%3Atitle))
-  - 1.6.3@master
-  - 1.6.3@release-26.05
-
-## Affected package maintainers
-
-@sikmir, @nh2, @autra, @nialov, @willcohen, @imincik, @l0b0
+- `python313Packages.amqtt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.amqtt+in%3Atitle))
+  - 2022-05-29@release-26.05
+- `python314Packages.amqtt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.amqtt+in%3Atitle))
+  - 2022-05-29@release-26.05
 
 # Next steps
 
@@ -79,4 +57,4 @@ A weakness has been identified in OSGeo shapelib up to 1.6.3. This vulnerability
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/591295
+GitHub: https://github.com/NixOS/nixpkgs/issues/591296
