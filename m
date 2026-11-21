@@ -1,58 +1,27 @@
-From: "tioan" <mail@tioan.org>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flang: use default llvmPackages, mark LLVM 20 flang broken
-Date: Sat, 21 Nov 2026 13:59:47 +0000
-Message-ID: <591331.patch.a23bf636db33@nixpkgs.nixlore.dev>
-In-Reply-To: <591331@nixpkgs.nixlore.dev>
-References: <591331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.9.1 -> 0.9.2
+Date: Sat, 21 Nov 2026 14:00:04 +0000
+Message-ID: <591308.c7063742440@nixpkgs.nixlore.dev>
+In-Reply-To: <591308@nixpkgs.nixlore.dev>
+References: <591308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591331/commits/a23bf636db334c1c8d710ed10b094370cca57ff9
-X-GitHub-Login: tioan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591308#issuecomment-7063742440
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/development/compilers/llvm/common/flang-rt/default.nix | 2 ++
- pkgs/development/compilers/llvm/common/flang/default.nix    | 2 ++
- pkgs/top-level/all-packages.nix                             | 2 +-
- 3 files changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/flang-rt/default.nix b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
-index 131f0c79ca0d..19437b518303 100644
---- a/pkgs/development/compilers/llvm/common/flang-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
-@@ -86,5 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = llvm_meta // {
-     homepage = "https://flang.llvm.org";
-     description = "LLVM Fortran Runtime";
-+    # flang-rt/ only exists in the monorepo since LLVM 21
-+    broken = lib.versionOlder version "21";
-   };
- })
-diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
-index de0c4d9cd1d8..ace7dafa26f8 100644
---- a/pkgs/development/compilers/llvm/common/flang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/flang/default.nix
-@@ -115,5 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.ncsa;
-     mainProgram = "flang";
-     maintainers = with lib.maintainers; [ acture ];
-+    # The source copies flang-rt/, which only exists since LLVM 21
-+    broken = lib.versionOlder version "21";
-   };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84975494cd37..0d8ba2048427 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3550,7 +3550,7 @@ with pkgs;
-   lldb = llvmPackages.lldb;
- 
-   llvm = llvmPackages.llvm;
--  flang = llvmPackages_20.flang;
-+  flang = llvmPackages.flang;
- 
-   libllvm = llvmPackages.libllvm;
-   llvm-manpages = llvmPackages.llvm-manpages;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591308`
+Commit: `c2871b389880fa6a26141096543aa4a7662ad9f9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cargo-llvm-cov
