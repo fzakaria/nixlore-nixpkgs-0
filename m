@@ -1,51 +1,39 @@
-From: "albertbogusz" <albertbogusz@users.noreply.github.com>
+From: "Albert Bogusz" <albert@bogusz.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: Add apple-sdk_26 to buildInputs on Darwin
-Date: Sat, 21 Nov 2026 02:40:49 +0000
-Message-ID: <591131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: Add apple-sdk_26 to buildInputs on Darwin
+Date: Sat, 21 Nov 2026 02:40:50 +0000
+Message-ID: <591131.patch.35addfb9678f@nixpkgs.nixlore.dev>
+In-Reply-To: <591131@nixpkgs.nixlore.dev>
+References: <591131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591131/commits/35addfb9678faff45be24d473482935932de6484
 X-GitHub-Login: albertbogusz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream now requires macOS 26 SDK to build: https://github.com/zed-industries/zed/pull/65994
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Upstream now requires macOS SDK 26 to build: https://github.com/zed-industries/zed/pull/65994
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591131
-base-commit: 0e7a4ee29ae640f5dccd7440fa256ab292995343
+ pkgs/by-name/ze/zed-editor/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 32abf0c1dbe9..6618db4ec675 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -7,6 +7,7 @@
+   protobuf,
+   fontconfig,
+   aws-lc,
++  apple-sdk_26,
+   libgit2,
+   openssl,
+   sqlite,
+@@ -176,6 +177,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libxext
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-sdk_26
+     # required by installPhase
+     git
+   ];
