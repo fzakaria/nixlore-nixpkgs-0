@@ -1,32 +1,40 @@
-From: "highghlow" <highghlow@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: fix hash
-Date: Sat, 21 Nov 2026 17:53:24 +0000
-Message-ID: <591389.patch.e8e869c97e89@nixpkgs.nixlore.dev>
-In-Reply-To: <591389@nixpkgs.nixlore.dev>
-References: <591389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nvimgcodec: 0.10.0 -> 0.10.1
+Date: Sat, 21 Nov 2026 17:53:37 +0000
+Message-ID: <591348.c7066834563@nixpkgs.nixlore.dev>
+In-Reply-To: <591348@nixpkgs.nixlore.dev>
+References: <591348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591389/commits/e8e869c97e8933b38d71802144a01bc28ba04895
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591348#issuecomment-7066834563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e921ee11d16d64ee9b1b103c84c14cd3921f672)
----
- pkgs/by-name/wi/wireshark/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
-index 09509eb4e535..c0b7861c7822 100644
---- a/pkgs/by-name/wi/wireshark/package.nix
-+++ b/pkgs/by-name/wi/wireshark/package.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "wireshark";
-     owner = "wireshark";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AMI36rWrGCg7dnC+Qi1YQoMqW/uprFBAGX5krG56HNw=";
-+    hash = "sha256-kTtrizE6WExIKlX3wEbYJ11ebV1olj5tpipjaoSrxaA=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591348`
+Commit: `195795de570724fbe85a6dbd87b5f48ea81ecdb2`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- cudaPackages.nvimgcodec
+- cudaPackages.dali
+- python314Packages.nvidia-dali
+- python313Packages.nvidia-dali
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- cudaPackages.nvimgcodec
+- cudaPackages.dali
+- python313Packages.nvidia-dali
+- python314Packages.nvidia-dali
