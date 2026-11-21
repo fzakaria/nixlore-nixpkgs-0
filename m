@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcomet: 2.21.2 -> 2.23.1
-Date: Sat, 21 Nov 2026 16:32:05 +0000
-Message-ID: <588964.merged.1795278725@nixpkgs.nixlore.dev>
-In-Reply-To: <588964@nixpkgs.nixlore.dev>
-References: <588964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea: expose frontend, add updateScript; 28.3.0 -> 28.4.0
+Date: Sat, 21 Nov 2026 18:28:58 +0000
+Message-ID: <588977.rc4654299412@nixpkgs.nixlore.dev>
+In-Reply-To: <588977.rc4585562216@nixpkgs.nixlore.dev>
+References: <588977@nixpkgs.nixlore.dev> <588977.rc4585562216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588964
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588977#discussion_r4654299412
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 813a5b40b762cfb30328ebba7619317ac3ba3bdf.
+> diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
+> @@ -114,13 +83,49 @@ buildGo127Module (finalAttrs: {
+>    '';
+>  
+>    passthru = {
+> +    frontend = stdenv.mkDerivation (finalFrontendAttrs: {
+
+yeah, that is better for my liking :)
