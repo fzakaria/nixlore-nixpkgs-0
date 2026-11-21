@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python3Packages.mypy-boto3-omics: 1.44.0 -> 1.44.8
-Date: Sat, 21 Nov 2026 17:59:00 +0000
-Message-ID: <591392.patch.70342769ce6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python3Packages.mypy-boto3-quicksight: 1.44.0 -> 1.44.9
+Date: Sat, 21 Nov 2026 17:59:01 +0000
+Message-ID: <591392.patch.0f52048f872e@nixpkgs.nixlore.dev>
 In-Reply-To: <591392@nixpkgs.nixlore.dev>
 References: <591392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591392/commits/70342769ce6f4644cbe8fb5c74333187c9daf234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591392/commits/0f52048f872e242550a45ecf9729ffa715e90544
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 372c7ea267bb..ef1c81fb4340 100644
+index ef1c81fb4340..61c84e7c884d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -962,8 +962,8 @@ in
-       "sha256-ROzgOlpPC8J/c/LB+KX8K51ejz+llRXupUVeIHm+iaQ=";
+@@ -1070,8 +1070,8 @@ in
+       "sha256-YrrEKl3aGz//5Z5JGapHhWtk6hBXQ4cuRQmLqGYztzg=";
  
-   mypy-boto3-omics =
--    buildMypyBoto3Package "omics" "1.44.0"
--      "sha256-EbyFS/XisPA0U8v/QAsviOHnXYT6R0zn4MOLWajsJDo=";
-+    buildMypyBoto3Package "omics" "1.44.8"
-+      "sha256-aayMSJLVM6nYM56RpFTPjPf1A6b9eBV3Eo++jXevBn8=";
+   mypy-boto3-quicksight =
+-    buildMypyBoto3Package "quicksight" "1.44.0"
+-      "sha256-geChnE8/P+F/j8D87Nh/jC53FxparC4IqW596Y+OnsI=";
++    buildMypyBoto3Package "quicksight" "1.44.9"
++      "sha256-+KwchP3EjVbXLoc6fIlJ1MC5euiv2oZSrba8iOJf5Ag=";
  
-   mypy-boto3-opensearch =
-     buildMypyBoto3Package "opensearch" "1.44.0"
+   mypy-boto3-ram =
+     buildMypyBoto3Package "ram" "1.44.0"
