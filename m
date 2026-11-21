@@ -1,43 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtk: 1.2.0 -> 1.2.1
-Date: Sat, 21 Nov 2026 21:26:49 +0000
-Message-ID: <591482.patch.df9e76dd79a2@nixpkgs.nixlore.dev>
-In-Reply-To: <591482@nixpkgs.nixlore.dev>
-References: <591482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-k8s-go: 0.6.0 -> 0.6.7
+Date: Sat, 21 Nov 2026 21:29:04 +0000
+Message-ID: <591470.c7069505830@nixpkgs.nixlore.dev>
+In-Reply-To: <591470@nixpkgs.nixlore.dev>
+References: <591470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591482/commits/df9e76dd79a2d5f0f84421a00f9a5a389619515a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591470#issuecomment-7069505830
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-index 2a4335555eb1..6e89b47264a4 100644
---- a/pkgs/by-name/rt/rtk/package.nix
-+++ b/pkgs/by-name/rt/rtk/package.nix
-@@ -16,17 +16,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rtk";
--  version = "1.2.0";
-+  version = "1.2.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rtk-ai";
-     repo = "rtk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dkMae+wh/W0qytr5AyRbibmrGMtIous88Asq13FLnjI=";
-+    hash = "sha256-sfx7rfoiXgnaqW0Gq5fiQqKY2NsSO7rwmxWxqTgkzbQ=";
-   };
- 
--  cargoHash = "sha256-0VUc3Se3MdmffCkbCw2esLnmht9ZhwnmVCqxjudElfA=";
-+  cargoHash = "sha256-X1TkZyG/aYEhUeQmpxEG/rXi1iUCFkxSNc7iD1ZGCy8=";
- 
-   postPatch = ''
-     substituteInPlace tests/run_shell_test.rs \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 591470`
+Commit: [`2e904bb7e10a3356f6f34771a8d3475bed0c86f0`](https://github.com/NixOS/nixpkgs/commit/2e904bb7e10a3356f6f34771a8d3475bed0c86f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e904bb7e10a3356f6f34771a8d3475bed0c86f0..pull/591470/head))
+Merge: [`59dbe0216d1f781b86c7ecc7d91ea7ef88d2d6e8`](https://github.com/NixOS/nixpkgs/commit/59dbe0216d1f781b86c7ecc7d91ea7ef88d2d6e8)
+
+Triggered by @pilz0 (48645439)
+Logs: https://github.com/pilz0/nixpkgs-review-gha/actions/runs/44951158346/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mcp-k8s-go
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mcp-k8s-go
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mcp-k8s-go
