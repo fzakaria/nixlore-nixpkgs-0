@@ -1,41 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sftool: 0.2.5 -> 0.2.7
-Date: Sat, 21 Nov 2026 08:05:46 +0000
-Message-ID: <591202.patch.a831454fb83a@nixpkgs.nixlore.dev>
-In-Reply-To: <591202@nixpkgs.nixlore.dev>
-References: <591202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alcom: 1.1.9 -> 1.1.10
+Date: Sat, 21 Nov 2026 08:11:29 +0000
+Message-ID: <591203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591202/commits/a831454fb83a60c511bcb82fc3c43e8c19193af1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591203
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sf/sftool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/alcom/2026-11-10.log
 
-diff --git a/pkgs/by-name/sf/sftool/package.nix b/pkgs/by-name/sf/sftool/package.nix
-index 47564f0af7aa..2993b92cda57 100644
---- a/pkgs/by-name/sf/sftool/package.nix
-+++ b/pkgs/by-name/sf/sftool/package.nix
-@@ -10,15 +10,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sftool";
--  version = "0.2.5";
-+  version = "0.2.7";
-   src = fetchFromGitHub {
-     owner = "OpenSiFli";
-     repo = "sftool";
-     tag = finalAttrs.version;
--    hash = "sha256-ty95ZIFztbYOzdNfWNiDbPNbY3Jqyz2e2PZphPWE1mA=";
-+    hash = "sha256-K1/Xtn0aUTY3qCfTNxrDBDDRH3jMcglPQd+WuhMMPos=";
-   };
- 
--  cargoHash = "sha256-0V+n6QhKfzQVy6emzNX6178PtYTaHVSWL5tW5BvqEpU=";
-+  cargoHash = "sha256-IuUryGpAefbejJTRDzJSZDwUNy5qiJnOC5ajf7klm/c=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Release: https://github.com/vrc-get/vrc-get/releases/tag/gui-v1.1.10
+Changelog: https://github.com/vrc-get/vrc-get/compare/gui-v1.1.9...gui-v1.1.10
+
+The update bot failed because vrc-get tags two programs in one repo. It took the CLI’s v1.9.3 and got a 404 asking for a source that doesn’t exist.
+
+Added an update script that follows only alcom releases, skipping betas/rc.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591203
+base-commit: c53ef95c2c396f41d8e5043e0541852894abb3bd
