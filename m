@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqattack: 0.2.0 -> 0.2.1
-Date: Sat, 21 Nov 2026 18:04:42 +0000
-Message-ID: <591390.c7066984105@nixpkgs.nixlore.dev>
-In-Reply-To: <591390@nixpkgs.nixlore.dev>
-References: <591390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] wireshark: fix hash
+Date: Sat, 21 Nov 2026 18:05:19 +0000
+Message-ID: <591389.merged.1795284319@nixpkgs.nixlore.dev>
+In-Reply-To: <591389@nixpkgs.nixlore.dev>
+References: <591389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591390#issuecomment-7066984105
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591389
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 591390`
-Commit: `bd8a2b442b979d47bbe86919c7df00d874eeb300`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mqattack
+Merged into release-26.05 as 23a085827e0557751bd18ce8e1a9c69d607cfb65.
