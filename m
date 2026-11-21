@@ -1,17 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvfb: enable structuredAttrs
-Date: Sat, 21 Nov 2026 15:37:43 +0000
-Message-ID: <591071.r6006328459@nixpkgs.nixlore.dev>
-In-Reply-To: <591071@nixpkgs.nixlore.dev>
-References: <591071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustypaste: 0.18.1 -> 0.18.2
+Date: Sat, 21 Nov 2026 15:38:56 +0000
+Message-ID: <591080.r6006333649@nixpkgs.nixlore.dev>
+In-Reply-To: <591080@nixpkgs.nixlore.dev>
+References: <591080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591071#pullrequestreview-6006328459
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591080#pullrequestreview-6006333649
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>
