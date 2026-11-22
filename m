@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/matrix-synapse: remove verify key for matrix.org
-Date: Sun, 22 Nov 2026 22:01:27 +0000
-Message-ID: <591067.merged.1795384887@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 22:01:48 +0000
+Message-ID: <591067.c7086495933@nixpkgs.nixlore.dev>
 In-Reply-To: <591067@nixpkgs.nixlore.dev>
 References: <591067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591067
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591067#issuecomment-7086495933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80dd5ecc8ca1e1739c5899cd45ccc00e8e756912.
+Successfully created backport PR for `release-26.05`:
+- #591878
