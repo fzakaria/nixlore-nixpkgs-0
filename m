@@ -1,70 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydocket: 0.28.0 -> 0.31.0
-Date: Sun, 22 Nov 2026 08:31:41 +0000
-Message-ID: <591599.c7076572706@nixpkgs.nixlore.dev>
-In-Reply-To: <591599@nixpkgs.nixlore.dev>
-References: <591599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratspeak: 1.0.44 -> 1.1.1
+Date: Sun, 22 Nov 2026 08:32:35 +0000
+Message-ID: <591620.c7076581940@nixpkgs.nixlore.dev>
+In-Reply-To: <591620@nixpkgs.nixlore.dev>
+References: <591620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591599#issuecomment-7076572706
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591620#issuecomment-7076581940
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 591599`
-Commit: `678ef6c2f3569180f34d6da96ae8068de24f748b`
+Command: `nixpkgs-review pr 591620`
+Commit: [`d16fc177f40e4a2f1b1bacadbbc914b3b6945d20`](https://github.com/NixOS/nixpkgs/commit/d16fc177f40e4a2f1b1bacadbbc914b3b6945d20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d16fc177f40e4a2f1b1bacadbbc914b3b6945d20..pull/591620/head))
+Merge: [`54d9aa2b2e1bb1dc8b948b4616e3d837646672b2`](https://github.com/NixOS/nixpkgs/commit/54d9aa2b2e1bb1dc8b948b4616e3d837646672b2)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/45000960775/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ✅ 11 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pydocket
-- prefect
-- python313Packages.prefect
-- python314Packages.pydocket
-- python314Packages.prefect
-- mcp-clickhouse
-- mcp-nixos
-- pdf-mcp
-- powerview
-- music-assistant
-- hindsight-api-slim
+- ratspeak
 
 ---
 ### `aarch64-linux`
 
-  ✅ 11 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.pydocket
-- python314Packages.prefect
-- python313Packages.pydocket
-- python313Packages.prefect
-- prefect
-- mcp-clickhouse
-- hindsight-api-slim
-- pdf-mcp
-- powerview
-- music-assistant
-- mcp-nixos
+- ratspeak
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin`
-
-  ✅ 10 packages built:
-
-- python314Packages.pydocket
-- python314Packages.prefect
-- prefect
-- mcp-clickhouse
-- python313Packages.pydocket
-- mcp-nixos
-- python313Packages.prefect
-- hindsight-api-slim
-- powerview
-- pdf-mcp
+:white_check_mark: *No rebuilds*
