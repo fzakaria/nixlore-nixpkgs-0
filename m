@@ -1,15 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] muon: add setup hook
-Date: Sat, 31 Oct 2026 03:07:35 +0000
-Message-ID: <446638.r5720751977@nixpkgs.nixlore.dev>
-In-Reply-To: <446638@nixpkgs.nixlore.dev>
-References: <446638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamback: 0.3.6 -> 1.1.2-unstable-2025-11-12
+Date: Sun, 22 Nov 2026 19:47:04 +0000
+Message-ID: <446958.r6014112212@nixpkgs.nixlore.dev>
+In-Reply-To: <446958@nixpkgs.nixlore.dev>
+References: <446958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446638#pullrequestreview-5720751977
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446958#pullrequestreview-6014112212
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
