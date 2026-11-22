@@ -1,15 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipatool: 2.7.0 -> 2.8.0
-Date: Sat, 21 Nov 2026 04:00:17 +0000
-Message-ID: <585276.closed.1795233617@nixpkgs.nixlore.dev>
-In-Reply-To: <585276@nixpkgs.nixlore.dev>
-References: <585276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-grep: 0.8.5 -> 0.8.6
+Date: Sun, 22 Nov 2026 12:18:48 +0000
+Message-ID: <585266.merged.1795349928@nixpkgs.nixlore.dev>
+In-Reply-To: <585266@nixpkgs.nixlore.dev>
+References: <585266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585276
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585266
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 31586845645f3fe71c9c0f7aa027cc4f6809b13d.
