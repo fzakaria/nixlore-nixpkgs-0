@@ -1,22 +1,19 @@
-From: "buck" <buck@users.noreply.github.com>
+From: "tjswysqh-afk" <tjswysqh-afk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-cpp: fix ROCm support by using GGML_HIP cmake flag
-Date: Sun, 22 Nov 2026 01:02:55 +0000
-Message-ID: <559420.c7071947037@nixpkgs.nixlore.dev>
-In-Reply-To: <559420@nixpkgs.nixlore.dev>
-References: <559420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] rosec: mark wasm providers as broken
+Date: Sun, 22 Nov 2026 09:09:04 +0000
+Message-ID: <559492.c7076964817@nixpkgs.nixlore.dev>
+In-Reply-To: <559492@nixpkgs.nixlore.dev>
+References: <559492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559420#issuecomment-7071947037
-X-GitHub-Login: buck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492#issuecomment-7076964817
+X-GitHub-Login: tjswysqh-afk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this get a `backport release-26.05` label? The stable branch still has `GGML_HIPBLAS` (whisper-cpp 1.8.4), so `whisper-cpp.override { rocmSupport = true; }` on nixos-26.05 silently builds CPU-only: the ROCm deps are pulled in, but `whisper-cli` finds no GPU and runs on the CPU.
+This does not supersede the whole of #559492, and I am not closing it.
 
-Tested on nixos-26.05 (9bb52223f4f6) with a Radeon Pro W6800 (gfx1030), ROCm 7.2.3:
+#559492 already has a working store route for 0.0.34: signed `-bin` releases, `substituteInPlace` of `SYSTEM_PLUGIN_DIR`, and `broken = true` on the source providers. It is not only a broken mark. `nixosTests.rosec` had already built under that approach.
 
-- as shipped: CPU only
-- with just this one-line change applied via `overrideAttrs`: `load_backend: loaded ROCm backend ... libggml-hip.so`, `using ROCm0 backend`; 60 s of audio with ggml-medium in 3.6 s
-
-The commit should cherry-pick cleanly onto release-26.05; the line is unchanged there.
+https://github.com/NixOS/nixpkgs/pull/591653 updates rosec to 0.0.40 and uses the upstream `ROSEC_PACKAGED_PROVIDERS` mechanism so the three source-built providers are discovered and trusted by package digest. That replaces the provider half of this PR (the `-bin` packages, the discovery.rs substitution, and `broken = true`). It does not try to close this PR.
