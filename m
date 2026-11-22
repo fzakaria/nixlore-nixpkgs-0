@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.6.0 -> 1.6.2
-Date: Sun, 22 Nov 2026 06:21:01 +0000
-Message-ID: <591608.patch.7b5422c06625@nixpkgs.nixlore.dev>
-In-Reply-To: <591608@nixpkgs.nixlore.dev>
-References: <591608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lastbook: init at 1.1.13
+Date: Sun, 22 Nov 2026 06:22:50 +0000
+Message-ID: <591568.r6010749874@nixpkgs.nixlore.dev>
+In-Reply-To: <591568@nixpkgs.nixlore.dev>
+References: <591568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591608/commits/7b5422c06625d323733598f786ef563475593140
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591568#pullrequestreview-6010749874
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 156dc524aee9..a828df1469f2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2365,8 +2365,8 @@ let
-         mktplcRef = {
-           name = "vscode-vibrancy-continued";
-           publisher = "illixion";
--          version = "1.6.0";
--          hash = "sha256-UE7NtvKDSSF7kXzevg8NTlVj1JDtSdv9EItjaXeVhQY=";
-+          version = "1.6.2";
-+          hash = "sha256-+DHXEwh0cdjw8ccGzmK3GFY4nxnWOxdlvUg2IuTfEHo=";
-         };
-         meta = {
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=illixion.vscode-vibrancy-continued";
+under the policies set forth in https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package, i don't think this package is suitable for inclusion in nixpkgs yet. notably, we have some requirements for relevancy, and it seems like the entirety of the *open source* history for this software began nine days ago (and then involves some ≈100k lines of largely claude-written code). while the package may have been developed in private, or whatever else was going on here, we generally expect some demonstration of longevity so we know the project won't go back to being unmaintained in two months. thus, i do not think this is mergeable now and am closing this pr. if the software is still maintained some months from now and has an active community, this may be appropriate for reconsideration in a new pr.
