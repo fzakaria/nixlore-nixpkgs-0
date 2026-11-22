@@ -1,53 +1,103 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groestlcoin: 29.0 -> 32.1
-Date: Sun, 22 Nov 2026 20:35:48 +0000
-Message-ID: <591834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groestlcoin: 29.0 -> 32.1
+Date: Sun, 22 Nov 2026 20:35:49 +0000
+Message-ID: <591834.patch.22e37b7d8a52@nixpkgs.nixlore.dev>
+In-Reply-To: <591834@nixpkgs.nixlore.dev>
+References: <591834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591834/commits/22e37b7d8a52672825b3cf6753a6a91506b6acf5
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352588559
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591834
-base-commit: c6c00512c7e9637c48c57d4f65ad624f07f841fe
+ pkgs/by-name/gr/groestlcoin/package.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/gr/groestlcoin/package.nix b/pkgs/by-name/gr/groestlcoin/package.nix
+index fcc2a35288f1..912bcd28e832 100644
+--- a/pkgs/by-name/gr/groestlcoin/package.nix
++++ b/pkgs/by-name/gr/groestlcoin/package.nix
+@@ -8,14 +8,14 @@
+   installShellFiles,
+   darwin,
+   boost,
++  capnproto,
+   libevent,
+   zeromq,
+   zlib,
+-  db53,
+   sqlite,
+   qrencode,
+   libsystemtap,
+-  qt5,
++  qt6,
+   python3,
+   versionCheckHook,
+   withGui ? true,
+@@ -31,13 +31,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = if withGui then "groestlcoin" else "groestlcoind";
+-  version = "29.0";
++  version = "32.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Groestlcoin";
+     repo = "groestlcoin";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "17b83jch717d91srw1yc93p8ndl894ld9gx916wyy6jis07px6xh";
++    hash = "sha256-JShhamgEc1p4JXD94BGmpqBm2s5LGr8b+P+/u6dS6jU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,23 +48,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.autoSignDarwinBinariesHook
+   ]
+-  ++ lib.optionals withGui [ qt5.wrapQtAppsHook ];
++  ++ lib.optionals withGui [ qt6.wrapQtAppsHook ];
+ 
+   buildInputs = [
+     boost
++    capnproto
+     libevent
+     zeromq
+     zlib
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libsystemtap ]
+-  ++ lib.optionals withWallet [
+-    db53
+-    sqlite
+-  ]
++  ++ lib.optionals withWallet [ sqlite ]
+   ++ lib.optionals withGui [
+     qrencode
+-    qt5.qtbase
+-    qt5.qttools
++    qt6.qtbase
++    qt6.qttools
+   ];
+ 
+   postInstall = ''
+@@ -105,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Groestlcoin's GUI.
+   # See also https://github.com/NixOS/nixpkgs/issues/24256
+-  ++ lib.optional withGui "QT_PLUGIN_PATH=${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}";
++  ++ lib.optional withGui "QT_PLUGIN_PATH=${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -128,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://groestlcoin.org/";
+     downloadPage = "https://github.com/Groestlcoin/groestlcoin/releases/tag/v${finalAttrs.version}/";
+-    changelog = "https://github.com/Groestlcoin/groestlcoin/blob/${finalAttrs.version}.0/doc/release-notes/release-notes-${finalAttrs.version}.0.md";
++    changelog = "https://github.com/Groestlcoin/groestlcoin/blob/v${finalAttrs.version}/doc/release-notes/release-notes-${finalAttrs.version}.0.md";
+     maintainers = with lib.maintainers; [ gruve-p ];
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
