@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwl: refactor and adopt
-Date: Sat, 21 Nov 2026 20:07:57 +0000
-Message-ID: <560426.c7068527882@nixpkgs.nixlore.dev>
-In-Reply-To: <560426@nixpkgs.nixlore.dev>
-References: <560426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Sun, 22 Nov 2026 11:55:04 +0000
+Message-ID: <560397.c7078753605@nixpkgs.nixlore.dev>
+In-Reply-To: <560397@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560426#issuecomment-7068527882
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#issuecomment-7078753605
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560426 --tests`
-Commit: `3f458184f88301189071f380260b1c8ccb9c2d58`
+Command: `nixpkgs-review pr 560397`
+Commit: `b11da1ea3e96b7da25f5a74779f70a7e3282a03a`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 test built:
+  ⏩ 2 packages blacklisted:
 
-- dwl.tests.basic
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-  ✅ 1 package built:
+  ✅ 2 packages built:
 
-- dwl
+- suwayomi-webui
+- suwayomi-server
