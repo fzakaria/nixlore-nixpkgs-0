@@ -1,27 +1,25 @@
 From: "ekhh" <ekhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyphen: refactor, update, and add new languages
-Date: Sun, 22 Nov 2026 05:23:50 +0000
-Message-ID: <584346.rc4656807547@nixpkgs.nixlore.dev>
-In-Reply-To: <584346.rc4644620123@nixpkgs.nixlore.dev>
-References: <584346@nixpkgs.nixlore.dev> <584346.rc4644620123@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 05:28:50 +0000
+Message-ID: <584346.c7074772838@nixpkgs.nixlore.dev>
+In-Reply-To: <584346@nixpkgs.nixlore.dev>
+References: <584346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584346#discussion_r4656807547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584346#issuecomment-7074772838
 X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hyphen/dictionaries.nix b/pkgs/development/libraries/hyphen/dictionaries.nix
-> @@ -1,666 +1,533 @@
-> [...]
-> +      __structuredAttrs = true;
-> +      dontBuild = true;
-> +
->        src = fetchgit {
-> -        url = "https://anongit.freedesktop.org/git/libreoffice/dictionaries.git";
-> -        rev = "e4ad1862342d7e1365978499ca951ae4788c9dc0";
-> -        hash = "sha256-sv3KnmrewE1dRxeO+TqfOjfHjoJpzJ6p8MdBDiT3Ips=";
-> +        # Use the official repository.
+> * Please check `Follows the automation/AI policy.`, this check is not optional.
 
-Removed.
+Oops. I had thought that the check is only needed if I had incorperated LLM outputs. I will be sure to check it next time.
+
+> * The PR needs to be rebased.
+
+This has now been completed.
+
+> An extra doc output for the docs would be nice, but that doesn't necessarily have to happen in this PR. We should also consider normalizing the readme names in the output (README.txt).
+
+I tried to do this as well, at least in the naming. I tried to make them consistent, but it would appears that quite a few READMEs use differing document format.
