@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.4.20 -> 3.4.21
-Date: Sun, 22 Nov 2026 20:34:23 +0000
-Message-ID: <591678.c7085379102@nixpkgs.nixlore.dev>
-In-Reply-To: <591678@nixpkgs.nixlore.dev>
-References: <591678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.keycloak_keycloak: 5.10.0 -> 5.11.0
+Date: Sun, 22 Nov 2026 20:40:59 +0000
+Message-ID: <591664.c7085463745@nixpkgs.nixlore.dev>
+In-Reply-To: <591664@nixpkgs.nixlore.dev>
+References: <591664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591678#issuecomment-7085379102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591664#issuecomment-7085463745
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 591678`
-Commit: [`74c7b5db8410a2f5a95a177264c594e759f4b250`](https://github.com/NixOS/nixpkgs/commit/74c7b5db8410a2f5a95a177264c594e759f4b250) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74c7b5db8410a2f5a95a177264c594e759f4b250..pull/591678/head))
-Merge: [`4b4f281d5bb3ab0262756fd2b77559fcd5e82c0c`](https://github.com/NixOS/nixpkgs/commit/4b4f281d5bb3ab0262756fd2b77559fcd5e82c0c)
+Command: `nixpkgs-review pr 591664`
+Commit: [`217c3dc113038d7c694c9e49a38b765eb45024d6`](https://github.com/NixOS/nixpkgs/commit/217c3dc113038d7c694c9e49a38b765eb45024d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/217c3dc113038d7c694c9e49a38b765eb45024d6..pull/591664/head))
+Merge: [`74fe246f3c7a664044982847942b7afb8ac9f84f`](https://github.com/NixOS/nixpkgs/commit/74fe246f3c7a664044982847942b7afb8ac9f84f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45066303034/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45067313502/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/a7458cxz2166v7jlx8fbrlx67z5ramhl-mtail-3.4.21
+  /nix/store/icli1n43y3rxykxx951982iyy8ki5i4n-terraform-provider-keycloak-5.11.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zp4a7drhvma49jv6y28yahzlnfq1ps36-mtail-3.4.21
+  /nix/store/z4qc8cjwpc214k64vmpi3f8727p66na7-terraform-provider-keycloak-5.11.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/f4xfgxs861h3x6sisj2j0kcswf7ba6la-mtail-3.4.21
+  /nix/store/iksgwsncz1g0rqxjn0s4wfdd5vd5ag01-terraform-provider-keycloak-5.11.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- mtail
+- terraform-providers.keycloak_keycloak
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- mtail
+- terraform-providers.keycloak_keycloak
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- mtail
+- terraform-providers.keycloak_keycloak
