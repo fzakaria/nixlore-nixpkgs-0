@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.simple-salesforce: 1.12.10 -> 1.12.11
-Date: Sun, 22 Nov 2026 18:02:49 +0000
-Message-ID: <591799.patch.a6b1494709cd@nixpkgs.nixlore.dev>
-In-Reply-To: <591799@nixpkgs.nixlore.dev>
-References: <591799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpegthumbnailer: 2.4.1 -> 2.4.2
+Date: Sun, 22 Nov 2026 18:02:51 +0000
+Message-ID: <591787.r6013648212@nixpkgs.nixlore.dev>
+In-Reply-To: <591787@nixpkgs.nixlore.dev>
+References: <591787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591799/commits/a6b1494709cd9ca2aa8adc689d07c58c957302b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591787#pullrequestreview-6013648212
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simple-salesforce/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/simple-salesforce/default.nix b/pkgs/development/python-modules/simple-salesforce/default.nix
-index ab5779b946fa..3c2e4ae1beb5 100644
---- a/pkgs/development/python-modules/simple-salesforce/default.nix
-+++ b/pkgs/development/python-modules/simple-salesforce/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "simple-salesforce";
--  version = "1.12.10";
-+  version = "1.12.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "simple-salesforce";
-     repo = "simple-salesforce";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6Aj4ha1OtYEr7CxXWvSjYDU88tNZE6Fz5oRYyVpWVPI=";
-+    hash = "sha256-UPVJrso1vTmVKUfxWwpx/8/opg1YVt8XaXsWN/JN37g=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Works fine
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
