@@ -1,15 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.5.10 -> 0.5.11
-Date: Sun, 22 Nov 2026 13:14:28 +0000
-Message-ID: <591670.merged.1795353268@nixpkgs.nixlore.dev>
-In-Reply-To: <591670@nixpkgs.nixlore.dev>
-References: <591670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiovodafone: 3.3.12 -> 3.3.13
+Date: Sun, 22 Nov 2026 13:14:58 +0000
+Message-ID: <591703.c7079673372@nixpkgs.nixlore.dev>
+In-Reply-To: <591703@nixpkgs.nixlore.dev>
+References: <591703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591670
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591703#issuecomment-7079673372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3885cecff9508ad2c62db5993788bcdbe19b07.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591703`
+Commit: `485ab790200d782a491696043a20a5b850169a50`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.aiovodafone
+- python314Packages.aiovodafone
+- tests.home-assistant-components.vodafone_station
