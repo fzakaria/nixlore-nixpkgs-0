@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] superlight: 1.0.2 -> 1.0.3
-Date: Sun, 22 Nov 2026 15:05:49 +0000
-Message-ID: <591760.patch.692c865edded@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] xepub: 1.0.4 -> 1.0.5
+Date: Sun, 22 Nov 2026 15:05:50 +0000
+Message-ID: <591760.patch.a947796e813f@nixpkgs.nixlore.dev>
 In-Reply-To: <591760@nixpkgs.nixlore.dev>
 References: <591760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760/commits/692c865edded044e3589308594b18b30ee881ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760/commits/a947796e813f51d8cf214463b6671f37d7eedbdc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xapp-project/superlight/compare/1.0.2...1.0.3
+https://github.com/xapp-project/xepub/compare/1.0.4...1.0.5
 ---
- pkgs/by-name/su/superlight/package.nix | 4 ++--
+ pkgs/by-name/xe/xepub/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/superlight/package.nix b/pkgs/by-name/su/superlight/package.nix
-index 32acf5783f6b..c96b0c1b068b 100644
---- a/pkgs/by-name/su/superlight/package.nix
-+++ b/pkgs/by-name/su/superlight/package.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/by-name/xe/xepub/package.nix b/pkgs/by-name/xe/xepub/package.nix
+index 286b58c123a4..540d0e3aad0b 100644
+--- a/pkgs/by-name/xe/xepub/package.nix
++++ b/pkgs/by-name/xe/xepub/package.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "superlight";
--  version = "1.0.2";
-+  version = "1.0.3";
+   pname = "xepub";
+-  version = "1.0.4";
++  version = "1.0.5";
  
    src = fetchFromGitHub {
      owner = "xapp-project";
-     repo = "superlight";
+     repo = "xepub";
      tag = finalAttrs.version;
--    hash = "sha256-ecgAgUNbbS9vCdhd9SdM09TFHXPzHU6Jiou5xItw3tw=";
-+    hash = "sha256-9rxAHAGynERQnXyG75vaRRNCGBlwhrbwDMLvLDM2GMc=";
+-    hash = "sha256-BisnlJScDG17Ffcv+YUP7M9XW0fBUwYUOH8VNs2p8FI=";
++    hash = "sha256-q4Pn1nAvci2SKXCLue2LsZXFVk/1Cpp2Wk2+qcyDvPc=";
    };
  
    strictDeps = true;
