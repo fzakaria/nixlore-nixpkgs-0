@@ -1,49 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] haskellPackages.fmt: fix doctest suite with GHC >= 9.12
-Date: Sun, 22 Nov 2026 17:19:59 +0000
-Message-ID: <591788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.fmt: fix doctest suite with GHC >= 9.12
+Date: Sun, 22 Nov 2026 17:20:00 +0000
+Message-ID: <591788.patch.0823d1fe90fe@nixpkgs.nixlore.dev>
+In-Reply-To: <591788@nixpkgs.nixlore.dev>
+References: <591788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591788/commits/0823d1fe90fe0d6d6563b2ae4ee24bfa83a1c6a1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591788
-base-commit: da925a398bcd67339e5ad79845b5093e622c9fd6
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 29711fe642f5..366bb3ece68d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2274,6 +2274,15 @@ with haskellLib;
+   # https://github.com/phadej/cabal-fmt/issues/98
+   cabal-fmt = doJailbreak super.cabal-fmt;
+ 
++  # https://github.com/cdornan/fmt/issues/41
++  fmt = appendPatches [
++    (pkgs.fetchpatch {
++      name = "fmt-fix-doctest-prop-ghc-9.12.5.patch";
++      url = "https://github.com/cdornan/fmt/commit/039b85cee5826e4b276ffd7d2c2c1526f136e746.patch";
++      hash = "sha256-iPK7l/akM/9qiZjr28pe8fXQJo6t5BnvUUgS9hCaPyI=";
++    })
++  ] super.fmt;
++
+   # Pick bound changes from development branch, same commit also adds support for Cabal >= 3.14
+   glirc = lib.pipe super.glirc [
+     (warnAfterVersion "2.41")
