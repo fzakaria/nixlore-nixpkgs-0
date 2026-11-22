@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.django-filer: mark insecure
-Date: Sun, 22 Nov 2026 21:02:29 +0000
-Message-ID: <591848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-filer: mark insecure
+Date: Sun, 22 Nov 2026 21:02:30 +0000
+Message-ID: <591848.patch.93fe9dcd4c52@nixpkgs.nixlore.dev>
+In-Reply-To: <591848@nixpkgs.nixlore.dev>
+References: <591848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591848/commits/93fe9dcd4c52dead79d53ddef1554c1cf8968225
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591589.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6da8bdd68b13c1cb00c05e0fefda1590614b386b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591848
-base-commit: 3fd4f56404f34acc57f80f0fb77571e402194bdc
+ pkgs/development/python-modules/django-filer/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/django-filer/default.nix b/pkgs/development/python-modules/django-filer/default.nix
+index 25b5cd7bedc3..fd501dc2ccea 100644
+--- a/pkgs/development/python-modules/django-filer/default.nix
++++ b/pkgs/development/python-modules/django-filer/default.nix
+@@ -53,6 +53,9 @@ buildPythonPackage rec {
+     changelog = "https://github.com/django-cms/django-filer/blob/${src.tag}/CHANGELOG.rst";
+     description = "File management application for Django";
+     homepage = "https://github.com/django-cms/django-filer";
++    knownVulnerabilities = [
++      "CVE-2026-69131"
++    ];
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.onny ];
+   };
