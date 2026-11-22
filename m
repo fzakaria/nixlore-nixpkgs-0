@@ -1,43 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2026.11.04.08.17.stable_01 -> 0.2026.11.18.08.17.stable_04
-Date: Sun, 22 Nov 2026 03:45:23 +0000
-Message-ID: <591576.patch.fa34fbd17e2e@nixpkgs.nixlore.dev>
-In-Reply-To: <591576@nixpkgs.nixlore.dev>
-References: <591576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nltk: 3.10.3 -> 3.10.4
+Date: Sun, 22 Nov 2026 03:47:47 +0000
+Message-ID: <591577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591576/commits/fa34fbd17e2efd4515ef77cec0dad43b1771278f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591577
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/nltk/nltk/compare/v3.10.3...v3.10.4
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 7d12157bf04f..313a2b646f65 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-0PeK/sd1ZGbKAG6RAIsTabiz69PH5lgFd29Lwz9Brs4=",
--    "version": "0.2026.11.04.08.17.stable_01"
-+    "hash": "sha256-/1EnNGyxDGO0ma0Xfyw5FoSCNAAc6+I0ILU/AxMTGWk=",
-+    "version": "0.2026.11.18.08.17.stable_04"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-Jdfm7+S86upaiGjDJrKpeTPDvw5KZtnsXaqLhnipgHs=",
--    "version": "0.2026.11.04.08.17.stable_01"
-+    "hash": "sha256-W/+/BpKhoZfCGecMTun7c51nksyVrNCP5zQtNUm3NFU=",
-+    "version": "0.2026.11.18.08.17.stable_04"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-e6aPisy/VWhBkgdxyRnpQB0RKCFlSvLay9TUIGv7/cU=",
--    "version": "0.2026.11.04.08.17.stable_01"
-+    "hash": "sha256-CcxhgZArZLjTLc88jKiPtZ688u0bOvvck3F3MWgBsIs=",
-+    "version": "0.2026.11.18.08.17.stable_04"
-   }
- }
+Changelog: https://github.com/nltk/nltk/blob/v3.10.4/ChangeLog
+
+fixes https://github.com/NixOS/nixpkgs/issues/591275
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591577
+base-commit: 607eef272a161b47359fc99840abc3fdc5b2f7f9
