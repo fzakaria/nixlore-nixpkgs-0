@@ -1,26 +1,24 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-stack: don't override entire fixupPhase
-Date: Sun, 22 Nov 2026 22:01:42 +0000
-Message-ID: <591867.c7086494476@nixpkgs.nixlore.dev>
-In-Reply-To: <591867@nixpkgs.nixlore.dev>
-References: <591867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nixos/matrix-synapse: remove verify key for matrix.org
+Date: Sun, 22 Nov 2026 22:01:46 +0000
+Message-ID: <591878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591867#issuecomment-7086494476
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative solution, which might be preferable: overriding the `installPhase` which [defaults to copying `$GOPATH/bin` to `$out/bin`](https://github.com/NixOS/nixpkgs/blob/93a9ed0a866099a230ed5146a5bb7d16fd5c9b14/pkgs/build-support/go/module.nix#L385-L394):
+Bot-based backport to `release-26.05`, triggered by a label in #591067.
 
-```nix
-installPhase = ''
-  runHook preInstall
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-  mkdir -p "$out"/bin
-  cp "$GOPATH"/bin/gh-stack "$out"/bin
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-  runHook postInstall
-'';
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591878
+base-commit: 811fa10c8ac46f456e9f124e620f6dd68ef89d03
