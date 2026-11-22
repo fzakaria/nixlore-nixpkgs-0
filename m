@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "harvest316" <harvest316@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _9router: 0.5.116 -> 0.5.119
-Date: Sun, 22 Nov 2026 02:52:46 +0000
-Message-ID: <591567.patch.7066cbfba69e@nixpkgs.nixlore.dev>
-In-Reply-To: <591567@nixpkgs.nixlore.dev>
-References: <591567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lastbook: init at 1.1.13
+Date: Sun, 22 Nov 2026 02:54:24 +0000
+Message-ID: <591568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591567/commits/7066cbfba69e0ef16a1aaa46eeea0b6809606cae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591568
+X-GitHub-Login: harvest316
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_9/_9router/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://lastbook.org prepping manual.  Packaged by Claude.
 
-diff --git a/pkgs/by-name/_9/_9router/package.nix b/pkgs/by-name/_9/_9router/package.nix
-index 038d69dd1f28..7742f75a2397 100644
---- a/pkgs/by-name/_9/_9router/package.nix
-+++ b/pkgs/by-name/_9/_9router/package.nix
-@@ -9,11 +9,11 @@ buildNpmPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "9router";
--  version = "0.5.116";
-+  version = "0.5.119";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/9router/-/9router-${finalAttrs.version}.tgz";
--    hash = "sha256-xASuRKTRl9NwVtHIkGEsPBve0YA1uUL4rDADaptmqc8=";
-+    hash = "sha256-V/nnrQhf+2Dd453b0yFBksSbnf0Q3A+mqAzrSZ8h2UE=";
-   };
- 
-   npmDepsHash = "sha256-R3RFTB7Trm75fbVsCtFo+wb/jRTrIG4ZC5kKDQdQHKo=";
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591568
+base-commit: e81f6941ae9cb71676892d3794f5f87f9d6c78a0
