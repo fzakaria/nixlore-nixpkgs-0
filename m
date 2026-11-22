@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkor: drop
-Date: Sun, 22 Nov 2026 02:53:04 +0000
-Message-ID: <591519.merged.1795315984@nixpkgs.nixlore.dev>
-In-Reply-To: <591519@nixpkgs.nixlore.dev>
-References: <591519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 9.12.1 -> 9.14.0
+Date: Sun, 22 Nov 2026 03:09:17 +0000
+Message-ID: <591549.merged.1795316957@nixpkgs.nixlore.dev>
+In-Reply-To: <591549@nixpkgs.nixlore.dev>
+References: <591549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591519
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591549
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e81f6941ae9cb71676892d3794f5f87f9d6c78a0.
+Merged into master as 2b7835143e80140e6fd6b37a2e6f323f74d429c9.
