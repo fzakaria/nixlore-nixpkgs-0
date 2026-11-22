@@ -1,175 +1,96 @@
-From: =?utf-8?q?Pawe=C5=82_Gronowski?= <git@grono.dev>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub: Reject empty or size-mismatched boot images
-Date: Sun, 22 Nov 2026 12:52:31 +0000
-Message-ID: <591722.patch.b47c0ba4474c@nixpkgs.nixlore.dev>
-In-Reply-To: <591722@nixpkgs.nixlore.dev>
-References: <591722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/netbird: fix automated login and config.d changes on switch
+Date: Sun, 22 Nov 2026 12:53:12 +0000
+Message-ID: <591723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591722/commits/b47c0ba4474c560616aba22cec9f592279ca632e
-X-GitHub-Login: vvoland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591723
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a sanity check for the boot images to the GRUB menu
-generation.
-It checks that the files are not empty, which is a cheap way to prevent
-creating an unbootable generation in cases where the VM host hits ENOSPC
-error.
+This PR fixes two problems with the automated login and with applying changes to config.d in the NetBird NixOS module.
 
-Obviously this doesn't prevent creation of boot entries for corrupted
-boot images, but it's sufficient in the cases I hit.
+### Commit 1: nixos/netbird: retry the automated login after LoginFailed
 
-Signed-off-by: Paweł Gronowski <git@grono.dev>
+**Problem:**
+
+The login script so far waits for the states `NeedsLogin` or `Connected`.
+
+After a failed `netbird up`, however, the daemon reports `LoginFailed`. This can happen, for example, when the management server is not reachable or rejects the key in use.
+
+In this state the script keeps waiting indefinitely. The unit hangs, and with it `nixos-rebuild switch`.
+
+**Solution:**
+
+* `LoginFailed` is treated like `NeedsLogin`.
+* `netbird up` is retried every 15 seconds until the client reaches the status `Connected`.
+* `TimeoutStartSec` is set to 10 minutes via `mkDefault`, so that a login that keeps failing does not block the system switch indefinitely.
+
+**Testing note:**
+
+This behaviour is not covered directly by the VM test. Without a management server the client only reports `Disconnected`, not `LoginFailed`. The management module also requires an OIDC provider.
+
+The same script has been running on my own hosts since October 2026.
+
+### Commit 2: nixos/netbird: start the automated login on switch
+
+**Problem:**
+
+The login unit so far is only wanted by `netbird-<name>.service`.
+
+If the automated login is enabled while the NetBird client is already running, `nixos-rebuild switch` does not start the login unit. This can happen, for example, when the setup key is only added after the first deployment.
+
+The login unit then only runs at the next restart of the client.
+
+**Solution:**
+
+The unit is additionally wanted by `multi-user.target`.
+
+On a client that is already registered, the script sees the status `Connected` and exits immediately.
+
+### Commit 3: nixos/netbird: restart the client when its config.d changes
+
+**Problem:**
+
+Files under `config.d/*.json` are so far only merged into `config.json` during `preStart`.
+
+When `services.netbird.clients.<name>.config` changes, the client is not restarted automatically. The new settings therefore only take effect after a reboot.
+
+**Solution:**
+
+`restartTriggers` is set to `50-nixos.json`, so that changes to the generated configuration trigger a restart of the client.
+
+### Commit 4: Test
+
+The NixOS test is extended with a new node `switch` with two specialisations:
+
+* Enable the automated login afterwards: the login unit must be started on switch.
+* Change the configuration: the NetBird client must be restarted and `config.json` must contain the new value.
+
+In addition, counter-checks are run in which one of the two module fixes is missing.
+
+For the login unit, the test sets a short `TimeoutStartSec`, because a successful login is not possible in the test environment.
+
+### Tests
+
+The NixOS test passes with all four commits.
+
+| Test variant | Result |
+|---|---|
+| All four commits | Passed (107 seconds) |
+| Only the test, without commits 1–3 | Failed at the subtest "switch starts a login enabled while the client runs" |
+| Without commit 3 | Subtest 1 passed, subtest "switch restarts the client when its config.d changes" failed |
+
+So each counter-check fails exactly at the behaviour that the corresponding module fix addresses.
+
+### AI assistance
+
+This change was made with the assistance of Claude Code (Claude Opus 5.5). All four commits carry the corresponding `Assisted-by` trailer.
+
+This description was written by me in German and machine-translated into English with Claude Code.
+
 ---
- .../system/boot/loader/grub/install-grub.pl   | 22 +++--
- nixos/tests/grub/basic.nix                    | 96 +++++++++++--------
- 2 files changed, 71 insertions(+), 47 deletions(-)
-
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index f61c91f02db8..dd108dccc8d9 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -443,17 +443,25 @@ make_path("$bootPath/kernels", { mode => 0755 }) if $copyKernels;
- 
- sub copyToKernelsDir {
-     my ($path) = @_;
-+    my $sourceSize = -s $path;
-+    defined $sourceSize or die "cannot stat boot image $path: $!\n";
-+    $sourceSize > 0 or die "cannot install empty boot image $path\n";
-     return $grubStore->path . substr($path, length("/nix/store")) unless $copyKernels;
-     $path =~ /\/nix\/store\/(.*)/ or die;
-     my $name = $1; $name =~ s/\//-/g;
-     my $dst = "$bootPath/kernels/$name";
--    # Don't copy the file if $dst already exists.  This means that we
--    # have to create $dst atomically to prevent partially copied
--    # kernels or initrd if this script is ever interrupted.
--    if (! -e $dst) {
--        my $tmp = "$dst.tmp";
--        copy $path, $tmp or die "cannot copy $path to $tmp: $!\n";
--        rename $tmp, $dst or die "cannot rename $tmp to $dst: $!\n";
-+    # Existing copies are reused, so publish new copies atomically to avoid
-+    # reusing partially copied kernels or initrds after an interruption.
-+    my $exists = -e $dst;
-+    my $image = $exists ? $dst : "$dst.tmp";
-+    if (!$exists) {
-+        copy $path, $image or die "cannot copy $path to $image: $!\n";
-+    }
-+    my $size = -s $image;
-+    defined $size or die "cannot stat boot image $image: $!\n";
-+    $size == $sourceSize or die "boot image $image has size $size, expected $sourceSize bytes from $path\n";
-+    if (!$exists) {
-+        rename $image, $dst or die "cannot rename $image to $dst: $!\n";
-     }
-     $copied{$dst} = 1;
-     return ($grubBoot->path eq "/" ? "" : $grubBoot->path) . "/kernels/$name";
-diff --git a/nixos/tests/grub/basic.nix b/nixos/tests/grub/basic.nix
-index 697681b1dc45..0bd6272b799c 100644
---- a/nixos/tests/grub/basic.nix
-+++ b/nixos/tests/grub/basic.nix
-@@ -1,4 +1,4 @@
--{ lib, ... }:
-+{ lib, pkgs, ... }:
- {
-   name = "grub";
- 
-@@ -21,43 +21,59 @@
-       };
-     };
- 
--  testScript = ''
--    def grub_login_as(user, password):
--        """
--        Enters user and password to log into GRUB
--        """
--        machine.wait_for_console_text("Enter username:")
--        machine.send_chars(user + "\n")
--        machine.wait_for_console_text("Enter password:")
--        machine.send_chars(password + "\n")
--
--
--    def grub_select_all_configurations():
--        """
--        Selects "All configurations" from the GRUB menu
--        to trigger a login request.
--        """
--        machine.send_monitor_command("sendkey down")
--        machine.send_monitor_command("sendkey ret")
--
--
--    machine.start()
--
--    # wait for grub screen
--    machine.wait_for_console_text("GNU GRUB")
--
--    grub_select_all_configurations()
--    with subtest("Invalid credentials are rejected"):
--        grub_login_as("wronguser", "wrongsecret")
--        machine.wait_for_console_text("access denied")
--
--    grub_select_all_configurations()
--    with subtest("Valid credentials are accepted"):
--        grub_login_as("alice", "supersecret")
--        machine.send_chars("\n")  # press enter to boot
--        machine.wait_for_console_text("Linux version")
--
--    with subtest("Machine boots correctly"):
--        machine.wait_for_unit("multi-user.target")
--  '';
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      emptySystem = pkgs.runCommand "grub-empty-source" { } ''
-+        mkdir $out
-+        touch $out/kernel $out/initrd
-+      '';
-+    in
-+    ''
-+      def grub_login_as(user, password):
-+          """
-+          Enters user and password to log into GRUB
-+          """
-+          machine.wait_for_console_text("Enter username:")
-+          machine.send_chars(user + "\n")
-+          machine.wait_for_console_text("Enter password:")
-+          machine.send_chars(password + "\n")
-+
-+
-+      def grub_select_all_configurations():
-+          """
-+          Selects "All configurations" from the GRUB menu
-+          to trigger a login request.
-+          """
-+          machine.send_monitor_command("sendkey down")
-+          machine.send_monitor_command("sendkey ret")
-+
-+
-+      machine.start()
-+
-+      # wait for grub screen
-+      machine.wait_for_console_text("GNU GRUB")
-+
-+      grub_select_all_configurations()
-+      with subtest("Invalid credentials are rejected"):
-+          grub_login_as("wronguser", "wrongsecret")
-+          machine.wait_for_console_text("access denied")
-+
-+      grub_select_all_configurations()
-+      with subtest("Valid credentials are accepted"):
-+          grub_login_as("alice", "supersecret")
-+          machine.send_chars("\n")  # press enter to boot
-+          machine.wait_for_console_text("Linux version")
-+
-+      with subtest("Machine boots correctly"):
-+          machine.wait_for_unit("multi-user.target")
-+
-+      with subtest("Reject an empty source without copying kernels"):
-+          # A separate boot filesystem would enable copying regardless of copyKernels.
-+          assert machine.succeed("stat -c %d /boot") == machine.succeed("stat -c %d /nix/store")
-+          previous_menu = machine.succeed("cat /boot/grub/grub.cfg")
-+          output = machine.fail("${nodes.machine.system.build.installBootLoader} ${emptySystem} 2>&1")
-+          assert "cannot install empty boot image ${emptySystem}/kernel" in output, output
-+          assert machine.succeed("cat /boot/grub/grub.cfg") == previous_menu
-+    '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/591723
+base-commit: cd7b1a25c803cca507e19ceb4cade0616b4ae7b9
