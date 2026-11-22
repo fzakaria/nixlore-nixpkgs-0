@@ -1,26 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/garm: add provision option
-Date: Sun, 22 Nov 2026 17:21:48 +0000
-Message-ID: <591790.r6013480904@nixpkgs.nixlore.dev>
-In-Reply-To: <591790@nixpkgs.nixlore.dev>
-References: <591790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] froide: 0-unstable-2026-08-19 -> 0-unstable-2026-11-19; froide-govplan: fix build
+Date: Sun, 22 Nov 2026 17:25:57 +0000
+Message-ID: <591778.c7082833614@nixpkgs.nixlore.dev>
+In-Reply-To: <591778@nixpkgs.nixlore.dev>
+References: <591778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591790#pullrequestreview-6013480904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591778#issuecomment-7082833614
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 591778 --package nixosTests.froide-govplan --package froide-govplan --package froide`
+Commit: `81b1e76b87f63b6e1e65a256bd1ceaba2191a2bb`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.froide-govplan
+
+  :white_check_mark: 2 packages built:
+
+- froide
+- froide-govplan
