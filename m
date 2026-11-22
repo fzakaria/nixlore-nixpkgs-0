@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.96.0 -> 3.96.3
-Date: Sun, 22 Nov 2026 21:29:19 +0000
-Message-ID: <591628.merged.1795382959@nixpkgs.nixlore.dev>
-In-Reply-To: <591628@nixpkgs.nixlore.dev>
-References: <591628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.keycloak_keycloak: 5.10.0 -> 5.11.0
+Date: Sun, 22 Nov 2026 21:56:05 +0000
+Message-ID: <591664.merged.1795384565@nixpkgs.nixlore.dev>
+In-Reply-To: <591664@nixpkgs.nixlore.dev>
+References: <591664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591628
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591664
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5a9e6f6d0410cce10a4c0b614d64389868a533b.
+Merged into master as c2df401ee26a1ee268e0e68dea6f157f0cf7ae22.
