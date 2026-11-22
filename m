@@ -1,38 +1,44 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ada: 4.0.0 -> 4.1.1
-Date: Sun, 22 Nov 2026 10:08:43 +0000
-Message-ID: <591681.patch.a6b17131bf09@nixpkgs.nixlore.dev>
-In-Reply-To: <591681@nixpkgs.nixlore.dev>
-References: <591681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.5.10 -> 0.5.11
+Date: Sun, 22 Nov 2026 10:13:42 +0000
+Message-ID: <591670.c7077655569@nixpkgs.nixlore.dev>
+In-Reply-To: <591670@nixpkgs.nixlore.dev>
+References: <591670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591681/commits/a6b17131bf09117c3dc23b359873eec511c6838a
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591670#issuecomment-7077655569
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/ada/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#591670](https://github.com/NixOS/nixpkgs/pull/591670)
 
-diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-index 1b94fac3cef7..a2e016096e24 100644
---- a/pkgs/by-name/ad/ada/package.nix
-+++ b/pkgs/by-name/ad/ada/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ada";
--  version = "4.0.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "ada-url";
-     repo = "ada";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TvjoLUKO2+YgS1mlyglLb+rBLTO/SWSBVA2S34Z6kMI=";
-+    hash = "sha256-Rwn8bKG6PEVUMCj0Oz6/BGFRH25IoyGf1iMWvGXm4r4=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 591670`
+Commit: [`611b225be811b19aa50cba2dd0d36878e053c5b8`](https://github.com/NixOS/nixpkgs/commit/611b225be811b19aa50cba2dd0d36878e053c5b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/611b225be811b19aa50cba2dd0d36878e053c5b8..pull/591670/head))
+Merge: [`7e7b8fd2df8822c0f30ac57378a78008081c1744`](https://github.com/NixOS/nixpkgs/commit/7e7b8fd2df8822c0f30ac57378a78008081c1744)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/45010536296/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prek
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prek
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- prek
