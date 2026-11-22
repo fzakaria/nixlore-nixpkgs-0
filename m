@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotifast: 0.17.1 -> 0.17.2
-Date: Sun, 22 Nov 2026 11:15:50 +0000
-Message-ID: <591700.patch.72b8aacb876b@nixpkgs.nixlore.dev>
-In-Reply-To: <591700@nixpkgs.nixlore.dev>
-References: <591700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: {1.10.1 -> 1.10.2, allow darwin local networking}
+Date: Sun, 22 Nov 2026 11:16:11 +0000
+Message-ID: <591694.c7078330875@nixpkgs.nixlore.dev>
+In-Reply-To: <591694@nixpkgs.nixlore.dev>
+References: <591694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591700/commits/72b8aacb876befbd4d928b426ad4042b7d1f81fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591694#issuecomment-7078330875
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotifast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spotifast/package.nix b/pkgs/by-name/sp/spotifast/package.nix
-index 511c7ee84a37..7ddcab345786 100644
---- a/pkgs/by-name/sp/spotifast/package.nix
-+++ b/pkgs/by-name/sp/spotifast/package.nix
-@@ -40,7 +40,7 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "spotifast";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   __structuredAttrs = true;
- 
-@@ -48,10 +48,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "crmne";
-     repo = "spotifast";
-     tag = "v${version}";
--    hash = "sha256-6BJpFjv0xSSQnk9/xRtsShsKUHup7uRDACPQLSKdwgg=";
-+    hash = "sha256-ccMYbLHgoHYzb+ikQgfegheLNTB6t6Bx7o9VAoqlPCg=";
-   };
- 
--  cargoHash = "sha256-4ozZxNRENy6qd9+l46dQQIx3bw0Ig/A1G4TXIYq0kMI=";
-+  cargoHash = "sha256-2mPuPkJn+46rhbJzjnCK14otZne9BwgNxP1e5b8Z65k=";
- 
-   # projectm-sys only searches lib, while CMake may otherwise install to lib64.
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 591694`
+Commit: [`4b7c771e476ef019bfe4d9896074a9c0382b2b88`](https://github.com/NixOS/nixpkgs/commit/4b7c771e476ef019bfe4d9896074a9c0382b2b88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b7c771e476ef019bfe4d9896074a9c0382b2b88..pull/591694/head))
+Merge: [`fb79301fca54ab074ce889bae9cc35763d576584`](https://github.com/NixOS/nixpkgs/commit/fb79301fca54ab074ce889bae9cc35763d576584)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45016140314/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fosrl-olm
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fosrl-olm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- fosrl-olm
