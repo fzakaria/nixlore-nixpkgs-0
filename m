@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hypothesis: update source hash
-Date: Sun, 22 Nov 2026 14:01:04 +0000
-Message-ID: <591699.c7080228371@nixpkgs.nixlore.dev>
-In-Reply-To: <591699@nixpkgs.nixlore.dev>
-References: <591699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.karton-core: 5.9.1 -> 6.1.0
+Date: Sun, 22 Nov 2026 14:10:22 +0000
+Message-ID: <591666.merged.1795356622@nixpkgs.nixlore.dev>
+In-Reply-To: <591666@nixpkgs.nixlore.dev>
+References: <591666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591699#issuecomment-7080228371
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591666
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is certainly worth mentioning when a src hash changes :)
+Merged into master as 4fa39548612c7f5d25fd6e14a803dff4bad8813e.
