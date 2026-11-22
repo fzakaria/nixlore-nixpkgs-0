@@ -1,27 +1,29 @@
-From: "MaikoTan" <MaikoTan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-tlpa: init at 0.2
-Date: Fri, 20 Nov 2026 14:00:05 +0000
-Message-ID: <501822.c7041425063@nixpkgs.nixlore.dev>
-In-Reply-To: <501822@nixpkgs.nixlore.dev>
-References: <501822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
+Date: Sun, 22 Nov 2026 02:10:09 +0000
+Message-ID: <502031.rc4656142892@nixpkgs.nixlore.dev>
+In-Reply-To: <502031.patch.4855a49b47af@nixpkgs.nixlore.dev>
+References: <502031@nixpkgs.nixlore.dev> <502031.patch.4855a49b47af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501822#issuecomment-7041425063
-X-GitHub-Login: MaikoTan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r4656142892
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/kr/krr/package.nix b/pkgs/by-name/kr/krr/package.nix
+> @@ -1,52 +1,96 @@
+> [...]
+> -python3.pkgs.buildPythonPackage (finalAttrs: {
+> +let
+> +  pythonPackages = python313Packages.overrideScope (
+> +    final: prev: {
+> +      # KRR requires Pydantic 1, which is incompatible with Python 3.14.
+> +      # https://github.com/robusta-dev/krr/pull/512
+> +      # https://github.com/pydantic/pydantic/pull/12263
+> +      prometrix = prev.prometrix.override { pydantic = final.pydantic_1; };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501822 --checkout commit`
-Commit: `1d8e3f3d81e2606fcce91105e1cd8dee256d206f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rime-tlpa
+```suggestion
+      pydantic = final.pydantic_1;
+```
