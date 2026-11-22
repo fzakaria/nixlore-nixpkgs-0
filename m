@@ -1,15 +1,76 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-11-01 -> 0-unstable-2026-11-20
-Date: Sun, 22 Nov 2026 09:15:51 +0000
-Message-ID: <591595.c7077037042@nixpkgs.nixlore.dev>
-In-Reply-To: <591595@nixpkgs.nixlore.dev>
-References: <591595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blocky: 0.36.0 -> 0.37.0
+Date: Sun, 22 Nov 2026 09:18:22 +0000
+Message-ID: <591556.c7077063626@nixpkgs.nixlore.dev>
+In-Reply-To: <591556@nixpkgs.nixlore.dev>
+References: <591556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591595#issuecomment-7077037042
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591556#issuecomment-7077063626
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 591556`
+Commit: [`329da0e7d6403d2fd120293c67cce74422b9bde4`](https://github.com/NixOS/nixpkgs/commit/329da0e7d6403d2fd120293c67cce74422b9bde4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/329da0e7d6403d2fd120293c67cce74422b9bde4..pull/591556/head))
+Merge: [`3558796ad239fa64d8f75b6150ca1f41d7193469`](https://github.com/NixOS/nixpkgs/commit/3558796ad239fa64d8f75b6150ca1f41d7193469)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45005909682/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3h4g80bc9rj7a9j42ra55y934rzdh504-blocky-0.37.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/pmh1l4dq5mcz7f2zvp5ayzvfrjy4zg7l-blocky-0.37.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zlkz7dvwcd10ziga7nxffll7v6aarsqk-blocky-0.37.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blocky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blocky
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- blocky
