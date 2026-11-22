@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {linux,kmod}: patches for buidling with `CONFIG_MODULES` disabled
-Date: Sat, 21 Nov 2026 03:04:18 +0000
-Message-ID: <587564.rc4650207030@nixpkgs.nixlore.dev>
-In-Reply-To: <587564.patch.56d9566a85a0@nixpkgs.nixlore.dev>
-References: <587564@nixpkgs.nixlore.dev> <587564.patch.56d9566a85a0@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 08:01:30 +0000
+Message-ID: <587564.rc4657270493@nixpkgs.nixlore.dev>
+In-Reply-To: <587564.rc4650207030@nixpkgs.nixlore.dev>
+References: <587564@nixpkgs.nixlore.dev> <587564.rc4650207030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#discussion_r4650207030
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#discussion_r4657270493
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # explicitly disabled, assume that it is enabled.
 > +    withModules = ((configfile.moduleStructuredConfig.settings.MODULES or { }).tristate or null) != "n";
 
-Why introduce withModules instead of reusing isModular? 
-
-```suggestion
-    isModular = ((configfile.moduleStructuredConfig.settings.MODULES or { }).tristate or null) != "n";
-```
+I used `withModules` since it is similar to `withRust`. But I don't have a preference either way. Force pushed with your suggested change.
