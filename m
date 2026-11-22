@@ -1,17 +1,16 @@
-From: "ndenissov" <ndenissov@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.128.0 -> 5.129.0
-Date: Sun, 22 Nov 2026 15:59:18 +0000
-Message-ID: <591588.c7081724726@nixpkgs.nixlore.dev>
-In-Reply-To: <591588@nixpkgs.nixlore.dev>
-References: <591588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blocky: 0.36.0 -> 0.37.0
+Date: Sun, 22 Nov 2026 16:26:05 +0000
+Message-ID: <591556.c7082070403@nixpkgs.nixlore.dev>
+In-Reply-To: <591556@nixpkgs.nixlore.dev>
+References: <591556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591588#issuecomment-7081724726
-X-GitHub-Login: ndenissov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591556#issuecomment-7082070403
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@ndenissov](https://github.com/ndenissov), can you add yourself to maintainers.
-
-👌🏻, all set, #591770
+works cleanly on prod,
+@NixOS/nixpkgs-merge-bot merge
