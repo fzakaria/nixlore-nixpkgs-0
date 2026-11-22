@@ -1,17 +1,15 @@
-From: "temidaradev" <temidaradev@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.0.1
-Date: Sun, 22 Nov 2026 18:41:02 +0000
-Message-ID: <590474.rc4659427942@nixpkgs.nixlore.dev>
-In-Reply-To: <590474.patch.16c81a743d8a@nixpkgs.nixlore.dev>
-References: <590474@nixpkgs.nixlore.dev> <590474.patch.16c81a743d8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniroute: 3.8.53 -> 3.8.54
+Date: Sun, 22 Nov 2026 19:40:50 +0000
+Message-ID: <590496.c7084593651@nixpkgs.nixlore.dev>
+In-Reply-To: <590496@nixpkgs.nixlore.dev>
+References: <590496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4659427942
-X-GitHub-Login: temidaradev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590496#issuecomment-7084593651
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kopuz/plugins.nix b/pkgs/by-name/ko/kopuz/plugins.nix
-
-holy shit this is awful
+@pbsbot are you sure the build was not aborted due to out of memory situations? I observed the build taking upwards of 30GB RAM, depending on the core count and parallelism. It builds just fine on my machines (those with sufficient RAM).
