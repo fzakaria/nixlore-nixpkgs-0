@@ -1,31 +1,52 @@
-From: "emilycares" <emilydoescare@gmail.com>
+From: "frectonz" <frectonz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lely-core: Fix build, ignore warning
-Date: Sun, 22 Nov 2026 09:05:50 +0000
-Message-ID: <591650.patch.c63e6f818b62@nixpkgs.nixlore.dev>
-In-Reply-To: <591650@nixpkgs.nixlore.dev>
-References: <591650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pglite_fusion: 0.0.7 -> 0.0.8
+Date: Sun, 22 Nov 2026 09:07:30 +0000
+Message-ID: <591651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591650/commits/c63e6f818b62aaff322efe72e0fb208feb491998
-X-GitHub-Login: emilycares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591651
+X-GitHub-Login: frectonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lely-core/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Updates `pglite_fusion` from `0.0.7` to `0.0.8` with support for postgres 19.
+https://github.com/frectonz/pglite-fusion/compare/0.0.7...v0.0.8
 
-diff --git a/pkgs/by-name/le/lely-core/package.nix b/pkgs/by-name/le/lely-core/package.nix
-index c972c9bdd9ef..c8f6110d7819 100644
---- a/pkgs/by-name/le/lely-core/package.nix
-+++ b/pkgs/by-name/le/lely-core/package.nix
-@@ -28,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
-+
-   outputs = [
-     "out"
-     "dev"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591651
+base-commit: 676037d092b0ef7a1582d5148cf132252b5a12b1
