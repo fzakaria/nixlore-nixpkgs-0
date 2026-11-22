@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conpass: 0.3.0 -> 0.3.1
-Date: Sun, 22 Nov 2026 09:27:59 +0000
-Message-ID: <591211.merged.1795339679@nixpkgs.nixlore.dev>
-In-Reply-To: <591211@nixpkgs.nixlore.dev>
-References: <591211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.25.5 -> 1.25.6
+Date: Sun, 22 Nov 2026 09:30:40 +0000
+Message-ID: <591112.merged.1795339840@nixpkgs.nixlore.dev>
+In-Reply-To: <591112@nixpkgs.nixlore.dev>
+References: <591112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591211
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b0e47a213e7c62168391bdd4a1e5e98d143d932.
+Merged into master as c73fa47c623f88e9458db6c05bce9b012421d9b6.
