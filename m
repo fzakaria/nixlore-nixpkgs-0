@@ -1,37 +1,35 @@
-From: "harvest316" <harvest316@users.noreply.github.com>
+From: "Paul Harvey" <github@harvest316.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lastbook: init at 1.1.13
-Date: Sun, 22 Nov 2026 02:54:24 +0000
-Message-ID: <591568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add harvest316
+Date: Sun, 22 Nov 2026 02:54:25 +0000
+Message-ID: <591568.patch.6c39d583fc27@nixpkgs.nixlore.dev>
+In-Reply-To: <591568@nixpkgs.nixlore.dev>
+References: <591568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591568/commits/6c39d583fc27da309d354dd5821e6167086550ff
 X-GitHub-Login: harvest316
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lastbook.org prepping manual.  Packaged by Claude.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591568
-base-commit: e81f6941ae9cb71676892d3794f5f87f9d6c78a0
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bef83999117a..e198ca886f17 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11427,6 +11427,11 @@
+     githubId = 64677724;
+     name = "haruki7049";
+   };
++  harvest316 = {
++    github = "harvest316";
++    githubId = 4125483;
++    name = "Paul Harvey";
++  };
+   harvidsen = {
+     email = "harvidsen@gmail.com";
+     github = "harvidsen";
