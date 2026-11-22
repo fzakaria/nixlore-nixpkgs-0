@@ -1,40 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sigstore-models: 0.0.6 -> 0.0.8
-Date: Sun, 22 Nov 2026 13:48:11 +0000
-Message-ID: <591095.c7080072827@nixpkgs.nixlore.dev>
-In-Reply-To: <591095@nixpkgs.nixlore.dev>
-References: <591095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: remove verify key for matrix.org
+Date: Sun, 22 Nov 2026 15:53:03 +0000
+Message-ID: <591067.rc4658814249@nixpkgs.nixlore.dev>
+In-Reply-To: <591067.rc4653397658@nixpkgs.nixlore.dev>
+References: <591067@nixpkgs.nixlore.dev> <591067.rc4653397658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591095#issuecomment-7080072827
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591067#discussion_r4658814249
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -1169,9 +1169,10 @@ in
+>                    );
+>                    default = [
+>                      {
+> +                      # https://matrix.org/_matrix/key/v2/server
+>                        server_name = "matrix.org";
+>                        verify_keys = {
+> -                        "ed25519:auto" = "Noi6WqcDj0QmPxCNQqgezwTlBKrfqehY1u2FyWP9uYw";
+> +                        "ed25519:a_RXGa" = "l8Hft5qXKn1vfHrg3p4+W8gELQVo8N13JkluMfmn2sQ";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> I think we should just mimick the default config:
 
-Command: `nixpkgs-review pr 591095`
-Commit: `4a39f7fe4dcbaa2267cace3d2196738fe802ffb5`
+Agreed.
 
----
-### `x86_64-linux`
+> WDYT about adding nixos.org as an alternative homeserver for key lookups
 
-  ✅ 14 packages built:
-
-- python314Packages.sigstore-models
-- python313Packages.sigstore-models
-- python314Packages.sigstore
-- python314Packages.kernels
-- python314Packages.model-signing
-- python314Packages.kagglehub
-- heretic
-- python314Packages.heretic-llm
-- python313Packages.sigstore
-- python313Packages.kernels
-- python313Packages.model-signing
-- python313Packages.kagglehub
-- ggshield
-- python313Packages.heretic-llm
+Works for me.
