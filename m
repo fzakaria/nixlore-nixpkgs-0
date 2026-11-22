@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-weather: 0.6.0 -> 0.7.0
-Date: Sun, 22 Nov 2026 09:36:22 +0000
-Message-ID: <591241.r6011522266@nixpkgs.nixlore.dev>
-In-Reply-To: <591241@nixpkgs.nixlore.dev>
-References: <591241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.5.9 -> 6.5.11
+Date: Sun, 22 Nov 2026 09:37:30 +0000
+Message-ID: <591127.r6011525618@nixpkgs.nixlore.dev>
+In-Reply-To: <591127@nixpkgs.nixlore.dev>
+References: <591127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591241#pullrequestreview-6011522266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591127#pullrequestreview-6011525618
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
