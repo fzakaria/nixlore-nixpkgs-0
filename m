@@ -1,51 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.karton-core: 5.9.1 -> 6.1.0
-Date: Sun, 22 Nov 2026 09:35:02 +0000
-Message-ID: <591666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.karton-core: 5.9.1 -> 6.1.0
+Date: Sun, 22 Nov 2026 09:35:03 +0000
+Message-ID: <591666.patch.8ec25dcfed28@nixpkgs.nixlore.dev>
+In-Reply-To: <591666@nixpkgs.nixlore.dev>
+References: <591666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591666/commits/8ec25dcfed281da8c87a6805079ee3778a7fc317
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/CERT-Polska/karton/releases/tag/v6.1.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591666
-base-commit: 9419e55981d3128628d1311494bdf0d02f8bd8a6
+ .../python-modules/karton-core/default.nix    | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
+index ace43f0e7b08..65de73a68e92 100644
+--- a/pkgs/development/python-modules/karton-core/default.nix
++++ b/pkgs/development/python-modules/karton-core/default.nix
+@@ -1,24 +1,31 @@
+ {
+   lib,
+   aioboto3,
++  boto3,
+   buildPythonPackage,
++  cryptography,
++  fastapi,
+   fetchFromGitHub,
++  httpx2,
+   orjson,
++  pydantic,
++  pyjwt,
+   redis,
+   setuptools,
+-  unittestCheckHook,
++  pytestCheckHook,
++  websockets,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "karton-core";
+-  version = "5.9.1";
++  version = "6.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "CERT-Polska";
+     repo = "karton";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-b/wOkOk6LB8uTDsXJrNQ2iru2H6mgaMhIyWSU5y2mx0=";
++    hash = "sha256-pSk/OnymFGD5i9olApuJysoltgA70kBDAhPUosH7fE0=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -30,14 +37,26 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     aioboto3
++    boto3
++    cryptography
++    fastapi
++    httpx2
+     orjson
++    pydantic
++    pyjwt
+     redis
++    websockets
+   ];
+ 
+-  nativeCheckInputs = [ unittestCheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "karton.core" ];
+ 
++  disabledTestPaths = [
++    # End-to-end tests are disabled
++    "tests/e2e/"
++  ];
++
+   meta = {
+     description = "Distributed malware processing framework";
+     homepage = "https://karton-core.readthedocs.io/";
