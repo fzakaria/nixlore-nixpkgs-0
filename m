@@ -1,15 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GluonTS arbitrary file write during archive extraction
-Date: Sat, 21 Nov 2026 05:30:47 +0000
-Message-ID: <584403.closed.1795239047@nixpkgs.nixlore.dev>
-In-Reply-To: <584403@nixpkgs.nixlore.dev>
-References: <584403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isa-l: 2.32.1 -> 2.32.1-post.1
+Date: Sun, 22 Nov 2026 22:25:44 +0000
+Message-ID: <584375.r6014851165@nixpkgs.nixlore.dev>
+In-Reply-To: <584375@nixpkgs.nixlore.dev>
+References: <584375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584403
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584375#pullrequestreview-6014851165
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
