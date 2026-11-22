@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.woob: replace python-jose with pyjwt
-Date: Sun, 22 Nov 2026 10:37:00 +0000
-Message-ID: <590691.merged.1795343820@nixpkgs.nixlore.dev>
-In-Reply-To: <590691@nixpkgs.nixlore.dev>
-References: <590691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dawarich: 1.21.0 -> 1.23.0
+Date: Sun, 22 Nov 2026 12:25:45 +0000
+Message-ID: <590694.c7079102800@nixpkgs.nixlore.dev>
+In-Reply-To: <590694@nixpkgs.nixlore.dev>
+References: <590694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590691
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590694#issuecomment-7079102800
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d49c857e38d7f443f0f37e10cfb0b372d4fa9465.
+@hesiod I'd also like to get this one merged today due to the stateVersion thingy. Would be great if you had the time to take a look, even if superficial
