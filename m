@@ -1,179 +1,194 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] run-virtiofsd-qemu: also use this on Darwin
-Date: Sun, 22 Nov 2026 15:02:32 +0000
-Message-ID: <591759.patch.f14e965ac4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/qemu-vm: move acelerator checks to python codebase
+Date: Sun, 22 Nov 2026 15:02:33 +0000
+Message-ID: <591759.patch.a259dc8089d6@nixpkgs.nixlore.dev>
 In-Reply-To: <591759@nixpkgs.nixlore.dev>
 References: <591759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591759/commits/f14e965ac4fa5b620a51274926d71c85a3c08a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591759/commits/a259dc8089d6f3f36d96ca6d49768a7be3fe26df
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's two reasons I'm proposing this:
-
-* Less special-casing in the qemu-vm code.
-* Long-term I'd like to have a single start script again, having the
-  Shell program call a Python program is an intermediate step. As such,
-  the Python code should always run, not only on Linux for virtiofsd.
+Step one of several to port the remainder of the Bash script into the
+new Python codebase we have for starting QEMU machines.
 ---
- nixos/modules/virtualisation/qemu-vm.nix      | 36 +++++++++----------
- .../run-virtiofsd-qemu/package.nix            | 18 +++++-----
- .../run_virtiofsd_qemu/__init__.py            | 19 ++++++----
- 3 files changed, 40 insertions(+), 33 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix      | 31 +---------
+ .../run-virtiofsd-qemu/package.nix            |  8 ++-
+ .../run_virtiofsd_qemu/__init__.py            | 58 +++++++++++++++++--
+ 3 files changed, 60 insertions(+), 37 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index e083d074e047..56c4b013d2de 100644
+index 56c4b013d2de..f8bf51cc29a4 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -334,25 +334,25 @@ let
+@@ -300,41 +300,12 @@ let
+       (builtins.concatStringsSep "")
+     ]}
+ 
+-    ${lib.optionalString cfg.qemu.forceAccel (
+-      if hostPkgs.stdenv.hostPlatform.isLinux then
+-        ''
+-          # Check for hardware-accelerated virtualisation support (KVM)
+-          if [ ! -e /dev/kvm ]; then
+-            echo "forceAccel is enabled but /dev/kvm does not exist." >&2
+-            echo "Hardware-accelerated virtualisation (KVM) is not available on this system." >&2
+-            exit 1
+-          elif [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+-            echo "forceAccel is enabled but /dev/kvm is not accessible (permission denied)." >&2
+-            echo "Check that the nix build user is in the 'kvm' group or that /dev/kvm has the correct permissions." >&2
+-            exit 1
+-          fi
+-        ''
+-      else if hostPkgs.stdenv.hostPlatform.isDarwin then
+-        ''
+-          # Check for hardware-accelerated virtualisation support (HVF)
+-          if ! sysctl -n kern.hv_support 2>/dev/null | grep -q 1; then
+-            echo "forceAccel is enabled but Hypervisor.framework is not available on this system." >&2
+-            exit 1
+-          fi
+-        ''
+-      else
+-        ''
+-          echo "forceAccel is enabled but no known accelerator is available for this platform." >&2
+-          exit 1
+-        ''
+-    )}
+-
+     ${lib.optionalString needsVirtiofs ''
+       export NIX_VIRTIOFS_DIR=$(mktemp -d)
      ''}
  
      # Start QEMU.
--    exec ${lib.optionalString needsVirtiofs ''
--      ${lib.getExe runScript} \
--      --virtiofs-paths ${
--        lib.concatStringsSep " " (
--          lib.mapAttrsToList (
--            tag: share:
--            "${tag}:${share.source}:${share.cache}:${
--              if !share.writable then
--                "readonly"
--              else if share.writeback then
--                "writeback"
--              else
--                "readwrite"
--            }"
--          ) cfg.sharedDirectories
--        )
--      } \
-+    exec ${lib.getExe runScript} \
-+      ${lib.optionalString needsVirtiofs ''
-+        --virtiofs-paths ${
-+          lib.concatStringsSep " " (
-+            lib.mapAttrsToList (
-+              tag: share:
-+              "${tag}:${share.source}:${share.cache}:${
-+                if !share.writable then
-+                  "readonly"
-+                else if share.writeback then
-+                  "writeback"
-+                else
-+                  "readwrite"
-+              }"
-+            ) cfg.sharedDirectories
-+          )
-+        } \
-+      ''} \
-       -- \
--    ''} \
-       ${
-         qemu-common.qemuBinaryWith {
-           qemuPkg = qemu;
+-    exec ${lib.getExe runScript} \
++    exec ${lib.getExe runScript} ${lib.optionalString cfg.qemu.forceAccel "--force-accel"} \
+       ${lib.optionalString needsVirtiofs ''
+         --virtiofs-paths ${
+           lib.concatStringsSep " " (
 diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix b/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix
-index 1353cca38f5f..4865ee34f71c 100644
+index 4865ee34f71c..ebc6f0eee2b4 100644
 --- a/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix
 +++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix
-@@ -1,10 +1,12 @@
- {
-+  stdenv,
-   lib,
-   buildPythonApplication,
-   virtiofsd,
-   ruff,
+@@ -7,6 +7,7 @@
    setuptools,
    ty,
-+  makeBinaryWrapper,
+   makeBinaryWrapper,
++  darwin,
  }:
  
  buildPythonApplication {
-@@ -14,21 +16,13 @@ buildPythonApplication {
+@@ -39,7 +40,12 @@ buildPythonApplication {
  
-   src = ./.;
- 
--  postPatch = ''
--    substituteInPlace ./run_virtiofsd_qemu/__init__.py \
--      --replace-fail "@virtiofsd@" "${lib.getExe virtiofsd}"
--  '';
--
-   build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
--    virtiofsd
--  ];
--
-   doCheck = true;
- 
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-   nativeCheckInputs = [
-     ruff
-     ty
-@@ -43,7 +37,13 @@ buildPythonApplication {
-     ruff format --check --diff .
+   postInstall = ''
+     wrapProgram $out/bin/run-virtiofsd-qemu \
+-      --prefix PATH : "${lib.makeBinPath (lib.optionals stdenv.hostPlatform.isLinux [ virtiofsd ])}"
++      --prefix PATH : "${
++        lib.makeBinPath (
++          lib.optionals stdenv.hostPlatform.isLinux [ virtiofsd ]
++          ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.system_cmds ]
++        )
++      }"
    '';
  
-+  postInstall = ''
-+    wrapProgram $out/bin/run-virtiofsd-qemu \
-+      --prefix PATH : "${lib.makeBinPath (lib.optionals stdenv.hostPlatform.isLinux [ virtiofsd ])}"
-+  '';
-+
    meta = {
-     mainProgram = "run-virtiofsd-qemu";
-+    platforms = lib.platforms.unix;
-   };
- }
 diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-index ab6724c8066a..a25a9e0cd6e9 100644
+index a25a9e0cd6e9..1b3b117162ac 100644
 --- a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
 +++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-@@ -5,7 +5,7 @@ import signal
+@@ -1,7 +1,9 @@
+ import argparse
+ import asyncio
+ import logging
++import os
+ import signal
++import subprocess
  from contextlib import AsyncExitStack, asynccontextmanager
  from os import environ
  from pathlib import Path
--from sys import exit
-+from sys import exit, platform
+@@ -54,7 +56,43 @@ async def virtiofsd(virtiofs_dir: Path, tag: str, source: Path, cache: str, flag
+             await proc.communicate()
  
- logger = logging.getLogger(__name__)
  
-@@ -19,7 +19,7 @@ def fatal_error(msg: str):
- async def virtiofsd(virtiofs_dir: Path, tag: str, source: Path, cache: str, flag: str):
-     socket_path = virtiofs_dir / tag
-     proc = await asyncio.create_subprocess_exec(
--        "@virtiofsd@",
-+        "virtiofsd",
-         f"--socket-path={socket_path}",
-         f"--shared-dir={source.resolve()}",
-         *([] if flag == "readwrite" else [f"--{flag}"]),
-@@ -59,6 +59,7 @@ def extract_arguments() -> tuple[list[tuple[str, Path, str, str]], list[str]]:
-     parser.add_argument(
-         "--virtiofs-paths",
-         nargs="+",
-+        default=[],
-         help="Paths to be exposed with virtiofsd in the format 'tag:source:cache:mode'",
-     )
- 
-@@ -92,10 +93,16 @@ async def amain():
-     logging.basicConfig(format="%(levelname)s: %(funcName)s: %(message)s")
-     args, qemu_args = extract_arguments()
- 
--    try:
--        virtiofs_dir = Path(environ["NIX_VIRTIOFS_DIR"])
--    except KeyError:
--        fatal_error("NIX_VIRTIOFS_DIR is unset!")
-+    if args:
-+        if platform != "linux":
+-def extract_arguments() -> tuple[list[tuple[str, Path, str, str]], list[str]]:
++async def assert_accelerator_available():
++    if platform == "linux":
++        devkvm = Path("/dev/kvm")
++        if not devkvm.exists():
++            logger.error("forceAccel is enabled but /dev/kvm does not exist.")
 +            fatal_error(
-+                "virtiofsd is only supported on Linux! Use 9pfs with this wrapper on other platforms!"
++                "Hardware-accelerated virtualisation (KVM) is not available on this system."
 +            )
 +
-+        try:
-+            virtiofs_dir = Path(environ["NIX_VIRTIOFS_DIR"])
-+        except KeyError:
-+            fatal_error("NIX_VIRTIOFS_DIR is unset!")
++        if not (os.access(devkvm, os.W_OK) and os.access(devkvm, os.R_OK)):
++            logger.error(
++                "forceAccel is enabled but /dev/kvm is not accessible (permission denied)."
++            )
++            fatal_error(
++                "Check that the nix build user is in the 'kvm' group or that /dev/kvm has the correct permissions."
++            )
++    elif platform == "darwin":
++        proc = await asyncio.create_subprocess_exec(
++            "sysctl",
++            "-n",
++            "kern.hv_support",
++            stdout=subprocess.PIPE,
++            stderr=subprocess.DEVNULL,
++        )
++        stdout, _ = await proc.communicate()
++        if proc.returncode == 0 and stdout.decode("utf-8").strip() == "1":
++            return
++        fatal_error(
++            "forceAccel is enabled but Hypervisor.framework is not available on this system."
++        )
++    else:
++        fatal_error(
++            "forceAccel is enabled but no known accelerator is available for this platform."
++        )
++
++
++def extract_arguments() -> tuple[list[tuple[str, Path, str, str]], list[str], bool]:
+     parser = argparse.ArgumentParser()
+     parser.add_argument(
+         "--virtiofs-paths",
+@@ -62,6 +100,11 @@ def extract_arguments() -> tuple[list[tuple[str, Path, str, str]], list[str]]:
+         default=[],
+         help="Paths to be exposed with virtiofsd in the format 'tag:source:cache:mode'",
+     )
++    parser.add_argument(
++        "--force-accel",
++        action="store_true",
++        help="Whether it's intended to run with an accelerator.",
++    )
  
-     async with AsyncExitStack() as virtiofsds:
-         await asyncio.gather(
+     args, qemu_args = parser.parse_known_args()
+     if not qemu_args:
+@@ -79,19 +122,22 @@ def extract_arguments() -> tuple[list[tuple[str, Path, str, str]], list[str]]:
+ 
+     defs = []
+     for defin in args.virtiofs_paths:
+-        args = defin.split(":")
+-        if len(args) != 4:
++        inner = defin.split(":")
++        if len(inner) != 4:
+             fatal_error(
+                 f"--virtiofs-paths definition '{defin}' doesn't have four params separated by ':'!"
+             )
+-        defs.append((args[0], Path(args[1]), args[2], args[3]))
++        defs.append((inner[0], Path(inner[1]), inner[2], inner[3]))
+ 
+-    return defs, qemu_args
++    return defs, qemu_args, args.force_accel
+ 
+ 
+ async def amain():
+     logging.basicConfig(format="%(levelname)s: %(funcName)s: %(message)s")
+-    args, qemu_args = extract_arguments()
++    args, qemu_args, force_accel = extract_arguments()
++
++    if force_accel:
++        await assert_accelerator_available()
+ 
+     if args:
+         if platform != "linux":
