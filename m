@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gamemac: fix update script
-Date: Sun, 22 Nov 2026 19:49:05 +0000
-Message-ID: <591823.patch.8f7e56ea1036@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gamemac: 0.8.328 -> 0.8.613
+Date: Sun, 22 Nov 2026 19:49:06 +0000
+Message-ID: <591823.patch.4ae07f04aa76@nixpkgs.nixlore.dev>
 In-Reply-To: <591823@nixpkgs.nixlore.dev>
 References: <591823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591823/commits/8f7e56ea103615667222ba19084a022d06c4fe3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591823/commits/4ae07f04aa7623dd117a41ab63b327c35a70860a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ga/gamemac/update.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/gamemac/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gamemac/update.sh b/pkgs/by-name/ga/gamemac/update.sh
-index e12550fcc7d6..d8de7120e479 100755
---- a/pkgs/by-name/ga/gamemac/update.sh
-+++ b/pkgs/by-name/ga/gamemac/update.sh
-@@ -11,8 +11,8 @@ UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, l
- DIRECT_URL=$(curl -fsSL -A "$UA" -w "%{url_effective}" -o /dev/null "$ROLLING_URL")
- CDN_URL="${DIRECT_URL%%\?*}"
+diff --git a/pkgs/by-name/ga/gamemac/package.nix b/pkgs/by-name/ga/gamemac/package.nix
+index 4e0bd43b621a..efeb84d71835 100644
+--- a/pkgs/by-name/ga/gamemac/package.nix
++++ b/pkgs/by-name/ga/gamemac/package.nix
+@@ -8,12 +8,12 @@
  
--# Extract version from CDN filename (e.g. .../GameHub_en_0.8.328.dmg)
--VERSION=$(basename "$CDN_URL" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
-+# Extract version from the filename in the query string (e.g. ...filename%3D%22GameHub_en_0.8.328.dmg%22)
-+VERSION=$(echo "$DIRECT_URL" | grep -oE 'GameHub_en_[0-9]+\.[0-9]+\.[0-9]+' | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gamemac";
+-  version = "0.8.328";
++  version = "0.8.613";
  
- CURRENT=$(grep 'version = ' package.nix | head -1 | grep -oE '"[0-9.]+"' | tr -d '"')
- if [ "$VERSION" = "$CURRENT" ]; then
+   src = fetchurl {
+     name = "GameHub_en_${finalAttrs.version}.dmg";
+-    url = "https://gamehub-cdn.masnet.cn/uploads/upgrade/20260618/b616a96780c249a789d95f7b897333cb.dmg";
+-    hash = "sha256-uo/kr9PAFREfbkXX9hpJJNT6OZDv3jnOuZgc2fwtSyM=";
++    url = "https://gamehub-cdn.masnet.cn/uploads/upgrade/20260921/4627fea6e1294a11951abf805754b28a.dmg";
++    hash = "sha256-STawGSPxfFnnFEhT+XN/ehC8uSZ9LyVyJ8SW43Oh8oo=";
+   };
+ 
+   strictDeps = true;
