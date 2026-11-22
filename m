@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-music: 5.128.0 -> 5.129.0
-Date: Sun, 22 Nov 2026 04:43:23 +0000
-Message-ID: <591588.patch.4a81181f7618@nixpkgs.nixlore.dev>
-In-Reply-To: <591588@nixpkgs.nixlore.dev>
-References: <591588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-filer: mark insecure
+Date: Sun, 22 Nov 2026 04:44:24 +0000
+Message-ID: <591589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591588/commits/4a81181f761804533caee14c48cc5305ba05d101
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591589
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yandex-music/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+fixes https://github.com/NixOS/nixpkgs/issues/590416
 
-diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-index 249ce99b2e5c..a0e36bfcdfb4 100644
---- a/pkgs/by-name/ya/yandex-music/package.nix
-+++ b/pkgs/by-name/ya/yandex-music/package.nix
-@@ -10,16 +10,16 @@
-   _7zz,
- }:
- let
--  version = "5.128.0";
-+  version = "5.129.0";
- 
-   linuxSrc = fetchurl {
-     url = "https://desktop.app.music.yandex.net/stable/Yandex_Music_amd64_${version}.deb";
--    hash = "sha256-NvNajTsw0sxy83ingAq3Cr34rzcVDpaSAJ+Ol9kyI+k=";
-+    hash = "sha256-5IyDdmXUwwBWrJhvEgM7KtkKqDfwrLZCudqOF8WVVog=";
-   };
- 
-   darwinSrc = fetchurl {
-     url = "https://desktop.app.music.yandex.net/stable/Yandex_Music_universal_${version}.dmg";
--    hash = "sha256-6LLtnh2SHfA1HmQZjeeTupqWcGdoE3hZ9C/uduJeqEw=";
-+    hash = "sha256-Pyb+IlnMCkAfDnQShh5b7vK31HEQ2IPFAMfiZmy1mAM=";
-   };
- in
- stdenvNoCC.mkDerivation {
+I'm not updating django-filer because that would require packaging py-svg-hush.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591589
+base-commit: 3455b84f35fcdec4f698bb0d44d3a4813b8c583d
