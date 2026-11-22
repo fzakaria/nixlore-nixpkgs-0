@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.7.12 -> 1.7.14
-Date: Sun, 22 Nov 2026 14:55:00 +0000
-Message-ID: <590217.c7080902901@nixpkgs.nixlore.dev>
-In-Reply-To: <590217@nixpkgs.nixlore.dev>
-References: <590217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: use configureFlags directly, remove redundant substituteInPlace
+Date: Sun, 22 Nov 2026 16:55:26 +0000
+Message-ID: <590169.c7082443502@nixpkgs.nixlore.dev>
+In-Reply-To: <590169@nixpkgs.nixlore.dev>
+References: <590169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590217#issuecomment-7080902901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590169#issuecomment-7082443502
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #591755
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590169`
+Commit: `8c58a00fed9718679f2783df30fdfdc564124a3a`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- xemu
