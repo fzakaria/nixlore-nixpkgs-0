@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fdk_aac: 2.0.3 -> 3.0.0
-Date: Fri, 20 Nov 2026 08:52:16 +0000
-Message-ID: <573030.merged.1795164736@nixpkgs.nixlore.dev>
-In-Reply-To: <573030@nixpkgs.nixlore.dev>
-References: <573030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: fall back to tesseract OCR mode 12
+Date: Sun, 22 Nov 2026 16:33:44 +0000
+Message-ID: <573053.r6013286211@nixpkgs.nixlore.dev>
+In-Reply-To: <573053@nixpkgs.nixlore.dev>
+References: <573053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573030
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573053#pullrequestreview-6013286211
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d8e43b19ba57809e42f9da815b6c5a9a9b9d30ab.
+No OCR expert, but is there a reason for trying 11 if 12 is the same with OSD first? 🤔
