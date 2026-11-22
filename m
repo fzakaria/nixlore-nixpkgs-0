@@ -1,15 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-secrets: 3.1.2 -> 3.2.0
-Date: Sun, 22 Nov 2026 07:33:56 +0000
-Message-ID: <591168.c7075989939@nixpkgs.nixlore.dev>
-In-Reply-To: <591168@nixpkgs.nixlore.dev>
-References: <591168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterircd: 0.34.0 -> 0.35.0
+Date: Sun, 22 Nov 2026 07:35:54 +0000
+Message-ID: <591199.merged.1795332954@nixpkgs.nixlore.dev>
+In-Reply-To: <591199@nixpkgs.nixlore.dev>
+References: <591199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591168#issuecomment-7075989939
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591199
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b2177fdba6b99d037422f1ed276eb5e3faa16a7e.
