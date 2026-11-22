@@ -1,29 +1,29 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lvm2_dmeventd: migrate wrapper to by-name
-Date: Sun, 22 Nov 2026 21:45:59 +0000
-Message-ID: <591869.patch.f5784f628691@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lvm2_vdo: migrate to by-name
+Date: Sun, 22 Nov 2026 21:46:00 +0000
+Message-ID: <591869.patch.295a04a876b1@nixpkgs.nixlore.dev>
 In-Reply-To: <591869@nixpkgs.nixlore.dev>
 References: <591869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591869/commits/f5784f628691f829aa82ba6ce101a19196c01fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591869/commits/295a04a876b15b55796d26adcfed0d9eb1d5a407
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lv/lvm2_dmeventd/package.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix           | 4 ----
- 2 files changed, 8 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/lv/lvm2_dmeventd/package.nix
+ pkgs/by-name/lv/lvm2_vdo/package.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix      | 4 ----
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/lv/lvm2_vdo/package.nix
 
-diff --git a/pkgs/by-name/lv/lvm2_dmeventd/package.nix b/pkgs/by-name/lv/lvm2_dmeventd/package.nix
+diff --git a/pkgs/by-name/lv/lvm2_vdo/package.nix b/pkgs/by-name/lv/lvm2_vdo/package.nix
 new file mode 100644
-index 000000000000..6c61b50298d0
+index 000000000000..b05db2be5e1f
 --- /dev/null
-+++ b/pkgs/by-name/lv/lvm2_dmeventd/package.nix
-@@ -0,0 +1,8 @@
++++ b/pkgs/by-name/lv/lvm2_vdo/package.nix
+@@ -0,0 +1,9 @@
 +{
 +  lvm2,
 +}:
@@ -31,19 +31,20 @@ index 000000000000..6c61b50298d0
 +lvm2.override {
 +  enableDmeventd = true;
 +  enableCmdlib = true;
++  enableVDO = true;
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f1fea4525b0..9580080376da 100644
+index 9580080376da..1bb066afc5c3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -7215,10 +7215,6 @@ with pkgs;
  
    kmod = callPackage ../os-specific/linux/kmod { };
  
--  lvm2_dmeventd = lvm2.override {
--    enableDmeventd = true;
--    enableCmdlib = true;
+-  lvm2_vdo = lvm2_dmeventd.override {
+-    enableVDO = true;
 -  };
-   lvm2_vdo = lvm2_dmeventd.override {
-     enableVDO = true;
-   };
+-
+   mdadm = mdadm4;
+ 
+   # minimal-bootstrap packages aren't used for anything but bootstrapping our
