@@ -1,18 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postfix: run `postmap` with `-o` in the setup
-Date: Sun, 22 Nov 2026 13:49:37 +0000
-Message-ID: <591665.c7080089921@nixpkgs.nixlore.dev>
-In-Reply-To: <591665@nixpkgs.nixlore.dev>
-References: <591665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hypothesis: update source hash
+Date: Sun, 22 Nov 2026 14:01:04 +0000
+Message-ID: <591699.c7080228371@nixpkgs.nixlore.dev>
+In-Reply-To: <591699@nixpkgs.nixlore.dev>
+References: <591699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591665#issuecomment-7080089921
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591699#issuecomment-7080228371
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that line `postmap /var/lib/postfix/conf/${to}` writes thru the root-owned symlink, which wouldn't even work with dropped privileges, while postfix reads thru user _thru_ the symlink - in our base case, the nix store's root owner. that assumption breaks down in my case of mounted stores.
-so while i could add some conditional, i'm not really sure what case we should carve out here where we _would_ make proper use of the drop here.
-
-fwiw, our [`postalias`](https://github.com/NixOS/nixpkgs/blob/65378f632a4096229800582d1c971da6ba9befc6/nixos/modules/services/mail/postfix.nix#L750) line explicitly skips the privilege drop as well.
+It is certainly worth mentioning when a src hash changes :)
