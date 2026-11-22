@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sigstore-models: 0.0.6 -> 0.0.8
-Date: Sun, 22 Nov 2026 16:34:17 +0000
-Message-ID: <591095.merged.1795365257@nixpkgs.nixlore.dev>
-In-Reply-To: <591095@nixpkgs.nixlore.dev>
-References: <591095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: remove verify key for matrix.org
+Date: Sun, 22 Nov 2026 21:53:45 +0000
+Message-ID: <591067.r6014726931@nixpkgs.nixlore.dev>
+In-Reply-To: <591067@nixpkgs.nixlore.dev>
+References: <591067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591095
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591067#pullrequestreview-6014726931
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa30b0ee032b28fa90025eecd0bf0ac35c3e6931.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
