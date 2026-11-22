@@ -1,27 +1,17 @@
-From: "emilycares" <emilycares@users.noreply.github.com>
+From: "v-ji" <v-ji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngoptimizer: Fix build, ignore warning
-Date: Sun, 22 Nov 2026 09:31:12 +0000
-Message-ID: <591660.c7077199980@nixpkgs.nixlore.dev>
-In-Reply-To: <591660@nixpkgs.nixlore.dev>
-References: <591660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megatools: 1.11.5 -> 1.12.2
+Date: Sun, 22 Nov 2026 09:32:27 +0000
+Message-ID: <591633.r6011509793@nixpkgs.nixlore.dev>
+In-Reply-To: <591633@nixpkgs.nixlore.dev>
+References: <591633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591660#issuecomment-7077199980
-X-GitHub-Login: emilycares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591633#pullrequestreview-6011509793
+X-GitHub-Login: v-ji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 591660`
-Commit: `4b4987ba5c17016d4df3c3e832a44c2c17d86f74`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pngoptimizer
+Reviewed-by: v-ji <v-ji@users.noreply.github.com>
