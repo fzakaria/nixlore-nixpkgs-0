@@ -1,36 +1,36 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] streamLayeredImage: fix customisation layer determinism
-Date: Sun, 22 Nov 2026 14:22:59 +0000
-Message-ID: <591746.patch.748f1bae3697@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] streamLayeredImage: sanitize customisation layer outer tar metadata
+Date: Sun, 22 Nov 2026 14:23:00 +0000
+Message-ID: <591746.patch.19b72c16616a@nixpkgs.nixlore.dev>
 In-Reply-To: <591746@nixpkgs.nixlore.dev>
 References: <591746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591746/commits/748f1bae3697b0ed38c4f08ce1c43fae9f63342a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591746/commits/19b72c16616a65c0ff8939293803c8827c194835
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depending on the system which builds the customisation layer the path
-can differ, even though contents are the same.
+Group name for gid 0 can differ between the systems where nix runs,
+ensure that tar header stays deterministic by sanitizing uid, gid,
+uname and gname.
 ---
- pkgs/build-support/docker/stream_layered_image.py | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/build-support/docker/stream_layered_image.py | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-index 0078c1cb764e..c042fd840079 100644
+index c042fd840079..ab90fba6ef43 100644
 --- a/pkgs/build-support/docker/stream_layered_image.py
 +++ b/pkgs/build-support/docker/stream_layered_image.py
-@@ -285,9 +285,8 @@ def add_customisation_layer(target_tar, customisation_layer, mtime):
+@@ -281,6 +281,10 @@ def add_customisation_layer(target_tar, customisation_layer, mtime):
+     tarinfo = target_tar.gettarinfo(layer_path)
+     tarinfo.name = path
+     tarinfo.mtime = mtime
++    tarinfo.uid = 0
++    tarinfo.gid = 0
++    tarinfo.uname = ""
++    tarinfo.gname = ""
+ 
      with open(layer_path, "rb") as f:
          target_tar.addfile(tarinfo, f)
- 
--    return LayerInfo(
--        size=None, checksum=checksum, path=path, paths=[customisation_layer]
--    )
-+    # Store path depends on the build system, contents not so much
-+    return LayerInfo(size=None, checksum=checksum, path=path, paths=[])
- 
- 
- def add_bytes(tar, path, content, mtime):
