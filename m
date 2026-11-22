@@ -1,17 +1,15 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rangav.vscode-thunder-client: 3.2.4 -> 3.2.6
-Date: Sun, 22 Nov 2026 16:18:59 +0000
-Message-ID: <591511.r6013231105@nixpkgs.nixlore.dev>
-In-Reply-To: <591511@nixpkgs.nixlore.dev>
-References: <591511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 2.2.1 -> 2.2.2
+Date: Sun, 22 Nov 2026 16:56:19 +0000
+Message-ID: <591514.c7082454655@nixpkgs.nixlore.dev>
+In-Reply-To: <591514@nixpkgs.nixlore.dev>
+References: <591514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591511#pullrequestreview-6013231105
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591514#issuecomment-7082454655
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AlexAntonik <AlexAntonik@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
