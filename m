@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rover: 2026.3 -> 2026.3.1
-Date: Sun, 22 Nov 2026 17:32:02 +0000
-Message-ID: <591696.c7082910494@nixpkgs.nixlore.dev>
-In-Reply-To: <591696@nixpkgs.nixlore.dev>
-References: <591696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycharm: 2026.3 -> 2026.3.0.1
+Date: Sun, 22 Nov 2026 17:32:04 +0000
+Message-ID: <591697.c7082910905@nixpkgs.nixlore.dev>
+In-Reply-To: <591697@nixpkgs.nixlore.dev>
+References: <591697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591696#issuecomment-7082910494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591697#issuecomment-7082910905
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
