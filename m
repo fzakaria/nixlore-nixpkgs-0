@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.46-26.BETA -> 8.12.48-24.BETA
-Date: Sun, 22 Nov 2026 00:17:57 +0000
-Message-ID: <590563.merged.1795306677@nixpkgs.nixlore.dev>
-In-Reply-To: <590563@nixpkgs.nixlore.dev>
-References: <590563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [release-26.05] mealie: 3.29.0 -> 3.31.0
+Date: Sun, 22 Nov 2026 00:58:18 +0000
+Message-ID: <590572.r6009265395@nixpkgs.nixlore.dev>
+In-Reply-To: <590572@nixpkgs.nixlore.dev>
+References: <590572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590563
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590572#pullrequestreview-6009265395
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e311704c53adae7e553e31d27effb2c8c313dd93.
+Approved.
+
+Reviewed-by: Eschguy <Eschguy@users.noreply.github.com>
