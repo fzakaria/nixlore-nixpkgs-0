@@ -1,63 +1,33 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] obs-scene-as-transition: 1.1.1 -> 1.3.1
-Date: Sun, 22 Nov 2026 12:59:32 +0000
-Message-ID: <591724.patch.7e508e5a934c@nixpkgs.nixlore.dev>
-In-Reply-To: <591724@nixpkgs.nixlore.dev>
-References: <591724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chhoto-url: 7.5.5 -> 7.11.7
+Date: Sun, 22 Nov 2026 13:00:56 +0000
+Message-ID: <591716.rc4658203862@nixpkgs.nixlore.dev>
+In-Reply-To: <591716.patch.769b28bcae44@nixpkgs.nixlore.dev>
+References: <591716@nixpkgs.nixlore.dev> <591716.patch.769b28bcae44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724/commits/7e508e5a934cc94098d3b9043b283356e7a8470d
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591716#discussion_r4658203862
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../obs-scene-as-transition/package.nix       | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/chhoto-url.nix b/nixos/modules/services/web-apps/chhoto-url.nix
+> @@ -197,7 +206,12 @@ in
+> [...]
+>          RestrictSUIDSGID = true;
+> -        SocketBindAllow = "tcp:${toString cfg.settings.port}";
+> +        SocketBindAllow = [
+> +          "tcp:${toString cfg.settings.port}"
+> +        ]
+> +        ++ lib.optional (
+> +          cfg.settings.CHHOTO_HEALTH_PORT != 0
+> +        ) "tcp:${toString cfg.settings.CHHOTO_HEALTH_PORT}";
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
-index 50db229eb03c..2ba91b555adc 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
-@@ -7,15 +7,18 @@
-   nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-scene-as-transition";
--  version = "1.1.1";
-+  version = "1.3.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
--    owner = "andilippi";
--    repo = "obs-scene-as-transition";
--    rev = "v${version}";
--    hash = "sha256-qeiJR68MqvhpzvY7yNnR6w77SvavlZTdbnGBWrd7iZM=";
-+    owner = "StreamUPTips";
-+    repo = "obs-streamup-scene-as-transition";
-+    tag = finalAttrs.version;
-+    hash = "sha256-g/IAk7wqrSJI5Kfn7XDH4Oj25EA2TIcKLtoaGN2VL7Q=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -29,9 +32,12 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "OBS Studio plugin that will allow you to use a Scene as a transition";
--    homepage = "https://github.com/andilippi/obs-scene-as-transition";
--    maintainers = with lib.maintainers; [ flexiondotorg ];
-+    homepage = "https://github.com/StreamUPTips/obs-streamup-scene-as-transition";
-+    maintainers = with lib.maintainers; [
-+      flexiondotorg
-+      mistyttm
-+    ];
-     license = lib.licenses.gpl2Plus;
-     inherit (obs-studio.meta) platforms;
-   };
--}
-+})
+`lib.optionals` should generally be preferred over `lib.optional`
+
+```suggestion
+        ++ lib.optionals (
+          cfg.settings.CHHOTO_HEALTH_PORT != 0
+        ) [ "tcp:${toString cfg.settings.CHHOTO_HEALTH_PORT}" ];
+```
