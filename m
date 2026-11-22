@@ -1,38 +1,57 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apprise: 2.2.0 -> 2.3.0
-Date: Sun, 22 Nov 2026 15:47:35 +0000
-Message-ID: <591769.patch.fd78a4cd1785@nixpkgs.nixlore.dev>
-In-Reply-To: <591769@nixpkgs.nixlore.dev>
-References: <591769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yandex-music: 5.127.0 -> 5.128.0
+Date: Sun, 22 Nov 2026 15:51:01 +0000
+Message-ID: <591770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591769/commits/fd78a4cd178533e55b27bd238bc78e011297a6f2
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591770
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/caronc/apprise/releases/tag/v2.3.0
----
- pkgs/development/python-modules/apprise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updates `yandex-music` from `5.127.0` to `5.128.0`, fixes `update.sh` for Darwin.
 
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 323275d153b9..bced335f65ef 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -23,12 +23,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "apprise";
--  version = "2.2.0";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-cROCt8Nm5XUnaGPacvVHPjTbFzWpmA9t9GSzN6gAPrw=";
-+    hash = "sha256-NZs3Mgy3zRaaV6R1NGv+rM21B0swfGq6o697YnkLG1I=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+`update.sh`: `update-source-version` previously only updated `linuxSrc` and left `darwinSrc` with the outdated hash from `5.127.0` (which caused #591588 to fail on `aarch64-darwin`). Now `update.sh` also prefetches `darwinSrc` via `nix-prefetch-url` and updates its hash.
+
+Added `ndenissov` to `meta.maintainers`.
+
+Supersedes #591588.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591770
+base-commit: 115e6883e728972d58041c1fb2dd9142ae283b43
