@@ -1,54 +1,63 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] obs-scene-as-transition: 1.1.1 -> 1.3.1; modernise
-Date: Sun, 22 Nov 2026 12:59:29 +0000
-Message-ID: <591724@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] obs-scene-as-transition: 1.1.1 -> 1.3.1
+Date: Sun, 22 Nov 2026 12:59:32 +0000
+Message-ID: <591724.patch.d56fe9f307bb@nixpkgs.nixlore.dev>
+In-Reply-To: <591724@nixpkgs.nixlore.dev>
+References: <591724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724/commits/d56fe9f307bb21605c3cbaf6f349197f9e8f4c22
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122125929.XWstkDdphbVAY1YAfRnINb9rFrmy4yYBIySzhnVSyzA@z>
-
-- Moved the plugin into the current folder/package.nix convention
-- Updated homepage and source location
-- updated to 1.3.1
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591724
-base-commit: 155e0562cb7d44f05ee0cfcac1e39ff0b0351bd9
+ .../obs-scene-as-transition/package.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
+index 4320ae94b97c..b0976151a8e6 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
+@@ -7,15 +7,18 @@
+   nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-scene-as-transition";
+-  version = "1.1.1";
++  version = "1.3.1";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "andilippi";
+-    repo = "obs-scene-as-transition";
+-    rev = "v${version}";
+-    hash = "sha256-qeiJR68MqvhpzvY7yNnR6w77SvavlZTdbnGBWrd7iZM=";
++    owner = "StreamUPTips";
++    repo = "obs-streamup-scene-as-transition";
++    tag = finalAttrs.version;
++    hash = "sha256-98ny0ohfpJHAvXUoHcGGBKtmuO/n7NTwO0hbnSFjDn0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -29,9 +32,12 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "OBS Studio plugin that will allow you to use a Scene as a transition";
+-    homepage = "https://github.com/andilippi/obs-scene-as-transition";
+-    maintainers = with lib.maintainers; [ flexiondotorg ];
++    homepage = "https://github.com/StreamUPTips/obs-streamup-scene-as-transition";
++    maintainers = with lib.maintainers; [
++      flexiondotorg
++      mistyttm
++    ];
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+   };
+-}
++})
