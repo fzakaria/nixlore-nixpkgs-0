@@ -1,15 +1,15 @@
-From: "guillaumeautran" <guillaumeautran@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: streamlit
-Date: Fri, 20 Nov 2026 14:31:20 +0000
-Message-ID: <582718.closed.1795185080@nixpkgs.nixlore.dev>
-In-Reply-To: <582718@nixpkgs.nixlore.dev>
-References: <582718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moonshine: Use upstream service definition
+Date: Sun, 22 Nov 2026 13:42:26 +0000
+Message-ID: <582705.c7080003029@nixpkgs.nixlore.dev>
+In-Reply-To: <582705@nixpkgs.nixlore.dev>
+References: <582705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582718
-X-GitHub-Login: guillaumeautran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582705#issuecomment-7080003029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please rebase
