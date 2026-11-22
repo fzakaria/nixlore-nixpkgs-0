@@ -1,50 +1,21 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itk: 5.4.7 -> 5.4.8
-Date: Sun, 22 Nov 2026 03:17:27 +0000
-Message-ID: <591540.c7073443733@nixpkgs.nixlore.dev>
-In-Reply-To: <591540@nixpkgs.nixlore.dev>
-References: <591540@nixpkgs.nixlore.dev>
+Subject: Re: Clarify `meta.platforms` advice for new packages in pkgs/README.md#meta-attributes
+Date: Sun, 22 Nov 2026 03:32:07 +0000
+Message-ID: <591528.c7073599799@nixpkgs.nixlore.dev>
+In-Reply-To: <591528@nixpkgs.nixlore.dev>
+References: <591528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591540#issuecomment-7073443733
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591528#issuecomment-7073599799
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Probably a good idea for clarification as there are a few points of confusion I see often.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+My usual take on it is to set `meta.platforms` to whatever upstream supports. 
 
-Command: `nixpkgs-review pr 591540`
-Commit: `454591c27db0d91031d3db03bc994bcdb31a7b49`
+One point of confusion I often see is setting `meta.platforms` to the `meta.platforms` of the compiler that builds the package, but this is almost always wrong. If confuses the concepts of "buildPlatform" and "hostPlatform". 
 
----
-### `x86_64-linux`
-
-  ✅ 24 packages built:
-
-- itk (itk_5)
-- c3d
-- python314Packages.itk
-- elastix
-- simpleitk
-- ants
-- python313Packages.itk
-- mrtrix
-- python314Packages.simpleitk
-- python314Packages.medvol
-- python314Packages.napari-nifti
-- python314Packages.medpy
-- python314Packages.pyradiomics
-- python313Packages.simpleitk
-- python313Packages.medvol
-- python313Packages.medpy
-- python313Packages.napari-nifti
-- python313Packages.pyradiomics
-- python314Packages.ngff-zarr
-- python313Packages.ngff-zarr
-- python313Packages.multiscale-spatial-image
-- python314Packages.multiscale-spatial-image
-- python313Packages.torchio
-- python314Packages.torchio
+The rustc package solves this by having a `rustc.targetPlatforms` which is the equivalent list of "all platforms rustc can build for." While setting to `rustc.meta.platforms` is saying "all platforms rustc itself can run on," which there are almost no packages where this is something useful to say (except for maybe packages like Cargo and rust-bindgen that run on the buildPlatform).
