@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpq: 18.7 -> 19.0
-Date: Sun, 22 Nov 2026 17:39:08 +0000
-Message-ID: <591792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpq: 18.7 -> 19.0
+Date: Sun, 22 Nov 2026 17:39:09 +0000
+Message-ID: <591792.patch.b43bd8cbeb78@nixpkgs.nixlore.dev>
+In-Reply-To: <591792@nixpkgs.nixlore.dev>
+References: <591792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591792/commits/b43bd8cbeb78fb48a0884b40c42c77148731698a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Release Notes:
 https://www.postgresql.org/about/news/postgresql-19-released-3449/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591792
-base-commit: d05cc4737d5a378abe6f9bc34e3ee33e19306740
+ pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 8358071e7d70..989e0bc59028 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -40,14 +40,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+-  version = "18.7";
++  version = "19.0";
+ 
+   src = fetchFromGitHub rec {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+-    rev = "refs/tags/REL_18_7";
+-    hash = "sha256-w4i0GEdrJBn56ZSgn/BsCe3QPAj0wZjl8odggO2cTXI=";
++    rev = "refs/tags/REL_19_0";
++    hash = "sha256-nto9w6pCC15nFiVtH7ZeZS00RxNNy85ZzjZVhqgq3Gc=";
+     # rev might be "refs/tags/REL_x_y" which is not a valid tag
+     meta.identifiers.purlParts = {
+       type = "github";
