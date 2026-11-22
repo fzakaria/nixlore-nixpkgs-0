@@ -1,46 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blocky: 0.36.0 -> 0.37.0
-Date: Sun, 22 Nov 2026 01:58:26 +0000
-Message-ID: <591556.patch.329da0e7d640@nixpkgs.nixlore.dev>
-In-Reply-To: <591556@nixpkgs.nixlore.dev>
-References: <591556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pipdeptree: remove superfluous patchelf dependency
+Date: Sun, 22 Nov 2026 01:58:43 +0000
+Message-ID: <591557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591556/commits/329da0e7d6403d2fd120293c67cce74422b9bde4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591557
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blocky/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/bl/blocky/package.nix b/pkgs/by-name/bl/blocky/package.nix
-index 2570512088ac..7313ee7ff235 100644
---- a/pkgs/by-name/bl/blocky/package.nix
-+++ b/pkgs/by-name/bl/blocky/package.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "blocky";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "0xERR0R";
-     repo = "blocky";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-CkvBJRhAU1mIAV5yYsWEHuvsQiDwI1k/avppNjmXsck=";
-+    hash = "sha256-RLK5Bleu3TGEL1ti7R5kRVtUOCZfj9jOHnAbDRQ1Rsw=";
-   };
- 
-   # needs network connection and fails at
-   # https://github.com/0xERR0R/blocky/blob/development/resolver/upstream_resolver_test.go
-   doCheck = false;
- 
--  vendorHash = "sha256-YGQYm/JbitlfvEAZ+akfV0l19swMSMycg6PYrWhIskk=";
-+  vendorHash = "sha256-LSlyRhhW6q4d7bahDJ5qF4H2ajzp+vWOAwxG+2JFqVY=";
- 
-   ldflags = [
-     "-s"
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591557
+base-commit: 73c38e38fb74519300e45ff24029a6278f57e8af
