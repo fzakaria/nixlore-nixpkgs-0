@@ -1,15 +1,15 @@
-From: "zibaone" <zibaone@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodiPackages.sendtokodi: 0.9.924 -> 0.10.3
-Date: Sat, 21 Nov 2026 08:04:00 +0000
-Message-ID: <570970.c7059661136@nixpkgs.nixlore.dev>
-In-Reply-To: <570970@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.8.8 -> 1.9.0
+Date: Sun, 22 Nov 2026 10:34:20 +0000
+Message-ID: <570911.c7077878760@nixpkgs.nixlore.dev>
+In-Reply-To: <570911@nixpkgs.nixlore.dev>
+References: <570911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#issuecomment-7059661136
-X-GitHub-Login: zibaone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570911#issuecomment-7077878760
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.10.3 and addressed the review comments in two follow-up commits: `1755f5573` (0.10.0 -> 0.10.3) and `826b51b51` (review feedback). The only history change was adding the required `Assisted-by:` trailers; the trees are identical, so the review diff is unchanged. The 0.10.3 package builds; upstream tests: 380 passed, 1 skipped; headless E2E re-run on 0.10.3 (packaged yt-dlp, DASH 1080p, no runtime downloads). Details in the description.
+Superseded by #591683
