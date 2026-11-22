@@ -1,44 +1,51 @@
-From: "L.Kamadadze" <lasha@kamadadze.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk-flutter: remove compilers from the runtime closure
-Date: Sun, 22 Nov 2026 21:07:39 +0000
-Message-ID: <591852.patch.ecfabad11abb@nixpkgs.nixlore.dev>
-In-Reply-To: <591852@nixpkgs.nixlore.dev>
-References: <591852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django-filer: 3.4.4 -> 3.6.0
+Date: Sun, 22 Nov 2026 21:11:17 +0000
+Message-ID: <591853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591852/commits/ecfabad11abb6b5fd2e80b68fa5a2f5af0d73807
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591853
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream sets rpath = true, which puts rustc's lib directory in the
-RUNPATH of librustdesk.so even though nothing loads from it. The
-library is also left unstripped, because buildDartApplication turns
-stripping off, so its debug info keeps gcc and glibc-dev around.
+Add the new py-svg-hush dependency and restrict automated updates to stable tags.
 
-The closure goes from 2.9 GiB to 1.0 GiB.
+## Things done
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 0a4a8e9087fe167045d0182dc2fed16faa9c046b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ru/rustdesk-flutter/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-index 511e84e400f8..8b67a8e3ff24 100644
---- a/pkgs/by-name/ru/rustdesk-flutter/package.nix
-+++ b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-@@ -79,6 +79,12 @@ flutter329.buildFlutterApplication rec {
-   strictDeps = true;
-   env.VCPKG_ROOT = "/homeless-shelter"; # idk man, makes the build go since https://github.com/21pages/hwcodec/commit/1873c34e3da070a462540f61c0b782b7ab15dc84
-   env.OPENSSL_NO_VENDOR = true;
-+  # upstream sets rpath = true, which keeps all of rustc in the closure
-+  env.CARGO_PROFILE_RELEASE_RPATH = "false";
-+
-+  # buildDartApplication turns stripping off, and libapp.so has to stay as it is
-+  dontStrip = false;
-+  stripAllList = [ "app/rustdesk/lib/librustdesk.so" ];
- 
-   # Configure the Flutter/Dart build
-   sourceRoot = "${src.name}/flutter";
+GitHub: https://github.com/NixOS/nixpkgs/pull/591853
+base-commit: 7443473ce134b0e644e2e1f4e8128dcfed84410f
