@@ -1,31 +1,79 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.appthreat-vulnerability-db: add ngi team
-Date: Sun, 22 Nov 2026 09:43:25 +0000
-Message-ID: <591671.patch.fbe9157238ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dep-scan: 6.3.1 -> 6.3.2
+Date: Sun, 22 Nov 2026 09:43:26 +0000
+Message-ID: <591671.patch.c30e3e3acc22@nixpkgs.nixlore.dev>
 In-Reply-To: <591671@nixpkgs.nixlore.dev>
 References: <591671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671/commits/fbe9157238ae277c3b70664507e49db7b6eb6e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671/commits/c30e3e3acc225b190c647d698d5bc5c5effc7654
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/owasp-dep-scan/dep-scan/releases/tag/v6.3.2
+Diff: https://github.com/owasp-dep-scan/dep-scan/compare/v6.3.1...v6.3.2
+
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../python-modules/appthreat-vulnerability-db/default.nix        | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/de/dep-scan/package.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-index 4bed8f193f55..f10145a767f4 100644
---- a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-+++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-@@ -89,6 +89,7 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/AppThreat/vulnerability-db/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-+    teams = [ lib.teams.ngi ];
-     mainProgram = "vdb";
+diff --git a/pkgs/by-name/de/dep-scan/package.nix b/pkgs/by-name/de/dep-scan/package.nix
+index 6efe068ec100..653252472b33 100644
+--- a/pkgs/by-name/de/dep-scan/package.nix
++++ b/pkgs/by-name/de/dep-scan/package.nix
+@@ -5,22 +5,27 @@
+   writableTmpDirAsHomeHook,
+   cdxgen,
+   nixosTests,
++  versionCheckHook,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "dep-scan";
+-  version = "6.3.1";
++  version = "6.3.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "owasp-dep-scan";
+     repo = "dep-scan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mJ1HyWhg5otDKwalJzKMFJ3jCiLnAGkwzF6AMDvpnwo=";
++    hash = "sha256-sStziMmhZz5yytaU5rUDTcdQCEsXL19FI/gpSIVxI0o=";
    };
- })
+ 
+   build-system = with python3Packages; [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "defusedxml"
++  ];
++
+   dependencies = with python3Packages; [
+     appthreat-vulnerability-db
+     custom-json-diff
+@@ -30,6 +35,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ds-reporting-lib
+     ds-server-lib
+     ds-xbom-lib
++    httpx
+     jinja2
+     oras
+     packageurl-python
+@@ -49,6 +55,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++  versionCheckProgramArg = "--version";
++  versionCheckKeepEnvironment = [ "HOME" ];
++  doInstallCheck = true;
++
+   pythonImportsCheck = [ "depscan" ];
+ 
+   disabledTests = [
