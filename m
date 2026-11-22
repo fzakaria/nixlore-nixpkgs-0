@@ -1,55 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.md2pdf: 3.1.1 -> 5.0.0
-Date: Sun, 22 Nov 2026 01:35:51 +0000
-Message-ID: <591553.patch.a611c9557688@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.md2pdf: use finalAttrs
+Date: Sun, 22 Nov 2026 01:35:52 +0000
+Message-ID: <591553.patch.f4bb860a44f6@nixpkgs.nixlore.dev>
 In-Reply-To: <591553@nixpkgs.nixlore.dev>
 References: <591553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591553/commits/a611c95576880579aef3fa080ba21625624f7f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591553/commits/f4bb860a44f67b29ae777cfd8a2643bf71426513
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jmaupetit/md2pdf/compare/v3.1.1...v5.0.0
-
-Changelog: https://github.com/jmaupetit/md2pdf/blob/v5.0.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/md2pdf/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/md2pdf/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/md2pdf/default.nix b/pkgs/development/python-modules/md2pdf/default.nix
-index c898ab22b992..c88e63531596 100644
+index c88e63531596..dc83105beb02 100644
 --- a/pkgs/development/python-modules/md2pdf/default.nix
 +++ b/pkgs/development/python-modules/md2pdf/default.nix
-@@ -18,18 +18,27 @@
+@@ -16,7 +16,7 @@
+   weasyprint,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "md2pdf";
--  version = "3.1.1";
-+  version = "5.0.0";
+   version = "5.0.0";
    pyproject = true;
- 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "jmaupetit";
      repo = "md2pdf";
-     tag = "v${version}";
--    hash = "sha256-EZIiuyy2FhHgpCh95/KbYfQpxyPQfDHnB/Q5yo2xVac=";
-+    hash = "sha256-Q6RZ1eKKhraDJnOqRuK9fCSIIRxeFYZKecGx+ehbziU=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Q6RZ1eKKhraDJnOqRuK9fCSIIRxeFYZKecGx+ehbziU=";
    };
  
-+  postPatch = ''
-+    substituteInPlace tests/test_cli.py \
-+      --replace-fail "': path '" "': Path '"
-+  '';
-+
-   build-system = [ hatchling ];
+@@ -65,7 +65,7 @@ buildPythonPackage rec {
+     pytest-cov-stub
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-+  pythonRelaxDeps = [
-+    "weasyprint"
-+  ];
-+
-   dependencies = [
-     jinja2
-     markdown
+   preCheck = ''
+     export PATH="$out/bin:$PATH"
+@@ -80,11 +80,11 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/jmaupetit/md2pdf/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/jmaupetit/md2pdf/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Markdown to PDF conversion tool";
+     homepage = "https://github.com/jmaupetit/md2pdf";
+     license = lib.licenses.mit;
+     mainProgram = "md2pdf";
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
