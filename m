@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddev: 1.25.5 -> 1.25.6
-Date: Sun, 22 Nov 2026 09:31:00 +0000
-Message-ID: <591663.patch.61ad9dc66a8b@nixpkgs.nixlore.dev>
-In-Reply-To: <591663@nixpkgs.nixlore.dev>
-References: <591663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngoptimizer: Fix build, ignore warning
+Date: Sun, 22 Nov 2026 09:31:12 +0000
+Message-ID: <591660.c7077199980@nixpkgs.nixlore.dev>
+In-Reply-To: <591660@nixpkgs.nixlore.dev>
+References: <591660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591663/commits/61ad9dc66a8b47387bfdddbe71918d9ba46b8b0d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591660#issuecomment-7077199980
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a61683194b42790c1c020bacbaf507f3498ceec3)
----
- pkgs/by-name/dd/ddev/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
-index 4c98a8898fd6..1287aa22550d 100644
---- a/pkgs/by-name/dd/ddev/package.nix
-+++ b/pkgs/by-name/dd/ddev/package.nix
-@@ -20,13 +20,13 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "ddev";
--  version = "1.25.5";
-+  version = "1.25.6";
- 
-   src = fetchFromGitHub {
-     owner = "ddev";
-     repo = "ddev";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nc361cyYVOWCTLh1YsAXSFL3zTcctaOLfUkNhvs0wlQ=";
-+    hash = "sha256-d06qkO967YFRIhhiqYDFOpFIvFSfbrUqRTjRT9Nk0DU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591660`
+Commit: `4b4987ba5c17016d4df3c3e832a44c2c17d86f74`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pngoptimizer
