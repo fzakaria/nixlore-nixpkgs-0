@@ -1,42 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.0
-Date: Sat, 21 Nov 2026 23:34:03 +0000
-Message-ID: <584562.c7070958032@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsoup_3: run tests by default on linux
+Date: Sun, 22 Nov 2026 00:22:36 +0000
+Message-ID: <584564.c7071507463@nixpkgs.nixlore.dev>
+In-Reply-To: <584564@nixpkgs.nixlore.dev>
+References: <584564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7070958032
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584564#issuecomment-7071507463
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+```
+not ok /logger/long-invalid-body-length - GLib-FATAL-ERROR: ../glib/gmem.c:106: failed to allocate 2147483648 bytes
+```
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+https://gitlab.gnome.org/GNOME/libsoup/-/blob/3.8.1/tests/logger-test.c?ref_type=tags#L522
 
-Command: `nixpkgs-review pr 584562`
-Commit: [`b914fda1d974cc5056064c5990046af95d908ce6`](https://github.com/NixOS/nixpkgs/commit/b914fda1d974cc5056064c5990046af95d908ce6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b914fda1d974cc5056064c5990046af95d908ce6..pull/584562/head))
-Merge: [`070648a850b635ed85b9753bbf25f6381e20f23f`](https://github.com/NixOS/nixpkgs/commit/070648a850b635ed85b9753bbf25f6381e20f23f)
+Upstream is aware of the issue: https://gitlab.gnome.org/GNOME/libsoup/-/work_items/556
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/44955885384/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ladybird
+Opened a PR to disable the failing test: https://github.com/NixOS/nixpkgs/pull/591529. I guess if 32-bit test failures in libsoup continue to annoy us, we can still disable them outright later.
