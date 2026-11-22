@@ -1,25 +1,15 @@
-From: "pharra" <pharra@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: patchelf OpenSSL 3 libraries in vscode for Copilot SDK runtime
-Date: Sun, 22 Nov 2026 00:21:46 +0000
-Message-ID: <591155.rc4655741995@nixpkgs.nixlore.dev>
-In-Reply-To: <591155.rc4653625565@nixpkgs.nixlore.dev>
-References: <591155@nixpkgs.nixlore.dev> <591155.rc4653625565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 7.10.0 -> 8.2.0
+Date: Sun, 22 Nov 2026 00:48:56 +0000
+Message-ID: <591130.c7071797171@nixpkgs.nixlore.dev>
+In-Reply-To: <591130@nixpkgs.nixlore.dev>
+References: <591130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591155#discussion_r4655741995
-X-GitHub-Login: pharra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591130#issuecomment-7071797171
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -501,6 +501,10 @@ stdenv.mkDerivation (
->            --add-needed ${libglvnd}/lib/libGL.so.1 \
->            --add-needed ${libglvnd}/lib/libEGL.so.1 \
->            $out/lib/${libraryName}/${executableName}
-> +
-> +        patchelf \
-> +          --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
-> +          $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/runtime.node
-
-fixed
+I will close this in favor of #591535. I added a fix for darwin platforms.
