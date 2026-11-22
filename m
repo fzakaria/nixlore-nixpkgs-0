@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dep-scan: 6.3.1 -> 6.3.2
-Date: Sun, 22 Nov 2026 10:54:05 +0000
-Message-ID: <591671.c7078089669@nixpkgs.nixlore.dev>
-In-Reply-To: <591671@nixpkgs.nixlore.dev>
-References: <591671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dep-scan: convert nixos test to runCommand
+Date: Sun, 22 Nov 2026 10:56:37 +0000
+Message-ID: <591673.c7078116967@nixpkgs.nixlore.dev>
+In-Reply-To: <591673@nixpkgs.nixlore.dev>
+References: <591673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671#issuecomment-7078089669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591673#issuecomment-7078116967
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
 
-Command: `nixpkgs-review pr 591671`
-Commit: [`c30e3e3acc225b190c647d698d5bc5c5effc7654`](https://github.com/NixOS/nixpkgs/commit/c30e3e3acc225b190c647d698d5bc5c5effc7654) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c30e3e3acc225b190c647d698d5bc5c5effc7654..pull/591671/head))
-Merge: [`f463e19eb489f712106ea6fe995f3dfd6f1bdde8`](https://github.com/NixOS/nixpkgs/commit/f463e19eb489f712106ea6fe995f3dfd6f1bdde8)
+Command: `nixpkgs-review pr 591673 -a dep-scan.tests`
+Commit: [`9e77c9c4fc6960ab745577195e1a49118fea2c37`](https://github.com/NixOS/nixpkgs/commit/9e77c9c4fc6960ab745577195e1a49118fea2c37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e77c9c4fc6960ab745577195e1a49118fea2c37..pull/591673/head))
+Merge: [`5d0429bf46a024bc4ca9a799cb49ed3eae8af009`](https://github.com/NixOS/nixpkgs/commit/5d0429bf46a024bc4ca9a799cb49ed3eae8af009)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45014339223/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45014406003/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 12 packages built:
 
 - dep-scan
+- dep-scan.tests.scan
 - python313Packages.appthreat-vulnerability-db
 - python313Packages.ds-analysis-lib
 - python313Packages.ds-reporting-lib
@@ -42,9 +43,10 @@ Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/4501433922
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 12 packages built:
 
 - dep-scan
+- dep-scan.tests.scan
 - python313Packages.appthreat-vulnerability-db
 - python313Packages.ds-analysis-lib
 - python313Packages.ds-reporting-lib
@@ -59,9 +61,10 @@ Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/4501433922
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 12 packages built:
 
 - dep-scan
+- dep-scan.tests.scan
 - python313Packages.appthreat-vulnerability-db
 - python313Packages.ds-analysis-lib
 - python313Packages.ds-reporting-lib
