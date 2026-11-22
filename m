@@ -1,47 +1,55 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "colinxu2020" <colinxu2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dmt-core: fix dependencies and python 3.14 compatibility
-Date: Sun, 22 Nov 2026 11:39:58 +0000
-Message-ID: <591708.c7078590512@nixpkgs.nixlore.dev>
-In-Reply-To: <591708@nixpkgs.nixlore.dev>
-References: <591708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tuyaha: drop
+Date: Sun, 22 Nov 2026 11:43:49 +0000
+Message-ID: <591714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591708#issuecomment-7078590512
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591714
+X-GitHub-Login: colinxu2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Part of #579923 .
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+[Upstream](https://github.com/PaulAnnekov/tuyaha) repository is archived since 2021-10-07 and declears unmaintained. Upstream maintainer recommends changing to tuya-iot-py-sdk. Tuyaha uses deprecated API while tuya-iot-py-sdk is maintained by Tuya official.
 
-Command: `nixpkgs-review pr 591708`
-Commit: [`58cf0bd43dee2940b7749b744edf92f7cf2cce25`](https://github.com/NixOS/nixpkgs/commit/58cf0bd43dee2940b7749b744edf92f7cf2cce25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58cf0bd43dee2940b7749b744edf92f7cf2cce25..pull/591708/head))
-Merge: [`d1aab0293ad23f1c052b82d30845856aac6bcc55`](https://github.com/NixOS/nixpkgs/commit/d1aab0293ad23f1c052b82d30845856aac6bcc55)
+This package is a leaf package in NixOS, therefore this PR drops this package.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45017702588/attempts/2
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.dmt-core
-- python314Packages.dmt-core
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.dmt-core
-- python314Packages.dmt-core
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.dmt-core
-- python314Packages.dmt-core
+GitHub: https://github.com/NixOS/nixpkgs/pull/591714
+base-commit: a4469c2c9bd967f05b301f6c7d3019a6c2dfea47
