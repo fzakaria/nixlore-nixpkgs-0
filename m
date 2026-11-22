@@ -1,32 +1,31 @@
-From: "faukah" <fau@faukah.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: add faukah to maintainers
-Date: Sun, 22 Nov 2026 09:36:20 +0000
-Message-ID: <591668.patch.93ff5a0e315c@nixpkgs.nixlore.dev>
-In-Reply-To: <591668@nixpkgs.nixlore.dev>
-References: <591668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611201 -> 0.1.202611221
+Date: Sun, 22 Nov 2026 09:37:53 +0000
+Message-ID: <591661.c7077270101@nixpkgs.nixlore.dev>
+In-Reply-To: <591661@nixpkgs.nixlore.dev>
+References: <591661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591668/commits/93ff5a0e315c3cf964a3e465d8fb09cff731d5e2
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591661#issuecomment-7077270101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I42b70a3cd1a15b1214d9626eb9063f956a6a6964
----
- pkgs/by-name/sl/slack/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
-index bdd7cad8659e..534dee8f553a 100644
---- a/pkgs/by-name/sl/slack/package.nix
-+++ b/pkgs/by-name/sl/slack/package.nix
-@@ -22,6 +22,7 @@ let
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-+      faukah
-       mmahut
-       prince213
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591661`
+Commit: `d8c86378c2a40026b814c8f1e220d2e5ba8339ed`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
+- prowler
