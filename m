@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.woob: replace python-jose with pyjwt
-Date: Sun, 22 Nov 2026 13:23:11 +0000
-Message-ID: <591730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.woob: replace python-jose with pyjwt
+Date: Sun, 22 Nov 2026 13:23:12 +0000
+Message-ID: <591730.patch.1e4e39daa123@nixpkgs.nixlore.dev>
+In-Reply-To: <591730@nixpkgs.nixlore.dev>
+References: <591730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591730/commits/1e4e39daa123ac28ce011a00c0f3be38bf351dab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #590691.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ef41df4c37993f0b9e19999d2b7567713c8b5082)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591730
-base-commit: 8eded72de98c58b7a1b74c7ae43f0ad506d36de5
+ pkgs/development/python-modules/woob/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
+index 4a0f8577b589..ecae45c07018 100644
+--- a/pkgs/development/python-modules/woob/default.nix
++++ b/pkgs/development/python-modules/woob/default.nix
+@@ -11,7 +11,7 @@
+   pycountry,
+   pytestCheckHook,
+   python-dateutil,
+-  python-jose,
++  pyjwt,
+   pyyaml,
+   requests,
+   rich,
+@@ -37,6 +37,17 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
++  # python-jose is marked insecure and only used to read unverified claims
++  # https://gitlab.com/woob/woob/-/work_items/869
++  postPatch = ''
++    substituteInPlace modules/caissedepargne/browser.py modules/bouygues/browser.py \
++      --replace-fail "from jose import jwt" "import jwt"
++    substituteInPlace modules/caissedepargne/browser.py \
++      --replace-fail "jwt.get_unverified_claims(self.id_token)" "jwt.decode(self.id_token, options={'verify_signature': False})"
++    substituteInPlace modules/bouygues/browser.py \
++      --replace-fail "jwt.get_unverified_claims(fragments['id_token'])" "jwt.decode(fragments['id_token'], options={'verify_signature': False})"
++  '';
++
+   pythonRelaxDeps = [
+     "packaging"
+     "rich"
+@@ -46,7 +57,7 @@ buildPythonPackage rec {
+   dependencies = [
+     babel
+     python-dateutil
+-    python-jose
++    pyjwt
+     html2text
+     lxml
+     packaging
