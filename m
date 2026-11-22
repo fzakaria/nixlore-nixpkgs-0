@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fatrace: 0.19.1 -> 0.20.0
-Date: Sun, 22 Nov 2026 15:00:06 +0000
-Message-ID: <591758.patch.4b23bce51416@nixpkgs.nixlore.dev>
-In-Reply-To: <591758@nixpkgs.nixlore.dev>
-References: <591758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/qemu-vm: port more tasks from start script into `run-qemu`
+Date: Sun, 22 Nov 2026 15:02:31 +0000
+Message-ID: <591759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591758/commits/4b23bce51416e8a25e2401fd3227162e091d0b8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591759
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fatrace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Best reviewed commit-by-commit.
 
-diff --git a/pkgs/by-name/fa/fatrace/package.nix b/pkgs/by-name/fa/fatrace/package.nix
-index 0972b478c41b..fce7529bfb62 100644
---- a/pkgs/by-name/fa/fatrace/package.nix
-+++ b/pkgs/by-name/fa/fatrace/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fatrace";
--  version = "0.19.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "martinpitt";
-     repo = "fatrace";
-     rev = finalAttrs.version;
--    sha256 = "sha256-ncLmO7DwkB2nC4K/40ctwRheVVSPDK+zfcGJZvYyuVI=";
-+    sha256 = "sha256-1RUx8hKG27A4TPs6QgFGN2VYo00Xo2JYu0N9tLUJVuY=";
-   };
- 
-   buildInputs = [
+Fixing the virtiofsd dance in #578536 has shown that job control in Bash is annoying and I'd rather move towards having a programming language that allows us to do this things in a little more sensible way.
+
+Also, having async code for all the initialization means we can do more stuff concurrently up-front.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591759
+base-commit: 81aab28831c06d04e23bf0b3c2f8cb58ef3d7c11
