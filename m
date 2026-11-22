@@ -1,52 +1,54 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python314Packages.napari-bboxes: init at 0.1.1
-Date: Sun, 22 Nov 2026 22:55:43 +0000
-Message-ID: <591895.patch.920ca97e52ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python314Packages.napari-mlarray: init at 1.1.0
+Date: Sun, 22 Nov 2026 22:55:44 +0000
+Message-ID: <591895.patch.420385da2402@nixpkgs.nixlore.dev>
 In-Reply-To: <591895@nixpkgs.nixlore.dev>
 References: <591895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591895/commits/920ca97e52eebef6b0c665ca20304b1f98f3a609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591895/commits/420385da240221c9dbe56cbcf5c162dd2bc63a70
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/napari-bboxes/default.nix  | 52 +++++++++++++++++++
+ .../python-modules/napari-mlarray/default.nix | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/napari-bboxes/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/napari-mlarray/default.nix
 
-diff --git a/pkgs/development/python-modules/napari-bboxes/default.nix b/pkgs/development/python-modules/napari-bboxes/default.nix
+diff --git a/pkgs/development/python-modules/napari-mlarray/default.nix b/pkgs/development/python-modules/napari-mlarray/default.nix
 new file mode 100644
-index 000000000000..fe9583daeeab
+index 000000000000..5a0f7131a47d
 --- /dev/null
-+++ b/pkgs/development/python-modules/napari-bboxes/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/napari-mlarray/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  setuptools-scm,
-+  napari,
++  mlarray,
++  napari-bboxes,
 +  numpy,
++  scipy,
 +  pytestCheckHook,
 +  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "napari-bboxes";
-+  version = "0.1.1";
++  pname = "napari-mlarray";
++  version = "1.1.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Karol-G";
-+    repo = "napari-bboxes";
++    owner = "MIC-DKFZ";
++    repo = "napari-mlarray";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-I1QfPXscAs29QYVBx5G6tajwMcNIcsiZdbqCTWQ9mvo=";
++    hash = "sha256-6NFMR3OZ8zbgBXGA6tL0hvYHQETFYQlTMdDchPfLVXw=";
 +  };
 +
 +  build-system = [
@@ -55,12 +57,14 @@ index 000000000000..fe9583daeeab
 +  ];
 +
 +  dependencies = [
-+    napari
++    mlarray
++    napari-bboxes
 +    numpy
++    scipy
 +  ];
 +
 +  pythonImportsCheck = [
-+    "napari_bboxes"
++    "napari_mlarray"
 +  ];
 +
 +  nativeCheckInputs = [
@@ -69,23 +73,23 @@ index 000000000000..fe9583daeeab
 +  ];
 +
 +  meta = {
-+    description = "Axis-aligned 2D and 3D bounding boxes as Napari layers";
-+    homepage = "https://github.com/Karol-G/napari-bboxes";
-+    changelog = "https://github.com/Karol-G/napari-bboxes/releases/tag/${finalAttrs.src.tag}";
++    description = "A reader/writer Napari plugin for MLArray images";
++    homepage = "https://github.com/MIC-DKFZ/napari-mlarray";
++    changelog = "https://github.com/MIC-DKFZ/napari-mlarray/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3637e4fb7e3d..76772e89f75a 100644
+index 76772e89f75a..1638737f558b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12081,6 +12081,8 @@ self: super: with self; {
+@@ -12085,6 +12085,8 @@ self: super: with self; {
  
-   napari = callPackage ../development/python-modules/napari { };
- 
-+  napari-bboxes = callPackage ../development/python-modules/napari-bboxes { };
-+
    napari-console = callPackage ../development/python-modules/napari-console { };
  
++  napari-mlarray = callPackage ../development/python-modules/napari-mlarray { };
++
    napari-nifti = callPackage ../development/python-modules/napari-nifti { };
+ 
+   napari-plugin-engine = callPackage ../development/python-modules/napari-plugin-engine { };
