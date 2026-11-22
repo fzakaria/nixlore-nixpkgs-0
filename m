@@ -1,36 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfupdate: fix build with Go 1.27
+Subject: [PATCH 1/1] python3Packages.zc-buildout: 5.1.1 -> 6.1.0
 Date: Sun, 22 Nov 2026 20:54:31 +0000
-Message-ID: <591837.c7085637582@nixpkgs.nixlore.dev>
-In-Reply-To: <591837@nixpkgs.nixlore.dev>
-References: <591837@nixpkgs.nixlore.dev>
+Message-ID: <591843.patch.36f2800ae0ac@nixpkgs.nixlore.dev>
+In-Reply-To: <591843@nixpkgs.nixlore.dev>
+References: <591843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591837#issuecomment-7085637582
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591843/commits/36f2800ae0acaa3e48fa06d0e6f90466d5a7faca
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 591837`
-Commit: [`46eb1820b64a30a88377e653f50f625140c0ff9c`](https://github.com/NixOS/nixpkgs/commit/46eb1820b64a30a88377e653f50f625140c0ff9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46eb1820b64a30a88377e653f50f625140c0ff9c..pull/591837/head))
-Merge: [`00f40cde12f3ea9e3d8044a37fedb72af8fe969c`](https://github.com/NixOS/nixpkgs/commit/00f40cde12f3ea9e3d8044a37fedb72af8fe969c)
-
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45068839583/attempts/1
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ .../python-modules/zc-buildout/default.nix        | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-- tfupdate
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- tfupdate
+diff --git a/pkgs/development/python-modules/zc-buildout/default.nix b/pkgs/development/python-modules/zc-buildout/default.nix
+index ec2e9853cf0d..ad10cb9445a2 100644
+--- a/pkgs/development/python-modules/zc-buildout/default.nix
++++ b/pkgs/development/python-modules/zc-buildout/default.nix
+@@ -2,25 +2,34 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
++  packaging,
+   pip,
++  platformdirs,
+   setuptools,
++  wheel,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "zc-buildout";
+-  version = "5.1.1";
++  version = "6.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "buildout";
+     repo = "buildout";
+     tag = version;
+-    hash = "sha256-Z47j0RbQXP4DjJM+Fz0FXP2DuXwqluV64uCbioWtqW4=";
++    hash = "sha256-qZ+FNBQih6DBWH9gZehIVb/0VWsQlDhqD0LEijInEf4=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ pip ];
++  dependencies = [
++    packaging
++    pip
++    platformdirs
++    setuptools
++    wheel
++  ];
+ 
+   doCheck = false; # Missing package & BLOCKED on "zc.recipe.egg"
+ 
