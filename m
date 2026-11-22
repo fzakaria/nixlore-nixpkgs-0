@@ -1,51 +1,40 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh-stack: remove unexpected test binary
-Date: Sun, 22 Nov 2026 20:34:01 +0000
-Message-ID: <591833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh-stack: remove unexpected test binary
+Date: Sun, 22 Nov 2026 20:34:02 +0000
+Message-ID: <591833.patch.6fa0e03e7123@nixpkgs.nixlore.dev>
+In-Reply-To: <591833@nixpkgs.nixlore.dev>
+References: <591833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591833/commits/6fa0e03e7123400f12eef63d71e216294c973519
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default installer for gh-stack installs a "test" binary.  This isn't useful for end users, and can clash with the "test" binary that's provided by coreutils and similar.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The default installer for gh-stack installs a "test" binary.  This isn't
+useful for end users, and can clash with the "test" binary that's
+provided by coreutils and similar.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591833
-base-commit: c6c00512c7e9637c48c57d4f65ad624f07f841fe
+ pkgs/by-name/gh/gh-stack/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
+index 9f233aaf553a..925f61dfe920 100644
+--- a/pkgs/by-name/gh/gh-stack/package.nix
++++ b/pkgs/by-name/gh/gh-stack/package.nix
+@@ -42,6 +42,14 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
++  # By default, a "test" binary is installed in the bin directory.  That
++  # doesn't seem to be useful for end users, and can conflict with the "test"
++  # binary that some applications expect to find on the PATH as provided by
++  # coreutils or similar.
++  fixupPhase = ''
++    rm "$out"/bin/test
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
