@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmail-desktop: switch to finalAttrs.contents and appimageTools.wrapType2
-Date: Sat, 21 Nov 2026 23:51:49 +0000
-Message-ID: <591353.r6008966718@nixpkgs.nixlore.dev>
-In-Reply-To: <591353@nixpkgs.nixlore.dev>
-References: <591353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.33.0 -> 2.33.3
+Date: Sun, 22 Nov 2026 00:09:54 +0000
+Message-ID: <591358.c7071359591@nixpkgs.nixlore.dev>
+In-Reply-To: <591358@nixpkgs.nixlore.dev>
+References: <591358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591353#pullrequestreview-6008966718
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591358#issuecomment-7071359591
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-contents is like finalPackage, don't create it yourself
+@NixOS/nixpkgs-merge-bot merge
