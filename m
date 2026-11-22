@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.m17n: 1.4.41 -> 1.4.42
-Date: Sun, 22 Nov 2026 14:27:31 +0000
-Message-ID: <591748.patch.3409e734423e@nixpkgs.nixlore.dev>
-In-Reply-To: <591748@nixpkgs.nixlore.dev>
-References: <591748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] letos: fix startup failure
+Date: Sun, 22 Nov 2026 14:29:26 +0000
+Message-ID: <591749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591748/commits/3409e734423ea3f28515640a81779dab605843d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591749
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-index f01ff04b766a..9ddab913b7ac 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-m17n";
--  version = "1.4.41";
-+  version = "1.4.42";
- 
-   src = fetchFromGitHub {
-     owner = "ibus";
-     repo = "ibus-m17n";
-     rev = version;
--    sha256 = "sha256-Vz0j9+o8GX9sIoUuW35erJdYb7tDYK6UtFYTthnqnrQ=";
-+    sha256 = "sha256-esGSwGxf+8eMwaQ1quJRRn9jlui98oDRrTy4lrejCTM=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+Add qt6.qttools to buildInputs to fix this startup failure:
+```
+$ letos
+letos: error while loading shared libraries: libQt6UiTools.so.6: cannot open shared object file: No such file or directory
+[...exited with non-zero status...]
+```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591749
+base-commit: cb9f6e35e939fb82ab9829cda81d64ec4c079b62
