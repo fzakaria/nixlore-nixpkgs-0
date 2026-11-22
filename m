@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muffet: 2.11.8 -> 2.11.10
-Date: Sun, 22 Nov 2026 11:06:39 +0000
-Message-ID: <591698.patch.4f3eaa29c640@nixpkgs.nixlore.dev>
-In-Reply-To: <591698@nixpkgs.nixlore.dev>
-References: <591698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-cosmosdb: 9.9.0 -> 10.0.0
+Date: Sun, 22 Nov 2026 11:07:41 +0000
+Message-ID: <591695.c7078236938@nixpkgs.nixlore.dev>
+In-Reply-To: <591695@nixpkgs.nixlore.dev>
+References: <591695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591698/commits/4f3eaa29c640fb277d9223e88afde29ac18e4746
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591695#issuecomment-7078236938
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muffet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/muffet/package.nix b/pkgs/by-name/mu/muffet/package.nix
-index cb11b3cedb5b..d8c39d9419d4 100644
---- a/pkgs/by-name/mu/muffet/package.nix
-+++ b/pkgs/by-name/mu/muffet/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "muffet";
--  version = "2.11.8";
-+  version = "2.11.10";
- 
-   src = fetchFromGitHub {
-     owner = "raviqqe";
-     repo = "muffet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UQwT8oil23hDXSkCKchcxM9+i5zf7Vdoz7bWugPvswA=";
-+    hash = "sha256-DsOEPFfNLb6q5tKINmjO4uJb//i3RbcMIci3xOizky0=";
-   };
- 
--  vendorHash = "sha256-/tiIh5WT22mEo+N8UpWCGyIgPo0L1dLy9MojH2ShP9c=";
-+  vendorHash = "sha256-c8EOQpi+b+/ywSlq+KlV/yylPY0eLTLnoRYhLssHiaw=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591695`
+Commit: `4f85acf708f4c6946e45860ac265e5133968b227`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- python314Packages.azure-mgmt-cosmosdb
+- python313Packages.azure-mgmt-cosmosdb
+- azure-cli
+- azure-mcp
+- aks-mcp-server
+- prowler
+- vscode-extensions.ms-azuretools.vscode-bicep
