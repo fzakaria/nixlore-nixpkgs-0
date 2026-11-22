@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] obs-scene-as-transition: 1.1.1 -> 1.3.1; modernise
-Date: Sun, 22 Nov 2026 13:07:11 +0000
-Message-ID: <591724.rc4658224864@nixpkgs.nixlore.dev>
-In-Reply-To: <591724.patch.7e508e5a934c@nixpkgs.nixlore.dev>
-References: <591724@nixpkgs.nixlore.dev> <591724.patch.7e508e5a934c@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 13:09:10 +0000
+Message-ID: <591724.rc4658231218@nixpkgs.nixlore.dev>
+In-Reply-To: <591724.rc4658224864@nixpkgs.nixlore.dev>
+References: <591724@nixpkgs.nixlore.dev> <591724.rc4658224864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#discussion_r4658224864
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#discussion_r4658231218
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "obs-streamup-scene-as-transition";
 > +    rev = "${version}";
 
-```suggestion
-    tag = "${version}";
-```
-If we're going to modernize :)
+oh truee, missed that, mbmb
