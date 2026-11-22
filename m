@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-swiftpm-deps: support artifact bundle binary targets
-Date: Sun, 22 Nov 2026 06:53:40 +0000
-Message-ID: <591614.r6010881818@nixpkgs.nixlore.dev>
-In-Reply-To: <591614@nixpkgs.nixlore.dev>
-References: <591614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moor: 2.19.6 -> 2.19.7
+Date: Sun, 22 Nov 2026 06:56:39 +0000
+Message-ID: <591611.merged.1795330599@nixpkgs.nixlore.dev>
+In-Reply-To: <591611@nixpkgs.nixlore.dev>
+References: <591611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591614#pullrequestreview-6010881818
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591611
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as 1fee91529c4dd8685e6c7afbfb7fbdfd8dcc66f7.
