@@ -1,69 +1,55 @@
-From: "Santhosh Raju" <santhosh.raju@gmail.com>
+From: "mavolin" <mavolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yopass: 16.0.1 -> 16.2.0
+Subject: [PATCH 0/2] [Backport release-26.05] sshuttle: 1.3.2 -> 2.0.0 and add sshpass to the wrapper's PATH
 Date: Sun, 22 Nov 2026 15:15:41 +0000
-Message-ID: <591761.patch.27c1feb48599@nixpkgs.nixlore.dev>
-In-Reply-To: <591761@nixpkgs.nixlore.dev>
-References: <591761@nixpkgs.nixlore.dev>
+Message-ID: <591762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591761/commits/27c1feb485993c1ba5a329cf2c37a1be7c52ff4e
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591762
+X-GitHub-Login: mavolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jhaals/yopass/releases/tag/16.2.0
+sshuttle has a [security advisory](https://github.com/sshuttle/sshuttle/security/advisories/GHSA-5rfj-p5qw-w48g) affecting versions < 2.0.0. The current version in release-26.05 is 1.3.2.
 
-Upstream release notes, Security section:
-"Recipients refuse expensive sender-chosen key derivation. [...]
-Decryption now refuses messages with more than 16 Argon2 passes,
-parallelism above 16 or more than 8 password key packets, before any
-key is derived. [...] See GHSA-4v9j-h5v5-4vjw."
+The only breaking change between v1 and v2 is the minimum required python version, so backporting v2 should not break anyone's system (c.f. [Release Notes for 2.0.0](https://github.com/sshuttle/sshuttle/releases/tag/v2.0.0)).
 
-Assisted-by: Claude Code (Claude Fable 5.1)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+/CC @pbsds since you merged #588756
+
 ---
- pkgs/by-name/yo/yopass/package.nix | 6 +++---
- pkgs/by-name/yo/yopass/website.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/yo/yopass/package.nix b/pkgs/by-name/yo/yopass/package.nix
-index b477322d8a6f..24b530c670ce 100644
---- a/pkgs/by-name/yo/yopass/package.nix
-+++ b/pkgs/by-name/yo/yopass/package.nix
-@@ -7,12 +7,12 @@
-   nixosTests,
- }:
- let
--  version = "16.0.1";
-+  version = "16.2.0";
-   src = fetchFromGitHub {
-     owner = "jhaals";
-     repo = "yopass";
-     tag = version;
--    hash = "sha256-wnVoEOfx2OKkkm3FAZEIntt2xq0Kqi4RhCjLjeeHsFM=";
-+    hash = "sha256-gdX3jhaOi+DwA2sI7jB19a+NBtRAjC7uDvAb5Li/aNI=";
-   };
- 
-   website = callPackage ./website.nix { inherit src version; };
-@@ -27,7 +27,7 @@ buildGoLatestModule (finalAttrs: {
-   # refuses to run in workspace mode.
-   env.GOWORK = "off";
- 
--  vendorHash = "sha256-FwKL2yQ62wZnDouQv3xt4cRi4rf+42SMSzXbm/T52+k=";
-+  vendorHash = "sha256-7cN47LWlGHSAnhK31O3V9ryetcWczG/fyUVANdhG5VY=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-diff --git a/pkgs/by-name/yo/yopass/website.nix b/pkgs/by-name/yo/yopass/website.nix
-index dcb86bf21f6e..60b1e08c3890 100644
---- a/pkgs/by-name/yo/yopass/website.nix
-+++ b/pkgs/by-name/yo/yopass/website.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-pu/XLl7xgpVPWTqPB6Fkr6GZhbtQZjCQ1xccCgFmIRo=";
-+    hash = "sha256-vUcCKdySGoHqf5khSUGP/jN0YPmPwRg9EOJa77dk1L0=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/591762
+base-commit: 387aab6ee7c96e75d5883767d9a97017a5e39169
