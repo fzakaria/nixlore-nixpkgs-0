@@ -1,382 +1,203 @@
 From: "Kyle Manna" <kyle@kylemanna.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.ouster-sdk: Split the rosbags compatibility patch
-Date: Sun, 22 Nov 2026 08:47:27 +0000
-Message-ID: <591646.patch.637f6cafe281@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ouster-sdk: Update from 1.0.1 to 2.0.0
+Date: Sun, 22 Nov 2026 08:47:28 +0000
+Message-ID: <591646.patch.f4f0d3e12299@nixpkgs.nixlore.dev>
 In-Reply-To: <591646@nixpkgs.nixlore.dev>
 References: <591646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591646/commits/637f6cafe2818f99c79dc0582924c9a5b0be7a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591646/commits/f4f0d3e122998611ea067d1ea03ee9f6e4d68319
 X-GitHub-Login: kylemanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Group the existing reader selection, MCAP constructor guards and ROS2
-  metadata version fixes with their corresponding test changes.
-- Document each workaround and preserve the patched 1.0.1 sources and
-  tests byte for byte so version updates can be reviewed separately.
+- Drop Pillow now that Ouster uses libpng and keep pytest-asyncio for
+  the upstream test suite.
+- Refresh the MCAP patch for the CLI's changed source URI handling.
+- Use Apple's arch so setup.py can pass -arch when launching CMake.
+- Grow SLAM timestamp history before looking up camera slots appended
+  to a lidar frame set. Use zero duration when a slot has no sensor
+  metadata to avoid reading beyond the configured sensors.
+- Share the C++ patches with the Python build because it compiles its
+  own copy of the SDK.
 
 Assisted-by: Codex (GPT-6)
 ---
- .../python-modules/ouster-sdk/default.nix     |   4 +-
- .../ouster-sdk/rosbags-compat.patch           | 123 ------------------
- .../ouster-sdk/rosbags-native-mcap.patch      |  66 ++++++++++
- .../ouster-sdk/rosbags-ros2-directories.patch |  86 ++++++++++++
- .../ouster-sdk/rosbags-write-version-8.patch  |  36 +++++
- 5 files changed, 191 insertions(+), 124 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ouster-sdk/rosbags-compat.patch
- create mode 100644 pkgs/development/python-modules/ouster-sdk/rosbags-native-mcap.patch
- create mode 100644 pkgs/development/python-modules/ouster-sdk/rosbags-ros2-directories.patch
- create mode 100644 pkgs/development/python-modules/ouster-sdk/rosbags-write-version-8.patch
+ pkgs/by-name/ou/ouster-sdk/package.nix        |  9 ++--
+ .../time-correction-frame-state.patch         | 46 +++++++++++++++++++
+ .../python-modules/ouster-sdk/default.nix     | 20 ++++----
+ .../ouster-sdk/nix-compat.patch               |  5 --
+ .../ouster-sdk/rosbags-native-mcap.patch      |  2 +-
+ 5 files changed, 61 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/by-name/ou/ouster-sdk/time-correction-frame-state.patch
 
+diff --git a/pkgs/by-name/ou/ouster-sdk/package.nix b/pkgs/by-name/ou/ouster-sdk/package.nix
+index 2af3297d19bf..61aaeba88c13 100644
+--- a/pkgs/by-name/ou/ouster-sdk/package.nix
++++ b/pkgs/by-name/ou/ouster-sdk/package.nix
+@@ -35,18 +35,21 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   pname = "ouster-sdk";
+-  version = "1.0.1";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ouster-lidar";
+     repo = "ouster-sdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tiytOySeS/uOzGPyFK6UjnOq5XaXWy5LK3wuEsZ/WN8=";
++    hash = "sha256-MSZgFsilOzgVkbmvaxlvxUzyRJ8J0gUyJLBCz/AtJXE=";
+   };
+ 
+   strictDeps = true;
+ 
+-  patches = [ ./cmake-fixes.patch ];
++  patches = [
++    ./cmake-fixes.patch
++    ./time-correction-frame-state.patch
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/by-name/ou/ouster-sdk/time-correction-frame-state.patch b/pkgs/by-name/ou/ouster-sdk/time-correction-frame-state.patch
+new file mode 100644
+index 000000000000..ffa435ce7551
+--- /dev/null
++++ b/pkgs/by-name/ou/ouster-sdk/time-correction-frame-state.patch
+@@ -0,0 +1,46 @@
++Subject: [PATCH] Size SLAM timestamp state before processing new frame slots
++
++SLAM can interpolate a pose for a camera appended to a lidar frame set,
++as exercised by test_slam_update_writes_camera_pose. The timestamp
++vectors start with one entry per configured sensor, so the first update
++reads beyond the timestamp history for the extra camera. A later frame
++with a backwards timestamp also reads beyond the frame durations.
++
++Grow the timestamp history before its first lookup, retaining it across
++shorter frame sets. A slot without sensor metadata has no known frame
++rate, so use the same zero duration as a sensor with unknown FPS.
++
++---
++diff --git a/ouster_mapping/src/active_time_correction.cpp b/ouster_mapping/src/active_time_correction.cpp
++--- a/ouster_mapping/src/active_time_correction.cpp
+++++ b/ouster_mapping/src/active_time_correction.cpp
++@@ -116,6 +116,9 @@
++ void ActiveTimeCorrection::update(FrameSet& frame_set) {
++     auto frame_ts_range = get_frame_ts_range(frame_set);
+++    if (last_frame_ts_range_.size() < frame_ts_range.size()) {
+++        last_frame_ts_range_.resize(frame_ts_range.size(), {-1, -1});
+++    }
++
++     // Sensor sync check. fall back to packet timestamp offsets if sensors
++     // are not synchronized.
++     bool is_synced = check_sensors_synchronization(frame_ts_range);
++@@ -197,9 +200,6 @@
++     // Carry the last seen range forward across missing frames so that sensors
++     // which skip frame sets (e.g. a camera slower than the lidar) still have
++     // their next frame checked against the previous one.
++-    if (last_frame_ts_range_.size() < frame_ts_range.size()) {
++-        last_frame_ts_range_.resize(frame_ts_range.size(), {-1, -1});
++-    }
++     for (size_t idx = 0; idx < frame_ts_range.size(); ++idx) {
++         if (frame_ts_range[idx].first >= 0) {
++             last_frame_ts_range_[idx] = frame_ts_range[idx];
++@@ -289,7 +289,8 @@
++         return;  // nothing to correct
++     }
++     int64_t last_start_ts = last_frame_ts_range_[sensor_idx].first;
++-    double frame_duration = frame_durations_[sensor_idx];
+++    double frame_duration =
+++        sensor_idx < frame_durations_.size() ? frame_durations_[sensor_idx] : 0.0;
++     if (last_start_ts != -1 && frame_duration <= 0.0) {
++         return;  // unknown frame rate; cannot extrapolate from the last frame
++     }
 diff --git a/pkgs/development/python-modules/ouster-sdk/default.nix b/pkgs/development/python-modules/ouster-sdk/default.nix
-index e225997a9bda..5f13b4fc590e 100644
+index 5f13b4fc590e..b2a55fcefdfe 100644
 --- a/pkgs/development/python-modules/ouster-sdk/default.nix
 +++ b/pkgs/development/python-modules/ouster-sdk/default.nix
-@@ -46,7 +46,9 @@ buildPythonPackage (finalAttrs: {
-   # rosbags; a private runtime version causes collisions in Python environments.
-   patches = [
+@@ -15,7 +15,6 @@
+   laspy,
+   more-itertools,
+   packaging,
+-  pillow,
+   prettytable,
+   psutil,
+   requests,
+@@ -41,10 +40,8 @@ buildPythonPackage (finalAttrs: {
+   inherit (ouster-sdk) pname version src;
+   pyproject = true;
+ 
+-  # The SDK monkey-patches rosbags' private MCAP reader and connection types.
+-  # Use native MCAP support and the current writer API so we can share nixpkgs'
+-  # rosbags; a private runtime version causes collisions in Python environments.
+-  patches = [
++  # The Python bindings compile the SDK from this source too.
++  patches = ouster-sdk.patches ++ [
      ./nix-compat.patch
--    ./rosbags-compat.patch
-+    ./rosbags-ros2-directories.patch
-+    ./rosbags-native-mcap.patch
-+    ./rosbags-write-version-8.patch
-     ./deterministic-bag-splits.patch
+     ./rosbags-ros2-directories.patch
+     ./rosbags-native-mcap.patch
+@@ -58,7 +55,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   dontUseCmakeConfigure = true;
+ 
+-  inherit (ouster-sdk) nativeBuildInputs;
++  # GNU arch rejects the -arch flag that setup.py uses to launch CMake on Darwin.
++  nativeBuildInputs =
++    lib.optional stdenv.buildPlatform.isDarwin buildPackages.darwin.system_cmds
++    ++ ouster-sdk.nativeBuildInputs;
+ 
+   buildInputs = ouster-sdk.propagatedBuildInputs;
+ 
+@@ -76,7 +76,6 @@ buildPythonPackage (finalAttrs: {
+     more-itertools
+     numpy
+     packaging
+-    pillow
+     prettytable
+     psutil
+     requests
+@@ -94,11 +93,8 @@ buildPythonPackage (finalAttrs: {
+     "rosbags"
    ];
  
-diff --git a/pkgs/development/python-modules/ouster-sdk/rosbags-compat.patch b/pkgs/development/python-modules/ouster-sdk/rosbags-compat.patch
-deleted file mode 100644
-index 9d5f1541aa98..000000000000
---- a/pkgs/development/python-modules/ouster-sdk/rosbags-compat.patch
-+++ /dev/null
-@@ -1,123 +0,0 @@
--Use rosbags native MCAP support without replacing reader constructors.
--Handle ROS2 directories ending in .bag and keep writer output readable by
--upstream's pinned rosbags 0.9.23 by selecting format version 8.
--
----- a/python/src/ouster/sdk/bag/bag_packet_source.py
--+++ b/python/src/ouster/sdk/bag/bag_packet_source.py
--@@ -127,6 +127,17 @@
--     self.tmpdir = None
--
--
--+def _make_anyreader(paths, default_typestore=None):
--+    from rosbags.rosbag2 import Reader as Reader2
--+
--+    reader = AnyReader(paths, default_typestore=default_typestore)
--+    # ROS2 output directories may end in .bag, which AnyReader treats as ROS1.
--+    if not reader.is2 and all(path.is_dir() for path in paths):
--+        reader.is2 = True
--+        reader.readers = [Reader2(path) for path in paths]
--+    return reader
--+
--+
-- class BagPacketSource(_PacketSource):
--     """Read a sensors packet streams out of a bag file as an iterator."""
--
--@@ -165,11 +176,11 @@
--         from rosbags.rosbag2 import Reader as Reader2
--
--         # lets monkeypatch AnyReader
---        if AnyReader.__init__ != _anybag_monkey:
--+        if ".mcap" not in Reader2.STORAGE_PLUGINS and AnyReader.__init__ != _anybag_monkey:
--             AnyReader.old_init = AnyReader.__init__
--             AnyReader.__init__ = _anybag_monkey
--
---        if Reader2.__init__ != _bag2_monkey:
--+        if ".mcap" not in Reader2.STORAGE_PLUGINS and Reader2.__init__ != _bag2_monkey:
--             Reader2.old_init = Reader2.__init__
--             Reader2.__init__ = _bag2_monkey
--
--@@ -179,7 +190,7 @@
--         self._typestore.register(get_types_from_msg(msg_text, "ouster_sensor_msgs/msg/PacketMsg"))
--         self._typestore.register(get_types_from_msg(msg_text, "ouster_msgs/msg/PacketMsg"))
--
---        self._reader = AnyReader([Path(self._bag_path)], default_typestore=self._typestore)
--+        self._reader = _make_anyreader([Path(self._bag_path)], default_typestore=self._typestore)
--         self._reader.open()
--
--         connections = self._reader.connections
----- a/python/src/ouster/cli/plugins/source_bag.py
--+++ b/python/src/ouster/cli/plugins/source_bag.py
--@@ -13,7 +13,7 @@
--                           source_multicommand,
--                           _nanos_to_string)
--
---from ouster.sdk.bag.bag_packet_source import _anybag_monkey, _bag2_monkey  # type: ignore
--+from ouster.sdk.bag.bag_packet_source import _anybag_monkey, _bag2_monkey, _make_anyreader  # type: ignore
--
--
-- @click.command
--@@ -30,15 +30,15 @@
--     file = ctx.source_uri or ""
--
--     # monkeypatch AnyReader and Reader2 to support mcap directly
---    if AnyReader.__init__ != _anybag_monkey:
--+    if ".mcap" not in Reader2.STORAGE_PLUGINS and AnyReader.__init__ != _anybag_monkey:
--         AnyReader.old_init = AnyReader.__init__  # type: ignore
--         AnyReader.__init__ = _anybag_monkey  # type: ignore
--
---    if Reader2.__init__ != _bag2_monkey:
--+    if ".mcap" not in Reader2.STORAGE_PLUGINS and Reader2.__init__ != _bag2_monkey:
--         Reader2.old_init = Reader2.__init__  # type: ignore
--         Reader2.__init__ = _bag2_monkey  # type: ignore
--
---    with AnyReader([Path(file)]) as reader:
--+    with _make_anyreader([Path(file)]) as reader:
--         print(f"Filename: {file}")
--         print(f"Start: {reader.start_time / 1e9} ({_nanos_to_string(reader.start_time)})")
--         print(f"End: {reader.end_time / 1e9} ({_nanos_to_string(reader.end_time)})")
--@@ -94,7 +94,8 @@
--         my_typestore = get_typestore(Stores.ROS2_FOXY)
--         fn_serialize = my_typestore.serialize_cdr
--         MyWriter = Writer2
---        writer_params = {}  # type: ignore
--+        # Preserve compatibility with upstream's pinned rosbags 0.9.23 reader.
--+        writer_params = {"version": 8}  # type: ignore
--     else:
--         packet_type = "ouster_ros/msg/PacketMsg"
--         my_typestore = get_typestore(Stores.ROS1_NOETIC)
----- a/python/tests/test_bag.py
--+++ b/python/tests/test_bag.py
--@@ -36,9 +36,20 @@
--         os.chdir(self.origin)
--
--
---@pytest.fixture
---def test_bag_file() -> str:
---    return str(Path(BAGS_DATA_DIR) / '512x10_raw.bag')
--+@pytest.fixture(params=["bag", "mcap-dir", "mcap-file"])
--+def test_bag_file(request, tmp_path_factory):
--+    from rosbags import convert, highlevel, rosbag2
--+    constructors = highlevel.AnyReader.__init__, rosbag2.Reader.__init__
--+    bag = Path(BAGS_DATA_DIR) / '512x10_raw.bag'
--+    if request.param != "bag":
--+        dst = tmp_path_factory.mktemp("mcap") / "recording.mcap"
--+        convert.convert([bag], dst, dst_storage="mcap", dst_version=8, compress=None,
--+                compress_mode="file", default_typestore=None, typestore=None,
--+                exclude_topics=[], include_topics=[], exclude_msgtypes=[], include_msgtypes=[])
--+        dst = dst.rename(dst.with_suffix(".bag"))
--+        bag = next(dst.glob("*.mcap")) if request.param == "mcap-file" else dst
--+    yield str(bag)
--+    assert (highlevel.AnyReader.__init__, rosbag2.Reader.__init__) == constructors
--
--
-- def test_bag_convert(tmp_path, test_bag_file):
--@@ -51,6 +62,9 @@
--         # there's at most one OSF file in output dir
--         files = os.listdir(tmp_path)
--         assert len(files) == 1
--+        from ruamel.yaml import YAML
--+        metadata = YAML(typ="safe").load(Path("test.bag/metadata.yaml").read_text())
--+        assert metadata["rosbag2_bagfile_information"]["version"] == 8
--
--         # now verify it has all messages
--         src = BagFrameSetSource("test.bag")
+-  # These are used to build bindings and run tests, respectively.
+-  pythonRemoveDeps = [
+-    "nanobind"
+-    "pytest-asyncio"
+-  ];
++  # Nanobind is needed only to build the bindings.
++  pythonRemoveDeps = [ "nanobind" ];
+ 
+   env = {
+     VCPKG_MANIFEST_MODE = "OFF";
+diff --git a/pkgs/development/python-modules/ouster-sdk/nix-compat.patch b/pkgs/development/python-modules/ouster-sdk/nix-compat.patch
+index 52f9e40a76f0..ce764dca44c3 100644
+--- a/pkgs/development/python-modules/ouster-sdk/nix-compat.patch
++++ b/pkgs/development/python-modules/ouster-sdk/nix-compat.patch
+@@ -12,11 +12,6 @@ Stub generation imports target bindings; configuration uses build Python.
+ -            self.install_deps(ext)
+ +            self._cmake_path = "cmake"
+              self.cmake_log(f"CMake: Extension: {ext.name} Build Dir: {ext.builddir}")
+-@@ -323,3 +323,3 @@
+-         if platform.system() == "Darwin":
+--            run.extend(["arch", "-arch", platform.machine()])
+-+            pass
+-         run.extend([self._cmake_path, ext.sourcedir])
+ @@ -509,3 +509,3 @@
+          description='Ouster Sensor SDK',
+ -        license='BSD-3-Clause AND Ouster-Freeware-EULA (See project links)',
 diff --git a/pkgs/development/python-modules/ouster-sdk/rosbags-native-mcap.patch b/pkgs/development/python-modules/ouster-sdk/rosbags-native-mcap.patch
-new file mode 100644
-index 000000000000..134c10bf2cf0
---- /dev/null
+index 134c10bf2cf0..707028b9d05a 100644
+--- a/pkgs/development/python-modules/ouster-sdk/rosbags-native-mcap.patch
 +++ b/pkgs/development/python-modules/ouster-sdk/rosbags-native-mcap.patch
-@@ -0,0 +1,66 @@
-+Subject: [PATCH] Use the native MCAP reader when rosbags provides it
-+
-+Ouster replaces two rosbags reader constructors process-wide to add
-+MCAP support through private reader and connection APIs. The rosbags
-+version in nixpkgs already registers an MCAP storage plugin. Using it
-+avoids file collisions in Python environments that would otherwise
-+contain both the packaged rosbags and a private runtime copy.
-+
-+Check the plugin registry before installing either override in the SDK
-+or CLI. Have the shared bag fixture verify that both constructors keep
-+their original identities.
-+
-+---
-+diff --git a/python/src/ouster/sdk/bag/bag_packet_source.py b/python/src/ouster/sdk/bag/bag_packet_source.py
-+--- a/python/src/ouster/sdk/bag/bag_packet_source.py
-++++ b/python/src/ouster/sdk/bag/bag_packet_source.py
-+@@ -176,11 +176,11 @@
-+         from rosbags.rosbag2 import Reader as Reader2
-+
-+         # lets monkeypatch AnyReader
-+-        if AnyReader.__init__ != _anybag_monkey:
-++        if ".mcap" not in Reader2.STORAGE_PLUGINS and AnyReader.__init__ != _anybag_monkey:
-+             AnyReader.old_init = AnyReader.__init__
-+             AnyReader.__init__ = _anybag_monkey
-+
-+-        if Reader2.__init__ != _bag2_monkey:
-++        if ".mcap" not in Reader2.STORAGE_PLUGINS and Reader2.__init__ != _bag2_monkey:
-+             Reader2.old_init = Reader2.__init__
-+             Reader2.__init__ = _bag2_monkey
-+
-+diff --git a/python/src/ouster/cli/plugins/source_bag.py b/python/src/ouster/cli/plugins/source_bag.py
-+--- a/python/src/ouster/cli/plugins/source_bag.py
-++++ b/python/src/ouster/cli/plugins/source_bag.py
-+@@ -30,11 +30,11 @@
-+     file = ctx.source_uri or ""
-+
-+     # monkeypatch AnyReader and Reader2 to support mcap directly
-+-    if AnyReader.__init__ != _anybag_monkey:
-++    if ".mcap" not in Reader2.STORAGE_PLUGINS and AnyReader.__init__ != _anybag_monkey:
-+         AnyReader.old_init = AnyReader.__init__  # type: ignore
-+         AnyReader.__init__ = _anybag_monkey  # type: ignore
-+
-+-    if Reader2.__init__ != _bag2_monkey:
-++    if ".mcap" not in Reader2.STORAGE_PLUGINS and Reader2.__init__ != _bag2_monkey:
-+         Reader2.old_init = Reader2.__init__  # type: ignore
-+         Reader2.__init__ = _bag2_monkey  # type: ignore
-+
-+diff --git a/python/tests/test_bag.py b/python/tests/test_bag.py
-+--- a/python/tests/test_bag.py
-++++ b/python/tests/test_bag.py
-+@@ -39,6 +39,7 @@
-+ @pytest.fixture(params=["bag", "mcap-dir", "mcap-file"])
-+ def test_bag_file(request, tmp_path_factory):
-+     from rosbags import convert, highlevel, rosbag2
-++    constructors = highlevel.AnyReader.__init__, rosbag2.Reader.__init__
-+     bag = Path(BAGS_DATA_DIR) / '512x10_raw.bag'
-+     if request.param != "bag":
-+         dst = tmp_path_factory.mktemp("mcap") / "recording.mcap"
-+@@ -48,6 +49,7 @@
-+         dst = dst.rename(dst.with_suffix(".bag"))
-+         bag = next(dst.glob("*.mcap")) if request.param == "mcap-file" else dst
-+     yield str(bag)
-++    assert (highlevel.AnyReader.__init__, rosbag2.Reader.__init__) == constructors
-+
-+
-+ def test_bag_convert(tmp_path, test_bag_file):
-diff --git a/pkgs/development/python-modules/ouster-sdk/rosbags-ros2-directories.patch b/pkgs/development/python-modules/ouster-sdk/rosbags-ros2-directories.patch
-new file mode 100644
-index 000000000000..4b8c92f68b79
---- /dev/null
-+++ b/pkgs/development/python-modules/ouster-sdk/rosbags-ros2-directories.patch
-@@ -0,0 +1,86 @@
-+Subject: [PATCH] Open ROS2 directories ending in .bag
-+
-+Ouster gives ROS2 output directories a .bag suffix. AnyReader uses that
-+suffix to select a ROS1 file reader, so reopening the recording fails.
-+
-+Select the ROS2 reader for directory inputs in both BagPacketSource and
-+the CLI info command. Exercise those paths with a ROS2 directory named
-+recording.bag, its standalone MCAP file, and the original ROS1 fixture.
-+
-+---
-+diff --git a/python/src/ouster/sdk/bag/bag_packet_source.py b/python/src/ouster/sdk/bag/bag_packet_source.py
-+--- a/python/src/ouster/sdk/bag/bag_packet_source.py
-++++ b/python/src/ouster/sdk/bag/bag_packet_source.py
-+@@ -127,6 +127,17 @@
-+     self.tmpdir = None
-+
-+
-++def _make_anyreader(paths, default_typestore=None):
-++    from rosbags.rosbag2 import Reader as Reader2
-++
-++    reader = AnyReader(paths, default_typestore=default_typestore)
-++    # ROS2 output directories may end in .bag, which AnyReader treats as ROS1.
-++    if not reader.is2 and all(path.is_dir() for path in paths):
-++        reader.is2 = True
-++        reader.readers = [Reader2(path) for path in paths]
-++    return reader
-++
-++
-+ class BagPacketSource(_PacketSource):
-+     """Read a sensors packet streams out of a bag file as an iterator."""
-+
-+@@ -179,7 +190,7 @@
-+         self._typestore.register(get_types_from_msg(msg_text, "ouster_sensor_msgs/msg/PacketMsg"))
-+         self._typestore.register(get_types_from_msg(msg_text, "ouster_msgs/msg/PacketMsg"))
-+
-+-        self._reader = AnyReader([Path(self._bag_path)], default_typestore=self._typestore)
-++        self._reader = _make_anyreader([Path(self._bag_path)], default_typestore=self._typestore)
-+         self._reader.open()
-+
-+         connections = self._reader.connections
-+diff --git a/python/src/ouster/cli/plugins/source_bag.py b/python/src/ouster/cli/plugins/source_bag.py
-+--- a/python/src/ouster/cli/plugins/source_bag.py
-++++ b/python/src/ouster/cli/plugins/source_bag.py
-+@@ -13,7 +13,7 @@
-+                           source_multicommand,
-+                           _nanos_to_string)
-+
-+-from ouster.sdk.bag.bag_packet_source import _anybag_monkey, _bag2_monkey  # type: ignore
-++from ouster.sdk.bag.bag_packet_source import _anybag_monkey, _bag2_monkey, _make_anyreader  # type: ignore
-+
-+
-+ @click.command
-+@@ -38,7 +38,7 @@
-+         Reader2.old_init = Reader2.__init__  # type: ignore
-+         Reader2.__init__ = _bag2_monkey  # type: ignore
-+
-+-    with AnyReader([Path(file)]) as reader:
-++    with _make_anyreader([Path(file)]) as reader:
-+         print(f"Filename: {file}")
-+         print(f"Start: {reader.start_time / 1e9} ({_nanos_to_string(reader.start_time)})")
-+         print(f"End: {reader.end_time / 1e9} ({_nanos_to_string(reader.end_time)})")
-+diff --git a/python/tests/test_bag.py b/python/tests/test_bag.py
-+--- a/python/tests/test_bag.py
-++++ b/python/tests/test_bag.py
-+@@ -36,9 +36,18 @@
-+         os.chdir(self.origin)
-+
-+
-+-@pytest.fixture
-+-def test_bag_file() -> str:
-+-    return str(Path(BAGS_DATA_DIR) / '512x10_raw.bag')
-++@pytest.fixture(params=["bag", "mcap-dir", "mcap-file"])
-++def test_bag_file(request, tmp_path_factory):
-++    from rosbags import convert, highlevel, rosbag2
-++    bag = Path(BAGS_DATA_DIR) / '512x10_raw.bag'
-++    if request.param != "bag":
-++        dst = tmp_path_factory.mktemp("mcap") / "recording.mcap"
-++        convert.convert([bag], dst, dst_storage="mcap", dst_version=8, compress=None,
-++                compress_mode="file", default_typestore=None, typestore=None,
-++                exclude_topics=[], include_topics=[], exclude_msgtypes=[], include_msgtypes=[])
-++        dst = dst.rename(dst.with_suffix(".bag"))
-++        bag = next(dst.glob("*.mcap")) if request.param == "mcap-file" else dst
-++    yield str(bag)
-+
-+
-+ def test_bag_convert(tmp_path, test_bag_file):
-diff --git a/pkgs/development/python-modules/ouster-sdk/rosbags-write-version-8.patch b/pkgs/development/python-modules/ouster-sdk/rosbags-write-version-8.patch
-new file mode 100644
-index 000000000000..cb3ab368d75a
---- /dev/null
-+++ b/pkgs/development/python-modules/ouster-sdk/rosbags-write-version-8.patch
-@@ -0,0 +1,36 @@
-+Subject: [PATCH] Write ROS2 metadata version 8 for older readers
-+
-+The writer in nixpkgs' shared rosbags requires an explicit format
-+version. Ouster pins rosbags 0.9.23, whose reader supports versions
-+through 8.
-+
-+Write version 8 and check metadata.yaml in the existing conversion test.
-+Reading the output with a newer reader alone would also accept version 9.
-+
-+---
-+diff --git a/python/src/ouster/cli/plugins/source_bag.py b/python/src/ouster/cli/plugins/source_bag.py
-+--- a/python/src/ouster/cli/plugins/source_bag.py
-++++ b/python/src/ouster/cli/plugins/source_bag.py
-+@@ -94,7 +94,8 @@
-+         my_typestore = get_typestore(Stores.ROS2_FOXY)
-+         fn_serialize = my_typestore.serialize_cdr
-+         MyWriter = Writer2
-+-        writer_params = {}  # type: ignore
-++        # Preserve compatibility with upstream's pinned rosbags 0.9.23 reader.
-++        writer_params = {"version": 8}  # type: ignore
-+     else:
-+         packet_type = "ouster_ros/msg/PacketMsg"
-+         my_typestore = get_typestore(Stores.ROS1_NOETIC)
-+diff --git a/python/tests/test_bag.py b/python/tests/test_bag.py
-+--- a/python/tests/test_bag.py
-++++ b/python/tests/test_bag.py
-+@@ -62,6 +62,9 @@
-+         # there's at most one OSF file in output dir
-+         files = os.listdir(tmp_path)
-+         assert len(files) == 1
-++        from ruamel.yaml import YAML
-++        metadata = YAML(typ="safe").load(Path("test.bag/metadata.yaml").read_text())
-++        assert metadata["rosbag2_bagfile_information"]["version"] == 8
-+
-+         # now verify it has all messages
-+         src = BagFrameSetSource("test.bag")
+@@ -32,7 +32,7 @@ diff --git a/python/src/ouster/cli/plugins/source_bag.py b/python/src/ouster/cli
+ --- a/python/src/ouster/cli/plugins/source_bag.py
+ +++ b/python/src/ouster/cli/plugins/source_bag.py
+ @@ -30,11 +30,11 @@
+-     file = ctx.source_uri or ""
++     file = ctx.source_uri
+ 
+      # monkeypatch AnyReader and Reader2 to support mcap directly
+ -    if AnyReader.__init__ != _anybag_monkey:
