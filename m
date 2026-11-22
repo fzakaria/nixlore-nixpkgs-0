@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhvoice: 1.18.4 -> 1.18.5
-Date: Sat, 21 Nov 2026 16:54:25 +0000
-Message-ID: <584136.merged.1795280065@nixpkgs.nixlore.dev>
-In-Reply-To: <584136@nixpkgs.nixlore.dev>
-References: <584136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdvdread: enable strictDeps, enable structuredAttrs
+Date: Sun, 22 Nov 2026 20:54:18 +0000
+Message-ID: <584107.r6014483397@nixpkgs.nixlore.dev>
+In-Reply-To: <584107@nixpkgs.nixlore.dev>
+References: <584107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584136
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584107#pullrequestreview-6014483397
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfabe382c3b81310a79d35c25a9e94053d4f7623.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
