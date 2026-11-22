@@ -1,33 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jgopel" <jgopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 2.9.0 -> 2.11.0
-Date: Sun, 22 Nov 2026 05:49:57 +0000
-Message-ID: <591602.patch.2a5614b38cde@nixpkgs.nixlore.dev>
-In-Reply-To: <591602@nixpkgs.nixlore.dev>
-References: <591602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security/pki: add /etc/ssl/cert.pem compatibility link
+Date: Sun, 22 Nov 2026 06:02:16 +0000
+Message-ID: <591603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591602/commits/2a5614b38cdeb9944fedbb95b620436768a551c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591603
+X-GitHub-Login: jgopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/amazonwebservices.amazon-q-vscode/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prior to this changeset, there is a common root certificates location that is not supported. There are compatibility links in place for other OS layouts - Debian, Fedora, etc. However, there is none for the location that is commonly used for Alpine and vendored OpenSSL builds.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-index 8e12e4c0337a..1eed00f979e7 100644
---- a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-   mktplcRef = {
-     name = "amazon-q-vscode";
-     publisher = "AmazonWebServices";
--    version = "2.9.0";
--    hash = "sha256-i+cHw7DPkxPhWpCsqcrF5L2xX6/DwS/k3cYBSYWIyvg=";
-+    version = "2.11.0";
-+    hash = "sha256-aGEBSawuYrCuzBTaSf05Wy5T/mPj/R4odeoFJEe97gk=";
-   };
- 
-   meta = {
+This changeset adds a link to the root certificates in that location, `/etc/ssl/cert.pem`.
+
+I encountered this issue when trying to make an HTTP request through a uv-downloaded Python install. `uv` downloads a standalone Python binary. This binary uses a vendored OpenSSL which expects the certs in this arrangement. This issue can be reproduced as follows:
+```
+uv python install 3.13
+uv run --python-preference only-managed --python 3.13 python -c \
+  'import urllib.request; urllib.request.urlopen("https://github.com")'
+```
+Assisted-by: amp (Opus 5.5)
+
+This issue was RCA'd by Opus 5.5. I came up with and implemented the
+additional alias solution, though Opus 5.5 did point out that there were
+existing compatibility links as a potential pattern for me to follow.
+Opus 5.5 assisted in ensuring this works as-expected.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591603
+base-commit: 5ee0fd96eb088550efe5fb18074e40acc3100db5
