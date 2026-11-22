@@ -1,33 +1,51 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamLayeredImage: normalize symlinks to mode 0777
-Date: Sun, 22 Nov 2026 13:42:01 +0000
-Message-ID: <591732.patch.c4de6b192a25@nixpkgs.nixlore.dev>
-In-Reply-To: <591732@nixpkgs.nixlore.dev>
-References: <591732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intellij-idea-oss: mention why it's not getting updates
+Date: Sun, 22 Nov 2026 13:43:19 +0000
+Message-ID: <591733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591732/commits/c4de6b192a2593f42c7b26d84a355a4d4f6038d9
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591733
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/stream_layered_image.py | 4 ++++
- 1 file changed, 4 insertions(+)
+To save the next person the time of trying to fix issues in the old build system only to find out it's no longer supported anyway :D
 
-diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-index 0078c1cb764e..eb1ac3181b21 100644
---- a/pkgs/build-support/docker/stream_layered_image.py
-+++ b/pkgs/build-support/docker/stream_layered_image.py
-@@ -67,6 +67,10 @@ def archive_paths_to(obj, paths, mtime, uid, gid, uname, gname):
-         ti.gid = gid
-         ti.uname = uname
-         ti.gname = gname
-+        # normalize symlinks to mode 0777 like Linux
-+        # regardless of the system where layer was constructed
-+        if ti.issym():
-+            ti.mode = 0o777
-         return ti
- 
-     def nix_root(ti):
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591733
+base-commit: 37cb830efb449bec101ff803877b953f899b3690
