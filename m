@@ -1,27 +1,53 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 7.5.5 -> 7.11.7
-Date: Sun, 22 Nov 2026 13:12:46 +0000
-Message-ID: <591716.rc4658243001@nixpkgs.nixlore.dev>
-In-Reply-To: <591716.patch.769b28bcae44@nixpkgs.nixlore.dev>
-References: <591716@nixpkgs.nixlore.dev> <591716.patch.769b28bcae44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
+Date: Sun, 22 Nov 2026 13:13:20 +0000
+Message-ID: <591727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591716#discussion_r4658243001
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/chhoto-url.nix b/nixos/modules/services/web-apps/chhoto-url.nix
-> @@ -141,6 +141,15 @@ in
-> [...]
-> +
-> +          CHHOTO_HEALTH_PORT = lib.mkOption {
-> +            type = lib.types.port;
-> +            description = ''
-> +              The port of the health check endpoint (`/healthz`), which always listens on 127.0.0.1.
-> +              Set to `0` to disable it.
-> +            '';
-> +            default = 1729;
+Bumps and cherry-picked commit from #591157
 
-IMO this should default to `0` (i.e. disabled). It looks like this endpoint is mainly used for docker healthchecks (see https://github.com/SinTan1729/chhoto-url/blob/5e7154b2b49166a2198a6b5a016feac6955903b9/deploy/compose.yaml#L65), so we don't really need it. You can of course still enable it in the nixos test, if you want to test this endpoint.
+`nixpkgs-review` reveals no new failures, x86_64 linux.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591727
+base-commit: 469dbb90c30584d8953a11d8469c1000b2b0083e
