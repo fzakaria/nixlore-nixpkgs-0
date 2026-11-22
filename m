@@ -1,55 +1,179 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/qemu-vm: port more tasks from start script into `run-qemu`
-Date: Sun, 22 Nov 2026 15:02:31 +0000
-Message-ID: <591759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] run-virtiofsd-qemu: also use this on Darwin
+Date: Sun, 22 Nov 2026 15:02:32 +0000
+Message-ID: <591759.patch.f14e965ac4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <591759@nixpkgs.nixlore.dev>
+References: <591759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591759/commits/f14e965ac4fa5b620a51274926d71c85a3c08a7a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Best reviewed commit-by-commit.
+There's two reasons I'm proposing this:
 
-Fixing the virtiofsd dance in #578536 has shown that job control in Bash is annoying and I'd rather move towards having a programming language that allows us to do this things in a little more sensible way.
-
-Also, having async code for all the initialization means we can do more stuff concurrently up-front.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+* Less special-casing in the qemu-vm code.
+* Long-term I'd like to have a single start script again, having the
+  Shell program call a Python program is an intermediate step. As such,
+  the Python code should always run, not only on Linux for virtiofsd.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591759
-base-commit: 81aab28831c06d04e23bf0b3c2f8cb58ef3d7c11
+ nixos/modules/virtualisation/qemu-vm.nix      | 36 +++++++++----------
+ .../run-virtiofsd-qemu/package.nix            | 18 +++++-----
+ .../run_virtiofsd_qemu/__init__.py            | 19 ++++++----
+ 3 files changed, 40 insertions(+), 33 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index e083d074e047..56c4b013d2de 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -334,25 +334,25 @@ let
+     ''}
+ 
+     # Start QEMU.
+-    exec ${lib.optionalString needsVirtiofs ''
+-      ${lib.getExe runScript} \
+-      --virtiofs-paths ${
+-        lib.concatStringsSep " " (
+-          lib.mapAttrsToList (
+-            tag: share:
+-            "${tag}:${share.source}:${share.cache}:${
+-              if !share.writable then
+-                "readonly"
+-              else if share.writeback then
+-                "writeback"
+-              else
+-                "readwrite"
+-            }"
+-          ) cfg.sharedDirectories
+-        )
+-      } \
++    exec ${lib.getExe runScript} \
++      ${lib.optionalString needsVirtiofs ''
++        --virtiofs-paths ${
++          lib.concatStringsSep " " (
++            lib.mapAttrsToList (
++              tag: share:
++              "${tag}:${share.source}:${share.cache}:${
++                if !share.writable then
++                  "readonly"
++                else if share.writeback then
++                  "writeback"
++                else
++                  "readwrite"
++              }"
++            ) cfg.sharedDirectories
++          )
++        } \
++      ''} \
+       -- \
+-    ''} \
+       ${
+         qemu-common.qemuBinaryWith {
+           qemuPkg = qemu;
+diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix b/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix
+index 1353cca38f5f..4865ee34f71c 100644
+--- a/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix
++++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/package.nix
+@@ -1,10 +1,12 @@
+ {
++  stdenv,
+   lib,
+   buildPythonApplication,
+   virtiofsd,
+   ruff,
+   setuptools,
+   ty,
++  makeBinaryWrapper,
+ }:
+ 
+ buildPythonApplication {
+@@ -14,21 +16,13 @@ buildPythonApplication {
+ 
+   src = ./.;
+ 
+-  postPatch = ''
+-    substituteInPlace ./run_virtiofsd_qemu/__init__.py \
+-      --replace-fail "@virtiofsd@" "${lib.getExe virtiofsd}"
+-  '';
+-
+   build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
+-    virtiofsd
+-  ];
+-
+   doCheck = true;
+ 
++  nativeBuildInputs = [ makeBinaryWrapper ];
+   nativeCheckInputs = [
+     ruff
+     ty
+@@ -43,7 +37,13 @@ buildPythonApplication {
+     ruff format --check --diff .
+   '';
+ 
++  postInstall = ''
++    wrapProgram $out/bin/run-virtiofsd-qemu \
++      --prefix PATH : "${lib.makeBinPath (lib.optionals stdenv.hostPlatform.isLinux [ virtiofsd ])}"
++  '';
++
+   meta = {
+     mainProgram = "run-virtiofsd-qemu";
++    platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
+index ab6724c8066a..a25a9e0cd6e9 100644
+--- a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
++++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
+@@ -5,7 +5,7 @@ import signal
+ from contextlib import AsyncExitStack, asynccontextmanager
+ from os import environ
+ from pathlib import Path
+-from sys import exit
++from sys import exit, platform
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -19,7 +19,7 @@ def fatal_error(msg: str):
+ async def virtiofsd(virtiofs_dir: Path, tag: str, source: Path, cache: str, flag: str):
+     socket_path = virtiofs_dir / tag
+     proc = await asyncio.create_subprocess_exec(
+-        "@virtiofsd@",
++        "virtiofsd",
+         f"--socket-path={socket_path}",
+         f"--shared-dir={source.resolve()}",
+         *([] if flag == "readwrite" else [f"--{flag}"]),
+@@ -59,6 +59,7 @@ def extract_arguments() -> tuple[list[tuple[str, Path, str, str]], list[str]]:
+     parser.add_argument(
+         "--virtiofs-paths",
+         nargs="+",
++        default=[],
+         help="Paths to be exposed with virtiofsd in the format 'tag:source:cache:mode'",
+     )
+ 
+@@ -92,10 +93,16 @@ async def amain():
+     logging.basicConfig(format="%(levelname)s: %(funcName)s: %(message)s")
+     args, qemu_args = extract_arguments()
+ 
+-    try:
+-        virtiofs_dir = Path(environ["NIX_VIRTIOFS_DIR"])
+-    except KeyError:
+-        fatal_error("NIX_VIRTIOFS_DIR is unset!")
++    if args:
++        if platform != "linux":
++            fatal_error(
++                "virtiofsd is only supported on Linux! Use 9pfs with this wrapper on other platforms!"
++            )
++
++        try:
++            virtiofs_dir = Path(environ["NIX_VIRTIOFS_DIR"])
++        except KeyError:
++            fatal_error("NIX_VIRTIOFS_DIR is unset!")
+ 
+     async with AsyncExitStack() as virtiofsds:
+         await asyncio.gather(
