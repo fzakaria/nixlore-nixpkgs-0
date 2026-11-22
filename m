@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-discovery: init at 0.3.2
-Date: Sun, 22 Nov 2026 08:53:48 +0000
-Message-ID: <591559.rc4657417895@nixpkgs.nixlore.dev>
-In-Reply-To: <591559.rc4657121907@nixpkgs.nixlore.dev>
-References: <591559@nixpkgs.nixlore.dev> <591559.rc4657121907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 157.0.4341.60 -> 158.0.4370.33
+Date: Sun, 22 Nov 2026 08:54:01 +0000
+Message-ID: <591615.r6011383535@nixpkgs.nixlore.dev>
+In-Reply-To: <591615@nixpkgs.nixlore.dev>
+References: <591615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591559#discussion_r4657417895
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591615#pullrequestreview-6011383535
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-discovery/package.nix b/pkgs/by-name/mc/mcp-discovery/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  env = {
-> +    ZSTD_SYS_USE_PKG_CONFIG = true;
-> +  };
-> +
-> +  doInstallCheck = true;
-> +
-> +  # Default cache path falls back to $HOME/.cache
+Approved.
 
-It is. Thanks for the hint.
+Reviewed-by: iedame <iedame@users.noreply.github.com>
