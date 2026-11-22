@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] sticky: 1.33 -> 1.34
-Date: Sun, 22 Nov 2026 15:05:46 +0000
-Message-ID: <591760.patch.41475a29463f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] timeshift: 26.11.0 -> 26.11.1
+Date: Sun, 22 Nov 2026 15:05:47 +0000
+Message-ID: <591760.patch.83de0dc1d6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <591760@nixpkgs.nixlore.dev>
 References: <591760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760/commits/41475a29463ffb15d4c58e40ca2610e2be6c61eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760/commits/83de0dc1d6ae122e96e4db4f592711e34f2e752d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/sticky/compare/1.33...1.34
+https://github.com/linuxmint/timeshift/compare/26.11.0...26.11.1
 ---
- pkgs/by-name/st/sticky/package.nix | 4 ++--
+ pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/sticky/package.nix b/pkgs/by-name/st/sticky/package.nix
-index f05d3c3fd6fe..fd05498cf47a 100644
---- a/pkgs/by-name/st/sticky/package.nix
-+++ b/pkgs/by-name/st/sticky/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 1b4b8cd4e25e..8a53aeba17e8 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -18,7 +18,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sticky";
--  version = "1.33";
-+  version = "1.34";
- 
-   src = fetchFromGitHub {
+   pname = "timeshift";
+-  version = "26.11.0";
++  version = "26.11.1";
+   outputs = [
+     "out"
+     "man"
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "linuxmint";
-     repo = "sticky";
-     rev = finalAttrs.version;
--    hash = "sha256-shoTQGkxY8++57KVhPBL5QKRpd70sVPxl3pHI4iseIg=";
-+    hash = "sha256-uK72lW7LHXBlYhMopEuCV3XD+sx/XXy4f1TH7IbJVtg=";
+     repo = "timeshift";
+     tag = finalAttrs.version;
+-    hash = "sha256-MVBV6INYnZNQu2CFC1kcrOXOfA8l2zYpkg/dFctPOMc=";
++    hash = "sha256-HqwAOKPyOGZzqhrr16UsRCaJderqmngFUBkwgwi6If4=";
    };
  
    postPatch = ''
