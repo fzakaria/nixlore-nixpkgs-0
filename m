@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ida-settings: 3.5.1 -> 3.5.2
-Date: Sun, 15 Nov 2026 11:37:57 +0000
-Message-ID: <566999.closed.1794742677@nixpkgs.nixlore.dev>
-In-Reply-To: <566999@nixpkgs.nixlore.dev>
-References: <566999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] ghostscript: 10.07.1 -> 10.08.0
+Date: Sun, 22 Nov 2026 13:34:20 +0000
+Message-ID: <566918.c7079905881@nixpkgs.nixlore.dev>
+In-Reply-To: <566918@nixpkgs.nixlore.dev>
+References: <566918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566918#issuecomment-7079905881
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This also fixes CVE-2026-125396 with CVSS 8.5.
