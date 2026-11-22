@@ -1,15 +1,15 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.128.0 -> 5.129.0
-Date: Sun, 22 Nov 2026 09:31:40 +0000
-Message-ID: <591588.c7077204972@nixpkgs.nixlore.dev>
-In-Reply-To: <591588@nixpkgs.nixlore.dev>
-References: <591588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: 0.16.0 -> 0.16.1
+Date: Sun, 22 Nov 2026 09:33:23 +0000
+Message-ID: <591597.merged.1795340003@nixpkgs.nixlore.dev>
+In-Reply-To: <591597@nixpkgs.nixlore.dev>
+References: <591597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591588#issuecomment-7077204972
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndenissov, can you add yourself to maintainers.
+Merged into master as 58cd8ce6357d53ac93d9a94253f553421caaf3ed.
