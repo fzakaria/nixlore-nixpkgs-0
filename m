@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 19.5.2 -> 19.5.3
-Date: Tue, 17 Nov 2026 11:36:20 +0000
-Message-ID: <585309.merged.1794915380@nixpkgs.nixlore.dev>
-In-Reply-To: <585309@nixpkgs.nixlore.dev>
-References: <585309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mirth:_rework_output,_add_passthru.test,_0-unst?= =?utf-8?q?able-2026-10-28_=E2=86=92_0-unstable-2026-11-20?=
+Date: Sun, 22 Nov 2026 19:49:46 +0000
+Message-ID: <585303.c7084708458@nixpkgs.nixlore.dev>
+In-Reply-To: <585303@nixpkgs.nixlore.dev>
+References: <585303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585309
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585303#issuecomment-7084708458
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ac1d27635020ee366081a4fbf4837fc1bff9c13.
+We don’t need a commit for every version bump. Squash those into one.
