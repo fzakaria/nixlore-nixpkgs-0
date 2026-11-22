@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ida-domain: 0.5.1 -> 0.6.0
-Date: Sun, 22 Nov 2026 09:41:29 +0000
-Message-ID: <591658.merged.1795340489@nixpkgs.nixlore.dev>
-In-Reply-To: <591658@nixpkgs.nixlore.dev>
-References: <591658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.3.3 -> 0.3.5
+Date: Sun, 22 Nov 2026 09:41:48 +0000
+Message-ID: <591667.r6011540669@nixpkgs.nixlore.dev>
+In-Reply-To: <591667@nixpkgs.nixlore.dev>
+References: <591667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591658
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591667#pullrequestreview-6011540669
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 111fc414b4ed68c1cd31de4fb2fe303e07448f47.
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
