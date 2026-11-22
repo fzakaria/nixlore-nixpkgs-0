@@ -1,49 +1,130 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: add forgotten recurseIntoAttrs
-Date: Sun, 22 Nov 2026 17:13:02 +0000
-Message-ID: <591785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: add forgotten recurseIntoAttrs
+Date: Sun, 22 Nov 2026 17:13:03 +0000
+Message-ID: <591785.patch.66ab35c1584f@nixpkgs.nixlore.dev>
+In-Reply-To: <591785@nixpkgs.nixlore.dev>
+References: <591785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591785/commits/66ab35c1584fce291d860dbcaecaa59fa6181678
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591785
-base-commit: 0ca0283bccbaf0b8a60bffc1a5f01d6192731033
+ nixos/tests/nextcloud/default.nix | 102 +++++++++++++++---------------
+ 1 file changed, 52 insertions(+), 50 deletions(-)
+
+diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+index 6e38d75380ad..b03f8cf81492 100644
+--- a/nixos/tests/nextcloud/default.nix
++++ b/nixos/tests/nextcloud/default.nix
+@@ -122,55 +122,57 @@ let
+ 
+   genTests =
+     attr: package:
+-    lib.mapAttrs
+-      (
+-        name:
+-        {
+-          path,
+-          flavor ? "nodes",
+-        }:
+-        runTest (
+-          import path {
+-            inherit
+-              package
+-              runTest
+-              flavor
+-              ;
+-            name = "${attr}-${name}";
+-            testBase = mkTestBase flavor;
+-          }
++    lib.recurseIntoAttrs (
++      lib.mapAttrs
++        (
++          name:
++          {
++            path,
++            flavor ? "nodes",
++          }:
++          runTest (
++            import path {
++              inherit
++                package
++                runTest
++                flavor
++                ;
++              name = "${attr}-${name}";
++              testBase = mkTestBase flavor;
++            }
++          )
+         )
+-      )
+-      {
+-        basic = {
+-          path = ./basic.nix;
+-        };
+-        home-bindmout = {
+-          path = ./home-bindmount.nix;
+-        };
+-        home-mount = {
+-          path = ./home-mount.nix;
+-        };
+-        with-declarative-redis-and-secrets = {
+-          path = ./with-declarative-redis-and-secrets.nix;
+-          flavor = "containers";
+-        };
+-        with-mysql-and-memcached = {
+-          path = ./with-mysql-and-memcached.nix;
+-          flavor = "containers";
+-        };
+-        with-postgresql-and-redis = {
+-          path = ./with-postgresql-and-redis.nix;
+-          flavor = "containers";
+-        };
+-        with-objectstore = {
+-          path = ./with-objectstore.nix;
+-          flavor = "containers";
+-        };
+-        with-mail = {
+-          path = ./with-mail.nix;
+-          flavor = "containers";
+-        };
+-      };
++        {
++          basic = {
++            path = ./basic.nix;
++          };
++          home-bindmout = {
++            path = ./home-bindmount.nix;
++          };
++          home-mount = {
++            path = ./home-mount.nix;
++          };
++          with-declarative-redis-and-secrets = {
++            path = ./with-declarative-redis-and-secrets.nix;
++            flavor = "containers";
++          };
++          with-mysql-and-memcached = {
++            path = ./with-mysql-and-memcached.nix;
++            flavor = "containers";
++          };
++          with-postgresql-and-redis = {
++            path = ./with-postgresql-and-redis.nix;
++            flavor = "containers";
++          };
++          with-objectstore = {
++            path = ./with-objectstore.nix;
++            flavor = "containers";
++          };
++          with-mail = {
++            path = ./with-mail.nix;
++            flavor = "containers";
++          };
++        }
++    );
+ in
+-lib.mapAttrs genTests packages
++lib.recurseIntoAttrs (lib.mapAttrs genTests packages)
