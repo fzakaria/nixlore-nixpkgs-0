@@ -1,54 +1,102 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python314Packages.napari-nifti: 0.0.19 -> 1.0.0
-Date: Sun, 22 Nov 2026 22:55:40 +0000
-Message-ID: <591895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python314Packages.mlarray: init at 1.0.0
+Date: Sun, 22 Nov 2026 22:55:41 +0000
+Message-ID: <591895.patch.082b52db7350@nixpkgs.nixlore.dev>
+In-Reply-To: <591895@nixpkgs.nixlore.dev>
+References: <591895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591895/commits/082b52db7350ca7d944aaeb8f2e7e480b222b0f1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python314Packages.napari-mlarray: init at 1.1.0
-python314Packages.napari-bboxes: init at 0.1.1
-python314Packages.medvol: 0.0.20 -> 1.0.1
-python314Packages.mlarray: init at 1.0.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591895
-base-commit: 87e3361a9ddc436fe8b35601eca653062dd0d525
+ .../python-modules/mlarray/default.nix        | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mlarray/default.nix
+
+diff --git a/pkgs/development/python-modules/mlarray/default.nix b/pkgs/development/python-modules/mlarray/default.nix
+new file mode 100644
+index 000000000000..d45f33a1f307
+--- /dev/null
++++ b/pkgs/development/python-modules/mlarray/default.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  blosc2,
++  msgpack,
++  numpy,
++  xxhash,
++  medvol,
++  jsonschema,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "mlarray";
++  version = "1.0.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "MIC-DKFZ";
++    repo = "mlarray";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+FEYWBQGs73cFX7SaXdPa7Q1wKNZXauBGkSWpdmLUzc=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    blosc2
++    msgpack
++    numpy
++    xxhash
++  ];
++
++  optional-dependencies = {
++    all = [
++      medvol
++    ];
++  };
++
++  pythonImportsCheck = [
++    "mlarray"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    jsonschema
++  ];
++
++  meta = {
++    description = "Array format specialized for Machine Learning with Blosc2 backend and standardized metadata";
++    homepage = "https://github.com/MIC-DKFZ/mlarray";
++    changelog = "https://github.com/MIC-DKFZ/mlarray/tags/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6c7a7b0cc87..3637e4fb7e3d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11244,6 +11244,8 @@ self: super: with self; {
+ 
+   ml-dtypes = callPackage ../development/python-modules/ml-dtypes { };
+ 
++  mlarray = callPackage ../development/python-modules/mlarray { };
++
+   mlcroissant = callPackage ../development/python-modules/mlcroissant { };
+ 
+   mlflow = callPackage ../development/python-modules/mlflow { };
