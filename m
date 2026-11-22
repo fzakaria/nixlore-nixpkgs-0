@@ -1,42 +1,24 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] shogihome: fix darwin sandboxed build
-Date: Sun, 22 Nov 2026 13:22:58 +0000
-Message-ID: <591725.r6012470345@nixpkgs.nixlore.dev>
-In-Reply-To: <591725@nixpkgs.nixlore.dev>
-References: <591725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.woob: replace python-jose with pyjwt
+Date: Sun, 22 Nov 2026 13:23:11 +0000
+Message-ID: <591730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591725#pullrequestreview-6012470345
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #590691.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 591725`
-Commit: `7be1c8e27378f42c97878dddd812efff8be07462`
-
----
-### `aarch64-darwin` (sandbox=true)
-
-  ✅ 1 package built:
-
-- shogihome
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin` (sandbox=false)
-
-  ✅ 1 package built:
-
-- shogihome
-
----
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/45026074423) (nixpkgs-review 4.0.0)
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/591730
+base-commit: 8eded72de98c58b7a1b74c7ae43f0ad506d36de5
