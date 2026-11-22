@@ -1,27 +1,46 @@
 From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.matrix: skip ps-based pty tests on darwin
-Date: Sun, 22 Nov 2026 10:38:22 +0000
-Message-ID: <591285.c7077922119@nixpkgs.nixlore.dev>
-In-Reply-To: <591285@nixpkgs.nixlore.dev>
-References: <591285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flang: use default llvmPackages, mark LLVM 20 flang broken
+Date: Sun, 22 Nov 2026 11:02:58 +0000
+Message-ID: <591331.c7078185112@nixpkgs.nixlore.dev>
+In-Reply-To: <591331@nixpkgs.nixlore.dev>
+References: <591331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591285#issuecomment-7077922119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591331#issuecomment-7078185112
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this PR together with the update to matrix 0.3.0 from #590396 on aarch64-darwin.
+The Linux review (x86_64-linux) confirms the expected behavior:
 
-The change still works with version 0.3.0: the `sed` still finds the tests in question in the new version, and with both PRs all seven affected packages build successfully.
+* `flang` 21.1.8 from the default LLVM packages is available; it was fetched from the binary cache, so nothing had to be rebuilt.
+* `flang_20` is skipped as broken, as intended, instead of aborting with an error because of the missing `flang-rt` directory.
+* No other packages failed, and no additional rebuilds were required.
 
-Without this PR, matrix 0.3.0 still fails on Darwin with exactly the same two tests:
+The review took about 6 minutes, since the LLVM 21 derivations were already in the binary cache. This also confirms the statement in the PR that no additional rebuilds are triggered.
 
-* `SIGTSTP stops the job`
-* `continued in the background, it stops again`
+The results match the Darwin results given in the PR description.
 
-This confirms that this PR remains necessary for the update to 0.3.0 as well and continues to work as intended.
+Regarding #588122: both PRs touch `flang-rt/default.nix`, but in different places. The changes there to the driver patches and the `flang-rt` copy calls address a separate issue, and the two PRs merge without conflicts.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591331`
+Commit: `a23bf636db334c1c8d710ed10b094370cca57ff9`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- flang_20
+
+  :white_check_mark: 1 package built:
+
+- flang
 
 ---
 
