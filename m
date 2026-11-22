@@ -1,30 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shadow: add meta.changelog
-Date: Sun, 22 Nov 2026 21:28:01 +0000
-Message-ID: <591862.patch.07023d50fc4b@nixpkgs.nixlore.dev>
-In-Reply-To: <591862@nixpkgs.nixlore.dev>
-References: <591862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lubelogger: 1.7.1 -> 1.7.2
+Date: Sun, 22 Nov 2026 21:28:17 +0000
+Message-ID: <591863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591862/commits/07023d50fc4b8590d87ccf0942713ec0eb835a1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shadow/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #562542.
 
-diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-index 7da78f0868ce..2eb082b7978e 100644
---- a/pkgs/by-name/sh/shadow/package.nix
-+++ b/pkgs/by-name/sh/shadow/package.nix
-@@ -133,6 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     homepage = "https://github.com/shadow-maint/shadow";
-+    changelog = "https://github.com/shadow-maint/shadow/releases/tag/${finalAttrs.src.tag}";
-     description = "Suite containing authentication-related tools such as passwd and su";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ mdaniels5757 ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591863
+base-commit: 6478d2c8c02e607ff8195550f7770f92d20ad2a2
