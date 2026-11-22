@@ -1,19 +1,27 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omniroute: 3.8.53 -> 3.8.54
-Date: Sun, 22 Nov 2026 21:12:49 +0000
-Message-ID: <590496.r6014558756@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 23:28:41 +0000
+Message-ID: <590496.c7087602495@nixpkgs.nixlore.dev>
 In-Reply-To: <590496@nixpkgs.nixlore.dev>
 References: <590496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590496#pullrequestreview-6014558756
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590496#issuecomment-7087602495
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-have been running this for 2 days, no issues despite an initial network block on my end which resulted in crashing of the download. After setting dns from quad9 to cloudflare and enabling a vpn the download worked for the npm packages, but i got stick there for a moment
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: v3rm1n0 <v3rm1n0@users.noreply.github.com>
+Command: `nixpkgs-review pr 590496`
+Commit: `dc5367ff47b4230a16d1ac45c04532ca2cda9daa`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- omniroute
