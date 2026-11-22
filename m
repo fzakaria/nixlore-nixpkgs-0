@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.amneziawg: set WIREGUARD_VERSION
-Date: Sun, 22 Nov 2026 07:28:20 +0000
-Message-ID: <591618.merged.1795332500@nixpkgs.nixlore.dev>
-In-Reply-To: <591618@nixpkgs.nixlore.dev>
-References: <591618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] libfontenc: 1.1.9 -> 1.1.10, libxfont_2: 2.0.9 -> 2.0.10
+Date: Sun, 22 Nov 2026 07:31:45 +0000
+Message-ID: <591621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591618
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7f76a73d406473864cdacdae545e97ca78478731.
+Bot-based backport to `staging-26.05`, triggered by a label in #590490.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591621
+base-commit: 9901570b5eb7743f92176c59496a143d07354c22
