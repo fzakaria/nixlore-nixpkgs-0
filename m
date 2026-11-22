@@ -1,51 +1,54 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.swh-scheduler: disable flaky tests on `aarch64-linux`
-Date: Sun, 22 Nov 2026 20:13:57 +0000
-Message-ID: <591830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.swh-scheduler: disable flaky tests on `aarch64-linux`
+Date: Sun, 22 Nov 2026 20:13:58 +0000
+Message-ID: <591830.patch.7d6367d1c092@nixpkgs.nixlore.dev>
+In-Reply-To: <591830@nixpkgs.nixlore.dev>
+References: <591830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591830/commits/7d6367d1c09222da7495808680ca814b6dedac0d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591830
-base-commit: 90cb4d2bf75e518fc2eeb72d7bfc3b63623ce962
+ .../python-modules/swh-scheduler/default.nix  | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/development/python-modules/swh-scheduler/default.nix b/pkgs/development/python-modules/swh-scheduler/default.nix
+index be420793196f..a642331aa18a 100644
+--- a/pkgs/development/python-modules/swh-scheduler/default.nix
++++ b/pkgs/development/python-modules/swh-scheduler/default.nix
+@@ -94,6 +94,31 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     "test_setup_log_handler_with_env_configuration"
+     "test_task_exception"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: locale._simplify_split_align('j ' + 'ﷺ ' * 24000, settings) took 1.28 s
++    "test_align_words_added_by_normalization"
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: search_dates('j ' + 'ﷺ ' * 24000, languages=['en']) took 5.02 s
++    "test_search_dates_words_added_by_normalization"
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: locale._break_standalone_marks('j' + '´' * 200000) took 2.52 s
++    "test_break_standalone_marks"
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: locale._simplify_split_align('j' + '´' * 100000, settings) took 1.71 s
++    "test_align_words_added_by_breaking_marks"
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: search_dates('j' + '´' * 48000, languages=['en']) took 3.54 s
++    "test_search_dates_words_added_by_breaking_marks"
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: locale.translate(sanitize_date('1' + ' !' * 48000 + 'of!' * (48000 // 3)), settings=settings) took 2.57 s
++    "test_translate_run_of_separators_then_skip_words_is_linear"
++    # > assert elapsed < limit, f"{statement} took {elapsed:.2f} s"
++    # AssertionError: dateparser.parse('1' + ' !' * 24000 + 'of!' * (24000 // 3)) took 2.52 s
++    # assert (114.5654826 - 114.19874908) < 0.3
++    #  +  where 114.5654826 = process_time()
++    "test_long_run_of_spaces_after_a_date"
+   ];
+ 
+   meta = {
