@@ -1,43 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prek: 0.5.10 -> 0.5.11
-Date: Sun, 22 Nov 2026 09:43:09 +0000
-Message-ID: <591670.patch.611b225be811@nixpkgs.nixlore.dev>
-In-Reply-To: <591670@nixpkgs.nixlore.dev>
-References: <591670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dep-scan: 6.3.1 -> 6.3.2
+Date: Sun, 22 Nov 2026 09:43:23 +0000
+Message-ID: <591671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591670/commits/611b225be811b19aa50cba2dd0d36878e053c5b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prek/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/owasp-dep-scan/dep-scan/releases/tag/v6.3.2
+Diff: https://github.com/owasp-dep-scan/dep-scan/compare/v6.3.1...v6.3.2
 
-diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
-index ecd2640c6b4f..c2bd8ff99f5d 100644
---- a/pkgs/by-name/pr/prek/package.nix
-+++ b/pkgs/by-name/pr/prek/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prek";
--  version = "0.5.10";
-+  version = "0.5.11";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "j178";
-     repo = "prek";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qSW7qRytEOVD7ldCVuOr6Qhiskc4HE/IyWuOmAkrgzU=";
-+    hash = "sha256-Y26lBMUNaBKRdjHjfuYDBkVSRA5N/cCmIbCJKdynp0E=";
-   };
- 
--  cargoHash = "sha256-49S+KrlDQS+97kjcU+VpMP4qr+eaOap1dNwTbIa/8Qw=";
-+  cargoHash = "sha256-qpZQ9aSB2WB6XyHw/57w4BYKNwZ8l2InLyw6bwji3YI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Nixos test can't be run now if you don't have systemd nspawn features configured like `uid-range` etc.
+Related https://github.com/NixOS/nixpkgs/issues/555640.
+I opened https://github.com/NixOS/nixpkgs/pull/591673 to migrate it to a runCommand test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591671
+base-commit: 5d2e14a6807b22f80c6b2770442a12d662cc36af
