@@ -1,26 +1,15 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-stack: remove unexpected test binary
-Date: Sun, 22 Nov 2026 21:21:36 +0000
-Message-ID: <591833.rc4660079639@nixpkgs.nixlore.dev>
-In-Reply-To: <591833.patch.6fa0e03e7123@nixpkgs.nixlore.dev>
-References: <591833@nixpkgs.nixlore.dev> <591833.patch.6fa0e03e7123@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 21:23:23 +0000
+Message-ID: <591833.merged.1795382603@nixpkgs.nixlore.dev>
+In-Reply-To: <591833@nixpkgs.nixlore.dev>
+References: <591833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591833#discussion_r4660079639
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591833
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
-> @@ -42,6 +42,14 @@ buildGoModule (finalAttrs: {
->    nativeInstallCheckInputs = [ versionCheckHook ];
->    doInstallCheck = true;
->  
-> +  # By default, a "test" binary is installed in the bin directory.  That
-> +  # doesn't seem to be useful for end users, and can conflict with the "test"
-> +  # binary that some applications expect to find on the PATH as provided by
-> +  # coreutils or similar.
-> +  fixupPhase = ''
-
-If the binary is produced by the `check` phase (I did not verify, just an intuition), it should be removed in `postCheck`. Otherwise skipping checks during a build will lead to a failure due to the missing file.
+Merged into master as 1e4fd24cea26e2067464c9dffcf9b64810e2d2d3.
