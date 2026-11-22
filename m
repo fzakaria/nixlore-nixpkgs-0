@@ -1,17 +1,15 @@
-From: "pharra" <pharra@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: patchelf OpenSSL 3 libraries in vscode for Copilot SDK runtime
-Date: Sun, 22 Nov 2026 10:39:17 +0000
-Message-ID: <591155.c7077931584@nixpkgs.nixlore.dev>
-In-Reply-To: <591155@nixpkgs.nixlore.dev>
-References: <591155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 1.0.0 -> 1.1.0
+Date: Sun, 22 Nov 2026 13:05:44 +0000
+Message-ID: <591237.c7079564558@nixpkgs.nixlore.dev>
+In-Reply-To: <591237@nixpkgs.nixlore.dev>
+References: <591237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591155#issuecomment-7077931584
-X-GitHub-Login: pharra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591237#issuecomment-7079564558
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you check the aarch64 linux archive as well and see if you can find a similar path to patch?
-
-Yes, it has. Updated, but I didnt have a device for testing
+thanks
