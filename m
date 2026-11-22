@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu-utils: 29.0.1 -> 30.0.2
-Date: Sun, 22 Nov 2026 18:14:42 +0000
-Message-ID: <591496.merged.1795371282@nixpkgs.nixlore.dev>
-In-Reply-To: <591496@nixpkgs.nixlore.dev>
-References: <591496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fvwm3: 1.1.0 -> 1.1.5
+Date: Sun, 22 Nov 2026 18:26:37 +0000
+Message-ID: <591476.c7083606097@nixpkgs.nixlore.dev>
+In-Reply-To: <591476@nixpkgs.nixlore.dev>
+References: <591476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591496
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591476#issuecomment-7083606097
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a45abde0df30c7a6a4ead201bf37478f1290710f.
+> The builds look good and the changes look good. How have you tested it?
+
+Currently I use fvwm3 as default WM on one of my machines, so I just overlaid it on my system with this package. My config works as expected, though it is very similar to default one, just with a couple of bindings added.
