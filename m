@@ -1,58 +1,29 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry-fetcher: 1.3.1 -> 1.3.2
-Date: Sun, 22 Nov 2026 12:50:03 +0000
-Message-ID: <591720.patch.d303c1116306@nixpkgs.nixlore.dev>
-In-Reply-To: <591720@nixpkgs.nixlore.dev>
-References: <591720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.socid-extractor: 0.1.1 -> 0.1.2
+Date: Sun, 22 Nov 2026 12:50:55 +0000
+Message-ID: <591705.c7079393700@nixpkgs.nixlore.dev>
+In-Reply-To: <591705@nixpkgs.nixlore.dev>
+References: <591705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591720/commits/d303c11163065e89bc232dab450cb3e3c6949055
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591705#issuecomment-7079393700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes since 1.3.1:
+## `nixpkgs-review` result
 
- - Use correct package name in `yarn-berry-fetcher missing-hashes`
-   https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/merge_requests/29
- - Use the default rustls for reqwest to fix MacOS sandbox builds
-   https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/merge_requests/30
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591705`
+Commit: `5031de443cf014450bf7f5a5590bce73dccbdf30`
+
 ---
- .../ya/yarn-berry/fetcher/yarn-berry-fetcher.nix     | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-index 78228a64166e..e5d700bb7de4 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yarn-berry-${toString berryVersion}-fetcher";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   __structuredAttrs = true;
- 
-@@ -22,19 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "yuka";
-     repo = "yarn-berry-fetcher";
-     tag = finalAttrs.version;
--    hash = "sha256-4dT01SgTPwo9Vw7WIKtdRVP5+dd45YsTPOuf3V6SJg8=";
-+    hash = "sha256-oOlwhDLrjBMKuDnM4CVqXUi5kEDLs/fz5ktjsDVzPUQ=";
-   };
- 
-   cargoHash = "sha256-l8zTzr2y8i2ENb8iadIBz59YLmNwfDZcrbUqIUibFqg=";
- 
--  # See https://github.com/NixOS/nixpkgs/issues/415328
--  # Remove reqwest's "native-tls" feature and use the default "rustls" backend.
--  # On macOS with sandbox = true, fails with errSSLBadCert (-9808 / "bad certificate format")
--  postPatch = ''
--    substituteInPlace Cargo.toml \
--      --replace-fail ', features = ["native-tls"]' ""
--  '';
--
-   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
- 
+  ✅ 3 packages built:
+
+- python314Packages.socid-extractor
+- python313Packages.socid-extractor
+- maigret
