@@ -1,49 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] music-assistant: 2.10.12 -> 2.10.13
-Date: Sun, 22 Nov 2026 05:44:43 +0000
-Message-ID: <591600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] airplay-cli: 0.5.12 -> 0.5.15
+Date: Sun, 22 Nov 2026 05:44:44 +0000
+Message-ID: <591600.patch.fe899509e573@nixpkgs.nixlore.dev>
+In-Reply-To: <591600@nixpkgs.nixlore.dev>
+References: <591600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591600/commits/fe899509e573444dd43a3152d01df6314c5e76c5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Diff: https://github.com/music-assistant/airplay-cli/compare/v0.5.12...v0.5.15
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591600
-base-commit: 2a0800c3b690098292768c08cbb8c20509367e14
+ pkgs/by-name/ai/airplay-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ai/airplay-cli/package.nix b/pkgs/by-name/ai/airplay-cli/package.nix
+index 8a942044febd..3a2602f53188 100644
+--- a/pkgs/by-name/ai/airplay-cli/package.nix
++++ b/pkgs/by-name/ai/airplay-cli/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "airplay-cli";
+   # nixpkgs-update: no auto update
+   # updated together with music-assistant
+-  version = "0.5.12";
++  version = "0.5.15";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/music-assistant/server/blob/stable/Dockerfile#L7
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-hOc2TvdoZGcN6YMetk1cb3yMo/efO2LeVE0KJhixAbA=";
++    hash = "sha256-ASZeFhMOEvga5vJ9Cu0QXFYkogv+sBaUZLyAl4ha/2s=";
+   };
+ 
+   postPatch = ''
