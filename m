@@ -1,51 +1,39 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "sg-qwt" <115715554+sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_tree-sitter.grammars.tree-sitter-nix-numtide:_init_?= =?utf-8?q?at_0.5.0-unstable-=E2=80=A6?=
-Date: Sun, 22 Nov 2026 17:11:07 +0000
-Message-ID: <591784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter.grammars.tree-sitter-nix-numtide: init at 0.5.0-unstable-2026-10-08
+Date: Sun, 22 Nov 2026 17:11:08 +0000
+Message-ID: <591784.patch.69d366d2550f@nixpkgs.nixlore.dev>
+In-Reply-To: <591784@nixpkgs.nixlore.dev>
+References: <591784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591784/commits/69d366d2550f6f7891d0956a4f16f9fa59e6f4dd
 X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package `numtide/tree-sitter-nix` as an alternative (actively maintained) to the existing `tree-sitter-nix` grammar.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591784
-base-commit: 0ca0283bccbaf0b8a60bffc1a5f01d6192731033
+ .../tr/tree-sitter/grammars/grammar-sources.nix        | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 526026eaf0c9..c84cd2614744 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -2013,6 +2013,16 @@
+     };
+   };
+ 
++  nix-numtide = {
++    version = "0.5.0-unstable-2026-10-08";
++    url = "github:numtide/tree-sitter-nix";
++    rev = "381ec8d119d9d24fd345174e2dc7b2e90f5d2b05";
++    hash = "sha256-EwFDD2WRGoyDyMW3lUBAsnt1aWjcQaDqfQ8rdceb7h8=";
++    meta = {
++      license = lib.licenses.mit;
++    };
++  };
++
+   norg = {
+     version = "0.2.6";
+     url = "github:nvim-neorg/tree-sitter-norg";
