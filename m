@@ -1,27 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.licenses: allow marking licenses as patent-encumbered
-Date: Sat, 21 Nov 2026 23:24:21 +0000
-Message-ID: <590298.rc4655519788@nixpkgs.nixlore.dev>
-In-Reply-To: <590298.patch.9eaa87e017d1@nixpkgs.nixlore.dev>
-References: <590298@nixpkgs.nixlore.dev> <590298.patch.9eaa87e017d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.drag: 0-unstable-2026-09-08 -> 0-unstable-2026-11-17
+Date: Sun, 22 Nov 2026 00:26:00 +0000
+Message-ID: <590312.c7071545048@nixpkgs.nixlore.dev>
+In-Reply-To: <590312@nixpkgs.nixlore.dev>
+References: <590312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590298#discussion_r4655519788
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590312#issuecomment-7071545048
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -235,6 +261,21 @@ let
-> [...]
-> +  # }
-> +  allowPatentEncumberedPredicate = config.allowPatentEncumberedPredicate or (x: false);
-> +
-> +  # Check whether patent-encumbered packages are allowed and if not, whether the
-> +  # package is patent encumbered and is not explicitly allowed by the
-> +  # `allowPatentEncumberedPredicate` function.
-> +  hasDeniedPatentEncumbrance =
-> +    attrs: isPatentEncumbered attrs && !allowPatentEncumberedPredicate attrs;
+Thanks for catching and testing this @2gibbert! Confirmed the regression on Yazi 26.9.1 (`94de0735` passes `File: 0x...` userdata strings to `ripdrag` for selected files).
 
-For performance reasons, this should check `config.allowPatentEncumberedPredicate` only once, and return a function based on it.
+Closing this PR in favor of keeping `0-unstable-2026-09-08` (`5f6b2842`) until upstream resolves https://github.com/Joao-Queiroga/drag.yazi/issues/8 — opened https://github.com/Joao-Queiroga/drag.yazi/pull/9 to support both `File` (`>= 26.8.15`) and `Url` (`< 26.8.15`) entries from `tab.selected`.
