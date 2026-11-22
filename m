@@ -1,55 +1,42 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gbforth: fix update script
-Date: Sun, 22 Nov 2026 16:04:20 +0000
-Message-ID: <591775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gbforth: fix update script
+Date: Sun, 22 Nov 2026 16:04:21 +0000
+Message-ID: <591775.patch.9a275ee62b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <591775@nixpkgs.nixlore.dev>
+References: <591775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591775/commits/9a275ee62b5c09f4e1d5e6650c26b01d3230c1f6
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/gbforth/2026-11-10.log
-
-Fixes the update script and fixes version date to UTC time, fixed by the script.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591775
-base-commit: 115e6883e728972d58041c1fb2dd9142ae283b43
+ pkgs/by-name/gb/gbforth/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gb/gbforth/package.nix b/pkgs/by-name/gb/gbforth/package.nix
+index 9da7e3bf1969..249c4e5852f9 100644
+--- a/pkgs/by-name/gb/gbforth/package.nix
++++ b/pkgs/by-name/gb/gbforth/package.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "gbforth";
+-  version = "0-unstable-2025-10-08";
++  version = "0-unstable-2025-10-09";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -50,7 +50,8 @@ stdenv.mkDerivation {
+     runHook postInstallCheck
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  # Upstream tags are not versions
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+ 
+   meta = {
+     homepage = "https://gbforth.org/";
