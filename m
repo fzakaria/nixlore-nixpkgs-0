@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.keycloak_keycloak: 5.10.0 -> 5.11.0
-Date: Sun, 22 Nov 2026 21:56:05 +0000
-Message-ID: <591664.merged.1795384565@nixpkgs.nixlore.dev>
-In-Reply-To: <591664@nixpkgs.nixlore.dev>
-References: <591664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pylsqpack: 0.3.24 -> 1.1.1; python3Packages.aioquic: 1.3.0 -> 1.9.0
+Date: Sun, 22 Nov 2026 22:16:11 +0000
+Message-ID: <591631.c7086685583@nixpkgs.nixlore.dev>
+In-Reply-To: <591631@nixpkgs.nixlore.dev>
+References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591664
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631#issuecomment-7086685583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2df401ee26a1ee268e0e68dea6f157f0cf7ae22.
+We probably want to wait for the next mitmproxy release as the patch will probably not apply cleanly, as it is a bigger rework.
