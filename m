@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] s2n-tls: 1.7.12 -> 1.7.14
-Date: Sun, 22 Nov 2026 14:54:59 +0000
-Message-ID: <591755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s2n-tls: 1.7.12 -> 1.7.14
+Date: Sun, 22 Nov 2026 14:55:00 +0000
+Message-ID: <591755.patch.4dff18afe78c@nixpkgs.nixlore.dev>
+In-Reply-To: <591755@nixpkgs.nixlore.dev>
+References: <591755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591755/commits/4dff18afe78ca686f1a7911f587d3b787257a8e7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #590217.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1ebb9d64f19c8ff169f2c29ff4bd34a1d89ddd7d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591755
-base-commit: fe08e4f8a90a7db0eeaa0916247187cf09ea4c71
+ pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
+index 201c70440d84..4a36940a7f59 100644
+--- a/pkgs/by-name/s2/s2n-tls/package.nix
++++ b/pkgs/by-name/s2/s2n-tls/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "s2n-tls";
+-  version = "1.7.12";
++  version = "1.7.14";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "s2n-tls";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2DbRhS4TQCK8ttFLVlIL9QYa1LHMJSoZWF9q7qVqGaY=";
++    hash = "sha256-GkRkhfOZsUn35A7S0EExxNcsVN5nudhdgKuEhfJto+w=";
+   };
+ 
+   outputs = [
