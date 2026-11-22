@@ -1,53 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] alt-tab-macos: bump, adopt
-Date: Sun, 22 Nov 2026 01:25:55 +0000
-Message-ID: <591551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] alt-tab-macos: set meta.mainDarwinApp
+Date: Sun, 22 Nov 2026 01:25:56 +0000
+Message-ID: <591551.patch.517d711fb642@nixpkgs.nixlore.dev>
+In-Reply-To: <591551@nixpkgs.nixlore.dev>
+References: <591551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591551/commits/517d711fb64234d619b8241998d8d54d1fb2306b
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **alt-tab-macos: 11.7.1 -> 11.10.2**
-- **alt-tab-macos: set meta.mainDarwinApp**
-- **alt-tab-macos: adopt by eclairevoyant**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591551
-base-commit: e81f6941ae9cb71676892d3794f5f87f9d6c78a0
+ pkgs/by-name/al/alt-tab-macos/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
+index 080e1b12f4b7..140d60fd1387 100644
+--- a/pkgs/by-name/al/alt-tab-macos/package.nix
++++ b/pkgs/by-name/al/alt-tab-macos/package.nix
+@@ -380,6 +380,7 @@ stdenv.mkDerivation (finalAttrs: {
+       gpl3Plus
+       cc-by-40 # ShortcutRecorder
+     ];
++    mainDarwinApp = "AltTab.app";
+     mainProgram = "alt-tab";
+     maintainers = with lib.maintainers; [
+       _4evy
