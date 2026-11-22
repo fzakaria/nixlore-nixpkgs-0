@@ -1,44 +1,59 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.swh-scheduler: disable flaky tests on `aarch64-linux`
-Date: Sun, 22 Nov 2026 20:35:54 +0000
-Message-ID: <591830.c7085399278@nixpkgs.nixlore.dev>
-In-Reply-To: <591830@nixpkgs.nixlore.dev>
-References: <591830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez-headers: 5.87 -> 5.88
+Date: Sun, 22 Nov 2026 20:37:33 +0000
+Message-ID: <591835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591830#issuecomment-7085399278
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591835
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Updates bluez-headers (and therefore bluez) to v5.88.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Created with the help of an LLM.
+```
+Changelog: https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5.88
 
-Command: `nixpkgs-review pr 591830`
-Commit: [`28f542bf2b45d4ff9f2aff14aa031cdc1c7f9375`](https://github.com/NixOS/nixpkgs/commit/28f542bf2b45d4ff9f2aff14aa031cdc1c7f9375) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28f542bf2b45d4ff9f2aff14aa031cdc1c7f9375..pull/591830/head))
-Merge: [`b55923eca9871c2fcb4394b3974663a8ad608f79`](https://github.com/NixOS/nixpkgs/commit/b55923eca9871c2fcb4394b3974663a8ad608f79)
+- Drop the UUID discovery segfault patch, it is included in this release
+- Refresh lreadline.patch
+- Stop installing gatttool, which was removed upstream in https://git.kernel.org/pub/scm/bluetooth/bluez.git/commit/?id=a7da60ed45e9
+```
+## Things done
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/45065364309/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.swh-scheduler
-- python313Packages.swh-scheduler
-- swh
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/591835
+base-commit: 6dbaae0aa79b997f0f9ca71dd130a6d4c6356db8
