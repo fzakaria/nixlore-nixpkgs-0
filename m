@@ -1,59 +1,27 @@
-From: "samir" <samirbgno@gmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.woob: replace python-jose with pyjwt
-Date: Sun, 22 Nov 2026 13:23:12 +0000
-Message-ID: <591730.patch.1e4e39daa123@nixpkgs.nixlore.dev>
-In-Reply-To: <591730@nixpkgs.nixlore.dev>
-References: <591730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-scene-as-transition: 1.1.1 -> 1.3.1; modernise
+Date: Sun, 22 Nov 2026 13:24:38 +0000
+Message-ID: <591724.rc4658282470@nixpkgs.nixlore.dev>
+In-Reply-To: <591724.rc4658224864@nixpkgs.nixlore.dev>
+References: <591724@nixpkgs.nixlore.dev> <591724.rc4658224864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591730/commits/1e4e39daa123ac28ce011a00c0f3be38bf351dab
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#discussion_r4658282470
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef41df4c37993f0b9e19999d2b7567713c8b5082)
----
- pkgs/development/python-modules/woob/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
+> @@ -4,17 +4,18 @@
+> [...]
+>    src = fetchFromGitHub {
+> -    owner = "andilippi";
+> -    repo = "obs-scene-as-transition";
+> -    rev = "v${version}";
+> -    hash = "sha256-qeiJR68MqvhpzvY7yNnR6w77SvavlZTdbnGBWrd7iZM=";
+> +    owner = "StreamUPTips";
+> +    repo = "obs-streamup-scene-as-transition";
+> +    rev = "${version}";
 
-diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
-index 4a0f8577b589..ecae45c07018 100644
---- a/pkgs/development/python-modules/woob/default.nix
-+++ b/pkgs/development/python-modules/woob/default.nix
-@@ -11,7 +11,7 @@
-   pycountry,
-   pytestCheckHook,
-   python-dateutil,
--  python-jose,
-+  pyjwt,
-   pyyaml,
-   requests,
-   rich,
-@@ -37,6 +37,17 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  # python-jose is marked insecure and only used to read unverified claims
-+  # https://gitlab.com/woob/woob/-/work_items/869
-+  postPatch = ''
-+    substituteInPlace modules/caissedepargne/browser.py modules/bouygues/browser.py \
-+      --replace-fail "from jose import jwt" "import jwt"
-+    substituteInPlace modules/caissedepargne/browser.py \
-+      --replace-fail "jwt.get_unverified_claims(self.id_token)" "jwt.decode(self.id_token, options={'verify_signature': False})"
-+    substituteInPlace modules/bouygues/browser.py \
-+      --replace-fail "jwt.get_unverified_claims(fragments['id_token'])" "jwt.decode(fragments['id_token'], options={'verify_signature': False})"
-+  '';
-+
-   pythonRelaxDeps = [
-     "packaging"
-     "rich"
-@@ -46,7 +57,7 @@ buildPythonPackage rec {
-   dependencies = [
-     babel
-     python-dateutil
--    python-jose
-+    pyjwt
-     html2text
-     lxml
-     packaging
+all fixed
