@@ -1,54 +1,46 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.8.8 -> 1.9.2
-Date: Sun, 22 Nov 2026 10:33:54 +0000
-Message-ID: <591683.patch.e5541ceb072a@nixpkgs.nixlore.dev>
-In-Reply-To: <591683@nixpkgs.nixlore.dev>
-References: <591683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: 2.7.0 -> 2.8.0
+Date: Sun, 22 Nov 2026 10:34:44 +0000
+Message-ID: <591682.c7077883108@nixpkgs.nixlore.dev>
+In-Reply-To: <591682@nixpkgs.nixlore.dev>
+References: <591682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591683/commits/e5541ceb072a597a2667d6d837bc9da84e43ac43
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591682#issuecomment-7077883108
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mprisence/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 3a68bf13c680..76d354bee6d7 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  cacert,
-   pkg-config,
-   dbus,
-   openssl,
-@@ -10,16 +11,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.8.8";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+TZnhA9z6duk7d9U2OBPlXJyrTFoVyKRIS35l6E62/c=";
-+    hash = "sha256-NcHUEwAPfB1olyJ0D3fjpJcmgmMyew0hKAYPJpNFV+4=";
-   };
- 
--  cargoHash = "sha256-B3Z/GkHOy4R9hhRZtVIItHs6J6wQSNVv0KNGF2/NSlo=";
-+  cargoHash = "sha256-9lVHV2R+Di4R2FAEhZ9IG0gsgBThLf9+oJEJLUJ/9ZM=";
-+
-+  # Required for some of the tests
-+  __darwinAllowLocalNetworking = true;
-+  nativeCheckInputs = [ cacert ];
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 591682`
+Commit: [`81eaefedde3ebb56d851ae3268e5e7656495a150`](https://github.com/NixOS/nixpkgs/commit/81eaefedde3ebb56d851ae3268e5e7656495a150) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81eaefedde3ebb56d851ae3268e5e7656495a150..pull/591682/head))
+Merge: [`ca2f65cafe9cdfb38ef02bd0c3f3524762caafd2`](https://github.com/NixOS/nixpkgs/commit/ca2f65cafe9cdfb38ef02bd0c3f3524762caafd2)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45012058896/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- fceux-qt6
+- fceux (fceux-qt5)
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- fceux-qt6
+- fceux (fceux-qt5)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
