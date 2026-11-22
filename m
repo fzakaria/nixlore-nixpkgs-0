@@ -1,27 +1,19 @@
-From: "emilycares" <emilycares@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lely-core: Fix build, ignore warning
-Date: Sun, 22 Nov 2026 09:13:20 +0000
-Message-ID: <591650.c7077010137@nixpkgs.nixlore.dev>
-In-Reply-To: <591650@nixpkgs.nixlore.dev>
-References: <591650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treemd: 0.10.0 -> 0.11.0
+Date: Sun, 22 Nov 2026 09:13:26 +0000
+Message-ID: <591641.r6011448904@nixpkgs.nixlore.dev>
+In-Reply-To: <591641@nixpkgs.nixlore.dev>
+References: <591641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591650#issuecomment-7077010137
-X-GitHub-Login: emilycares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591641#pullrequestreview-6011448904
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Runs fine on x86_64-linux
 
-Command: `nixpkgs-review pr 591650`
-Commit: `c63e6f818b62aaff322efe72e0fb208feb491998`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lely-core
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
