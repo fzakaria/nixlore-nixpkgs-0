@@ -1,28 +1,48 @@
-From: "Yukkku" <Yukkku@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbowarp-desktop: init at 1.17.1
-Date: Sun, 22 Nov 2026 08:06:12 +0000
-Message-ID: <591616.c7076310107@nixpkgs.nixlore.dev>
-In-Reply-To: <591616@nixpkgs.nixlore.dev>
-References: <591616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oc: 0.5.8 -> 0.5.10
+Date: Sun, 22 Nov 2026 08:08:45 +0000
+Message-ID: <591563.c7076336507@nixpkgs.nixlore.dev>
+In-Reply-To: <591563@nixpkgs.nixlore.dev>
+References: <591563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591616#issuecomment-7076310107
-X-GitHub-Login: Yukkku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591563#issuecomment-7076336507
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've addressed the review feedback from #590741:
+## :white_check_mark: `nixpkgs-review` result
 
-- Replaced the patches with `substituteInPlace`.
-- Added darwin support (`aarch64-darwin` / `x86_64-darwin`).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-nixpkgs-review passes on all platforms (see the report above).
+Command: `nixpkgs-review pr 591563`
+Commit: [`81eefc77644955c6a3094cf64bf99a24c76e649e`](https://github.com/NixOS/nixpkgs/commit/81eefc77644955c6a3094cf64bf99a24c76e649e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81eefc77644955c6a3094cf64bf99a24c76e649e..pull/591563/head))
+Merge: [`1b7c597ebf912ceacc77b540f2ef37bf44c4920b`](https://github.com/NixOS/nixpkgs/commit/1b7c597ebf912ceacc77b540f2ef37bf44c4920b)
 
-However, I don't have a Mac, so I haven't been able to check that the app actually runs on macOS. The darwin builds have only been checked on CI. If someone with a Mac could give it a quick try, I'd really appreciate it.
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/45001014538/attempts/1
 
-(translated by Claude Opus 5.5 from Japanese. Here is the prompt )
-> 以下の内容でコメントを残しておきたいので, 英語でまとめてください
->
-> - 前のPRで指摘された点は修正してあること
-> - 手元にMacが無いためMacでの動作確認はできていないこと
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oc
