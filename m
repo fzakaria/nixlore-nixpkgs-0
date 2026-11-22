@@ -1,52 +1,54 @@
-From: "frectonz" <frectonz@users.noreply.github.com>
+From: "frectonz" <fraol0912@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_when: 0.1.10 -> 0.1.11
-Date: Sun, 22 Nov 2026 18:03:16 +0000
-Message-ID: <591801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_when: 0.1.10 -> 0.1.11
+Date: Sun, 22 Nov 2026 18:03:17 +0000
+Message-ID: <591801.patch.f229a831a8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <591801@nixpkgs.nixlore.dev>
+References: <591801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591801/commits/f229a831a8bb45536d1bae0bf8e9e73d617ef2bf
 X-GitHub-Login: frectonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `pg-when` from `0.1.10` to `0.1.11` with support for postgres 19.
-https://github.com/frectonz/pg-when/compare/0.1.10...0.1.11
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591801
-base-commit: 7e7e4f7438b6a6c437425f28af7c3b5cdcb25134
+ pkgs/servers/sql/postgresql/ext/pg_when.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_when.nix b/pkgs/servers/sql/postgresql/ext/pg_when.nix
+index 2ddb805b6b66..2e26c06149f7 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_when.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_when.nix
+@@ -1,6 +1,6 @@
+ {
+   buildPgrxExtension,
+-  cargo-pgrx_0_18_0,
++  cargo-pgrx_0_19_1,
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
+@@ -10,19 +10,19 @@
+ }:
+ buildPgrxExtension (finalAttrs: {
+   inherit postgresql;
+-  cargo-pgrx = cargo-pgrx_0_18_0;
++  cargo-pgrx = cargo-pgrx_0_19_1;
+ 
+   pname = "pg_when";
+-  version = "0.1.10";
++  version = "0.1.11";
+ 
+   src = fetchFromGitHub {
+     owner = "frectonz";
+     repo = "pg-when";
+     tag = finalAttrs.version;
+-    hash = "sha256-2+YCxOB3Svl1DY4mNQg4giks8/fagHAXQ0K16PR96hM=";
++    hash = "sha256-XNQY0og2ywLmy8F/jUQglJyL/s1lvL28ij32WFLEvyc=";
+   };
+ 
+-  cargoHash = "sha256-pHY71+egTX9AU8nNeDHCymmaFsz+2JYmRGqKq4uT7w4=";
++  cargoHash = "sha256-iF8BH8oaWtDF5yC//p1eE9gvrYE0hZkGAnAiGljtnI4=";
+ 
+   # pgrx tests try to install the extension into the postgresql nix store
+   doCheck = false;
