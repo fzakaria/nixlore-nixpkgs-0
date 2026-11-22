@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-sbom: 0.3.1 -> 0.5.0
-Date: Sun, 22 Nov 2026 14:04:42 +0000
-Message-ID: <591741.patch.c3195a482fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <591741@nixpkgs.nixlore.dev>
-References: <591741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: expose 'qa' attribute in passthru
+Date: Sun, 22 Nov 2026 14:06:51 +0000
+Message-ID: <591742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591741/commits/c3195a482fd5d441d01ec821711982b8ce740b37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591742
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-sbom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The idea is to have test-cases in here which are either directly related to the nixos test driver or test other fundamental parts of the testing framework, e.g. the shared directory integration.
 
-diff --git a/pkgs/development/python-modules/python-sbom/default.nix b/pkgs/development/python-modules/python-sbom/default.nix
-index 96b1a560d3fe..7cbbd9ccd3a0 100644
---- a/pkgs/development/python-modules/python-sbom/default.nix
-+++ b/pkgs/development/python-modules/python-sbom/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-sbom";
--  version = "0.3.1";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "python-sbom";
-     tag = finalAttrs.version;
--    hash = "sha256-3PISPLGVcaJmCuUh/kxZTqS3kmYqWmYFqS+96LhxhJA=";
-+    hash = "sha256-+Hm571vb/5aiSO6DGw/veL8ipW20m3oBTflETaL3vik=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591742
+base-commit: dd9abdd320ec452d2a6fde698453b61927680dac
