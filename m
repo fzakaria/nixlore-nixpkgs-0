@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 4.3.2-unstable-2026-11-03 -> 4.3.2-unstable-2026-11-29
-Date: Sun, 22 Nov 2026 08:14:47 +0000
-Message-ID: <591500.c7076400193@nixpkgs.nixlore.dev>
-In-Reply-To: <591500@nixpkgs.nixlore.dev>
-References: <591500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-math: 9.1.0 -> 9.3.0
+Date: Sun, 22 Nov 2026 08:17:42 +0000
+Message-ID: <591483.c7076430570@nixpkgs.nixlore.dev>
+In-Reply-To: <591483@nixpkgs.nixlore.dev>
+References: <591483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591500#issuecomment-7076400193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591483#issuecomment-7076430570
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 591500`
-Commit: [`5a8da382eb6c14819dcca17f5785184f277bea6d`](https://github.com/NixOS/nixpkgs/commit/5a8da382eb6c14819dcca17f5785184f277bea6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a8da382eb6c14819dcca17f5785184f277bea6d..pull/591500/head))
-Merge: [`f2742fbae654f438783e9bdd0900fd6d1b8490ed`](https://github.com/NixOS/nixpkgs/commit/f2742fbae654f438783e9bdd0900fd6d1b8490ed)
+Command: `nixpkgs-review pr 591483`
+Commit: [`cd58bff3aa4537bbe028ecdd156a880a16b7b446`](https://github.com/NixOS/nixpkgs/commit/cd58bff3aa4537bbe028ecdd156a880a16b7b446) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd58bff3aa4537bbe028ecdd156a880a16b7b446..pull/591483/head))
+Merge: [`8eb541fe9414208c2826cb75e5b57b85e74e3765`](https://github.com/NixOS/nixpkgs/commit/8eb541fe9414208c2826cb75e5b57b85e74e3765)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45001545938/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45001666486/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/l3mjk6nb816ais07gb6k1vj1vrq50gav-velocity-4.3.2-unstable-2026-11-17
+  /nix/store/ixp9yyhrgiif5bhnbwx0jfdwvgz3xnnv-gz-math-9.3.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zk4j1hwy94flnwp96hl3xw7aasphzy95-velocity-4.3.2-unstable-2026-11-17
+  /nix/store/z163y8s3qj22in3qjwl0cvl4jqf2idz9-gz-math-9.3.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- velocity
+- gz-math (python313Packages.gz-math, python314Packages.gz-math)
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- velocity
+- gz-math (python314Packages.gz-math, python313Packages.gz-math)
