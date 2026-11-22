@@ -1,15 +1,15 @@
-From: "thomX75" <thomX75@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsuae-launcher: 3.1.70 -> 3.2.35
-Date: Sun, 22 Nov 2026 00:06:53 +0000
-Message-ID: <591446.c7071323211@nixpkgs.nixlore.dev>
-In-Reply-To: <591446@nixpkgs.nixlore.dev>
-References: <591446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediafire_rs: init at 0.2.3
+Date: Sun, 22 Nov 2026 00:08:14 +0000
+Message-ID: <591453.merged.1795306094@nixpkgs.nixlore.dev>
+In-Reply-To: <591453@nixpkgs.nixlore.dev>
+References: <591453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591446#issuecomment-7071323211
-X-GitHub-Login: thomX75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591453
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The x86_64 build failure comes from fsuae, fix:#591527
+Merged into master as 9e5ef8e40a36a78f359dc82cae39939a424c80e6.
