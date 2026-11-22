@@ -1,58 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Cinnamon updates 2026-11-22
-Date: Sun, 22 Nov 2026 15:05:37 +0000
-Message-ID: <591760@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] folder-color-switcher: 1.7.1 -> 1.7.2
+Date: Sun, 22 Nov 2026 15:05:38 +0000
+Message-ID: <591760.patch.cec979c361ba@nixpkgs.nixlore.dev>
+In-Reply-To: <591760@nixpkgs.nixlore.dev>
+References: <591760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760/commits/cec979c361bab7141c4438dd4f6800ca525a2d5c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the following updates contain non-trivial changes:
-
-https://github.com/linuxmint/slick-greeter/compare/2.2.8...2.2.11
-https://github.com/linuxmint/mint-themes/compare/2.4.4...2.4.5
-https://github.com/linuxmint/mint-cursor-themes/compare/d2c1428b499a347c291dafb13c89699fdbdd4be7...55d7d8f80ccaaab4d7b623050a885e9954969491
-https://github.com/xapp-project/xepub/compare/1.0.4...1.0.5
-
-Others are translation-only updates.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/linuxmint/folder-color-switcher/compare/856f6f27dfa48ee1ac8d7ec40333e3f892458067...7cd1a730c8c5df4a901eb2e4549d4e35c5e04b7d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591760
-base-commit: 66e35b8af98e79f3d4a0405f32344724918bf9ff
+ pkgs/by-name/fo/folder-color-switcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
+index 3e5be59d577e..4c35125ca1fe 100644
+--- a/pkgs/by-name/fo/folder-color-switcher/package.nix
++++ b/pkgs/by-name/fo/folder-color-switcher/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "folder-color-switcher";
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "folder-color-switcher";
+     # They don't really do tags, this is just a named commit.
+-    rev = "856f6f27dfa48ee1ac8d7ec40333e3f892458067";
+-    hash = "sha256-nNH8/MIgVk7Y9YyGfN1jjdGJ4DruXu2Lg8+GjQnIggM=";
++    rev = "7cd1a730c8c5df4a901eb2e4549d4e35c5e04b7d";
++    hash = "sha256-oybIWSbp/7VZVJFrHMoDg5IPTMrY383xy0HKilp7q2o=";
+   };
+ 
+   nativeBuildInputs = [
