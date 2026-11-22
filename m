@@ -1,50 +1,42 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fosrl-newt: 1.20.0 -> 1.20.1
-Date: Sun, 22 Nov 2026 10:37:17 +0000
-Message-ID: <591687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fosrl-newt: 1.20.0 -> 1.20.1
+Date: Sun, 22 Nov 2026 10:37:18 +0000
+Message-ID: <591687.patch.eecd1bce3cb6@nixpkgs.nixlore.dev>
+In-Reply-To: <591687@nixpkgs.nixlore.dev>
+References: <591687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591687/commits/eecd1bce3cb6e549a3f9545b066261212b7a60cb
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff  [1.20.0 -> 1.20.1](https://github.com/fosrl/newt/releases/tag/1.20.1)
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591687
-base-commit: d49c857e38d7f443f0f37e10cfb0b372d4fa9465
+ pkgs/by-name/fo/fosrl-newt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
+index 81d588518899..14a6b16782d5 100644
+--- a/pkgs/by-name/fo/fosrl-newt/package.nix
++++ b/pkgs/by-name/fo/fosrl-newt/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "newt";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fosrl";
+     repo = "newt";
+     tag = finalAttrs.version;
+-    hash = "sha256-K+pCgClmhrjZ2zx4+Yjp4Z+VFsZEg5uY6BcfAb3H300=";
++    hash = "sha256-S/ZQR0/1BFoqapk2kkzO9ahK09vSLT9C9YUblBnr08Y=";
+   };
+ 
+-  vendorHash = "sha256-g9OiXbL+mW5uDsOig4SIU90j8xsulf1zx+WSxKXuPbk=";
++  vendorHash = "sha256-AYihZwCkuxRcHqMDnQJJEvbcSxPLLf3ws/vW+1qJBig=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
