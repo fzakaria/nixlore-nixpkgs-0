@@ -1,44 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drupal: 11.4.12 -> 11.4.13
-Date: Sun, 22 Nov 2026 09:54:11 +0000
-Message-ID: <591677.patch.d27d91c7e278@nixpkgs.nixlore.dev>
-In-Reply-To: <591677@nixpkgs.nixlore.dev>
-References: <591677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dep-scan: 6.3.1 -> 6.3.2
+Date: Sun, 22 Nov 2026 09:58:08 +0000
+Message-ID: <591671.c7077485410@nixpkgs.nixlore.dev>
+In-Reply-To: <591671@nixpkgs.nixlore.dev>
+References: <591671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591677/commits/d27d91c7e278428eb22720a2a745c308fbca5924
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671#issuecomment-7077485410
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drupal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
-index 2782d8a69110..19cfe549277b 100644
---- a/pkgs/by-name/dr/drupal/package.nix
-+++ b/pkgs/by-name/dr/drupal/package.nix
-@@ -8,18 +8,18 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "drupal";
--  version = "11.4.12";
-+  version = "11.4.13";
- 
-   src = fetchFromGitLab {
-     domain = "git.drupalcode.org";
-     owner = "project";
-     repo = "drupal";
-     tag = finalAttrs.version;
--    hash = "sha256-KYs+yogCvzq9YRiwhTwkyxRc04BW/3a7wPAWVRfp3GQ=";
-+    hash = "sha256-fT2VeEuCM6zBw7kK9qwyGc1RhASIknveVu+H/MM8eIc=";
-   };
- 
-   composerNoPlugins = false;
--  vendorHash = "sha256-KV/KLonag+1IyNsjKDLR1DiA5agjIhus2Ek2DTDjW4Y=";
-+  vendorHash = "sha256-BHPmK6bxGy1G+0xj8h+XnzQX4VkBSWr09XNLayERTTU=";
- 
-   passthru = {
-     tests = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 591671`
+Commit: [`f6735e0b6130cceec0db54bf2d9accabeb0d7dd4`](https://github.com/NixOS/nixpkgs/commit/f6735e0b6130cceec0db54bf2d9accabeb0d7dd4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6735e0b6130cceec0db54bf2d9accabeb0d7dd4..pull/591671/head))
+Merge: [`df2ae7ca1cbaa656538c91f2126639667abb2447`](https://github.com/NixOS/nixpkgs/commit/df2ae7ca1cbaa656538c91f2126639667abb2447)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45009528555/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- dep-scan
+- python313Packages.appthreat-vulnerability-db
+- python313Packages.ds-analysis-lib
+- python313Packages.ds-reporting-lib
+- python313Packages.ds-server-lib
+- python313Packages.ds-xbom-lib
+- python314Packages.appthreat-vulnerability-db
+- python314Packages.ds-analysis-lib
+- python314Packages.ds-reporting-lib
+- python314Packages.ds-server-lib
+- python314Packages.ds-xbom-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- dep-scan
+- python313Packages.appthreat-vulnerability-db
+- python313Packages.ds-analysis-lib
+- python313Packages.ds-reporting-lib
+- python313Packages.ds-server-lib
+- python313Packages.ds-xbom-lib
+- python314Packages.appthreat-vulnerability-db
+- python314Packages.ds-analysis-lib
+- python314Packages.ds-reporting-lib
+- python314Packages.ds-server-lib
+- python314Packages.ds-xbom-lib
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- dep-scan
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.appthreat-vulnerability-db
+- python313Packages.ds-analysis-lib
+- python313Packages.ds-reporting-lib
+- python313Packages.ds-server-lib
+- python313Packages.ds-xbom-lib
+- python314Packages.appthreat-vulnerability-db
+- python314Packages.ds-analysis-lib
+- python314Packages.ds-reporting-lib
+- python314Packages.ds-server-lib
+- python314Packages.ds-xbom-lib
