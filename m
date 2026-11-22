@@ -1,15 +1,48 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter: enable wasm build support for `webUISupport`
-Date: Sun, 22 Nov 2026 04:18:39 +0000
-Message-ID: <591571.c7074102286@nixpkgs.nixlore.dev>
-In-Reply-To: <591571@nixpkgs.nixlore.dev>
-References: <591571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: 0.81.0 -> 0.82.0
+Date: Sun, 22 Nov 2026 04:19:47 +0000
+Message-ID: <591580.c7074113096@nixpkgs.nixlore.dev>
+In-Reply-To: <591580@nixpkgs.nixlore.dev>
+References: <591580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591571#issuecomment-7074102286
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591580#issuecomment-7074113096
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think you are understanding the purpose of this pull request or the part of the `tree-sitter` program interface this relates to. `tree-sitter` has a `build` subcommand which builds grammars. This is separate from building grammars in a Nix environment. This `build` subcommand also supports building grammars to wasm with a `--wasm` option. This pull request is fixing support for another subcommand of `tree-sitter`, `playground`, which requires building the local grammar into a wasm file first (e.g. `tree-sitter-yaml.wasm`) so it can be served on a local playground website—this second subcommand requires the first (`build`) with `--wasm` to be working. I still don't understand how what you are proposing is an alternative to fixing the behavior of this command.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 591580`
+Commit: [`9bc3947e953d19340966e85ff90fca310b16d6a1`](https://github.com/NixOS/nixpkgs/commit/9bc3947e953d19340966e85ff90fca310b16d6a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9bc3947e953d19340966e85ff90fca310b16d6a1..pull/591580/head))
+Merge: [`878cb01f4b18c50c5c672cddeadd7d8eb410577e`](https://github.com/NixOS/nixpkgs/commit/878cb01f4b18c50c5c672cddeadd7d8eb410577e)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/44983421959/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
