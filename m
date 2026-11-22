@@ -1,17 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.27.1 -> 0.27.2
-Date: Sat, 21 Nov 2026 23:38:31 +0000
-Message-ID: <589033.rc4655562279@nixpkgs.nixlore.dev>
-In-Reply-To: <589033.patch.d8b63803300d@nixpkgs.nixlore.dev>
-References: <589033@nixpkgs.nixlore.dev> <589033.patch.d8b63803300d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3sup: 0.13.13 -> 0.13.14
+Date: Sun, 22 Nov 2026 17:33:16 +0000
+Message-ID: <589049.r6013524188@nixpkgs.nixlore.dev>
+In-Reply-To: <589049@nixpkgs.nixlore.dev>
+References: <589049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589033#discussion_r4655562279
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589049#pullrequestreview-6013524188
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+Approved.
 
-Note: I think we can remove this patch now, it should have already been included in v27.0.0.
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>
