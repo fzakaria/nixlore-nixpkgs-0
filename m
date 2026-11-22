@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adhammer: 1.5.2 -> 1.6.1
-Date: Sun, 22 Nov 2026 09:33:23 +0000
-Message-ID: <591432.merged.1795340003@nixpkgs.nixlore.dev>
-In-Reply-To: <591432@nixpkgs.nixlore.dev>
-References: <591432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral_213: init at 2.13.0
+Date: Sun, 22 Nov 2026 10:15:14 +0000
+Message-ID: <591428.r6011651252@nixpkgs.nixlore.dev>
+In-Reply-To: <591428@nixpkgs.nixlore.dev>
+References: <591428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591432
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591428#pullrequestreview-6011651252
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9419e55981d3128628d1311494bdf0d02f8bd8a6.
+Approved.
+
+Thanks @booxter LGTM!
+
+Reviewed-by: staticdev <staticdev@users.noreply.github.com>
