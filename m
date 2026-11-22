@@ -1,17 +1,92 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "LeonnJD" <LeonnJD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter: enable wasm build support for `webUISupport`
-Date: Sun, 22 Nov 2026 06:34:04 +0000
-Message-ID: <591571.c7075400884@nixpkgs.nixlore.dev>
-In-Reply-To: <591571@nixpkgs.nixlore.dev>
-References: <591571@nixpkgs.nixlore.dev>
+Subject: bitwig-studio: libXext error while loading certain plugins
+Date: Sun, 22 Nov 2026 06:38:02 +0000
+Message-ID: <591609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591571#issuecomment-7075400884
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591609
+X-GitHub-Login: LeonnJD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, someone already regressed what I tried not to do earlier this year, which is referencing `pkgsCross` on a path that can be used in Hydra. This is quite unfortunate since it breaks how stdenv is designed. I would greatly prefer not to make it worse so I can clean it up later without breaking people. 
+### Nixpkgs version
 
-Nixpkgs is the thing that builds packages, so it is not very coherent to try and separate what happens after a package is built, since we must be aware of how it is built. Especially in the cross compilation case where Nixpkgs is deeply aware of everything.
+- Unstable (26.11)
+
+### Describe the bug
+
+Attempting to load some plugins (Such as [ANINA](https://crql.works/anina/)) throw the following error:
+https://github.com/user-attachments/assets/8ad801f6-a3ef-40ca-b3a8-70794e7b6ea2
+
+Some other plugins (Such as vital from Nixpkgs) load completely fine
+
+This is not an issue in the Bitwig Flatpak
+
+### Steps to reproduce
+
+- Download the Linux build of [ANINA](https://crql.works/anina/)
+- Put `ANINA.vst3` inside of `~/.vst3`
+- Put `ANINA.clap` inside of `~/.clap`
+- Go to Bitwig's file browser and make sure `~/.vst3` and `~/.clap` were added as Plug-in Locations
+- Right click the file browser and click Re-index All Library Locations
+- Watch Bitwig skip ANINA while indexing plugins
+- Watch Bitwig throw the error from the screenshot while drag and dropping `ANINA.vst3`/`ANINA.clap` from Bitwig's file browser into an effects chain
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+The plugin should load, just like it does in Bitwig's Flatpak version
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+this path will be fetched (18.7 KiB download, 60.0 KiB unpacked):
+  /nix/store/z2wyfgcxn7brfklv373fz0l9k8b5pwsg-stdenv-linux
+copying path '/nix/store/z2wyfgcxn7brfklv373fz0l9k8b5pwsg-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.4, NixOS, 26.11 (Zokor), 26.11.20261117.0490633`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/64d7bdawbnr6pwp2sgjm83jl6r95gimc-source`
+
+### Notify maintainers
+
+@bfortz @eleinah @michalrus @mrVanDalo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/591609
