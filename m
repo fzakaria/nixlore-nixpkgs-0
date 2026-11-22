@@ -1,44 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyasyncialarm: init at 3.1.1
-Date: Sun, 22 Nov 2026 23:38:03 +0000
-Message-ID: <591903.c7087719015@nixpkgs.nixlore.dev>
-In-Reply-To: <591903@nixpkgs.nixlore.dev>
-References: <591903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdesktop: drop
+Date: Sun, 22 Nov 2026 23:40:01 +0000
+Message-ID: <591889.r6015145282@nixpkgs.nixlore.dev>
+In-Reply-To: <591889@nixpkgs.nixlore.dev>
+References: <591889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591903#issuecomment-7087719015
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591889#pullrequestreview-6015145282
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+> Please, beware that this project is no longer maintained and hadn't received a patch in many years. There are reported security vulnerabilities, yet those haven't been reviewed.
+>
+> Use with caution and use it at your own risk.
 
-Command: `nixpkgs-review pr 591903`
-Commit: [`926042ccd64376da1819005c06a1914a4d083a3e`](https://github.com/NixOS/nixpkgs/commit/926042ccd64376da1819005c06a1914a4d083a3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/926042ccd64376da1819005c06a1914a4d083a3e..pull/591903/head))
-Merge: [`b6fd90093e12f2ef762babb50612ebd63d55f30e`](https://github.com/NixOS/nixpkgs/commit/b6fd90093e12f2ef762babb50612ebd63d55f30e)
+Source: https://github.com/rdesktop/rdesktop
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45083684682/attempts/1
+Thanks for doing this cleanup.
 
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- python313Packages.pyasyncialarm
-:white_check_mark: 2 packages built:
-
-- python314Packages.pyasyncialarm
-- tests.home-assistant-components.ialarm
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- python313Packages.pyasyncialarm
-:white_check_mark: 2 packages built:
-
-- python314Packages.pyasyncialarm
-- tests.home-assistant-components.ialarm
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
