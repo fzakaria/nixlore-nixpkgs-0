@@ -1,19 +1,29 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] linuxPackages.nvidiaPackages.production: 595.71.05 -> 595.112.07
-Date: Sun, 22 Nov 2026 15:51:02 +0000
-Message-ID: <591719.c7081620351@nixpkgs.nixlore.dev>
-In-Reply-To: <591719@nixpkgs.nixlore.dev>
-References: <591719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yolink-api: 0.6.5 -> 0.6.6
+Date: Sun, 22 Nov 2026 16:06:49 +0000
+Message-ID: <591739.c7081822233@nixpkgs.nixlore.dev>
+In-Reply-To: <591739@nixpkgs.nixlore.dev>
+References: <591739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591719#issuecomment-7081620351
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591739#issuecomment-7081822233
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> may be best to already bump to the currently recommended version
+## `nixpkgs-review` result
 
-This is the latest release in the 595 line of drivers, which remains supported until March 2027. NixOS 26.05 support ends towards the new year (end of December 2026), so we're good.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-NixOS 26.11 will ship with driver version 620.73.04 as per https://github.com/NixOS/nixpkgs/pull/583684#issuecomment-7063931528
+Command: `nixpkgs-review pr 591739`
+Commit: `3f0062053ac625d7172f782ec8f29da31f419b06`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.yolink-api
+- python314Packages.yolink-api
+- tests.home-assistant-components.yolink
