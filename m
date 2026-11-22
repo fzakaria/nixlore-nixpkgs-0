@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbspy: 0.55.0 -> 0.56.0
-Date: Sun, 22 Nov 2026 21:11:29 +0000
-Message-ID: <591639.c7085858132@nixpkgs.nixlore.dev>
-In-Reply-To: <591639@nixpkgs.nixlore.dev>
-References: <591639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.96.0 -> 3.96.3
+Date: Sun, 22 Nov 2026 21:16:13 +0000
+Message-ID: <591628.c7085920778@nixpkgs.nixlore.dev>
+In-Reply-To: <591628@nixpkgs.nixlore.dev>
+References: <591628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591639#issuecomment-7085858132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591628#issuecomment-7085920778
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 591639`
-Commit: [`fc075e311fb6ba2491b1c1c752283345f4e13a92`](https://github.com/NixOS/nixpkgs/commit/fc075e311fb6ba2491b1c1c752283345f4e13a92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc075e311fb6ba2491b1c1c752283345f4e13a92..pull/591639/head))
-Merge: [`1cf7d6c4560ddead15bfca61caf4f18986fada3f`](https://github.com/NixOS/nixpkgs/commit/1cf7d6c4560ddead15bfca61caf4f18986fada3f)
+Command: `nixpkgs-review pr 591628`
+Commit: [`148437790a7b94f31e603c241f9572ccdeb68dc6`](https://github.com/NixOS/nixpkgs/commit/148437790a7b94f31e603c241f9572ccdeb68dc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/148437790a7b94f31e603c241f9572ccdeb68dc6..pull/591628/head))
+Merge: [`d1dc8406248fd11123463c402d585b5821c92834`](https://github.com/NixOS/nixpkgs/commit/d1dc8406248fd11123463c402d585b5821c92834)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45069773886/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45070420650/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fya7nnjj4c4b0yvjcb446317kj5zwl7p-rbspy-0.56.0
+  /nix/store/vpkl6kab44qbzzq70al84i3c5sp48mxm-oci-cli-3.96.3 \
+  /nix/store/h4zi80g7bgmjs90vqc9kqn9hqdkx5vpc-oci-cli-3.96.3-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/saianif8bjhpfp7rlahk909f1f736hs7-rbspy-0.56.0
+  /nix/store/1svlzw821zi6naz7s6dzrs14dzhb77r5-oci-cli-3.96.3-dist \
+  /nix/store/zx1v92gvg23dm3s1sh5ka0rrkzgymi16-oci-cli-3.96.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/2ra5vjv5wvwb67c757j49xzrrs8xyvhn-rbspy-0.56.0
+  /nix/store/4h8ar8icq8jy2sf23w4c4lk3wyma2zwy-oci-cli-3.96.3-dist \
+  /nix/store/16yzzq39hfcsrgcxrri6rvylvkbf9fvj-oci-cli-3.96.3
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rbspy
+- oci-cli
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- rbspy
+- oci-cli
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- rbspy
+- oci-cli
