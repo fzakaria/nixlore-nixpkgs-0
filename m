@@ -1,51 +1,36 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattpocock-skills: init at 1.3.2
-Date: Sun, 22 Nov 2026 08:01:33 +0000
-Message-ID: <591632@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Revert "mitmproxy: use aioquic_1_2"
+Date: Sun, 22 Nov 2026 08:01:34 +0000
+Message-ID: <591631.patch.a2c5339d806a@nixpkgs.nixlore.dev>
+In-Reply-To: <591631@nixpkgs.nixlore.dev>
+References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591632
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/a2c5339d806a8f7f433f7beb83efc7ca034619b0
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Homepage](https://www.aihero.dev/skills)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This partially reverts commit f3838a5edc746a4f9f168aaeb52ea6a28cf8199f.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591632
-base-commit: c0d703bf09c8a215d9fc017d1cdb837ea1efadaa
+ pkgs/by-name/mi/mitmproxy/package.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mitmproxy/package.nix b/pkgs/by-name/mi/mitmproxy/package.nix
+index 464d1e6a92e4..468d41a92ce1 100644
+--- a/pkgs/by-name/mi/mitmproxy/package.nix
++++ b/pkgs/by-name/mi/mitmproxy/package.nix
+@@ -1,11 +1,4 @@
+ { python3Packages }:
+ 
+-let
+-  pythonPackages = python3Packages.overrideScope (
+-    final: prev: {
+-      aioquic = final.aioquic_1_2;
+-    }
+-  );
+-in
+-with pythonPackages;
++with python3Packages;
+ toPythonApplication mitmproxy
