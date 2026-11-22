@@ -1,45 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] obs-studio: 32.2.2 -> 33.0.3, update & fix plugins with OBS 33
-Date: Sun, 22 Nov 2026 14:08:37 +0000
-Message-ID: <591735.rc4658433533@nixpkgs.nixlore.dev>
-In-Reply-To: <591735.patch.707c56abde7b@nixpkgs.nixlore.dev>
-References: <591735@nixpkgs.nixlore.dev> <591735.patch.707c56abde7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261120 -> 1.1.2.20261122
+Date: Sun, 22 Nov 2026 14:09:59 +0000
+Message-ID: <591738.c7080340697@nixpkgs.nixlore.dev>
+In-Reply-To: <591738@nixpkgs.nixlore.dev>
+References: <591738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591735#discussion_r4658433533
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591738#issuecomment-7080340697
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/wrapper.nix b/pkgs/applications/video/obs-studio/wrapper.nix
-> @@ -28,16 +28,34 @@ symlinkJoin {
-> [...]
-> +        mkdir "$out/lib/obs-studio-plugins/$name"
-> +        ln -s "$module" "$out/lib/obs-studio-plugins/$name/$name.so"
-> +        data="${pluginsJoined}/share/obs/obs-modules/plugins/$name"
-> +        if [ -d "$data" ]; then
-> +          ln -s "$data" "$out/lib/obs-studio-plugins/$name/data"
-> +        fi
-> +      done
-> +
+## `nixpkgs-review` result
 
-```suggestion
-# Plugins in the new layout install lib/obs-modules/plugins/<plugin>.so
-# and share/obs/obs-modules/plugins/<plugin>, but OBS_PLUGINS_PATH
-# expects <plugin>/<plugin>.so and <plugin>/data
-''
-      mkdir -p $out/lib/obs-studio-plugins
-      for module in ${pluginsJoined}/lib/obs-modules/plugins/*.so; do
-        [ -e "$module" ] || continue
-        name=$(basename "$module" .so)
-        mkdir "$out/lib/obs-studio-plugins/$name"
-        ln -s "$module" "$out/lib/obs-studio-plugins/$name/$name.so"
-        data="${pluginsJoined}/share/obs/obs-modules/plugins/$name"
-        if [ -d "$data" ]; then
-          ln -s "$data" "$out/lib/obs-studio-plugins/$name/data"
-        fi
-      done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-Nit: move comments out of nix strings to avoid unnecessary rebuilds.
+Command: `nixpkgs-review pr 591738`
+Commit: `7a9ef1aa2bdb16d4dd6259ac41a9ab2bbd9c20f1`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python313Packages.publicsuffixlist
+- python314Packages.publicsuffixlist
+- trustymail
+- python314Packages.checkdmarc
+- python313Packages.checkdmarc
+- parsedmarc
+- python314Packages.parsedmarc
+- python313Packages.parsedmarc
+- shelfmark
+- pretalx
