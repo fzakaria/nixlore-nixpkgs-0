@@ -1,15 +1,17 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.4.12 -> 11.4.13
-Date: Sun, 22 Nov 2026 18:46:05 +0000
-Message-ID: <591677.c7083854301@nixpkgs.nixlore.dev>
-In-Reply-To: <591677@nixpkgs.nixlore.dev>
-References: <591677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.pylint: 2026.6.0 -> 2026.8.0
+Date: Sun, 22 Nov 2026 19:27:19 +0000
+Message-ID: <591634.r6014026504@nixpkgs.nixlore.dev>
+In-Reply-To: <591634@nixpkgs.nixlore.dev>
+References: <591634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591677#issuecomment-7083854301
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591634#pullrequestreview-6014026504
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to test this. It looks like the build may not have succeeded according to the passtheu tests.
+Approved.
+
+Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
