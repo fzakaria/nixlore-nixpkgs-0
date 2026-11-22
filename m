@@ -1,52 +1,65 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aerogramme: fix test race condition in rfc3691_imapext_unselect
-Date: Sun, 22 Nov 2026 05:25:03 +0000
-Message-ID: <591596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aerogramme: fix test race condition in rfc3691_imapext_unselect
+Date: Sun, 22 Nov 2026 05:25:04 +0000
+Message-ID: <591596.patch.95e36c770212@nixpkgs.nixlore.dev>
+In-Reply-To: <591596@nixpkgs.nixlore.dev>
+References: <591596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591596/commits/95e36c77021238d1482d4318112844bb58bcdd8c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-Hydra: https://hydra.nixos.org/build/353991662/log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591596
-base-commit: d540d0ec366091b3c25a95408f4c82bc94b70f61
+ .../aerogramme/fix-unselect-test-race.patch   | 21 +++++++++++++++++++
+ pkgs/by-name/ae/aerogramme/package.nix        |  6 ++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ae/aerogramme/fix-unselect-test-race.patch
+
+diff --git a/pkgs/by-name/ae/aerogramme/fix-unselect-test-race.patch b/pkgs/by-name/ae/aerogramme/fix-unselect-test-race.patch
+new file mode 100644
+index 000000000000..990a06544baa
+--- /dev/null
++++ b/pkgs/by-name/ae/aerogramme/fix-unselect-test-race.patch
+@@ -0,0 +1,21 @@
++--- a/aerogramme/tests/behavior.rs
+++++ b/aerogramme/tests/behavior.rs
++@@ -1176,15 +1176,15 @@
++     common::aerogramme_provider_daemon_dev(|imap_socket, lmtp_socket, _dav_socket| {
++         connect(imap_socket).context("server says hello")?;
++
++-        lmtp_handshake(lmtp_socket).context("handshake lmtp done")?;
++-        lmtp_deliver_email(lmtp_socket, Email::Basic).context("mail delivered successfully")?;
++-
++         capability(imap_socket, Extension::Unselect).context("check server capabilities")?;
++         login(imap_socket, Account::Alice).context("login test")?;
++         let select_res =
++             select(imap_socket, Mailbox::Inbox, SelectMod::None).context("select inbox")?;
++         assert!(select_res.contains("* 0 EXISTS"));
++
+++        lmtp_handshake(lmtp_socket).context("handshake lmtp done")?;
+++        lmtp_deliver_email(lmtp_socket, Email::Basic).context("mail delivered successfully")?;
+++
++         noop_exists(imap_socket, 1).context("noop loop must detect a new email")?;
++         store(
++             imap_socket,
+diff --git a/pkgs/by-name/ae/aerogramme/package.nix b/pkgs/by-name/ae/aerogramme/package.nix
+index b96597d60de2..e169d7e75550 100644
+--- a/pkgs/by-name/ae/aerogramme/package.nix
++++ b/pkgs/by-name/ae/aerogramme/package.nix
+@@ -30,6 +30,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "https://git.deuxfleurs.fr/Deuxfleurs/garage.git" "https://github.com/deuxfleurs-org/garage.git"
+   '';
+ 
++  patches = [
++    # remove once https://git.deuxfleurs.fr/Deuxfleurs/aerogramme/pulls/211 is available
++    # not using fetchpatch because git.deuxfleurs.fr frequently times out.
++    ./fix-unselect-test-race.patch
++  ];
++
+   cargoHash = "sha256-oJS/OCDcjW9eLprr43uQByNv/p8z3Dh+D2ItgazP74g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
