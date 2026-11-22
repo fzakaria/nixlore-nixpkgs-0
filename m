@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminusdb: link Nixpkgs jemalloc statically
-Date: Sun, 22 Nov 2026 15:14:58 +0000
-Message-ID: <590492.merged.1795360498@nixpkgs.nixlore.dev>
-In-Reply-To: <590492@nixpkgs.nixlore.dev>
-References: <590492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.0.1
+Date: Sun, 22 Nov 2026 15:18:26 +0000
+Message-ID: <590474.c7081201900@nixpkgs.nixlore.dev>
+In-Reply-To: <590474@nixpkgs.nixlore.dev>
+References: <590474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590492
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#issuecomment-7081201900
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d871c392798d174307f95d2fdd976f0b7a970b9b.
+Trusting your LLM blindly is not a matter of competence.
