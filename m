@@ -2,26 +2,18 @@ From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.20 -> 36.0.23
 Date: Sun, 22 Nov 2026 08:51:33 +0000
-Message-ID: <591605.c7076780163@nixpkgs.nixlore.dev>
+Message-ID: <591605.r6011368948@nixpkgs.nixlore.dev>
 In-Reply-To: <591605@nixpkgs.nixlore.dev>
 References: <591605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591605#issuecomment-7076780163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591605#pullrequestreview-6011368948
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 591605`
-Commit: `22218a555c5a5c0e323c154e01cd06845366a5bd`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- wasmtime_36
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
