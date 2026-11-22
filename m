@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] linuxPackages.nvidiaPackages.production: 595.71.05 -> 595.112.07
-Date: Sun, 22 Nov 2026 12:47:55 +0000
-Message-ID: <591719.c7079359166@nixpkgs.nixlore.dev>
-In-Reply-To: <591719@nixpkgs.nixlore.dev>
-References: <591719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.frigidaire: 1.0.1 -> 1.0.2
+Date: Sun, 22 Nov 2026 12:48:16 +0000
+Message-ID: <591709.c7079363069@nixpkgs.nixlore.dev>
+In-Reply-To: <591709@nixpkgs.nixlore.dev>
+References: <591709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591719#issuecomment-7079359166
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591709#issuecomment-7079363069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/nvidia-whats-the-current-status-sha256-keys-update/81178/21
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591709`
+Commit: `8f9a6e88cff62564519cdc533c438665db965ee2`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.frigidaire
+- home-assistant-custom-components.frigidaire
+- python313Packages.frigidaire
