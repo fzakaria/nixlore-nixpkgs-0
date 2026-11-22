@@ -1,53 +1,38 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megatools: 1.11.5 -> 1.12.2
-Date: Sun, 22 Nov 2026 08:03:37 +0000
-Message-ID: <591633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megatools: 1.11.5 -> 1.12.2
+Date: Sun, 22 Nov 2026 08:03:38 +0000
+Message-ID: <591633.patch.96f1799f1322@nixpkgs.nixlore.dev>
+In-Reply-To: <591633@nixpkgs.nixlore.dev>
+References: <591633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591633/commits/96f1799f132229294adbec768f6dae8102841372
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://xff.cz/megatools/builds/NEWS
-
-Resolves #591451.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591633
-base-commit: c0d703bf09c8a215d9fc017d1cdb837ea1efadaa
+ pkgs/by-name/me/megatools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/megatools/package.nix b/pkgs/by-name/me/megatools/package.nix
+index 51978968ae86..00f087e79703 100644
+--- a/pkgs/by-name/me/megatools/package.nix
++++ b/pkgs/by-name/me/megatools/package.nix
+@@ -15,12 +15,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "megatools";
+-  version = "1.11.5";
++  version = "1.12.2";
+ 
+   src = fetchgit {
+     url = "https://xff.cz/git/megatools";
+     rev = finalAttrs.version;
+-    hash = "sha256-XOGjdvMw8wfhBwyOBnQqiiJeOGvYXKMYxiJ6BZeEwDQ=";
++    hash = "sha256-7wzEfqBhqCs7QDmXZqq0DvC1J2xiw8hb9Yne7DC9U6g=";
+   };
+ 
+   nativeBuildInputs = [
