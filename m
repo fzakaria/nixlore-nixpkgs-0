@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli, goose-desktop: 1.55.0 -> 1.59.2
-Date: Sat, 21 Nov 2026 15:08:59 +0000
-Message-ID: <589446.closed.1795273739@nixpkgs.nixlore.dev>
-In-Reply-To: <589446@nixpkgs.nixlore.dev>
-References: <589446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feedbackd: 0.8.10 -> 0.8.11
+Date: Sun, 22 Nov 2026 23:31:32 +0000
+Message-ID: <589438.c7087637584@nixpkgs.nixlore.dev>
+In-Reply-To: <589438@nixpkgs.nixlore.dev>
+References: <589438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589446
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589438#issuecomment-7087637584
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@yzhou216 I can't reproduce your calls failure and neither can r-ryantm.
+
+squeekboard fails to build with and without this PR, so let's merge it.
