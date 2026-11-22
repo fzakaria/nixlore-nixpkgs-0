@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookorbit: 3.8.0 -> 3.9.0
-Date: Sun, 22 Nov 2026 11:37:50 +0000
-Message-ID: <591023.merged.1795347470@nixpkgs.nixlore.dev>
-In-Reply-To: <591023@nixpkgs.nixlore.dev>
-References: <591023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome-device-builder: 1.28.0 -> 1.28.1
+Date: Sun, 22 Nov 2026 14:04:07 +0000
+Message-ID: <591036.r6012620931@nixpkgs.nixlore.dev>
+In-Reply-To: <591036@nixpkgs.nixlore.dev>
+References: <591036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591023
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591036#pullrequestreview-6012620931
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4469c2c9bd967f05b301f6c7d3019a6c2dfea47.
+Approved.
+
+built and tested on x86_64-linux
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
