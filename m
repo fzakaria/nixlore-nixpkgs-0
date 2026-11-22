@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass-summon-provider: 1.17.4 -> 1.17.5
-Date: Sun, 22 Nov 2026 22:47:16 +0000
-Message-ID: <591892.patch.3b9c04116a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <591892@nixpkgs.nixlore.dev>
-References: <591892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdesktop: drop
+Date: Sun, 22 Nov 2026 22:49:54 +0000
+Message-ID: <591889.c7087111471@nixpkgs.nixlore.dev>
+In-Reply-To: <591889@nixpkgs.nixlore.dev>
+References: <591889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591892/commits/3b9c04116a5b46e4a54e1ddefd897ca2fd43738e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591889#issuecomment-7087111471
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopass-summon-provider/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gopass-summon-provider/package.nix b/pkgs/by-name/go/gopass-summon-provider/package.nix
-index 4f44926e4577..9a313d49d4bb 100644
---- a/pkgs/by-name/go/gopass-summon-provider/package.nix
-+++ b/pkgs/by-name/go/gopass-summon-provider/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gopass-summon-provider";
--  version = "1.17.4";
-+  version = "1.17.5";
- 
-   src = fetchFromGitHub {
-     owner = "gopasspw";
-     repo = "gopass-summon-provider";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RUwTnDMa0ZVhVnRTOulTH5XiaKG+0Ml9hgwf3dPMp+w=";
-+    hash = "sha256-bpbZFeQEDhqdiysl2vslv5gk5HHoiBkPIhktMA9yg5c=";
-   };
- 
--  vendorHash = "sha256-O3lcvqkLHvByXyWDdspnUyvk41c2iJX3mFMQpFi1ThI=";
-+  vendorHash = "sha256-7/tHK79FhJaIiIlQ7hdXb5nSXNrYK1IPjfUBfqSlzmw=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591889`
+Commit: `b5f6f0b07373a71188fd6c3959f5aeb8b5d2aa7e`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- rdesktop
