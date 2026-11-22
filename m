@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-embeddings-google-genai: 0.6.0 -> 0.7.0
-Date: Sun, 22 Nov 2026 01:30:36 +0000
-Message-ID: <591552.patch.445a18c1d354@nixpkgs.nixlore.dev>
-In-Reply-To: <591552@nixpkgs.nixlore.dev>
-References: <591552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.md2pdf: 3.1.1 -> 5.0.0
+Date: Sun, 22 Nov 2026 01:35:50 +0000
+Message-ID: <591553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591552/commits/445a18c1d354318dd0ec13c96cb0c50826dbfdf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591553
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-embeddings-google-genai/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jmaupetit/md2pdf/compare/v3.1.1...v5.0.0
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-google-genai/default.nix b/pkgs/development/python-modules/llama-index-embeddings-google-genai/default.nix
-index a8589ea91c6e..1a9b4f3aa1d5 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-google-genai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-google-genai/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-embeddings-google-genai";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_embeddings_google_genai";
-     inherit (finalAttrs) version;
--    hash = "sha256-4bdMO4Kre6aLt6xpg0Wh84NleYfRyLwfTJPBHkx+5Zw=";
-+    hash = "sha256-qOmNnwfLa7oXU4Na444L4SVXfOxvOq16KEXM7Cb+0bo=";
-   };
- 
-   build-system = [ hatchling ];
+Changelog: https://github.com/jmaupetit/md2pdf/blob/v5.0.0/CHANGELOG.md
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591553
+base-commit: 73c38e38fb74519300e45ff24029a6278f57e8af
