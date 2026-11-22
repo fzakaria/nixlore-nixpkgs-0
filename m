@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable dm-verity FEC and root hash signatures
-Date: Sun, 22 Nov 2026 04:40:10 +0000
-Message-ID: <591152.c7074308197@nixpkgs.nixlore.dev>
-In-Reply-To: <591152@nixpkgs.nixlore.dev>
-References: <591152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: 0.81.0 -> 0.82.0
+Date: Sun, 22 Nov 2026 07:11:53 +0000
+Message-ID: <591249.closed.1795331513@nixpkgs.nixlore.dev>
+In-Reply-To: <591249@nixpkgs.nixlore.dev>
+References: <591249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591152#issuecomment-7074308197
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591249
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Closed without merging.
