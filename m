@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/30] ollama: avoid prefetching src twice in updateScript
-Date: Sun, 22 Nov 2026 23:05:43 +0000
-Message-ID: <591897.patch.a57d11d9c97a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/30] openrefine: use --subpackage in updateScript
+Date: Sun, 22 Nov 2026 23:05:44 +0000
+Message-ID: <591897.patch.d97e360e4bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <591897@nixpkgs.nixlore.dev>
 References: <591897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591897/commits/a57d11d9c97a2620811b76d41cd462e39b9e8bc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591897/commits/d97e360e4bb8a135f04af10b0e2067cbbd1c8f9d
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/ol/ollama/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/op/openrefine/update.sh | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ol/ollama/update.sh b/pkgs/by-name/ol/ollama/update.sh
-index 1e8dc5b87c0d..4a46042b1ced 100755
---- a/pkgs/by-name/ol/ollama/update.sh
-+++ b/pkgs/by-name/ol/ollama/update.sh
-@@ -18,4 +18,4 @@ update-source-version ollama "$llama_cpp_version" \
-   --source-key=llamaCppSrc \
-   --version-key=llamaCppVersion
+diff --git a/pkgs/by-name/op/openrefine/update.sh b/pkgs/by-name/op/openrefine/update.sh
+index 545a5bd4e198..c33962cd454f 100755
+--- a/pkgs/by-name/op/openrefine/update.sh
++++ b/pkgs/by-name/op/openrefine/update.sh
+@@ -3,8 +3,7 @@
  
--nix-update ollama --version=skip
-+nix-update ollama --version=skip --no-src
+ set -euxo pipefail
+ 
+-nix-update "${UPDATE_NIX_ATTR_PATH}"
+-nix-update "${UPDATE_NIX_ATTR_PATH}.npmPkg" --version=skip
++nix-update "${UPDATE_NIX_ATTR_PATH}" --subpackage npmPkg
+ 
+ FILE="$(nix-instantiate --eval -E 'with import ./. {}; (builtins.unsafeGetAttrPos "version" '"${UPDATE_NIX_ATTR_PATH}"').file' | tr -d '"')"
+ 
