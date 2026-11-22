@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-swiftpm-deps: support artifact bundle binary targets
-Date: Sun, 22 Nov 2026 12:32:08 +0000
-Message-ID: <591614.merged.1795350728@nixpkgs.nixlore.dev>
-In-Reply-To: <591614@nixpkgs.nixlore.dev>
-References: <591614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-discovery: init at 0.3.2
+Date: Sun, 22 Nov 2026 12:40:11 +0000
+Message-ID: <591559.merged.1795351211@nixpkgs.nixlore.dev>
+In-Reply-To: <591559@nixpkgs.nixlore.dev>
+References: <591559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591614
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591559
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 205e5d902585620353c68cb65731dd3d3b18c26f.
+Merged into master as cd7b1a25c803cca507e19ceb4cade0616b4ae7b9.
