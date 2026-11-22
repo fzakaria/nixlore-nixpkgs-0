@@ -1,56 +1,57 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worktrunk: 0.81.0 -> 0.82.0
-Date: Sun, 22 Nov 2026 04:03:43 +0000
-Message-ID: <591580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worktrunk: 0.81.0 -> 0.82.0
+Date: Sun, 22 Nov 2026 04:03:44 +0000
+Message-ID: <591580.patch.9bc3947e953d@nixpkgs.nixlore.dev>
+In-Reply-To: <591580@nixpkgs.nixlore.dev>
+References: <591580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591580/commits/9bc3947e953d19340966e85ff90fca310b16d6a1
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 0.82.0 URL-status tests bind TCP listeners on loopback. Allow Darwin builds to use local networking so the tests can run under the Nix sandbox
+The 0.82.0 URL-status tests bind TCP listeners on loopback. Allow Darwin
+builds to use local networking so the tests can run under the Nix sandbox
 
 Assisted-by: Claude-Code:GPT-6.2
 Assisted-by: Claude-Code:GLM-5.3
-
-Closes #591249
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591580
-base-commit: 607eef272a161b47359fc99840abc3fdc5b2f7f9
+ pkgs/by-name/wo/worktrunk/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
+index 5760a70821e7..11e2a787d31f 100644
+--- a/pkgs/by-name/wo/worktrunk/package.nix
++++ b/pkgs/by-name/wo/worktrunk/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "worktrunk";
+-  version = "0.81.0";
++  version = "0.82.0";
+ 
+   src = fetchFromGitHub {
+     owner = "max-sixty";
+     repo = "worktrunk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Sgim8WgH5nGr1GhSZRtwkRu87b/S2W9gp7eHgtTGBAo=";
++    hash = "sha256-Zrgjcw9n3UIbw5hMl/2XSwD3YdOhE7sY1OqlJstS/mk=";
+   };
+ 
+-  cargoHash = "sha256-cJ5rd4+5IIxuUTWWAe5DF2cDU+lyZVMUq+l+I029peU=";
++  cargoHash = "sha256-1jCoKyc9THLGpS5vDD4c/ZbopAIfMjXodW5PQlBSrqM=";
+ 
+   cargoBuildFlags = [ "--package=worktrunk" ];
+ 
+@@ -57,6 +57,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --zsh <($out/bin/wt config shell completions zsh)
+   '';
+ 
++  # URL status tests bind to loopback addresses.
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     gitMinimal
+     # shell_exec and signal_forwarder tests run python3 as a child process
