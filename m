@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] ironcalc: avoid prefetching src twice in updateScript
-Date: Sun, 22 Nov 2026 23:05:37 +0000
-Message-ID: <591897.patch.d7fd5bdffb50@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] joplin-cli: avoid prefetching src twice in updateScript
+Date: Sun, 22 Nov 2026 23:05:38 +0000
+Message-ID: <591897.patch.15f45f653d5a@nixpkgs.nixlore.dev>
 In-Reply-To: <591897@nixpkgs.nixlore.dev>
 References: <591897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591897/commits/d7fd5bdffb50d8dc79c9fee534419fb0dec1b1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591897/commits/15f45f653d5a1569b01186f5f315622588ba601d
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/ir/ironcalc/update.sh | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/jo/joplin-cli/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ir/ironcalc/update.sh b/pkgs/by-name/ir/ironcalc/update.sh
-index 07f2df117a12..c4371a103c90 100755
---- a/pkgs/by-name/ir/ironcalc/update.sh
-+++ b/pkgs/by-name/ir/ironcalc/update.sh
-@@ -31,8 +31,8 @@ update-source-version ironcalc "$new_version"
+diff --git a/pkgs/by-name/jo/joplin-cli/update.sh b/pkgs/by-name/jo/joplin-cli/update.sh
+index 7bc1de59d2aa..cbcc94cabaa2 100755
+--- a/pkgs/by-name/jo/joplin-cli/update.sh
++++ b/pkgs/by-name/jo/joplin-cli/update.sh
+@@ -21,4 +21,4 @@ yarn-berry-fetcher missing-hashes yarn.lock >"$PACKAGE_DIR/missing-hashes.json"
+ popd
+ rm -rf "$WORKDIR"
  
- echo "Updating hashes..."
- 
--nix-update ironcalc.tools --version=skip
--nix-update ironcalc.server --version=skip
--nix-update ironcalc.workbook --version=skip
--nix-update ironcalc.frontend --version=skip
--nix-update ironcalc.nodejs --version=skip
-+nix-update ironcalc.tools --version=skip --no-src
-+nix-update ironcalc.server --version=skip --no-src
-+nix-update ironcalc.workbook --version=skip --no-src
-+nix-update ironcalc.frontend --version=skip --no-src
-+nix-update ironcalc.nodejs --version=skip --no-src
+-nix-update "$UPDATE_NIX_PNAME" --version skip || true
++nix-update "$UPDATE_NIX_PNAME" --version skip --no-src || true
