@@ -1,121 +1,53 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dmt-core: fix dependencies and python 3.14 compatibility
+Subject: [PATCH 0/1] python3Packages.frigidaire: 1.0.1 -> 1.0.2
 Date: Sun, 22 Nov 2026 11:21:40 +0000
-Message-ID: <591708.patch.58cf0bd43dee@nixpkgs.nixlore.dev>
-In-Reply-To: <591708@nixpkgs.nixlore.dev>
-References: <591708@nixpkgs.nixlore.dev>
+Message-ID: <591709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591708/commits/58cf0bd43dee2940b7749b744edf92f7cf2cce25
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- .../python-modules/dmt-core/default.nix       | 45 +++++++++++--------
- 1 file changed, 26 insertions(+), 19 deletions(-)
+Diff: https://github.com/bm1549/frigidaire/compare/1.0.1...1.0.2
 
-diff --git a/pkgs/development/python-modules/dmt-core/default.nix b/pkgs/development/python-modules/dmt-core/default.nix
-index bbbc9cdd1d86..04169ce0d668 100644
---- a/pkgs/development/python-modules/dmt-core/default.nix
-+++ b/pkgs/development/python-modules/dmt-core/default.nix
-@@ -1,11 +1,11 @@
- {
-+  lib,
-   buildPythonPackage,
-   colormath,
-   cycler,
--  fetchPypi,
-+  fetchFromGitLab,
-   h5py,
-   joblib,
--  lib,
-   more-itertools,
-   numpy,
-   pandas,
-@@ -20,17 +20,19 @@
-   semver,
-   setuptools,
-   verilogae,
-+  writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dmt-core";
-   version = "2.1.0";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit version;
--    pname = "DMT_core";
--    hash = "sha256-489E+uNn4NgyCwxsUMEPH/1ZuM+5uNq4zx8F88rkHMU=";
-+  src = fetchFromGitLab {
-+    owner = "dmt-development";
-+    repo = "dmt-core";
-+    tag = "Version_${finalAttrs.version}";
-+    hash = "sha256-w+xGp34oXvyii977u0b1j57BtYnbOrZ5QZ6U/0PBOfw=";
-   };
- 
-   build-system = [
-@@ -43,36 +45,41 @@ buildPythonPackage rec {
-     h5py
-     joblib
-     more-itertools
-+    numpy
-     pandas
-     pint
-     pyarrow
-     pytest
-     pyyaml
-+    reprint
-     requests
-     scikit-rf
-     scipy
--    setuptools
--    numpy
-     semver
--  ];
--
--  nativeBuildInputs = [
--    reprint
-+    setuptools
-     verilogae
-   ];
- 
--  preConfigure = ''
--    export HOME=$(mktemp -d)
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'version="9.9.9"' 'version="${finalAttrs.version}"'
-+    substituteInPlace DMT/config/__init__.py \
-+      --replace-fail 'pkgutil.get_loader("DMT.extraction")' 'None'
-+    substituteInPlace DMT/core/__init__.py \
-+      --replace-fail 'pkgutil.find_loader("DMT.extraction")' 'raise ImportError' \
-+      --replace-fail 'pkgutil.find_loader("DMT.hl2")' 'raise ImportError'
-   '';
- 
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
-   pythonImportsCheck = [
-     "DMT.core"
--    "reprint"
--    "verilogae"
-   ];
- 
-   meta = {
--    changelog = "https://gitlab.com/dmt-development/dmt-core/-/blob/Version_${version}/CHANGELOG?ref_type=tags";
-+    changelog = "https://gitlab.com/dmt-development/dmt-core/-/blob/Version_${finalAttrs.version}/CHANGELOG?ref_type=tags";
-     description = "Tool to help modeling engineers extract model parameters, run circuit and TCAD simulations and automate infrastructure";
-     homepage = "https://gitlab.com/dmt-development/dmt-core";
-     license = lib.licenses.gpl3Plus;
-@@ -82,4 +89,4 @@ buildPythonPackage rec {
-     ];
-     teams = with lib.teams; [ ngi ];
-   };
--}
-+})
+Changelog: https://github.com/bm1549/frigidaire/releases/tag/1.0.2
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591709
+base-commit: a800c38cbb2ea4460f9d92eee82b8dca102edb7b
