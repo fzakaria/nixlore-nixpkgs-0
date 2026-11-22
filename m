@@ -1,15 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "EllianCarlos" <EllianCarlos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] es-de: init at 3.4.1
-Date: Fri, 20 Nov 2026 21:19:03 +0000
-Message-ID: <552778.merged.1795209543@nixpkgs.nixlore.dev>
-In-Reply-To: <552778@nixpkgs.nixlore.dev>
-References: <552778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mnemon: init at 0.2.14
+Date: Sun, 22 Nov 2026 05:16:38 +0000
+Message-ID: <552871.c7074656875@nixpkgs.nixlore.dev>
+In-Reply-To: <552871@nixpkgs.nixlore.dev>
+References: <552871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552778
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552871#issuecomment-7074656875
+X-GitHub-Login: EllianCarlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b79b348c113070686d48b700375ecf0aff5e0f5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552871`
+Commit: `7b6ecb28609a8d2d0248c30fe90e8783b2a7ced8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mnemon
