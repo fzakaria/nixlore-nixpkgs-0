@@ -1,56 +1,59 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dep-scan: 6.3.1 -> 6.3.2
-Date: Sun, 22 Nov 2026 09:43:23 +0000
-Message-ID: <591671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.appthreat-vulnerability-db: 6.7.2 -> 6.7.8
+Date: Sun, 22 Nov 2026 09:43:24 +0000
+Message-ID: <591671.patch.06fd27fcecfb@nixpkgs.nixlore.dev>
+In-Reply-To: <591671@nixpkgs.nixlore.dev>
+References: <591671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671/commits/06fd27fcecfbb3f7f8bf37684a70970398e52463
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/owasp-dep-scan/dep-scan/releases/tag/v6.3.2
-Diff: https://github.com/owasp-dep-scan/dep-scan/compare/v6.3.1...v6.3.2
+Changelog: https://github.com/AppThreat/vulnerability-db/releases/tag/v6.7.8
+Diff: https://github.com/AppThreat/vulnerability-db/compare/v6.7.2...v6.7.8
 
-Nixos test can't be run now if you don't have systemd nspawn features configured like `uid-range` etc.
-Related https://github.com/NixOS/nixpkgs/issues/555640.
-I opened https://github.com/NixOS/nixpkgs/pull/591673 to migrate it to a runCommand test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591671
-base-commit: 5d2e14a6807b22f80c6b2770442a12d662cc36af
+ .../python-modules/appthreat-vulnerability-db/default.nix   | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+index 006d637e9ad3..4bed8f193f55 100644
+--- a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
++++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+@@ -9,6 +9,7 @@
+   msgpack,
+   oras,
+   orjson,
++  packaging,
+   packageurl-python,
+   pydantic,
+   pytest-cov-stub,
+@@ -23,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "appthreat-vulnerability-db";
+-  version = "6.7.2";
++  version = "6.7.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AppThreat";
+     repo = "vulnerability-db";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XgVOq8+U2FrhL3lauwyk7onSojtbfxWPmGySLD4qCPA=";
++    hash = "sha256-w5TOQOU/b6qRkFlyo7AANYrj2Vnt7/Bwlkkm0xeeSuU=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -47,6 +48,7 @@ buildPythonPackage (finalAttrs: {
+     httpx
+     msgpack
+     orjson
++    packaging
+     packageurl-python
+     pydantic
+     rich
