@@ -1,27 +1,15 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fvwm3: 1.1.0 -> 1.1.5
-Date: Sun, 22 Nov 2026 16:24:46 +0000
-Message-ID: <591476.rc4658932254@nixpkgs.nixlore.dev>
-In-Reply-To: <591476.rc4657814420@nixpkgs.nixlore.dev>
-References: <591476@nixpkgs.nixlore.dev> <591476.rc4657814420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.stac-validator:_rename_to_stac-?= =?utf-8?q?valid_following_upstre=E2=80=A6?=
+Date: Sun, 22 Nov 2026 16:51:23 +0000
+Message-ID: <591498.c7082393412@nixpkgs.nixlore.dev>
+In-Reply-To: <591498@nixpkgs.nixlore.dev>
+References: <591498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591476#discussion_r4658932254
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591498#issuecomment-7082393412
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fv/fvwm3/package.nix b/pkgs/by-name/fv/fvwm3/package.nix
-> @@ -58,29 +70,34 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    pythonPath = [
->      python3Packages.pyxdg
->    ];
->  
-> -  configureFlags = [
-> -    (lib.enableFeature true "mandoc")
-> +  # There is script named `build` in project root, so rename build dir to avoid conflict.
-> +  mesonBuildDir = finalAttrs.pname;
-
-Done
+@NixOS/geospatial please review :-)
