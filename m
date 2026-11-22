@@ -1,95 +1,24 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idris: fix build of Setup.hs with Cabal >= 3.14
-Date: Sun, 22 Nov 2026 16:30:29 +0000
-Message-ID: <591776.patch.b894680e7c86@nixpkgs.nixlore.dev>
-In-Reply-To: <591776@nixpkgs.nixlore.dev>
-References: <591776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] wrapFirefox: sign relocated darwin binaries
+Date: Sun, 22 Nov 2026 16:32:06 +0000
+Message-ID: <591777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591776/commits/b894680e7c863df8b3a788b5f863a5c60460e349
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 17 +++++---
- .../patches/idris-Setup-symbolic-paths.patch  | 41 +++++++++++++++++++
- 2 files changed, 53 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/patches/idris-Setup-symbolic-paths.patch
+Bot-based backport to `release-26.05`, triggered by a label in #591542.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 29711fe642f5..1b671a301d5a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1236,11 +1236,18 @@ with haskellLib;
-   idris = lib.pipe super.idris [
-     dontCheck
-     doJailbreak
--    (appendPatch (fetchpatch {
--      name = "idris-bumps.patch";
--      url = "https://github.com/idris-lang/Idris-dev/compare/c99bc9e4af4ea32d2172f873152b76122ee4ee14...cf78f0fb337d50f4f0dba235b6bbe67030f1ff47.patch";
--      hash = "sha256-RCMIRHIAK1PCm4B7v+5gXNd2buHXIqyAxei4bU8+eCk=";
--    }))
-+    (appendPatches (
-+      [
-+        (fetchpatch {
-+          name = "idris-bumps.patch";
-+          url = "https://github.com/idris-lang/Idris-dev/compare/c99bc9e4af4ea32d2172f873152b76122ee4ee14...cf78f0fb337d50f4f0dba235b6bbe67030f1ff47.patch";
-+          hash = "sha256-RCMIRHIAK1PCm4B7v+5gXNd2buHXIqyAxei4bU8+eCk=";
-+        })
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast self.ghc.version "9.12") [
-+        ./patches/idris-Setup-symbolic-paths.patch
-+      ]
-+    ))
-   ];
- 
-   # https://hydra.nixos.org/build/42769611/nixlog/1/raw
-diff --git a/pkgs/development/haskell-modules/patches/idris-Setup-symbolic-paths.patch b/pkgs/development/haskell-modules/patches/idris-Setup-symbolic-paths.patch
-new file mode 100644
-index 000000000000..63b09ce8155b
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/idris-Setup-symbolic-paths.patch
-@@ -0,0 +1,41 @@
-+Make Setup.hs of idris-1.3.4 compatible with Cabal's symbolic path API (without backwards compat).
-+
-+--- a/Setup.hs	2026-11-22 16:50:14.414470022 +0100
-++++ b/Setup.hs	2026-11-22 17:16:14.537713307 +0100
-+@@ -17,6 +17,7 @@
-+ import Distribution.Simple.Utils
-+ import Distribution.Compiler
-+ import Distribution.PackageDescription
-++import Distribution.Utils.Path (makeSymbolicPath)
-+ import Distribution.Text
-+ import Distribution.Verbosity
-+ 
-+@@ -42,7 +43,7 @@
-+ (<//>) = (Px.</>)
-+ idrisCmd local = Px.joinPath $ splitDirectories $ ".." <//> ".." <//> buildDir local <//> "idris" <//> "idris"
-+ #else
-+-idrisCmd local = ".." </> ".." </>  buildDir local </>  "idris" </>  "idris"
-++idrisCmd local = ".." </> ".." </>  interpretSymbolicPathLBI local (buildDir local) </>  "idris" </>  "idris"
-+ #endif
-+ 
-+ -- -----------------------------------------------------------------------------
-+@@ -186,8 +187,8 @@
-+ idrisConfigure _ flags pkgdesc local = do
-+     configureRTS
-+     withLibLBI pkgdesc local $ \lib libcfg -> do
-+-      let libAutogenDir = autogenComponentModulesDir local libcfg
-+-      let libDirs = extraLibDirs $ libBuildInfo lib
-++      let libAutogenDir = interpretSymbolicPathLBI local $ autogenComponentModulesDir local libcfg
-++      let libDirs = map (interpretSymbolicPathLBI local) $ extraLibDirs $ libBuildInfo lib
-+       generateBuildFlagsModule verbosity libAutogenDir libDirs
-+       generateVersionModule verbosity libAutogenDir (isRelease (configFlags local))
-+       if isFreestanding $ configFlags local
-+@@ -304,7 +305,7 @@
-+ fixPkg pkg target = pkg { dataDir = target }
-+ 
-+ idrisTestHook args pkg local hooks flags = do
-+-  let target = datadir $ L.absoluteInstallDirs pkg local NoCopyDest
-++  let target = makeSymbolicPath $ datadir $ L.absoluteInstallDirs pkg local NoCopyDest
-+   testHook simpleUserHooks args (fixPkg pkg target) local hooks flags
-+ 
-+ -- -----------------------------------------------------------------------------
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591777
+base-commit: eb95bde2a52368b884092b84eeb48672add2edc2
