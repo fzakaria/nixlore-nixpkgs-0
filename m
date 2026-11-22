@@ -1,53 +1,84 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.hydropeak-opendata: init at 0.3.0
-Date: Sun, 22 Nov 2026 23:26:15 +0000
-Message-ID: <591902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hydropeak-opendata: init at 0.3.0
+Date: Sun, 22 Nov 2026 23:26:16 +0000
+Message-ID: <591902.patch.1c31afd2aef3@nixpkgs.nixlore.dev>
+In-Reply-To: <591902@nixpkgs.nixlore.dev>
+References: <591902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591902/commits/1c31afd2aef3861ffd6c765b3fcd73041a34fd71
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/hydropeak-opendata/
-- https://github.com/Beat-YT/hydropeak-opendata
-- https://www.home-assistant.io/integrations/hydroquebec_peak/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591902
-base-commit: f1360bd414b10588e73cd88905a02522aa70954a
+ .../hydropeak-opendata/default.nix            | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hydropeak-opendata/default.nix
+
+diff --git a/pkgs/development/python-modules/hydropeak-opendata/default.nix b/pkgs/development/python-modules/hydropeak-opendata/default.nix
+new file mode 100644
+index 000000000000..5dccfbd11eb2
+--- /dev/null
++++ b/pkgs/development/python-modules/hydropeak-opendata/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pytest-aiohttp,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "hydropeak-opendata";
++  version = "0.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Beat-YT";
++    repo = "hydropeak-opendata";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-09f8SjY3OEYU3PkOHFjsUmqKNw+hCi/ZY56f7UjZ7w0=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "hydropeak_opendata" ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Asynchronous client for Hydro-Quebec peak events open data";
++    homepage = "https://github.com/Beat-YT/hydropeak-opendata";
++    changelog = "https://github.com/Beat-YT/hydropeak-opendata/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6c7a7b0cc87..b1d72ff23865 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8253,6 +8253,8 @@ self: super: with self; {
+ 
+   hydrogram = callPackage ../development/python-modules/hydrogram { };
+ 
++  hydropeak-opendata = callPackage ../development/python-modules/hydropeak-opendata { };
++
+   hydrus-api = callPackage ../development/python-modules/hydrus-api { };
+ 
+   hypchat = callPackage ../development/python-modules/hypchat { };
