@@ -1,12 +1,12 @@
 From: "tjswysqh-afk" <225861314+tjswysqh-afk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] rosec: embed packaged wasm provider digests
-Date: Sun, 22 Nov 2026 09:09:03 +0000
-Message-ID: <591653.patch.e297d85bd7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/rosec: cover packaged providers
+Date: Sun, 22 Nov 2026 09:09:04 +0000
+Message-ID: <591653.patch.b94a52a94ce4@nixpkgs.nixlore.dev>
 In-Reply-To: <591653@nixpkgs.nixlore.dev>
 References: <591653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591653/commits/e297d85bd7cfac08815a3cffda155621f3931f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591653/commits/b94a52a94ce45dc7b00a07231261cdd8263f2680
 X-GitHub-Login: tjswysqh-afk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Grok grok-4.7
 ---
- pkgs/by-name/ro/rosec/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ nixos/tests/rosec.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ro/rosec/package.nix b/pkgs/by-name/ro/rosec/package.nix
-index a2f75b9b3983..c05061b57d8d 100644
---- a/pkgs/by-name/ro/rosec/package.nix
-+++ b/pkgs/by-name/ro/rosec/package.nix
-@@ -13,6 +13,7 @@
-   zstd,
-   nixosTests,
-   nix-update-script,
-+  runCommand,
-   provider ? [ ],
- }:
- symlinkJoin (
-@@ -20,6 +21,29 @@ symlinkJoin (
-   let
-     inherit (finalAttrs) version;
+diff --git a/nixos/tests/rosec.nix b/nixos/tests/rosec.nix
+index d1c844c053f6..8b9429ba917c 100644
+--- a/nixos/tests/rosec.nix
++++ b/nixos/tests/rosec.nix
+@@ -26,6 +26,7 @@ in
  
-+    # Upstream embeds this file at host compile time (rosec-wasm/build.rs).
-+    # Paths are the provider outputs themselves: discovery scans those
-+    # directories, and trust is the exact path plus both file hashes.
-+    # symlinkJoin would present a different path, which would fail closed.
-+    packagedProvidersManifest = runCommand "rosec-packaged-providers.json" { } ''
-+      set -eu
-+      {
-+        echo '['
-+        ${lib.concatMapStringsSep "\n        echo ','\n" (p: ''
-+          wasm="${p}/lib/rosec/providers/${p.rosecWasmFile}"
-+          policy="$wasm.policy.toml"
-+          test -f "$wasm"
-+          test -f "$policy"
-+          wasm_sha256=$(sha256sum "$wasm" | cut -d' ' -f1)
-+          policy_sha256=$(sha256sum "$policy" | cut -d' ' -f1)
-+          printf '  {"path":"%s","wasm_sha256":"%s","policy_sha256":"%s"}' \
-+            "$wasm" "$wasm_sha256" "$policy_sha256"
-+        '') provider}
-+        echo
-+        echo ']'
-+      } > "$out"
-+    '';
+       services.rosec = {
+         enable = true;
++        package = pkgs.rosecFull;
+         pam.enable = true;
+       };
+ 
+@@ -71,6 +72,13 @@ in
+           assert "Active: active (running)" in output
+           machine.succeed("su - alice -c 'busctl --user list | grep -q org.freedesktop.impl.portal.desktop.rosec'")
+ 
++      with subtest("source-built WASM providers are trusted by package digest"):
++          kinds = machine.succeed("su - alice -c 'rosec provider kinds'")
++          assert "bitwarden-pm" in kinds, kinds
++          validated = machine.succeed("su - alice -c 'rosec provider validate'")
++          assert "bitwarden-pm" in validated, validated
++          assert "embedded package hashes" in validated, validated
 +
-     src = fetchFromGitHub {
-       owner = "jmylchreest";
-       repo = "rosec";
-@@ -67,6 +91,9 @@ symlinkJoin (
-         stdenv.cc.cc.lib
-         zstd
-       ];
-+      env = lib.optionalAttrs (provider != [ ]) {
-+        ROSEC_PACKAGED_PROVIDERS = packagedProvidersManifest;
-+      };
+       with subtest("PAM is configured with pam_rosec"):
+           login_pam = machine.succeed("cat /etc/pam.d/login")
  
-       preCheck = ''
-         # 0.0.40 tests spawn dbus-daemon, which opens the compiled-in
