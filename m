@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiovodafone: 3.3.12 -> 3.3.13
-Date: Sun, 22 Nov 2026 11:20:27 +0000
-Message-ID: <591703.patch.485ab790200d@nixpkgs.nixlore.dev>
-In-Reply-To: <591703@nixpkgs.nixlore.dev>
-References: <591703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hypothesis: update source hash
+Date: Sun, 22 Nov 2026 11:21:36 +0000
+Message-ID: <591699.r6011960868@nixpkgs.nixlore.dev>
+In-Reply-To: <591699@nixpkgs.nixlore.dev>
+References: <591699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591703/commits/485ab790200d782a491696043a20a5b850169a50
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591699#pullrequestreview-6011960868
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aiovodafone/compare/v3.3.12...v3.3.13
-
-Changelog: https://github.com/chemelli74/aiovodafone/blob/v3.3.13/CHANGELOG.md
----
- pkgs/development/python-modules/aiovodafone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-index 03a5d1431c2f..3ccb509ae0ab 100644
---- a/pkgs/development/python-modules/aiovodafone/default.nix
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiovodafone";
--  version = "3.3.12";
-+  version = "3.3.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aiovodafone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bM6DLHTkwNEXgLHAZsSwrIhgxoJ0RhUc4K+ilczJaV0=";
-+    hash = "sha256-ibeatENXzIiFNnD0OktlmNiDEld6GcIUtf3n2Vjw6vs=";
-   };
- 
-   postPatch = ''
+The PR's base branch is set to `master`, but this PR causes 21428 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
