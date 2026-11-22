@@ -1,68 +1,54 @@
-From: "smaeul" <smaeul@users.noreply.github.com>
+From: "Samuel Holland" <samuel@sholland.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/rustc-wrapper: override crt-static more forcefully
-Date: Sun, 22 Nov 2026 15:18:29 +0000
-Message-ID: <591764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/rustc-wrapper: override crt-static more forcefully
+Date: Sun, 22 Nov 2026 15:18:30 +0000
+Message-ID: <591764.patch.2a02eda137c8@nixpkgs.nixlore.dev>
+In-Reply-To: <591764@nixpkgs.nixlore.dev>
+References: <591764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591764/commits/2a02eda137c8c3ad66da1cec3d169f417839e84c
 X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some projects now set `+crt-static` in their `.cargo/config.toml`\[1]\[2], which overrides the `-crt-static` flag from the current `rustc-wrapper`. Move our flag to the end of the command line so it overrides whatever the project set. Also override `link-self-contained` for similar reasons.
+Some projects now set +crt-static in their .cargo/config.toml[1][2],
+which overrides the -crt-static flag from the current rustc-wrapper.
+Move our flag to the end of the command line so it overrides whatever
+the project set. Also override link-self-contained for similar reasons.
 
-\[1]: https://github.com/BurntSushi/ripgrep/commit/c33f6237199cd3ae6f884f5fe0f6ccf57f805a28
-\[2]: https://github.com/nextest-rs/nextest/commit/e55e1e99d07fa98dfb792a512606f4d943608848
-
-The immediate motivation here is fixing the build of `pkgs.cargo-nextest`, but instead of patching `.cargo/config.toml` in each package, I think this should solve the problem everywhere.
-
-This problem is now causing more build failures because of https://github.com/NixOS/nixpkgs/issues/570943. When bundling native libraries, statically linking the final binary would work. But now we are forcing the use of system libraries (e.g. `zstd` for `cargo-nextest`), which only exist as shared libraries, and this causes linker failures:
-```
-   Compiling nextest-runner v0.127.0 (/build/source/nextest-runner)
-error: linking with `/nix/store/2m44blh4gd7x1kzhzrw2g53crqmrvnd6-gcc-wrapper-16.2.0/bin/cc` failed: exit status: 1
-  |
-  = note:  "/nix/store/2m44blh4gd7x1kzhzrw2g53crqmrvnd6-gcc-wrapper-16.2.0/bin/cc" "-m64" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/self-contained/crt1.o" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/self-contained/crti.o" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/self-contained/crtbegin.o" "/build/source/target/powerpc64le-unknown-linux-musl/release/deps/rustcdM1xNU/symbols.o" "<2 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/build/source/target/powerpc64le-unknown-linux-musl/release/deps/{...}.rlib" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*}.rlib" "-lunwind" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/liblibc-*.rlib" "-lc" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/{librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-L" "/build/source/target/powerpc64le-unknown-linux-musl/release/deps/rustcdM1xNU/raw-dylibs" "-Wl,-Bdynamic" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-nostartfiles" "-L" "/nix/store/w0xcypg213zbq3cpfwgqnkszpkvc4lbb-zstd-1.5.7/lib" "-L" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/self-contained" "-L" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib" "-o" "/build/source/target/powerpc64le-unknown-linux-musl/release/deps/cargo_nextest-20927cee39ac64cf" "-Wl,--gc-sections" "-static" "-no-pie" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-nodefaultlibs" "/build/source/target/powerpc64le-unknown-linux-musl/release/deps/cargo_nextest_audit_data.o" "-Wl,-u,AUDITABLE_VERSION_INFO" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/self-contained/crtend.o" "<sysroot>/lib/rustlib/powerpc64le-unknown-linux-musl/lib/self-contained/crtn.o"
-  = note: some arguments are omitted. use `--verbose` to show all linker arguments
-  = note: /nix/store/6q09y4hma89cy7a63x2nnl6ay0qhbrbh-binutils-2.46/bin/ld.bfd: cannot find -lzstd: Invalid argument
-          /nix/store/6q09y4hma89cy7a63x2nnl6ay0qhbrbh-binutils-2.46/bin/ld.bfd: have you installed the static version of the zstd library ?
-          collect2: error: ld returned 1 exit status
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - [x] powerpc64le-linux-musl
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+[1]: https://github.com/BurntSushi/ripgrep/commit/c33f6237199cd3ae6f884f5fe0f6ccf57f805a28
+[2]: https://github.com/nextest-rs/nextest/commit/e55e1e99d07fa98dfb792a512606f4d943608848
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591764
-base-commit: 8e8ab0fd6f2d29ab4764d67d1a374fd4264fe05c
+ pkgs/build-support/rust/rustc-wrapper/default.nix      | 2 +-
+ pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
+index 6b4de1c2964d..d568aafb0cee 100644
+--- a/pkgs/build-support/rust/rustc-wrapper/default.nix
++++ b/pkgs/build-support/rust/rustc-wrapper/default.nix
+@@ -27,7 +27,7 @@ let
+   # anyway.
+   defaultArgs = lib.optionalString (
+     with rustc-unwrapped.stdenv.targetPlatform; isMusl && !isStatic
+-  ) "-C target-feature=-crt-static";
++  ) "-C link-self-contained=no -C target-feature=-crt-static";
+ in
+ runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
+   {
+diff --git a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
+index d006a38032bd..5c51cc64a830 100644
+--- a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
++++ b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
+@@ -13,8 +13,8 @@ for arg; do
+     esac
+ done
+ 
+-extraBefore=(@defaultArgs@ "${defaultSysroot[@]}")
+-extraAfter=($@extraFlagsVar@)
++extraBefore=("${defaultSysroot[@]}")
++extraAfter=(@defaultArgs@ $@extraFlagsVar@)
+ 
+ # Optionally print debug info.
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
