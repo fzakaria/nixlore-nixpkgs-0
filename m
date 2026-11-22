@@ -1,87 +1,59 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickwit: 0.9.1 -> 0.9.3
-Date: Thu, 19 Nov 2026 06:08:06 +0000
-Message-ID: <582489.c7001281965@nixpkgs.nixlore.dev>
-In-Reply-To: <582489@nixpkgs.nixlore.dev>
-References: <582489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-paperless-exporter: init at 0.0.10
+Date: Sun, 22 Nov 2026 02:30:55 +0000
+Message-ID: <582477.c7072953763@nixpkgs.nixlore.dev>
+In-Reply-To: <582477@nixpkgs.nixlore.dev>
+References: <582477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582489#issuecomment-7001281965
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582477#issuecomment-7072953763
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds with these changes:
+## :white_check_mark: `nixpkgs-review` result
 
-```diff
-diff --git a/pkgs/by-name/qu/quickwit/package.nix b/pkgs/by-name/qu/quickwit/package.nix
-index 20f4183759cf..8311c1fd4e2d 100644
---- a/pkgs/by-name/qu/quickwit/package.nix
-+++ b/pkgs/by-name/qu/quickwit/package.nix
-@@ -5,8 +5,18 @@
- 
-   # rust
-   rustPlatform,
-+  aws-lc,
-+  cyrus_sasl,
-+  libz,
-+  lz4,
-+  oniguruma,
-+  openssl,
-+  pkg-config,
-   protobuf,
-+  rdkafka,
-   rust-jemalloc-sys,
-+  sqlite,
-+  zstd,
- 
-   # nodejs
-   fetchYarnDeps,
-@@ -55,7 +65,22 @@ in
- rustPlatform.buildRustPackage (finalAttrs: {
-   inherit pname version src;
- 
--  buildInputs = [ rust-jemalloc-sys ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    cyrus_sasl
-+    libz
-+    lz4
-+    oniguruma
-+    openssl
-+    rdkafka
-+    rust-jemalloc-sys
-+    sqlite
-+    zstd
-+  ];
- 
-   postPatch = ''
-     substituteInPlace ./quickwit-ingest/build.rs \
-@@ -75,9 +100,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bin=quickwit"
-   ];
- 
-+  cargoTestFlags = [
-+    "--workspace"
-+    # require network access
-+    "--exclude quickwit-lambda-client"
-+    "--exclude quickwit-serve"
-+  ];
-+
-   preBuild = ''
--    mkdir -p quickwit-ui/build
--    cp -r ${quickwit-ui}/* quickwit-ui/build
-+    rm -rf quickwit-ui/build
-+    cp -r ${quickwit-ui}/lib/node_modules/quickwit-ui/public quickwit-ui/build
-   '';
- 
-   env = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 582477`
+Commit: [`2b1a5578ea670d26ec83b28354619e436d9893dd`](https://github.com/NixOS/nixpkgs/commit/2b1a5578ea670d26ec83b28354619e436d9893dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b1a5578ea670d26ec83b28354619e436d9893dd..pull/582477/head))
+Merge: [`4accb0113a67574377dde30321097cd9b8f6f15a`](https://github.com/NixOS/nixpkgs/commit/4accb0113a67574377dde30321097cd9b8f6f15a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/44976210192/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/vhn0r5jgd8k1w344jk3lbxsll7gb99ip-prometheus-paperless-exporter-0.0.10
 ```
-With the change in preBuild it no longer tries to bundle 1.5 GB of node_modules in the binary..
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/is4ap90s0gy7pbkl7wy4scfk3j1lxq7l-prometheus-paperless-exporter-0.0.10
+```
+---
+### `x86_64-linux`
 
-It still fails some tests. Maybe that would be fixed when using nextest and the ci profile. Also I didn't check if all buildInputs are really required.
+  :white_check_mark: 1 package built:
+
+- prometheus-paperless-exporter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-paperless-exporter
