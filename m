@@ -1,53 +1,49 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] super-productivity: 20.0.0 -> 20.1.0
-Date: Sun, 22 Nov 2026 08:20:01 +0000
-Message-ID: <591637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] super-productivity: 20.0.0 -> 20.1.0
+Date: Sun, 22 Nov 2026 08:20:02 +0000
+Message-ID: <591637.patch.c4f990019cde@nixpkgs.nixlore.dev>
+In-Reply-To: <591637@nixpkgs.nixlore.dev>
+References: <591637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591637/commits/c4f990019cdebc64b53dc3747e8018fbebe61728
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Super Productivity from 20.0.0 to [20.1.0](https://github.com/super-productivity/super-productivity/releases/tag/v20.1.0), and add yzx9 as a maintainer.
-
-Use a fresh temporary npm cache for each lockfile. With a shared `/tmp`, the previous build phase could copy unrelated files from an existing `/tmp/cache` into the fixed-output dependency cache and then delete the originals.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude-Code:GPT-6.2
+Assisted-by: Claude-Code:GLM-5.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591637
-base-commit: 7ddf214bcb7768d06195319721b41310368a8726
+ pkgs/by-name/su/super-productivity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+index 5bfa61c44b5b..0907d8f0c7e1 100644
+--- a/pkgs/by-name/su/super-productivity/package.nix
++++ b/pkgs/by-name/su/super-productivity/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "super-productivity";
+-  version = "20.0.0";
++  version = "20.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "super-productivity";
+     repo = "super-productivity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EWABP8wTr/dJbQhugyEa8a3KE+qbxbbi9CBLm2o8ERE=";
++    hash = "sha256-w6vPWekIHow9if1pULoqEezTK7tvp5xGQ3XGLzBVCmU=";
+   };
+ 
+   # Use custom fetcher for deps because super-productivity uses multiple
+@@ -71,7 +71,7 @@ buildNpmPackage (finalAttrs: {
+       dontInstall = true;
+ 
+       outputHashMode = "recursive";
+-      hash = "sha256-4QvCAjQ6B2J5Ln5JVS7olS4HdLs1mFoM3EQzIh/5Fio=";
++      hash = "sha256-0W7LWxsyQQ/qtmD6pPgL7K27ayTR2xFWltqG0mN3bDQ=";
+     }
+   );
+ 
