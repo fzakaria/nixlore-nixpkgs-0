@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ddev: 1.25.5 -> 1.25.6
-Date: Sun, 22 Nov 2026 09:30:59 +0000
-Message-ID: <591663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddev: 1.25.5 -> 1.25.6
+Date: Sun, 22 Nov 2026 09:31:00 +0000
+Message-ID: <591663.patch.61ad9dc66a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <591663@nixpkgs.nixlore.dev>
+References: <591663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591663/commits/61ad9dc66a8b47387bfdddbe71918d9ba46b8b0d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591112.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a61683194b42790c1c020bacbaf507f3498ceec3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591663
-base-commit: eeacae5137677fe21f89b55bd7b1d36a5d856da4
+ pkgs/by-name/dd/ddev/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
+index 4c98a8898fd6..1287aa22550d 100644
+--- a/pkgs/by-name/dd/ddev/package.nix
++++ b/pkgs/by-name/dd/ddev/package.nix
+@@ -20,13 +20,13 @@ let
+ in
+ buildGo127Module (finalAttrs: {
+   pname = "ddev";
+-  version = "1.25.5";
++  version = "1.25.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ddev";
+     repo = "ddev";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-nc361cyYVOWCTLh1YsAXSFL3zTcctaOLfUkNhvs0wlQ=";
++    hash = "sha256-d06qkO967YFRIhhiqYDFOpFIvFSfbrUqRTjRT9Nk0DU=";
+   };
+ 
+   postPatch = ''
