@@ -1,15 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: init at 5.11.0
-Date: Fri, 20 Nov 2026 22:19:06 +0000
-Message-ID: <550840.closed.1795213146@nixpkgs.nixlore.dev>
-In-Reply-To: <550840@nixpkgs.nixlore.dev>
-References: <550840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: modernize
+Date: Sun, 22 Nov 2026 18:07:56 +0000
+Message-ID: <550766.c7083367636@nixpkgs.nixlore.dev>
+In-Reply-To: <550766@nixpkgs.nixlore.dev>
+References: <550766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550840
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550766#issuecomment-7083367636
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3530
