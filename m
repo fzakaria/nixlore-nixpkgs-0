@@ -1,35 +1,27 @@
-From: "Anish Pallati" <i@anish.land>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] ytui-music: avoid prefetching src twice in updateScript
-Date: Sun, 22 Nov 2026 23:06:00 +0000
-Message-ID: <591897.patch.0b23afca80a0@nixpkgs.nixlore.dev>
-In-Reply-To: <591897@nixpkgs.nixlore.dev>
-References: <591897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hvt: 0.2.0 -> 0.2.1
+Date: Sun, 22 Nov 2026 23:09:13 +0000
+Message-ID: <591896.c7087354578@nixpkgs.nixlore.dev>
+In-Reply-To: <591896@nixpkgs.nixlore.dev>
+References: <591896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591897/commits/0b23afca80a02fb83e7fa11fb87784d2fb3cd7bf
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591896#issuecomment-7087354578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/yt/ytui-music/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yt/ytui-music/package.nix b/pkgs/by-name/yt/ytui-music/package.nix
-index d2c45c10e931..f40f43f4c197 100644
---- a/pkgs/by-name/yt/ytui-music/package.nix
-+++ b/pkgs/by-name/yt/ytui-music/package.nix
-@@ -75,7 +75,10 @@ rustPlatform.buildRustPackage {
-       })
-       (nix-update-script {
-         # Updating `cargoHash`
--        extraArgs = [ "--version=skip" ];
-+        extraArgs = [
-+          "--version=skip"
-+          "--no-src"
-+        ];
-       })
-     ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591896`
+Commit: `5de251b460fb312f309147ad5d091dfde1d01ac5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hvt
