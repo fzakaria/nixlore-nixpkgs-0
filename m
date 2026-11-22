@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libinput: modernize
-Date: Sun, 22 Nov 2026 18:07:56 +0000
-Message-ID: <550766.c7083367636@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 18:37:44 +0000
+Message-ID: <550766.c7083747997@nixpkgs.nixlore.dev>
 In-Reply-To: <550766@nixpkgs.nixlore.dev>
 References: <550766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550766#issuecomment-7083367636
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550766#issuecomment-7083747997
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3530
+Most of the things here were already done with 2d799f8b5d22e38e77e7f05d1ae5dc7db004de12, only enabling `structuredAttrs` is new. Please rebase to fix the merge conflicts.
