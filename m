@@ -1,15 +1,25 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "pharra" <pharra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.siuba: fix build with pandas 3
-Date: Sat, 21 Nov 2026 23:59:35 +0000
-Message-ID: <591189.c7071237365@nixpkgs.nixlore.dev>
-In-Reply-To: <591189@nixpkgs.nixlore.dev>
-References: <591189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: patchelf OpenSSL 3 libraries in vscode for Copilot SDK runtime
+Date: Sun, 22 Nov 2026 00:21:46 +0000
+Message-ID: <591155.rc4655741995@nixpkgs.nixlore.dev>
+In-Reply-To: <591155.rc4653625565@nixpkgs.nixlore.dev>
+References: <591155@nixpkgs.nixlore.dev> <591155.rc4653625565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591189#issuecomment-7071237365
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591155#discussion_r4655741995
+X-GitHub-Login: pharra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left a comment upstream in the existing issue https://github.com/machow/siuba/issues/486, although upstream does not seem particularly maintained, so we might want to remove this package after the 26.11 release.
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -501,6 +501,10 @@ stdenv.mkDerivation (
+>            --add-needed ${libglvnd}/lib/libGL.so.1 \
+>            --add-needed ${libglvnd}/lib/libEGL.so.1 \
+>            $out/lib/${libraryName}/${executableName}
+> +
+> +        patchelf \
+> +          --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+> +          $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/runtime.node
+
+fixed
