@@ -1,50 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] haskellPackages.singletons-base: fix test suite execution
-Date: Sun, 22 Nov 2026 18:24:43 +0000
-Message-ID: <591805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.singletons-base: fix test suite execution
+Date: Sun, 22 Nov 2026 18:24:44 +0000
+Message-ID: <591805.patch.f5763ee7bc99@nixpkgs.nixlore.dev>
+In-Reply-To: <591805@nixpkgs.nixlore.dev>
+References: <591805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591805/commits/f5763ee7bc9995a14f8907fa6afe14669ae7f4d8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The test suite failed since it tried to pass a relative path to GHC
+while invoking it from a different directory. Upstream has provided a
+patch for this problem since: https://github.com/goldfirere/singletons/pull/636
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591805
-base-commit: 1ba03edaf01e6fe500a2e7fb5bf7968a564ebc0f
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 29711fe642f5..96d999e183f0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3095,6 +3095,18 @@ with haskellLib;
+     simple-get-opt = self.simple-get-opt_0_4;
+   };
+ 
++  # Make test suite work with Setup.hs / from Hackage tarball
++  # https://github.com/goldfirere/singletons/pull/636
++  singletons-base = appendPatches [
++    (pkgs.fetchpatch {
++      name = "singletons-base-absolute-package-db-path.patch";
++      url = "https://github.com/goldfirere/singletons/commit/7c0f6e2253824d1dcc2dfcea12bfec22e9cd68d2.patch";
++      hash = "sha256-IzBvCK+yJhGR6ISm+GAAhYrSPZlRplkmkqx50RzOFJw=";
++      relative = "singletons-base";
++      excludes = [ "CHANGES.md" ];
++    })
++  ] super.singletons-base;
++
+   # 2025-04-23: jailbreak to allow megaparsec >= 9.7
+   # 2025-04-23: test data missing from tarball
+   crucible-syntax = doJailbreak (dontCheck super.crucible-syntax);
