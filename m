@@ -1,27 +1,21 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flake-edit: 0.4.0 -> 0.4.1
-Date: Sun, 22 Nov 2026 12:43:17 +0000
-Message-ID: <590943.c7079305547@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 13:02:07 +0000
+Message-ID: <590943.c7079521471@nixpkgs.nixlore.dev>
 In-Reply-To: <590943@nixpkgs.nixlore.dev>
 References: <590943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590943#issuecomment-7079305547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590943#issuecomment-7079521471
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks @yzhou216, I will check what is going on there. From the logs it seems like a sandbox issue that was already there? I will address it in a separate PR. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Nit, non-blocking: rev = "v${finalAttrs.version}" could be tag.
 
-Command: `nixpkgs-review pr 590943`
-Commit: `d21b5e7ee009d53f8ca4df7d47f244b147d2f9e0`
+:+1: 
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- flake-edit
+@NixOS/nixpkgs-merge-bot merge
