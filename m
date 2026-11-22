@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vinc17fr" <vinc17fr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-cloud: 1.25.0 -> 1.46.0
-Date: Sat, 21 Nov 2026 15:54:52 +0000
-Message-ID: <554916.merged.1795276492@nixpkgs.nixlore.dev>
-In-Reply-To: <554916@nixpkgs.nixlore.dev>
-References: <554916@nixpkgs.nixlore.dev>
+Subject: Re: nixos/avahi-daemon: sandboxing breaks avahi's stale PID file recovery; one unclean stop makes every later start fail
+Date: Sun, 22 Nov 2026 02:45:11 +0000
+Message-ID: <554650.c7073100750@nixpkgs.nixlore.dev>
+In-Reply-To: <554650@nixpkgs.nixlore.dev>
+References: <554650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554916
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554650#issuecomment-7073100750
+X-GitHub-Login: vinc17fr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 538a344dd21df2950cbdd395988d9d1e3350db47.
+About the stale PID file, I've just reported https://github.com/avahi/avahi/issues/1018 (explanations found by AI).
