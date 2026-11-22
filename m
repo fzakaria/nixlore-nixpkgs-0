@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mobile-broadband-provider-info: 20240407 -> 20261111
-Date: Sun, 22 Nov 2026 21:02:08 +0000
-Message-ID: <591847.patch.b03fb4993ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <591847@nixpkgs.nixlore.dev>
-References: <591847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.django-filer: mark insecure
+Date: Sun, 22 Nov 2026 21:02:29 +0000
+Message-ID: <591848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591847/commits/b03fb4993ca6129eb0fac022d85f065f0079c35c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mobile-broadband-provider-info/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #591589.
 
-diff --git a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-index 20058aa6a22d..4cfb6e126db8 100644
---- a/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-+++ b/pkgs/by-name/mo/mobile-broadband-provider-info/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mobile-broadband-provider-info";
--  version = "20240407";
-+  version = "20261111";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-ib/v8hX0v/jpw/8uwlJQ/bCA0R6b+lnG/HGYKsAcgUo=";
-+    hash = "sha256-5ZHB0yfClpZLGumeb5RYlSsfjiczemvEs/Po5VAWoYI=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591848
+base-commit: 3fd4f56404f34acc57f80f0fb77571e402194bdc
