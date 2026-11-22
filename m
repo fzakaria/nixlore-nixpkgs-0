@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel-disk-usage: 0.24.0 -> 0.24.1
-Date: Sun, 22 Nov 2026 19:34:15 +0000
-Message-ID: <591821.patch.1f349f1096ad@nixpkgs.nixlore.dev>
-In-Reply-To: <591821@nixpkgs.nixlore.dev>
-References: <591821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bencher-cli: 0.6.16 -> 0.6.17
+Date: Sun, 22 Nov 2026 19:36:59 +0000
+Message-ID: <591773.c7084543578@nixpkgs.nixlore.dev>
+In-Reply-To: <591773@nixpkgs.nixlore.dev>
+References: <591773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591821/commits/1f349f1096ad14db0f0c1778b6f905a49b9365db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591773#issuecomment-7084543578
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parallel-disk-usage/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pa/parallel-disk-usage/package.nix b/pkgs/by-name/pa/parallel-disk-usage/package.nix
-index c6199ee19f2c..3455af2e78aa 100644
---- a/pkgs/by-name/pa/parallel-disk-usage/package.nix
-+++ b/pkgs/by-name/pa/parallel-disk-usage/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "parallel-disk-usage";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "KSXGitHub";
-     repo = "parallel-disk-usage";
-     tag = finalAttrs.version;
--    hash = "sha256-fxEiZGdBUYmPcTPDpcwlB8xYcA/zC+HBspNAUpg0Rgg=";
-+    hash = "sha256-kfqmwb8MScETGEImjCF6w6tnn5D3oomJ7H9GMoUkus4=";
-   };
- 
--  cargoHash = "sha256-goPN4O2HfSqyzfvJ8c6NqHSA3+S54tE8SgiYoAaeUW4=";
-+  cargoHash = "sha256-DYlX8+nPPPo9Mk/HxWYTFKrR8vRTsUTImN0Seq3hQU0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+@NixOS/nixpkgs-merge-bot merge
