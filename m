@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blocky: 0.36.0 -> 0.37.0
-Date: Sun, 22 Nov 2026 16:40:24 +0000
-Message-ID: <591556.merged.1795365624@nixpkgs.nixlore.dev>
-In-Reply-To: <591556@nixpkgs.nixlore.dev>
-References: <591556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regex: 2026.9.29 -> 2026.11.19
+Date: Sun, 22 Nov 2026 17:49:29 +0000
+Message-ID: <591573.r6013589090@nixpkgs.nixlore.dev>
+In-Reply-To: <591573@nixpkgs.nixlore.dev>
+References: <591573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591556
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591573#pullrequestreview-6013589090
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a3885c8fe2bec933e54f64d017eb440fcc99cd8.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
