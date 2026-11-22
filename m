@@ -1,23 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-edit: 0.4.0 -> 0.4.1
-Date: Sat, 21 Nov 2026 23:45:13 +0000
-Message-ID: <590943.r6008922810@nixpkgs.nixlore.dev>
-In-Reply-To: <590943@nixpkgs.nixlore.dev>
-References: <590943@nixpkgs.nixlore.dev>
+Subject: Re: vectorscan: execute popcnt instruction on machine not supporting it.
+Date: Sun, 22 Nov 2026 03:17:20 +0000
+Message-ID: <590951.c7073442692@nixpkgs.nixlore.dev>
+In-Reply-To: <590951@nixpkgs.nixlore.dev>
+References: <590951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590943#pullrequestreview-6008922810
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7073442692
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] source hash matches the v0.4.1 tag
-- [x] diff is only version and hashes
-- [x] follows current style guide
-
-Nit, non-blocking: `rev = "v${finalAttrs.version}"` could be `tag`.
-
-Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
+I'm going to revert the CFLAGS change in my PR since it doesn't actually fix the deeper issue of emitting bad instructions.
