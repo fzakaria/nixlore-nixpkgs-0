@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bencher-cli: 0.6.16 -> 0.6.17
-Date: Sun, 22 Nov 2026 20:24:08 +0000
-Message-ID: <591773.c7085222788@nixpkgs.nixlore.dev>
-In-Reply-To: <591773@nixpkgs.nixlore.dev>
-References: <591773@nixpkgs.nixlore.dev>
+Subject: Re: keepassxc: "Failed to authenticate with Quick Unlock: Polkit authorisation failed"
+Date: Sun, 22 Nov 2026 20:26:27 +0000
+Message-ID: <591817.c7085258861@nixpkgs.nixlore.dev>
+In-Reply-To: <591817@nixpkgs.nixlore.dev>
+References: <591817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591773#issuecomment-7085222788
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591817#issuecomment-7085258861
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Skyb0rg007 wants to merge this PR.
+> Have you tried adding the package to `environment.systemPackages`? Just calling the binary like you're doing in the VM test is not sufficient.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Skyb0rg007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Skyb0rg007 is a maintainer of all touched packages on the master branch.
+...huh! It hadn't occurred to me that having the package in `users.users.<name>.packages` would be insufficient.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It seems slightly odd to me that the authentication is entirely about the user, not the system, but still needs system-level configuration changes. As best I can tell, that's a limitation of the tools and interfaces though, and not something NixOS/Nixpkgs could work around.
+
+I do wonder if there's some way to make the fix more obvious.  I have KeePassXC installed on my systems using Home Manager, and I imagine there's a reasonable chunk of other users who have a similar setup.  I'm not sure what a good solution there would look like, though.
