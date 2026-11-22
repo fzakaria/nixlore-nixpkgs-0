@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
-Date: Sun, 22 Nov 2026 14:21:26 +0000
-Message-ID: <591727.c7080483745@nixpkgs.nixlore.dev>
-In-Reply-To: <591727@nixpkgs.nixlore.dev>
-References: <591727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chhoto-url: 7.5.5 -> 7.11.7
+Date: Sun, 22 Nov 2026 14:22:29 +0000
+Message-ID: <591716.c7080496485@nixpkgs.nixlore.dev>
+In-Reply-To: <591716@nixpkgs.nixlore.dev>
+References: <591716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#issuecomment-7080483745
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591716#issuecomment-7080496485
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(forgot to stage the hunk that disabled the jit-related tests)
+Thanks for the review! I changed the default of `CHHOTO_HEALTH_PORT` to `0` and switched to `lib.optionals` as suggested. The NixOS test now has a second node that runs with the default, so it checks that the service starts without the health server, while the existing node enables it on port 1729 and checks `/healthz`. I also squashed everything into one commit and filled in the PR template.
