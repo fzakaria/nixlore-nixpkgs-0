@@ -1,70 +1,58 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.libwwwperl: drop
-Date: Sun, 22 Nov 2026 21:54:59 +0000
-Message-ID: <591871.patch.1d036449ace7@nixpkgs.nixlore.dev>
-In-Reply-To: <591871@nixpkgs.nixlore.dev>
-References: <591871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcs: 5.42.0 -> 5.63.0
+Date: Sun, 22 Nov 2026 21:55:58 +0000
+Message-ID: <591872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591871/commits/1d036449ace77c9ae567de760ace490b4bfc41a8
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591872
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/biber-ms/package.nix | 1 -
- pkgs/top-level/perl-packages.nix     | 7 +++----
- 2 files changed, 3 insertions(+), 5 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/gcs/2026-11-15.log
 
-diff --git a/pkgs/by-name/bi/biber-ms/package.nix b/pkgs/by-name/bi/biber-ms/package.nix
-index b04a1493945a..9e7313e61e2b 100644
---- a/pkgs/by-name/bi/biber-ms/package.nix
-+++ b/pkgs/by-name/bi/biber-ms/package.nix
-@@ -53,7 +53,6 @@ perlPackages.buildPerlModule {
-     IPCRun3
-     LWPProtocolHttps
-     LWP # LWPUserAgent
--    libwwwperl
-     LinguaTranslit
-     ListAllUtils
-     ListMoreUtils
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 21d070d87632..36fc092cf520 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14655,7 +14655,7 @@ with self;
-       TryTiny
-       WebScraper
-       XMLLibXML
--      libwwwperl
-+      LWP
-     ];
-     meta = {
-       homepage = "https://finance-quote.sourceforge.net/";
-@@ -19052,8 +19052,6 @@ with self;
-     };
-   };
- 
--  libwwwperl = LWP;
--
-   libxml_perl = buildPerlPackage {
-     pname = "libxml-perl";
-     version = "0.08";
-@@ -39793,7 +39791,7 @@ with self;
-       URI
-       XMLXPathEngine
-       YAML
--      libwwwperl
-+      LWP
-     ];
-     meta = {
-       homepage = "https://github.com/miyagawa/web-scraper";
-@@ -40049,6 +40047,7 @@ with self;
-   IOstringy = self.IOStringy;
-   libintl_perl = self.libintl-perl;
-   libintlperl = self.libintl-perl;
-+  libwwwperl = self.LWP; # Accidental duplicate of the identical package was introduced under a different name
-   LWPProtocolconnect = self.LWPProtocolConnect;
-   LWPProtocolhttps = self.LWPProtocolHttps;
-   LWPUserAgent = self.LWP;
+Release: https://github.com/richardwilkes/gcs/releases/tag/v5.63.0
+Diff: https://github.com/richardwilkes/gcs/compare/v5.42.0...v5.63.0
+
+Upstream replaced the mupdf binding with pure go pdfview, aarch64-linux works again. Tested on all 3 platforms, included versionCheckHook.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591872
+base-commit: 66be7af433b5b7c1f3f0dbc1af73491111140e76
