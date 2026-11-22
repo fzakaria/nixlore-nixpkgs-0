@@ -1,76 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2026.11.04.08.17.stable_01 -> 0.2026.11.18.08.17.stable_04
-Date: Sun, 22 Nov 2026 08:59:26 +0000
-Message-ID: <591576.c7076859670@nixpkgs.nixlore.dev>
-In-Reply-To: <591576@nixpkgs.nixlore.dev>
-References: <591576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.20 -> 36.0.23
+Date: Sun, 22 Nov 2026 09:00:55 +0000
+Message-ID: <591605.c7076875537@nixpkgs.nixlore.dev>
+In-Reply-To: <591605@nixpkgs.nixlore.dev>
+References: <591605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591576#issuecomment-7076859670
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591605#issuecomment-7076875537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@ereslibre wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ereslibre is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 591576`
-Commit: [`fa34fbd17e2efd4515ef77cec0dad43b1771278f`](https://github.com/NixOS/nixpkgs/commit/fa34fbd17e2efd4515ef77cec0dad43b1771278f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa34fbd17e2efd4515ef77cec0dad43b1771278f..pull/591576/head))
-Merge: [`2365928247f80042a13d01e06a6ca0c53a6a8567`](https://github.com/NixOS/nixpkgs/commit/2365928247f80042a13d01e06a6ca0c53a6a8567)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45004592052/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/cmq06980brq6izfmq2n4nj84v2sldxyz-warp-terminal-0.2026.11.18.08.17.stable_04
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/6rqjfknsfbzcx0rfkk7glrnx17djwv4g-warp-terminal-0.2026.11.18.08.17.stable_04
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/h22dbppfi9z684dbj9bygmvm2l8z95yj-warp-terminal-0.2026.11.18.08.17.stable_04
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
