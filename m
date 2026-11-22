@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matterircd: 0.34.0 -> 0.35.0
-Date: Sun, 22 Nov 2026 07:29:06 +0000
-Message-ID: <591199.r6011051433@nixpkgs.nixlore.dev>
-In-Reply-To: <591199@nixpkgs.nixlore.dev>
-References: <591199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-secrets: 3.1.2 -> 3.2.0
+Date: Sun, 22 Nov 2026 07:33:56 +0000
+Message-ID: <591168.c7075989939@nixpkgs.nixlore.dev>
+In-Reply-To: <591168@nixpkgs.nixlore.dev>
+References: <591168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591199#pullrequestreview-6011051433
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591168#issuecomment-7075989939
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
