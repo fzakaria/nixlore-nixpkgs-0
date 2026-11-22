@@ -1,35 +1,41 @@
-From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lubelogger: add esch to maintainers
-Date: Sun, 22 Nov 2026 21:15:44 +0000
-Message-ID: <591855.patch.fa3eed056d28@nixpkgs.nixlore.dev>
-In-Reply-To: <591855@nixpkgs.nixlore.dev>
-References: <591855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-stack: remove unexpected test binary
+Date: Sun, 22 Nov 2026 21:16:26 +0000
+Message-ID: <591833.c7085923722@nixpkgs.nixlore.dev>
+In-Reply-To: <591833@nixpkgs.nixlore.dev>
+References: <591833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591855/commits/fa3eed056d28e19df9df5d6b100b6582d57df951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591833#issuecomment-7085923722
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 103eecaf19197dcc81b55dbdfbae672abd36004f)
----
- pkgs/by-name/lu/lubelogger/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-index 2952405b4642..23cd90d9561e 100644
---- a/pkgs/by-name/lu/lubelogger/package.nix
-+++ b/pkgs/by-name/lu/lubelogger/package.nix
-@@ -39,7 +39,10 @@ buildDotnetModule rec {
-     homepage = "https://lubelogger.com";
-     changelog = "https://github.com/hargata/lubelog/releases/tag/v${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ lyndeno ];
-+    maintainers = with lib.maintainers; [
-+      esch
-+      lyndeno
-+    ];
-     mainProgram = "CarCareTracker";
-     platforms = lib.platforms.all;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591833 --tests`
+Commit: `6fa0e03e7123400f12eef63d71e216294c973519`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gh-stack
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- gh-stack
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- gh-stack
