@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaraco-path: unbreak on darwin
-Date: Sun, 22 Nov 2026 01:39:31 +0000
-Message-ID: <585954.rc4655981245@nixpkgs.nixlore.dev>
-In-Reply-To: <585954.patch.87561edd2f75@nixpkgs.nixlore.dev>
-References: <585954@nixpkgs.nixlore.dev> <585954.patch.87561edd2f75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: fix build
+Date: Sun, 22 Nov 2026 03:02:52 +0000
+Message-ID: <585976.c7073292478@nixpkgs.nixlore.dev>
+In-Reply-To: <585976@nixpkgs.nixlore.dev>
+References: <585976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585954#discussion_r4655981245
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585976#issuecomment-7073292478
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
-> @@ -21,16 +22,31 @@ buildPythonPackage rec {
-> [...]
-> +  pythonImportsCheck = [
-> +    "jaraco.path"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "Foundation" ];
-> +
-> +  # Upstream requires the `pyobjc` umbrella package on Darwin, which nixpkgs
-> +  # does not package. jaraco.path only uses Foundation, provided by
-> +  # `pyobjc-framework-Cocoa`, so drop the `pyobjc` requirement.
-
-Can we also fix that upstream?
+Please do not use `dontCargoUseSystemLibs`, I'd like to ban it from Nixpkgs but have not gotten around to it yet. Instead just do a targeted override like:
+```nix
+preBuild = lib.optionalString !(lib.versionAtLeast finalAttrs.version "0.9.10") ''
+    unset LIBGIT2_NO_VENDOR
+  '';
