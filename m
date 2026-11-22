@@ -1,82 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dep-scan: 6.3.1 -> 6.3.2
-Date: Sun, 22 Nov 2026 10:47:49 +0000
-Message-ID: <591671.c7078022259@nixpkgs.nixlore.dev>
-In-Reply-To: <591671@nixpkgs.nixlore.dev>
-References: <591671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.azure-mgmt-cosmosdb: 9.9.0 -> 10.0.0
+Date: Sun, 22 Nov 2026 10:47:52 +0000
+Message-ID: <591695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591671#issuecomment-7078022259
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591695
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-cosmosdb_10.0.0/sdk/cosmos/azure-mgmt-cosmosdb/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+## Things done
 
-Command: `nixpkgs-review pr 591671 -a dep-scan.tests`
-Commit: [`c30e3e3acc225b190c647d698d5bc5c5effc7654`](https://github.com/NixOS/nixpkgs/commit/c30e3e3acc225b190c647d698d5bc5c5effc7654) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c30e3e3acc225b190c647d698d5bc5c5effc7654..pull/591671/head))
-Merge: [`f463e19eb489f712106ea6fe995f3dfd6f1bdde8`](https://github.com/NixOS/nixpkgs/commit/f463e19eb489f712106ea6fe995f3dfd6f1bdde8)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45013618483/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- dep-scan.tests.dep-scan
-
-  :white_check_mark: 11 packages built:
-
-- dep-scan
-- python313Packages.appthreat-vulnerability-db
-- python313Packages.ds-analysis-lib
-- python313Packages.ds-reporting-lib
-- python313Packages.ds-server-lib
-- python313Packages.ds-xbom-lib
-- python314Packages.appthreat-vulnerability-db
-- python314Packages.ds-analysis-lib
-- python314Packages.ds-reporting-lib
-- python314Packages.ds-server-lib
-- python314Packages.ds-xbom-lib
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- dep-scan.tests.dep-scan
-
-  :white_check_mark: 11 packages built:
-
-- dep-scan
-- python313Packages.appthreat-vulnerability-db
-- python313Packages.ds-analysis-lib
-- python313Packages.ds-reporting-lib
-- python313Packages.ds-server-lib
-- python313Packages.ds-xbom-lib
-- python314Packages.appthreat-vulnerability-db
-- python314Packages.ds-analysis-lib
-- python314Packages.ds-reporting-lib
-- python314Packages.ds-server-lib
-- python314Packages.ds-xbom-lib
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 11 packages built:
-
-- dep-scan
-- python313Packages.appthreat-vulnerability-db
-- python313Packages.ds-analysis-lib
-- python313Packages.ds-reporting-lib
-- python313Packages.ds-server-lib
-- python313Packages.ds-xbom-lib
-- python314Packages.appthreat-vulnerability-db
-- python314Packages.ds-analysis-lib
-- python314Packages.ds-reporting-lib
-- python314Packages.ds-server-lib
-- python314Packages.ds-xbom-lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/591695
+base-commit: fd40203fe42eb3930ba941c6b50e43d5568515e1
