@@ -1,15 +1,17 @@
-From: "master-hax" <master-hax@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joshuto: fix build
-Date: Thu, 19 Nov 2026 08:29:23 +0000
-Message-ID: <585976.c7003886804@nixpkgs.nixlore.dev>
-In-Reply-To: <585976@nixpkgs.nixlore.dev>
-References: <585976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaraco-path: unbreak on darwin
+Date: Sun, 22 Nov 2026 01:20:11 +0000
+Message-ID: <585954.c7072138074@nixpkgs.nixlore.dev>
+In-Reply-To: <585954@nixpkgs.nixlore.dev>
+References: <585954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585976#issuecomment-7003886804
-X-GitHub-Login: master-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585954#issuecomment-7072138074
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! Happy to change this PR to bump to an unstable version + update the deps if folks think that's a better approach.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8037
