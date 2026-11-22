@@ -1,18 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfontenc: 1.1.9 -> 1.1.10, libxfont_2: 2.0.9 -> 2.0.10
-Date: Sun, 22 Nov 2026 18:37:26 +0000
-Message-ID: <590490.c7083744250@nixpkgs.nixlore.dev>
-In-Reply-To: <590490@nixpkgs.nixlore.dev>
-References: <590490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.8.13 -> 3.8.14
+Date: Sun, 22 Nov 2026 18:39:17 +0000
+Message-ID: <590493.c7083767786@nixpkgs.nixlore.dev>
+In-Reply-To: <590493@nixpkgs.nixlore.dev>
+References: <590493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590490#issuecomment-7083744250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590493#issuecomment-7083767786
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> upstream explicitly does not support the 1.x branch though, so i wonder if we should just fully drop it?
-
-Yes, we should. But that's not an option for 26.11.
-I don't care for the stable branch, so it's up to you whether you want to patch it before dropping the package.
+Nixpkgs-review doesn't actually build them on that commit but after merging into staging. It was probably an issue with the build server, so I'll run it again.
