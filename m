@@ -1,36 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] translatelocally: fix build with gcc 16
-Date: Sun, 22 Nov 2026 21:07:15 +0000
-Message-ID: <591840.c7085801909@nixpkgs.nixlore.dev>
-In-Reply-To: <591840@nixpkgs.nixlore.dev>
-References: <591840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rustdesk-flutter: remove compilers from the runtime closure
+Date: Sun, 22 Nov 2026 21:07:38 +0000
+Message-ID: <591852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591840#issuecomment-7085801909
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #583312.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 591840`
-Commit: [`d588af8916cc364f4522c87ad258b733379465cc`](https://github.com/NixOS/nixpkgs/commit/d588af8916cc364f4522c87ad258b733379465cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d588af8916cc364f4522c87ad258b733379465cc..pull/591840/head))
-Merge: [`1005b7217b070e98212eebcabea1ca9b4d33cfc9`](https://github.com/NixOS/nixpkgs/commit/1005b7217b070e98212eebcabea1ca9b4d33cfc9)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45069404541/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- translatelocally
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- translatelocally
+GitHub: https://github.com/NixOS/nixpkgs/pull/591852
+base-commit: 3fd4f56404f34acc57f80f0fb77571e402194bdc
