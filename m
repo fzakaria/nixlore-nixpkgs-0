@@ -1,58 +1,87 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "Antonio Yang" <yanganto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/3proxy: use systemd LoadCredential with DynamicUser for usersFile
-Date: Sun, 22 Nov 2026 09:40:27 +0000
-Message-ID: <591669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/3proxy: use systemd LoadCredential with DynamicUser for usersFile
+Date: Sun, 22 Nov 2026 09:40:28 +0000
+Message-ID: <591669.patch.5891ed38acbe@nixpkgs.nixlore.dev>
+In-Reply-To: <591669@nixpkgs.nixlore.dev>
+References: <591669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591669/commits/5891ed38acbe1c3c6cc6556aaccf470212ab8bb0
 X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use systemd's LoadCredential to provide the 3proxy password file when running with DynamicUser.
-
-Previously, 3proxy loaded its password file directly. This can cause permission issues when the service runs with a dynamically assigned user, since the file may not be accessible to that user.
-
-This change uses systemd credentials to securely expose the password file at `/run/credentials/3proxy.service/3proxy.passwd`, avoiding the need to manage file ownership for the dynamically assigned service user.
-
-AI assistance: ChatGPT (OpenAI GPT-6) was used for debugging, and to assist with preparing description of this PR.
-The implementation and final changes were made by the contributor.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+- Use systemd's LoadCredential to provide the 3proxy password file to the
+  service when running with DynamicUser enabled.  Such that we avoid permission
+  issues when the password file is not directly readable by the dynamically
+  assigned service user.
+- Update NixOS test to verify when the password file only readable by root.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591669
-base-commit: 5b34730374abfcf2ce2b64d6d5d653446b305e47
+ nixos/modules/services/networking/3proxy.nix | 12 ++++++++++--
+ nixos/tests/3proxy.nix                       | 11 ++++++++---
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/networking/3proxy.nix b/nixos/modules/services/networking/3proxy.nix
+index 8531b41553bc..a3af8222a9a1 100644
+--- a/nixos/modules/services/networking/3proxy.nix
++++ b/nixos/modules/services/networking/3proxy.nix
+@@ -368,7 +368,9 @@ in
+           lib.mapAttrsToList (name: value: "${name} ${value}") cfg.resolution.nsrecord
+         )}
+ 
+-        ${lib.optionalString (cfg.usersFile != null) ''users $"${cfg.usersFile}"''}
++        ${lib.optionalString (
++          cfg.usersFile != null
++        ) ''users $"/run/credentials/3proxy.service/3proxy.passwd"''}
+ 
+         ${lib.concatMapStringsSep "\n" (service: ''
+           auth ${lib.concatStringsSep " " service.auth}
+@@ -410,9 +412,15 @@ in
+         StateDirectory = "3proxy";
+         ExecStart = "${pkg}/bin/3proxy ${cfg.confFile}";
+         Restart = "on-failure";
++      }
++      // lib.optionalAttrs (cfg.usersFile != null) {
++        LoadCredential = "3proxy.passwd:${cfg.usersFile}";
+       };
+     };
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ misuzu ];
++  meta.maintainers = with lib.maintainers; [
++    misuzu
++    yanganto
++  ];
+ }
+diff --git a/nixos/tests/3proxy.nix b/nixos/tests/3proxy.nix
+index c888f16f8e1d..35f0c75bcf97 100644
+--- a/nixos/tests/3proxy.nix
++++ b/nixos/tests/3proxy.nix
+@@ -119,11 +119,12 @@
+             }
+           ];
+         };
++        systemd.tmpfiles.rules = [
++          "f /etc/3proxy.passwd 0400 root root - admin:CR:$1$.GUV4Wvk$WnEVQtaqutD9.beO5ar1W/"
++        ];
+         services._3proxy = {
+           enable = true;
+-          usersFile = pkgs.writeText "3proxy.passwd" ''
+-            admin:CR:$1$.GUV4Wvk$WnEVQtaqutD9.beO5ar1W/
+-          '';
++          usersFile = "/etc/3proxy.passwd";
+           services = [
+             {
+               type = "admin";
+@@ -183,6 +184,10 @@
+         "${pkgs.wget}/bin/wget -e use_proxy=yes -e http_proxy=http://192.168.0.3:3128 -S -O /dev/null http://127.0.0.1:9999"
+     )
+ 
++    # 3proxy.passwd is owned by root and is not directly accessible to the service account.
++    peer3.succeed("test -f /etc/3proxy.passwd")
++    peer3.succeed("test \"$(stat -c '%U:%G:%a' /etc/3proxy.passwd)\" = 'root:root:400'")
++
+     peer3.wait_for_unit("3proxy.service")
+     peer3.wait_for_open_port(9999)
+ 
