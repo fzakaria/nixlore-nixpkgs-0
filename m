@@ -1,58 +1,30 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/postfix: compile a map whose source root does not own
-Date: Sun, 22 Nov 2026 09:34:47 +0000
-Message-ID: <591665.patch.bbbcce04350a@nixpkgs.nixlore.dev>
-In-Reply-To: <591665@nixpkgs.nixlore.dev>
-References: <591665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 157.0.4341.60 -> 158.0.4370.33
+Date: Sun, 22 Nov 2026 09:34:53 +0000
+Message-ID: <591656.c7077238322@nixpkgs.nixlore.dev>
+In-Reply-To: <591656@nixpkgs.nixlore.dev>
+References: <591656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591665/commits/bbbcce04350a379806eec33a6160f5bf001ed926
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591656#issuecomment-7077238322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The setup links each `mapFiles` source into `/var/lib/postfix/conf` and then runs `postmap`. The test gives a map source that `nobody` owns, as the store is on a guest that shares the store of its host without an idmap shift, and queries the compiled map.
+@iedame wants to merge this PR.
 
-Assisted-by: Claude:claude-fable-5-2
----
- nixos/tests/postfix.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/nixos/tests/postfix.nix b/nixos/tests/postfix.nix
-index 4a20a99b28f6..246a916d789a 100644
---- a/nixos/tests/postfix.nix
-+++ b/nixos/tests/postfix.nix
-@@ -13,6 +13,7 @@ import ./make-test-python.nix {
-         enable = true;
-         enableSubmission = true;
-         enableSubmissions = true;
-+        mapFiles.not-root-owned = "/etc/postfix-not-root-owned";
-         settings.main = {
-           smtp_tls_CAfile = "${certs.ca.cert}";
-           smtpd_tls_chain_files = [
-@@ -41,6 +42,16 @@ import ./make-test-python.nix {
-       };
-       services.saslauthd.enable = true;
- 
-+      # for checking how postmap handles a source not owned by root, which
-+      # occurs say when run from a guest that gets the nix store shared from a
-+      # host without idmap shift.
-+      environment.etc.postfix-not-root-owned = {
-+        text = "probe@localhost OK\n";
-+        user = "nobody";
-+        group = "nogroup";
-+        mode = "0644";
-+      };
-+
-       security.pki.certificateFiles = [
-         certs.ca.cert
-       ];
-@@ -140,6 +151,7 @@ import ./make-test-python.nix {
- 
-   testScript = ''
-     machine.wait_for_unit("postfix.service")
-+    machine.succeed("postmap -q probe@localhost /var/lib/postfix/conf/not-root-owned | grep -x OK")
-     machine.succeed("send-testmail")
-     machine.succeed("send-testmail-starttls")
-     machine.succeed("send-testmail-smtps")
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
