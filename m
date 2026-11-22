@@ -1,53 +1,36 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] streamLayeredImage: fix customisation layer determinism
-Date: Sun, 22 Nov 2026 14:22:58 +0000
-Message-ID: <591746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] streamLayeredImage: fix customisation layer determinism
+Date: Sun, 22 Nov 2026 14:22:59 +0000
+Message-ID: <591746.patch.748f1bae3697@nixpkgs.nixlore.dev>
+In-Reply-To: <591746@nixpkgs.nixlore.dev>
+References: <591746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591746/commits/748f1bae3697b0ed38c4f08ce1c43fae9f63342a
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depending on the system which builds the customisation layer the path can differ, even though contents are the same.
-
-Downside is that this will lose the comment about the customisation layer store path, which I would either drop (like it is now), or special case for this layer.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Depending on the system which builds the customisation layer the path
+can differ, even though contents are the same.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591746
-base-commit: 76f66a75c27e2db836e7d20d245c680e0293f2b1
+ pkgs/build-support/docker/stream_layered_image.py | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
+index 0078c1cb764e..c042fd840079 100644
+--- a/pkgs/build-support/docker/stream_layered_image.py
++++ b/pkgs/build-support/docker/stream_layered_image.py
+@@ -285,9 +285,8 @@ def add_customisation_layer(target_tar, customisation_layer, mtime):
+     with open(layer_path, "rb") as f:
+         target_tar.addfile(tarinfo, f)
+ 
+-    return LayerInfo(
+-        size=None, checksum=checksum, path=path, paths=[customisation_layer]
+-    )
++    # Store path depends on the build system, contents not so much
++    return LayerInfo(size=None, checksum=checksum, path=path, paths=[])
+ 
+ 
+ def add_bytes(tar, path, content, mtime):
