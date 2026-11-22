@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nixos/matrix-synapse: remove verify key for matrix.org
-Date: Sun, 22 Nov 2026 22:01:46 +0000
-Message-ID: <591878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/matrix-synapse: remove verify_keys for matrix.org
+Date: Sun, 22 Nov 2026 22:01:47 +0000
+Message-ID: <591878.patch.19f2c714a396@nixpkgs.nixlore.dev>
+In-Reply-To: <591878@nixpkgs.nixlore.dev>
+References: <591878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591878/commits/19f2c714a3960f88c6156c95620743582944f808
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591067.
+The key we configured by default was outdated and the synapse default
+these days is to just reference a homeserver and trust it, if the TLS
+connection is healthy.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e2fd33aab77472903ee79afb3a3f64ed96400e3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591878
-base-commit: 811fa10c8ac46f456e9f124e620f6dd68ef89d03
+ nixos/modules/services/matrix/synapse.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index cb0263a18c50..1dc024ca1be2 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -1170,9 +1170,6 @@ in
+                   default = [
+                     {
+                       server_name = "matrix.org";
+-                      verify_keys = {
+-                        "ed25519:auto" = "Noi6WqcDj0QmPxCNQqgezwTlBKrfqehY1u2FyWP9uYw";
+-                      };
+                     }
+                   ];
+                   description = ''
