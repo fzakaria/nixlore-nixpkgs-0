@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lastbook: init at 1.1.13
-Date: Sun, 22 Nov 2026 06:22:59 +0000
-Message-ID: <591568.closed.1795328579@nixpkgs.nixlore.dev>
-In-Reply-To: <591568@nixpkgs.nixlore.dev>
-References: <591568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.6.0 -> 1.6.2
+Date: Sun, 22 Nov 2026 06:31:56 +0000
+Message-ID: <591608.r6010774913@nixpkgs.nixlore.dev>
+In-Reply-To: <591608@nixpkgs.nixlore.dev>
+References: <591608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591568
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591608#pullrequestreview-6010774913
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: 2hexed <2hexed@users.noreply.github.com>
