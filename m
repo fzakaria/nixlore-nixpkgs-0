@@ -1,17 +1,15 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _9router: 0.5.116 -> 0.5.119
-Date: Sun, 22 Nov 2026 10:36:13 +0000
-Message-ID: <591567.r6011780451@nixpkgs.nixlore.dev>
-In-Reply-To: <591567@nixpkgs.nixlore.dev>
-References: <591567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2026.11.04.08.17.stable_01 -> 0.2026.11.18.08.17.stable_04
+Date: Sun, 22 Nov 2026 10:56:13 +0000
+Message-ID: <591576.merged.1795344973@nixpkgs.nixlore.dev>
+In-Reply-To: <591576@nixpkgs.nixlore.dev>
+References: <591576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591567#pullrequestreview-6011780451
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591576
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+Merged into master as a800c38cbb2ea4460f9d92eee82b8dca102edb7b.
