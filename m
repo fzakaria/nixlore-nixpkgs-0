@@ -1,33 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 7.5.5 -> 7.11.7
-Date: Sun, 22 Nov 2026 13:00:56 +0000
-Message-ID: <591716.rc4658203862@nixpkgs.nixlore.dev>
-In-Reply-To: <591716.patch.769b28bcae44@nixpkgs.nixlore.dev>
-References: <591716@nixpkgs.nixlore.dev> <591716.patch.769b28bcae44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] shogihome: fix darwin sandboxed build
+Date: Sun, 22 Nov 2026 13:03:23 +0000
+Message-ID: <591725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591716#discussion_r4658203862
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591725
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/chhoto-url.nix b/nixos/modules/services/web-apps/chhoto-url.nix
-> @@ -197,7 +206,12 @@ in
-> [...]
->          RestrictSUIDSGID = true;
-> -        SocketBindAllow = "tcp:${toString cfg.settings.port}";
-> +        SocketBindAllow = [
-> +          "tcp:${toString cfg.settings.port}"
-> +        ]
-> +        ++ lib.optional (
-> +          cfg.settings.CHHOTO_HEALTH_PORT != 0
-> +        ) "tcp:${toString cfg.settings.CHHOTO_HEALTH_PORT}";
+Bot-based backport to `release-26.05`, triggered by a label in #590812.
 
-`lib.optionals` should generally be preferred over `lib.optional`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-        ++ lib.optionals (
-          cfg.settings.CHHOTO_HEALTH_PORT != 0
-        ) [ "tcp:${toString cfg.settings.CHHOTO_HEALTH_PORT}" ];
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591725
+base-commit: 1af74e9e16942f93950b35ff953af23d4f7491b9
