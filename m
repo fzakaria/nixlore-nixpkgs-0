@@ -1,20 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fontconfig: 2.18.3 -> 2.18.4
-Date: Sun, 22 Nov 2026 18:35:23 +0000
-Message-ID: <591676.r6013772564@nixpkgs.nixlore.dev>
-In-Reply-To: <591676@nixpkgs.nixlore.dev>
-References: <591676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.4.12 -> 11.4.13
+Date: Sun, 22 Nov 2026 18:46:05 +0000
+Message-ID: <591677.c7083854301@nixpkgs.nixlore.dev>
+In-Reply-To: <591677@nixpkgs.nixlore.dev>
+References: <591677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591676#pullrequestreview-6013772564
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591677#issuecomment-7083854301
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/compare/2.18.3...2.18.4
-Builds, runs (on all 3 major platforms). Diff looks reasonable. LGTM.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+I need to test this. It looks like the build may not have succeeded according to the passtheu tests.
