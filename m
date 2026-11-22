@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vorburger" <vorburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysim: unstable-2023-08-13 -> 1.0
-Date: Sun, 15 Nov 2026 22:00:34 +0000
-Message-ID: <442327.closed.1794780034@nixpkgs.nixlore.dev>
-In-Reply-To: <442327@nixpkgs.nixlore.dev>
-References: <442327@nixpkgs.nixlore.dev>
+Subject: Re: gemini-cli: A system error occurred: uv_os_get_passwd returned ENOENT
+Date: Sun, 22 Nov 2026 19:39:47 +0000
+Message-ID: <442213.c7084579643@nixpkgs.nixlore.dev>
+In-Reply-To: <442213@nixpkgs.nixlore.dev>
+References: <442213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442327
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442213#issuecomment-7084579643
+X-GitHub-Login: vorburger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm closing this, because Gemini CLI is no longer maintained anyway (it's all about Antigravity now).
