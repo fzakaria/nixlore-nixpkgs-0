@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.51.180 -> 4.53.287
-Date: Sun, 22 Nov 2026 04:39:37 +0000
-Message-ID: <557737.merged.1795322377@nixpkgs.nixlore.dev>
-In-Reply-To: <557737@nixpkgs.nixlore.dev>
-References: <557737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
+Date: Sun, 22 Nov 2026 18:34:05 +0000
+Message-ID: <557780.c7083700944@nixpkgs.nixlore.dev>
+In-Reply-To: <557780@nixpkgs.nixlore.dev>
+References: <557780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#issuecomment-7083700944
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3fc12985e45e4f6afcf867dcc98c57597fd06ec.
+LGFMI (Let Get Finally Merge It)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557780`
+Commit: `79dc4ce5d359d0d523fc3b9e2277d705320ccd2d`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- digilent-adept
+- digilent-waveforms
