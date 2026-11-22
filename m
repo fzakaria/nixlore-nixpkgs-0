@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mariaa144" <mariaa144@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundcraft: fix darwin build
-Date: Sun, 22 Nov 2026 21:41:30 +0000
-Message-ID: <591333.c7086241052@nixpkgs.nixlore.dev>
-In-Reply-To: <591333@nixpkgs.nixlore.dev>
-References: <591333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] charge-lnd: 0.3.1 -> 0.3.2
+Date: Sun, 22 Nov 2026 21:49:26 +0000
+Message-ID: <591318.r6014710412@nixpkgs.nixlore.dev>
+In-Reply-To: <591318@nixpkgs.nixlore.dev>
+References: <591318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591333#issuecomment-7086241052
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591318#pullrequestreview-6014710412
+X-GitHub-Login: mariaa144
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: gaelj is a maintainer of all touched packages on the master branch.
+Backport LGTM — verified before approving:
 
-:x: Pull Request could not be merged (#305350)
+- The diff is identical to the already-merged master PR (#589960): just the version and `src.hash` bump. It is also the only divergence between `release-26.05` and `master` for this package, so nothing else needs carrying over.
+- v0.3.2 is bugfix-only upstream, and the PR description matches the actual commits: the configparser `getbool` fix (the old `bool()` coercion made strings like `false` parse as true), the `is_defined(chp.disabled)` guard so strategy errors can't disable active channels, and `strategy_onchain_fee` returning `strategy_ignore` instead of `None` fields.
+- Tested on x86_64-linux against `release-26.05` + this PR: builds, install check passes, and `charge-lnd --version` reports 0.3.2.
+
+Heads-up for 26.05 users: 0.3.2 also stops querying the `feeReport` RPC (fees are read from `chan_info` instead) — a performance improvement for Postgres-backed lnd nodes.
+
+Reviewed-by: mariaa144 <mariaa144@users.noreply.github.com>
