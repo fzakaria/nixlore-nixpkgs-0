@@ -1,63 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.md2pdf: use finalAttrs
-Date: Sun, 22 Nov 2026 01:35:52 +0000
-Message-ID: <591553.patch.f4bb860a44f6@nixpkgs.nixlore.dev>
-In-Reply-To: <591553@nixpkgs.nixlore.dev>
-References: <591553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] routino: 3.4.4 -> 3.5
+Date: Sun, 22 Nov 2026 01:36:09 +0000
+Message-ID: <591554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591553/commits/f4bb860a44f67b29ae777cfd8a2643bf71426513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591554
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/md2pdf/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changelog: http://routino.org/software/NEWS.txt
 
-diff --git a/pkgs/development/python-modules/md2pdf/default.nix b/pkgs/development/python-modules/md2pdf/default.nix
-index c88e63531596..dc83105beb02 100644
---- a/pkgs/development/python-modules/md2pdf/default.nix
-+++ b/pkgs/development/python-modules/md2pdf/default.nix
-@@ -16,7 +16,7 @@
-   weasyprint,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "md2pdf";
-   version = "5.0.0";
-   pyproject = true;
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jmaupetit";
-     repo = "md2pdf";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Q6RZ1eKKhraDJnOqRuK9fCSIIRxeFYZKecGx+ehbziU=";
-   };
- 
-@@ -65,7 +65,7 @@ buildPythonPackage rec {
-     pytest-cov-stub
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   preCheck = ''
-     export PATH="$out/bin:$PATH"
-@@ -80,11 +80,11 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/jmaupetit/md2pdf/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/jmaupetit/md2pdf/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Markdown to PDF conversion tool";
-     homepage = "https://github.com/jmaupetit/md2pdf";
-     license = lib.licenses.mit;
-     mainProgram = "md2pdf";
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591554
+base-commit: 73c38e38fb74519300e45ff24029a6278f57e8af
