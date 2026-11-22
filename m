@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 157.0.4341.60 -> 158.0.4370.33
-Date: Sun, 22 Nov 2026 08:54:14 +0000
-Message-ID: <591615.c7076807170@nixpkgs.nixlore.dev>
-In-Reply-To: <591615@nixpkgs.nixlore.dev>
-References: <591615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.18.1 -> 4.19.0
+Date: Sun, 22 Nov 2026 08:56:44 +0000
+Message-ID: <591581.merged.1795337804@nixpkgs.nixlore.dev>
+In-Reply-To: <591581@nixpkgs.nixlore.dev>
+References: <591581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591615#issuecomment-7076807170
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 42465bc1f13c06e0b06c32ae1f81f17c9455698f.
