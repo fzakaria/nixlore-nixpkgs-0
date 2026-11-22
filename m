@@ -1,55 +1,38 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/postfix: run `postmap` with `-o` in the setup
-Date: Sun, 22 Nov 2026 09:34:45 +0000
-Message-ID: <591665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/postfix: run `postmap` with `-o`
+Date: Sun, 22 Nov 2026 09:34:46 +0000
+Message-ID: <591665.patch.a86c10d9cc7f@nixpkgs.nixlore.dev>
+In-Reply-To: <591665@nixpkgs.nixlore.dev>
+References: <591665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591665/commits/a86c10d9cc7f5b014647b8ba50929a5adc701ffe
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have `services.postfix` run `postmap` with `-o` flag, retaining privilege (when run as root) rather than dropping down to the user that owns its source.
-When run from a mounted Nix store, where store ownership is `nobody`, this ensures `postmap` still has the needed privileges.
+Have `services.postfix` run `postmap` with `-o` flag, retaining privilege
+(when run as root) rather than dropping down to the user that owns its source.
+When run from a mounted Nix store, where store ownership is `nobody`, this
+ensures `postmap` still has the needed privileges.
 Without this, `postmap` then cannot write to `/var/lib/postfix`, and fails.
 
-Change assisted by claude-code.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude:claude-fable-5-2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591665
-base-commit: 9419e55981d3128628d1311494bdf0d02f8bd8a6
+ nixos/modules/services/mail/postfix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index cfc6a08895d1..77cfecee8d4c 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -972,7 +972,7 @@ in
+             ${lib.concatStringsSep "\n" (
+               lib.mapAttrsToList (to: from: ''
+                 ln -sf ${from} /var/lib/postfix/conf/${to}
+-                ${lib.getExe' cfg.package "postmap"} /var/lib/postfix/conf/${to}
++                ${lib.getExe' cfg.package "postmap"} -o /var/lib/postfix/conf/${to}
+               '') cfg.mapFiles
+             )}
+ 
