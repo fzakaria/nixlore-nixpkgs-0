@@ -1,85 +1,71 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.26.0 -> 0.27.1
-Date: Sun, 22 Nov 2026 03:01:44 +0000
-Message-ID: <591570.patch.051aac61a6dd@nixpkgs.nixlore.dev>
-In-Reply-To: <591570@nixpkgs.nixlore.dev>
-References: <591570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tree-sitter: enable wasm build support for `webUISupport`
+Date: Sun, 22 Nov 2026 03:05:43 +0000
+Message-ID: <591571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591570/commits/051aac61a6dd71ab22f7e46f4d5430891b706b71
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591571
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xrelkd/clipcat/compare/v0.26.0...v0.27.1
----
- pkgs/by-name/cl/clipcat/package.nix | 29 +++--------------------------
- 1 file changed, 3 insertions(+), 26 deletions(-)
+The `tree-sitter playground` command depends on running `tree-sitter build --wasm` first, so proper `webUISupport` needs to also wrap the program to support building as wasm. Support for building wasm is already included under the `wasmSupport` flag, but that also includes wasmtime and other things that aren't necessary just for building grammars to wasm. I've added a new package option `wasmBuildSupport`, which by default is enabled when either `wasmSupport` or `webUISupport` are enabled.
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index 100e3948e0ef..62a474f2181c 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -2,10 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   rustPlatform,
--  libgit2,
--  pkg-config,
-   protobuf,
-   installShellFiles,
-   writableTmpDirAsHomeHook,
-@@ -13,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clipcat";
--  version = "0.26.0";
-+  version = "0.27.1";
- 
-   __structuredAttrs = true;
- 
-@@ -21,28 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "xrelkd";
-     repo = "clipcat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M7B6QLyABsGoy6dbKsCx1AKEfEoDhkY/cbzGbk59TiU=";
-+    hash = "sha256-mezlujoJx95FZsupNcis+sRfKU3sXSc8MGZEIRxm/uQ=";
-   };
- 
--  patches = [
--    # Remove lints that were removed in rustc 1.99,
--    # which fails the build with `renamed_and_removed_lints = "deny"`
--    (fetchpatch {
--      name = "drop-removed-lint.patch";
--      url = "https://github.com/xrelkd/clipcat/commit/9761d95bfa267cb1c5b28ac27c4b63572b915f04.patch";
--      hash = "sha256-ODpwBAtSCDM6M9WCxWvpl/P2DyJPNQnPj8MNEXJbbCQ=";
--    })
--    (fetchpatch {
--      name = "remove-deprecated-linter-options.patch";
--      url = "https://github.com/xrelkd/clipcat/commit/424fcef2d4e98a256d2897a2e901a9f7d28f0fd6.patch";
--      hash = "sha256-YiH0oHiEhJvfzeS6FOC+2rpCHpPXVIY0dE6vkpwicSw=";
--    })
--  ];
--
--  cargoHash = "sha256-YYlNH95A2aGVWd0vw2vmTMXTA3ornCBHbcFrg59uh3I=";
-+  cargoHash = "sha256-iColBZKTNb2QWPK0QnkbA5dpvqBMv5zOjbKs1KmQ7Ks=";
- 
-   nativeBuildInputs = [
--    pkg-config
-     protobuf
-     installShellFiles
-   ]
-@@ -52,10 +33,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
--  buildInputs = [
--    libgit2
--  ];
--
-   checkFlags = [
-     # Some test cases interact with X11, skip them
-     "--skip=test_x11_clipboard"
+Before this change, building a grammar with `tree-sitter build --wasm` would result in the `tree-sitter` program downloading `wasi-sdk` and `binaryen` at runtime:
+```
+$ tree-sitter build --wasm
+Downloading clang from https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-arm64-macos.tar.gz...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+100 171.9M 100 171.9M   0      0 30.11M      0   00:05   00:05         33.02M
+Extracting clang to /Users/uncenter/.cache/tree-sitter/wasi-sdk...
+Downloading wasm-opt from https://github.com/WebAssembly/binaryen/releases/download/version_132/binaryen-version_132-arm64-macos.tar.gz...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+100  7.28M 100  7.28M   0      0 14.96M      0                              0
+Extracting wasm-opt to /Users/uncenter/.cache/tree-sitter/binaryen..
+```
+---
+
+I also noticed that there is an unnecessary leftover patch for `-` in grammar names that should have been included upstream since v27.0.0. I can split this commit into a separate pull request if that is easier.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591571
+base-commit: a16fea983091be80fda35f69ff0789b783070aa2
