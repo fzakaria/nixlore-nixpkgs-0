@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.drag: 0-unstable-2026-09-08 -> 0-unstable-2026-11-17
-Date: Sun, 22 Nov 2026 00:26:28 +0000
-Message-ID: <590312.closed.1795307188@nixpkgs.nixlore.dev>
-In-Reply-To: <590312@nixpkgs.nixlore.dev>
-References: <590312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.5.6 -> 3.6.2
+Date: Sun, 22 Nov 2026 09:42:31 +0000
+Message-ID: <590301.merged.1795340551@nixpkgs.nixlore.dev>
+In-Reply-To: <590301@nixpkgs.nixlore.dev>
+References: <590301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590312
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590301
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 115e33dc926ad2d4ab318d12d3f3a00ff43140d8.
