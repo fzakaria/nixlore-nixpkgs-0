@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rutorrent: 5.3.22 -> 5.3.27
-Date: Sun, 22 Nov 2026 21:12:08 +0000
-Message-ID: <591854.patch.7cd04533ceb4@nixpkgs.nixlore.dev>
-In-Reply-To: <591854@nixpkgs.nixlore.dev>
-References: <591854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] lubelogger: 1.7.0 -> 1.7.1
+Date: Sun, 22 Nov 2026 21:15:42 +0000
+Message-ID: <591855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591854/commits/7cd04533ceb4b8c13147a4c1ff64af9ae0a77d01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rutorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #554487.
 
-diff --git a/pkgs/by-name/ru/rutorrent/package.nix b/pkgs/by-name/ru/rutorrent/package.nix
-index 541b4227f14e..54ff866e2093 100644
---- a/pkgs/by-name/ru/rutorrent/package.nix
-+++ b/pkgs/by-name/ru/rutorrent/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rutorrent";
--  version = "5.3.22";
-+  version = "5.3.27";
- 
-   src = fetchFromGitHub {
-     owner = "Novik";
-     repo = "ruTorrent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I8yQZ1EdevEMWBqBZf1C+5YquJsr34SoQCHadHlMmgo=";
-+    hash = "sha256-2+6mvOv33UD1vX5F78s3IZLYZTJvxQxb/gSvfYkjmCw=";
-   };
- 
-   installPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591855
+base-commit: 3fd4f56404f34acc57f80f0fb77571e402194bdc
