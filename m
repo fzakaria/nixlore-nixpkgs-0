@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.regex: 2026.9.29 -> 2026.11.19
-Date: Sun, 22 Nov 2026 03:30:34 +0000
-Message-ID: <591573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.regex: 2026.9.29 -> 2026.11.19
+Date: Sun, 22 Nov 2026 03:30:35 +0000
+Message-ID: <591573.patch.2d122269502c@nixpkgs.nixlore.dev>
+In-Reply-To: <591573@nixpkgs.nixlore.dev>
+References: <591573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591573/commits/2d122269502cd9688b48106bbbb4636acf8f092c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mrabarnett/mrab-regex/compare/2026.9.29...2026.11.19
 
 Changelog: https://github.com/mrabarnett/mrab-regex/blob/2026.11.19/changelog.txt
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591573
-base-commit: a16fea983091be80fda35f69ff0789b783070aa2
+ pkgs/development/python-modules/regex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
+index 3b4e61a480f6..ae860500f558 100644
+--- a/pkgs/development/python-modules/regex/default.nix
++++ b/pkgs/development/python-modules/regex/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "regex";
+-  version = "2026.9.29";
++  version = "2026.11.19";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mrabarnett";
+     repo = "mrab-regex";
+     tag = finalAttrs.version;
+-    hash = "sha256-9WiynNc25LhHzooLEU4AubVFc6fXAJnBjqPIvfk/l44=";
++    hash = "sha256-1ac/P+CS3P96+3Fsw0urhbkHFVlDh1mu/jGMuy2jdzU=";
+   };
+ 
+   build-system = [ setuptools ];
