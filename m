@@ -1,13 +1,13 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/python: suggest `overrideScope` for overriding library versions
-Date: Sat, 21 Nov 2026 12:14:00 +0000
-Message-ID: <589099.rc4652400153@nixpkgs.nixlore.dev>
-In-Reply-To: <589099.patch.9846d1c723c4@nixpkgs.nixlore.dev>
-References: <589099@nixpkgs.nixlore.dev> <589099.patch.9846d1c723c4@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2026 00:30:24 +0000
+Message-ID: <589099.rc4655767070@nixpkgs.nixlore.dev>
+In-Reply-To: <589099.rc4652400153@nixpkgs.nixlore.dev>
+References: <589099@nixpkgs.nixlore.dev> <589099.rc4652400153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589099#discussion_r4652400153
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589099#discussion_r4655767070
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  However, Python applications may use `python3Packages.overrideScope`
 > +  to [override Python packages](#overriding-python-packages) and their versions for the whole Python package set.
 
-Since this is a list of "rules", starting with "However, …" reads a bit strange. But I'm not familiar with Python packaging, so if it's obvious that "overriding packages/versions for the whole Python package set" is an alternative to trying to "include versioned attributes in `dependencies`", then it's fine.
+Fair point, this could be improved. I've changed the phrase to use "instead". This should make it clear that what we're suggesting here is an alternative to including versioned attributes in `dependencies`. Sounds good?
