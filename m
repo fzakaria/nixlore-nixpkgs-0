@@ -1,53 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfr: 0.14.1 -> 0.15.0
-Date: Sun, 22 Nov 2026 02:00:00 +0000
-Message-ID: <591558.patch.9f7e1235da55@nixpkgs.nixlore.dev>
-In-Reply-To: <591558@nixpkgs.nixlore.dev>
-References: <591558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcp-discovery: init at 0.3.2
+Date: Sun, 22 Nov 2026 02:00:43 +0000
+Message-ID: <591559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591558/commits/9f7e1235da5541600d24cabac670c789e53a5cef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591559
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the tui feature since that is now an optional component.
+Command-line tool for discovering and documenting MCP Server capabilities
 
-Co-authored-by: Tom Herbers <mail@tomherbers.de>
+https://github.com/rust-mcp-stack/mcp-discovery
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/xf/xfr/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index bf28459eb328..6e63d039d9c3 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xfr";
--  version = "0.14.1";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "lance0";
-     repo = "xfr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VjT8vxDaFZthe0TfhYfav9WzxIFjbMqbhILJMokw1rc=";
-+    hash = "sha256-Is7hHLxRlyrkQORI7GpwWJzn5kLvg6Yq5eORvjBom30=";
-   };
- 
--  cargoHash = "sha256-lRmBdW42BuF+IkHsmd1fN1dHhYGuycCW2GuApG2MoeI=";
-+  cargoHash = "sha256-EwR6edfCa0BHEwFriyWP5z1dDa5OhcavZ1pc9Mwvvzw=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -32,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildFeatures = [
-     "discovery"
-+    "tui"
-   ];
- 
-   checkFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/591559
+base-commit: bfc9d1c05eeb7a34c687f55ed9f0e0847b801c50
