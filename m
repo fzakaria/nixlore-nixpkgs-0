@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: 4.0.2 -> 4.0.3
-Date: Sun, 22 Nov 2026 21:21:53 +0000
-Message-ID: <591860.patch.05e9442605b6@nixpkgs.nixlore.dev>
-In-Reply-To: <591860@nixpkgs.nixlore.dev>
-References: <591860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tranquil-pds{,-frontend}: 0.8.0 -> 0.9.1
+Date: Sun, 22 Nov 2026 21:27:11 +0000
+Message-ID: <591861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591860/commits/05e9442605b65e860af81439095c8aa17451726d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591861
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gthumb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://tangled.org/tranquil.farm/tranquil-pds/blob/main/CHANGELOG.md#090
+https://tangled.org/tranquil.farm/tranquil-pds/blob/main/CHANGELOG.md#091
 
-diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
-index 6afe699257fc..bd203c944a39 100644
---- a/pkgs/by-name/gt/gthumb/package.nix
-+++ b/pkgs/by-name/gt/gthumb/package.nix
-@@ -31,11 +31,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gthumb";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-E82dbOERJiwl9P8yW/Num4Bu7C2bUL48RZzC5p1Lv2k=";
-+    sha256 = "sha256-N9F8jqsAELAB16bNp3bYHHP7Fpq8KPmpMOCvxXrIl40=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591861
+base-commit: 1e4fd24cea26e2067464c9dffcf9b64810e2d2d3
