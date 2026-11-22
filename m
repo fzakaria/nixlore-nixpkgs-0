@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opa-envoy-plugin: 1.22.2-envoy -> 1.22.4-envoy
-Date: Sun, 22 Nov 2026 21:39:36 +0000
-Message-ID: <591865.patch.69fceb7778be@nixpkgs.nixlore.dev>
-In-Reply-To: <591865@nixpkgs.nixlore.dev>
-References: <591865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gradle: use cacert for the google-api-client trust store
+Date: Sun, 22 Nov 2026 21:39:53 +0000
+Message-ID: <591866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591865/commits/69fceb7778be44c820631da6192c836118e0b92d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opa-envoy-plugin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #576575.
 
-diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-index afdf4125e809..9f17d7083f71 100644
---- a/pkgs/by-name/op/opa-envoy-plugin/package.nix
-+++ b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-@@ -14,16 +14,16 @@ assert
- 
- buildGoModule (finalAttrs: {
-   pname = "opa-envoy-plugin";
--  version = "1.22.2-envoy";
-+  version = "1.22.4-envoy";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa-envoy-plugin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c5w09h3XCOmOWZVDHU9SCTaF9Dpvn2tSiTiY/JSVmlE=";
-+    hash = "sha256-xEug4/g+onR5vAsANZTTV7C4zPbazBrQsEE2JYJExBM=";
-   };
- 
--  vendorHash = "sha256-VYNjNhax04VVAiBqtb0Nsk64Pic9HZ31VZv7Z7lhO50=";
-+  vendorHash = "sha256-3T3Fp99Iqogl/IFUTo4hyE+DeU95/2H447tg4VxdMTs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591866
+base-commit: 6478d2c8c02e607ff8195550f7770f92d20ad2a2
