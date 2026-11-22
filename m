@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: drop
-Date: Sun, 22 Nov 2026 20:05:40 +0000
-Message-ID: <591329.merged.1795377940@nixpkgs.nixlore.dev>
-In-Reply-To: <591329@nixpkgs.nixlore.dev>
-References: <591329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundcraft: fix darwin build
+Date: Sun, 22 Nov 2026 21:35:11 +0000
+Message-ID: <591333.r6014644484@nixpkgs.nixlore.dev>
+In-Reply-To: <591333@nixpkgs.nixlore.dev>
+References: <591333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591329
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591333#pullrequestreview-6014644484
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 264fa25d829be14383d71944e552d6cbc2c6ba75.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
