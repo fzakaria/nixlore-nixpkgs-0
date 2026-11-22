@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fire833" <fire833@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-prebuilt: 1.1.2 -> 1.1.3
-Date: Sun, 22 Nov 2026 20:52:16 +0000
-Message-ID: <591841.patch.be09c711e4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <591841@nixpkgs.nixlore.dev>
-References: <591841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-nftables-exporter: add package
+Date: Sun, 22 Nov 2026 20:53:24 +0000
+Message-ID: <591842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591841/commits/be09c711e4abfd61857e5cd668dbfeefddfa6c3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591842
+X-GitHub-Login: fire833
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/langgraph-prebuilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There isn't a module for https://github.com/metal-stack/nftables-exporter anywhere. This PR adds that. I tried to copy how the derivations for other go-based prometheus exporters are setup.
 
-diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-index 46790a158fa9..14665cc3c37b 100644
---- a/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-+++ b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-@@ -32,14 +32,14 @@
- # It exists so the langgraph team can iterate on it without having to rebuild langgraph.
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-prebuilt";
--  version = "1.1.2";
-+  version = "1.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "prebuilt==${finalAttrs.version}";
--    hash = "sha256-+uJMkun2WH7ImxnrgfD5mRG1iY3VcJAE4D5WiLHgLcE=";
-+    hash = "sha256-P/89kmOlNzpqthHPoRlsCSoQ/w45R9umeoqXsPipADU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/prebuilt";
+If this package is too small, let me know. I think it could be useful to people, but it's probably right on the edge of not being popular enough.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591842
+base-commit: 4a54903527e3ce518d48201be105cac7c7489ef3
