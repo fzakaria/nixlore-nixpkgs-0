@@ -1,31 +1,30 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-filer: 3.4.4 -> 3.6.0
-Date: Sun, 22 Nov 2026 21:20:46 +0000
-Message-ID: <591853.c7085979649@nixpkgs.nixlore.dev>
-In-Reply-To: <591853@nixpkgs.nixlore.dev>
-References: <591853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] lubelogger: 1.7.0 -> 1.7.1
+Date: Sun, 22 Nov 2026 21:21:26 +0000
+Message-ID: <591855.c7085988374@nixpkgs.nixlore.dev>
+In-Reply-To: <591855@nixpkgs.nixlore.dev>
+References: <591855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591853#issuecomment-7085979649
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591855#issuecomment-7085988374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Lyndeno wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Lyndeno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Lyndeno is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 591853`
-Commit: `65dce2df3d844e55faa43c7020a71af38c2d8ad1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- froide-govplan
-- python313Packages.django-filer
-- python313Packages.py-svg-hush
-- python314Packages.django-filer
-- python314Packages.py-svg-hush
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
