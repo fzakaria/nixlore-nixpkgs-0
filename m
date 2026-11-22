@@ -1,102 +1,75 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python314Packages.mlarray: init at 1.0.0
-Date: Sun, 22 Nov 2026 22:55:41 +0000
-Message-ID: <591895.patch.082b52db7350@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python314Packages.medvol: 0.0.20 -> 1.0.1
+Date: Sun, 22 Nov 2026 22:55:42 +0000
+Message-ID: <591895.patch.51e3ad419e99@nixpkgs.nixlore.dev>
 In-Reply-To: <591895@nixpkgs.nixlore.dev>
 References: <591895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591895/commits/082b52db7350ca7d944aaeb8f2e7e480b222b0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591895/commits/51e3ad419e99d68e46226c67c8e9ea29cf58c8fa
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mlarray/default.nix        | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/mlarray/default.nix
+ .../python-modules/medvol/default.nix         | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlarray/default.nix b/pkgs/development/python-modules/mlarray/default.nix
-new file mode 100644
-index 000000000000..d45f33a1f307
---- /dev/null
-+++ b/pkgs/development/python-modules/mlarray/default.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  blosc2,
-+  msgpack,
-+  numpy,
-+  xxhash,
-+  medvol,
-+  jsonschema,
+diff --git a/pkgs/development/python-modules/medvol/default.nix b/pkgs/development/python-modules/medvol/default.nix
+index 25cc38f01bed..699ffce4cd20 100644
+--- a/pkgs/development/python-modules/medvol/default.nix
++++ b/pkgs/development/python-modules/medvol/default.nix
+@@ -3,30 +3,49 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
++  mlarray,
++  nibabel,
+   numpy,
++  pynrrd,
+   simpleitk,
++  # optional-dependencies
++  highdicom,
++  pydicom,
++  # nativeCheckInputs
 +  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "mlarray";
-+  version = "1.0.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "MIC-DKFZ";
-+    repo = "mlarray";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+FEYWBQGs73cFX7SaXdPa7Q1wKNZXauBGkSWpdmLUzc=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    blosc2
-+    msgpack
-+    numpy
-+    xxhash
-+  ];
-+
-+  optional-dependencies = {
-+    all = [
-+      medvol
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "mlarray"
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "medvol";
+-  version = "0.0.20";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MIC-DKFZ";
+     repo = "medvol";
+     tag = "v${version}";
+-    hash = "sha256-U73Whle2/4QwlU9MyRclB5o+pHWdpbCCiYJIdMsMoMg=";
++    hash = "sha256-R8A++5qlTdeSBp5DW7aj8l/JpWEzxqo5EinI7Jm5uy0=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
++    mlarray
++    nibabel
+     numpy
++    pynrrd
+     simpleitk
+   ];
+ 
+-  doCheck = false; # no tests
++  optional-dependencies.dicom = [
++    highdicom
++    pydicom
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    jsonschema
-+  ];
-+
-+  meta = {
-+    description = "Array format specialized for Machine Learning with Blosc2 backend and standardized metadata";
-+    homepage = "https://github.com/MIC-DKFZ/mlarray";
-+    changelog = "https://github.com/MIC-DKFZ/mlarray/tags/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6c7a7b0cc87..3637e4fb7e3d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11244,6 +11244,8 @@ self: super: with self; {
++  ]
++  ++ optional-dependencies.dicom;
  
-   ml-dtypes = callPackage ../development/python-modules/ml-dtypes { };
+   pythonImportsCheck = [ "medvol" ];
  
-+  mlarray = callPackage ../development/python-modules/mlarray { };
-+
-   mlcroissant = callPackage ../development/python-modules/mlcroissant { };
- 
-   mlflow = callPackage ../development/python-modules/mlflow { };
