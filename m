@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: 18.1.10 -> 18.1.14
-Date: Sun, 22 Nov 2026 06:51:03 +0000
-Message-ID: <590789.merged.1795330263@nixpkgs.nixlore.dev>
-In-Reply-To: <590789@nixpkgs.nixlore.dev>
-References: <590789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.upnext: 1.3.4 -> 1.3.7
+Date: Sun, 22 Nov 2026 09:51:28 +0000
+Message-ID: <590816.merged.1795341088@nixpkgs.nixlore.dev>
+In-Reply-To: <590816@nixpkgs.nixlore.dev>
+References: <590816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590789
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590816
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f0df7a3db3a66c757fb84629ed6e516d3ab1b25.
+Merged into master as dfa9ec7f60381a98538a8b24c441517cabb11c78.
