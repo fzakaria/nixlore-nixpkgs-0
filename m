@@ -1,66 +1,53 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.26.0 -> 0.27.1
-Date: Sun, 22 Nov 2026 03:23:44 +0000
-Message-ID: <591570.c7073508443@nixpkgs.nixlore.dev>
-In-Reply-To: <591570@nixpkgs.nixlore.dev>
-References: <591570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.regex: 2026.9.29 -> 2026.11.19
+Date: Sun, 22 Nov 2026 03:30:34 +0000
+Message-ID: <591573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591570#issuecomment-7073508443
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591573
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Diff: https://github.com/mrabarnett/mrab-regex/compare/2026.9.29...2026.11.19
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+Changelog: https://github.com/mrabarnett/mrab-regex/blob/2026.11.19/changelog.txt
 
-Command: `nixpkgs-review pr 591570`
-Commit: [`52cacaadde1dbf870b694eb3e5e37014d3fb540c`](https://github.com/NixOS/nixpkgs/commit/52cacaadde1dbf870b694eb3e5e37014d3fb540c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52cacaadde1dbf870b694eb3e5e37014d3fb540c..pull/591570/head))
-Merge: [`5a70455d9911a6ef05fc16a4a8516c52861c1ea3`](https://github.com/NixOS/nixpkgs/commit/5a70455d9911a6ef05fc16a4a8516c52861c1ea3)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44979399686/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/jamad705nc22qzjyldd3fd3nv1wwc1x5-clipcat-0.27.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/af7790rbj4i914975fb6ym3qwafk5np8-clipcat-0.27.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clipcat
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clipcat
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- clipcat
+GitHub: https://github.com/NixOS/nixpkgs/pull/591573
+base-commit: a16fea983091be80fda35f69ff0789b783070aa2
