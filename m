@@ -1,68 +1,52 @@
-From: "81reap" <prayag.bhakar@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nscd: harden nsncd service
-Date: Mon, 23 Nov 2026 23:20:48 +0000
-Message-ID: <592321.patch.ab330b72b396@nixpkgs.nixlore.dev>
-In-Reply-To: <592321@nixpkgs.nixlore.dev>
-References: <592321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Firefox: 160.0.1 -> 161.0; 153.7.0esr -> 153.8.0esr
+Date: Mon, 23 Nov 2026 23:21:27 +0000
+Message-ID: <592322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592321/commits/ab330b72b39648d66047833ade1fc5c7455be2d3
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592322
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the sandbox that nsncd upstream ships in its own nsncd.service. NixOS writes its own unit and left these settings out. The score in `systemd-analyze security` drops from 8.2 EXPOSED to 3.1 OK.
+https://www.firefox.com/en-US/firefox/161.0/releasenotes/
+https://www.firefox.com/en-US/firefox/153.8.0/releasenotes/
 
-Only nsncd gets them. glibc nscd starts as root and drops privileges itself, so it needs CAP_SETUID and CAP_SETGID.
+## Things done
 
-Ref nixpkgs/#377827
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-By: Claude Code Opus 5.5
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/system/nscd.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-index ad5ccbcd335a..748953f02b4d 100644
---- a/nixos/modules/services/system/nscd.nix
-+++ b/nixos/modules/services/system/nscd.nix
-@@ -9,6 +9,28 @@ let
-   nssModulesPath = config.system.nssModules.path;
-   cfg = config.services.nscd;
- 
-+  nsncdSandbox = {
-+    CapabilityBoundingSet = "";
-+    AmbientCapabilities = "";
-+    PrivateDevices = true;
-+    ProtectClock = true;
-+    ProtectHostname = true;
-+    ProtectKernelTunables = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelLogs = true;
-+    ProtectControlGroups = true;
-+    LockPersonality = true;
-+    RestrictRealtime = true;
-+    RestrictNamespaces = true;
-+    SystemCallArchitectures = "native";
-+    RestrictAddressFamilies = [
-+      "AF_UNIX"
-+      "AF_INET"
-+      "AF_INET6"
-+      "AF_NETLINK"
-+    ];
-+  };
-+
- in
- 
- {
-@@ -156,7 +178,8 @@ in
-           "${cfg.package}/bin/nscd --invalidate group"
-           "${cfg.package}/bin/nscd --invalidate hosts"
-         ];
--      };
-+      }
-+      // lib.optionalAttrs cfg.enableNsncd nsncdSandbox;
-     };
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/592322
+base-commit: bd18cea4952f914c406066a07f62a0948a0ccb6c
