@@ -1,19 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] fmt_12: 12.2.0 -> 12.2.1
-Date: Mon, 23 Nov 2026 16:05:31 +0000
-Message-ID: <592170.r6024956859@nixpkgs.nixlore.dev>
-In-Reply-To: <592170@nixpkgs.nixlore.dev>
-References: <592170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_4_3: back-apply security patch
+Date: Mon, 23 Nov 2026 16:05:54 +0000
+Message-ID: <592166.c7106602094@nixpkgs.nixlore.dev>
+In-Reply-To: <592166@nixpkgs.nixlore.dev>
+References: <592166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592170#pullrequestreview-6024956859
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592166#issuecomment-7106602094
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Bugfix release
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Back-applied to 26.05 in #592173.
