@@ -1,51 +1,47 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccls: enable structuredAttrs
-Date: Mon, 23 Nov 2026 15:35:15 +0000
-Message-ID: <592159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccls: enable structuredAttrs
+Date: Mon, 23 Nov 2026 15:35:16 +0000
+Message-ID: <592159.patch.8124a51f4b94@nixpkgs.nixlore.dev>
+In-Reply-To: <592159@nixpkgs.nixlore.dev>
+References: <592159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592159/commits/8124a51f4b941e70ed5f60f3cf10eaafeb6a6b4d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592159
-base-commit: f1f6df9b033fa8cb601bd5e79aae7d06c69d2a66
+ pkgs/by-name/cc/ccls/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/cc/ccls/package.nix b/pkgs/by-name/cc/ccls/package.nix
+index 789bb27e164d..5fa0a726a65f 100644
+--- a/pkgs/by-name/cc/ccls/package.nix
++++ b/pkgs/by-name/cc/ccls/package.nix
+@@ -32,11 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
+     rapidjson
+   ];
+ 
+-  cmakeFlags = [ "-DCCLS_VERSION=${finalAttrs.version}" ];
+-
+-  preConfigure = ''
+-    cmakeFlagsArray+=(-DCMAKE_CXX_FLAGS="-fvisibility=hidden -fno-rtti")
+-  '';
++  cmakeFlags = [
++    "-DCCLS_VERSION=${finalAttrs.version}"
++    "-DCMAKE_CXX_FLAGS=-fvisibility=hidden -fno-rtti"
++  ];
+ 
+   postFixup = ''
+     export wrapped=".ccls-wrapped"
+@@ -49,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
+     chmod --reference=$out/bin/$wrapped $out/bin/ccls
+   '';
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "C/c++ language server powered by clang";
+     mainProgram = "ccls";
