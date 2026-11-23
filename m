@@ -1,57 +1,42 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alephone-pheonix: 1.3 -> 1.4.2.3
-Date: Mon, 23 Nov 2026 08:30:35 +0000
-Message-ID: <592018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alephone-pheonix: 1.3 -> 1.4.2.3
+Date: Mon, 23 Nov 2026 08:30:36 +0000
+Message-ID: <592018.patch.60652f537d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <592018@nixpkgs.nixlore.dev>
+References: <592018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592018/commits/60652f537d8a222e1e89407de59bde244800a9b2
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://simplici7y.com/items/marathon-phoenix-2/
-
-Updates to latest version, using SlackBuilds mirror url and archive.org, since upstream only offers it via ModDB, which we are unable to fetch directly.
-
-I've confirmed hash matches upstream.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592018
-base-commit: f9049db6bf22140acbba6eb6cff398f8c4a941b0
+ pkgs/by-name/al/alephone-pheonix/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/al/alephone-pheonix/package.nix b/pkgs/by-name/al/alephone-pheonix/package.nix
+index 369834ada525..cc23ded72755 100644
+--- a/pkgs/by-name/al/alephone-pheonix/package.nix
++++ b/pkgs/by-name/al/alephone-pheonix/package.nix
+@@ -3,11 +3,15 @@
+ alephone.makeWrapper {
+   pname = "marathon-pheonix";
+   desktopName = "Marathon-Pheonix";
+-  version = "1.3";
++  version = "1.4.2.3";
+ 
++  # upstream only offers it on ModDB, which can't be fetched without a browser
+   zip = fetchurl {
+-    url = "http://simplici7y.com/version/file/998/Marathon_Phoenix_1.3.zip";
+-    hash = "sha256-EicLN54di18sarKyJm2GaEJJIsvaRmlHS/TUiT6YBuQ=";
++    urls = [
++      "https://slackware.uk/~urchlay/src/Marathon_Phoenix_1.4.2.3.zip"
++      "https://web.archive.org/web/20260422175653id_/https://slackware.uk/~urchlay/src/Marathon_Phoenix_1.4.2.3.zip"
++    ];
++    hash = "sha256-LhTaCWUzJ5YHnUxC9drTOOuyQx+BS0XdKmLhTMlAMUE=";
+   };
+ 
+   meta = {
