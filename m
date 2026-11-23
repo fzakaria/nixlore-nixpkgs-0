@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.24.18 -> 0.24.20
-Date: Mon, 23 Nov 2026 10:34:43 +0000
-Message-ID: <592049.merged.1795430083@nixpkgs.nixlore.dev>
-In-Reply-To: <592049@nixpkgs.nixlore.dev>
-References: <592049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-menu-generator: 0.2.0-unstable-2026-11-06 -> 0.2.2-unstable-2026-11-15
+Date: Mon, 23 Nov 2026 10:48:21 +0000
+Message-ID: <592028.r6020286221@nixpkgs.nixlore.dev>
+In-Reply-To: <592028@nixpkgs.nixlore.dev>
+References: <592028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592028#pullrequestreview-6020286221
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f1a2e4a72476fbaf88550d4d9dd81fa58b1e646.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
