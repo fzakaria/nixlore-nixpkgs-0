@@ -1,17 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awakened-poe-trade: Force awakened-poe-trade to use electron_43
-Date: Mon, 23 Nov 2026 05:20:17 +0000
-Message-ID: <591917.c7092319354@nixpkgs.nixlore.dev>
-In-Reply-To: <591917@nixpkgs.nixlore.dev>
-References: <591917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-rime: 0-unstable-2026-11-08 -> 0-unstable-2026-11-14
+Date: Mon, 23 Nov 2026 05:50:02 +0000
+Message-ID: <591906.c7092772570@nixpkgs.nixlore.dev>
+In-Reply-To: <591906@nixpkgs.nixlore.dev>
+References: <591906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591917#issuecomment-7092319354
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591906#issuecomment-7092772570
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only 24 packages use Electron 43 right now and it's nearing EOL, so this would need to be changed again in a little over a month.
+## `nixpkgs-review` result
 
-Unfortunately, it seems like upstream only supports AppImage (https://github.com/SnosMe/awakened-poe-trade/issues/1970) and doesn't accept PRs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591906`
+Commit: `7f26eafb07a28c5de405d406ee4dd568798323b9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- oh-my-rime
