@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intellij-idea: 2026.3 version does not load libraries from jna.library.path
-Date: Mon, 23 Nov 2026 17:08:26 +0000
-Message-ID: <591300.c7108208847@nixpkgs.nixlore.dev>
-In-Reply-To: <591300@nixpkgs.nixlore.dev>
-References: <591300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unixodbcDrivers.{mariadb,sqlite}: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 23 Nov 2026 18:06:05 +0000
+Message-ID: <591311.merged.1795457165@nixpkgs.nixlore.dev>
+In-Reply-To: <591311@nixpkgs.nixlore.dev>
+References: <591311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591300#issuecomment-7108208847
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591311
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #592196 - please leave a review if this works for you or you run into troubles.
+Merged into staging as 2eea5c1007ceec7075c7aa40f9e932a9f1cc15a4.
