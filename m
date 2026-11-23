@@ -1,81 +1,95 @@
-From: "NRGLine4Sec" <NRGLine4Sec@users.noreply.github.com>
+From: "NRGLine4Sec" <26851996+NRGLine4Sec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xxhash: install xxh32sum, xxh64sum, xxh128sum and xxh3sum aliases
-Date: Mon, 23 Nov 2026 23:43:10 +0000
-Message-ID: <592327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xxhash: install xxh32sum, xxh64sum, xxh128sum and xxh3sum aliases
+Date: Mon, 23 Nov 2026 23:43:11 +0000
+Message-ID: <592327.patch.d2e1cebde1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <592327@nixpkgs.nixlore.dev>
+References: <592327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592327/commits/d2e1cebde1e0879c62200bdb1bc0a35f37ef650b
 X-GitHub-Login: NRGLine4Sec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes for the summary:
+The package is built with upstream's CMake build, which only installs
+the xxhsum binary. Upstream's Makefile `install` target also installs
+xxh32sum, xxh64sum, xxh128sum and (since 0.8.3) xxh3sum as symlinks to
+xxhsum, together with matching man page links. The older Makefile-based
+version of this package shipped them too.
 
-Since the package switched to upstream's CMake build, only `xxhsum` is installed. Upstream's Makefile `install` target also installs `xxh32sum`, `xxh64sum`, `xxh128sum` and `xxh3sum` (the last one since 0.8.3) as symlinks to `xxhsum`, plus the matching man page links.
-Debian ships `xxh32sum`, `xxh64sum` and `xxh128sum` and their man pages by default (`debian/xxhash.install`, `debian/xxhash.links`). The older Makefile-based version of this package shipped them too.
-`xxhsum` picks its algorithm from `argv[0]`. Called through an alias, it also restricts `--check` to that algorithm (Cyan4973/xxHash#724), so a `xxhsum -H2 "$@"` wrapper is not equivalent to `xxh128sum`.
-This PR recreates the upstream symlinks in `postInstall` (with the platform executable suffix) and adds an `installCheckPhase` that compares each alias with `xxhsum -H<n>` and round-trips `--check`.
-Purely additive: all existing files of the output are unchanged, 8 symlinks are added.
+Other distributions ship these aliases by default. Debian, for
+instance, installs /usr/bin/xxh32sum, /usr/bin/xxh64sum and
+/usr/bin/xxh128sum in its xxhash package and links their man pages
+(debian/xxhash.install and debian/xxhash.links). Scripts, docs and
+habits that call `xxh128sum` like `sha256sum` therefore break when
+moving from Debian to Nix, and users have to write wrappers such as
+`xxhsum -H2 "$@"` to get the command back.
 
-## Things done
+Such a wrapper is not strictly equivalent either. xxhsum picks its
+algorithm from argv[0], and when called through an alias it also
+restricts `--check` to that algorithm, so that `xxh32sum -c` rejects a
+list of XXH128 sums, like sha*sum tools do (Cyan4973/xxHash#724).
+Plain symlinks give the exact upstream behaviour.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (cross-compiled from x86_64-linux only, binaries run under qemu-user)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] New `installCheckPhase` passes, and fails when an alias is replaced by a plain `xxhsum` wrapper.
-  - [x] `pkgsStatic.xxhash`, `pkgsCross.aarch64-multiplatform.xxhash` and `pkgsCross.mingwW64.xxhash` build. Windows aliases are `*.exe` links.
-  - [x] Reverse dependency `ccache` rebuilt against the patched `xxhash`: 54/54 tests pass.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Create the same relative symlinks as the Makefile in postInstall,
+using the platform's executable suffix so that the aliases also work
+for Windows targets, and link the man pages so that `man xxh128sum`
+works. compressManPages rewrites these links to the .gz pages.
 
-Test details
-Output diff between `master` and this change (store paths normalised):
-```
-+ bin/xxh128sum -> xxhsum
-+ bin/xxh32sum -> xxhsum
-+ bin/xxh3sum -> xxhsum
-+ bin/xxh64sum -> xxhsum
-+ share/man/man1/xxh128sum.1.gz -> xxhsum.1.gz
-+ share/man/man1/xxh32sum.1.gz -> xxhsum.1.gz
-+ share/man/man1/xxh3sum.1.gz -> xxhsum.1.gz
-+ share/man/man1/xxh64sum.1.gz -> xxhsum.1.gz
-```
-Aliases vs explicit algorithm (x86_64-linux, same results for aarch64 under qemu-user):
-```
-$ xxh32sum in    # 45cbb30a  in                           == xxhsum -H0
-$ xxh64sum in    # b33b64a10c9879b5  in                   == xxhsum -H1
-$ xxh128sum in   # 8585e9b38a1396ea21aca83cb19f2dc8  in   == xxhsum -H2
-$ xxh3sum in     # XXH3_d0aec51e96bef9a0  in              == xxhsum -H3
-```
-Rebuild count from a local run of `nix-build ci -A eval.full` (x86_64-linux): 23532.
+Add an installCheckPhase that checks that each alias produces the same
+output as `xxhsum -H<n>` and that its `--check` mode accepts the sums
+it produced.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+The change is purely additive: the existing outputs are unchanged and
+only eight symlinks are added.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592327
-base-commit: cfe15f14463ce9c8367c5938d756547d726bd81c
+ pkgs/by-name/xx/xxhash/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/pkgs/by-name/xx/xxhash/package.nix b/pkgs/by-name/xx/xxhash/package.nix
+index 90d7c182fcad..5b8030180521 100644
+--- a/pkgs/by-name/xx/xxhash/package.nix
++++ b/pkgs/by-name/xx/xxhash/package.nix
+@@ -24,6 +24,38 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeDir = "../build/cmake";
+ 
++  # The CMake build only installs xxhsum, whereas upstream's Makefile also
++  # installs the xxh32sum, xxh64sum, xxh128sum and xxh3sum aliases and their
++  # man pages. xxhsum selects its algorithm from argv[0], so symlinks suffice.
++  postInstall = ''
++    for alias in xxh32sum xxh64sum xxh128sum xxh3sum; do
++      ln -sf xxhsum${stdenv.hostPlatform.extensions.executable} \
++        "$out/bin/$alias${stdenv.hostPlatform.extensions.executable}"
++      ln -sf xxhsum.1 "$out/share/man/man1/$alias.1"
++    done
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    echo xxhash > input
++    for spec in 0:xxh32sum 1:xxh64sum 2:xxh128sum 3:xxh3sum; do
++      algo=''${spec%%:*}
++      alias=''${spec#*:}
++      expected=$("$out/bin/xxhsum" -H"$algo" input)
++      actual=$("$out/bin/$alias" input)
++      if [ "$actual" != "$expected" ]; then
++        echo "$alias: got '$actual', expected '$expected' (xxhsum -H$algo)"
++        exit 1
++      fi
++      "$out/bin/$alias" input > "input.$alias"
++      "$out/bin/$alias" --check "input.$alias"
++    done
++
++    runHook postInstallCheck
++  '';
++
+   meta = {
+     description = "Extremely fast hash algorithm";
+     longDescription = ''
