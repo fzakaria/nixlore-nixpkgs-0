@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 5.052 -> 5.054
-Date: Thu, 19 Nov 2026 20:50:55 +0000
-Message-ID: <581737.closed.1795121455@nixpkgs.nixlore.dev>
-In-Reply-To: <581737@nixpkgs.nixlore.dev>
-References: <581737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtModule: always add pkg-config to nativeBuildInputs
+Date: Mon, 23 Nov 2026 18:29:39 +0000
+Message-ID: <581736.c7110241360@nixpkgs.nixlore.dev>
+In-Reply-To: <581736@nixpkgs.nixlore.dev>
+References: <581736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581737
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581736#issuecomment-7110241360
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this can go now. Staging branch off has already happened.
