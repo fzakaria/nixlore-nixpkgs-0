@@ -1,53 +1,86 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.solyx-energy-api-client: init at 0.2.0
-Date: Mon, 23 Nov 2026 21:40:57 +0000
-Message-ID: <592283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.solyx-energy-api-client: init at 0.2.0
+Date: Mon, 23 Nov 2026 21:40:58 +0000
+Message-ID: <592283.patch.77c5d7331e7b@nixpkgs.nixlore.dev>
+In-Reply-To: <592283@nixpkgs.nixlore.dev>
+References: <592283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592283/commits/77c5d7331e7bd475ea95c9697fbc0a1827ba6291
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/solyx-energy-api-client/0.2.0/
-- https://github.com/openremote/solyx-homeassistant-integration
-- https://www.home-assistant.io/integrations/solyx_energy_cloud/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592283
-base-commit: 8ed16af8de06a5941dc797b4e9ed27aae5cf7960
+ .../solyx-energy-api-client/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/solyx-energy-api-client/default.nix
+
+diff --git a/pkgs/development/python-modules/solyx-energy-api-client/default.nix b/pkgs/development/python-modules/solyx-energy-api-client/default.nix
+new file mode 100644
+index 000000000000..22adcb3c3500
+--- /dev/null
++++ b/pkgs/development/python-modules/solyx-energy-api-client/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "solyx-energy-api-client";
++  version = "0.2.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.14";
++
++  src = fetchFromGitHub {
++    owner = "openremote";
++    repo = "solyx-homeassistant-integration";
++    rev = "ea4377b67e6c953a0c01a978579fe857a8f60c0b";
++    hash = "sha256-/PqhZNInow8vEbwcAJP3UOwqsIbwjjKetbOivh2mFeg=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/libraries/api";
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  enabledTestPaths = [ "../../tests/api" ];
++
++  pythonImportsCheck = [ "solyx_energy_api" ];
++
++  meta = {
++    description = "Async API client for Solyx Energy devices";
++    homepage = "https://github.com/openremote/solyx-homeassistant-integration";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e6afa846804..3d58810024f1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19803,6 +19803,8 @@ self: super: with self; {
+ 
+   solo-python = callPackage ../development/python-modules/solo-python { };
+ 
++  solyx-energy-api-client = callPackage ../development/python-modules/solyx-energy-api-client { };
++
+   somajo = callPackage ../development/python-modules/somajo { };
+ 
+   somfy-mylink-synergy = callPackage ../development/python-modules/somfy-mylink-synergy { };
