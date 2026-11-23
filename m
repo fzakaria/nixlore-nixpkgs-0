@@ -1,52 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvino-intel-npu-compiler: 2026.38-rc1 -> 2026.44-rc1
-Date: Mon, 23 Nov 2026 19:21:40 +0000
-Message-ID: <592226.patch.3cb6ebccea89@nixpkgs.nixlore.dev>
-In-Reply-To: <592226@nixpkgs.nixlore.dev>
-References: <592226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] faircamp: fix darwin
+Date: Mon, 23 Nov 2026 19:21:53 +0000
+Message-ID: <592227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592226/commits/3cb6ebccea89691b63f6aff55dd0aa0ae1f3ac1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592227
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvino-intel-npu-compiler/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The 2.0 update brought with it a GUI but the added wayland dependencies are not needed (or available) on darwin
 
-diff --git a/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix b/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
-index a3313dfc1503..a9cb408d10ad 100644
---- a/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
-+++ b/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvino-intel-npu-compiler";
--  version = "2026.38-rc1";
-+  version = "2026.44-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "openvinotoolkit";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = "npu_ud_" + lib.replaceStrings [ "." "-" ] [ "_" "_" ] finalAttrs.version;
-     fetchLFS = true;
-     fetchSubmodules = true;
--    hash = "sha256-rXUysfCLKc3VKavc3lG8BZtWLgvQVPTI/QP11Xk8F/Y=";
-+    hash = "sha256-Qfkl7q14tuuMQOABsbGXUdIuA3lG1gpqRGN2ZA29FjA=";
-   };
- 
-   # Must be the revision from validation/openvino_config.json: building against
-@@ -30,9 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
-   openvinoSrc = fetchFromGitHub {
-     owner = "openvinotoolkit";
-     repo = "openvino";
--    rev = "d8047fb380b27a9d5827cb3f22aec7781ae5ac82";
-+    rev = "88f8c6bf7c46bb2e3b3fc6c6c357a030a43c780c";
-     fetchSubmodules = true;
--    hash = "sha256-djEof2C5T5EyKz5hy4TQdW0Q1WHZYVHYFLujox90r/I=";
-+    hash = "sha256-i5b9zG8GcirbXlcvupPdK7m3dbd55jhn9ONgus0gWmM=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592227
+base-commit: f1cf5d4aa00cbe07b1f8391e73dfa1e364af853b
