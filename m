@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charge-lnd: 0.3.1 -> 0.3.2
-Date: Mon, 23 Nov 2026 22:00:52 +0000
-Message-ID: <592294.patch.08386a67ad14@nixpkgs.nixlore.dev>
-In-Reply-To: <592294@nixpkgs.nixlore.dev>
-References: <592294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xiaomi-weather: init at 0.2.0
+Date: Mon, 23 Nov 2026 22:01:24 +0000
+Message-ID: <592291.c7115224378@nixpkgs.nixlore.dev>
+In-Reply-To: <592291@nixpkgs.nixlore.dev>
+References: <592291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592294/commits/08386a67ad14832c15e9724d198f8cf9f4f1374e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592291#issuecomment-7115224378
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d1c1ce165b8579006229d2061fa25b202dbeb7a)
----
- pkgs/by-name/ch/charge-lnd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/charge-lnd/package.nix b/pkgs/by-name/ch/charge-lnd/package.nix
-index e2e2c034c16c..dcc9eab1fe94 100644
---- a/pkgs/by-name/ch/charge-lnd/package.nix
-+++ b/pkgs/by-name/ch/charge-lnd/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "charge-lnd";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "accumulator";
-     repo = "charge-lnd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rACpIHVVq4q3iOEJgJbslCzEcP3qYrc3rZQ85YJfzoQ=";
-+    hash = "sha256-tnCdTautTQMzMrCvcbLC8AJApb3MQ/ImacK6u6BGr8s=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592291`
+Commit: [`e44c97c3acf132136704c5ac29c6c281aae81fb8`](https://github.com/NixOS/nixpkgs/commit/e44c97c3acf132136704c5ac29c6c281aae81fb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e44c97c3acf132136704c5ac29c6c281aae81fb8..pull/592291/head))
+Merge: [`4c85fee28b887f645b3b4c535745e31d580f7349`](https://github.com/NixOS/nixpkgs/commit/4c85fee28b887f645b3b4c535745e31d580f7349)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45274337936/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.xiaomi-weather
+- python313Packages.xiaomi-weather
+- tests.home-assistant-components.xiaomi_weather
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.xiaomi-weather
+- python314Packages.xiaomi-weather
+- tests.home-assistant-components.xiaomi_weather
