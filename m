@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fvwm3: 1.1.0 -> 1.1.5
-Date: Sun, 22 Nov 2026 23:14:04 +0000
-Message-ID: <591476.merged.1795389244@nixpkgs.nixlore.dev>
-In-Reply-To: <591476@nixpkgs.nixlore.dev>
-References: <591476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.karton-config-extractor: 2.3.2 -> 3.0.0
+Date: Mon, 23 Nov 2026 08:16:52 +0000
+Message-ID: <591469.c7095259774@nixpkgs.nixlore.dev>
+In-Reply-To: <591469@nixpkgs.nixlore.dev>
+References: <591469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591476
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591469#issuecomment-7095259774
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 485649e10b367c2a432e11d41f140411801fe1fd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591469`
+Commit: `2c4f3eae1a741e61e0fedb0aa1645103b075355e`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.karton-config-extractor
+- python313Packages.karton-config-extractor
