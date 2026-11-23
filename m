@@ -1,39 +1,30 @@
-From: "Boosted-Bonobo" <243080157+Boosted-Bonobo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libtorrent-rasterbar-2_1_x: 2.1.2 -> 2.1.3
-Date: Mon, 23 Nov 2026 19:54:52 +0000
-Message-ID: <592235.patch.ab5afd3fca7f@nixpkgs.nixlore.dev>
-In-Reply-To: <592235@nixpkgs.nixlore.dev>
-References: <592235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.27.5 -> 7.30.0
+Date: Mon, 23 Nov 2026 19:56:16 +0000
+Message-ID: <592233.c7112322997@nixpkgs.nixlore.dev>
+In-Reply-To: <592233@nixpkgs.nixlore.dev>
+References: <592233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592235/commits/ab5afd3fca7f8f17678cd41e5e9dff8148b4b773
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592233#issuecomment-7112322997
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libtorrent-rasterbar-2_1_x/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libtorrent-rasterbar-2_1_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-2_1_x/package.nix
-index f9d1f359af60..a32b49e3ae11 100644
---- a/pkgs/by-name/li/libtorrent-rasterbar-2_1_x/package.nix
-+++ b/pkgs/by-name/li/libtorrent-rasterbar-2_1_x/package.nix
-@@ -18,14 +18,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtorrent-rasterbar";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "arvidn";
-     repo = "libtorrent";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-z2G4T+eJQjFspOIyOo8pz+CgNYJT2MByegoSjok/FeM=";
-+    hash = "sha256-SVtE8VKXxQLUWCSz0m+AihwgcLx05Ebo6mpKTchu8sU=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
