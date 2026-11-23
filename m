@@ -1,27 +1,15 @@
-From: "Shrub24" <Shrub24@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mo-viewer: 1.6.9 -> 1.8.0
-Date: Mon, 23 Nov 2026 13:44:11 +0000
-Message-ID: <581409.rc4666629217@nixpkgs.nixlore.dev>
-In-Reply-To: <581409.rc4666233363@nixpkgs.nixlore.dev>
-References: <581409@nixpkgs.nixlore.dev> <581409.rc4666233363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbutils: enable strictDeps, enable structuredAttrs
+Date: Mon, 23 Nov 2026 17:53:19 +0000
+Message-ID: <581399.merged.1795456399@nixpkgs.nixlore.dev>
+In-Reply-To: <581399@nixpkgs.nixlore.dev>
+References: <581399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409#discussion_r4666629217
-X-GitHub-Login: Shrub24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581399
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mo-viewer/package.nix b/pkgs/by-name/mo/mo-viewer/package.nix
-> @@ -15,18 +17,37 @@
-> [...]
-> +      inherit (finalAttrs) src;
-> +      nativeBuildInputs = [
-> +        jq
-> +        yq
-> +      ];
-> +      postPatch = ''
-> +        pushd internal/frontend
-> +        jq 'del(.devEngines.runtime)' package.json > package.json.tmp
-
-Yep good call, fixed
+Merged into staging as c6ad10403a788f3522b3589b734500c9a958d5be.
