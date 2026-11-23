@@ -1,37 +1,58 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circup: 3.2.0 -> 3.2.1
-Date: Mon, 23 Nov 2026 11:12:20 +0000
-Message-ID: <592066.c7099228546@nixpkgs.nixlore.dev>
-In-Reply-To: <592066@nixpkgs.nixlore.dev>
-References: <592066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.minikerberos: 0.4.12 -> 0.4.13, python3Packages.asyauth: 0.0.25 -> 0.0.26
+Date: Mon, 23 Nov 2026 11:12:54 +0000
+Message-ID: <592065.c7099244968@nixpkgs.nixlore.dev>
+In-Reply-To: <592065@nixpkgs.nixlore.dev>
+References: <592065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592066#issuecomment-7099228546
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592065#issuecomment-7099244968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 592066`
-Commit: [`e6bacf44466d99c894e7e569b3c9f35578621bfb`](https://github.com/NixOS/nixpkgs/commit/e6bacf44466d99c894e7e569b3c9f35578621bfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6bacf44466d99c894e7e569b3c9f35578621bfb..pull/592066/head))
-Merge: [`13c0e998a60cdd6adad619b332a94010fd081927`](https://github.com/NixOS/nixpkgs/commit/13c0e998a60cdd6adad619b332a94010fd081927)
-
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/45162259666/attempts/1
+Command: `nixpkgs-review pr 592065`
+Commit: `2d3a33eb94bbbcbe857aa19e55e27f46d7fb9d3c`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 32 packages built:
 
-- circup
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- circup
+- autobloody
+- knowsmore
+- netexec
+- python313Packages.minikerberos
+- python313Packages.kerbad
+- python314Packages.aiosmb
+- python314Packages.asyauth
+- python314Packages.badauth
+- python314Packages.badldap
+- python314Packages.bloodyad
+- python314Packages.kerbad
+- python314Packages.aardwolf
+- python314Packages.minikerberos
+- python313Packages.badauth
+- python313Packages.badldap
+- python313Packages.bloodyad
+- python314Packages.winsspi
+- python313Packages.winsspi
+- python314Packages.msldap
+- pygpoabuse
+- pyldapsearch
+- python313Packages.asyauth
+- python313Packages.aiosmb
+- python313Packages.aardwolf
+- python314Packages.pypykatz
+- python314Packages.lsassy
+- python314Packages.pyldapsearch
+- adscan
+- python313Packages.msldap
+- python313Packages.pypykatz
+- python313Packages.lsassy
+- python313Packages.pyldapsearch
