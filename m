@@ -1,17 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.35.0 -> 1.36.1
-Date: Mon, 23 Nov 2026 20:18:26 +0000
-Message-ID: <592131.c7112882349@nixpkgs.nixlore.dev>
-In-Reply-To: <592131@nixpkgs.nixlore.dev>
-References: <592131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] darcs: allow zip-archive >= 0.5
+Date: Mon, 23 Nov 2026 20:24:53 +0000
+Message-ID: <592127.merged.1795465493@nixpkgs.nixlore.dev>
+In-Reply-To: <592127@nixpkgs.nixlore.dev>
+References: <592127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592131#issuecomment-7112882349
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592127
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Should we backport a fix?~~ Stable is on 1.26, which is affected according to the vulnerability description.
-
-Edit: I see someone already added a backport label.
+Merged into haskell-updates as eef623c765c40f61294a8e386659001fd57928b2.
