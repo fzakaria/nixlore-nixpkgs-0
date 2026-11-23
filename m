@@ -1,78 +1,51 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] palp: modernize
-Date: Mon, 23 Nov 2026 21:06:42 +0000
-Message-ID: <592262.patch.0079ad1e1254@nixpkgs.nixlore.dev>
-In-Reply-To: <592262@nixpkgs.nixlore.dev>
-References: <592262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libseccomp: 2.6.1 -> 2.6.2
+Date: Mon, 23 Nov 2026 21:10:09 +0000
+Message-ID: <592263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592262/commits/0079ad1e1254e2611f5628249ed5d92391d39a33
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592263
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/palp/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Changes: https://github.com/seccomp/libseccomp/releases/tag/v2.6.2
 
-diff --git a/pkgs/by-name/pa/palp/package.nix b/pkgs/by-name/pa/palp/package.nix
-index 6e178ab41e28..6b51f029aace 100644
---- a/pkgs/by-name/pa/palp/package.nix
-+++ b/pkgs/by-name/pa/palp/package.nix
-@@ -13,19 +13,24 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "palp";
-   version = "2.21";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
-     url = "https://hep.itp.tuwien.ac.at/~kreuzer/CY/palp/palp-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-fkp78hmZioRMC8zgoXbknQdDy0tQWg4ZUym/LsGW3dc=";
-+    hash = "sha256-fkp78hmZioRMC8zgoXbknQdDy0tQWg4ZUym/LsGW3dc=";
-   };
- 
-   hardeningDisable = [
-     "format"
-   ];
- 
--  patchPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace GNUmakefile --replace gcc cc
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   preBuild = ''
-     echo Building PALP optimized for ${dim} dimensions
-     sed -i "s/^#define[^a-zA-Z]*POLY_Dmax.*/#define POLY_Dmax ${dim}/" Global.h
-@@ -35,21 +40,26 @@ stdenv.mkDerivation (finalAttrs: {
-   # when #28029 was merged.
-   doCheck = true;
-   checkPhase = ''
-+    runHook preCheck
-     ./nef.x -f -N << EOF | grep -q 'np='
-       3 6
-       1  0  0 -1  0  0
-       0  1  0  0 -1  0
-       0  0  1  0  0 -1
-     EOF
-+    runHook postCheck
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin
-     for file in poly class cws nef mori; do
-       cp -p $file.x "$out/bin/$file-${dim}d.x"
-     done
--  ''
--  + lib.optionalString doSymlink ''
-+    runHook postInstall
-+  '';
-+
-+  postInstall = lib.optionalString doSymlink ''
-     cd $out/bin
-     for file in poly class cws nef mori; do
-       ln -sf $file-${dim}d.x $file.x
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592263
+base-commit: eca541073706579503f550bcba7916085e480dfd
