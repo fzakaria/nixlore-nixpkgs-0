@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-ctranslate2: 0.5.8 -> 0.5.9
-Date: Mon, 23 Nov 2026 11:48:26 +0000
-Message-ID: <592003.merged.1795434506@nixpkgs.nixlore.dev>
-In-Reply-To: <592003@nixpkgs.nixlore.dev>
-References: <592003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apify-cli: 1.12.0 -> 1.14.0
+Date: Mon, 23 Nov 2026 12:07:41 +0000
+Message-ID: <592031.r6021414218@nixpkgs.nixlore.dev>
+In-Reply-To: <592031@nixpkgs.nixlore.dev>
+References: <592031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592003
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592031#pullrequestreview-6021414218
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a6b3f67e65ac456bd1f96f1f664231e9026d0b1.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
