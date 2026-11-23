@@ -1,54 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxst: 0.6.0 -> 0.6.1
+Subject: [PATCH 1/1] nixos/drupal: fix settings file permissions
 Date: Mon, 23 Nov 2026 05:52:14 +0000
-Message-ID: <591977.c7092804320@nixpkgs.nixlore.dev>
-In-Reply-To: <591977@nixpkgs.nixlore.dev>
-References: <591977@nixpkgs.nixlore.dev>
+Message-ID: <591980.patch.7cef5ebe31c2@nixpkgs.nixlore.dev>
+In-Reply-To: <591980@nixpkgs.nixlore.dev>
+References: <591980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591977#issuecomment-7092804320
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591980/commits/7cef5ebe31c2c15818860c44156e14391c6e94e1
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 591977`
-Commit: [`b8a8e35a17443621e130a04c3285d96a72099322`](https://github.com/NixOS/nixpkgs/commit/b8a8e35a17443621e130a04c3285d96a72099322) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8a8e35a17443621e130a04c3285d96a72099322..pull/591977/head))
-Merge: [`29cb5a630b6d312052c244f436329afda444c0a2`](https://github.com/NixOS/nixpkgs/commit/29cb5a630b6d312052c244f436329afda444c0a2)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/45119735343/attempts/1
-
 ---
-### `x86_64-linux`
+ nixos/modules/services/web-apps/drupal.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-  :white_check_mark: 3 packages built:
-
-- python314Packages.lxst
-- python313Packages.lxst
-- sideband
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.lxst
-- python313Packages.lxst
-- sideband
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.lxst
-- python314Packages.lxst
-- sideband
+diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+index 7a70543ca4c7..531e5be0f26d 100644
+--- a/nixos/modules/services/web-apps/drupal.nix
++++ b/nixos/modules/services/web-apps/drupal.nix
+@@ -202,6 +202,8 @@ let
+         if [ ! -f "$settings_file" ]; then
+           default_settings_file="${cfg.stateDir}/sites/default/default.settings.php";
+           cp "$default_settings_file" "$settings_file"
++          # See: https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-file-permissions-and-ownership#special-considerations-for-settings-php
++          chmod 0644 "$settings_file"
+         fi
+ 
+         if ! grep -qF "require dirname(__FILE__) . '/settings.nixos-${hostName}.php';" ${cfg.stateDir}/sites/default/settings.php; then
