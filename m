@@ -1,15 +1,19 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "JPZ13" <JPZ13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mtprotoproxy: use rfc-042 style settings
-Date: Mon, 16 Nov 2026 13:07:51 +0000
-Message-ID: <530320.merged.1794834471@nixpkgs.nixlore.dev>
-In-Reply-To: <530320@nixpkgs.nixlore.dev>
-References: <530320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipekit: 6.65.5 -> 8.6.1
+Date: Mon, 23 Nov 2026 09:26:41 +0000
+Message-ID: <530202.r6019172276@nixpkgs.nixlore.dev>
+In-Reply-To: <530202@nixpkgs.nixlore.dev>
+References: <530202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530320
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530202#pullrequestreview-6019172276
+X-GitHub-Login: JPZ13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb74439f441ea7e68c0f65abdcdaaa1bfa46c6e7.
+Approved.
+
+LGTM. Thanks for the update
+
+Reviewed-by: JPZ13 <JPZ13@users.noreply.github.com>
