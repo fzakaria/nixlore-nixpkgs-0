@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] hwatch: enable structuredAttrs
-Date: Mon, 23 Nov 2026 21:25:31 +0000
-Message-ID: <592270.patch.d96f88e29c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] kuyen-icons: enable structuredAttrs and strictDeps
+Date: Mon, 23 Nov 2026 21:25:32 +0000
+Message-ID: <592270.patch.6d108a7d3561@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/d96f88e29c37116e3bdd2382ff1b4fc21462793f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/6d108a7d3561aac5db340c9f30a34ef8529801f8
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/hw/hwatch/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ku/kuyen-icons/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/hw/hwatch/package.nix b/pkgs/by-name/hw/hwatch/package.nix
-index 6366b58731fc..da30656b6e1e 100644
---- a/pkgs/by-name/hw/hwatch/package.nix
-+++ b/pkgs/by-name/hw/hwatch/package.nix
-@@ -9,6 +9,8 @@
+diff --git a/pkgs/by-name/ku/kuyen-icons/package.nix b/pkgs/by-name/ku/kuyen-icons/package.nix
+index 9b753777d182..83122c419a86 100644
+--- a/pkgs/by-name/ku/kuyen-icons/package.nix
++++ b/pkgs/by-name/ku/kuyen-icons/package.nix
+@@ -6,6 +6,9 @@
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
+ stdenvNoCC.mkDerivation {
 +  __structuredAttrs = true;
++  strictDeps = true;
 +
-   pname = "hwatch";
-   version = "0.4.2";
+   pname = "kuyen-icons";
+   version = "2.0"; # https://www.opendesktop.org/p/1290492/
  
