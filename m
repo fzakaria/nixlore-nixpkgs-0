@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.graphql-core: 3.2.13 -> 3.3.2; python3Packages.gql: 4.0.0 -> 4.4.0
-Date: Mon, 23 Nov 2026 21:38:19 +0000
-Message-ID: <592278.reopened.1795469899@nixpkgs.nixlore.dev>
-In-Reply-To: <592278@nixpkgs.nixlore.dev>
-References: <592278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-11-23
+Date: Mon, 23 Nov 2026 21:38:50 +0000
+Message-ID: <592280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592280
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Bot-based backport to `release-26.05`, triggered by a label in #592246.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592280
+base-commit: cf061304e9315609d9a77f7a584c13d07e41bd32
