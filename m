@@ -1,21 +1,23 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
-Date: Mon, 23 Nov 2026 23:56:36 +0000
-Message-ID: <592304.r6031433003@nixpkgs.nixlore.dev>
-In-Reply-To: <592304@nixpkgs.nixlore.dev>
-References: <592304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] home-assistant: 2026.11.2 -> 2026.11.3
+Date: Mon, 23 Nov 2026 23:58:28 +0000
+Message-ID: <592317.rc4673662539@nixpkgs.nixlore.dev>
+In-Reply-To: <592317.rc4673633658@nixpkgs.nixlore.dev>
+References: <592317@nixpkgs.nixlore.dev> <592317.rc4673633658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#pullrequestreview-6031433003
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317#discussion_r4673662539
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/home-assistant/custom-components/mass-queue/package.nix b/pkgs/servers/home-assistant/custom-components/mass-queue/package.nix
+> @@ -10,13 +10,13 @@
+>  buildHomeAssistantComponent rec {
+>    owner = "droans";
+>    domain = "mass_queue";
+> -  version = "0.10.4";
+> +  version = "0.12.0-b.1";
 
-Looks good to me, I've already run into a couple cases where I need to define HOST_PKG_CONFIG to get cross-compilation to work (e.g. with the sqlx-macros crate), and I agree that this is better handled by the rust machinery itself if possible.
-
-I think the next staging-next iteration will not be part of 26.11, so I think we should backport this to 26.11 if it doesn't cause fallout.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Clearly marked pre-release: https://github.com/droans/mass_queue/releases
