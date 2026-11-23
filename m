@@ -1,178 +1,52 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "Carl Sverre" <82591+carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos/cri-o: modernize module
-Date: Mon, 23 Nov 2026 21:24:53 +0000
-Message-ID: <592270.patch.7b097f4d3ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] snouty: link against system sqlite
+Date: Mon, 23 Nov 2026 21:24:54 +0000
+Message-ID: <592270.patch.2323f6d732d8@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/7b097f4d3ed7d6fb817003fd3970d41f06805efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/2323f6d732d8fd273905b16b0c38f286ffe88a30
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Replace `with lib;` with explicit `lib.` prefixes
-- Remove deprecated `manage_ns_lifecycle` option (removed upstream in v1.25)
-- Remove `aufs` from storage driver enum (no longer supported)
-- Update `pauseImage` example to `registry.k8s.io/pause:3.10`
+cargoSetupHook now sets LIBSQLITE3_SYS_USE_PKG_CONFIG for every Rust
+build (#537108), so libsqlite3-sys links the system sqlite instead of
+its bundled copy, and the build fails with `cannot find -lsqlite3`.
+Add sqlite to buildInputs. snouty no longer depends on openssl, so drop
+it.
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- nixos/modules/virtualisation/cri-o.nix | 59 ++++++++++++--------------
- 1 file changed, 28 insertions(+), 31 deletions(-)
+ pkgs/by-name/sn/snouty/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 68cfc2ccaad9..ff4b9b17e181 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -5,7 +5,6 @@
-   ...
- }:
+diff --git a/pkgs/by-name/sn/snouty/package.nix b/pkgs/by-name/sn/snouty/package.nix
+index 6519351678d3..5d638602544e 100644
+--- a/pkgs/by-name/sn/snouty/package.nix
++++ b/pkgs/by-name/sn/snouty/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   installShellFiles,
+   pkg-config,
+-  openssl,
++  sqlite,
+   writableTmpDirAsHomeHook,
+   cacert,
+   podman,
+@@ -34,11 +34,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
  
--with lib;
- let
-   cfg = config.virtualisation.cri-o;
+   buildInputs = [
+-    openssl
++    sqlite
+   ];
  
-@@ -21,15 +20,14 @@ let
- in
- {
-   meta = {
--    teams = [ teams.podman ];
-+    teams = [ lib.teams.podman ];
-   };
- 
-   options.virtualisation.cri-o = {
--    enable = mkEnableOption "Container Runtime Interface for OCI (CRI-O)";
-+    enable = lib.mkEnableOption "Container Runtime Interface for OCI (CRI-O)";
- 
--    storageDriver = mkOption {
--      type = types.enum [
--        "aufs"
-+    storageDriver = lib.mkOption {
-+      type = lib.types.enum [
-         "btrfs"
-         "devmapper"
-         "overlay"
-@@ -40,8 +38,8 @@ in
-       description = "Storage driver to be used";
-     };
- 
--    logLevel = mkOption {
--      type = types.enum [
-+    logLevel = lib.mkOption {
-+      type = lib.types.enum [
-         "trace"
-         "debug"
-         "info"
-@@ -53,31 +51,31 @@ in
-       description = "Log level to be used";
-     };
- 
--    pauseImage = mkOption {
--      type = types.nullOr types.str;
-+    pauseImage = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = "Override the default pause image for pod sandboxes";
--      example = "k8s.gcr.io/pause:3.2";
-+      example = "registry.k8s.io/pause:3.10";
-     };
- 
--    pauseCommand = mkOption {
--      type = types.nullOr types.str;
-+    pauseCommand = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = "Override the default pause command";
-       example = "/pause";
-     };
- 
--    runtime = mkOption {
--      type = types.nullOr types.str;
-+    runtime = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = "Override the default runtime";
-       example = "crun";
-     };
- 
--    extraPackages = mkOption {
--      type = with types; listOf package;
-+    extraPackages = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-       default = [ ];
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         [
-           pkgs.gvisor
-         ]
-@@ -87,8 +85,8 @@ in
-       '';
-     };
- 
--    package = mkOption {
--      type = types.package;
-+    package = lib.mkOption {
-+      type = lib.types.package;
-       default = crioPackage;
-       internal = true;
-       description = ''
-@@ -96,14 +94,14 @@ in
-       '';
-     };
- 
--    networkDir = mkOption {
--      type = types.nullOr types.path;
-+    networkDir = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = "Override the network_dir option.";
-       internal = true;
-     };
- 
--    settings = mkOption {
-+    settings = lib.mkOption {
-       type = format.type;
-       default = { };
-       description = ''
-@@ -113,7 +111,7 @@ in
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [
-       cfg.package
-       pkgs.cri-tools
-@@ -125,24 +123,23 @@ in
-       storage_driver = cfg.storageDriver;
- 
-       image = {
--        pause_image = mkIf (cfg.pauseImage != null) cfg.pauseImage;
--        pause_command = mkIf (cfg.pauseCommand != null) cfg.pauseCommand;
-+        pause_image = lib.mkIf (cfg.pauseImage != null) cfg.pauseImage;
-+        pause_command = lib.mkIf (cfg.pauseCommand != null) cfg.pauseCommand;
-       };
- 
-       network = {
-         plugin_dirs = [ "${pkgs.cni-plugins}/bin" ];
--        network_dir = mkIf (cfg.networkDir != null) cfg.networkDir;
-+        network_dir = lib.mkIf (cfg.networkDir != null) cfg.networkDir;
-       };
- 
-       runtime = {
-         cgroup_manager = "systemd";
-         log_level = cfg.logLevel;
--        manage_ns_lifecycle = true;
-         pinns_path = "${cfg.package}/bin/pinns";
--        hooks_dir = optional (config.virtualisation.containers.ociSeccompBpfHook.enable) config.boot.kernelPackages.oci-seccomp-bpf-hook;
-+        hooks_dir = lib.optional (config.virtualisation.containers.ociSeccompBpfHook.enable) config.boot.kernelPackages.oci-seccomp-bpf-hook;
- 
--        default_runtime = mkIf (cfg.runtime != null) cfg.runtime;
--        runtimes = mkIf (cfg.runtime != null) {
-+        default_runtime = lib.mkIf (cfg.runtime != null) cfg.runtime;
-+        runtimes = lib.mkIf (cfg.runtime != null) {
-           "${cfg.runtime}" = { };
-         };
-       };
+-  env.OPENSSL_NO_VENDOR = true;
+-
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd snouty \
+       --bash <($out/bin/snouty completions bash) \
