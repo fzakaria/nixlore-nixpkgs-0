@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: enable tests
-Date: Mon, 23 Nov 2026 22:43:38 +0000
-Message-ID: <592215.c7116107572@nixpkgs.nixlore.dev>
-In-Reply-To: <592215@nixpkgs.nixlore.dev>
-References: <592215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf: fix build for swig 4.5
+Date: Mon, 23 Nov 2026 22:51:40 +0000
+Message-ID: <592243.c7116268325@nixpkgs.nixlore.dev>
+In-Reply-To: <592243@nixpkgs.nixlore.dev>
+References: <592243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592215#issuecomment-7116107572
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#issuecomment-7116268325
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and just to be sure there aren't unexpected merge conflicts between master..staging due to the few recent pam changes i [triggered the periodic merge](https://github.com/NixOS/nixpkgs/actions/runs/45278409334) but this is looking fine. Interestingly it picked up merge-bot eligibility, but not the fact i am the maintainer for it now (still has `no default reviewer` label), but whatever
+A bit of a hitch in moving to 2.x: The `pymupdf` repo now builds 2.x as `pymupdf-lite`.  The un-suffixed `pymupdf` on PyPi bundles in `pymupdf4llm` and `pymupdf-layout`
+
+I think we're going to need a separate issue and PR for that migration.
