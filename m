@@ -1,53 +1,51 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aba: enable structuredAttrs, use finalAttrs
-Date: Mon, 23 Nov 2026 13:24:58 +0000
-Message-ID: <592123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aba: enable structuredAttrs
+Date: Mon, 23 Nov 2026 13:24:59 +0000
+Message-ID: <592123.patch.384ab37e7955@nixpkgs.nixlore.dev>
+In-Reply-To: <592123@nixpkgs.nixlore.dev>
+References: <592123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592123/commits/384ab37e7955ec967bbb2330485e7cc27addc1c6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly motivated by the removal of the use of `...FlagsArray`.
-
-No change in CA hash of the output.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Now we can handle whitespace in justFlags directly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592123
-base-commit: 27f345fd72177aa0891323363c76c6799b9c98ca
+ pkgs/by-name/ab/aba/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ab/aba/package.nix b/pkgs/by-name/ab/aba/package.nix
+index 075de6a1cd24..4d398ecd7d07 100644
+--- a/pkgs/by-name/ab/aba/package.nix
++++ b/pkgs/by-name/ab/aba/package.nix
+@@ -33,13 +33,11 @@ rustPlatform.buildRustPackage {
+     sed -i '/strip[[:space:]]*=[[:space:]]*true/s/true/false/' ./Cargo.toml
+   '';
+ 
+-  preBuild = ''
+-    justFlagsArray+=(
+-      PREFIX=${placeholder "out"}
+-      MANIFEST_OPTS="--frozen --locked --profile=release"
+-      INSTALL_OPTS="--no-track"
+-    )
+-  '';
++  justFlags = [
++    "PREFIX=${placeholder "out"}"
++    "MANIFEST_OPTS=--frozen --locked --profile=release"
++    "INSTALL_OPTS=--no-track"
++  ];
+ 
+   # There are no tests
+   doCheck = false;
+@@ -47,6 +45,8 @@ rustPlatform.buildRustPackage {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Address book for aerc";
+     homepage = "https://sr.ht/~onemoresuza/aba/";
