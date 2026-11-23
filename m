@@ -1,60 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libtorrent-rasterbar-1_2_x: 1.2.19 -> 1.2.20, fix build on darwin
-Date: Mon, 23 Nov 2026 16:21:17 +0000
-Message-ID: <592180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libtorrent-rasterbar-1_2_x: fix build on darwin
+Date: Mon, 23 Nov 2026 16:21:18 +0000
+Message-ID: <592180.patch.c61790acfc19@nixpkgs.nixlore.dev>
+In-Reply-To: <592180@nixpkgs.nixlore.dev>
+References: <592180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592180/commits/c61790acfc19e0501a9cdbaf491e0f54e8e07226
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/libtorrent-rasterbar-1_2_x/
-
-Release: https://github.com/arvidn/libtorrent/releases/tag/v1.2.20
-Diff: https://github.com/arvidn/libtorrent/compare/v1.2.19...v1.2.20
-
-Updates to latest 1_2_x version and unbreaks darwin build. Also fixes update bot error, which constantly tries to update to 2_x_x version, with this change it will just skip it.
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592180
-base-commit: b2f0d72168fa4b250d78054084eb9b851e2473e8
+ .../by-name/li/libtorrent-rasterbar-1_2_x/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+index 31257990f36d..7f217a4ab320 100644
+--- a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
++++ b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   autoreconfHook,
++  cctools,
+   zlib,
+   boost186,
+   openssl,
+@@ -73,6 +74,15 @@ stdenv.mkDerivation {
+ 
+   preConfigure = ''
+     configureFlagsArray+=('PYTHON_INSTALL_PARAMS=--prefix=$(DESTDIR)$(prefix) --single-version-externally-managed --record=installed-files.txt')
++  ''
++  # the python bindings build with b2's darwin toolset, which defaults to g++
++  # and to the GNU libtool that autoreconfHook puts on PATH;
++  # boostPython is built untagged, the -mt name is MacPorts'
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace Jamfile \
++      --replace-fail '<name>boost_system-mt' '<name>boost_system'
++    echo "using darwin : : ${stdenv.cc.targetPrefix}c++ : <archiver>${lib.getExe' cctools "libtool"} ;" > "$NIX_BUILD_TOP/user-config.jam"
++    export BOOST_BUILD_USER_CONFIG="$NIX_BUILD_TOP/user-config.jam"
+   '';
+ 
+   postInstall = ''
+@@ -98,7 +108,6 @@ stdenv.mkDerivation {
+     description = "C++ BitTorrent implementation focusing on efficiency and scalability";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+-    broken = stdenv.hostPlatform.isDarwin;
+     platforms = lib.platforms.unix;
+   };
+ }
