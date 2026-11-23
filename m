@@ -1,17 +1,15 @@
-From: "aljazerzen" <aljazerzen@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zensical: 0.1.2 -> 0.1.3
-Date: Mon, 23 Nov 2026 09:02:56 +0000
-Message-ID: <591591.r6018895122@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 09:20:58 +0000
+Message-ID: <591591.merged.1795425658@nixpkgs.nixlore.dev>
 In-Reply-To: <591591@nixpkgs.nixlore.dev>
 References: <591591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591591#pullrequestreview-6018895122
-X-GitHub-Login: aljazerzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591591
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aljazerzen <aljazerzen@users.noreply.github.com>
+Merged into master as 1fc97bd8b71f13a5eea6cccfaaa124a311c270bf.
