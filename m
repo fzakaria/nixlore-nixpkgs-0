@@ -1,51 +1,65 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostel: 0.59.0 -> 0.67.0; add deejayem to maintainers
-Date: Mon, 23 Nov 2026 17:29:28 +0000
-Message-ID: <592200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostel: 0.59.0 -> 0.67.0; add deejayem to maintainers
+Date: Mon, 23 Nov 2026 17:29:29 +0000
+Message-ID: <592200.patch.af2affb8ad02@nixpkgs.nixlore.dev>
+In-Reply-To: <592200@nixpkgs.nixlore.dev>
+References: <592200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592200/commits/af2affb8ad02c5985632d4dc4a26b9aceccd2e37
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update emacsPackages.ghostel to the latest version (requires a zig version bump), and add myself to maintainers.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592200
-base-commit: 03b2862e40f53fe61736bb1e7df9099102354e66
+ .../manual-packages/ghostel/package.nix               | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+index 31d4619c0a3e..41d4e4353111 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+@@ -4,7 +4,7 @@
+   melpaBuild,
+   nix-update-script,
+   stdenv,
+-  zig_0_16,
++  zig_0_17,
+   emacs,
+   xcbuild,
+ }:
+@@ -58,21 +58,21 @@ in
+ melpaBuild (finalAttrs: {
+   pname = "ghostel";
+ 
+-  version = "0.59.0";
++  version = "0.67.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dakra";
+     repo = "ghostel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1eIMfkPrczsirteuN3uM4axj8ZW3pt0TpPG+Lpos2uU=";
++    hash = "sha256-GjS6SYoCwmRrP2P7SOFTtStHDPtuy6Uq52Sug8eYfYE=";
+   };
+ 
+   # these can be put into mkModule, but we put them here to ease user overrideAttrs
+-  zig = zig_0_16;
++  zig = zig_0_17;
+   zigDeps = finalAttrs.zig.fetchDeps {
+     inherit (finalAttrs) src pname version;
+     fetchAll = true;
+-    hash = "sha256-BZzOCIY/3kkpYN115YLeu8snFqW77cJBXF+z+cpNYLk=";
++    hash = "sha256-3pDE8/KCzHR08VqAHJR6rdMOGARCyH0tc5UTOeCvs14=";
+   };
+ 
+   files = ''
+@@ -102,6 +102,7 @@ melpaBuild (finalAttrs: {
+     homepage = "https://github.com/dakra/ghostel";
+     description = "Terminal emulator powered by libghostty";
+     maintainers = with lib.maintainers; [
++      deejayem
+       rohan-datar
+       vonfry
+     ];
