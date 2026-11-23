@@ -1,52 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dlx: enable strictDeps, enable structuredAttrs
-Date: Mon, 23 Nov 2026 15:38:04 +0000
-Message-ID: <592160.patch.8000778f3eef@nixpkgs.nixlore.dev>
-In-Reply-To: <592160@nixpkgs.nixlore.dev>
-References: <592160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.595 -> 0.0.600
+Date: Mon, 23 Nov 2026 15:38:12 +0000
+Message-ID: <592154.c7105874581@nixpkgs.nixlore.dev>
+In-Reply-To: <592154@nixpkgs.nixlore.dev>
+References: <592154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592160/commits/8000778f3eef5ef3d28428f2d2ff00b1aab433a6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592154#issuecomment-7105874581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dl/dlx/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+@techknowlogick wants to merge this PR.
 
-diff --git a/pkgs/by-name/dl/dlx/package.nix b/pkgs/by-name/dl/dlx/package.nix
-index 5afed01df063..290018f278b2 100644
---- a/pkgs/by-name/dl/dlx/package.nix
-+++ b/pkgs/by-name/dl/dlx/package.nix
-@@ -13,13 +13,13 @@ stdenv.mkDerivation {
-     hash = "sha256-r4FlMbfsGH50V502EfqzRwAqVv4vpdyH3zFlZW2kCBQ=";
-   };
- 
--  preBuild = ''
--    makeFlagsArray+=(
--      CC="${stdenv.cc.targetPrefix}cc"
--      LINK="${stdenv.cc.targetPrefix}cc"
--      CFLAGS="-O2 -Wno-implicit-function-declaration"
--    )
--  '';
-+  strictDeps = true;
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "LINK=${stdenv.cc.targetPrefix}cc"
-+    "CFLAGS=-O2 -Wno-implicit-function-declaration"
-+  ];
- 
-   hardeningDisable = [ "format" ];
- 
-@@ -31,6 +31,8 @@ stdenv.mkDerivation {
-     mv README.txt MANUAL.TXT $out/share/dlx/doc/
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://www.davidviner.com/dlx.html?name=DLX+Simulator";
-     description = "DLX simulator written in C";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
