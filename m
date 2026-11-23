@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcurse: 4.9.0 -> 4.9.1
-Date: Mon, 23 Nov 2026 09:28:45 +0000
-Message-ID: <591986.merged.1795426125@nixpkgs.nixlore.dev>
-In-Reply-To: <591986@nixpkgs.nixlore.dev>
-References: <591986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xacrodoc: 2.0.1 -> 2.0.2
+Date: Mon, 23 Nov 2026 09:29:21 +0000
+Message-ID: <591958.r6019205696@nixpkgs.nixlore.dev>
+In-Reply-To: <591958@nixpkgs.nixlore.dev>
+References: <591958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591986
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591958#pullrequestreview-6019205696
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecf4672b5e849ad0059c874764d71fffd8f8c805.
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
