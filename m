@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.70.0 -> 1.70.1
-Date: Mon, 23 Nov 2026 01:24:00 +0000
-Message-ID: <591342.merged.1795397040@nixpkgs.nixlore.dev>
-In-Reply-To: <591342@nixpkgs.nixlore.dev>
-References: <591342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igv: 2.19.8 -> 2.19.9
+Date: Mon, 23 Nov 2026 08:10:17 +0000
+Message-ID: <591274.c7095125356@nixpkgs.nixlore.dev>
+In-Reply-To: <591274@nixpkgs.nixlore.dev>
+References: <591274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591342
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591274#issuecomment-7095125356
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c41b90c28d71fd130829775fca0205901fd4409.
+I build locally, launched `./bin/igv` and opened a random file.
+
+@NixOS/nixpkgs-merge-bot merge
