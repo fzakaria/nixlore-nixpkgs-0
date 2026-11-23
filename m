@@ -1,49 +1,46 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writeShellApplication: support `pname` and `version`
-Date: Mon, 23 Nov 2026 09:46:10 +0000
-Message-ID: <592045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writeShellApplication: support `pname` and `version`
+Date: Mon, 23 Nov 2026 09:46:11 +0000
+Message-ID: <592045.patch.2e7d0ce6c3ce@nixpkgs.nixlore.dev>
+In-Reply-To: <592045@nixpkgs.nixlore.dev>
+References: <592045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592045/commits/2e7d0ce6c3ced3e83d0cd2258917bd3d304786f6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592045
-base-commit: c53b6e6225de88c3a53b9fb7545765826c49acd0
+ pkgs/build-support/trivial-builders/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index dcd69ab5f1dc..3e170b894034 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -274,7 +274,9 @@ rec {
+   # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeShellApplication
+   writeShellApplication =
+     {
+-      name,
++      name ? "${pname}-${version}",
++      pname ? null,
++      version ? null,
+       text,
+       runtimeInputs ? [ ],
+       runtimeEnv ? null,
+@@ -292,9 +294,11 @@ rec {
+       inheritPath ? true,
+     }@args:
+     writeTextFile {
+-      pos = builtins.unsafeGetAttrPos "name" args;
++      pos = builtins.unsafeGetAttrPos (if pname != null then "pname" else "name") args;
+       inherit
+         name
++        pname
++        version
+         meta
+         passthru
+         derivationArgs
