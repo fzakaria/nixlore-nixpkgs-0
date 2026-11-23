@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-26.05] libxfont_1: patch CVE-2026-109908 and CVE-2026-109920
-Date: Mon, 23 Nov 2026 18:18:31 +0000
-Message-ID: <592120.closed.1795457911@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 18:18:34 +0000
+Message-ID: <592120.reopened.1795457914@nixpkgs.nixlore.dev>
 In-Reply-To: <592120@nixpkgs.nixlore.dev>
 References: <592120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
