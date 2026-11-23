@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 23 Nov 2026 20:23:09 +0000
-Message-ID: <592236.closed.1795465389@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 20:23:12 +0000
+Message-ID: <592236.reopened.1795465392@nixpkgs.nixlore.dev>
 In-Reply-To: <592236@nixpkgs.nixlore.dev>
 References: <592236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
