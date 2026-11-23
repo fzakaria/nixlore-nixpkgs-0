@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qovery-cli: 1.184.2 -> 1.185.0
-Date: Mon, 23 Nov 2026 10:45:52 +0000
-Message-ID: <592073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qovery-cli: 1.184.2 -> 1.185.0
+Date: Mon, 23 Nov 2026 10:45:53 +0000
+Message-ID: <592073.patch.817be5230c64@nixpkgs.nixlore.dev>
+In-Reply-To: <592073@nixpkgs.nixlore.dev>
+References: <592073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592073/commits/817be5230c64b31d2fff27ebd2492f83be399d83
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Qovery/qovery-cli/compare/v1.184.2...v1.185.0
 
 Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.185.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592073
-base-commit: 72d2f7a29efff77496ef2c817b49a375c4b36e7e
+ pkgs/by-name/qo/qovery-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
+index 235caf79d1ae..afc06db5d281 100644
+--- a/pkgs/by-name/qo/qovery-cli/package.nix
++++ b/pkgs/by-name/qo/qovery-cli/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "qovery-cli";
+-  version = "1.184.2";
++  version = "1.185.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Qovery";
+     repo = "qovery-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xmT+jPrkryj5WeTv8ZcUKfIC/bnjAi22vxuhjyjL8eQ=";
++    hash = "sha256-yINti/4nEcS8c/Nb9JoqrEX4uDo2NhPbfCiAmV0brEo=";
+   };
+ 
+-  vendorHash = "sha256-bgoiamx9hXbuhlV1e8iGyPZmbcNQY72nreFsl8kVBHo=";
++  vendorHash = "sha256-zGtY8a1BFJ7IMlARovl59A+lzxbqO+NGCz5aZR/N2Hs=";
+ 
+   env.CGO_ENABLED = 0;
+ 
