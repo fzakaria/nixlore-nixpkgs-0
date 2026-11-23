@@ -1,53 +1,55 @@
-From: "not-a-cowfr" <not-a-cowfr@users.noreply.github.com>
+From: "not a cow" <agielow@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geode-cli: 3.9.0 -> 4.0.2
-Date: Mon, 23 Nov 2026 05:33:48 +0000
-Message-ID: <591975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geode-cli: 3.9.0 -> 4.0.2
+Date: Mon, 23 Nov 2026 05:33:49 +0000
+Message-ID: <591975.patch.89f5174cdb19@nixpkgs.nixlore.dev>
+In-Reply-To: <591975@nixpkgs.nixlore.dev>
+References: <591975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591975/commits/89f5174cdb195b440367595df22a30f27b43c8cd
 X-GitHub-Login: not-a-cowfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #590737
-
-https://github.com/geode-sdk/cli/compare/v3.9.0...v4.0.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591975
-base-commit: 4bc952c2fabc8836438e0077ad58b5078a3e5606
+ pkgs/by-name/ge/geode-cli/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ge/geode-cli/package.nix b/pkgs/by-name/ge/geode-cli/package.nix
+index 8d75f79be2af..7fa6f53ec76d 100644
+--- a/pkgs/by-name/ge/geode-cli/package.nix
++++ b/pkgs/by-name/ge/geode-cli/package.nix
+@@ -7,12 +7,13 @@
+   installShellFiles,
+   pkg-config,
+   openssl,
++  perl,
+   libgit2,
+   zstd,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "geode-cli";
+-  version = "3.9.0";
++  version = "4.0.2";
+ 
+   geode = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/geode${stdenv.hostPlatform.extensions.executable}";
+ 
+@@ -20,14 +21,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "geode-sdk";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mRvN5kp2AtOSQDPWjk3DBhWgMPXzuATjdu+CPGDHY3E=";
++    hash = "sha256-ygfBAIioXoA5IH4vQb5wFNSBA7ODnJiI9/reIQ5tR3M=";
+   };
+ 
+-  cargoHash = "sha256-gfJXXRv0jofwjf/pmrIOD7CWQk1b/xecAW8ptTC9K6k=";
++  cargoHash = "sha256-pCyChlSfmI7rXrgVTQ4t0hdmTuxgY4LAQTAv7/56Qlk=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+     installShellFiles
++    perl
+   ];
+ 
+   buildInputs = [
