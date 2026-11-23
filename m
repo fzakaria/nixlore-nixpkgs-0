@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] roundcube: 1.7.6 -> 1.7.7
-Date: Mon, 23 Nov 2026 22:12:20 +0000
-Message-ID: <592298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcube: 1.7.6 -> 1.7.7
+Date: Mon, 23 Nov 2026 22:12:21 +0000
+Message-ID: <592298.patch.a71b33bf2384@nixpkgs.nixlore.dev>
+In-Reply-To: <592298@nixpkgs.nixlore.dev>
+References: <592298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592298/commits/a71b33bf2384b4f9bc6717c98fb8a19f6330b049
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #592121.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bd6a551aa9e32a3e10663d68fc7510667b251f63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592298
-base-commit: ba6b0b3aed1aa063a365903f775aae1915f3996c
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 3768c8f01947..145edb03ec3c 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.7.6";
++  version = "1.7.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-AWgIW/C/7rXU7KO5cw7/vmENvbOApoVn0pL+xR8J2zY=";
++    sha256 = "sha256-zJNYonzaez5ixLZ1iJe8DxMv5YQg0CsuhCvn4Qod0/s=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
