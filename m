@@ -1,42 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: 0.8.0 -> 0.9.0
-Date: Mon, 23 Nov 2026 08:38:08 +0000
-Message-ID: <591998.c7095674314@nixpkgs.nixlore.dev>
-In-Reply-To: <591998@nixpkgs.nixlore.dev>
-References: <591998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] allegro4: disable auto updates
+Date: Mon, 23 Nov 2026 08:41:08 +0000
+Message-ID: <592020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591998#issuecomment-7095674314
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592020
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Update bot logs: https://nixpkgs-update-logs.nixos.org/allegro/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+The update bot is continuously failing to update the package because it is trying to update to allegro5. This disables auto updates, so the bot can just skip it.
 
-Command: `nixpkgs-review pr 591998`
-Commit: [`32e4f12c019bb747aee4597f104397ca49ab95f6`](https://github.com/NixOS/nixpkgs/commit/32e4f12c019bb747aee4597f104397ca49ab95f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32e4f12c019bb747aee4597f104397ca49ab95f6..pull/591998/head))
-Merge: [`9691b27d581ad743e87f457d4baef09b172cf59b`](https://github.com/NixOS/nixpkgs/commit/9691b27d581ad743e87f457d4baef09b172cf59b)
+Assisted-by: Claude Code (claude-opus-5-5)
 
-Triggered by @ryota2357 (61523777)
-Logs: https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/45138419572/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- pkl-lsp
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- pkl-lsp
-
----
-### `aarch64-darwin` (sandbox = false)
-:white_check_mark: 1 package built:
-
-- pkl-lsp
+GitHub: https://github.com/NixOS/nixpkgs/pull/592020
+base-commit: ce4a3b78d080294330c7c7420db6f493986ac925
