@@ -1,46 +1,36 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-vm-tools-headless: migrate override wrapper to by-name to reduce merge conflicts
-Date: Mon, 23 Nov 2026 20:54:20 +0000
-Message-ID: <592256.patch.20913a547773@nixpkgs.nixlore.dev>
-In-Reply-To: <592256@nixpkgs.nixlore.dev>
-References: <592256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadlmidi: init at 1.6.2.1
+Date: Mon, 23 Nov 2026 20:55:39 +0000
+Message-ID: <592238.c7113754714@nixpkgs.nixlore.dev>
+In-Reply-To: <592238@nixpkgs.nixlore.dev>
+References: <592238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592256/commits/20913a547773dd2bbaf435162a01dc958339d873
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592238#issuecomment-7113754714
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-vm-tools-headless/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix                    | 2 --
- 2 files changed, 7 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/op/open-vm-tools-headless/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open-vm-tools-headless/package.nix b/pkgs/by-name/op/open-vm-tools-headless/package.nix
-new file mode 100644
-index 000000000000..1452728029eb
---- /dev/null
-+++ b/pkgs/by-name/op/open-vm-tools-headless/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  open-vm-tools,
-+}:
-+
-+open-vm-tools.override {
-+  withX = false;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f59d1294e86f..92e745dcd162 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7230,8 +7230,6 @@ with pkgs;
-     else
-       unixtools.net-tools;
- 
--  open-vm-tools-headless = open-vm-tools.override { withX = false; };
--
-   pam =
-     if stdenv.hostPlatform.isLinux then
-       linux-pam
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592238`
+Commit: [`818941191493836cdab674a81744275a72485c0e`](https://github.com/NixOS/nixpkgs/commit/818941191493836cdab674a81744275a72485c0e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/818941191493836cdab674a81744275a72485c0e..pull/592238/head))
+Merge: [`12b32938fed96c9067d58769fbdfd136c80947bc`](https://github.com/NixOS/nixpkgs/commit/12b32938fed96c9067d58769fbdfd136c80947bc)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45263838673/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- libadlmidi
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- libadlmidi
