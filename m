@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .nobackup: remove accidentally committed file
-Date: Mon, 23 Nov 2026 21:17:51 +0000
-Message-ID: <592251.merged.1795468671@nixpkgs.nixlore.dev>
-In-Reply-To: <592251@nixpkgs.nixlore.dev>
-References: <592251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadlmidi: init at 1.6.2.1
+Date: Mon, 23 Nov 2026 21:18:14 +0000
+Message-ID: <592238.closed.1795468694@nixpkgs.nixlore.dev>
+In-Reply-To: <592238@nixpkgs.nixlore.dev>
+References: <592238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592251
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592238
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c815575e53a0d288efbef253d4ec14c0e3423726.
+Closed without merging.
