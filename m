@@ -1,56 +1,115 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "ryota2357" <noreply@ryota2357.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] google-colab-cli: init at 0.8.1
-Date: Mon, 23 Nov 2026 12:14:20 +0000
-Message-ID: <592096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jupyter-mimetypes: init at 0.2.0
+Date: Mon, 23 Nov 2026 12:14:21 +0000
+Message-ID: <592096.patch.407fc12c7c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <592096@nixpkgs.nixlore.dev>
+References: <592096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592096/commits/407fc12c7c5bdfd11cff3773d50cdd74afbcaad6
 X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`colab` is a CLI to interact with Google Colab.
-https://github.com/googlecolab/google-colab-cli
-
-[Question]
-I packaged `jupyter-kernel-client` 0.9.0 privately inside `google-colab-cli`, instead of adding the latest version (1.0.3) to `python3Packages`. Upstream pins `==0.9.0`: the pin was removed once (googlecolab/google-colab-cli#142) but restored the next day to fix an `AttributeError` (googlecolab/google-colab-cli#152). Later, googlecolab/google-colab-cli#185 (included in 0.8.0) stated that it is now safe to raise the pin to `>=1.0.2`, but this has not been done yet.
-Would it be better to add it to `python3Packages` at 1.0.3 and relax the pin here, or to add it to `python3Packages` and pin 0.9.0 here with `overridePythonAttrs`?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592096
-base-commit: 3c6d9227a968cbf6e524c75c634a7135cb35e7ba
+ .../jupyter-mimetypes/default.nix             | 75 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-mimetypes/default.nix
+
+diff --git a/pkgs/development/python-modules/jupyter-mimetypes/default.nix b/pkgs/development/python-modules/jupyter-mimetypes/default.nix
+new file mode 100644
+index 000000000000..185789684c96
+--- /dev/null
++++ b/pkgs/development/python-modules/jupyter-mimetypes/default.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pyarrow,
++  typing-extensions,
++  ipython,
++  numpy,
++  pandas,
++  pytest-timeout,
++  pytestCheckHook,
++  requests,
++  torch,
++  writableTmpDirAsHomeHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "jupyter-mimetypes";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "datalayer";
++    repo = "jupyter-mimetypes";
++    # Upstream does not tag releases; this is the "bump: 0.2.0" commit.
++    rev = "53d886c2e585cf0695cd39bae364168a10684bcf";
++    hash = "sha256-1jOETqY2JYKc3CHXlGFYaPt4Pcx2osiqtnTIAE8MTh8=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    pyarrow
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    ipython
++    numpy
++    pandas
++    pytest-timeout
++    pytestCheckHook
++    requests
++    torch
++    writableTmpDirAsHomeHook
++  ];
++
++  # These tests expect pandas DataFrame and Series to be serialized with Arrow,
++  # but with pandas 3 they are serialized with pickle: jupyter-mimetypes picks
++  # Arrow by the type's module path ("pandas.core.frame", "pandas.core.series"),
++  # which pandas 3 changed to "pandas". Pickle still round-trips them correctly.
++  disabledTests = [
++    "test_serialize_dataframe"
++    "test_serialize_series"
++    "test_serialize_object_dataframe"
++    "test_serialize_object_series"
++    "test_repr_mimebundle_data_types"
++    "test_repr_mimebundle_with_filters"
++    "test_memory_usage_with_large_dataframes"
++    "test_get_serialized_type_dataframe"
++    "test_get_serialized_type_series"
++    "test_get_mimetype_funcs_for_obj_dataframe"
++    "test_get_mimetype_funcs_for_obj_series"
++  ];
++
++  pythonImportsCheck = [ "jupyter_mimetypes" ];
++
++  meta = {
++    description = "Proxy objects for Arrow- and pickle-based serialization of Python objects in Jupyter MIME bundles";
++    homepage = "https://github.com/datalayer/jupyter-mimetypes";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.ryota2357 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3447055b9795..ae334daa8930 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9126,6 +9126,8 @@ self: super: with self; {
+ 
+   jupyter-lsp = callPackage ../development/python-modules/jupyter-lsp { };
+ 
++  jupyter-mimetypes = callPackage ../development/python-modules/jupyter-mimetypes { };
++
+   jupyter-nbextensions-configurator =
+     callPackage ../development/python-modules/jupyter-nbextensions-configurator
+       { };
