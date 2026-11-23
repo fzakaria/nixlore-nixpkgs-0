@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agorakit: 1.11.4 -> 1.12
-Date: Sun, 22 Nov 2026 23:55:00 +0000
-Message-ID: <589469.merged.1795391700@nixpkgs.nixlore.dev>
-In-Reply-To: <589469@nixpkgs.nixlore.dev>
-References: <589469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.s3torchconnectorclient: fix build
+Date: Mon, 23 Nov 2026 00:07:03 +0000
+Message-ID: <589476.merged.1795392423@nixpkgs.nixlore.dev>
+In-Reply-To: <589476@nixpkgs.nixlore.dev>
+References: <589476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589476
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2753d95872f0caaf01c1b81e28c84b2d573d2ccb.
+Merged into master as c575a82d918e14b59e4b6e8f52d899545d931bfb.
