@@ -1,15 +1,19 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix60.*: Drop
-Date: Mon, 23 Nov 2026 19:10:25 +0000
-Message-ID: <591252.c7111198216@nixpkgs.nixlore.dev>
-In-Reply-To: <591252@nixpkgs.nixlore.dev>
-References: <591252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libyaml: 0.2.5 -> 0.2.6
+Date: Mon, 23 Nov 2026 19:47:18 +0000
+Message-ID: <591200.r6028352837@nixpkgs.nixlore.dev>
+In-Reply-To: <591200@nixpkgs.nixlore.dev>
+References: <591200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591252#issuecomment-7111198216
-X-GitHub-Login: thelolcoder2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591200#pullrequestreview-6028352837
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to drop 6.0 for 26.11, but I feel like we should have a `lib.warn` for the people running unstable, because it is technically not EOL yet. What should I do? Throw an error while Zabbix 6.0 is not yet EOL (I feel you should support it, at least on unstable, until it does not have upstream support anymore), or have a `lib.warn` which becomes a `throw` after February? Can we differ this between 26.11 and master without much hassle?
+Approved.
+
+read through upstream diff, seems fine and non-breaking. on {release,staging}-26.05 merge-base, built `libyaml` on all three major platforms and a few assorted revdeps on x86_64-linux.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
