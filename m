@@ -1,40 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lighthouse-ble: init at 0.2.0
-Date: Mon, 23 Nov 2026 21:53:59 +0000
-Message-ID: <592287.c7115065455@nixpkgs.nixlore.dev>
-In-Reply-To: <592287@nixpkgs.nixlore.dev>
-References: <592287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.xiaomi-weather: init at 0.2.0
+Date: Mon, 23 Nov 2026 21:54:01 +0000
+Message-ID: <592291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592287#issuecomment-7115065455
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592291
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- https://pypi.org/project/xiaomi-weather/0.2.0/
+- https://github.com/shirok1/python-xiaomi-weather
+- https://www.home-assistant.io/integrations/xiaomi_weather/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 592287`
-Commit: [`da9a1329e4d0747d1131406cbab0fea3193acd70`](https://github.com/NixOS/nixpkgs/commit/da9a1329e4d0747d1131406cbab0fea3193acd70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da9a1329e4d0747d1131406cbab0fea3193acd70..pull/592287/head))
-Merge: [`73cc10a907ce7a1b5b9e60bae4e93f9c6a7dd94a`](https://github.com/NixOS/nixpkgs/commit/73cc10a907ce7a1b5b9e60bae4e93f9c6a7dd94a)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45273145337/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.lighthouse-ble
-- python313Packages.lighthouse-ble
-- tests.home-assistant-components.steamvr_base_station
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.lighthouse-ble
-- python313Packages.lighthouse-ble
-- tests.home-assistant-components.steamvr_base_station
+GitHub: https://github.com/NixOS/nixpkgs/pull/592291
+base-commit: 8ed16af8de06a5941dc797b4e9ed27aae5cf7960
