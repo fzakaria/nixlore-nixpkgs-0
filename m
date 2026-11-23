@@ -1,53 +1,252 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dcpomatic: 2.18.51 -> 2.18.52, add updateScript
-Date: Mon, 23 Nov 2026 02:55:50 +0000
-Message-ID: <591948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dcpomatic: add updateScript
+Date: Mon, 23 Nov 2026 02:55:51 +0000
+Message-ID: <591948.patch.f2c56ddf1bb4@nixpkgs.nixlore.dev>
+In-Reply-To: <591948@nixpkgs.nixlore.dev>
+References: <591948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591948/commits/f2c56ddf1bb4cab87b1207aa77325fe1b144d2c4
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://dcpomatic.com/release-notes?v=2.18.52)
-
-Also adds an updateScript, by using the combinator to also update all of the subpackages. Setting `supportedFeatures` to `[]` is required for the sequence to work properly. Tested (this update was made) via `maintainers/scripts/update.nix`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591948
-base-commit: 29484b5a5502bc40b65b210790f89c5cf355d8a6
+ pkgs/by-name/dc/dcpomatic/asdcplib.nix | 10 ++++++++
+ pkgs/by-name/dc/dcpomatic/leqm-nrt.nix | 14 +++++++++++
+ pkgs/by-name/dc/dcpomatic/libcxml.nix  | 10 ++++++++
+ pkgs/by-name/dc/dcpomatic/libdcp.nix   | 10 ++++++++
+ pkgs/by-name/dc/dcpomatic/libsub.nix   | 10 ++++++++
+ pkgs/by-name/dc/dcpomatic/libttf.nix   | 10 ++++++++
+ pkgs/by-name/dc/dcpomatic/package.nix  | 33 ++++++++++++++++++++++++++
+ 7 files changed, 97 insertions(+)
+
+diff --git a/pkgs/by-name/dc/dcpomatic/asdcplib.nix b/pkgs/by-name/dc/dcpomatic/asdcplib.nix
+index e6633fc44696..323cc69a6ed3 100644
+--- a/pkgs/by-name/dc/dcpomatic/asdcplib.nix
++++ b/pkgs/by-name/dc/dcpomatic/asdcplib.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  gitUpdater,
+ 
+   wafHook,
+   python3,
+@@ -41,6 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
+     boost
+   ];
+ 
++  passthru.updateScript =
++    gitUpdater {
++      rev-prefix = "v";
++      attrPath = "dcpomatic.asdcplib";
++    }
++    // {
++      supportedFeatures = [ ];
++    };
++
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix b/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix
+index b0f281edbe90..6c96551bbd3f 100644
+--- a/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix
++++ b/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix
+@@ -2,11 +2,14 @@
+   stdenv,
+   lib,
+   fetchgit,
++  unstableGitUpdater,
++
+   wafHook,
+   python3,
+   gitMinimal,
+   pkg-config,
+   libsndfile,
++  coreutils,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,6 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libsndfile
+   ];
+ 
++  passthru.updateScript = [
++    "${coreutils}/bin/env"
++    "UPDATE_NIX_ATTR_PATH=dcpomatic.leqm-nrt"
++    "UPDATE_NIX_PNAME=leqm-nrt"
++    "UPDATE_NIX_OLD_VERSION=${finalAttrs.version}"
++  ]
++  ++ unstableGitUpdater {
++    tagPrefix = "v";
++    branch = "carl";
++  };
++
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/dc/dcpomatic/libcxml.nix b/pkgs/by-name/dc/dcpomatic/libcxml.nix
+index f0c5430dfe35..bb09fa308807 100644
+--- a/pkgs/by-name/dc/dcpomatic/libcxml.nix
++++ b/pkgs/by-name/dc/dcpomatic/libcxml.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  gitUpdater,
+ 
+   wafHook,
+   python3,
+@@ -41,6 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
+     boost
+   ];
+ 
++  passthru.updateScript =
++    gitUpdater {
++      rev-prefix = "v";
++      attrPath = "dcpomatic.libcxml";
++    }
++    // {
++      supportedFeatures = [ ];
++    };
++
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/dc/dcpomatic/libdcp.nix b/pkgs/by-name/dc/dcpomatic/libdcp.nix
+index 3b006dd2993a..a454eadb8c25 100644
+--- a/pkgs/by-name/dc/dcpomatic/libdcp.nix
++++ b/pkgs/by-name/dc/dcpomatic/libdcp.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  gitUpdater,
+ 
+   wafHook,
+   python3,
+@@ -71,6 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
+     asdcplib
+   ];
+ 
++  passthru.updateScript =
++    gitUpdater {
++      rev-prefix = "v";
++      attrPath = "dcpomatic.libdcp";
++    }
++    // {
++      supportedFeatures = [ ];
++    };
++
+   __structuredAttrs = true;
+ 
+   meta = {
+diff --git a/pkgs/by-name/dc/dcpomatic/libsub.nix b/pkgs/by-name/dc/dcpomatic/libsub.nix
+index a8b9243a9f26..ca3096b533f5 100644
+--- a/pkgs/by-name/dc/dcpomatic/libsub.nix
++++ b/pkgs/by-name/dc/dcpomatic/libsub.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  gitUpdater,
+ 
+   wafHook,
+   python3,
+@@ -43,6 +44,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fmt
+   ];
+ 
++  passthru.updateScript =
++    gitUpdater {
++      rev-prefix = "v";
++      attrPath = "dcpomatic.libsub";
++    }
++    // {
++      supportedFeatures = [ ];
++    };
++
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/dc/dcpomatic/libttf.nix b/pkgs/by-name/dc/dcpomatic/libttf.nix
+index 0447c3aa57b0..ac137e403d58 100644
+--- a/pkgs/by-name/dc/dcpomatic/libttf.nix
++++ b/pkgs/by-name/dc/dcpomatic/libttf.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  gitUpdater,
+ 
+   wafHook,
+   python3,
+@@ -33,6 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fmt
+   ];
+ 
++  passthru.updateScript =
++    gitUpdater {
++      rev-prefix = "v";
++      attrPath = "dcpomatic.libttf";
++    }
++    // {
++      supportedFeatures = [ ];
++    };
++
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/dc/dcpomatic/package.nix b/pkgs/by-name/dc/dcpomatic/package.nix
+index cc7e615b8b1d..0827b96ec6ee 100644
+--- a/pkgs/by-name/dc/dcpomatic/package.nix
++++ b/pkgs/by-name/dc/dcpomatic/package.nix
+@@ -3,6 +3,8 @@
+   stdenv,
+   fetchgit,
+   callPackage,
++  gitUpdater,
++  _experimental-update-script-combinators,
+ 
+   wafHook,
+   wrapGAppsHook3,
+@@ -104,6 +106,37 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${libdcp}/share/libdcp $out/share/libdcp
+   '';
+ 
++  passthru = {
++    inherit
++      libcxml
++      asdcplib
++      leqm-nrt
++      libttf
++      libsub
++      libdcp
++      ;
++
++    updateScript = _experimental-update-script-combinators.sequence [
++      (
++        (gitUpdater {
++          attrPath = "dcpomatic";
++          rev-prefix = "v";
++          # 2.19.x is a pre-release
++          ignoredVersions = "^2\\.19\\.";
++        })
++        // {
++          supportedFeatures = [ ];
++        }
++      )
++      libcxml.updateScript
++      asdcplib.updateScript
++      leqm-nrt.updateScript
++      libttf.updateScript
++      libsub.updateScript
++      libdcp.updateScript
++    ];
++  };
++
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
