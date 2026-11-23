@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] sqlite: 3.54.0 -> 3.54.1
-Date: Mon, 23 Nov 2026 13:22:26 +0000
-Message-ID: <592122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: 3.54.0 -> 3.54.1
+Date: Mon, 23 Nov 2026 13:22:27 +0000
+Message-ID: <592122.patch.d9bc009e2872@nixpkgs.nixlore.dev>
+In-Reply-To: <592122@nixpkgs.nixlore.dev>
+References: <592122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592122/commits/d9bc009e28728e913efb8ad0d9bae0d09b9998a4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #585237.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+changelog: https://www.sqlite.org/releaselog/3_54_1.html
+timeline: https://sqlite.org/src/timeline?from=version-3.54.0&to=version-3.54.1&y=ci
+(cherry picked from commit a52f74f45b6ff4ac0fc6ed0ce24b1c6495560966)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592122
-base-commit: 1009af96b860ce634402afa54a6cd27244d6ee4a
+ pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 8361b27443d9..1f3aaf56692f 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -28,17 +28,17 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sqlite${lib.optionalString interactive "-interactive"}";
+-  version = "3.54.0";
++  version = "3.54.1";
+ 
+   # nixpkgs-update: no auto update
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2026/sqlite-src-${archiveVersion finalAttrs.version}.zip";
+-    hash = "sha256-iEdlmCHgxRFr0UqUZEyCupMrLZoFrIGvLjSvgUqtfFg=";
++    hash = "sha256-OH5/bK1Hl7F4SMB9RT3GYGkXuzVqbP5aOrr9OMJAxxs=";
+   };
+   docsrc = fetchurl {
+     url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion finalAttrs.version}.zip";
+-    hash = "sha256-oXlaxb9JHz57W07OBBDuO04EgPaod7wnzSEnxZH+J74=";
++    hash = "sha256-6fY0rCikx7SPXDieSwjAOWVOwUh1EgkrMwzPz9wIFuA=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index d955de214459..8a715d02e776 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -19,14 +19,14 @@ let
+     }:
+     stdenv.mkDerivation rec {
+       inherit pname;
+-      version = "3.54.0";
++      version = "3.54.1";
+ 
+       # nixpkgs-update: no auto update
+       src =
+         assert version == sqlite.version;
+         fetchurl {
+           url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
+-          hash = "sha256-iEdlmCHgxRFr0UqUZEyCupMrLZoFrIGvLjSvgUqtfFg=";
++          hash = "sha256-OH5/bK1Hl7F4SMB9RT3GYGkXuzVqbP5aOrr9OMJAxxs=";
+         };
+ 
+       nativeBuildInputs = [ unzip ];
