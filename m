@@ -1,25 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymupdf: fix build for swig 4.5
-Date: Mon, 23 Nov 2026 22:09:28 +0000
-Message-ID: <592243.rc4672691387@nixpkgs.nixlore.dev>
-In-Reply-To: <592243.rc4671558493@nixpkgs.nixlore.dev>
-References: <592243@nixpkgs.nixlore.dev> <592243.rc4671558493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: enable tests
+Date: Mon, 23 Nov 2026 22:43:38 +0000
+Message-ID: <592215.c7116107572@nixpkgs.nixlore.dev>
+In-Reply-To: <592215@nixpkgs.nixlore.dev>
+References: <592215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#discussion_r4672691387
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592215#issuecomment-7116107572
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-> @@ -68,6 +68,13 @@ buildPythonPackage (finalAttrs: {
->        url = "https://github.com/pymupdf/PyMuPDF/commit/b2c8f3a859fed35c379a44df566f770dc3e18605.patch";
->        hash = "sha256-YW1UtGhDJh69YKPCtZS7MqsisbltEKZeGMFU3RUQVHw=";
->      })
-> +    # PyMuPDF 1.28.2 uses PyString_FromString, which only compiled because
-> +    # SWIG <= 4.4 emitted Py2 compat macros; SWIG 4.5 removed them.
-> +    (fetchpatch {
-> +      name = "src/extra.i: fix for swig-4.5";
-
-Fixed the older patch name to drop spaces also.
+Oh and just to be sure there aren't unexpected merge conflicts between master..staging due to the few recent pam changes i [triggered the periodic merge](https://github.com/NixOS/nixpkgs/actions/runs/45278409334) but this is looking fine. Interestingly it picked up merge-bot eligibility, but not the fact i am the maintainer for it now (still has `no default reviewer` label), but whatever
