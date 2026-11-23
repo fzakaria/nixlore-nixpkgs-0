@@ -1,39 +1,47 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.fmt: fix doctest suite with GHC >= 9.12
-Date: Mon, 23 Nov 2026 11:37:32 +0000
-Message-ID: <592084.patch.dea697d3a681@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskellPackages.singletons-base: fix test suite execution
+Date: Mon, 23 Nov 2026 11:37:33 +0000
+Message-ID: <592084.patch.82baab30bdfe@nixpkgs.nixlore.dev>
 In-Reply-To: <592084@nixpkgs.nixlore.dev>
 References: <592084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592084/commits/dea697d3a68121b7b13660ae5fb73d96d0df233e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592084/commits/82baab30bdfe488e46dc210994cf7bd62647ee44
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0823d1fe90fe0d6d6563b2ae4ee24bfa83a1c6a1)
+The test suite failed since it tried to pass a relative path to GHC
+while invoking it from a different directory. Upstream has provided a
+patch for this problem since: https://github.com/goldfirere/singletons/pull/636
+
+(cherry picked from commit f5763ee7bc9995a14f8907fa6afe14669ae7f4d8)
+(cherry picked from commit 26ab5f71f7552514636dd7b0c35319a45ebf1612)
 ---
- .../development/haskell-modules/configuration-common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1fa43620a16e..7faab950a2f0 100644
+index 7faab950a2f0..c27e9bc3ac0a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2248,6 +2248,15 @@ with haskellLib;
-   # https://github.com/phadej/cabal-fmt/issues/98
-   cabal-fmt = doJailbreak super.cabal-fmt;
+@@ -3116,6 +3116,18 @@ with haskellLib;
+     simple-get-opt = self.simple-get-opt_0_4;
+   };
  
-+  # https://github.com/cdornan/fmt/issues/41
-+  fmt = appendPatches [
++  # Make test suite work with Setup.hs / from Hackage tarball
++  # https://github.com/goldfirere/singletons/pull/636
++  singletons-base = appendPatches [
 +    (pkgs.fetchpatch {
-+      name = "fmt-fix-doctest-prop-ghc-9.12.5.patch";
-+      url = "https://github.com/cdornan/fmt/commit/039b85cee5826e4b276ffd7d2c2c1526f136e746.patch";
-+      hash = "sha256-iPK7l/akM/9qiZjr28pe8fXQJo6t5BnvUUgS9hCaPyI=";
++      name = "singletons-base-absolute-package-db-path.patch";
++      url = "https://github.com/goldfirere/singletons/commit/66e04b19e14dc173b1017ca5930f49d2e1f06a5f.patch";
++      hash = "sha256-IzBvCK+yJhGR6ISm+GAAhYrSPZlRplkmkqx50RzOFJw=";
++      relative = "singletons-base";
++      excludes = [ "CHANGES.md" ];
 +    })
-+  ] super.fmt;
++  ] super.singletons-base;
 +
-   # Pick bound changes from development branch, same commit also adds support for Cabal >= 3.14
-   glirc = lib.pipe super.glirc [
-     (warnAfterVersion "2.41")
+   # 2025-04-23: jailbreak to allow megaparsec >= 9.7
+   # 2025-04-23: test data missing from tarball
+   crucible-syntax = doJailbreak (dontCheck super.crucible-syntax);
