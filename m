@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maplibre-native: init at 0-unstable-2026-07-13
-Date: Mon, 23 Nov 2026 18:18:22 +0000
-Message-ID: <590987.rc4670061913@nixpkgs.nixlore.dev>
-In-Reply-To: <590987.rc4669767995@nixpkgs.nixlore.dev>
-References: <590987@nixpkgs.nixlore.dev> <590987.rc4669767995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] pkgs: enable structuredAttrs and strictDeps on my packages
+Date: Mon, 23 Nov 2026 18:22:34 +0000
+Message-ID: <590958.r6027140804@nixpkgs.nixlore.dev>
+In-Reply-To: <590958@nixpkgs.nixlore.dev>
+References: <590958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590987#discussion_r4670061913
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958#pullrequestreview-6027140804
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maplibre-native/package.nix b/pkgs/by-name/ma/maplibre-native/package.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +
-> +stdenv.mkDerivation {
-> +  pname = "maplibre-native";
-> +  version = "0-unstable-2026-07-13";
-> +
-> +  # This commit is the one that the maplibre_native Rust crate is written
-> +  # against (its build.rs's MLN_COMMIT). It is unfortunately to not pin a
-> +  # release, but since this is being adding for sake of martin (which we
+Approved.
 
-Done.
+thanks - appreciate it
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
