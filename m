@@ -1,62 +1,49 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: use certifi for the CA bundle
-Date: Mon, 23 Nov 2026 18:58:09 +0000
-Message-ID: <592216.patch.7d706746806e@nixpkgs.nixlore.dev>
-In-Reply-To: <592216@nixpkgs.nixlore.dev>
-References: <592216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matterjs-server: 1.5.5 -> 1.6.1
+Date: Mon, 23 Nov 2026 18:58:25 +0000
+Message-ID: <592217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592216/commits/7d706746806e3d242db46535504a0e612c419cc0
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592217
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5)
----
- pkgs/by-name/aw/awscli2/package.nix         |  2 +-
- pkgs/by-name/aw/awscli2/system-ca-bundle.py | 15 ---------------
- 2 files changed, 1 insertion(+), 16 deletions(-)
- delete mode 100644 pkgs/by-name/aw/awscli2/system-ca-bundle.py
+## Things done
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 64bc0e4ca03e..40a25865646d 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -86,7 +86,6 @@ py.pkgs.buildPythonApplication (finalAttrs: {
-     sed -i '/pip>=/d' requirements/bootstrap.txt
- 
-     ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt awscli/botocore/cacert.pem
--    cat ${./system-ca-bundle.py} >> awscli/botocore/httpsession.py
-   '';
- 
-   nativeBuildInputs = [
-@@ -99,6 +98,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
- 
-   dependencies = with py.pkgs; [
-     awscrt
-+    certifi
-     colorama
-     distro
-     docutils
-diff --git a/pkgs/by-name/aw/awscli2/system-ca-bundle.py b/pkgs/by-name/aw/awscli2/system-ca-bundle.py
-deleted file mode 100644
-index 12f52a7a1d6b..000000000000
---- a/pkgs/by-name/aw/awscli2/system-ca-bundle.py
-+++ /dev/null
-@@ -1,15 +0,0 @@
--
--# appended to awscli/botocore/httpsession.py by nixpkgs
--_nix_upstream_where = where
--
--
--def where():
--    for path in (
--        os.environ.get("NIX_SSL_CERT_FILE"),
--        os.environ.get("SSL_CERT_FILE"),
--        "/etc/ssl/certs/ca-certificates.crt",
--        "/etc/ssl/cert.pem",
--    ):
--        if path and os.path.isfile(path):
--            return path
--    return _nix_upstream_where()
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592217
+base-commit: a71fba2deb21f9775fbd8ef43c594e6b2f84feac
