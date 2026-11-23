@@ -1,41 +1,53 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: 3.8.13 -> 3.8.14
-Date: Mon, 23 Nov 2026 13:00:25 +0000
-Message-ID: <592114.patch.b6f18d3aed2c@nixpkgs.nixlore.dev>
-In-Reply-To: <592114@nixpkgs.nixlore.dev>
-References: <592114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_testing: 7.4-rc3 -> 7.4-rc4
+Date: Mon, 23 Nov 2026 13:00:57 +0000
+Message-ID: <592115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592114/commits/b6f18d3aed2c88c6e18ada210385ac73fdb50cda
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592115
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/gnutls/gnutls/blob/3.8.14/NEWS
-diff: https://github.com/gnutls/gnutls/compare/3.8.13...3.8.14
+> It's huge. What a surprise.
 
-Fixes: CVE-2026-127039, CVE-2026-127040, CVE-2026-127231
-(cherry picked from commit 1daa6b6db203311f8ae923da8cb7a39884e2035d)
+https://lore.kernel.org/lkml/CAHk-=whoWAg2v66srqX2aSiRC_enSyxv96pkcSpR1WtVnX5DXg@mail.gmail.com/
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/gn/gnutls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index 448bd4b1b110..054b13d10335 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -62,11 +62,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "gnutls";
--  version = "3.8.13";
-+  version = "3.8.14";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
--    hash = "sha256-/+2Owb8JwkJtTxSq43feR1O1PlN9aF5gTpmosWypyX4=";
-+    hash = "sha256-fi0lgHH125Ygqn/zQlkzHQBPe+r6PrGFYM+vYKz78Co=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/592115
+base-commit: 97eb35b703e49fbf1dbad774299617fd8c577cf4
