@@ -1,15 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbofihe: mark as broken on aarch64
-Date: Mon, 23 Nov 2026 07:29:00 +0000
-Message-ID: <588775.closed.1795418940@nixpkgs.nixlore.dev>
-In-Reply-To: <588775@nixpkgs.nixlore.dev>
-References: <588775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-hostname: enable structuredAttrs
+Date: Mon, 23 Nov 2026 18:41:14 +0000
+Message-ID: <588826.merged.1795459274@nixpkgs.nixlore.dev>
+In-Reply-To: <588826@nixpkgs.nixlore.dev>
+References: <588826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588775
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588826
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8985c29148e531dfb662b564d4c7dcf93ea3d486.
