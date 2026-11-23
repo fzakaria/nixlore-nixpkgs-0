@@ -1,15 +1,24 @@
-From: "tpansino" <tpansino@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex-acp: 2.8.0 -> 2.9.0
-Date: Mon, 23 Nov 2026 05:21:51 +0000
-Message-ID: <591967.c7092341629@nixpkgs.nixlore.dev>
-In-Reply-To: <591967@nixpkgs.nixlore.dev>
-References: <591967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.pyyaml: 6.0.3 -> 6.0.4
+Date: Mon, 23 Nov 2026 05:23:27 +0000
+Message-ID: <591971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591967#issuecomment-7092341629
-X-GitHub-Login: tpansino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `staging-26.05`, triggered by a label in #591510.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591971
+base-commit: 059a23e9ee0a11ae59f02bed6612756b98ae0ad0
