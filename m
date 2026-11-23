@@ -1,145 +1,53 @@
-From: "neumantm" <neumantm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: plantuml (on aarch64-darwin)
-Date: Mon, 23 Nov 2026 18:26:50 +0000
-Message-ID: <592209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.redis: 8.1.0 -> 8.2.0
+Date: Mon, 23 Nov 2026 18:31:45 +0000
+Message-ID: <592210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592209
-X-GitHub-Login: neumantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592210
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/redis/redis-py/compare/v8.1.0...v8.2.0
 
-- Unstable (26.11)
+Changelog: https://github.com/redis/redis-py/releases/tag/v8.2.0
 
-### Steps to reproduce
+## Things done
 
-On aarch64-darwin run:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-`nix build nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#plantuml` 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-nix build nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#plantuml
-error: Cannot build '/nix/store/clfqjxfgyqsh0qz84fg3wbcanpasri9p-plantuml-1.2026.10.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/12l8s65gjmdc5r1dmd9164vf233q8hrs-plantuml-1.2026.10
-       Last 25 log lines:
-       >    - nonreg.svg.ComponentEdgeLabelOrthoTest.skinparam_node_labels_with_ortho_and_nonode_keep_edges_axis_aligned()
-       >    - test.vega.VegaTest.testAllPumlFiles()[2][28] [R07.05-error-missing-endchart.puml]
-       >    - test.vega.VegaTest.testAllPumlFiles()[16][2] [hello-debug-skipped.puml]
-       >    - test.vega.VegaTest.testAllPumlFiles()[62][24] [R07.01-Range_Error1.puml]
-       >    - test.vega.VegaTest.testAllPumlFiles()[62][25] [R07.02-Range_Error2.puml]
-       >    - test.vega.VegaTest.testAllPumlFiles()[62][34] [R11.01-len_0.puml]
-       > ===========================================
-       >
-       > 4195 tests completed, 6 failed, 18 skipped
-       >
-       > > Task :test FAILED
-       >
-       > [Incubating] Problems report is available at: file:///nix/var/nix/builds/nix-65591-784875864/source/build/reports/problems/problems-report.html
-       >
-       > FAILURE: Build failed with an exception.
-       >
-       > * What went wrong:
-       > Execution failed for task ':test'.
-       > > There were failing tests. See the report at: file:///nix/var/nix/builds/nix-65591-784875864/source/build/reports/tests/test/index.html
-       >
-       > * Try:
-       > > Run with --scan to get full insights.
-       >
-       > BUILD FAILED in 57s
-       > 8 actionable tasks: 6 executed, 2 up-to-date
-       For full logs, run:
-         nix log /nix/store/clfqjxfgyqsh0qz84fg3wbcanpasri9p-plantuml-1.2026.10.drv
-```
-
-### Additional context
-
-Relevant part of the test report visible when running `nix log /nix/store/clfqjxfgyqsh0qz84fg3wbcanpasri9p-plantuml-1.2026.10.drv`
-
-```
-VegaTest > testAllPumlFiles() > stdlib/azure > azure_iot.puml FAILED
-    org.opentest4j.AssertionFailedError at VegaCheckerSvg.java:33
-
-VegaTest > testAllPumlFiles() > stdlib/azure > azure_simple.puml FAILED
-    org.opentest4j.AssertionFailedError at VegaCheckerSvg.java:33
-
-VegaTest > testAllPumlFiles() > stdlib/osa2 > example.puml FAILED
-    org.opentest4j.AssertionFailedError at VegaCheckerSvg.java:33
-
-VegaTest > testAllPumlFiles() > stdlib2/azure > azure_iot.puml FAILED
-    org.opentest4j.AssertionFailedError at VegaCheckerSvg.java:33
-
-VegaTest > testAllPumlFiles() > stdlib2/azure > azure_simple.puml FAILED
-    org.opentest4j.AssertionFailedError at VegaCheckerSvg.java:33
-
-VegaTest > testAllPumlFiles() > stdlib2/osa2 > example.puml FAILED
-    org.opentest4j.AssertionFailedError at VegaCheckerSvg.java:33
-
-===========================================
- TEST SUMMARY
-===========================================
- Total:    4195
- Passed:   4171
- Failed:   6
- Skipped:  18
- Result:   FAILURE
-===========================================
- Failed tests:
-   - test.vega.VegaTest.testAllPumlFiles()[73][1] [azure_iot.puml]
-   - test.vega.VegaTest.testAllPumlFiles()[73][2] [azure_simple.puml]
-   - test.vega.VegaTest.testAllPumlFiles()[90][1] [example.puml]
-   - test.vega.VegaTest.testAllPumlFiles()[98][1] [azure_iot.puml]
-   - test.vega.VegaTest.testAllPumlFiles()[98][2] [azure_simple.puml]
-   - test.vega.VegaTest.testAllPumlFiles()[112][2] [example.puml]
-===========================================
-```
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.6.0, macOS 26.6.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/4wl97iim84lzgsqh9l62h2ycmiabhlg2-source`
-
-### Notify maintainers
-
-@bjornfor @anthonyroussel
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/592209
+GitHub: https://github.com/NixOS/nixpkgs/pull/592210
+base-commit: e75e7cfa6f7135570ae9eddfa8aad28c26fdc852
