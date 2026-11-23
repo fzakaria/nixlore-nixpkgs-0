@@ -1,27 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
-Date: Mon, 23 Nov 2026 23:55:07 +0000
-Message-ID: <592304.rc4673637200@nixpkgs.nixlore.dev>
-In-Reply-To: <592304.patch.93b2c205e962@nixpkgs.nixlore.dev>
-References: <592304@nixpkgs.nixlore.dev> <592304.patch.93b2c205e962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] home-assistant: 2026.11.2 -> 2026.11.3
+Date: Mon, 23 Nov 2026 23:55:49 +0000
+Message-ID: <592317.rc4673642476@nixpkgs.nixlore.dev>
+In-Reply-To: <592317.patch.de943198ab15@nixpkgs.nixlore.dev>
+References: <592317@nixpkgs.nixlore.dev> <592317.patch.de943198ab15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#discussion_r4673637200
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317#discussion_r4673642476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -302,6 +302,26 @@ where they are known to differ. But there are ways to customize the argument:
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
+> @@ -12,20 +12,20 @@ let
 > [...]
-> +
-> +```nix
-> +rustPlatform.buildRustPackage {
-> +  # ...
-> +  depsBuildBuild = [ pkg-config ];
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    buildPackages.sqlite
+> -    hash = "sha256-pEOtM/zScNkS5day3/+NLnlDKBz/wclQFn1BgFLjzfw=";
+> +    hash = "sha256-s+P1WL/tPZY6+I04NNV37VPhOVBrlS+QN+eRXbbXkFc=";
+>    };
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs) pname version src;
+>      inherit pnpm;
+>      fetcherVersion = 3;
 
-Is it necessary to specify buildPackages here? Does the splicing not handle it automatically?
+We should bump this to 5
