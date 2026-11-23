@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whistle: 2.10.14 -> 2.10.15
-Date: Mon, 23 Nov 2026 15:49:30 +0000
-Message-ID: <592165.patch.fe7a166f8ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <592165@nixpkgs.nixlore.dev>
-References: <592165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libressl_4_3: back-apply security patch
+Date: Mon, 23 Nov 2026 15:52:49 +0000
+Message-ID: <592166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592165/commits/fe7a166f8ea45347b03b430ac9a90a29ef2f436f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592166
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whistle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm somewhat surprised this hasn't been back-applied by the upstream
+folks.  Nonetheless, I think it's a patch we need for Nixpkgs.
 
-diff --git a/pkgs/by-name/wh/whistle/package.nix b/pkgs/by-name/wh/whistle/package.nix
-index a7a03a06fa46..89f5e55d9a9a 100644
---- a/pkgs/by-name/wh/whistle/package.nix
-+++ b/pkgs/by-name/wh/whistle/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "whistle";
--  version = "2.10.14";
-+  version = "2.10.15";
- 
-   src = fetchFromGitHub {
-     owner = "avwo";
-     repo = "whistle";
-     rev = "v${version}";
--    hash = "sha256-B45QijfX9LWsaX7OlhumyHj/QBNpers/KQEYvR4SjZQ=";
-+    hash = "sha256-lI7I6CqMV1A7LF1XoNYTGoameLQxuIpS+tyivf99y5M=";
-   };
- 
--  npmDepsHash = "sha256-rNY3dyjcOTrHHAylHZDOnZCUbDSOsfM8uGV+jx5NEl4=";
-+  npmDepsHash = "sha256-MP4aqrU37hy3GQ1y0ObzJosi+/P7/5tYELXMeSVqTe4=";
- 
-   dontNpmBuild = true;
- 
+Partially fixes #580855.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592166
+base-commit: ac37cd0fc990d9db099aba703fe65a80b14f8ccf
