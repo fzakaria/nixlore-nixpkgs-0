@@ -1,53 +1,36 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] maintainers: add 81reap
-Date: Mon, 23 Nov 2026 20:11:08 +0000
-Message-ID: <592244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add 81reap
+Date: Mon, 23 Nov 2026 20:11:09 +0000
+Message-ID: <592244.patch.bc7e4dbf2543@nixpkgs.nixlore.dev>
+In-Reply-To: <592244@nixpkgs.nixlore.dev>
+References: <592244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592244/commits/bc7e4dbf2543fa4a27a722373276f7bef26e527a
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 3ef7659cce5d14008de2997eca9cc7ae5cd81ecd)
-
-for #592236
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592244
-base-commit: 3389e0483b03b8db68cd3c809db9575c8df97955
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5cb4057273b9..d73505b97276 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -314,6 +314,12 @@
+     githubId = 43320117;
+     name = "Sebastian Marquardt";
+   };
++  _81reap = {
++    email = "prayag.bhakar@gmail.com";
++    github = "81reap";
++    githubId = 20740005;
++    name = "Prayag Bhakar";
++  };
+   _9999years = {
+     email = "rbt@fastmail.com";
+     github = "9999years";
