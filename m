@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] repgrep: enable structuredAttrs
-Date: Mon, 23 Nov 2026 21:25:44 +0000
-Message-ID: <592270.patch.fcc55dc7a61f@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] rofi-bluetooth: enable structuredAttrs and strictDeps
+Date: Mon, 23 Nov 2026 21:25:45 +0000
+Message-ID: <592270.patch.cb689b12dd32@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/fcc55dc7a61f7a0d8e51059c49ee7fdb18a0d064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/cb689b12dd32bb89ba6b519f4bae1f3c64f15c34
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/re/repgrep/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ro/rofi-bluetooth/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/re/repgrep/package.nix b/pkgs/by-name/re/repgrep/package.nix
-index d245b48753fd..48728cafdb49 100644
---- a/pkgs/by-name/re/repgrep/package.nix
-+++ b/pkgs/by-name/re/repgrep/package.nix
-@@ -10,6 +10,8 @@
+diff --git a/pkgs/by-name/ro/rofi-bluetooth/package.nix b/pkgs/by-name/ro/rofi-bluetooth/package.nix
+index 3f84134195d7..8685540bdc91 100644
+--- a/pkgs/by-name/ro/rofi-bluetooth/package.nix
++++ b/pkgs/by-name/ro/rofi-bluetooth/package.nix
+@@ -9,6 +9,9 @@
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
+ stdenv.mkDerivation {
 +  __structuredAttrs = true;
++  strictDeps = true;
 +
-   pname = "repgrep";
-   version = "0.17.1";
+   pname = "rofi-bluetooth";
+   version = "0-unstable-2025-04-14";
  
