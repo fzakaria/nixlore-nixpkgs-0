@@ -1,55 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] allegro4: disable auto updates
-Date: Mon, 23 Nov 2026 08:41:08 +0000
-Message-ID: <592020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] allegro4: disable auto updates
+Date: Mon, 23 Nov 2026 08:41:09 +0000
+Message-ID: <592020.patch.ae0a87fa3c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <592020@nixpkgs.nixlore.dev>
+References: <592020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592020/commits/ae0a87fa3c2b0b1ec8463f173a04b88a9ff47d8b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot logs: https://nixpkgs-update-logs.nixos.org/allegro/
-
-The update bot is continuously failing to update the package because it is trying to update to allegro5. This disables auto updates, so the bot can just skip it.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592020
-base-commit: ce4a3b78d080294330c7c7420db6f493986ac925
+ pkgs/by-name/al/allegro4/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/al/allegro4/package.nix b/pkgs/by-name/al/allegro4/package.nix
+index 021299064f12..b8d545a0d5ba 100644
+--- a/pkgs/by-name/al/allegro4/package.nix
++++ b/pkgs/by-name/al/allegro4/package.nix
+@@ -25,6 +25,8 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "allegro";
++  # nixpkgs-update: no auto update
++  # 4.4.3.1 is the last 4.x release; newer releases in this repo are allegro5
+   version = "4.4.3.1";
+ 
+   src = fetchurl {
