@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raylas" <raylas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic-rest-server: 0.14.0 -> 0.15.0
-Date: Mon, 23 Nov 2026 23:00:47 +0000
-Message-ID: <592315.patch.bc0969770bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <592315@nixpkgs.nixlore.dev>
-References: <592315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 1.13.3 -> 1.14.0
+Date: Mon, 23 Nov 2026 23:00:55 +0000
+Message-ID: <592286.r6030881701@nixpkgs.nixlore.dev>
+In-Reply-To: <592286@nixpkgs.nixlore.dev>
+References: <592286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592315/commits/bc0969770bfcc85ee1cd96b5094b5dfb21b311d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592286#pullrequestreview-6030881701
+X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/restic-rest-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/restic-rest-server/package.nix b/pkgs/by-name/re/restic-rest-server/package.nix
-index e44d79a9e7ab..2930683587c3 100644
---- a/pkgs/by-name/re/restic-rest-server/package.nix
-+++ b/pkgs/by-name/re/restic-rest-server/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "restic-rest-server";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "restic";
-     repo = "rest-server";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cWnZ91mrllhTlCLb+BoJMXqUON2wOWCqVShg+NKU7gs=";
-+    hash = "sha256-J76xWPRpozNQl4JH5JowzSnEb040BnjJ6VuIUfUwdnw=";
-   };
- 
--  vendorHash = "sha256-Fg8dDqehART535LYEOLazQntUAKxv9nmBN1RByW4OYE=";
-+  vendorHash = "sha256-nUVpHvnc6pIYkTBt1AOcssHPz9m8UoofxIiLC4m2k/0=";
- 
-   passthru.tests.restic = nixosTests.restic-rest-server;
- 
+Reviewed-by: raylas <raylas@users.noreply.github.com>
