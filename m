@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.35.0 -> 1.36.1
-Date: Mon, 23 Nov 2026 20:32:37 +0000
-Message-ID: <592131.c7113214548@nixpkgs.nixlore.dev>
-In-Reply-To: <592131@nixpkgs.nixlore.dev>
-References: <592131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxStable: 1.30.7 -> 1.30.8, nginxMainline: 1.31.9 -> 1.31.10
+Date: Mon, 23 Nov 2026 20:45:08 +0000
+Message-ID: <592164.merged.1795466708@nixpkgs.nixlore.dev>
+In-Reply-To: <592164@nixpkgs.nixlore.dev>
+References: <592164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592131#issuecomment-7113214548
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592164
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-592131-to-release-26.05 origin/release-26.05
-cd .worktree/backport-592131-to-release-26.05
-git switch --create backport-592131-to-release-26.05
-git cherry-pick -x 1f8ec121799837074b504e0caaf2dd2eecf8bb9e
-```
+Merged into master as 92bb9f9d0e2c7cd608cb07771c0db38262a75ee0.
