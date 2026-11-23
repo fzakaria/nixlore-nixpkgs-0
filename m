@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] linux-pam: 1.7.2 -> 1.7.3
-Date: Mon, 23 Nov 2026 22:12:22 +0000
-Message-ID: <592299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-pam: 1.7.2 -> 1.7.3
+Date: Mon, 23 Nov 2026 22:12:23 +0000
+Message-ID: <592299.patch.2f49c56b9ed9@nixpkgs.nixlore.dev>
+In-Reply-To: <592299@nixpkgs.nixlore.dev>
+References: <592299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592299/commits/2f49c56b9ed99138c8b01d2ba6b5f300b002a91d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #580148.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit da11e2726a0b7a7b9b3514b4771a0078d22b007e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592299
-base-commit: 6640ffedbacdaa3d8689b5918a60589ba731fdbc
+ pkgs/by-name/li/linux-pam/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
+index f8500bfac010..071331b1d20e 100644
+--- a/pkgs/by-name/li/linux-pam/package.nix
++++ b/pkgs/by-name/li/linux-pam/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPackages,
+   fetchFromGitHub,
+-  fetchpatch,
+   flex,
+   db4,
+   gettext,
+@@ -36,25 +35,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linux-pam";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-pam";
+     repo = "linux-pam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=";
++    hash = "sha256-K/LgnUNQSInQRNOxkw46yOOXhjd7zIV2T6GB1KrYZso=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "secure-opendir-fix-error-handling.patch";
+-      url = "https://github.com/linux-pam/linux-pam/commit/dd62bac17221911106de165607c6925ea54b18d1.patch?full_index=1";
+-      hash = "sha256-ddgDYdVfdXfTaMFV1hO3RJX9w1NHmE7yi3PxsHOdpvY=";
+-    })
+-  ]
+-  ++ lib.optionals withSelinux [
++  patches = lib.optionals withSelinux [
+     ./selinux-lockdir.patch
+   ];
+ 
