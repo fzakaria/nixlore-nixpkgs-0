@@ -1,70 +1,142 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pydantic: 2.13.4 -> 2.14.4
-Date: Mon, 23 Nov 2026 02:46:28 +0000
-Message-ID: <591947.patch.e7a3b5c53505@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pydantic-core: use finalAttrs
+Date: Mon, 23 Nov 2026 02:46:29 +0000
+Message-ID: <591947.patch.2359c52eca42@nixpkgs.nixlore.dev>
 In-Reply-To: <591947@nixpkgs.nixlore.dev>
 References: <591947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591947/commits/e7a3b5c5350564883b09b03dee8a8b6080ca49b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591947/commits/2359c52eca42a921b5ded467f84a577d5edc530c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/pydantic/compare/v2.13.4...v2.14.4
-
-Changelog: https://github.com/pydantic/pydantic/blob/v2.14.4/HISTORY.md
-(cherry picked from commit 6c10a2529bee9ab9702623d5f1d02cc213dead50)
+(cherry picked from commit c19f5686e94c7570cda5c4b45db86ce75df54242)
 ---
- .../python-modules/pydantic/default.nix           | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ .../python-modules/pydantic-core/default.nix  | 105 +++++++++---------
+ 1 file changed, 51 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index 08df80d3936b..a7918673b10d 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index 2729528e6407..29d670670dc2 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -17,67 +17,64 @@
+   typing-inspection,
+ }:
  
-   # build-system
-   hatchling,
-@@ -29,25 +28,16 @@
+-let
+-  pydantic-core = buildPythonPackage rec {
+-    pname = "pydantic-core";
+-    version = "2.50.5";
+-    pyproject = true;
++buildPythonPackage (finalAttrs: {
++  pname = "pydantic-core";
++  version = "2.50.5";
++  pyproject = true;
  
- buildPythonPackage rec {
-   pname = "pydantic";
--  version = "2.13.4";
-+  version = "2.14.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic";
-     tag = "v${version}";
--    hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
+-    src = fetchFromGitHub {
+-      owner = "pydantic";
+-      repo = "pydantic";
+-      tag = "core-v${version}";
+-      hash = "sha256-RZ70cbRbA+fNAgzZdEQbklTICmvvtz0oD53ZqUCQPzg=";
+-    };
++  src = fetchFromGitHub {
++    owner = "pydantic";
++    repo = "pydantic";
++    tag = "core-v${finalAttrs.version}";
 +    hash = "sha256-RZ70cbRbA+fNAgzZdEQbklTICmvvtz0oD53ZqUCQPzg=";
++  };
+ 
+-    sourceRoot = "${src.name}/pydantic-core";
++  sourceRoot = "${finalAttrs.src.name}/pydantic-core";
+ 
+-    cargoDeps = rustPlatform.fetchCargoVendor {
+-      inherit
+-        pname
+-        version
+-        src
+-        sourceRoot
+-        ;
+-      hash = "sha256-D1oZbsjTEh6f4Quo9bBEz5WtB4L+zeQPxxqDkC8w5Vc=";
+-    };
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      sourceRoot
++      ;
++    hash = "sha256-D1oZbsjTEh6f4Quo9bBEz5WtB4L+zeQPxxqDkC8w5Vc=";
++  };
+ 
+-    nativeBuildInputs = [
+-      rustPlatform.cargoSetupHook
+-      rustPlatform.maturinBuildHook
+-    ];
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
+ 
+-    dependencies = [ typing-extensions ];
++  dependencies = [ typing-extensions ];
+ 
+-    pythonImportsCheck = [ "pydantic_core" ];
++  pythonImportsCheck = [ "pydantic_core" ];
+ 
+-    # escape infinite recursion with pydantic via inline-snapshot
+-    doCheck = false;
+-    passthru = {
+-      # bulk updater uses wrong tag
+-      skipBulkUpdate = true;
+-      tests.pytest = pydantic-core.overridePythonAttrs { doCheck = true; };
+-    };
++  # escape infinite recursion with pydantic via inline-snapshot
++  doCheck = false;
++  passthru = {
++    # bulk updater uses wrong tag
++    skipBulkUpdate = true;
++    tests.pytest = finalAttrs.overrideAttrs { doInstallCheck = true; };
++  };
+ 
+-    nativeCheckInputs = [
+-      pytestCheckHook
+-      hypothesis
+-      inline-snapshot
+-      pytest-timeout
+-      dirty-equals
+-      pytest-benchmark
+-      pytest-examples
+-      pytest-mock
+-      pytest-run-parallel
+-      typing-inspection
+-    ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    hypothesis
++    inline-snapshot
++    pytest-timeout
++    dirty-equals
++    pytest-benchmark
++    pytest-examples
++    pytest-mock
++    pytest-run-parallel
++    typing-inspection
++  ];
+ 
+-    meta = {
+-      description = "Core validation logic for pydantic written in rust";
+-      homepage = "https://github.com/pydantic/pydantic/tree/main/pydantic-core";
+-      license = lib.licenses.mit;
+-      inherit (pydantic.meta) maintainers;
+-    };
++  meta = {
++    description = "Core validation logic for pydantic written in rust";
++    homepage = "https://github.com/pydantic/pydantic/tree/main/pydantic-core";
++    license = lib.licenses.mit;
++    inherit (pydantic.meta) maintainers;
    };
- 
--  patches = [
--    (fetchpatch {
--      name = "pytest-9.1-compat.patch";
--      url = "https://github.com/pydantic/pydantic/commit/f257d0155c6643fbda9516af6b2c4ca082ed7651.patch";
--      excludes = [ "uv.lock" ];
--      hash = "sha256-azclSDYY/H8RcerNvI07njwLzr8fyIZ17nM18y/edVo=";
--    })
--  ];
--
-   postPatch = ''
-     sed -i "/--benchmark/d" pyproject.toml
-   '';
-@@ -86,6 +76,7 @@ buildPythonPackage rec {
-     "tests/pydantic_core/benchmarks"
- 
-     # avoid cyclic dependency
-+    "tests/pydantic_core/test_docstrings.py"
-     "tests/test_docs.py"
-   ];
- 
+-in
+-pydantic-core
++})
