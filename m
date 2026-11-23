@@ -1,51 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [haskell-updates] cherry picks from staging-next
-Date: Mon, 23 Nov 2026 11:37:29 +0000
-Message-ID: <592084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskell.packages.ghc910.ghc-tags: add missing dep
+Date: Mon, 23 Nov 2026 11:37:30 +0000
+Message-ID: <592084.patch.6f3bc70b09af@nixpkgs.nixlore.dev>
+In-Reply-To: <592084@nixpkgs.nixlore.dev>
+References: <592084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592084/commits/6f3bc70b09af863a62ef27fccd1e66345698596f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Probably makes sense to merge these since they'll take a while to propagate and do fix some left over regressions?!
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit e0de5ef751474b3926a1cd18f0f69efd111dc109)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592084
-base-commit: f573ccdd8b9138ae998fcc1bad6a8cbd9b8c7e9f
+ pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index 271fcaa10d4d..d90ee7485e54 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -75,6 +75,9 @@ in
+   # “Unfortunately we are unable to support GHC 9.10.”
+   apply-refact = dontDistribute (markBroken super.apply-refact);
+ 
++  # since expression is generated for 9.12, ghc-lib dep needs to be added manually
++  ghc-tags = doDistribute (addBuildDepends [ self.ghc-lib ] super.ghc-tags);
++
+   #
+   # Version upgrades
+   #
