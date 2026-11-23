@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxicloud: 0.10.0 -> 0.10.1
-Date: Mon, 23 Nov 2026 11:49:30 +0000
-Message-ID: <592088.patch.86eb832e3562@nixpkgs.nixlore.dev>
-In-Reply-To: <592088@nixpkgs.nixlore.dev>
-References: <592088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flake-edit: fetch source by tag
+Date: Mon, 23 Nov 2026 11:54:43 +0000
+Message-ID: <592089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592088/commits/86eb832e35626699cd931ceb046c8a327717e378
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592089
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxicloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ox/oxicloud/package.nix b/pkgs/by-name/ox/oxicloud/package.nix
-index 9ee2af94349e..f2335b7f3ae1 100644
---- a/pkgs/by-name/ox/oxicloud/package.nix
-+++ b/pkgs/by-name/ox/oxicloud/package.nix
-@@ -12,7 +12,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxicloud";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   __structuredAttrs = true;
- 
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "AtalayaLabs";
-     repo = "OxiCloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XTZm/uazuRvgwmzD3tg6iC2OlBxJIfFof3NUrjRXYxA=";
-+    hash = "sha256-o0MF4Jaoe7FFNaPsaJUCNglwk1y2MpmeGpzKHHs8AGY=";
-   };
- 
--  cargoHash = "sha256-4ydOabvaY+bm8Dp5NIpRSnX4ss81rGzOzkmiuS2whEU=";
-+  cargoHash = "sha256-AS8DZ1cV11nVRgFKqQieXf3m4Qh+6Hq+PxGS9Ggbv3M=";
- 
-   nativeBuildInputs = [
-     pkg-config
+This was a review comment in a recent bump.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592089
+base-commit: 7a6b3f67e65ac456bd1f96f1f664231e9026d0b1
