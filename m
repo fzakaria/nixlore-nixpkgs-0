@@ -1,29 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpiCheckPhaseHook: silence Open MPI rocm accelerator warning
-Date: Mon, 23 Nov 2026 12:13:59 +0000
-Message-ID: <590016.c7100703675@nixpkgs.nixlore.dev>
-In-Reply-To: <590016@nixpkgs.nixlore.dev>
-References: <590016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] logseq-og: rename from logseq, 0.10.15 -> 1.0.0-unstable-2026-11-18
+Date: Mon, 23 Nov 2026 13:02:22 +0000
+Message-ID: <590003.c7101972603@nixpkgs.nixlore.dev>
+In-Reply-To: <590003@nixpkgs.nixlore.dev>
+References: <590003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590016#issuecomment-7100703675
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590003#issuecomment-7101972603
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sanity check for `rocmSupport = false` is clean.
+Are your graphs still from the 0.x version? Maybe it changed due to the save directory naming being changed or something.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590016 --package siesta-mpi`
-Commit: `1fdcaa4010d3cb7775bf16b2c7f7aa6465ad5bf2`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- siesta-mpi
+In any case, if only small issues like this are present, I don't think that's a blocker.
