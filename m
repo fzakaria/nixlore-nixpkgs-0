@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-json-widget: 2.1.1 -> 2.2.0
-Date: Sun, 22 Nov 2026 20:53:45 +0000
-Message-ID: <590609.merged.1795380825@nixpkgs.nixlore.dev>
-In-Reply-To: <590609@nixpkgs.nixlore.dev>
-References: <590609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.12.3 -> 2.13.0
+Date: Mon, 23 Nov 2026 09:13:18 +0000
+Message-ID: <590575.c7096369366@nixpkgs.nixlore.dev>
+In-Reply-To: <590575@nixpkgs.nixlore.dev>
+References: <590575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590609
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590575#issuecomment-7096369366
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d94fa4ac56ff35a359cdfab7e2bda2d920bccd23.
+Thanks for preparing the update. Do we really want to enable both IPMI plugins by default on Linux? I think only the new go based plugin should be shipped by default and FreeIPMI an optional fallback. I haven't checked the logs when running this config yet. Currently running a `nixpkgs-review`.
