@@ -1,17 +1,15 @@
-From: "tarantoj" <tarantoj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigquery-emulator: fix build with Go 1.27
-Date: Mon, 23 Nov 2026 10:58:20 +0000
-Message-ID: <591193.r6020443047@nixpkgs.nixlore.dev>
-In-Reply-To: <591193@nixpkgs.nixlore.dev>
-References: <591193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Mon, 23 Nov 2026 11:33:07 +0000
+Message-ID: <591265.c7099788947@nixpkgs.nixlore.dev>
+In-Reply-To: <591265@nixpkgs.nixlore.dev>
+References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591193#pullrequestreview-6020443047
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265#issuecomment-7099788947
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tarantoj <tarantoj@users.noreply.github.com>
+network failure seems like a flaky test, https://github.com/haskell/network/issues/666. Stackage doesn't even attempt to run the test suite.
