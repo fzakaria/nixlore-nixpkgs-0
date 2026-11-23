@@ -1,33 +1,15 @@
-From: "Kevin Deldycke" <kevin@deldycke.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pdk-ciel: relax click dependency
-Date: Mon, 23 Nov 2026 11:18:27 +0000
-Message-ID: <592082.patch.9588af3a7fea@nixpkgs.nixlore.dev>
-In-Reply-To: <592082@nixpkgs.nixlore.dev>
-References: <592082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.184.2 -> 1.185.0
+Date: Mon, 23 Nov 2026 11:19:50 +0000
+Message-ID: <592073.merged.1795432790@nixpkgs.nixlore.dev>
+In-Reply-To: <592073@nixpkgs.nixlore.dev>
+References: <592073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592082/commits/9588af3a7feaa3cccf1e20f947d079aed633a1fd
-X-GitHub-Login: kdeldycke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdk-ciel/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/pd/pdk-ciel/package.nix b/pkgs/by-name/pd/pdk-ciel/package.nix
-index 933acc076a86..e60c4022287f 100644
---- a/pkgs/by-name/pd/pdk-ciel/package.nix
-+++ b/pkgs/by-name/pd/pdk-ciel/package.nix
-@@ -18,6 +18,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   build-system = [ python3Packages.poetry-core ];
- 
-+  # ciel pins click<8.5, still in 3.3.0, but only calls the public API of
-+  # click: its decorators, Context, the Parameter classes and their errors.
-+  pythonRelaxDeps = [ "click" ];
-+
-   dependencies = with python3Packages; [
-     pyyaml
-     click
+Merged into master as 857e4fb7638d7dba3b4132977115959f5957e342.
