@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] idris: add deprecation notice for 26.11
-Date: Mon, 23 Nov 2026 13:30:01 +0000
-Message-ID: <591781.closed.1795440601@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 13:30:03 +0000
+Message-ID: <591781.reopened.1795440603@nixpkgs.nixlore.dev>
 In-Reply-To: <591781@nixpkgs.nixlore.dev>
 References: <591781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
