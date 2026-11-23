@@ -1,39 +1,40 @@
-From: "udf" <tabhooked@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpdris2: 0.9.1 -> 0.10.0
-Date: Mon, 23 Nov 2026 21:53:33 +0000
-Message-ID: <592290.patch.36d5c62fb6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <592290@nixpkgs.nixlore.dev>
-References: <592290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lighthouse-ble: init at 0.2.0
+Date: Mon, 23 Nov 2026 21:53:59 +0000
+Message-ID: <592287.c7115065455@nixpkgs.nixlore.dev>
+In-Reply-To: <592287@nixpkgs.nixlore.dev>
+References: <592287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592290/commits/36d5c62fb6ffe6850850315443c2e68ee10e5047
-X-GitHub-Login: udf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592287#issuecomment-7115065455
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpdris2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mpdris2/package.nix b/pkgs/by-name/mp/mpdris2/package.nix
-index e5df5fcea94f..8e51c9ad214b 100644
---- a/pkgs/by-name/mp/mpdris2/package.nix
-+++ b/pkgs/by-name/mp/mpdris2/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mpDris2";
--  version = "0.9.1";
-+  version = "0.10.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "eonpatapon";
-     repo = "mpDris2";
-     tag = finalAttrs.version;
--    hash = "sha256-1Y6K3z8afUXeKhZzeiaEF3yqU0Ef7qdAj9vAkRlD2p8=";
-+    hash = "sha256-Caw7WZIpTgwaXJ/voKI6rsDigvyrHK3t/QM4B3WJlE0=";
-   };
- 
-   preConfigure = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592287`
+Commit: [`da9a1329e4d0747d1131406cbab0fea3193acd70`](https://github.com/NixOS/nixpkgs/commit/da9a1329e4d0747d1131406cbab0fea3193acd70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da9a1329e4d0747d1131406cbab0fea3193acd70..pull/592287/head))
+Merge: [`73cc10a907ce7a1b5b9e60bae4e93f9c6a7dd94a`](https://github.com/NixOS/nixpkgs/commit/73cc10a907ce7a1b5b9e60bae4e93f9c6a7dd94a)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45273145337/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.lighthouse-ble
+- python313Packages.lighthouse-ble
+- tests.home-assistant-components.steamvr_base_station
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.lighthouse-ble
+- python313Packages.lighthouse-ble
+- tests.home-assistant-components.steamvr_base_station
