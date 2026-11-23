@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] radicle-desktop: 0.18.0 -> 0.19.0; radicle-{desktop,httpd}: fetch from seed.radicle.dev
-Date: Mon, 23 Nov 2026 21:21:38 +0000
-Message-ID: <592268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] radicle-httpd: fetch from seed.radicle.dev
+Date: Mon, 23 Nov 2026 21:21:39 +0000
+Message-ID: <592268.patch.6d1aa88c26e8@nixpkgs.nixlore.dev>
+In-Reply-To: <592268@nixpkgs.nixlore.dev>
+References: <592268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592268/commits/6d1aa88c26e889915414713be1adb617eddf56b6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587714.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 645d1d8e5838c7c209e8c7628f8f301bc9453aab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592268
-base-commit: cf061304e9315609d9a77f7a584c13d07e41bd32
+ pkgs/by-name/ra/radicle-httpd/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index 78ce8ed76072..f30bc22fc045 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -22,8 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.RADICLE_HTTPD_VERSION = finalAttrs.version;
+ 
+   src = fetchFromRadicle {
+-    # seed.radicle.dev currently doesn't update its canonical release tags correctly
+-    seed = "oak.radicle.garden";
++    seed = "seed.radicle.dev";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+     tag = "releases/httpd/${finalAttrs.version}";
+     nonConeMode = true;
