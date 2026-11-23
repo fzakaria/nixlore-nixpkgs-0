@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
-Date: Mon, 23 Nov 2026 11:33:07 +0000
-Message-ID: <591265.c7099788947@nixpkgs.nixlore.dev>
-In-Reply-To: <591265@nixpkgs.nixlore.dev>
-References: <591265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source2viewer-cli: 20.1 -> 21.1
+Date: Mon, 23 Nov 2026 11:51:32 +0000
+Message-ID: <591225.r6021191693@nixpkgs.nixlore.dev>
+In-Reply-To: <591225@nixpkgs.nixlore.dev>
+References: <591225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265#issuecomment-7099788947
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591225#pullrequestreview-6021191693
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-network failure seems like a flaky test, https://github.com/haskell/network/issues/666. Stackage doesn't even attempt to run the test suite.
+Approved.
+
+Reviewed-by: n0rc <n0rc@users.noreply.github.com>
