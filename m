@@ -1,43 +1,38 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] spfft: fix rocm build support
-Date: Mon, 23 Nov 2026 13:37:06 +0000
-Message-ID: <592129.patch.d11cb5c83cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sirius: fix rocm build support
+Date: Mon, 23 Nov 2026 13:37:07 +0000
+Message-ID: <592129.patch.c146d219f0e9@nixpkgs.nixlore.dev>
 In-Reply-To: <592129@nixpkgs.nixlore.dev>
 References: <592129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592129/commits/d11cb5c83cfd872a1b9bbca6f4ef27c83c0373fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592129/commits/c146d219f0e986502042898ab67431387ca8f3e9
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HIP_ROOT_DIR is a legacy envvar no longer needed
-clr needing to be in nativeBuildInputs + buildInputs doesn't make sense,
-possibly something in the root package definition is subtly borked
 ---
- pkgs/by-name/sp/spfft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/sirius/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sp/spfft/package.nix b/pkgs/by-name/sp/spfft/package.nix
-index f0dc9758f663..1378f522bca6 100644
---- a/pkgs/by-name/sp/spfft/package.nix
-+++ b/pkgs/by-name/sp/spfft/package.nix
-@@ -61,7 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
-     gfortran
-     mpi
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index 9acbef320211..464a0cca5909 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -100,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
    ]
--  ++ lib.optionals (gpuBackend == "cuda") [ cudaPackages.cuda_nvcc ];
-+  ++ lib.optionals (gpuBackend == "cuda") [ cudaPackages.cuda_nvcc ]
-+  ++ lib.optionals (gpuBackend == "rocm") [ rocmPackages.clr ];
+   ++ lib.optionals (gpuBackend == "cuda") [ cudaPackages.cuda_nvcc ]
++  ++ lib.optionals (gpuBackend == "rocm") [ rocmPackages.clr ]
+   ++ lib.optionals enablePython [ pythonPackages.python ];
  
    buildInputs = [
-     fftw
-@@ -91,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -185,7 +186,6 @@ stdenv.mkDerivation (finalAttrs: {
    ]
    ++ lib.optionals (gpuBackend == "rocm") [
-     (lib.cmakeFeature "SPFFT_GPU_BACKEND" "ROCM")
--    (lib.cmakeFeature "HIP_ROOT_DIR" rocmPackages.clr.outPath)
-   ];
- 
-   passthru.tests = {
+     "-DSIRIUS_USE_ROCM=ON"
+-    "-DHIP_ROOT_DIR=${rocmPackages.clr}"
+   ]
+   ++ lib.optionals enablePython [
+     "-DSIRIUS_CREATE_PYTHON_MODULE=ON"
