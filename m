@@ -1,252 +1,77 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dcpomatic: add updateScript
-Date: Mon, 23 Nov 2026 02:55:51 +0000
-Message-ID: <591948.patch.f2c56ddf1bb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dcpomatic: 2.18.51 -> 2.18.52
+Date: Mon, 23 Nov 2026 02:55:52 +0000
+Message-ID: <591948.patch.86fb92431a71@nixpkgs.nixlore.dev>
 In-Reply-To: <591948@nixpkgs.nixlore.dev>
 References: <591948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591948/commits/f2c56ddf1bb4cab87b1207aa77325fe1b144d2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591948/commits/86fb92431a71151c71b77690af4935fb5824746f
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dc/dcpomatic/asdcplib.nix | 10 ++++++++
- pkgs/by-name/dc/dcpomatic/leqm-nrt.nix | 14 +++++++++++
- pkgs/by-name/dc/dcpomatic/libcxml.nix  | 10 ++++++++
- pkgs/by-name/dc/dcpomatic/libdcp.nix   | 10 ++++++++
- pkgs/by-name/dc/dcpomatic/libsub.nix   | 10 ++++++++
- pkgs/by-name/dc/dcpomatic/libttf.nix   | 10 ++++++++
- pkgs/by-name/dc/dcpomatic/package.nix  | 33 ++++++++++++++++++++++++++
- 7 files changed, 97 insertions(+)
+ pkgs/by-name/dc/dcpomatic/libcxml.nix | 4 ++--
+ pkgs/by-name/dc/dcpomatic/libdcp.nix  | 4 ++--
+ pkgs/by-name/dc/dcpomatic/package.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/dc/dcpomatic/asdcplib.nix b/pkgs/by-name/dc/dcpomatic/asdcplib.nix
-index e6633fc44696..323cc69a6ed3 100644
---- a/pkgs/by-name/dc/dcpomatic/asdcplib.nix
-+++ b/pkgs/by-name/dc/dcpomatic/asdcplib.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchgit,
-+  gitUpdater,
- 
-   wafHook,
-   python3,
-@@ -41,6 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-   ];
- 
-+  passthru.updateScript =
-+    gitUpdater {
-+      rev-prefix = "v";
-+      attrPath = "dcpomatic.asdcplib";
-+    }
-+    // {
-+      supportedFeatures = [ ];
-+    };
-+
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-diff --git a/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix b/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix
-index b0f281edbe90..6c96551bbd3f 100644
---- a/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix
-+++ b/pkgs/by-name/dc/dcpomatic/leqm-nrt.nix
-@@ -2,11 +2,14 @@
-   stdenv,
-   lib,
-   fetchgit,
-+  unstableGitUpdater,
-+
-   wafHook,
-   python3,
-   gitMinimal,
-   pkg-config,
-   libsndfile,
-+  coreutils,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -30,6 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
-     libsndfile
-   ];
- 
-+  passthru.updateScript = [
-+    "${coreutils}/bin/env"
-+    "UPDATE_NIX_ATTR_PATH=dcpomatic.leqm-nrt"
-+    "UPDATE_NIX_PNAME=leqm-nrt"
-+    "UPDATE_NIX_OLD_VERSION=${finalAttrs.version}"
-+  ]
-+  ++ unstableGitUpdater {
-+    tagPrefix = "v";
-+    branch = "carl";
-+  };
-+
-   __structuredAttrs = true;
-   strictDeps = true;
- 
 diff --git a/pkgs/by-name/dc/dcpomatic/libcxml.nix b/pkgs/by-name/dc/dcpomatic/libcxml.nix
-index f0c5430dfe35..bb09fa308807 100644
+index bb09fa308807..f76bb486a772 100644
 --- a/pkgs/by-name/dc/dcpomatic/libcxml.nix
 +++ b/pkgs/by-name/dc/dcpomatic/libcxml.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchgit,
-+  gitUpdater,
+@@ -14,12 +14,12 @@
  
-   wafHook,
-   python3,
-@@ -41,6 +42,15 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcxml";
+-  version = "0.17.17";
++  version = "0.17.18";
  
-+  passthru.updateScript =
-+    gitUpdater {
-+      rev-prefix = "v";
-+      attrPath = "dcpomatic.libcxml";
-+    }
-+    // {
-+      supportedFeatures = [ ];
-+    };
-+
-   __structuredAttrs = true;
-   strictDeps = true;
+   src = fetchgit {
+     url = "https://git.carlh.net/git/libcxml.git";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fd6KYSQnFw3aHCQOT6TTcGUvTxIWrJeRT5rmk2CgbrQ=";
++    hash = "sha256-x3DJYs5/MJM7N22e5jSNR/OujyjVdOpQbXAnQlVIb9w=";
+   };
  
+   # for some reason the version is not set properly upstream
 diff --git a/pkgs/by-name/dc/dcpomatic/libdcp.nix b/pkgs/by-name/dc/dcpomatic/libdcp.nix
-index 3b006dd2993a..a454eadb8c25 100644
+index a454eadb8c25..862211684523 100644
 --- a/pkgs/by-name/dc/dcpomatic/libdcp.nix
 +++ b/pkgs/by-name/dc/dcpomatic/libdcp.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchgit,
-+  gitUpdater,
+@@ -27,12 +27,12 @@
  
-   wafHook,
-   python3,
-@@ -71,6 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
-     asdcplib
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libdcp";
+-  version = "1.10.64";
++  version = "1.11.2";
  
-+  passthru.updateScript =
-+    gitUpdater {
-+      rev-prefix = "v";
-+      attrPath = "dcpomatic.libdcp";
-+    }
-+    // {
-+      supportedFeatures = [ ];
-+    };
-+
-   __structuredAttrs = true;
+   src = fetchgit {
+     url = "https://git.carlh.net/git/libdcp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aqTdMp6mUZF0uGb86WprVlHm7G8QovdH6VIet0YYYH0=";
++    hash = "sha256-dBDefd4P4/j18TlOYCwGiy6ccOe89KYs2gxW/+IYeOQ=";
+   };
  
-   meta = {
-diff --git a/pkgs/by-name/dc/dcpomatic/libsub.nix b/pkgs/by-name/dc/dcpomatic/libsub.nix
-index a8b9243a9f26..ca3096b533f5 100644
---- a/pkgs/by-name/dc/dcpomatic/libsub.nix
-+++ b/pkgs/by-name/dc/dcpomatic/libsub.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchgit,
-+  gitUpdater,
- 
-   wafHook,
-   python3,
-@@ -43,6 +44,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fmt
-   ];
- 
-+  passthru.updateScript =
-+    gitUpdater {
-+      rev-prefix = "v";
-+      attrPath = "dcpomatic.libsub";
-+    }
-+    // {
-+      supportedFeatures = [ ];
-+    };
-+
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-diff --git a/pkgs/by-name/dc/dcpomatic/libttf.nix b/pkgs/by-name/dc/dcpomatic/libttf.nix
-index 0447c3aa57b0..ac137e403d58 100644
---- a/pkgs/by-name/dc/dcpomatic/libttf.nix
-+++ b/pkgs/by-name/dc/dcpomatic/libttf.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchgit,
-+  gitUpdater,
- 
-   wafHook,
-   python3,
-@@ -33,6 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fmt
-   ];
- 
-+  passthru.updateScript =
-+    gitUpdater {
-+      rev-prefix = "v";
-+      attrPath = "dcpomatic.libttf";
-+    }
-+    // {
-+      supportedFeatures = [ ];
-+    };
-+
-   __structuredAttrs = true;
-   strictDeps = true;
- 
+   # for some reason the version is not set properly upstream
 diff --git a/pkgs/by-name/dc/dcpomatic/package.nix b/pkgs/by-name/dc/dcpomatic/package.nix
-index cc7e615b8b1d..0827b96ec6ee 100644
+index 0827b96ec6ee..72f72b575c7f 100644
 --- a/pkgs/by-name/dc/dcpomatic/package.nix
 +++ b/pkgs/by-name/dc/dcpomatic/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchgit,
-   callPackage,
-+  gitUpdater,
-+  _experimental-update-script-combinators,
+@@ -49,12 +49,12 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dcpomatic";
+-  version = "2.18.51";
++  version = "2.18.52";
  
-   wafHook,
-   wrapGAppsHook3,
-@@ -104,6 +106,37 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s ${libdcp}/share/libdcp $out/share/libdcp
-   '';
+   src = fetchgit {
+     url = "https://git.carlh.net/git/dcpomatic";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BIUcNYq9m6on1nxPHLGEdjHVZLYN9fu6lqgeLqtdw38=";
++    hash = "sha256-cO6DDtVpjOl9yzaP1YFvfFcIP5gg5LlVXxOMtQNBgwA=";
+   };
  
-+  passthru = {
-+    inherit
-+      libcxml
-+      asdcplib
-+      leqm-nrt
-+      libttf
-+      libsub
-+      libdcp
-+      ;
-+
-+    updateScript = _experimental-update-script-combinators.sequence [
-+      (
-+        (gitUpdater {
-+          attrPath = "dcpomatic";
-+          rev-prefix = "v";
-+          # 2.19.x is a pre-release
-+          ignoredVersions = "^2\\.19\\.";
-+        })
-+        // {
-+          supportedFeatures = [ ];
-+        }
-+      )
-+      libcxml.updateScript
-+      asdcplib.updateScript
-+      leqm-nrt.updateScript
-+      libttf.updateScript
-+      libsub.updateScript
-+      libdcp.updateScript
-+    ];
-+  };
-+
-   __structuredAttrs = true;
-   strictDeps = true;
- 
+   nativeBuildInputs = [
