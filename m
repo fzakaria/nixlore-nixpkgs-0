@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.2.45 -> 2.2.46
-Date: Mon, 23 Nov 2026 10:57:19 +0000
-Message-ID: <592062.merged.1795431439@nixpkgs.nixlore.dev>
-In-Reply-To: <592062@nixpkgs.nixlore.dev>
-References: <592062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.184.2 -> 1.185.0
+Date: Mon, 23 Nov 2026 10:57:40 +0000
+Message-ID: <592073.c7098789518@nixpkgs.nixlore.dev>
+In-Reply-To: <592073@nixpkgs.nixlore.dev>
+References: <592073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592073#issuecomment-7098789518
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ef233ab124f22862f55fb5d98242d486f773115.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592073`
+Commit: `817be5230c64b31d2fff27ebd2492f83be399d83`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- qovery-cli
