@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pymupdf: fix build for swig 4.5
-Date: Mon, 23 Nov 2026 20:38:44 +0000
-Message-ID: <592243.c7113355588@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 20:40:59 +0000
+Message-ID: <592243.c7113408923@nixpkgs.nixlore.dev>
 In-Reply-To: <592243@nixpkgs.nixlore.dev>
 References: <592243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#issuecomment-7113355588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#issuecomment-7113408923
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,79 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 592243 --checkout commit`
-Commit: `65908434c1d1b935867ca58863f4340654fe6209`
+Command: `nixpkgs-review pr 592243`
+Commit: `11e85aea3aef6179a82941c5a2e147951e51b14a`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- python313Packages.paddleocr
 
   ❌ 1 package failed to build:
 
-- python313Packages.libretranslate
+- rayforge
 
-  ✅ 33 packages built:
+  ✅ 36 packages built:
 
 - cardimpose
-- censor
-- mcomix
-- lue
-- plakativ
-- browsr
 - python313Packages.cardimpose
-- pdf-mcp
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-s3
-- libretranslate
-- python313Packages.llm-fragments-pdf
+- mcomix
+- browsr
+- plakativ
+- censor
 - python313Packages.pdf2docx
 - python313Packages.pymupdf
+- python313Packages.llama-index-readers-file
 - python313Packages.pymupdf4llm
+- python313Packages.llm-fragments-pdf
 - python313Packages.llm-pdf-to-images
-- python313Packages.argos-translate-files
 - python314Packages.cardimpose
+- pdf-mcp
+- python313Packages.svgdigitizer
+- kcc
+- python313Packages.argos-translate-files
+- python314Packages.pymupdf
+- python313Packages.libretranslate
 - python314Packages.argos-translate-files
 - python314Packages.libretranslate
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-s3
-- python314Packages.llm-fragments-pdf
 - python314Packages.pdf2docx
-- python314Packages.pymupdf
-- python314Packages.pymupdf4llm
-- python314Packages.llm-pdf-to-images
-- python313Packages.svgdigitizer
-- termpdfpy
+- libretranslate
 - python314Packages.svgdigitizer
-- typ2docx
-- python314Packages.pytikz-allefeld
+- python314Packages.llama-index-readers-file
+- lue
+- python314Packages.llama-index-readers-s3
 - python313Packages.pytikz-allefeld
+- python314Packages.llm-pdf-to-images
+- python314Packages.pymupdf4llm
+- python314Packages.llm-fragments-pdf
+- newelle
+- python313Packages.llama-index-readers-s3
+- python314Packages.pytikz-allefeld
+- typ2docx
+- termpdfpy
+
+---
+
+rayforge
+<pre>        scan_state = ops.state(flipped_scan_idx)
+        assert scan_state is not None
+        assert scan_state.power == pytest.approx(0.66)
+        assert scan_state.feed_rate == pytest.approx(2000)
+
+        # Verify the geometry and power values were flipped correctly
+&gt;       assert ops.endpoint(move_idx) == pytest.approx(end_pt_overscan)
+E       assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
+E
+E         comparison failed. Mismatched elements: 1 / 3:
+E         Max absolute difference: 20.0
+E         Max relative difference: 0.5714285714285714
+E         Index | Obtained | Expected
+E         0     | 35.0     | 15.0 ± 1.5e-05
+
+rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py:750: AssertionError
+=========================== short test summary info ============================
+FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_unsplit_scanline - assert 10.0 == 0.0 ± 1.0e-12
+FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_overscan_and_flip_preserves_state - assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
+========== 2 failed, 6699 passed, 877 deselected in 142.36s (0:02:22) ==========</pre>
