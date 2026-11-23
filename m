@@ -1,35 +1,56 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vita3k: add iedame to maintainers
-Date: Mon, 23 Nov 2026 21:37:07 +0000
-Message-ID: <592277.patch.1e98e54a65be@nixpkgs.nixlore.dev>
-In-Reply-To: <592277@nixpkgs.nixlore.dev>
-References: <592277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.graphql-core: 3.2.13 -> 3.3.2; python3Packages.gql: 4.0.0 -> 4.4.0
+Date: Mon, 23 Nov 2026 21:37:31 +0000
+Message-ID: <592278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592277/commits/1e98e54a65be79d8748fd512727968a94cdf97aa
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592278
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/vi/vita3k/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+- python3Packages.graphql-core: 3.2.13 -> 3.3.2
+- python3Packages.gql: 4.0.0 -> 4.4.0
 
-diff --git a/pkgs/by-name/vi/vita3k/package.nix b/pkgs/by-name/vi/vita3k/package.nix
-index 72cd57b5a1d1..77ec4379ceb3 100644
---- a/pkgs/by-name/vi/vita3k/package.nix
-+++ b/pkgs/by-name/vi/vita3k/package.nix
-@@ -162,7 +162,10 @@ clangStdenv.mkDerivation (finalAttrs: {
-     description = "Experimental PlayStation Vita emulator";
-     homepage = "https://vita3k.org/";
-     license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ ekisu ];
-+    maintainers = with lib.maintainers; [
-+      ekisu
-+      iedame
-+    ];
-     platforms = [
-       "aarch64-darwin"
-       "aarch64-linux"
+python3Packages.gql is failing tests on master and this seemed easier than figuring out why. But with such a large rebuild load maybe it's worth it.
+
+Created https://github.com/NixOS/nixpkgs/pull/592292 to skip the failing tests as a bandaid.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592278
+base-commit: 2319bdd0affb211c1b17462fc0aa42427ea0cfad
