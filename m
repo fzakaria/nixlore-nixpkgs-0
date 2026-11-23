@@ -1,27 +1,40 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abuild: 3.17.0 -> 3.18.0
-Date: Mon, 23 Nov 2026 09:20:05 +0000
-Message-ID: <592038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abuild: 3.17.0 -> 3.18.0
+Date: Mon, 23 Nov 2026 09:20:06 +0000
+Message-ID: <592038.patch.56da80c5c7f6@nixpkgs.nixlore.dev>
+In-Reply-To: <592038@nixpkgs.nixlore.dev>
+References: <592038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592038/commits/56da80c5c7f62a844fd780d15c41ed2b632ca14f
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __abuild__ from 3.17.0 to 3.18.0.
-
-### Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested:
-  - [x] Built locally with `nix-build -A abuild`.
-  - [x] Verified binary with `./result/bin/abuild -h`.
-
+Diff: https://gitlab.alpinelinux.org/alpine/abuild/-/compare/3.17.0...3.18.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592038
-base-commit: e63568df4d4ca1aa8d2c87b04b6aa689b628a56f
+ pkgs/by-name/ab/abuild/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ab/abuild/package.nix b/pkgs/by-name/ab/abuild/package.nix
+index d5eb80d3ccfa..a70b4a0a25db 100644
+--- a/pkgs/by-name/ab/abuild/package.nix
++++ b/pkgs/by-name/ab/abuild/package.nix
+@@ -17,14 +17,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "abuild";
+-  version = "3.17.0";
++  version = "3.18.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.alpinelinux.org";
+     owner = "alpine";
+     repo = "abuild";
+     tag = finalAttrs.version;
+-    hash = "sha256-CiKOvYEidpykufpEwZLvLys97VRhpEabiVEJ6NJexb4=";
++    hash = "sha256-CEmrIn9XDo8ZzCvGNnWWlHZ8B1Qpa2Oj0+lZjWC/tsg=";
+   };
+ 
+   buildInputs = [
