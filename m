@@ -1,10 +1,12 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] victoriametrics: 1.156.0 -> 1.157.0
-Date: Mon, 23 Nov 2026 20:57:55 +0000
-Message-ID: <592257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: 1.156.0 -> 1.157.0
+Date: Mon, 23 Nov 2026 20:57:56 +0000
+Message-ID: <592257.patch.fac09b1d7825@nixpkgs.nixlore.dev>
+In-Reply-To: <592257@nixpkgs.nixlore.dev>
+References: <592257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592257/commits/fac09b1d7825f79c5e52dff97d174f66d562abdb
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.157.0
 Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.156.0...v1.157.0
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592257
-base-commit: 5f179b263d6a3b92eb2dcf1bb7697620064cadba
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index 607f758c7b89..268adfc5becf 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.156.0";
++  version = "1.157.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-J+3D/Ly+bD+ZrAQ/3lNkTikFDfhkaaCAR2YKi7wEf4k=";
++    hash = "sha256-YZlU8AMmwETC0QwQPnL3RomKrdCTnMJ/KTE9wsXnxko=";
+   };
+ 
+   vendorHash = null;
