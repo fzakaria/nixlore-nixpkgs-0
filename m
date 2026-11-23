@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dawarich: 1.21.0 -> 1.23.0
-Date: Sun, 22 Nov 2026 23:14:41 +0000
-Message-ID: <590694.merged.1795389281@nixpkgs.nixlore.dev>
-In-Reply-To: <590694@nixpkgs.nixlore.dev>
-References: <590694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: 4.8.2 -> 4.8.4
+Date: Mon, 23 Nov 2026 16:17:27 +0000
+Message-ID: <590724.c7106905219@nixpkgs.nixlore.dev>
+In-Reply-To: <590724@nixpkgs.nixlore.dev>
+References: <590724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590694
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590724#issuecomment-7106905219
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa063fa41975d8e95ad1eaba619200c9257155b2.
+@Defelo any plans on backporting this? Or does that not make much sense, as 26.11 is coming?
