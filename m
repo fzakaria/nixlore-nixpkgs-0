@@ -1,40 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiosaj: init at 0.2.2
-Date: Mon, 23 Nov 2026 19:15:18 +0000
-Message-ID: <592214.c7111323931@nixpkgs.nixlore.dev>
-In-Reply-To: <592214@nixpkgs.nixlore.dev>
-References: <592214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] canokey-qemu: enable strictDeps, structuredAttrs, add hasPkgConfigModules, modernize
+Date: Mon, 23 Nov 2026 19:15:47 +0000
+Message-ID: <592224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592214#issuecomment-7111323931
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592224
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 592214`
-Commit: [`fdc04d28e56a10dc5186095ea01c3e5746414349`](https://github.com/NixOS/nixpkgs/commit/fdc04d28e56a10dc5186095ea01c3e5746414349) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fdc04d28e56a10dc5186095ea01c3e5746414349..pull/592214/head))
-Merge: [`ccda1d4f21ac4ae9a469522e563cb3dc485623b2`](https://github.com/NixOS/nixpkgs/commit/ccda1d4f21ac4ae9a469522e563cb3dc485623b2)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45246529984/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.aiosaj
-- python313Packages.aiosaj
-- tests.home-assistant-components.saj
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.aiosaj
-- python313Packages.aiosaj
-- tests.home-assistant-components.saj
+GitHub: https://github.com/NixOS/nixpkgs/pull/592224
+base-commit: 658515812992f5867f211dc132b3ad154d26d5ac
