@@ -1,51 +1,35 @@
 From: "C0D3 M4513R" <28912031+C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitfocus-companion: add alsa-lib to wrapper
-Date: Mon, 23 Nov 2026 00:17:21 +0000
-Message-ID: <591916.patch.7d2e3d18d922@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitfocus-companion: make LD_LIBRARY_PATH additive in wrapper
+Date: Mon, 23 Nov 2026 00:17:22 +0000
+Message-ID: <591916.patch.1bdc08a4406c@nixpkgs.nixlore.dev>
 In-Reply-To: <591916@nixpkgs.nixlore.dev>
 References: <591916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591916/commits/7d2e3d18d922b50599650fd848a8dc261d5e4742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591916/commits/1bdc08a4406c82fdbba97e599dbf5af0f9abbac8
 X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alsa-lib (or more specifically `libasound.so.2`) is needed for some modules to work correctly.
-For example the `MIDI` module at `1.1.1` requires it or otherwise fails without it.
-I have already spoken to the developer and he added some more logging: https://github.com/bitfocus/companion-surface-midi/commit/3403ad9167c3ae62256899195fbc1ad66d4aa1c8
+Use --prefix instead of --set so the existing LD_LIBRARY_PATH is preserved.
+This makes it easier to test bitfocus-companion with more libraries, should another module need another library in the future.
 
 Assisted-by: OpenCode (opencode/beam-free)
 ---
- pkgs/by-name/bi/bitfocus-companion/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/bi/bitfocus-companion/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
-index 09f6c4a2f696..ccb08c95b5e3 100644
+index ccb08c95b5e3..137ee6f83abb 100644
 --- a/pkgs/by-name/bi/bitfocus-companion/package.nix
 +++ b/pkgs/by-name/bi/bitfocus-companion/package.nix
-@@ -9,6 +9,7 @@
-   udev,
-   yarn-berry_4,
-   libusb1,
-+  alsa-lib,
-   electron,
-   makeWrapper,
-   nix-update-script,
-@@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
+@@ -146,7 +146,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [
-     libusb1
-+    alsa-lib
-     nodejs_26
-     electron
-     udev
-@@ -148,6 +150,7 @@ stdenv.mkDerivation rec {
+     makeWrapper ${lib.getExe nodejs_26} $out/bin/bitfocus-companion \
+       --add-flags $out/share/bitfocus-companion/dist/main.js \
+-      --set LD_LIBRARY_PATH "${
++      --prefix LD_LIBRARY_PATH : "${
          lib.makeLibraryPath [
            libusb1
            udev
-+          alsa-lib
-         ]
-       }" \
-       --set NODE_PATH $out/share/bitfocus-companion/node_modules
