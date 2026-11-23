@@ -1,46 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cpp-utilities: add pkgConfigModules/testMetaPkgConfig
-Date: Mon, 23 Nov 2026 18:59:02 +0000
-Message-ID: <592218.patch.bb00bdf7a001@nixpkgs.nixlore.dev>
-In-Reply-To: <592218@nixpkgs.nixlore.dev>
-References: <592218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.botocore: use certifi for the CA bundle
+Date: Mon, 23 Nov 2026 19:03:10 +0000
+Message-ID: <592220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592218/commits/bb00bdf7a00132fac0d846f581b6c2a79a02403f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpp-utilities/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `staging-26.05`, triggered by a label in #576583.
 
-diff --git a/pkgs/by-name/cp/cpp-utilities/package.nix b/pkgs/by-name/cp/cpp-utilities/package.nix
-index 29d9906d9405..a0955c3c2a98 100644
---- a/pkgs/by-name/cp/cpp-utilities/package.nix
-+++ b/pkgs/by-name/cp/cpp-utilities/package.nix
-@@ -5,6 +5,7 @@
-   cmake,
-   cppunit,
-   libiconv,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -38,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # tests fail on Darwin
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -46,5 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ doronbehar ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    pkgConfigModules = [ "c++utilities" ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592220
+base-commit: ef3d1d24617aa62a086c610af0b8ede0e6203043
