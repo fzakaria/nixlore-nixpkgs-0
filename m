@@ -1,17 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdf5: 1.14.6 -> 2.2.0
-Date: Mon, 23 Nov 2026 20:18:17 +0000
-Message-ID: <592191.c7112878953@nixpkgs.nixlore.dev>
-In-Reply-To: <592191@nixpkgs.nixlore.dev>
-References: <592191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.35.0 -> 1.36.1
+Date: Mon, 23 Nov 2026 20:18:26 +0000
+Message-ID: <592131.c7112882349@nixpkgs.nixlore.dev>
+In-Reply-To: <592131@nixpkgs.nixlore.dev>
+References: <592131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592191#issuecomment-7112878953
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592131#issuecomment-7112882349
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Changes LGTM. I trust you that the large diff is basically a file replacement.
+~~Should we backport a fix?~~ Stable is on 1.26, which is affected according to the vulnerability description.
 
-Yes, I just moved the directories with `git mv hdf5 hdf5_1_14; git mv hdf5_2 hdf5`. Github does not recognize it as a move.
+Edit: I see someone already added a backport label.
