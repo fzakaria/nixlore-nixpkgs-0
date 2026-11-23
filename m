@@ -1,99 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 8.35.0 -> 8.36.0
-Date: Mon, 23 Nov 2026 11:08:30 +0000
-Message-ID: <592076.patch.28d847ebdb43@nixpkgs.nixlore.dev>
-In-Reply-To: <592076@nixpkgs.nixlore.dev>
-References: <592076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oelint-adv: 9.11.3 -> 9.14.0, python3Packages.oelint-data: 1.5.29 -> 1.6.1
+Date: Mon, 23 Nov 2026 11:09:20 +0000
+Message-ID: <592077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592076/commits/28d847ebdb43bee89718fe65e7023fd48877312e
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592077
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c5ff6a9fe00f5b8a3e391da15870a7077b96373)
----
- pkgs/by-name/si/signal-desktop/libsignal-node.nix |  8 ++++----
- pkgs/by-name/si/signal-desktop/package.nix        | 10 +++++-----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+- python3Packages.oelint-data: 1.5.29 -> 1.6.1 (https://github.com/priv-kweihmann/oelint-data/releases/tag/1.6.1)
+- oelint-adv: 9.11.3 -> 9.14.0 (https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.14.0)
 
-diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-index cab0e2e6af2d..af9f6fb63dc3 100644
---- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-+++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
-@@ -15,23 +15,23 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libsignal-node";
--  version = "0.106.0";
-+  version = "0.106.2";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RaUquKmEoZMR5ckRKyBThcc64mSz5tGXMN1k6svadBs=";
-+    hash = "sha256-r26OLvxgLqF6v3BZOQqTMCmZUiugPMjooLJZ3x9cNdE=";
-   };
- 
--  cargoHash = "sha256-EBRphqhYtc/KK/kS1enN7xREZqC+Ou5xN2BsY9X7nj4=";
-+  cargoHash = "sha256-h8ltw6YaoRA5LN/s2m3/AD9bYUCQy4Nf8kOpEfGlH+U=";
- 
-   npmRoot = "node";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-npm-deps";
-     inherit (finalAttrs) version src;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
--    hash = "sha256-vCFjkWflQVn70SvXWod4clkl8woYNuHA9ZCJ86TDEtg=";
-+    hash = "sha256-s/N6bPvabtBc8NNKHdK4fzv2bXtBMTXUUISYAjiA0Uk=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index f3cbd16e4605..69b6b4d3991f 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -47,13 +47,13 @@ let
-   webrtc = callPackage ./webrtc.nix { ringrtcSrc = ringrtc.src; };
-   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
- 
--  version = "8.35.0";
-+  version = "8.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-REvgZ3xp/29kokMB/ThR3ZdPjqJfRC8PH7dJ5F+mrPQ=";
-+    hash = "sha256-DH5VuHCSlDfS+tnjx5nWmm6FAttEhli2Yf+ODk+XYTE=";
-     # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
-     # are fetched separately below.
-     postFetch = ''
-@@ -89,7 +89,7 @@ let
-         pnpm config set fetch-timeout 300000
-       '';
-       fetcherVersion = 5;
--      hash = "sha256-QTtGgkRFQMiOs+g/enYq5Kt3sytiUiAHnFy/vibA/qE=";
-+      hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
-     };
- 
-     nativeBuildInputs = [
-@@ -197,7 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pnpm config set fetch-timeout 300000
-     '';
-     fetcherVersion = 5;
--    hash = "sha256-QTtGgkRFQMiOs+g/enYq5Kt3sytiUiAHnFy/vibA/qE=";
-+    hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
-   };
- 
-   env = {
-@@ -205,7 +205,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SIGNAL_ENV = "production";
-     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
-     # We set the source-changed date to match the corresponding upstream release date.
--    SOURCE_DATE_EPOCH = 1794438623;
-+    SOURCE_DATE_EPOCH = 1795099114;
-   }
-   // lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-darwin") {
-     # Test Node's legacy async-context implementation for the Rolldown
+oelint-adv 9.14.0 requires oelint-data >= 1.6.0, so both are bumped together.
+
+Disclosure: the version bumps and build checks were prepared with an LLM-based assistant (Claude Code); I will review before marking this ready.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592077
+base-commit: c107b4c88dc1ab431f02180ba5bd14818bae343e
