@@ -1,27 +1,17 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "Shelton786" <Shelton786@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 18.19841.1
-Date: Mon, 23 Nov 2026 10:49:52 +0000
-Message-ID: <587988.r6020309867@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine-music: init at 1.3.25
+Date: Mon, 23 Nov 2026 12:50:06 +0000
+Message-ID: <587941.c7101692999@nixpkgs.nixlore.dev>
+In-Reply-To: <587941@nixpkgs.nixlore.dev>
+References: <587941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-6020309867
-X-GitHub-Login: FraioVeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587941#issuecomment-7101692999
+X-GitHub-Login: Shelton786
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks for packaging this and welcome to nixpkgs! Left a few suggestions. And please try to write the PR body by yourself.
 
-Re-tested 6.28899.6 with `nixpkgs-review` on x86_64-linux, i3 on X11:
-
-- Builds fine and the app launches
-- Login and chat work
-- Tray icon shows up in i3bar and its context menu works (so `libdbusmenu` does the job without `libayatana-appindicator`)
-
-Also checked the upstream amd64 .deb: `libudev.so.1` is a direct `NEEDED` of the main binary, so dropping `systemd` from `runtimeDependencies` is fine since it stays in `buildInputs`, and the added libraries match the dlopen'd sonames (`libdbusmenu-glib`, `libgssapi_krb5`, `libspeechd`, `libpulse`).
-
-Thanks for addressing the feedback!
-
-Reviewed-by: FraioVeio <FraioVeio@users.noreply.github.com>
+@Moraxyc Thank you for your review and for helping me with my first nixpkgs contribution. I really appreciate it!
