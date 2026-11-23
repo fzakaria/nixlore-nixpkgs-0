@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luvvlyjude" <luvvlyjude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-slugify: 8.0.4 -> 9.1.3
-Date: Sun, 22 Nov 2026 01:11:04 +0000
-Message-ID: <578741.merged.1795309864@nixpkgs.nixlore.dev>
-In-Reply-To: <578741@nixpkgs.nixlore.dev>
-References: <578741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm: fix native-image segfault from patchelf rpath rewrite
+Date: Mon, 23 Nov 2026 09:07:48 +0000
+Message-ID: <578694.c7096253183@nixpkgs.nixlore.dev>
+In-Reply-To: <578694@nixpkgs.nixlore.dev>
+References: <578694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578694#issuecomment-7096253183
+X-GitHub-Login: luvvlyjude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a16fea983091be80fda35f69ff0789b783070aa2.
+@glittershark do u mind giving this a look, it looks pretty simple fix and would be nice to have this merged :3
