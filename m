@@ -1,15 +1,17 @@
-From: "ELHart05" <ELHart05@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncpack: 15.3.3 -> 15.3.4
-Date: Mon, 23 Nov 2026 11:53:01 +0000
-Message-ID: <591920.c7100209653@nixpkgs.nixlore.dev>
-In-Reply-To: <591920@nixpkgs.nixlore.dev>
-References: <591920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/phpfpm: more aggressive hardening
+Date: Mon, 23 Nov 2026 11:54:15 +0000
+Message-ID: <591856.c7100235460@nixpkgs.nixlore.dev>
+In-Reply-To: <591856@nixpkgs.nixlore.dev>
+References: <591856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591920#issuecomment-7100209653
-X-GitHub-Login: ELHart05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591856#issuecomment-7100235460
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+No idea about moodle, the curl call blocks and no error is visible. cc @aanderse
+
+Fixed up the other three modules, which were all abusing extended permissions on the php-fpm unit.
