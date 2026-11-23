@@ -1,19 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: remove verify key for matrix.org
-Date: Sun, 22 Nov 2026 23:55:12 +0000
-Message-ID: <591067.c7087929029@nixpkgs.nixlore.dev>
-In-Reply-To: <591067@nixpkgs.nixlore.dev>
-References: <591067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: move static libraries to the static output
+Date: Mon, 23 Nov 2026 04:23:32 +0000
+Message-ID: <591069.r6016558280@nixpkgs.nixlore.dev>
+In-Reply-To: <591069@nixpkgs.nixlore.dev>
+References: <591069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591067#issuecomment-7087929029
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591069#pullrequestreview-6016558280
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the record:
+Approved.
 
-We had https://github.com/NixOS/nixpkgs/pull/232837 in 2023 and back then we opted to keep the matrix.org keys because upstream's example docker config also did[^1], despite the warning already being in the upstream docs. Great to see this land now!
+I'd like to get another set of eyes on this before merge. Mainly because my sed is lacking. But it works as expected.
 
-[^1]: https://github.com/NixOS/nixpkgs/pull/232837#discussion_r1198976850
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
