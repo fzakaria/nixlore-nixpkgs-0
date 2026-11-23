@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.24.0 -> 2.24.1
-Date: Mon, 23 Nov 2026 07:31:35 +0000
-Message-ID: <591824.r6017878673@nixpkgs.nixlore.dev>
-In-Reply-To: <591824@nixpkgs.nixlore.dev>
-References: <591824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groestlcoin: 29.0 -> 32.1
+Date: Mon, 23 Nov 2026 07:34:33 +0000
+Message-ID: <591834.r6017911676@nixpkgs.nixlore.dev>
+In-Reply-To: <591834@nixpkgs.nixlore.dev>
+References: <591834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591824#pullrequestreview-6017878673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591834#pullrequestreview-6017911676
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
