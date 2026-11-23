@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freescout: 1.8.251 -> 1.8.252
-Date: Mon, 23 Nov 2026 00:06:53 +0000
-Message-ID: <591915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freescout: 1.8.251 -> 1.8.252
+Date: Mon, 23 Nov 2026 00:06:54 +0000
+Message-ID: <591915.patch.cd231df5882f@nixpkgs.nixlore.dev>
+In-Reply-To: <591915@nixpkgs.nixlore.dev>
+References: <591915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591915/commits/cd231df5882f61db26cc77e2664c58b0f1c63d10
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/freescout-help-desk/freescout/releases/tag/1.8.252
 
-Fixes: GHSA-vj9c-fmjf-j8mg, GHSA-qf7m-8wm8-vg65, GHSA-jw5r-h8p3-m2cw, GHSA-r58q-pvpq-f68j
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixes: GHSA-vj9c-fmjf-j8mg, GHSA-qf7m-8wm8-vg65, GHSA-jw5r-h8p3-m2cw,
+GHSA-r58q-pvpq-f68j
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591915
-base-commit: c575a82d918e14b59e4b6e8f52d899545d931bfb
+ pkgs/by-name/fr/freescout/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freescout/package.nix b/pkgs/by-name/fr/freescout/package.nix
+index 9ec084bccdf3..99c45502a047 100644
+--- a/pkgs/by-name/fr/freescout/package.nix
++++ b/pkgs/by-name/fr/freescout/package.nix
+@@ -7,13 +7,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   preferLocalBuild = true;
+   pname = "freescout";
+-  version = "1.8.251";
++  version = "1.8.252";
+ 
+   src = fetchFromGitHub {
+     owner = "freescout-help-desk";
+     repo = "freescout";
+     tag = finalAttrs.version;
+-    hash = "sha256-10cQP5md6VkAD3PPAuANtHicSiz6adWT0juIZYPUS50=";
++    hash = "sha256-S5wGmH5maenkVl5YqTJUTLvluf/1EyQ65ThLZ3aihPA=";
+   };
+ 
+   patches = [
