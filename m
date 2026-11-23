@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] gnutls: 3.8.13 -> 3.8.14
-Date: Mon, 23 Nov 2026 02:45:21 +0000
-Message-ID: <591946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: 3.8.13 -> 3.8.14
+Date: Mon, 23 Nov 2026 02:45:22 +0000
+Message-ID: <591946.patch.446b42f0df89@nixpkgs.nixlore.dev>
+In-Reply-To: <591946@nixpkgs.nixlore.dev>
+References: <591946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591946/commits/446b42f0df897d445e26b6f84a4821244f48981d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #590493.
+changelog: https://github.com/gnutls/gnutls/blob/3.8.14/NEWS
+diff: https://github.com/gnutls/gnutls/compare/3.8.13...3.8.14
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-127039, CVE-2026-127040, CVE-2026-127231
+(cherry picked from commit 1daa6b6db203311f8ae923da8cb7a39884e2035d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591946
-base-commit: 1009af96b860ce634402afa54a6cd27244d6ee4a
+ pkgs/by-name/gn/gnutls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index df21d5943035..826bb4348ffe 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -60,11 +60,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnutls";
+-  version = "3.8.13";
++  version = "3.8.14";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor finalAttrs.version}/gnutls-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/+2Owb8JwkJtTxSq43feR1O1PlN9aF5gTpmosWypyX4=";
++    hash = "sha256-fi0lgHH125Ygqn/zQlkzHQBPe+r6PrGFYM+vYKz78Co=";
+   };
+ 
+   outputs = [
