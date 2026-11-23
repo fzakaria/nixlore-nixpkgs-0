@@ -1,32 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl_4_3: back-apply security patch
-Date: Mon, 23 Nov 2026 16:06:30 +0000
-Message-ID: <592166.c7106617832@nixpkgs.nixlore.dev>
-In-Reply-To: <592166@nixpkgs.nixlore.dev>
-References: <592166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl{,_4_2,_4_3}: back-apply security patch
+Date: Mon, 23 Nov 2026 16:09:14 +0000
+Message-ID: <592173.r6025014938@nixpkgs.nixlore.dev>
+In-Reply-To: <592173@nixpkgs.nixlore.dev>
+References: <592173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592166#issuecomment-7106617832
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592173#pullrequestreview-6025014938
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 893783e5337cebd99e42d02b198a99e98ccc51e9 → e68866eb9268334d94c65008c5873d28fc9da6b0
+The PR's base branch is set to `release-26.05`, but this PR rebuilds all NixOS tests.
 
-Expand this for a reproducible command.
-```sh
-npb --base 893783e5337cebd99e42d02b198a99e98ccc51e9 --head e68866eb9268334d94c65008c5873d28fc9da6b0 -s x86_64-linux
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 1 package
-- `libressl_4_3`
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos-26.05`).
