@@ -1,19 +1,17 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-currentuser: relax setuptools build constraint
-Date: Mon, 23 Nov 2026 14:41:39 +0000
-Message-ID: <591464.r6023597407@nixpkgs.nixlore.dev>
-In-Reply-To: <591464@nixpkgs.nixlore.dev>
-References: <591464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [26.05] gitea: 1.27.3 -> 28.4.0
+Date: Mon, 23 Nov 2026 15:31:23 +0000
+Message-ID: <591472.r6024400914@nixpkgs.nixlore.dev>
+In-Reply-To: <591472@nixpkgs.nixlore.dev>
+References: <591472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591464#pullrequestreview-6023597407
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591472#pullrequestreview-6024400914
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'm ok with this, although it would be nice to upstream it as well
-
-Reviewed-by: augustebaum <augustebaum@users.noreply.github.com>
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
