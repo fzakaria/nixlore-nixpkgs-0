@@ -1,39 +1,322 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] vimPlugins.carderne-pi-nvim: 0.2.6 -> 0.2.7
-Date: Mon, 23 Nov 2026 10:46:25 +0000
-Message-ID: <592074.patch.9b3b919c1d4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] vimPlugins: update on 2026-11-23
+Date: Mon, 23 Nov 2026 10:46:26 +0000
+Message-ID: <592074.c7098459777@nixpkgs.nixlore.dev>
 In-Reply-To: <592074@nixpkgs.nixlore.dev>
 References: <592074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592074/commits/9b3b919c1d4ebfc7d1f6dbbce120982c2d93709e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592074#issuecomment-7098459777
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/carderne/pi-nvim/releases/tag/v0.2.7
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 45df6939eb67..f9efe6d2199a 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2353,12 +2353,12 @@ final: prev: {
- 
-   carderne-pi-nvim = buildVimPlugin {
-     pname = "carderne-pi-nvim";
--    version = "0.2.6";
-+    version = "0.2.7";
-     src = fetchFromGitHub {
-       owner = "carderne";
-       repo = "pi-nvim";
--      tag = "v0.2.6";
--      hash = "sha256-+aToqE10rq8mebxMfkf8r+aIrZpE/rdF4xdWol41lV0=";
-+      tag = "v0.2.7";
-+      hash = "sha256-AQo/g8ZgqDL17+XuNSO1JZpWzxmQMefqFs7sjfWJENo=";
-     };
-     meta.homepage = "https://github.com/carderne/pi-nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `50cd965a2f5420bf5ce2554738cf4e2ebb13ea33`
+
+---
+### `x86_64-linux`
+
+  ✅ 95 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.atlas-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.blink-cmp-copilot
+- vimPlugins.blink-cmp-git
+- vimPlugins.carderne-pi-nvim
+- vimPlugins.chadtree
+- vimPlugins.coc-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-lualine
+- vimPlugins.corePlugins
+- vimPlugins.crates-nvim
+- vimPlugins.cspell-nvim
+- vimPlugins.ddc-ui-pum
+- vimPlugins.demicolon-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.go-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.idris2-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neotest-golang
+- vimPlugins.netrw-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.none-ls-extras-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-core
+- vimPlugins.nvim-java-dap
+- vimPlugins.nvim-java-refactor
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-k8s-crd
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-next
+- vimPlugins.nvim-nu
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.vala
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.deepwhite-nvim
+- vimPlugins.otter-nvim
+- vimPlugins.nvim-vtsls
+- vimPlugins.pum-vim
+- vimPlugins.outline-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.quarto-nvim
+- vimPlugins.tinted-nvim
+- vimPlugins.tinted-vim
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.telescope-git-conflicts-nvim
+- vimPlugins.unison
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.vim-just
+- vimPlugins.vim-spirv
+- vimPlugins.vim-vue-plugin
+- vimPlugins.yaml-companion-nvim
+- vimPlugins.yaml-schema-detect-nvim
+- vimPlugins.yats-vim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 94 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.atlas-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.blink-cmp-copilot
+- vimPlugins.blink-cmp-git
+- vimPlugins.carderne-pi-nvim
+- vimPlugins.chadtree
+- vimPlugins.coc-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-lualine
+- vimPlugins.corePlugins
+- vimPlugins.crates-nvim
+- vimPlugins.cspell-nvim
+- vimPlugins.ddc-ui-pum
+- vimPlugins.deepwhite-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.go-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.idris2-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neotest-golang
+- vimPlugins.netrw-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.none-ls-extras-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-core
+- vimPlugins.nvim-java-dap
+- vimPlugins.nvim-java-refactor
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-k8s-crd
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-next
+- vimPlugins.nvim-nu
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.vala
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-vtsls
+- vimPlugins.otter-nvim
+- vimPlugins.outline-nvim
+- vimPlugins.pum-vim
+- vimPlugins.quarto-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.telescope-git-conflicts-nvim
+- vimPlugins.tinted-nvim
+- vimPlugins.tinted-vim
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vim-just
+- vimPlugins.vim-spirv
+- vimPlugins.vim-vue-plugin
+- vimPlugins.yaml-companion-nvim
+- vimPlugins.yaml-schema-detect-nvim
+- vimPlugins.yats-vim
+
+---
+### `aarch64-darwin`
+
+  ✅ 95 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.atlas-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.blink-cmp-copilot
+- vimPlugins.blink-cmp-git
+- vimPlugins.carderne-pi-nvim
+- vimPlugins.chadtree
+- vimPlugins.coc-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-lualine
+- vimPlugins.corePlugins
+- vimPlugins.crates-nvim
+- vimPlugins.cspell-nvim
+- vimPlugins.ddc-ui-pum
+- vimPlugins.deepwhite-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.go-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.idris2-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neotest-golang
+- vimPlugins.netrw-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.none-ls-extras-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-core
+- vimPlugins.nvim-java-dap
+- vimPlugins.nvim-java-refactor
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-k8s-crd
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-next
+- vimPlugins.nvim-nu
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-treesitter-parsers.vala
+- vimPlugins.otter-nvim
+- vimPlugins.outline-nvim
+- vimPlugins.pum-vim
+- vimPlugins.quarto-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.telescope-git-conflicts-nvim
+- vimPlugins.tinted-nvim
+- vimPlugins.tinted-vim
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.nvim-vtsls
+- vimPlugins.unison
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.vim-just
+- vimPlugins.vim-spirv
+- vimPlugins.vim-vue-plugin
+- vimPlugins.yaml-companion-nvim
+- vimPlugins.yaml-schema-detect-nvim
+- vimPlugins.yats-vim
+- vimPlugins.vectorcode-nvim
