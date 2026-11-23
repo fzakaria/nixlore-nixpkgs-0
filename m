@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] darcs: allow zip-archive >= 0.5
-Date: Mon, 23 Nov 2026 20:24:53 +0000
-Message-ID: <592127.merged.1795465493@nixpkgs.nixlore.dev>
-In-Reply-To: <592127@nixpkgs.nixlore.dev>
-References: <592127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxStable: 1.30.7 -> 1.30.8, nginxMainline: 1.31.9 -> 1.31.10
+Date: Mon, 23 Nov 2026 20:27:17 +0000
+Message-ID: <592164.r6028952154@nixpkgs.nixlore.dev>
+In-Reply-To: <592164@nixpkgs.nixlore.dev>
+References: <592164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592127
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592164#pullrequestreview-6028952154
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as eef623c765c40f61294a8e386659001fd57928b2.
+Approved.
+
+Diff looks rather small, builds and tests are running.
+
+The two python package build failures are no few failure.
+
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.devpi-web.x86_64-linux
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
