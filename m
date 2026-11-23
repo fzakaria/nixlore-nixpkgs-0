@@ -1,45 +1,45 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matterjs-server: 1.5.5 -> 1.6.1
-Date: Mon, 23 Nov 2026 18:58:26 +0000
-Message-ID: <592217.patch.9860180924f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/matterjs-server: inherit maintainers, switch to systemd-nspawn container
+Date: Mon, 23 Nov 2026 18:58:27 +0000
+Message-ID: <592217.patch.51e2a4acd2a0@nixpkgs.nixlore.dev>
 In-Reply-To: <592217@nixpkgs.nixlore.dev>
 References: <592217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592217/commits/9860180924f3cdb463aa19d06cb92c171749f64b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592217/commits/51e2a4acd2a093b7b8c6150e1d1cf3d67bd0303e
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matter-js/matterjs-server/blob/refs/tags/v1.6.1/CHANGELOG.md
 ---
- pkgs/by-name/ma/matterjs-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/matterjs-server.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matterjs-server/package.nix b/pkgs/by-name/ma/matterjs-server/package.nix
-index 427806a21ced..62c37e1f1c8a 100644
---- a/pkgs/by-name/ma/matterjs-server/package.nix
-+++ b/pkgs/by-name/ma/matterjs-server/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/nixos/tests/matterjs-server.nix b/nixos/tests/matterjs-server.nix
+index 229dd5edbd11..2937a65a26bd 100644
+--- a/nixos/tests/matterjs-server.nix
++++ b/nixos/tests/matterjs-server.nix
+@@ -1,15 +1,17 @@
+-{ lib, ... }:
++{ pkgs, ... }:
  
- buildNpmPackage (finalAttrs: {
-   pname = "matterjs-server";
--  version = "1.5.5";
-+  version = "1.6.1";
-   __structuredAttrs = true;
-   strictDeps = true;
+ {
+   name = "matterjs-server";
+-  meta.maintainers = with lib.maintainers; [ kranzes ];
++  meta = {
++    inherit (pkgs.matterjs-server.meta) maintainers;
++  };
  
-@@ -20,10 +20,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "matter-js";
-     repo = "matterjs-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A5TjsRVtIXzaFOYzy1kR0Rbdh41HqXmayM17Dg1c8eA=";
-+    hash = "sha256-PUXWxsPzHoJryixXTUIHvKLjqZGc4lvRGyZl8c/TT5I=";
-   };
+-  nodes.machine.services.matterjs-server.enable = true;
++  containers.machine.services.matterjs-server.enable = true;
  
--  npmDepsHash = "sha256-zlVdqIiz0uo+n0iIBsH82nrRmH9nd51fwwUp5vn9bDA=";
-+  npmDepsHash = "sha256-6y1aus/TvaRovuvRgJVBRDhvfwdWaPrBttp5TYT3joI=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+   testScript =
+-    { nodes, ... }:
++    { containers, ... }:
+     let
+-      inherit (nodes.machine.services.matterjs-server) listenAddress port package;
++      inherit (containers.machine.services.matterjs-server) listenAddress port package;
+     in
+     ''
+       import json
