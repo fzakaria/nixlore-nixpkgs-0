@@ -1,94 +1,112 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymupdf: fix build for swig 4.5
-Date: Mon, 23 Nov 2026 20:40:59 +0000
-Message-ID: <592243.c7113408923@nixpkgs.nixlore.dev>
-In-Reply-To: <592243@nixpkgs.nixlore.dev>
-References: <592243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/system76-scheduler: sandbox the daemon
+Date: Mon, 23 Nov 2026 20:43:19 +0000
+Message-ID: <592250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#issuecomment-7113408923
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592250
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`system76-scheduler.service` had no sandbox and scored 9.6 UNSAFE in `systemd-analyze security`. COSMIC enables it by default.
+
+Add only the options that keep priority changes, the PipeWire watcher and bcc's execsnoop working. The score drops to 5.2 MEDIUM.
+
+Part of #377827
+
+Assisted-By: Claude Opus 5.5
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+```bash
+$  systemd-analyze security --offline=true $(nix-build system76-scheduler-sandbox.nix -A unit --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"' --no-out-link)/system76-scheduler.service | tail -1
+→ Overall exposure level for system76-scheduler.service: 9.4 UNSAFE 😨
+
+$ systemd-analyze security --offline=true $(nix-build system76-scheduler-sandbox.nix -A unit --no-out-link)/system76-scheduler.service | tail -1
+→ Overall exposure level for system76-scheduler.service: 5.2 MEDIUM 😐
+```
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+```bash
+$ nix-build system76-scheduler-sandbox.nix -A test --no-out-link
+/nix/store/nk43zbk9gpd055lbhp5fbfa23wwqa9v6-vm-test-run-system76-scheduler-sandbox
+```
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+```bash
+$ nix run nixpkgs#nixpkgs-review -- pr 592250 --no-shell --print-result -p system76-scheduler
+
+================================================================================
+PR #592250: nixos/system76-scheduler: sandbox the daemon
+================================================================================
+Author: 81reap
+Branch: 81reap:system76-scheduler-sandbox -> NixOS:master
+State: open
+
+[...]
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/592250
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+system76-scheduler
+
+Logs can be found under:
+/home/reap/.cache/nixpkgs-review/pr-592250-2/logs
+
+error: build log of '/nix/store/cl8b1976d9l2m3n0h8d1fz4q0znqss4n-system76-scheduler-2.0.2-unstable-2026-07-22.drv^*' is not available
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Command: `nixpkgs-review pr 592250 --package system76-scheduler`
+Commit: `1c11911a7db602c7e1272b377245bfa2a0ccab31`
 
-Command: `nixpkgs-review pr 592243`
-Commit: `11e85aea3aef6179a82941c5a2e147951e51b14a`
-
----
+--
 ### `x86_64-linux`
+<details>
+  <summary>✅ 1 package built:</summary>
+  <ul>
+    <li>system76-scheduler</li>
+  </ul>
+</details>
 
-  ⏩ 1 package marked as broken and skipped:
 
-- python313Packages.paddleocr
+$ git worktree remove -f /home/reap/.cache/nixpkgs-review/pr-592250-2/nixpkgs
+```
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+```bash
+$ nix-build -A nixosTests.cosmic --no-out-link
+/nix/store/vg9bi224yqxb4hxhamkdhrsxy0pi3c9v-vm-test-run-cosmic
+```
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  ❌ 1 package failed to build:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- rayforge
-
-  ✅ 36 packages built:
-
-- cardimpose
-- python313Packages.cardimpose
-- mcomix
-- browsr
-- plakativ
-- censor
-- python313Packages.pdf2docx
-- python313Packages.pymupdf
-- python313Packages.llama-index-readers-file
-- python313Packages.pymupdf4llm
-- python313Packages.llm-fragments-pdf
-- python313Packages.llm-pdf-to-images
-- python314Packages.cardimpose
-- pdf-mcp
-- python313Packages.svgdigitizer
-- kcc
-- python313Packages.argos-translate-files
-- python314Packages.pymupdf
-- python313Packages.libretranslate
-- python314Packages.argos-translate-files
-- python314Packages.libretranslate
-- python314Packages.pdf2docx
-- libretranslate
-- python314Packages.svgdigitizer
-- python314Packages.llama-index-readers-file
-- lue
-- python314Packages.llama-index-readers-s3
-- python313Packages.pytikz-allefeld
-- python314Packages.llm-pdf-to-images
-- python314Packages.pymupdf4llm
-- python314Packages.llm-fragments-pdf
-- newelle
-- python313Packages.llama-index-readers-s3
-- python314Packages.pytikz-allefeld
-- typ2docx
-- termpdfpy
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-rayforge
-<pre>        scan_state = ops.state(flipped_scan_idx)
-        assert scan_state is not None
-        assert scan_state.power == pytest.approx(0.66)
-        assert scan_state.feed_rate == pytest.approx(2000)
-
-        # Verify the geometry and power values were flipped correctly
-&gt;       assert ops.endpoint(move_idx) == pytest.approx(end_pt_overscan)
-E       assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
-E
-E         comparison failed. Mismatched elements: 1 / 3:
-E         Max absolute difference: 20.0
-E         Max relative difference: 0.5714285714285714
-E         Index | Obtained | Expected
-E         0     | 35.0     | 15.0 ± 1.5e-05
-
-rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py:750: AssertionError
-=========================== short test summary info ============================
-FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_unsplit_scanline - assert 10.0 == 0.0 ± 1.0e-12
-FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_overscan_and_flip_preserves_state - assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
-========== 2 failed, 6699 passed, 877 deselected in 142.36s (0:02:22) ==========</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/592250
+base-commit: d3342c56d3a959bab63e21778d08d05b3ab7b88b
