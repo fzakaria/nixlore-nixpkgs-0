@@ -1,13 +1,13 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.macaulay2: fix homepage
-Date: Mon, 23 Nov 2026 12:39:09 +0000
-Message-ID: <590966.rc4665924892@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 13:17:12 +0000
+Message-ID: <590966.rc4666330218@nixpkgs.nixlore.dev>
 In-Reply-To: <590966.rc4651832391@nixpkgs.nixlore.dev>
 References: <590966@nixpkgs.nixlore.dev> <590966.rc4651832391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590966#discussion_r4665924892
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590966#discussion_r4666330218
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    homepage = "https://github.com/Macaulay2/M2/tree/stable/M2/Macaulay2/editors/vim";
 > +    homepage = "https://github.com/Macaulay2/M2/tree/${src.rev}/M2/Macaulay2/editors/vim";
 
-Isn't `rev` a little more portable?  As in, `rev` works if `tag` is provided, but `tag` doesn't work if only a `rev` is provided (if an unstable version ever has to be pinned).
+Yes, you're right @coolcuber
