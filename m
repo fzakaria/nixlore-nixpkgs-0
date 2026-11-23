@@ -1,49 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [haskell-updates] haskellPackages.network: skip flaky ResourceVanished test
-Date: Mon, 23 Nov 2026 12:14:59 +0000
-Message-ID: <592097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.network: skip flaky ResourceVanished test
+Date: Mon, 23 Nov 2026 12:15:00 +0000
+Message-ID: <592097.patch.5b6a47ee49f7@nixpkgs.nixlore.dev>
+In-Reply-To: <592097@nixpkgs.nixlore.dev>
+References: <592097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592097/commits/5b6a47ee49f7cf1082c45033a2d33055bfd50437
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592097
-base-commit: f573ccdd8b9138ae998fcc1bad6a8cbd9b8c7e9f
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 56b0cb8014bb..b9e0aa671f65 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -646,6 +646,15 @@ with haskellLib;
+   # Fixed upstream, but unreleased: https://github.com/fumieval/mason/pull/14
+   mason = (warnAfterVersion "0.2.6") (doJailbreak super.mason);
+ 
++  network = overrideCabal (drv: {
++    # Presumably flaky test added in 3.2.13.0 already fails in connect, reliably on busy machines
++    # https://github.com/haskell/network/issues/666
++    testFlags = drv.testFlags or [ ] ++ [
++      "--skip"
++      "/Network.Socket/a connection the peer resets/is reported as ResourceVanished/"
++    ];
++  }) super.network;
++
+   # Missing test file https://gitlab.com/dpwiz/hs-jpeg-turbo/-/issues/1
+   jpeg-turbo = dontCheck super.jpeg-turbo;
+   JuicyPixels-jpeg-turbo = dontCheck super.JuicyPixels-jpeg-turbo;
