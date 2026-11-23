@@ -1,30 +1,39 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] or-tools, openroad: fix build with swig 4.5
-Date: Mon, 23 Nov 2026 16:45:53 +0000
-Message-ID: <592185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] or-tools: fix build with swig 4.5
+Date: Mon, 23 Nov 2026 16:45:54 +0000
+Message-ID: <592185.patch.0a4bbaf5d048@nixpkgs.nixlore.dev>
+In-Reply-To: <592185@nixpkgs.nixlore.dev>
+References: <592185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592185/commits/0a4bbaf5d048f58b63bf0ac4b3c36e5ea06d7a21
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swig 4.5.1 (from the staging-next merge #588926) dropped the Python 2 compatibility aliases (`PyInt_Check`, `PyInt_AsLong`, `PyInt_FromLong`, `PyString_AsString`, `PyString_FromString`, ...). `or-tools` and `openroad` still use them in their SWIG interface files, so both fail to build on master, and with them `librelane`.
+swig 4.5 dropped the Python 2 PyInt_* aliases.
 
-- `or-tools: fix build with swig 4.5`: replaces the `PyInt_*` aliases with `PyLong_*`. Upstream fixed this after 9.15 (google/or-tools@2f1cad6ba4), but on a reorganized tree that doesn't apply to 9.15.
-- `openroad: fix build with swig 4.5`: maps the aliases used by the odb Python bindings exactly as swig 4.4's `pyhead.swg` defined them (`PyString_AsString` -> `PyBytes_AsString`, `PyString_FromString` -> `PyUnicode_FromString`, `PyInt_*` -> `PyLong_*`). Upstream OpenROAD still uses the old names.
-
-Tested on x86_64-linux:
-- `or-tools`: builds, 611/611 tests pass; the Python routing and linear solver wrappers solve small problems correctly.
-- `openroad`: builds, 8101/8101 tests pass; the odb Python API with enum typemaps (`setOrient("MX")`, `getType()`, `getSigType()`) works.
-
-`librelane` additionally needs #592082 (`pdk-ciel` vs. click 8.5).
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592185
-base-commit: cbdd05d178352f9e2635a49595b39bd5f2539a36
+ pkgs/by-name/or/or-tools/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
+index d6be87748ada..c47f546c55eb 100644
+--- a/pkgs/by-name/or/or-tools/package.nix
++++ b/pkgs/by-name/or/or-tools/package.nix
+@@ -121,6 +121,11 @@ stdenv.mkDerivation (finalAttrs: {
+     find . -iname \*CMakeLists.txt -exec sed -i -e 's/pybind11_native_proto_caster/pybind11_protobuf::pybind11_native_proto_caster/' '{}' \;
+     sed -i -e 's/TARGET pybind11_native_proto_caster/TARGET pybind11_protobuf::pybind11_native_proto_caster/' cmake/check_deps.cmake
+     sed -i -e "/protobuf/ { s/.*,/'protobuf >= 5.26',/ }" ortools/python/setup.py.in
++  ''
++  # swig 4.5 dropped the Python 2 PyInt_* aliases
++  + ''
++    grep -rlE 'PyInt_(Check|AsLong|FromLong)\b' ortools \
++      | xargs sed -i -E 's/\bPyInt_(Check|AsLong|FromLong)\b/PyLong_\1/g'
+   '';
+ 
+   cmakeFlags = [
