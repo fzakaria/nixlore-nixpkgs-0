@@ -1,27 +1,49 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apify-cli: 1.12.0 -> 1.14.0
-Date: Mon, 23 Nov 2026 09:07:33 +0000
-Message-ID: <592031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apify-cli: 1.12.0 -> 1.14.0
+Date: Mon, 23 Nov 2026 09:07:34 +0000
+Message-ID: <592031.patch.c305bef713eb@nixpkgs.nixlore.dev>
+In-Reply-To: <592031@nixpkgs.nixlore.dev>
+References: <592031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592031/commits/c305bef713eb8a56c16f24f312c5b6ed84d194da
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __apify-cli__ from 1.12.0 to 1.14.0.
-
-### Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested:
-  - [x] Built locally with `nix-build -A apify-cli`.
-  - [x] Verified binary with `./result/bin/apify --version`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592031
-base-commit: 99b8bd3ff7b9bc8da79a5ca7a82fea7926b6a453
+ pkgs/by-name/ap/apify-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apify-cli/package.nix b/pkgs/by-name/ap/apify-cli/package.nix
+index b42cefc32d13..9b992b5c65ee 100644
+--- a/pkgs/by-name/ap/apify-cli/package.nix
++++ b/pkgs/by-name/ap/apify-cli/package.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "apify-cli";
+-  version = "1.12.0";
++  version = "1.14.0";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "apify";
+     repo = "apify-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-T58AfsEd+YnWUpTeKMaFTRgGmQ72uI/hyyfjDZadgZM=";
++    hash = "sha256-XnOIcfN/vytf8i2m+OkbrIbqauC7gGpsRxEZk6F5Bn0=";
+   };
+ 
+   # The workspace also has the docs website, which the CLI does not need.
+@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_12;
+     fetcherVersion = 5;
+-    hash = "sha256-VhmLbNrtkdiCZev/TWFTG21s0jxIMkW12YGmgVrPE2k=";
++    hash = "sha256-w/yRCeRdqkNkmGAEe8O8naNCq95oSgJWtkceKZ8bHzU=";
+   };
+ 
+   nativeBuildInputs = [
