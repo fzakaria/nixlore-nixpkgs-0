@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fceumm: 0-unstable-2026-11-02 -> 0-unstable-2026-11-22
-Date: Mon, 23 Nov 2026 20:50:13 +0000
-Message-ID: <592255.patch.e83130e873ec@nixpkgs.nixlore.dev>
-In-Reply-To: <592255@nixpkgs.nixlore.dev>
-References: <592255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-vm-tools-headless: migrate override wrapper to by-name to reduce merge conflicts
+Date: Mon, 23 Nov 2026 20:54:19 +0000
+Message-ID: <592256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592255/commits/e83130e873ec0c8965b3ed3f7c9fdbe4d00348a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592256
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fceumm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+migrate override wrapper to by-name
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fceumm.nix b/pkgs/by-name/li/libretroPackages/cores/fceumm.nix
-index 5e9824d15b54..78110b5974f6 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fceumm.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fceumm.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fceumm";
--  version = "0-unstable-2026-11-02";
-+  version = "0-unstable-2026-11-22";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-fceumm";
--    rev = "e0f3086a8104f8fbbe49a2615b10401504a9533f";
--    hash = "sha256-38vHpaJj/C6lMo7nplN3vKJCL0tVLsOIM2rNnH+wrK4=";
-+    rev = "fb919fb6fa881aaa6279b765d480220579e5c606";
-+    hash = "sha256-bK1f76/J0zdwTFlKc2Hs0bETDhT/SZf4E7WfYM6C1cM=";
-   };
- 
-   meta = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592256
+base-commit: fee9bc8e5a953f63417a6e467c3ab08871d18168
