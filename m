@@ -1,23 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsniff: mark as vulnerable
-Date: Mon, 23 Nov 2026 21:21:11 +0000
-Message-ID: <592247.rc4672187640@nixpkgs.nixlore.dev>
-In-Reply-To: <592247.patch.be477794d91b@nixpkgs.nixlore.dev>
-References: <592247@nixpkgs.nixlore.dev> <592247.patch.be477794d91b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snouty: 0.10.0 -> 0.11.0
+Date: Mon, 23 Nov 2026 21:22:51 +0000
+Message-ID: <592232.merged.1795468971@nixpkgs.nixlore.dev>
+In-Reply-To: <592232@nixpkgs.nixlore.dev>
+References: <592232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592247#discussion_r4672187640
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592232
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ds/dsniff/package.nix b/pkgs/by-name/ds/dsniff/package.nix
-> @@ -140,5 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
->      maintainers = [ lib.maintainers.symphorien ];
->      # bsd and solaris should work as well
->      platforms = lib.platforms.linux;
-> +
-> +    knownVulnerabilities = [ "CVE-2026-134753: Out of bound write" ];
-
-minor nitpick, I believe it's `Out-of-bounds` (with hyphens, plural form) (see https://cwe.mitre.org/data/definitions/787.html)
+Merged into master as f01c7bc6b3a021e224ae2751831b8446c6919835.
