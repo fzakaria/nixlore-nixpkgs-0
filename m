@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: skip libc-ldflags-before if it doesn't exist
-Date: Tue, 17 Nov 2026 21:15:04 +0000
-Message-ID: <568104.c6961214146@nixpkgs.nixlore.dev>
-In-Reply-To: <568104@nixpkgs.nixlore.dev>
-References: <568104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwts: 26.07.00 -> 26.09.00
+Date: Mon, 23 Nov 2026 11:45:22 +0000
+Message-ID: <568342.c7100045835@nixpkgs.nixlore.dev>
+In-Reply-To: <568342@nixpkgs.nixlore.dev>
+References: <568342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568104#issuecomment-6961214146
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568342#issuecomment-7100045835
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. This is a pretty trivial change that I'm confident in, but I really don't want to self-merge without _any_ reviews even though reverts are easy and this is staging.
+Superseeded by #592046, this PR has a merge conflict, because the package was moved to `pkgs/by-name`
