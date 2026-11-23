@@ -1,37 +1,52 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtorrent-rasterbar-2_0_x: limit update script to 2.0.x
-Date: Mon, 23 Nov 2026 17:04:37 +0000
-Message-ID: <592194.patch.7c7924bc8f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <592194@nixpkgs.nixlore.dev>
-References: <592194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rspamd: 4.3.0 -> 4.3.1
+Date: Mon, 23 Nov 2026 17:07:47 +0000
+Message-ID: <592195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592194/commits/7c7924bc8f8a4182e8f56fe8f74d0c0155040ab1
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592195
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Changelog: https://github.com/rspamd/rspamd/releases/tag/4.3.1
 
-diff --git a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-index 5ea5add7d90a..1adeeb470608 100644
---- a/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-+++ b/pkgs/by-name/li/libtorrent-rasterbar-2_0_x/package.nix
-@@ -87,7 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "python-bindings" true)
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^v(2\\.0\\.[0-9]+)$"
-+    ];
-+  };
- 
-   meta = {
-     homepage = "https://libtorrent.org/";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/tree/main/tests
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592195
+base-commit: 859d1361b45c9f088d491b565665c23be92607a4
