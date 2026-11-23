@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/27] home-assistant-custom-components.bodymiscale: 2026.11.1 -> 2026.11.2
-Date: Mon, 23 Nov 2026 23:07:42 +0000
-Message-ID: <592317.patch.639a03d48933@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/27] home-assistant-custom-components.entity-notes: 3.5.0 -> 3.6.0
+Date: Mon, 23 Nov 2026 23:07:43 +0000
+Message-ID: <592317.patch.8a9a685b3b70@nixpkgs.nixlore.dev>
 In-Reply-To: <592317@nixpkgs.nixlore.dev>
 References: <592317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317/commits/639a03d4893361385f2b9e98c5b662cdcd6509f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317/commits/8a9a685b3b70d69a51b347fa43c1bcfc92ea5436
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dckiller51/bodymiscale/compare/2026.11.1...2026.11.2
+Diff: https://github.com/martindell/ha-entity-notes/compare/v3.5.0...v3.6.0
+
+Changelog: https://github.com/martindell/ha-entity-notes/releases/tag/v3.6.0
 ---
- .../home-assistant/custom-components/bodymiscale/package.nix  | 4 ++--
+ .../home-assistant/custom-components/entity-notes/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-index 16c5b6e6dec2..2ef551b18c9e 100644
---- a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix b/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix
+index d4de2102e4f2..0b4796750b95 100644
+--- a/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix
+@@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "dckiller51";
-   domain = "bodymiscale";
--  version = "2026.11.1";
-+  version = "2026.11.2";
+   owner = "martindell";
+   domain = "entity_notes";
+-  version = "3.5.0";
++  version = "3.6.0";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = domain;
-     rev = version;
--    hash = "sha256-vHt2+TPjGuW6RMNcHTABCTeyjsQQd9jM9oynACY9SiU=";
-+    hash = "sha256-rELOMOt0G1SCwIsP6RPYoPUjL+rMHH+D87emOpx39L0=";
+     repo = "ha-entity-notes";
+     tag = "v${version}";
+-    hash = "sha256-I2qQq31OhK4lBLx+TO0BRWOvjtwsLWE/kJXwsCgUrYE=";
++    hash = "sha256-HF75VN2yer+YUyTLSrlxPGTsvV9ty50eDMwJjNihLk0=";
    };
  
    dependencies = [
