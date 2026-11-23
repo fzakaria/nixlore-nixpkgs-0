@@ -1,52 +1,49 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: 202608 -> 202611
-Date: Mon, 23 Nov 2026 02:16:45 +0000
-Message-ID: <591940.patch.041e348120ba@nixpkgs.nixlore.dev>
-In-Reply-To: <591940@nixpkgs.nixlore.dev>
-References: <591940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libhx: 5.5 -> 5.6; pam_mount: 2.22 -> 2.23
+Date: Mon, 23 Nov 2026 02:19:40 +0000
+Message-ID: <591941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591940/commits/041e348120bae65458ff11afa7c569245b9a78f7
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591941
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tianocore/edk2/releases/tag/edk2-stable202611
----
- pkgs/by-name/ed/edk2/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index cbfe3428390e..698bcce5870e 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -38,14 +38,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edk2";
--  version = "202608";
-+  version = "202611";
- 
-   srcWithVendoring = fetchFromGitHub {
-     owner = "tianocore";
-     repo = "edk2";
-     tag = "edk2-stable${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-LRq5SGAcqMl9PlSaV/Q2qE1HLMXHghozwgZP4A3FCts=";
-+    hash = "sha256-hPjDKOz02DYNYTAxA4qkTVQDK1wztn67e0fkj0tjE+g=";
-   };
- 
-   src = applyPatches {
-@@ -54,11 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     patches = [
-       ./fix-cross-compilation-antlr-dlg.patch
--      (fetchpatch {
--        url = "https://github.com/tianocore/edk2/pull/13302.patch";
--        name = "GHSA-99cj-7hg9-mp4m_CVE-2026-97631.patch";
--        hash = "sha256-Hec2ei9mFOYXuleeoOYahv7ibbaTOD5LdW2V53lacQc=";
--      })
-     ];
- 
-     postPatch = ''
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591941
+base-commit: f14bd7b8092407ad8edfb52bf7fe84eeb640eaac
