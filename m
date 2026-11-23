@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] squirrel-sql: migrate to by-name, use finalAttrs and hash
-Date: Mon, 23 Nov 2026 20:20:48 +0000
-Message-ID: <591370.merged.1795465248@nixpkgs.nixlore.dev>
-In-Reply-To: <591370@nixpkgs.nixlore.dev>
-References: <591370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] python3Packages.dnspython: 2.9.1 -> 2.9.2
+Date: Mon, 23 Nov 2026 21:45:27 +0000
+Message-ID: <591359.r6030021816@nixpkgs.nixlore.dev>
+In-Reply-To: <591359@nixpkgs.nixlore.dev>
+References: <591359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591370
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591359#pullrequestreview-6030021816
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fc41cf62182fcbaf6ec2c0d4186dfb62d548635.
+Approved.
+
+diff looks fine and suitable for backport. at this point, staging-26.11 is very similar to staging a few days ago/previous staging-next, so i think this is fine.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
