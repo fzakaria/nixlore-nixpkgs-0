@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiofarmad: init at 0.6.7
-Date: Mon, 23 Nov 2026 08:27:34 +0000
-Message-ID: <591973.r6018507248@nixpkgs.nixlore.dev>
-In-Reply-To: <591973@nixpkgs.nixlore.dev>
-References: <591973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bttf: 0.1.4 -> 0.2.0
+Date: Mon, 23 Nov 2026 08:28:41 +0000
+Message-ID: <591922.merged.1795422521@nixpkgs.nixlore.dev>
+In-Reply-To: <591922@nixpkgs.nixlore.dev>
+References: <591922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591973#pullrequestreview-6018507248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as f9049db6bf22140acbba6eb6cff398f8c4a941b0.
