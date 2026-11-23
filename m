@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt: 3.3.7 -> 3.3.8
-Date: Mon, 23 Nov 2026 20:05:19 +0000
-Message-ID: <592240.patch.250fc22c66b3@nixpkgs.nixlore.dev>
-In-Reply-To: <592240@nixpkgs.nixlore.dev>
-References: <592240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mistral-vibe: 3.1.0 -> 3.1.4
+Date: Mon, 23 Nov 2026 20:07:02 +0000
+Message-ID: <592241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592240/commits/250fc22c66b39dda274e92ee7b2ce11f788d1261
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592241
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
-index 9904ee448ba4..455908be0c5f 100644
---- a/pkgs/by-name/ap/apt/package.nix
-+++ b/pkgs/by-name/ap/apt/package.nix
-@@ -32,14 +32,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "apt";
--  version = "3.3.7";
-+  version = "3.3.8";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "apt-team";
-     repo = "apt";
-     rev = finalAttrs.version;
--    hash = "sha256-F6XXAhbNZGjwLDPdpK1bLQPu6+giCarCJv0FkxXf28o=";
-+    hash = "sha256-VgoL87Tfb7klJOqOpmk2maXhHQDZb37wkFKI9W65tck=";
-   };
- 
-   # cycle detection; lib can't be split
+Diff: https://github.com/mistralai/mistral-vibe/compare/v3.1.0...v3.1.4
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v3.1.4/CHANGELOG.md
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592241
+base-commit: c3af60ad59cf89954cc99f7d61826b2a0350997c
