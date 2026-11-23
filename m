@@ -1,8 +1,8 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libadlmidi: init at 1.6.2.1
-Date: Mon, 23 Nov 2026 21:18:14 +0000
-Message-ID: <592238.closed.1795468694@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 21:18:22 +0000
+Message-ID: <592238.reopened.1795468702@nixpkgs.nixlore.dev>
 In-Reply-To: <592238@nixpkgs.nixlore.dev>
 References: <592238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
