@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/thermald: follow upstream as much as possible
-Date: Sun, 22 Nov 2026 19:44:29 +0000
-Message-ID: <587565.rc4659683335@nixpkgs.nixlore.dev>
-In-Reply-To: <587565.patch.8fb42fbc74ff@nixpkgs.nixlore.dev>
-References: <587565@nixpkgs.nixlore.dev> <587565.patch.8fb42fbc74ff@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 00:43:49 +0000
+Message-ID: <587565.rc4660844881@nixpkgs.nixlore.dev>
+In-Reply-To: <587565.rc4659683335@nixpkgs.nixlore.dev>
+References: <587565@nixpkgs.nixlore.dev> <587565.rc4659683335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587565#discussion_r4659683335
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587565#discussion_r4660844881
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStart = [
 > +          ""
 
-Why this empty string?
+As exec start is already set, emptying it.
