@@ -1,10 +1,12 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium,chromedriver: 158.0.8127.36 -> 158.0.8127.88
-Date: Mon, 23 Nov 2026 22:13:25 +0000
-Message-ID: <592300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium,chromedriver: 158.0.8127.36 -> 158.0.8127.88
+Date: Mon, 23 Nov 2026 22:13:26 +0000
+Message-ID: <592300.patch.d793cbbd4579@nixpkgs.nixlore.dev>
+In-Reply-To: <592300@nixpkgs.nixlore.dev>
+References: <592300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592300/commits/d793cbbd45790f2ecd0aa844b78c868d2e676fda
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,43 +18,37 @@ This update includes 1 security fixes.
 
 CVEs:
 CVE-2026-134401
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-	  - [x] chromium
-	  - [x] chromedriver
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592300
-base-commit: b25594d191fbfc0c42b2f128817a07c9ad9d1347
+ .../networking/browsers/chromium/info.json           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index a04fce176600..3513675371a0 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -1,10 +1,10 @@
+ {
+   "chromium": {
+-    "version": "158.0.8127.36",
++    "version": "158.0.8127.88",
+     "chromedriver": {
+-      "version": "158.0.8127.37",
+-      "hash_darwin": "sha256-LjPhWtPiTpgC0IuPmSN1a5/WHK3uq6LYEWbGPMwd7o8=",
+-      "hash_darwin_aarch64": "sha256-14640NEdB2Sngs5e9/fyap8WH+z+O2EFfMeuFpU9bhs="
++      "version": "158.0.8127.89",
++      "hash_darwin": "sha256-4PrhSAVialrFd8+hPlipATxqoi9oMYKLrnP0MFfK5S8=",
++      "hash_darwin_aarch64": "sha256-ijZFvat94HuHiMydacBtB6kXPBbFusV3oAgRs+dF6s4="
+     },
+     "deps": {
+       "depot_tools": {
+@@ -21,8 +21,8 @@
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "14d6f648e8cd7ad750a4044200ce94d3321be260",
+-        "hash": "sha256-b9NAaYO2KCx0OLOYsDEW2v83+axrq+mco5Bg/k5/ROg=",
++        "rev": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
++        "hash": "sha256-5dnehm5RhW5A8GNDdK6cuLmdsKnyNHHOjtfOhh+3QPU=",
+         "postFetch": "find $out/third_party/blink/{manual_tests,perf_tests,tools,web_tests} $out/{chrome,chrome/updater,media,components,content}/test/data $out/third_party/sqlite/fuzz $out/tools/perf/testdata -type f ! -regex '.*\\.\\(gn\\|gni\\|grd\\|grdp\\|pydeps\\)$' -delete"
+       },
+       "src/third_party/clang-format/script": {
