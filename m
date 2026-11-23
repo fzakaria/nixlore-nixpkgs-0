@@ -1,54 +1,32 @@
-From: "kdeldycke" <kdeldycke@users.noreply.github.com>
+From: "Kevin Deldycke" <kevin@deldycke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.cloup: 3.1.0 -> 4.0.0
-Date: Mon, 23 Nov 2026 11:18:24 +0000
-Message-ID: <592082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] librelane: relax cloup dependency
+Date: Mon, 23 Nov 2026 11:18:25 +0000
+Message-ID: <592082.patch.704b8c7a1483@nixpkgs.nixlore.dev>
+In-Reply-To: <592082@nixpkgs.nixlore.dev>
+References: <592082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592082/commits/704b8c7a1483f0a5a35c1291d45129a112568731
 X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR update the Cloup Python package from 3.1.0 to 4.0.0: https://github.com/janluke/cloup/releases/tag/v4.0.0
-
-Additionally, it relax the pin of Cloup for `librelane` and `pdk-ciel` as they are artificially limited on older Cloup but are working fine with the new one.
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592082
-base-commit: b4cded63b1bf1730d4e1ad10f5d9cfede968ff49
+ pkgs/by-name/li/librelane/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+index dac04ed6516b..a628a622a9d9 100644
+--- a/pkgs/by-name/li/librelane/package.nix
++++ b/pkgs/by-name/li/librelane/package.nix
+@@ -43,6 +43,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = [
+     "click"
++    # librelane pins cloup<4; every name it imports from cloup still exists in
++    # cloup 4.0.0.
++    "cloup"
+     # librelane pins ciel<3; only Family.by_name/get_ciel_home/fetch()
+     # (unchanged in ciel 3.0.0) are used, so the pin is safe to relax.
+     "ciel"
