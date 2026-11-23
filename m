@@ -1,48 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: 26.10.1 -> 26.11.2
-Date: Mon, 23 Nov 2026 07:06:52 +0000
-Message-ID: <591991.patch.14990ab4efc6@nixpkgs.nixlore.dev>
-In-Reply-To: <591991@nixpkgs.nixlore.dev>
-References: <591991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jbofihe: 0.43 -> 0.44, fix build on darwin
+Date: Mon, 23 Nov 2026 07:18:55 +0000
+Message-ID: <591992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591991/commits/14990ab4efc60c65688c3b3b7d40db0fed3d3818
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591992
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mochi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+closes #588775
 
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index edcb79958e7c..f2fd7aeffc5f 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "mochi";
--  version = "26.10.1";
-+  version = "26.11.2";
- 
-   linux = appimageTools.wrapType2 (finalAttrs: {
-     inherit pname version meta;
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
--      hash = "sha256-dDF3R6KUoKWskMbFgRlQe6urgxJuv9PER/8hdc4Fkbg=";
-+      hash = "sha256-LVDb5sjTzr/smvLpzvyJ4C16FEEIFDbOLMmp5V4K+vE=";
-     };
- 
-     extraPkgs = pkgs: [ libxshmfence ];
-@@ -40,7 +40,7 @@ let
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}-arm64.dmg";
--      hash = "sha256-lISGBc1/xU3NbPfEX3mO1zLfLTThT7ozdse61gbqKG0=";
-+      hash = "sha256-+vNlaTwWw3qIoXM2IV9H8xKtUh46XAVLsDeK24HTDKA=";
-     };
- 
-     sourceRoot = ".";
+Hydra log: https://hydra.nixos.org/build/349471349
+
+Release: https://github.com/lojban/jbofihe/releases/tag/v0.44
+Diff: https://github.com/lojban/jbofihe/compare/v0.43...v0.44
+
+- https://github.com/NixOS/nixpkgs/issues/563742
+
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591992
+base-commit: fecfcd91ca13211dba7a43f806d305ae9168c1b2
