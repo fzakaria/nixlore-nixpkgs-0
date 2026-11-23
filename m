@@ -1,51 +1,39 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-rig: add updateScript
-Date: Mon, 23 Nov 2026 03:16:18 +0000
-Message-ID: <591952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-rig: add updateScript
+Date: Mon, 23 Nov 2026 03:16:19 +0000
+Message-ID: <591952.patch.44c277e29ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <591952@nixpkgs.nixlore.dev>
+References: <591952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591952/commits/44c277e29ab47eb485b1ada70021a192729a5492
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a `nix-update-script` based updater for `matrix-rig`. Tested by ensuring it can update to latest main.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591952
-base-commit: 29484b5a5502bc40b65b210790f89c5cf355d8a6
+ pkgs/by-name/ma/matrix-rig/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ma/matrix-rig/package.nix b/pkgs/by-name/ma/matrix-rig/package.nix
+index d3b722d3624f..195e06c38dd5 100644
+--- a/pkgs/by-name/ma/matrix-rig/package.nix
++++ b/pkgs/by-name/ma/matrix-rig/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "matrix-rig";
+@@ -18,6 +19,8 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-Ovpb2exTFWP7BuQIo+e/CPqgYOE/SYL1K7gUygZVK8A=";
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
++
+   meta = {
+     description = "Vanity room ID generator for Matrix room v12 (MSC4291)";
+     homepage = "https://github.com/tulir/matrix-rig";
