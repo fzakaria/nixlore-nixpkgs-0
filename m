@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 26.10.1 -> 26.11.2
-Date: Mon, 23 Nov 2026 07:59:30 +0000
-Message-ID: <591991.merged.1795420770@nixpkgs.nixlore.dev>
-In-Reply-To: <591991@nixpkgs.nixlore.dev>
-References: <591991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bttf: 0.1.4 -> 0.2.0
+Date: Mon, 23 Nov 2026 08:15:52 +0000
+Message-ID: <591922.c7095239245@nixpkgs.nixlore.dev>
+In-Reply-To: <591922@nixpkgs.nixlore.dev>
+References: <591922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591991
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591922#issuecomment-7095239245
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d36dc39038052a68925b710a60b1c3f01a1b59f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591922`
+Commit: `728c1d7a38e4915e3ccfdeddd3236f397bcef263`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bttf
