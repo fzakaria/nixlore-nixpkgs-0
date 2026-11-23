@@ -1,27 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aba: enable structuredAttrs, use finalAttrs
-Date: Mon, 23 Nov 2026 14:13:54 +0000
-Message-ID: <592123.c7103680967@nixpkgs.nixlore.dev>
-In-Reply-To: <592123@nixpkgs.nixlore.dev>
-References: <592123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] seaweedfs: 4.53 -> 4.55, init Rust components
+Date: Mon, 23 Nov 2026 14:17:31 +0000
+Message-ID: <592132.rc4667025777@nixpkgs.nixlore.dev>
+In-Reply-To: <592132.patch.e6f23c92df3a@nixpkgs.nixlore.dev>
+References: <592132@nixpkgs.nixlore.dev> <592132.patch.e6f23c92df3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592123#issuecomment-7103680967
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592132#discussion_r4667025777
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/se/seaweedfs-worker/package.nix b/pkgs/by-name/se/seaweedfs-worker/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    zstd
+> +  ];
+> +
+> +  meta = {
+> +    inherit (seaweedfs.meta) homepage license;
+> +
+> +    description = "Lance maintenance job worker of Seaweedfs";
+> +    maintainers = with lib.maintainers; [ alemonmk ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592123`
-Commit: `6c7af180ccd8244ae793a1ddd389dc854869651b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- aba
+IMO we should inherit maintainers, too
