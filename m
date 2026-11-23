@@ -1,15 +1,24 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qui: 1.35.0 -> 1.36.1
-Date: Mon, 23 Nov 2026 20:32:13 +0000
-Message-ID: <592131.merged.1795465933@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 20:32:37 +0000
+Message-ID: <592131.c7113214548@nixpkgs.nixlore.dev>
 In-Reply-To: <592131@nixpkgs.nixlore.dev>
 References: <592131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592131
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592131#issuecomment-7113214548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43c252e16c9be101661830f7790c0fba86817e6a.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-592131-to-release-26.05 origin/release-26.05
+cd .worktree/backport-592131-to-release-26.05
+git switch --create backport-592131-to-release-26.05
+git cherry-pick -x 1f8ec121799837074b504e0caaf2dd2eecf8bb9e
+```
