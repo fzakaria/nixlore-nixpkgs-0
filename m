@@ -1,31 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] play-with-mpv: unstable-2021-04-02 -> 0.1.0
-Date: Mon, 23 Nov 2026 14:59:27 +0000
-Message-ID: <592151.patch.2eae78c2fd22@nixpkgs.nixlore.dev>
-In-Reply-To: <592151@nixpkgs.nixlore.dev>
-References: <592151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spfft/sirius/cp2k: fix rocm build support
+Date: Mon, 23 Nov 2026 14:59:57 +0000
+Message-ID: <592129.c7104865767@nixpkgs.nixlore.dev>
+In-Reply-To: <592129@nixpkgs.nixlore.dev>
+References: <592129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592151/commits/2eae78c2fd22d0ea981ff002dde8c5bf3de58433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592129#issuecomment-7104865767
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/play-with-mpv/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/play-with-mpv/package.nix b/pkgs/by-name/pl/play-with-mpv/package.nix
-index 876744d4a914..3a0c39130811 100644
---- a/pkgs/by-name/pl/play-with-mpv/package.nix
-+++ b/pkgs/by-name/pl/play-with-mpv/package.nix
-@@ -24,7 +24,7 @@ let
- in
- python3Packages.buildPythonApplication {
-   pname = "play-with-mpv";
--  version = "unstable-2021-04-02";
-+  version = "0.1.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592129 --extra-nixpkgs-config '{ rocmSupport = true; }' --skip-package openfoam --skip-package-regex python313*`
+Commit: `0e0562ff71e0142af5b4f03257f8d9ba2739d481`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- spfft
+- sirius
+- cp2k
