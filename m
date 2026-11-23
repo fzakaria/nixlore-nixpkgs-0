@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildEnv: set strictDeps
-Date: Mon, 23 Nov 2026 17:47:59 +0000
-Message-ID: <592201.closed.1795456079@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 17:48:01 +0000
+Message-ID: <592201.reopened.1795456081@nixpkgs.nixlore.dev>
 In-Reply-To: <592201@nixpkgs.nixlore.dev>
 References: <592201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
