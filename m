@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustfs-cli: 0.1.37 -> 0.1.39
-Date: Mon, 23 Nov 2026 16:16:33 +0000
-Message-ID: <592178.patch.8e47b83c980a@nixpkgs.nixlore.dev>
-In-Reply-To: <592178@nixpkgs.nixlore.dev>
-References: <592178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frotz: enable structuredAttrs
+Date: Mon, 23 Nov 2026 16:18:55 +0000
+Message-ID: <592179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592178/commits/8e47b83c980ad09b6018a4fa070ae499f84c4965
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592179
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustfs-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No change in CA hash of the output.
 
-diff --git a/pkgs/by-name/ru/rustfs-cli/package.nix b/pkgs/by-name/ru/rustfs-cli/package.nix
-index 0b4c6248e335..5eeb02b9ece3 100644
---- a/pkgs/by-name/ru/rustfs-cli/package.nix
-+++ b/pkgs/by-name/ru/rustfs-cli/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustfs-cli";
--  version = "0.1.37";
-+  version = "0.1.39";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rustfs";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5qBjTNnfVv4fsFXFkvkJyuZ0lmE9ZE7bEmuAmcg1388=";
-+    hash = "sha256-mCuhQcoRxEbIWXM3oXBwtuFF+ZTFGX1yULbVgHMXu/A=";
-   };
- 
--  cargoHash = "sha256-+iaR7BwlWeyiz9L2b2vsQelMTPaux4LDbXDuLGAR4Ng=";
-+  cargoHash = "sha256-EAu73ThGyW/nh7WHPvNtS/b72OYFRmwfiU0DMRp3Wcg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592179
+base-commit: cd730ed2e56f03262547d79890cde9891a357b15
