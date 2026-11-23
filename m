@@ -1,46 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-gcr: 2.2.1 -> 2.2.2
-Date: Mon, 23 Nov 2026 08:00:24 +0000
-Message-ID: <592001.patch.0ecf6aa4e4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <592001@nixpkgs.nixlore.dev>
-References: <592001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alephone-pathways-into-darkness: 1.1.1 -> 1.4
+Date: Mon, 23 Nov 2026 08:04:04 +0000
+Message-ID: <592002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592001/commits/0ecf6aa4e4e2e60259a5411ba6c25374f7bf791b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592002
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-credential-gcr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/alephone-pathways-into-darkness/2026-11-23.log
 
-diff --git a/pkgs/by-name/do/docker-credential-gcr/package.nix b/pkgs/by-name/do/docker-credential-gcr/package.nix
-index 58ecdce650eb..0fc19f73c3db 100644
---- a/pkgs/by-name/do/docker-credential-gcr/package.nix
-+++ b/pkgs/by-name/do/docker-credential-gcr/package.nix
-@@ -9,20 +9,20 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "docker-credential-gcr";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6jvNF0L3vXyumfiNSLRwRqZeui8rgnO4h/rTmY7qVDA=";
-+    hash = "sha256-o8A5RTcUJ4TBVNxu6QFb+y6dnMTv3mWzSQypAywvito=";
-   };
- 
-   postPatch = ''
-     rm -rf ./test
-   '';
- 
--  vendorHash = "sha256-gghmzq1eBMh+d5m5Ez6t3jxAc58NbLHr9F8vcYdOYSk=";
-+  vendorHash = "sha256-CGSVmyne/yIiRqEky5UjiA6hq+fn96wvnLcEu7u14rs=";
- 
-   env.CGO_ENABLED = 0;
- 
+simplici7y moved downloads to S3, the old URL is 404 even for 1.1.1 which is why the update bot failed.
+
+Release: https://simplici7y.com/items/aleph-one-pathways-into-darkness/
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592002
+base-commit: 4d36dc39038052a68925b710a60b1c3f01a1b59f
