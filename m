@@ -1,51 +1,52 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlx: enable strictDeps, enable structuredAttrs
-Date: Mon, 23 Nov 2026 15:38:03 +0000
-Message-ID: <592160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlx: enable strictDeps, enable structuredAttrs
+Date: Mon, 23 Nov 2026 15:38:04 +0000
+Message-ID: <592160.patch.8000778f3eef@nixpkgs.nixlore.dev>
+In-Reply-To: <592160@nixpkgs.nixlore.dev>
+References: <592160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592160/commits/8000778f3eef5ef3d28428f2d2ff00b1aab433a6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592160
-base-commit: f1f6df9b033fa8cb601bd5e79aae7d06c69d2a66
+ pkgs/by-name/dl/dlx/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/dl/dlx/package.nix b/pkgs/by-name/dl/dlx/package.nix
+index 5afed01df063..290018f278b2 100644
+--- a/pkgs/by-name/dl/dlx/package.nix
++++ b/pkgs/by-name/dl/dlx/package.nix
+@@ -13,13 +13,13 @@ stdenv.mkDerivation {
+     hash = "sha256-r4FlMbfsGH50V502EfqzRwAqVv4vpdyH3zFlZW2kCBQ=";
+   };
+ 
+-  preBuild = ''
+-    makeFlagsArray+=(
+-      CC="${stdenv.cc.targetPrefix}cc"
+-      LINK="${stdenv.cc.targetPrefix}cc"
+-      CFLAGS="-O2 -Wno-implicit-function-declaration"
+-    )
+-  '';
++  strictDeps = true;
++
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "LINK=${stdenv.cc.targetPrefix}cc"
++    "CFLAGS=-O2 -Wno-implicit-function-declaration"
++  ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -31,6 +31,8 @@ stdenv.mkDerivation {
+     mv README.txt MANUAL.TXT $out/share/dlx/doc/
+   '';
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.davidviner.com/dlx.html?name=DLX+Simulator";
+     description = "DLX simulator written in C";
