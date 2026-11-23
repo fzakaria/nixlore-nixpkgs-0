@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatch-argparse-manpage: 1.0.2 -> 1.0.3
-Date: Mon, 23 Nov 2026 07:24:59 +0000
-Message-ID: <591994.patch.76ed8ed2f8e5@nixpkgs.nixlore.dev>
-In-Reply-To: <591994@nixpkgs.nixlore.dev>
-References: <591994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jbofihe: 0.43 -> 0.44, fix build on darwin
+Date: Mon, 23 Nov 2026 07:26:50 +0000
+Message-ID: <591992.c7094336667@nixpkgs.nixlore.dev>
+In-Reply-To: <591992@nixpkgs.nixlore.dev>
+References: <591992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591994/commits/76ed8ed2f8e59a2f219527e51182b8bdcad38e59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591992#issuecomment-7094336667
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hatch-argparse-manpage/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hatch-argparse-manpage/default.nix b/pkgs/development/python-modules/hatch-argparse-manpage/default.nix
-index 74103f6a1bd8..fb15b0d180b2 100644
---- a/pkgs/development/python-modules/hatch-argparse-manpage/default.nix
-+++ b/pkgs/development/python-modules/hatch-argparse-manpage/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hatch-argparse-manpage";
--  version = "1.0.2";
-+  version = "1.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "damonlynch";
-     repo = "hatch-argparse-manpage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+0X/+jWKcgwhXqli9AD208ITQUyvlqeXMbEr/bTYAM0=";
-+    hash = "sha256-5ACbZ6XOVPkS1BLryKNtvLFjYylVrUhjsnm4LO5Mrks=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 591992`
+Commit: [`a3cdb3a426fc926a34047f8dd0c3a4c6511f4f35`](https://github.com/NixOS/nixpkgs/commit/a3cdb3a426fc926a34047f8dd0c3a4c6511f4f35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3cdb3a426fc926a34047f8dd0c3a4c6511f4f35..pull/591992/head))
+Merge: [`d036959d45739d3a0aec3bda2f45ce606e4e433f`](https://github.com/NixOS/nixpkgs/commit/d036959d45739d3a0aec3bda2f45ce606e4e433f)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45130221922/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jbofihe
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jbofihe
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- jbofihe
