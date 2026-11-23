@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "damidoug" <damidoug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oasdiff: 1.37.0 -> 1.39.0
-Date: Mon, 23 Nov 2026 15:55:26 +0000
-Message-ID: <591786.merged.1795449326@nixpkgs.nixlore.dev>
-In-Reply-To: <591786@nixpkgs.nixlore.dev>
-References: <591786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamemac: 0.8.328 -> 0.8.613, fix update script
+Date: Mon, 23 Nov 2026 16:12:06 +0000
+Message-ID: <591823.r6025058688@nixpkgs.nixlore.dev>
+In-Reply-To: <591823@nixpkgs.nixlore.dev>
+References: <591823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591786
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591823#pullrequestreview-6025058688
+X-GitHub-Login: damidoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15868ea39de995bf26bd1d735f6da59a41a40dc2.
+Approved.
+
+Reviewed-by: damidoug <damidoug@users.noreply.github.com>
