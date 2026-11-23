@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.singletons-base: update patch URL
-Date: Mon, 23 Nov 2026 11:20:48 +0000
-Message-ID: <592060.merged.1795432848@nixpkgs.nixlore.dev>
-In-Reply-To: <592060@nixpkgs.nixlore.dev>
-References: <592060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.53 -> 0.3.54
+Date: Mon, 23 Nov 2026 11:20:54 +0000
+Message-ID: <592070.merged.1795432854@nixpkgs.nixlore.dev>
+In-Reply-To: <592070@nixpkgs.nixlore.dev>
+References: <592070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592060
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592070
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f4cc2868df181f92dd2b116d4032b0078c21a4ed.
+Merged into master as 7e8743f802073af71e2a5d4398c015b738167bfa.
