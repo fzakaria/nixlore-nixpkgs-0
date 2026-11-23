@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetui: 0.8.2 -> 0.8.3
-Date: Mon, 23 Nov 2026 09:20:54 +0000
-Message-ID: <591929.c7096531094@nixpkgs.nixlore.dev>
-In-Reply-To: <591929@nixpkgs.nixlore.dev>
-References: <591929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmage: 1.4.63-dev_2026-10-31_09-42 -> 1.4.63-dev_2026-11-17_18-06
+Date: Mon, 23 Nov 2026 09:20:55 +0000
+Message-ID: <591957.c7096531447@nixpkgs.nixlore.dev>
+In-Reply-To: <591957@nixpkgs.nixlore.dev>
+References: <591957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591929#issuecomment-7096531094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591957#issuecomment-7096531447
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
