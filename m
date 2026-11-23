@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zensical: 0.1.2 -> 0.1.3
-Date: Mon, 23 Nov 2026 09:20:58 +0000
-Message-ID: <591591.merged.1795425658@nixpkgs.nixlore.dev>
-In-Reply-To: <591591@nixpkgs.nixlore.dev>
-References: <591591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerogramme: fix test race condition in rfc3691_imapext_unselect
+Date: Mon, 23 Nov 2026 10:41:00 +0000
+Message-ID: <591596.r6020172009@nixpkgs.nixlore.dev>
+In-Reply-To: <591596@nixpkgs.nixlore.dev>
+References: <591596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591591
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591596#pullrequestreview-6020172009
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fc97bd8b71f13a5eea6cccfaaa124a311c270bf.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
