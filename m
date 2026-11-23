@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crystfel: fix 404 homepage and download URLs
-Date: Mon, 23 Nov 2026 12:50:33 +0000
-Message-ID: <592106.rc4666044695@nixpkgs.nixlore.dev>
-In-Reply-To: <592106.patch.cc519bd28523@nixpkgs.nixlore.dev>
-References: <592106@nixpkgs.nixlore.dev> <592106.patch.cc519bd28523@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 12:52:12 +0000
+Message-ID: <592106.rc4666061682@nixpkgs.nixlore.dev>
+In-Reply-To: <592106.rc4666044695@nixpkgs.nixlore.dev>
+References: <592106@nixpkgs.nixlore.dev> <592106.rc4666044695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592106#discussion_r4666044695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592106#discussion_r4666061682
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    url = "https://www.desy.de/~twhite/crystfel/crystfel-${version}.tar.gz";
 > +    url = "http://crystfel.pages.desy.de/crystfel-${version}.tar.gz";
 
-```suggestion
-    url = "https://crystfel.pages.desy.de/crystfel-${version}.tar.gz";
-```
+Would be even better if we can fetch it with `fetchFromGitLab` from https://gitlab.desy.de/thomas.white/crystfel
