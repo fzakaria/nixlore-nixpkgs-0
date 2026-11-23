@@ -1,57 +1,80 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aionatureremo: init at 0.4.0
-Date: Mon, 23 Nov 2026 05:30:25 +0000
-Message-ID: <591974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aionatureremo: init at 0.4.0
+Date: Mon, 23 Nov 2026 05:30:26 +0000
+Message-ID: <591974.patch.c6cc50963e2e@nixpkgs.nixlore.dev>
+In-Reply-To: <591974@nixpkgs.nixlore.dev>
+References: <591974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591974/commits/c6cc50963e2ec2ed1272e5e611425f287aeed7bd
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged `aionatureremo` 0.4.0 and enabled Nature Remo in Home Assistant 2026.11.2. All 48 package tests and 22 integration tests passed.
-
-Both changes are committed on `python3Packages.aionatureremo`. The working tree is clean.
-
-- https://pypi.org/project/aionatureremo/0.4.0/
-- https://github.com/tnj/aionatureremo
-- https://www.home-assistant.io/integrations/nature_remo/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591974
-base-commit: 22e7699ff76db1ba5b2b0bb06b3c9017867e93c7
+ .../python-modules/aionatureremo/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aionatureremo/default.nix
+
+diff --git a/pkgs/development/python-modules/aionatureremo/default.nix b/pkgs/development/python-modules/aionatureremo/default.nix
+new file mode 100644
+index 000000000000..87c77facc964
+--- /dev/null
++++ b/pkgs/development/python-modules/aionatureremo/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "aionatureremo";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tnj";
++    repo = "aionatureremo";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Z6BfU6f3TD2LY+exUZKYWj/TOcLRKE0wUWXMR/3ddxs=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "aionatureremo" ];
++
++  meta = {
++    description = "Asynchronous Python client for the Nature Remo Cloud API";
++    homepage = "https://github.com/tnj/aionatureremo";
++    changelog = "https://github.com/tnj/aionatureremo/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6c7a7b0cc87..a6fc20f98899 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -466,6 +466,8 @@ self: super: with self; {
+ 
+   aionanoleaf2 = callPackage ../development/python-modules/aionanoleaf2 { };
+ 
++  aionatureremo = callPackage ../development/python-modules/aionatureremo { };
++
+   aionotion = callPackage ../development/python-modules/aionotion { };
+ 
+   aiontfy = callPackage ../development/python-modules/aiontfy { };
