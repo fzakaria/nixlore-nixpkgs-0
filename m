@@ -1,19 +1,26 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go_1_{26,27}: add function to check if internally-linked PIE is supported for platform
-Date: Mon, 23 Nov 2026 13:43:40 +0000
-Message-ID: <583379.r6022718253@nixpkgs.nixlore.dev>
-In-Reply-To: <583379@nixpkgs.nixlore.dev>
-References: <583379@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 16:01:24 +0000
+Message-ID: <583379.rc4668341431@nixpkgs.nixlore.dev>
+In-Reply-To: <583379.rc4661860664@nixpkgs.nixlore.dev>
+References: <583379@nixpkgs.nixlore.dev> <583379.rc4661860664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583379#pullrequestreview-6022718253
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583379#discussion_r4668341431
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+> @@ -178,6 +184,11 @@ lib.extendMkDerivation {
+>            go = finalAttrs.finalPackage;
+>            inherit buildGoModule;
+>          };
+> +
+> +        # Tests whether this version of Go supports PIE when internally linking.
+> +        # Internally linking is required when CGo is disabled, so this can be used to
+> +        # determine if you should pass the flag enabling PIE.
+> +        internalPIESupported = goAttrs: lib.elem goAttrs.GOARCH (internalPIESupport.${goAttrs.GOOS} or [ ]);
 
-seems fine in principle. i'll admit  i was originally thinking this should be a property of the platform, but it indeed looks like this is very liable to change version-to-version, so seems right to be a compiler property.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+OK, that's fine.
