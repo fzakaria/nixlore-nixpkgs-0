@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.54.0 -> 3.54.1
-Date: Mon, 23 Nov 2026 13:22:29 +0000
-Message-ID: <585237.c7102443738@nixpkgs.nixlore.dev>
-In-Reply-To: <585237@nixpkgs.nixlore.dev>
-References: <585237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: Do not use dontCargoUseSystemLibs.
+Date: Mon, 23 Nov 2026 16:41:11 +0000
+Message-ID: <585225.c7107516071@nixpkgs.nixlore.dev>
+In-Reply-To: <585225@nixpkgs.nixlore.dev>
+References: <585225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585237#issuecomment-7102443738
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585225#issuecomment-7107516071
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #592122
+[vet will soon ban enabling of the attribute](https://github.com/NixOS/nixpkgs-vet#ratchet-checks), so I will merge this.
