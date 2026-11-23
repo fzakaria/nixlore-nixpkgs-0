@@ -1,17 +1,15 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootvine: 0.1.4 -> 0.1.5
-Date: Mon, 23 Nov 2026 18:03:15 +0000
-Message-ID: <592199.r6026853057@nixpkgs.nixlore.dev>
-In-Reply-To: <592199@nixpkgs.nixlore.dev>
-References: <592199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apr: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Mon, 23 Nov 2026 18:06:56 +0000
+Message-ID: <592135.merged.1795457216@nixpkgs.nixlore.dev>
+In-Reply-To: <592135@nixpkgs.nixlore.dev>
+References: <592135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592199#pullrequestreview-6026853057
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592135
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wvhulle <wvhulle@users.noreply.github.com>
+Merged into master as a1785857a3e58b99744f301a40a2172acba8ee00.
