@@ -1,81 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numkong: fix build on aarch64-linux
-Date: Mon, 23 Nov 2026 15:11:47 +0000
-Message-ID: <592155.patch.114d16b7f3a1@nixpkgs.nixlore.dev>
-In-Reply-To: <592155@nixpkgs.nixlore.dev>
-References: <592155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bakelite: enable structuredAttrs, enable strictDeps
+Date: Mon, 23 Nov 2026 15:12:32 +0000
+Message-ID: <592156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592155/commits/114d16b7f3a162bf2d5cb3355f66c4fd10741ddb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592156
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Opus 4.7
----
- pkgs/by-name/nu/numkong/package.nix | 44 +++++++++++++++++++++++++----
- 1 file changed, 39 insertions(+), 5 deletions(-)
+No change in CA hash of the output.
 
-diff --git a/pkgs/by-name/nu/numkong/package.nix b/pkgs/by-name/nu/numkong/package.nix
-index d5e723feed37..0d4bcd56a652 100644
---- a/pkgs/by-name/nu/numkong/package.nix
-+++ b/pkgs/by-name/nu/numkong/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  applyPatches,
-   cmake,
-   fetchFromGitHub,
-   stdenv,
-@@ -17,12 +18,45 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-+  # Patched via applyPatches so that usearch and python3Packages.numkong also easily get the fixes
-+  src = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "ashvardanian";
-+      repo = "NumKong";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-mOVb/p3TIRnrIgUJ2qh/r/T4WoiL4feb1khraR3cqBA=";
-+    };
- 
--  src = fetchFromGitHub {
--    owner = "ashvardanian";
--    repo = "NumKong";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-mOVb/p3TIRnrIgUJ2qh/r/T4WoiL4feb1khraR3cqBA=";
-+    # Upstream wraps the SME headers with `#pragma GCC target("+sme…")`,
-+    # but the function bodies also use plain SVE intrinsics like `svwhilelt_b16_u64` and `svld1_f32`.
-+    # Clang treats `target("sme")` as implying streaming-SVE and accepts them; GCC doesn't,
-+    # and refuses to compile with "requires ISA extension 'sve'".
-+    postPatch = ''
-+      for f in \
-+        include/numkong/attention/sme.h \
-+        include/numkong/dots/sme.h \
-+        include/numkong/maxsim/sme.h \
-+        include/numkong/spatials/sme.h ; do
-+        substituteInPlace "$f" \
-+          --replace-fail '#pragma GCC target("+sme")' \
-+                         '#pragma GCC target("+sme+sve2+bf16+fp16")'
-+      done
-+      for f in \
-+        include/numkong/dots/smebi32.h \
-+        include/numkong/sets/smebi32.h ; do
-+        substituteInPlace "$f" \
-+          --replace-fail '#pragma GCC target("+sme2")' \
-+                         '#pragma GCC target("+sme2+sve2+bf16+fp16")'
-+      done
-+      for f in \
-+        include/numkong/curved/smef64.h \
-+        include/numkong/dots/smef64.h \
-+        include/numkong/spatials/smef64.h ; do
-+        substituteInPlace "$f" \
-+          --replace-fail '#pragma GCC target("+sme+sme-f64f64")' \
-+                         '#pragma GCC target("+sme+sme-f64f64+sve2+bf16+fp16")'
-+      done
-+    '';
-   };
- 
-   nativeBuildInputs = [ cmake ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592156
+base-commit: 21a89953e617b561a60d934b979aa47f3e2c48d5
