@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasql-transaction: 1.2.2 -> 1.2.3.1
-Date: Sun, 22 Nov 2026 15:44:48 +0000
-Message-ID: <567888.c7081539172@nixpkgs.nixlore.dev>
-In-Reply-To: <567888@nixpkgs.nixlore.dev>
-References: <567888@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Release_schedule?=
+Date: Mon, 23 Nov 2026 16:42:23 +0000
+Message-ID: <567567.c7107546114@nixpkgs.nixlore.dev>
+In-Reply-To: <567567@nixpkgs.nixlore.dev>
+References: <567567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567888#issuecomment-7081539172
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567567#issuecomment-7107546114
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mpscholten Can you check what the situation on `staging-next` is and update this PR if necessary?
+staging-next has been merged to master a few hours ago. Branch-off will be performed tomorrow at 18:00 UTC, instead of today, to have some additional time to fix up some NixOS failures.
+
+The next `staging-next` cycle will not make it into 26.11. Make sure to backport staging changes to `staging-26.11` and `staging-next-26.11` respectively.
+
+Breaking changes to `master` are **still restricted** until branch off tomorrow.
