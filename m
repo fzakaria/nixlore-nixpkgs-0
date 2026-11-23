@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calcurse: 4.9.0 -> 4.9.1
-Date: Mon, 23 Nov 2026 06:33:18 +0000
-Message-ID: <591986.patch.5387238eff9f@nixpkgs.nixlore.dev>
-In-Reply-To: <591986@nixpkgs.nixlore.dev>
-References: <591986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps: 1.14.3 -> 1.14.4
+Date: Mon, 23 Nov 2026 06:33:43 +0000
+Message-ID: <591981.c7093452454@nixpkgs.nixlore.dev>
+In-Reply-To: <591981@nixpkgs.nixlore.dev>
+References: <591981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591986/commits/5387238eff9f5bcd99804b14b87c2a33d79309b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591981#issuecomment-7093452454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calcurse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@HHR2020 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/calcurse/package.nix b/pkgs/by-name/ca/calcurse/package.nix
-index b61cc46515de..c7d27484047e 100644
---- a/pkgs/by-name/ca/calcurse/package.nix
-+++ b/pkgs/by-name/ca/calcurse/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calcurse";
--  version = "4.9.0";
-+  version = "4.9.1";
- 
-   src = fetchurl {
-     url = "https://calcurse.org/files/calcurse-${finalAttrs.version}.tar.gz";
--    hash = "sha256-jUw2yGjMN9UN7LSUI1SDIEiOZGk9AVJ6Jy0cL7CvqOY=";
-+    hash = "sha256-ER9YQT5i1H5u2lgH9jtYmitFjkvzyA8Vbe0BB5V6pnU=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: HHR2020 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: HHR2020 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
