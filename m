@@ -1,31 +1,26 @@
-From: "eveeifyeve" <open-source@eveeifyeve.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] runtimeShellPackage: make rubash default for windows systems
-Date: Mon, 23 Nov 2026 22:22:33 +0000
-Message-ID: <592305.patch.765c9b6667fc@nixpkgs.nixlore.dev>
-In-Reply-To: <592305@nixpkgs.nixlore.dev>
-References: <592305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
+Date: Mon, 23 Nov 2026 22:22:36 +0000
+Message-ID: <592304.r6030464125@nixpkgs.nixlore.dev>
+In-Reply-To: <592304@nixpkgs.nixlore.dev>
+References: <592304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592305/commits/765c9b6667fc37ca197217c14458d5c529ca4b2d
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#pullrequestreview-6030464125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c9cc117a231..9f6a8f29470d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2736,7 +2736,7 @@ with pkgs;
-   ### SHELLS
- 
-   runtimeShell = "${runtimeShellPackage}${runtimeShellPackage.shellPath}";
--  runtimeShellPackage = bashNonInteractive;
-+  runtimeShellPackage = if stdenv.hostPlatform.isWindows then pkgs.rubash else bashNonInteractive;
- 
-   bash = callPackage ../shells/bash/5.nix { };
-   bashNonInteractive = lowPrio (
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
