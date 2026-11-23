@@ -1,33 +1,51 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] fasmg: enable structuredAttrs and strictDeps
-Date: Mon, 23 Nov 2026 21:25:12 +0000
-Message-ID: <592270.patch.57618e9bd1f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] dovecot_pigeonhole: enable strictDeps & structuredAttrs
+Date: Mon, 23 Nov 2026 21:25:13 +0000
+Message-ID: <592270.patch.167c9eb4aff3@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/57618e9bd1f3e81d890500ae1ccfb32d441d56d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/167c9eb4aff372a859339b46d4520790fa34b807
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.2-Sol)
+Identical output excluding IA hash as verified using diffoscope.
+`pkg-config` should obviously be a native input here.
 ---
- pkgs/by-name/fa/fasmg/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/do/dovecot_pigeonhole/generic.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fasmg/package.nix b/pkgs/by-name/fa/fasmg/package.nix
-index 96b1062241b4..abe45b6ee36a 100644
---- a/pkgs/by-name/fa/fasmg/package.nix
-+++ b/pkgs/by-name/fa/fasmg/package.nix
-@@ -13,6 +13,9 @@
- }:
+diff --git a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
+index 1a75cb0711d3..6f1056ab86dc 100644
+--- a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
++++ b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
+@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "dovecot-pigeonhole";
+   inherit version;
  
- stdenv.mkDerivation (finalAttrs: {
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-   pname = "fasmg";
-   version = "l8vn";
+   src = fetchzip {
+     url = url {
+       inherit (finalAttrs) version;
+@@ -43,12 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs src/plugins/settings/settings-get.pl
+   '';
  
+-  nativeBuildInputs = lib.optional isCurrent perl;
++  nativeBuildInputs = [
++    pkg-config
++  ]
++  ++ lib.optional isCurrent perl;
+ 
+   buildInputs = [
+     dovecot
+     openssl
+-    pkg-config
+   ]
+   ++ lib.optionals (isCurrent && stdenv.hostPlatform.isDarwin) [
+     icu75
