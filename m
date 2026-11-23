@@ -1,34 +1,55 @@
-From: "Gaute Magnussen" <gaute.magnussen@gmail.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgbackrest: add gautema to maintainers
-Date: Mon, 23 Nov 2026 10:42:47 +0000
-Message-ID: <592067.patch.f2408e0c69cd@nixpkgs.nixlore.dev>
-In-Reply-To: <592067@nixpkgs.nixlore.dev>
-References: <592067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] easytier: 2.7.0 -> 2.7.1; use system CA roots
+Date: Mon, 23 Nov 2026 10:42:56 +0000
+Message-ID: <592068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592067/commits/f2408e0c69cdaff2ff5fdf37e52f18b9262c848c
-X-GitHub-Login: gautema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592068
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/pg/pgbackrest/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/NixOS/nixpkgs/issues/576544
 
-diff --git a/pkgs/by-name/pg/pgbackrest/package.nix b/pkgs/by-name/pg/pgbackrest/package.nix
-index e36b26b43d58..ef334395d2d3 100644
---- a/pkgs/by-name/pg/pgbackrest/package.nix
-+++ b/pkgs/by-name/pg/pgbackrest/package.nix
-@@ -58,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/pgbackrest/pgbackrest/releases/tag/release%2F${finalAttrs.version}";
-     license = lib.licenses.mit;
-     mainProgram = "pgbackrest";
--    maintainers = with lib.maintainers; [ zaninime ];
-+    maintainers = with lib.maintainers; [
-+      gautema
-+      zaninime
-+    ];
-   };
- })
+Release Notes: https://github.com/EasyTier/EasyTier/releases#release-v2.7.1
+
+remove patches from previous update
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592068
+base-commit: 8f1a2e4a72476fbaf88550d4d9dd81fa58b1e646
