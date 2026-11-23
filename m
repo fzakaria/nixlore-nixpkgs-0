@@ -1,15 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxStable: 1.30.7 -> 1.30.8, nginxMainline: 1.31.9 -> 1.31.10
-Date: Mon, 23 Nov 2026 20:45:08 +0000
-Message-ID: <592164.merged.1795466708@nixpkgs.nixlore.dev>
-In-Reply-To: <592164@nixpkgs.nixlore.dev>
-References: <592164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtorrent-rasterbar-1_2_x: 1.2.19 -> 1.2.20, fix build on darwin
+Date: Mon, 23 Nov 2026 20:46:37 +0000
+Message-ID: <592180.c7113541611@nixpkgs.nixlore.dev>
+In-Reply-To: <592180@nixpkgs.nixlore.dev>
+References: <592180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592164
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592180#issuecomment-7113541611
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92bb9f9d0e2c7cd608cb07771c0db38262a75ee0.
+> What I got is that it should be built with cmake instead of autoreconf(maybe), but I was not able to convince the llm to give something good. The last error I got seems similar to what libtorrent-rasterbar-2_0_x was confronted with.
+
+Yes, AFAIK to use this with qbittorrent it needs to be built with cmake, but nixpkgs qbittorrent never used 1_2_x. For now, this change updates the package and unbreak darwin, but I will look into that later.
+
+I'd need to make sure that a cmake build will not break existing Python bindings users (if there are any), but it seems doable.
