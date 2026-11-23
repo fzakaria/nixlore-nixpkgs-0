@@ -1,17 +1,27 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] pkgs: enable structuredAttrs and strictDeps on my packages
-Date: Mon, 23 Nov 2026 17:49:42 +0000
-Message-ID: <590958.c7109239875@nixpkgs.nixlore.dev>
-In-Reply-To: <590958@nixpkgs.nixlore.dev>
-References: <590958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maplibre-native: init at 0-unstable-2026-07-13
+Date: Mon, 23 Nov 2026 17:53:30 +0000
+Message-ID: <590987.rc4669767995@nixpkgs.nixlore.dev>
+In-Reply-To: <590987.patch.d27007c61788@nixpkgs.nixlore.dev>
+References: <590987@nixpkgs.nixlore.dev> <590987.patch.d27007c61788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590958#issuecomment-7109239875
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590987#discussion_r4669767995
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures:
-- `fh`: removed from this pr
-- `stellar-core`: it seems it was just a resource constraint on the action runner, it work fine locally
+> diff --git a/pkgs/by-name/ma/maplibre-native/package.nix b/pkgs/by-name/ma/maplibre-native/package.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +
+> +stdenv.mkDerivation {
+> +  pname = "maplibre-native";
+> +  version = "0-unstable-2026-07-13";
+> +
+> +  # This commit is the one that the maplibre_native Rust crate is written
+> +  # against (its build.rs's MLN_COMMIT). It is unfortunately to not pin a
+> +  # release, but since this is being adding for sake of martin (which we
+
+"It is unfortunately not pinned" ? that's what you meant?
