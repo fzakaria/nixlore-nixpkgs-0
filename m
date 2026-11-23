@@ -1,40 +1,32 @@
-From: "rntpts" <git@rntpts.de>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] uutils-hostname: enable structuredAttrs
-Date: Mon, 23 Nov 2026 21:24:58 +0000
-Message-ID: <592270.patch.1b2bc2db3a61@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] acorns: enable structuredAttrs
+Date: Mon, 23 Nov 2026 21:24:59 +0000
+Message-ID: <592270.patch.deb9f4422572@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/1b2bc2db3a6157133afbee83f26bd74499c99ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/deb9f4422572bc664ba02d4871d06f502bb7ead9
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/uu/uutils-hostname/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ac/acorns/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/uu/uutils-hostname/package.nix b/pkgs/by-name/uu/uutils-hostname/package.nix
-index f9cbe907dd24..f7cd423ec8e4 100644
---- a/pkgs/by-name/uu/uutils-hostname/package.nix
-+++ b/pkgs/by-name/uu/uutils-hostname/package.nix
-@@ -9,6 +9,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-hostname";
-   version = "0-unstable-2026-05-12";
+diff --git a/pkgs/by-name/ac/acorns/package.nix b/pkgs/by-name/ac/acorns/package.nix
+index 5fdc747c3f4c..2a3789c40960 100644
+--- a/pkgs/by-name/ac/acorns/package.nix
++++ b/pkgs/by-name/ac/acorns/package.nix
+@@ -8,6 +8,8 @@
+ }:
  
+ rustPlatform.buildRustPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "hostname";
-@@ -18,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "acorns";
+   version = "1.2.2";
  
-   cargoHash = "sha256-WlXYGvzbdcGb7qWB3L00oJpMZROmKq6zDrtSj6OwtYA=";
- 
--  cargoBuildFlags = [ "--package uu_hostname" ];
-+  cargoBuildFlags = [ "--package=uu_hostname" ];
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
