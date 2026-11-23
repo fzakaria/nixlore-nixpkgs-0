@@ -1,12 +1,12 @@
 From: "ryota2357" <noreply@ryota2357.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jupyter-mimetypes: init at 0.2.0
-Date: Mon, 23 Nov 2026 12:14:21 +0000
-Message-ID: <592096.patch.407fc12c7c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] google-colab-cli: init at 0.8.1
+Date: Mon, 23 Nov 2026 12:14:22 +0000
+Message-ID: <592096.patch.7ada4b0052df@nixpkgs.nixlore.dev>
 In-Reply-To: <592096@nixpkgs.nixlore.dev>
 References: <592096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592096/commits/407fc12c7c5bdfd11cff3773d50cdd74afbcaad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592096/commits/7ada4b0052df97e353e2a5c9331d934044175612
 X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,102 +14,167 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../jupyter-mimetypes/default.nix             | 75 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyter-mimetypes/default.nix
+ pkgs/by-name/go/google-colab-cli/package.nix | 154 +++++++++++++++++++
+ 1 file changed, 154 insertions(+)
+ create mode 100644 pkgs/by-name/go/google-colab-cli/package.nix
 
-diff --git a/pkgs/development/python-modules/jupyter-mimetypes/default.nix b/pkgs/development/python-modules/jupyter-mimetypes/default.nix
+diff --git a/pkgs/by-name/go/google-colab-cli/package.nix b/pkgs/by-name/go/google-colab-cli/package.nix
 new file mode 100644
-index 000000000000..185789684c96
+index 000000000000..bcab9a56cb2d
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyter-mimetypes/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/go/google-colab-cli/package.nix
+@@ -0,0 +1,154 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  stdenv,
++  python3Packages,
 +  fetchFromGitHub,
-+  hatchling,
-+  pyarrow,
-+  typing-extensions,
-+  ipython,
-+  numpy,
-+  pandas,
-+  pytest-timeout,
-+  pytestCheckHook,
-+  requests,
-+  torch,
++  installShellFiles,
++  versionCheckHook,
 +  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "jupyter-mimetypes";
-+  version = "0.2.0";
++let
++  # google-colab-cli pins jupyter-kernel-client==0.9.0, and 1.x changed the
++  # websocket client (it now sends `extra_params` in the URL, and `stop_channels`
++  # closes the socket differently), so keep 0.9.0 private to this package.
++  jupyter-kernel-client = python3Packages.buildPythonPackage (finalAttrs: {
++    pname = "jupyter-kernel-client";
++    version = "0.9.0";
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "datalayer";
++      repo = "jupyter-kernel-client";
++      # Upstream did not tag 0.9.0; this is the "bump: version" commit.
++      rev = "ffc57eee7db20cc7acf0417d580b7b63d7ddda43";
++      hash = "sha256-sLB0Evj1/nWA3hVNWLIh+4gRsipFlYccXzQN7os9q1U=";
++    };
++
++    build-system = [ python3Packages.hatchling ];
++
++    dependencies = with python3Packages; [
++      jupyter-client
++      jupyter-core
++      jupyter-mimetypes
++      requests
++      traitlets
++      typing-extensions
++      websocket-client
++    ];
++
++    nativeCheckInputs = with python3Packages; [
++      pytest-asyncio
++      pytest-timeout
++      pytestCheckHook
++    ];
++
++    # These tests run code on a local ipykernel, and ipykernel 7.0 to 7.3 can
++    # leave a request unanswered, so a test hangs until it times out
++    # (ipython/ipykernel#1529, fixed in 7.4).
++    disabledTestPaths = [
++      "jupyter_kernel_client/tests/test_client.py"
++      "jupyter_kernel_client/tests/test_manager.py"
++    ];
++
++    pythonImportsCheck = [ "jupyter_kernel_client" ];
++  });
++in
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "google-colab-cli";
++  version = "0.8.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "datalayer";
-+    repo = "jupyter-mimetypes";
-+    # Upstream does not tag releases; this is the "bump: 0.2.0" commit.
-+    rev = "53d886c2e585cf0695cd39bae364168a10684bcf";
-+    hash = "sha256-1jOETqY2JYKc3CHXlGFYaPt4Pcx2osiqtnTIAE8MTh8=";
++    owner = "googlecolab";
++    repo = "google-colab-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ANGYG4zZcP8ILxQlDUQiPvBZ4v8DbEzv5whrKvzR/SM=";
 +  };
 +
-+  build-system = [ hatchling ];
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 +
-+  dependencies = [
-+    pyarrow
-+    typing-extensions
++  # Disable the daily update check against PyPI by default.
++  postPatch = ''
++    substituteInPlace src/colab_cli/state.py \
++      --replace-fail "enable_update_check: bool = True" "enable_update_check: bool = False"
++  '';
++
++  build-system = with python3Packages; [
++    hatch-vcs
++    hatchling
 +  ];
 +
-+  nativeCheckInputs = [
-+    ipython
-+    numpy
-+    pandas
-+    pytest-timeout
-+    pytestCheckHook
++  dependencies = with python3Packages; [
++    click
++    filelock
++    google-auth
++    google-auth-oauthlib
++    html2text
++    jupyter-kernel-client
++    keyring
++    nbformat
++    packaging
++    prompt-toolkit
++    pydantic
++    pygments
 +    requests
-+    torch
++    rich
++    typer
++    typing-extensions
++    websocket-client
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # _TYPER_COMPLETE_TEST_DISABLE_SHELL_DETECTION: without it, typer ignores the
++  # shell given to --show-completion and detects the running shell instead.
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    export _TYPER_COMPLETE_TEST_DISABLE_SHELL_DETECTION=1
++
++    installShellCompletion --cmd colab \
++      --bash <($out/bin/colab --show-completion bash) \
++      --fish <($out/bin/colab --show-completion fish) \
++      --zsh <($out/bin/colab --show-completion zsh)
++  '';
++
++  nativeCheckInputs = with python3Packages; [
++    pytest-mock
++    pytestCheckHook
++    versionCheckHook
 +    writableTmpDirAsHomeHook
 +  ];
++  versionCheckProgramArg = "version";
++  # `colab` writes its log under $HOME/.config/colab-cli on every run.
++  versionCheckKeepEnvironment = [ "HOME" ];
 +
-+  # These tests expect pandas DataFrame and Series to be serialized with Arrow,
-+  # but with pandas 3 they are serialized with pickle: jupyter-mimetypes picks
-+  # Arrow by the type's module path ("pandas.core.frame", "pandas.core.series"),
-+  # which pandas 3 changed to "pandas". Pickle still round-trips them correctly.
++  # tests/test_ssh_wire_contract.py starts a websocket server on 127.0.0.1.
++  __darwinAllowLocalNetworking = true;
++
++  # These tests expect the update check to be enabled by default (see postPatch).
 +  disabledTests = [
-+    "test_serialize_dataframe"
-+    "test_serialize_series"
-+    "test_serialize_object_dataframe"
-+    "test_serialize_object_series"
-+    "test_repr_mimebundle_data_types"
-+    "test_repr_mimebundle_with_filters"
-+    "test_memory_usage_with_large_dataframes"
-+    "test_get_serialized_type_dataframe"
-+    "test_get_serialized_type_series"
-+    "test_get_mimetype_funcs_for_obj_dataframe"
-+    "test_get_mimetype_funcs_for_obj_series"
++    "test_settings_store_defaults"
++    "test_background_check_includes_disable_hint"
++    "test_cached_banner_includes_disable_hint"
++    "test_auto_update_runs_when_stale"
++    "test_auto_update_runs_on_first_invocation"
++    "test_cached_banner_shown_when_throttled"
++    "test_standalone_notice_shown_when_up_to_date_in_background_check"
++    "test_standalone_notice_shown_from_cache_when_throttled_and_up_to_date"
++    "test_upgrade_and_notice_shown_together_without_duplicate_disable_hint"
 +  ];
 +
-+  pythonImportsCheck = [ "jupyter_mimetypes" ];
++  # This tests tools/notices.py, a maintainer script that is not installed.
++  disabledTestPaths = [ "tests/test_notices_tool.py" ];
++
++  pythonImportsCheck = [ "colab_cli" ];
 +
 +  meta = {
-+    description = "Proxy objects for Arrow- and pickle-based serialization of Python objects in Jupyter MIME bundles";
-+    homepage = "https://github.com/datalayer/jupyter-mimetypes";
-+    license = lib.licenses.bsd3;
++    description = "CLI for interacting with Google Colab runtimes";
++    homepage = "https://github.com/googlecolab/google-colab-cli";
++    changelog = "https://github.com/googlecolab/google-colab-cli/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.ryota2357 ];
++    mainProgram = "colab";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3447055b9795..ae334daa8930 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9126,6 +9126,8 @@ self: super: with self; {
- 
-   jupyter-lsp = callPackage ../development/python-modules/jupyter-lsp { };
- 
-+  jupyter-mimetypes = callPackage ../development/python-modules/jupyter-mimetypes { };
-+
-   jupyter-nbextensions-configurator =
-     callPackage ../development/python-modules/jupyter-nbextensions-configurator
-       { };
