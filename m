@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/27] home-assistant-custom-components.better_thermostat: 1.9.4 -> 2.0.0
-Date: Mon, 23 Nov 2026 23:07:41 +0000
-Message-ID: <592317.patch.482c54033f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] home-assistant-custom-components.bodymiscale: 2026.11.1 -> 2026.11.2
+Date: Mon, 23 Nov 2026 23:07:42 +0000
+Message-ID: <592317.patch.639a03d48933@nixpkgs.nixlore.dev>
 In-Reply-To: <592317@nixpkgs.nixlore.dev>
 References: <592317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317/commits/482c54033f713779f0ca0f76a0cd8ba50fd4de46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317/commits/639a03d4893361385f2b9e98c5b662cdcd6509f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KartoffelToby/better_thermostat/compare/1.9.4...2.0.0
-
-Changelog: https://github.com/KartoffelToby/better_thermostat/releases/tag/2.0.0
+Diff: https://github.com/dckiller51/bodymiscale/compare/2026.11.1...2026.11.2
 ---
- .../custom-components/better_thermostat/package.nix           | 4 ++--
+ .../home-assistant/custom-components/bodymiscale/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
-index 7bd48ad79a83..6168802b3c26 100644
---- a/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/better_thermostat/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
+index 16c5b6e6dec2..2ef551b18c9e 100644
+--- a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
 @@ -9,13 +9,13 @@
  buildHomeAssistantComponent rec {
-   owner = "KartoffelToby";
-   domain = "better_thermostat";
--  version = "1.9.4";
-+  version = "2.0.0";
+   owner = "dckiller51";
+   domain = "bodymiscale";
+-  version = "2026.11.1";
++  version = "2026.11.2";
  
    src = fetchFromGitHub {
-     owner = "KartoffelToby";
-     repo = "better_thermostat";
-     tag = version;
--    hash = "sha256-tyJVWz38Oov9+c6DA1rOgfzk9P8ds828UNNNKAzKVPA=";
-+    hash = "sha256-RxrtQidQJ2MeiQSExM+AN9xzITvzpm6lRSrqwfcc5RA=";
+     inherit owner;
+     repo = domain;
+     rev = version;
+-    hash = "sha256-vHt2+TPjGuW6RMNcHTABCTeyjsQQd9jM9oynACY9SiU=";
++    hash = "sha256-rELOMOt0G1SCwIsP6RPYoPUjL+rMHH+D87emOpx39L0=";
    };
  
    dependencies = [
