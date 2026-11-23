@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdutf: 9.3.3 -> 9.4.0
-Date: Mon, 23 Nov 2026 03:16:50 +0000
-Message-ID: <591566.merged.1795403810@nixpkgs.nixlore.dev>
-In-Reply-To: <591566@nixpkgs.nixlore.dev>
-References: <591566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.6.0 -> 1.6.2
+Date: Mon, 23 Nov 2026 04:53:47 +0000
+Message-ID: <591608.merged.1795409627@nixpkgs.nixlore.dev>
+In-Reply-To: <591608@nixpkgs.nixlore.dev>
+References: <591608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591566
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591608
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c614daf2e6d869d8df159e2cdb7a9236103e02b0.
+Merged into master as 89c1f99f043ada0593f1d6fe72ec75161b558068.
