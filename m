@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluetui: 0.8.2 -> 0.8.3
-Date: Mon, 23 Nov 2026 01:25:39 +0000
-Message-ID: <591929.patch.c05288cc878a@nixpkgs.nixlore.dev>
-In-Reply-To: <591929@nixpkgs.nixlore.dev>
-References: <591929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recomplauncher{,-unwrapped}: init at 0.90.0-beta.68
+Date: Mon, 23 Nov 2026 01:26:22 +0000
+Message-ID: <591924.c7089141437@nixpkgs.nixlore.dev>
+In-Reply-To: <591924@nixpkgs.nixlore.dev>
+References: <591924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591929/commits/c05288cc878a727ed7695f992bf2232e4747f1d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591924#issuecomment-7089141437
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluetui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bl/bluetui/package.nix b/pkgs/by-name/bl/bluetui/package.nix
-index f077b0e97b35..4ded3aec86a5 100644
---- a/pkgs/by-name/bl/bluetui/package.nix
-+++ b/pkgs/by-name/bl/bluetui/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bluetui";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "pythops";
-     repo = "bluetui";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gOmPWkn5RznvmxPsAJUFXYNTBoZV/v42S3w1bpZeWt0=";
-+    hash = "sha256-4qQx2njOqA2RABOoMCDTU+t0ZB4iscqJxjyTuKOJjdw=";
-   };
- 
--  cargoHash = "sha256-dWDkbje4JtGnRWsnmiLZ4GI3ZfL9cImp+9Pb+nzSyLA=";
-+  cargoHash = "sha256-CRpKBRvyZjo/zwoTigGRdztg86NhCijS7Da2w9CbyQM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 591924`
+Commit: [`ac4e64444e33531ca8051a1bf1ef93e0247751e1`](https://github.com/NixOS/nixpkgs/commit/ac4e64444e33531ca8051a1bf1ef93e0247751e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac4e64444e33531ca8051a1bf1ef93e0247751e1..pull/591924/head))
+Merge: [`b4bb65c25d8103e482e4cde43bf3643a7ea2c77b`](https://github.com/NixOS/nixpkgs/commit/b4bb65c25d8103e482e4cde43bf3643a7ea2c77b)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45092400867/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- recomplauncher-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- recomplauncher-unwrapped
