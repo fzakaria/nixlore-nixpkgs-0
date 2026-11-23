@@ -1,27 +1,16 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcs: 5.42.0 -> 5.63.0
-Date: Mon, 23 Nov 2026 23:17:32 +0000
-Message-ID: <591872.rc4673331667@nixpkgs.nixlore.dev>
-In-Reply-To: <591872.rc4672910984@nixpkgs.nixlore.dev>
-References: <591872@nixpkgs.nixlore.dev> <591872.rc4672910984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/phpfpm: more aggressive hardening
+Date: Mon, 23 Nov 2026 23:46:58 +0000
+Message-ID: <591856.c7117357344@nixpkgs.nixlore.dev>
+In-Reply-To: <591856@nixpkgs.nixlore.dev>
+References: <591856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591872#discussion_r4673331667
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591856#issuecomment-7117357344
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-> @@ -4,68 +4,75 @@
-> [...]
-> +    in
-> +    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
-> +
->    installPhase = ''
->      runHook preInstall
->      install -Dm755 $GOPATH/bin/gcs -t $out/bin
->      runHook postInstall
->    '';
-
-That works, but we will lose test coverage, is that okay? I tested it and only `TestGoSourcesHaveCopyrightHeader` and `TestExtractArchivesMountsDMG` need to be skipped after that change, the root package has 8 tests and the other packages ~2600, which would no longer run.
+I assume moodle is failing because of
+> NOTICE: PHP message: PHP Warning:  Failed loading Zend extension 'opcache.so' (tried: /nix/store/hc2yb9d5pbd8qd4yrwfshanwnp505038-php-8.3.37/lib/php/extensions/opcache.so (/nix/store/hc2yb9d5pbd8qd4yrwfshanwnp505038-php-8.3.37/lib/php/extensions/opcache.so: cannot open shared object file: No such file or directory), /nix/store/hc2yb9d5pbd8qd4yrwfshanwnp505038-php-8.3.37/lib/php/extensions/opcache.so.so (/nix/store/hc2yb9d5pbd8qd4yrwfshanwnp505038-php-8.3.37/lib/php/extensions/opcache.so.so: cannot open shared object file: No such file or directory)) in Unknown on line 0
