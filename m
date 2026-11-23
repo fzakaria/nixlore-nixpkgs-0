@@ -1,32 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] shadow: enable strictDeps
-Date: Mon, 23 Nov 2026 02:56:56 +0000
-Message-ID: <591949.patch.816070229def@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] shadow: enable structuredAttrs
+Date: Mon, 23 Nov 2026 02:56:57 +0000
+Message-ID: <591949.patch.dd472612a217@nixpkgs.nixlore.dev>
 In-Reply-To: <591949@nixpkgs.nixlore.dev>
 References: <591949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591949/commits/816070229def1f972b955f3d786035e3c712d8b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591949/commits/dd472612a2178bcb5864b1ab247b1415c4b3207f
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae8265880b97f578e0b14ccad8ad70a0da60679a)
+(cherry picked from commit bb55928b0c02b404e31110a73f83cc0e955c1019)
 ---
  pkgs/by-name/sh/shadow/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-index 5c3c506ca15f..8e7b96d1dcb9 100644
+index 8e7b96d1dcb9..4493416a5e43 100644
 --- a/pkgs/by-name/sh/shadow/package.nix
 +++ b/pkgs/by-name/sh/shadow/package.nix
-@@ -68,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional withLibbsd libbsd
-   ++ lib.optional withTcb tcb;
+@@ -129,6 +129,8 @@ stdenv.mkDerivation (finalAttrs: {
+     stdenv.buildPlatform != stdenv.hostPlatform
+   ) stdenv.shellPackage;
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   patches = [
-     # Don't set $PATH to /bin:/usr/bin but inherit the $PATH of the caller.
-     ./keep-path.patch
+   meta = {
+     homepage = "https://github.com/shadow-maint/shadow";
+     description = "Suite containing authentication-related tools such as passwd and su";
