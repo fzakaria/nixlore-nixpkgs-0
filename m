@@ -1,51 +1,44 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "st3ffn" <funk.up.up@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procps{,-ng}: migrate package and wrapper to by-name
-Date: Mon, 23 Nov 2026 21:25:14 +0000
-Message-ID: <592271@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] uptime-kuma: 2.5.10 -> 2.5.12
+Date: Mon, 23 Nov 2026 21:25:15 +0000
+Message-ID: <592270.patch.a79f59bd73d3@nixpkgs.nixlore.dev>
+In-Reply-To: <592270@nixpkgs.nixlore.dev>
+References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592271
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/a79f59bd73d3830a8a8ea336c3f44e3602bb15e9
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate package and wrapper to by-name to reduce merge conflicts
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592271
-base-commit: 8ed16af8de06a5941dc797b4e9ed27aae5cf7960
+ pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
+index 9ba92c06d736..4c259909ac72 100644
+--- a/pkgs/by-name/up/uptime-kuma/package.nix
++++ b/pkgs/by-name/up/uptime-kuma/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "uptime-kuma";
+-  version = "2.5.10";
++  version = "2.5.12";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
+     owner = "louislam";
+     repo = "uptime-kuma";
+     tag = finalAttrs.version;
+-    hash = "sha256-6eATVKj9xnBJOrTrj+KzTeKsE4A4QbQ5cKZ0RcawojY=";
++    hash = "sha256-AibXoazv1d79ORKF4CERMz0LauTxO2wAGohDd1szz5U=";
+   };
+ 
+-  npmDepsHash = "sha256-ZZ74CpmHsrxprQY+b33AVH8jGgPq/Z9tw3nrA23sNuE=";
++  npmDepsHash = "sha256-qR2DmvaflGcsACy4Jb91SY2XBB4HlCJOTG1iUHTSHUc=";
+ 
+   patches = [
+     # Fixes the permissions of the database being not set correctly
