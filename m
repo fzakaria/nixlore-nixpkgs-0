@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jasonodoom" <jasonodoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] npiet: 1.3f -> 1.3h
-Date: Sun, 22 Nov 2026 23:35:20 +0000
-Message-ID: <591744.merged.1795390520@nixpkgs.nixlore.dev>
-In-Reply-To: <591744@nixpkgs.nixlore.dev>
-References: <591744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dmt-core: fix dependencies and python 3.14 compatibility
+Date: Mon, 23 Nov 2026 00:08:10 +0000
+Message-ID: <591708.r6015264712@nixpkgs.nixlore.dev>
+In-Reply-To: <591708@nixpkgs.nixlore.dev>
+References: <591708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591744
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591708#pullrequestreview-6015264712
+X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 302250f3173fff310490d1ff60530d69fa9b8ae3.
+Approved.
+
+Reviewed-by: jasonodoom <jasonodoom@users.noreply.github.com>
