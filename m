@@ -1,53 +1,70 @@
-From: "colinxu2020" <colinxu2020@users.noreply.github.com>
+From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0
-Date: Mon, 23 Nov 2026 03:11:36 +0000
-Message-ID: <591951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0 Upstream Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.2.0/CHANGELOG.md
+Date: Mon, 23 Nov 2026 03:11:37 +0000
+Message-ID: <591951.patch.e1cac0a2c667@nixpkgs.nixlore.dev>
+In-Reply-To: <591951@nixpkgs.nixlore.dev>
+References: <591951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591951/commits/e1cac0a2c667210130539d5803a37821713af7f2
 X-GitHub-Login: colinxu2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.2.0/CHANGELOG.md
-
-This update includes the ReDoS fixes introduced in linkify-it-py 2.1.1, which port the fixes for CVE-2026-48801 and CVE-2026-59887. GHSA: https://github.com/tsutsu3/linkify-it-py/security/advisories/GHSA-8m2q-wq3r-6hq8 .
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Xu Colin <colinxu2020@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591951
-base-commit: c3887a8368c613aa507c722ff7266b291bfa8083
+ .../python-modules/linkify-it-py/default.nix  | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
+index 64a371b36281..5ea6a6faa2c9 100644
+--- a/pkgs/development/python-modules/linkify-it-py/default.nix
++++ b/pkgs/development/python-modules/linkify-it-py/default.nix
+@@ -3,34 +3,36 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  uc-micro-py,
++  pytest-timeout,
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "linkify-it-py";
+-  version = "2.0.3";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tsutsu3";
+     repo = "linkify-it-py";
+-    tag = "v${version}";
+-    hash = "sha256-BLwIityUZDVdSbvTpLf6QUlZUavWzG/45Nfffn18/vU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uFZBEBlM5IDN64ZydeNsUAZ2ssO4XRFPqPv5RoKEWwY=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [ uc-micro-py ];
++  build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "linkify_it" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-timeout
++  ];
+ 
+   meta = {
++    changelog = "https://github.com/tsutsu3/linkify-it-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Links recognition library with full unicode support";
+     homepage = "https://github.com/tsutsu3/linkify-it-py";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
