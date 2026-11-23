@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] fontconfig: 2.18.3 -> 2.18.4
-Date: Mon, 23 Nov 2026 03:25:58 +0000
-Message-ID: <591955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fontconfig: 2.18.3 -> 2.18.4
+Date: Mon, 23 Nov 2026 03:25:59 +0000
+Message-ID: <591955.patch.6c042dc184d6@nixpkgs.nixlore.dev>
+In-Reply-To: <591955@nixpkgs.nixlore.dev>
+References: <591955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591955/commits/6c042dc184d65ed19f702e9f0b5206a1ea340425
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #591676.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 535c6548dda476d185709824aa4dbb0282d44813)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591955
-base-commit: 1009af96b860ce634402afa54a6cd27244d6ee4a
+ pkgs/development/libraries/fontconfig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index cfd8168ca842..ae32a011d4cb 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fontconfig";
+-  version = "2.18.3";
++  version = "2.18.4";
+ 
+   outputs = [
+     "bin"
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # ref: https://github.com/NixOS/nixpkgs/pull/401037#discussion_r2055430206
+   src = fetchurl {
+     url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${finalAttrs.version}/fontconfig-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-T3tVSjjN94wDP2ZsiHHzdJ4UoJT2Wgf2MMke0LQ9NeM=";
++    hash = "sha256-lQE2N+/1+B1Icd0WzQmMJzJkwW0PnwsnzEO4GyeUvuM=";
+   };
+ 
+   nativeBuildInputs = [
