@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FraioVeio" <FraioVeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd_3_5, etcd_3_6: fix test with Go 1.27
-Date: Sat, 21 Nov 2026 13:29:40 +0000
-Message-ID: <587960.merged.1795267780@nixpkgs.nixlore.dev>
-In-Reply-To: <587960@nixpkgs.nixlore.dev>
-References: <587960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 18.19841.1
+Date: Mon, 23 Nov 2026 10:49:52 +0000
+Message-ID: <587988.r6020309867@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-6020309867
+X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8579c63fe26ea9913e8502f7c58f4d617b282590.
+Approved.
+
+Re-tested 6.28899.6 with `nixpkgs-review` on x86_64-linux, i3 on X11:
+
+- Builds fine and the app launches
+- Login and chat work
+- Tray icon shows up in i3bar and its context menu works (so `libdbusmenu` does the job without `libayatana-appindicator`)
+
+Also checked the upstream amd64 .deb: `libudev.so.1` is a direct `NEEDED` of the main binary, so dropping `systemd` from `runtimeDependencies` is fine since it stays in `buildInputs`, and the added libraries match the dlopen'd sonames (`libdbusmenu-glib`, `libgssapi_krb5`, `libspeechd`, `libpulse`).
+
+Thanks for addressing the feedback!
+
+Reviewed-by: FraioVeio <FraioVeio@users.noreply.github.com>
