@@ -1,33 +1,53 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apr: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Mon, 23 Nov 2026 14:09:18 +0000
-Message-ID: <592135.c7103562117@nixpkgs.nixlore.dev>
-In-Reply-To: <592135@nixpkgs.nixlore.dev>
-References: <592135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libxfont_1: drop
+Date: Mon, 23 Nov 2026 14:10:31 +0000
+Message-ID: <592142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592135#issuecomment-7103562117
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592142
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+the last libxfont_1 release was in november 2017, and it has long been unsupported. libxfont_2 has had numerous security releases since then, and it seems Very Bad that our lixbfont_1 is completely unpatched. it seems like most dependents have managed to migrate off in the last decade, so it seems like *long* past time for this one to go.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+related: #592120
 
-Command: `nixpkgs-review pr 592135 --package pkgsCross.aarch64-multiplatform.apr.tests --package pkgsCross.aarch64-multiplatform.apr --package apr.tests --package apr`
-Commit: `4fc1f1e1229362f465ca6b3f6c10b7fca5a19db2`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- apr.tests.pkg-config
-- pkgsCross.aarch64-multiplatform.apr.tests.pkg-config
-
-  ✅ 2 packages built:
-
-- apr
-- pkgsCross.aarch64-multiplatform.apr
+GitHub: https://github.com/NixOS/nixpkgs/pull/592142
+base-commit: dcde951d620a464a43500fd68cc120a86e623626
