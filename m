@@ -1,17 +1,27 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kernel updates for 2026-11-23
-Date: Mon, 23 Nov 2026 08:53:56 +0000
-Message-ID: <592004.r6018783166@nixpkgs.nixlore.dev>
-In-Reply-To: <592004@nixpkgs.nixlore.dev>
-References: <592004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: fix nh on 26.05
+Date: Mon, 23 Nov 2026 08:53:59 +0000
+Message-ID: <592022.c7095975807@nixpkgs.nixlore.dev>
+In-Reply-To: <592022@nixpkgs.nixlore.dev>
+References: <592022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592004#pullrequestreview-6018783166
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592022#issuecomment-7095975807
+X-GitHub-Login: Mr-Stoneman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I verified the hashes and they seem to be correct.
+## `nixpkgs-review` result
 
-Do we also need to update xanmod? In that case, we can remove `tools_128bit_types` entirely.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592022`
+Commit: `f2a7633d72e50cdfbb9563dab61b2310c6bea0dc`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nh
