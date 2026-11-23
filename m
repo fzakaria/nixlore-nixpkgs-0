@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytouchline-extended: 1.1.2 -> 1.3.1
-Date: Mon, 23 Nov 2026 10:00:28 +0000
-Message-ID: <592011.merged.1795428028@nixpkgs.nixlore.dev>
-In-Reply-To: <592011@nixpkgs.nixlore.dev>
-References: <592011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwts: 26.07.00 -> 26.11.00, add additional maintainer
+Date: Mon, 23 Nov 2026 10:01:36 +0000
+Message-ID: <592046.c7097398597@nixpkgs.nixlore.dev>
+In-Reply-To: <592046@nixpkgs.nixlore.dev>
+References: <592046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592011
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592046#issuecomment-7097398597
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80358f2c77e2b2b9e45519595d4105977a84dd1f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592046`
+Commit: `9c91cffaa82ee25409c977817653d45cff46eb21`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fwts
