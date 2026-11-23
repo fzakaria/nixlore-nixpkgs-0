@@ -1,41 +1,53 @@
-From: "Abdurrahman Hussain" <2321000+abuibrahim@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ziggity: 0.62.0 -> 0.66.0
-Date: Mon, 23 Nov 2026 05:07:49 +0000
-Message-ID: <591965.patch.5081aeae335d@nixpkgs.nixlore.dev>
-In-Reply-To: <591965@nixpkgs.nixlore.dev>
-References: <591965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pylondonair: init at 0.1.1
+Date: Mon, 23 Nov 2026 05:08:39 +0000
+Message-ID: <591966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591965/commits/5081aeae335dbac7c4077bcf59e60979fa79296c
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591966
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/simoarpe/ziggity/compare/v0.62.0...v0.66.0
+- https://pypi.org/project/pylondonair/
+- https://github.com/MichaelMKKelly/pylondonair
+- https://www.home-assistant.io/integrations/london_air
 
-Changelog: https://github.com/simoarpe/ziggity/releases/tag/v0.66.0
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/zi/ziggity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/zi/ziggity/package.nix b/pkgs/by-name/zi/ziggity/package.nix
-index 986ceec5b875..22852dbbeeb1 100644
---- a/pkgs/by-name/zi/ziggity/package.nix
-+++ b/pkgs/by-name/zi/ziggity/package.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ziggity";
--  version = "0.62.0";
-+  version = "0.66.0";
- 
-   src = fetchFromGitHub {
-     owner = "simoarpe";
-     repo = "ziggity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QnG99z3v9Eba3XAfH0+SSsDpp0D2UyQyIGDl00yW5wg=";
-+    hash = "sha256-QAW2cXr2pBLDD08rPye2ALWk0VvXoped3c0OtDb02W4=";
-   };
- 
-   zigDeps = zig.fetchDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/591966
+base-commit: 22e7699ff76db1ba5b2b0bb06b3c9017867e93c7
