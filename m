@@ -1,15 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 3.5.6 -> 3.6.2
-Date: Sun, 22 Nov 2026 09:42:31 +0000
-Message-ID: <590301.merged.1795340551@nixpkgs.nixlore.dev>
-In-Reply-To: <590301@nixpkgs.nixlore.dev>
-References: <590301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] amazon-ec2-utils: name EBS volumes with nvme-cli
+Date: Mon, 23 Nov 2026 07:54:40 +0000
+Message-ID: <590319.r6018125054@nixpkgs.nixlore.dev>
+In-Reply-To: <590319@nixpkgs.nixlore.dev>
+References: <590319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590301
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319#pullrequestreview-6018125054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 115e33dc926ad2d4ab318d12d3f3a00ff43140d8.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
