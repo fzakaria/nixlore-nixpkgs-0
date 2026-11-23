@@ -1,27 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redumper: 772 -> 773
-Date: Mon, 23 Nov 2026 18:10:00 +0000
-Message-ID: <592098.c7109752732@nixpkgs.nixlore.dev>
-In-Reply-To: <592098@nixpkgs.nixlore.dev>
-References: <592098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] libxfont_1: patch CVE-2026-109908 and CVE-2026-109920
+Date: Mon, 23 Nov 2026 18:11:41 +0000
+Message-ID: <592120.closed.1795457501@nixpkgs.nixlore.dev>
+In-Reply-To: <592120@nixpkgs.nixlore.dev>
+References: <592120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592098#issuecomment-7109752732
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592098`
-Commit: `b90cb083901e295c495a2df0f3e3776b74cec400`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- redumper
+Closed without merging.
