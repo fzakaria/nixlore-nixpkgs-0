@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex-acp: 2.8.0 -> 2.9.0
-Date: Mon, 23 Nov 2026 05:38:31 +0000
-Message-ID: <591967.merged.1795412311@nixpkgs.nixlore.dev>
-In-Reply-To: <591967@nixpkgs.nixlore.dev>
-References: <591967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.black-formatter: 2026.6.0 -> 2026.8.0
+Date: Mon, 23 Nov 2026 05:39:35 +0000
+Message-ID: <591931.r6017006449@nixpkgs.nixlore.dev>
+In-Reply-To: <591931@nixpkgs.nixlore.dev>
+References: <591931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591967
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591931#pullrequestreview-6017006449
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f383512e7be2a4cf2d1ea827e7b560fdb3bd1863.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
