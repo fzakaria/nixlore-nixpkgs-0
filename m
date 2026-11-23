@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt_12: 12.2.0 -> 12.2.1
-Date: Mon, 23 Nov 2026 15:58:54 +0000
-Message-ID: <588900.c7106419632@nixpkgs.nixlore.dev>
-In-Reply-To: <588900@nixpkgs.nixlore.dev>
-References: <588900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnissa-horizon-client: Use correct hash format in update script
+Date: Mon, 23 Nov 2026 16:48:30 +0000
+Message-ID: <588922.r6025622284@nixpkgs.nixlore.dev>
+In-Reply-To: <588922@nixpkgs.nixlore.dev>
+References: <588922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588900#issuecomment-7106419632
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588922#pullrequestreview-6025622284
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #592170
+Approved.
+
+Sorry for the late reply, missed the ping. Update script works as expected.
+
+Reviewed-by: muscaln <muscaln@users.noreply.github.com>
