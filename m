@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.batisteo.vscode-django: 1.15.0 -> 1.19.0
-Date: Mon, 23 Nov 2026 04:57:20 +0000
-Message-ID: <591504.merged.1795409840@nixpkgs.nixlore.dev>
-In-Reply-To: <591504@nixpkgs.nixlore.dev>
-References: <591504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyyaml: 6.0.3 -> 6.0.4
+Date: Mon, 23 Nov 2026 05:23:00 +0000
+Message-ID: <591510.merged.1795411380@nixpkgs.nixlore.dev>
+In-Reply-To: <591510@nixpkgs.nixlore.dev>
+References: <591510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591504
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591510
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f79482db8bbc31bc4af825597a6425e86a1f8e8f.
+Merged into staging as c3887a8368c613aa507c722ff7266b291bfa8083.
