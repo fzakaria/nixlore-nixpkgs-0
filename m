@@ -1,60 +1,58 @@
-From: "whoomee" <git@miglix.eu>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-pam: 1.7.2 -> 1.7.3
-Date: Mon, 23 Nov 2026 22:12:23 +0000
-Message-ID: <592299.patch.2f49c56b9ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <592299@nixpkgs.nixlore.dev>
-References: <592299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 158.0.8127.36 -> 158.0.8127.88
+Date: Mon, 23 Nov 2026 22:13:25 +0000
+Message-ID: <592300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592299/commits/2f49c56b9ed99138c8b01d2ba6b5f300b002a91d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592300
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da11e2726a0b7a7b9b3514b4771a0078d22b007e)
----
- pkgs/by-name/li/linux-pam/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html
 
-diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-index f8500bfac010..071331b1d20e 100644
---- a/pkgs/by-name/li/linux-pam/package.nix
-+++ b/pkgs/by-name/li/linux-pam/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPackages,
-   fetchFromGitHub,
--  fetchpatch,
-   flex,
-   db4,
-   gettext,
-@@ -36,25 +35,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linux-pam";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "linux-pam";
-     repo = "linux-pam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=";
-+    hash = "sha256-K/LgnUNQSInQRNOxkw46yOOXhjd7zIV2T6GB1KrYZso=";
-   };
- 
-   __structuredAttrs = true;
- 
--  patches = [
--    (fetchpatch {
--      name = "secure-opendir-fix-error-handling.patch";
--      url = "https://github.com/linux-pam/linux-pam/commit/dd62bac17221911106de165607c6925ea54b18d1.patch?full_index=1";
--      hash = "sha256-ddgDYdVfdXfTaMFV1hO3RJX9w1NHmE7yi3PxsHOdpvY=";
--    })
--  ]
--  ++ lib.optionals withSelinux [
-+  patches = lib.optionals withSelinux [
-     ./selinux-lockdir.patch
-   ];
- 
+This update includes 1 security fixes.
+
+CVEs:
+CVE-2026-134401
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592300
+base-commit: b25594d191fbfc0c42b2f128817a07c9ad9d1347
