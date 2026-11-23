@@ -1,54 +1,49 @@
-From: =?utf-8?q?Samu_N=C3=A9meth?= <nemeth.samu.0202@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qtile: missing test dependency, incorrect name
-Date: Mon, 23 Nov 2026 06:14:30 +0000
-Message-ID: <591983.patch.9335890e3845@nixpkgs.nixlore.dev>
-In-Reply-To: <591983@nixpkgs.nixlore.dev>
-References: <591983@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.elpi:_4.0.1_=E2=86=92_4.1.1?=
+Date: Mon, 23 Nov 2026 06:16:48 +0000
+Message-ID: <591984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591983/commits/9335890e384555457be469f0773da91d4d74f320
-X-GitHub-Login: samunemeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591984
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a missing test dependency, `pytest-timeout`. Corrected an
-incorrect name that remained after copying a file.
----
- nixos/tests/qtile/config.nix                      | 2 +-
- pkgs/development/python-modules/qtile/default.nix | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/tests/qtile/config.nix b/nixos/tests/qtile/config.nix
-index c2d74b95f35a..d5ee7c5b752f 100644
---- a/nixos/tests/qtile/config.nix
-+++ b/nixos/tests/qtile/config.nix
-@@ -3,7 +3,7 @@
-   fetchurl,
- }:
- stdenvNoCC.mkDerivation {
--  name = "qtile-extras-config";
-+  name = "qtile-config";
-   version = "0.0.1";
- 
-   src = fetchurl {
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index d9a67cf0b454..c6ace73e8465 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -53,6 +53,7 @@
-   pytest-asyncio,
-   pytest-httpbin,
-   pytest-rerunfailures,
-+  pytest-timeout,
-   writableTmpDirAsHomeHook,
-   anyio,
-   fontconfig,
-@@ -156,6 +157,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-asyncio
-     pytest-httpbin
-     pytest-rerunfailures
-+    pytest-timeout
-     writableTmpDirAsHomeHook
-     anyio
-     gdk-pixbuf
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591984
+base-commit: 34901f88279ba451a2850662b0c41357f3a112a1
