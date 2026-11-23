@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pymupdf: fix build for swig 4.5
-Date: Mon, 23 Nov 2026 20:30:45 +0000
-Message-ID: <592243.rc4671609983@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 20:31:20 +0000
+Message-ID: <592243.rc4671616518@nixpkgs.nixlore.dev>
 In-Reply-To: <592243.rc4671558493@nixpkgs.nixlore.dev>
 References: <592243@nixpkgs.nixlore.dev> <592243.rc4671558493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#discussion_r4671609983
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#discussion_r4671616518
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      name = "src/extra.i: fix for swig-4.5";
 
-Thank you, fixed.
+I still has spaces. That's not a good filename.
