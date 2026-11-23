@@ -1,59 +1,53 @@
-From: "Samuel Holland" <samuel@sholland.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] build-support/rustc-wrapper: override link-self-contained
-Date: Mon, 23 Nov 2026 00:05:13 +0000
-Message-ID: <591914.patch.9f5abd14a921@nixpkgs.nixlore.dev>
-In-Reply-To: <591914@nixpkgs.nixlore.dev>
-References: <591914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freescout: 1.8.251 -> 1.8.252
+Date: Mon, 23 Nov 2026 00:06:53 +0000
+Message-ID: <591915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591914/commits/9f5abd14a9213d50d42494dfa75f24dd6bc99927
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591915
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some projects put "-C link-self-contained=yes" in the per-target
-rustflags in their .cargo/config.toml[1]. We always want to use the
-system libc and libunwind, not anything shipped with rustc, so make
-sure to turn this back off for all (dynamic and static) musl targets.
+https://github.com/freescout-help-desk/freescout/releases/tag/1.8.252
 
-[1]: https://github.com/BurntSushi/ripgrep/commit/c33f6237199cd3ae
+Fixes: GHSA-vj9c-fmjf-j8mg, GHSA-qf7m-8wm8-vg65, GHSA-jw5r-h8p3-m2cw, GHSA-r58q-pvpq-f68j
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/build-support/rust/rustc-wrapper/default.nix      | 8 +++++---
- pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh | 4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-index 6b4de1c2964d..da16ca2db243 100644
---- a/pkgs/build-support/rust/rustc-wrapper/default.nix
-+++ b/pkgs/build-support/rust/rustc-wrapper/default.nix
-@@ -25,9 +25,11 @@ let
-   # applied to the target.  It's fine to do this for -crt-static,
-   # because rustc does not support +crt-static host platforms
-   # anyway.
--  defaultArgs = lib.optionalString (
--    with rustc-unwrapped.stdenv.targetPlatform; isMusl && !isStatic
--  ) "-C target-feature=-crt-static";
-+  defaultArgs = lib.concatStringsSep " " (
-+    with rustc-unwrapped.stdenv.targetPlatform;
-+    lib.optional isMusl "-C link-self-contained=no"
-+    ++ lib.optional (isMusl && !isStatic) "-C target-feature=-crt-static"
-+  );
- in
- runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
-   {
-diff --git a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-index ecc52ec64bf0..90428c63664c 100644
---- a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-+++ b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-@@ -27,8 +27,8 @@ while [[ $# -gt 0 ]]; do
-     shift
- done
- 
--extraBefore=(@defaultArgs@ "${defaultSysroot[@]}")
--extraAfter=($@extraFlagsVar@)
-+extraBefore=("${defaultSysroot[@]}")
-+extraAfter=(@defaultArgs@ $@extraFlagsVar@)
- 
- # Optionally print debug info.
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
+GitHub: https://github.com/NixOS/nixpkgs/pull/591915
+base-commit: c575a82d918e14b59e4b6e8f52d899545d931bfb
