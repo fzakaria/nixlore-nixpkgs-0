@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
-Date: Mon, 23 Nov 2026 12:02:23 +0000
-Message-ID: <562933.c7100413766@nixpkgs.nixlore.dev>
-In-Reply-To: <562933@nixpkgs.nixlore.dev>
-References: <562933@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Mon, 23 Nov 2026 14:17:45 +0000
+Message-ID: <562905.c7103781066@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#issuecomment-7100413766
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-7103781066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Branchoff of master / end of restriction of breaking changes has been delayed, so unfortunately this will have to sit a bit longer.
-
-Also, while I do have a lot of experience with strictDeps/structuredAttrs by now, I don't know dart/flutter, so ideally I'd like someone who does to take a look at the whole PR to see if I didn't miss anything (like things that may have effect on out-of-tree consumers) and give their stamp of approval.
+Periodic merge from `master` into [`staging-next-26.11`](https://github.com/NixOS/nixpkgs/tree/staging-next-26.11) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/45192262688).
