@@ -1,15 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: enable tests
-Date: Mon, 23 Nov 2026 22:04:59 +0000
-Message-ID: <592215.c7115301769@nixpkgs.nixlore.dev>
-In-Reply-To: <592215@nixpkgs.nixlore.dev>
-References: <592215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf: fix build for swig 4.5
+Date: Mon, 23 Nov 2026 22:09:28 +0000
+Message-ID: <592243.rc4672691387@nixpkgs.nixlore.dev>
+In-Reply-To: <592243.rc4671558493@nixpkgs.nixlore.dev>
+References: <592243@nixpkgs.nixlore.dev> <592243.rc4671558493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592215#issuecomment-7115301769
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592243#discussion_r4672691387
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, good call. I forgot we now have a decent way to disable individual meson tests. We probably should eventually go through all packages with meson in native inputs and check disabled and see if we can flip them. I'll take a look at this tomorrow.
+> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+> @@ -68,6 +68,13 @@ buildPythonPackage (finalAttrs: {
+>        url = "https://github.com/pymupdf/PyMuPDF/commit/b2c8f3a859fed35c379a44df566f770dc3e18605.patch";
+>        hash = "sha256-YW1UtGhDJh69YKPCtZS7MqsisbltEKZeGMFU3RUQVHw=";
+>      })
+> +    # PyMuPDF 1.28.2 uses PyString_FromString, which only compiled because
+> +    # SWIG <= 4.4 emitted Py2 compat macros; SWIG 4.5 removed them.
+> +    (fetchpatch {
+> +      name = "src/extra.i: fix for swig-4.5";
+
+Fixed the older patch name to drop spaces also.
