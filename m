@@ -1,51 +1,51 @@
-From: "Assistant" <Assistant@users.noreply.github.com>
+From: "Assistant" <assistant.moetron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twitch-chat-downloader: 2.5.5 -> 2.5.6
-Date: Mon, 23 Nov 2026 13:30:17 +0000
-Message-ID: <592125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twitch-chat-downloader: 2.5.5 -> 2.5.6
+Date: Mon, 23 Nov 2026 13:30:18 +0000
+Message-ID: <592125.patch.acb8a5938fa7@nixpkgs.nixlore.dev>
+In-Reply-To: <592125@nixpkgs.nixlore.dev>
+References: <592125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592125/commits/acb8a5938fa7024234f4fe207595773ce5c19963
 X-GitHub-Login: Assistant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to [version 2.5.6](https://github.com/TheDrHax/Twitch-Chat-Downloader/releases/tag/2.5.6), removed client ID substitution since it was fixed upstream.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592125
-base-commit: 91e8120f66d9b1e913e53d97ac4b20974f2cf196
+ pkgs/by-name/tw/twitch-chat-downloader/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/tw/twitch-chat-downloader/package.nix b/pkgs/by-name/tw/twitch-chat-downloader/package.nix
+index edd59e0c56ca..dccd638ee930 100644
+--- a/pkgs/by-name/tw/twitch-chat-downloader/package.nix
++++ b/pkgs/by-name/tw/twitch-chat-downloader/package.nix
+@@ -6,7 +6,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "twitch-chat-downloader";
+-  version = "2.5.5";
++  version = "2.5.6";
+   pyproject = true;
+ 
+   # NOTE: Using maintained fork because upstream has stopped working, and it has
+@@ -16,18 +16,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "TheDrHax";
+     repo = "twitch-chat-downloader";
+     rev = finalAttrs.version;
+-    hash = "sha256-9wIp0uttVBOdexOMb8VvpUEEdZ97SGSlZcFQ4jM/tqM=";
++    hash = "sha256-OhnAUboA/LjiB7AVqbNEVZIDSMePV1kOsMZPFB43S44=";
+   };
+ 
+   build-system = [ python3Packages.setuptools ];
+ 
+-  postPatch = ''
+-    # Update client ID for Twitch changes
+-    # See: <https://github.com/TheDrHax/Twitch-Chat-Downloader/pull/16>
+-    substituteInPlace tcd/example.settings.json \
+-      --replace-fail jzkbprff40iqj646a697cyrvl0zt2m6 kd1unb4b3q4t58fwlpcbzcbnm76a8fp
+-  '';
+-
+   dependencies = with python3Packages; [
+     iso8601
+     progressbar2
