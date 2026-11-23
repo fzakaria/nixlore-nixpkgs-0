@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic-rest-server: 0.14.0 -> 0.15.0
-Date: Mon, 23 Nov 2026 23:15:10 +0000
-Message-ID: <592315.c7116740143@nixpkgs.nixlore.dev>
-In-Reply-To: <592315@nixpkgs.nixlore.dev>
-References: <592315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alcom{,-unwrapped}: add patch to launch Unity under unityhub's fhsEnv
+Date: Mon, 23 Nov 2026 23:15:21 +0000
+Message-ID: <592312.c7116744156@nixpkgs.nixlore.dev>
+In-Reply-To: <592312@nixpkgs.nixlore.dev>
+References: <592312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592315#issuecomment-7116740143
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592312#issuecomment-7116744156
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #592319
+In the interest of avoiding annoying conflicts, maybe we should merge #591203 first, then I just rebase this PR afterward
