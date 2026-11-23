@@ -1,41 +1,15 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] maintainers/github-teams.json: Automated sync
-Date: Mon, 23 Nov 2026 21:26:24 +0000
-Message-ID: <592270.patch.e2ffc6bd4c7c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_094/100]_cpp-utilities:_enable_strictDeps,_structuredAtt?= =?utf-8?q?rs,_add_pkgConfigModul=E2=80=A6?=
+Date: Mon, 23 Nov 2026 21:26:25 +0000
+Message-ID: <592270.patch.ac241e4d699e@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/e2ffc6bd4c7cbaeb914b5381398908ae460d52a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/ac241e4d699efa796c9cafadc27cf5a0254d24b6
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 2b89375e9330..29e7212a8ff8 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -185,6 +185,7 @@
-       "samuela": 226872
-     },
-     "members": {
-+      "81reap": 20740005,
-       "ethancedwards8": 60861925
-     },
-     "name": "cuda-maintainers"
-@@ -950,7 +951,9 @@
-     "members": {
-       "dramforever": 2818072,
-       "fgaz": 8182846,
--      "jonhermansen": 660911
-+      "jonhermansen": 660911,
-+      "ju1m": 21160136,
-+      "liberodark": 4238928
-     },
-     "name": "RISC-V"
-   },
+[nixlore: commit ac241e4d699efa796c9cafadc27cf5a0254d24b6 is a merge and has no patch of its own.]
