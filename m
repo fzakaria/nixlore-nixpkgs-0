@@ -1,44 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-whiskers: 2.9.0 -> 2.10.0
-Date: Mon, 23 Nov 2026 21:23:27 +0000
-Message-ID: <592269.patch.1da3bc4817eb@nixpkgs.nixlore.dev>
-In-Reply-To: <592269@nixpkgs.nixlore.dev>
-References: <592269@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages.graphql-core: 3.2.13 -> 3.3.2; python3Packages.gql: 4.0.0 -> 4.4.0
+Date: Mon, 23 Nov 2026 21:24:51 +0000
+Message-ID: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592269/commits/1da3bc4817eb076e1d448a80f056f7fc87625516
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catppuccin-whiskers/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- python3Packages.graphql-core: 3.2.13 -> 3.3.2
+- python3Packages.gql: 4.0.0 -> 4.4.0
 
-diff --git a/pkgs/by-name/ca/catppuccin-whiskers/package.nix b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-index dcac63458ac4..dd8930dc6c32 100644
---- a/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-whiskers/package.nix
-@@ -5,7 +5,7 @@
-   nix-update-script,
- }:
- let
--  version = "2.9.0";
-+  version = "2.10.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "catppuccin-whiskers";
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage {
-     owner = "catppuccin";
-     repo = "whiskers";
-     tag = "v${version}";
--    hash = "sha256-KU2cHBtz9rdfhulINRaQm+YZ7n8OBULrSHSSxmoitnk=";
-+    hash = "sha256-ca8wKCaE6S/Rqw2I1lDbNAlN/D1wHUgXzv7JIxgeOvk=";
-   };
- 
--  cargoHash = "sha256-40IPDdxKTWYxsCfsECsXDGwfxXiTEIelxIGAFv3xlU4=";
-+  cargoHash = "sha256-IxkNPl6GkNVb/71O7wHo9Ld9E42Rx0l3SJdb1J4NoOI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+python3Packages.gql is failing tests on master and this seemed easier than figuring out why.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592270
+base-commit: eca541073706579503f550bcba7916085e480dfd
