@@ -1,53 +1,91 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.marantz-rs232: init at 2.1.1
-Date: Mon, 23 Nov 2026 05:19:30 +0000
-Message-ID: <591970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.marantz-rs232: init at 2.1.1
+Date: Mon, 23 Nov 2026 05:19:31 +0000
+Message-ID: <591970.patch.39dcb30745f6@nixpkgs.nixlore.dev>
+In-Reply-To: <591970@nixpkgs.nixlore.dev>
+References: <591970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591970/commits/39dcb30745f6da00e279344c66ab9f7145f87232
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/marantz-rs232/2.1.1/
-- https://github.com/home-assistant-libs/marantz-rs232
-- https://www.home-assistant.io/integrations/marantz_rs232/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591970
-base-commit: 22e7699ff76db1ba5b2b0bb06b3c9017867e93c7
+ .../python-modules/marantz-rs232/default.nix  | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/marantz-rs232/default.nix
+
+diff --git a/pkgs/development/python-modules/marantz-rs232/default.nix b/pkgs/development/python-modules/marantz-rs232/default.nix
+new file mode 100644
+index 000000000000..982168122d12
+--- /dev/null
++++ b/pkgs/development/python-modules/marantz-rs232/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pyprojectVersionPatchHook,
++  pytest-asyncio,
++  pytest-timeout,
++  pytestCheckHook,
++  serialx,
++  uv-build,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "marantz-rs232";
++  version = "2.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "marantz-rs232";
++    tag = finalAttrs.version;
++    hash = "sha256-t/3TQNvwwqwWkcKC3lEmM9iJK6vjJ5WgqvP1fbC82vI=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.8.4,<0.9.0" "uv_build>=0.8.4"
++  '';
++
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++
++  build-system = [ uv-build ];
++
++  dependencies = [ serialx ] ++ serialx.optional-dependencies.esphome;
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "marantz_rs232" ];
++
++  meta = {
++    description = "Async library to control Marantz receivers over RS232";
++    homepage = "https://github.com/home-assistant-libs/marantz-rs232";
++    changelog = "https://github.com/home-assistant-libs/marantz-rs232/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++    mainProgram = "marantz-rs232";
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6c7a7b0cc87..7aba6187ffb9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10670,6 +10670,8 @@ self: super: with self; {
+ 
+   mapclassify = callPackage ../development/python-modules/mapclassify { };
+ 
++  marantz-rs232 = callPackage ../development/python-modules/marantz-rs232 { };
++
+   mariadb = callPackage ../development/python-modules/mariadb { };
+ 
+   marimo = callPackage ../development/python-modules/marimo { };
