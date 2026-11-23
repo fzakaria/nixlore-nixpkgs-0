@@ -1,41 +1,40 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: 4.8.3 -> 4.8.4
-Date: Mon, 23 Nov 2026 05:17:08 +0000
-Message-ID: <591969.patch.409c97abf016@nixpkgs.nixlore.dev>
-In-Reply-To: <591969@nixpkgs.nixlore.dev>
-References: <591969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylondonair: init at 0.1.1
+Date: Mon, 23 Nov 2026 05:19:14 +0000
+Message-ID: <591966.c7092303805@nixpkgs.nixlore.dev>
+In-Reply-To: <591966@nixpkgs.nixlore.dev>
+References: <591966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591969/commits/409c97abf016828236d87f95e80821e58d36eb05
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591966#issuecomment-7092303805
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/spesmilo/electrum/blob/4.8.4/RELEASE-NOTES
-Diff: https://github.com/spesmilo/electrum/compare/4.8.3...4.8.4
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: Ryan Omasta <git@ryand.ca>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 591966`
+Commit: [`35e8368b7376ac57381edf5d753e6dd64326ca6f`](https://github.com/NixOS/nixpkgs/commit/35e8368b7376ac57381edf5d753e6dd64326ca6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35e8368b7376ac57381edf5d753e6dd64326ca6f..pull/591966/head))
+Merge: [`411d41aaa956507978c347aa0778dbfb3c628900`](https://github.com/NixOS/nixpkgs/commit/411d41aaa956507978c347aa0778dbfb3c628900)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45116745594/attempts/1
+
 ---
- pkgs/applications/misc/electrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index debd70b8af71..267b60f07281 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -14,12 +14,12 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "electrum";
--  version = "4.8.3";
-+  version = "4.8.4";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${finalAttrs.version}/Electrum-${finalAttrs.version}.tar.gz";
--    hash = "sha256-30H6guV59yCjhZv/neCd2Yu5MHmwH6KXO3P9vb/ecog=";
-+    hash = "sha256-s8vu/jfoT2L2zsCW7sKAhdepkJeEHrlsnuPpvsILA2c=";
-   };
- 
-   build-system = [ python3.pkgs.setuptools ];
+- python314Packages.pylondonair
+- python313Packages.pylondonair
+- tests.home-assistant-components.london_air
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pylondonair
+- python314Packages.pylondonair
+- tests.home-assistant-components.london_air
