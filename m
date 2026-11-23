@@ -1,40 +1,30 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 23 Nov 2026 05:30:27 +0000
-Message-ID: <591974.patch.5edea16ca910@nixpkgs.nixlore.dev>
-In-Reply-To: <591974@nixpkgs.nixlore.dev>
-References: <591974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 2.8.0 -> 2.9.0
+Date: Mon, 23 Nov 2026 05:31:36 +0000
+Message-ID: <591967.c7092482748@nixpkgs.nixlore.dev>
+In-Reply-To: <591967@nixpkgs.nixlore.dev>
+References: <591967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591974/commits/5edea16ca910b138eab2fd25bdf7d14993753058
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591967#issuecomment-7092482748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@tpansino wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 17395f607ca3..391bd9e45bcd 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5037,7 +5037,8 @@
-       ];
-     "nature_remo" =
-       ps: with ps; [
--      ]; # missing inputs: aionatureremo
-+        aionatureremo
-+      ];
-     "neato" =
-       ps: with ps; [
-         pybotvac
-@@ -9536,6 +9537,7 @@
-     "namecheapdns"
-     "nanoleaf"
-     "nasweb"
-+    "nature_remo"
-     "neato"
-     "nederlandse_spoorwegen"
-     "neopool"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tpansino is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tpansino is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
