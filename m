@@ -1,73 +1,39 @@
-From: "Nidhish Chauhan" <solemnsquire@gmail.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] awkaster: init at 0-unstable-2023-01-21
-Date: Mon, 23 Nov 2026 21:25:28 +0000
-Message-ID: <592270.patch.74f62dc7a944@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] rspamd: 4.3.0 -> 4.3.1
+Date: Mon, 23 Nov 2026 21:25:29 +0000
+Message-ID: <592270.patch.c226d12e189d@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/74f62dc7a944c1efff58a1fae02ca442c01ec4fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/c226d12e189d36e48527dd29e187c43cf11f63c1
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/rspamd/rspamd/releases/tag/4.3.1
 ---
- pkgs/by-name/aw/awkaster/package.nix | 48 ++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/aw/awkaster/package.nix
+ pkgs/by-name/rs/rspamd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awkaster/package.nix b/pkgs/by-name/aw/awkaster/package.nix
-new file mode 100644
-index 000000000000..b45113ed9915
---- /dev/null
-+++ b/pkgs/by-name/aw/awkaster/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gawk,
-+  makeWrapper,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "awkaster";
-+  version = "0-unstable-2023-01-21";
-+
-+  src = fetchFromGitHub {
-+    owner = "TheMozg";
-+    repo = "awk-raycaster";
-+    rev = "ac7f1b03554ca1c662ea2951cdd9f0b586075890";
-+    hash = "sha256-g8jrVCQsdEASzE0HUpACQIhMslXbBpMH9Z7+rYVwEqg=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 awkaster.awk \
-+                    $out/share/awkaster/awkaster.awk
-+
-+    makeWrapper ${gawk}/bin/gawk \
-+                $out/bin/awkaster \
-+                --add-flags "-f $out/share/awkaster/awkaster.awk"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Pseudo-3D raycasting shooter written completely in gawk";
-+    homepage = "https://github.com/TheMozg/awk-raycaster";
-+    mainProgram = "awkaster";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ castorNova2 ];
-+  };
-+})
+diff --git a/pkgs/by-name/rs/rspamd/package.nix b/pkgs/by-name/rs/rspamd/package.nix
+index b976ba449abe..9650d71ffe4c 100644
+--- a/pkgs/by-name/rs/rspamd/package.nix
++++ b/pkgs/by-name/rs/rspamd/package.nix
+@@ -47,13 +47,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rspamd";
+-  version = "4.3.0";
++  version = "4.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rspamd";
+     repo = "rspamd";
+     tag = finalAttrs.version;
+-    hash = "sha256-NayoyFtWLDbQ/ZMDEprQ8e6VGS3Oce9z9hGoNO9at5Y=";
++    hash = "sha256-pHAJ5PyZsru4jryYDTYSoFY7QwfK9/AV3TzfNGCzvcY=";
+   };
+ 
+   nativeBuildInputs = [
