@@ -1,17 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] treewide: use nix-update-script in packages using fetchFromRadicle
-Date: Mon, 23 Nov 2026 10:09:38 +0000
-Message-ID: <564685.c7097570751@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 10:51:47 +0000
+Message-ID: <564685.c7098616234@nixpkgs.nixlore.dev>
 In-Reply-To: <564685@nixpkgs.nixlore.dev>
 References: <564685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564685#issuecomment-7097570751
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564685#issuecomment-7098616234
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenzleutgeb I think the reason why the merge bot failed is because `radicle-tui` is marked as broken, so its maintainer list is not fetched, causing the bot to think there is no one who is a maintainer of all touched packages.
+> [@faukah](https://github.com/faukah) could you perhaps explain the reason for reacting "😕" to [#564685 (comment)](https://github.com/NixOS/nixpkgs/pull/564685#issuecomment-7096529624)? I didn't mean any harm, apparently I missed that not _all_ packages touched are maintained by the Radicle maintainer team. Sorry.
 
-But assuming I didn't miss anything all packages affected by this PR should be maintained by `lib.teams.radicle`, so if the bot were able to see the maintainers of broken packages, you should have been able to merge this.
+Oh, no worries, this was not meant as dissatisfaction about your actions _at all_, sorry if it seems that way. I was simply sad it didn't get merged because of
+> not _all_ packages touched are maintained by the Radicle maintainer team
+
+my bad, should've thought for a second or two longer on how this might come across to other people. :-)
