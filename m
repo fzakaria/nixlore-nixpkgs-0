@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.fzf-lua: 0.0.2777-1 -> 0.0.2781-1
-Date: Mon, 23 Nov 2026 22:01:50 +0000
-Message-ID: <592048.merged.1795471310@nixpkgs.nixlore.dev>
-In-Reply-To: <592048@nixpkgs.nixlore.dev>
-References: <592048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allegro4: disable auto updates
+Date: Mon, 23 Nov 2026 23:07:03 +0000
+Message-ID: <592020.merged.1795475223@nixpkgs.nixlore.dev>
+In-Reply-To: <592020@nixpkgs.nixlore.dev>
+References: <592020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592048
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592020
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a60bb8488e31cc8daa93f9ab576686787feae18.
+Merged into master as eadf243abc692c343be23c4f5542fccb4b64049a.
