@@ -1,51 +1,40 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.proton-core: disable pytestCheck on darwin
-Date: Mon, 23 Nov 2026 11:55:53 +0000
-Message-ID: <592090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.proton-core: disable pytestCheck on darwin
+Date: Mon, 23 Nov 2026 11:55:54 +0000
+Message-ID: <592090.patch.44e34f6054f4@nixpkgs.nixlore.dev>
+In-Reply-To: <592090@nixpkgs.nixlore.dev>
+References: <592090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592090/commits/44e34f6054f4aef507091b71716dfadb17ff6a16
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592090
-base-commit: 7a6b3f67e65ac456bd1f96f1f664231e9026d0b1
+ pkgs/development/python-modules/proton-core/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/proton-core/default.nix b/pkgs/development/python-modules/proton-core/default.nix
+index 8c1c8ebe3731..d21d5fcd5107 100644
+--- a/pkgs/development/python-modules/proton-core/default.nix
++++ b/pkgs/development/python-modules/proton-core/default.nix
+@@ -11,6 +11,7 @@
+   pytestCheckHook,
+   pyotp,
+   pytest-cov-stub,
++  stdenv,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -43,6 +44,9 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "proton" ];
+ 
++  # The hook aborts when trying to collect tests on Darwin
++  dontUsePytestCheck = stdenv.hostPlatform.isDarwin;
++
+   disabledTestPaths = [
+     # Single test, requires internet connection
+     "tests/test_alternativerouting.py"
