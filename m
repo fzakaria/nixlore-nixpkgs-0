@@ -1,32 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nidhish Chauhan" <solemnsquire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] clickhouse-lts: 26.8.37.168-lts -> 26.8.44.3-lts
-Date: Mon, 23 Nov 2026 21:25:27 +0000
-Message-ID: <592270.patch.f352a6f91e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] awkaster: init at 0-unstable-2023-01-21
+Date: Mon, 23 Nov 2026 21:25:28 +0000
+Message-ID: <592270.patch.74f62dc7a944@nixpkgs.nixlore.dev>
 In-Reply-To: <592270@nixpkgs.nixlore.dev>
 References: <592270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/f352a6f91e184d5c018cf22fc2f466a6ed23fb83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592270/commits/74f62dc7a944c1efff58a1fae02ca442c01ec4fb
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/aw/awkaster/package.nix | 48 ++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/aw/awkaster/package.nix
 
-diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
-index 814b3e0f01c2..d8ef88eabbbe 100644
---- a/pkgs/by-name/cl/clickhouse/lts.nix
-+++ b/pkgs/by-name/cl/clickhouse/lts.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.8.37.168-lts";
--  rev = "40e366b2afbe912fd1985c300b3ccaae2a2d5b54";
--  hash = "sha256-jr/xNxIhqmNgEBhVzMoXTBFIRR2H1AMLTMNfY8s7DL0=";
-+  version = "26.8.44.3-lts";
-+  rev = "46094a8d754e9c6b9412ac8db6c1486f07768119";
-+  hash = "sha256-HfpIOFaWsMp2aGAwgW4IQRt4IqJr8Cfp9INPPaqRqa0=";
-   lts = true;
- }
+diff --git a/pkgs/by-name/aw/awkaster/package.nix b/pkgs/by-name/aw/awkaster/package.nix
+new file mode 100644
+index 000000000000..b45113ed9915
+--- /dev/null
++++ b/pkgs/by-name/aw/awkaster/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gawk,
++  makeWrapper,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "awkaster";
++  version = "0-unstable-2023-01-21";
++
++  src = fetchFromGitHub {
++    owner = "TheMozg";
++    repo = "awk-raycaster";
++    rev = "ac7f1b03554ca1c662ea2951cdd9f0b586075890";
++    hash = "sha256-g8jrVCQsdEASzE0HUpACQIhMslXbBpMH9Z7+rYVwEqg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 awkaster.awk \
++                    $out/share/awkaster/awkaster.awk
++
++    makeWrapper ${gawk}/bin/gawk \
++                $out/bin/awkaster \
++                --add-flags "-f $out/share/awkaster/awkaster.awk"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Pseudo-3D raycasting shooter written completely in gawk";
++    homepage = "https://github.com/TheMozg/awk-raycaster";
++    mainProgram = "awkaster";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ castorNova2 ];
++  };
++})
