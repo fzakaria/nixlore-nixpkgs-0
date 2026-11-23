@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycaption: 2.3.16 -> 2.3.17
-Date: Mon, 23 Nov 2026 01:57:17 +0000
-Message-ID: <591937.patch.d47e8c121426@nixpkgs.nixlore.dev>
-In-Reply-To: <591937@nixpkgs.nixlore.dev>
-References: <591937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recomplauncher{,-unwrapped}: init at 0.90.0-beta.68
+Date: Mon, 23 Nov 2026 02:00:13 +0000
+Message-ID: <591924.c7089582115@nixpkgs.nixlore.dev>
+In-Reply-To: <591924@nixpkgs.nixlore.dev>
+References: <591924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591937/commits/d47e8c121426ccf169081a3ed8528f2fd84dec67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591924#issuecomment-7089582115
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycaption/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pycaption/default.nix b/pkgs/development/python-modules/pycaption/default.nix
-index a85f33fc048c..039f762b765d 100644
---- a/pkgs/development/python-modules/pycaption/default.nix
-+++ b/pkgs/development/python-modules/pycaption/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pycaption";
--  version = "2.3.16";
-+  version = "2.3.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pbs";
-     repo = "pycaption";
-     tag = finalAttrs.version;
--    hash = "sha256-UB36+tder06D3TLuVWAae+djcVcQBZCwPFXPD9+klWY=";
-+    hash = "sha256-+uxNTbPp+xRsxoLKmAPIcDM6QI2IpFwS84GDdnCJgNI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 591924`
+Commit: [`bb2848832d70c3c4792497701ae543bed7908c23`](https://github.com/NixOS/nixpkgs/commit/bb2848832d70c3c4792497701ae543bed7908c23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb2848832d70c3c4792497701ae543bed7908c23..pull/591924/head))
+Merge: [`a978a0a6d5eb3f41b68b2a8a1dda39ca2b50856b`](https://github.com/NixOS/nixpkgs/commit/a978a0a6d5eb3f41b68b2a8a1dda39ca2b50856b)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/45095944780/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- recomplauncher-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- recomplauncher-unwrapped
