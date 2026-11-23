@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.writeGpuTestPython: support structured attributes
-Date: Mon, 23 Nov 2026 01:01:39 +0000
-Message-ID: <591875.merged.1795395699@nixpkgs.nixlore.dev>
-In-Reply-To: <591875@nixpkgs.nixlore.dev>
-References: <591875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pamqp: 5.0.0 -> 6.0.0
+Date: Mon, 23 Nov 2026 01:34:19 +0000
+Message-ID: <591900.merged.1795397659@nixpkgs.nixlore.dev>
+In-Reply-To: <591900@nixpkgs.nixlore.dev>
+References: <591900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591875
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591900
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24e3be1583974f6a9e8b5d6b1569e0a6c979086c.
+Merged into master as 289e64c3c554789246f2ce4afaa635ff6be96818.
