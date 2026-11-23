@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.184.2 -> 1.185.0
-Date: Mon, 23 Nov 2026 10:57:40 +0000
-Message-ID: <592073.c7098789518@nixpkgs.nixlore.dev>
-In-Reply-To: <592073@nixpkgs.nixlore.dev>
-References: <592073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaction-plugins: recurse into
+Date: Mon, 23 Nov 2026 11:05:16 +0000
+Message-ID: <592063.r6020550541@nixpkgs.nixlore.dev>
+In-Reply-To: <592063@nixpkgs.nixlore.dev>
+References: <592063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592073#issuecomment-7098789518
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592063#pullrequestreview-6020550541
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM.
 
-Command: `nixpkgs-review pr 592073`
-Commit: `817be5230c64b31d2fff27ebd2492f83be399d83`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- qovery-cli
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
