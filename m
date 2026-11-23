@@ -1,13 +1,13 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] amazon-ec2-utils: name EBS volumes with nvme-cli
-Date: Mon, 23 Nov 2026 08:53:58 +0000
-Message-ID: <590319.rc4663580416@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 09:10:34 +0000
+Message-ID: <590319.rc4663736889@nixpkgs.nixlore.dev>
 In-Reply-To: <590319.rc4663526316@nixpkgs.nixlore.dev>
 References: <590319@nixpkgs.nixlore.dev> <590319.rc4663526316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319#discussion_r4663580416
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319#discussion_r4663736889
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +# ebsnvme-id waits up to the kernel's default admin command timeout, 60 seconds.
 > +id_ctrl=$(@timeout@ 60 @nvme@ amzn id-ctrl "$1") || exit
 
-my goal was to reduce image/closure size
+Okay but if we're gonna maintain our own re-implementation of upstream code I don't want to be on the hook for maintaining bash I didn't write either way.
