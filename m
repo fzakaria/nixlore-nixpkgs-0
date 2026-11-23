@@ -1,31 +1,51 @@
-From: "Xu Colin" <colinxu2020@gmail.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.linkify-it-py: adopt
-Date: Mon, 23 Nov 2026 03:11:38 +0000
-Message-ID: <591951.patch.8d87693c7477@nixpkgs.nixlore.dev>
-In-Reply-To: <591951@nixpkgs.nixlore.dev>
-References: <591951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-rig: add updateScript
+Date: Mon, 23 Nov 2026 03:16:18 +0000
+Message-ID: <591952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591951/commits/8d87693c7477f543e2f4882013b3c26233b4c1f5
-X-GitHub-Login: colinxu2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591952
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Xu Colin <colinxu2020@gmail.com>
----
- pkgs/development/python-modules/linkify-it-py/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Adds a `nix-update-script` based updater for `matrix-rig`. Tested by ensuring it can update to latest main.
 
-diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
-index 5ea6a6faa2c9..c2b2beb72b57 100644
---- a/pkgs/development/python-modules/linkify-it-py/default.nix
-+++ b/pkgs/development/python-modules/linkify-it-py/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage (finalAttrs: {
-     description = "Links recognition library with full unicode support";
-     homepage = "https://github.com/tsutsu3/linkify-it-py";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ colinxu2020 ];
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591952
+base-commit: 29484b5a5502bc40b65b210790f89c5cf355d8a6
