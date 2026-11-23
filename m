@@ -1,19 +1,23 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anylinuxfs: init at 0.21.1
-Date: Mon, 23 Nov 2026 01:18:14 +0000
-Message-ID: <591763.c7089036804@nixpkgs.nixlore.dev>
-In-Reply-To: <591763@nixpkgs.nixlore.dev>
-References: <591763@nixpkgs.nixlore.dev>
+Subject: Re: nixos/drupal: passthru tests failure, settings.php isn't writeable
+Date: Mon, 23 Nov 2026 01:22:44 +0000
+Message-ID: <591849.c7089095099@nixpkgs.nixlore.dev>
+In-Reply-To: <591849@nixpkgs.nixlore.dev>
+References: <591849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591763#issuecomment-7089036804
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591849#issuecomment-7089095099
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the package @fractuscontext!
+OR: everything else is immutible except for the uploaded user files and file cache. Everything else be damned. You'd need an existing git repo with an already existing settings file and a database to get the website to work, though, which means you can't test the build system directly unless you have that stuff on hand. And at that point your database credentials are either exposed or should also be defined in your nix environment.
 
-My main concern is the guest kernel and modules.squashfs, which are prebuilt binaries from the nohajc/libkrunfw fork. they are pinned by hash but can't be audited from here, and the kernel runs inside the vm that touches the mounted disks. i also couldn't find a ci run for the rev2 release, so i can't tie those assets to the public source.
-The fork is just a kernel config plus a few patches on top of libkrunfw, so building it from source like `pkgs/by-name/li/libkrunfw` does looks doable. the zfs modules are the tricky part, since the build scripts expect an unpinned zfs checkout next to the kernel tree, and one patch relaxes EXPORT_SYMBOL_GPL for the neon symbols. not sure how that interacts with meta.license.
-If a source build isn't feasible it would be good to explain why in a comment.
+Tradeoffs... tradeoffs...
+
+Ugh. You can't just skip all the complexity and have a working drupal... There are a very specific set of steps you need to follow to get the system up and running, and Drupal will make skipping any of them your problem.
+
+idk
+
+Maybe I should just fix the settings file and stop grousing 🙃
