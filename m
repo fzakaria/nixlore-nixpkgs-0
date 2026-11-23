@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.minikerberos: 0.4.12 -> 0.4.13
-Date: Mon, 23 Nov 2026 10:41:13 +0000
-Message-ID: <592065.patch.bf6ea9f72547@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.asyauth: 0.0.25 -> 0.0.26
+Date: Mon, 23 Nov 2026 10:41:14 +0000
+Message-ID: <592065.patch.2d3a33eb94bb@nixpkgs.nixlore.dev>
 In-Reply-To: <592065@nixpkgs.nixlore.dev>
 References: <592065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592065/commits/bf6ea9f7254788987cd8ac1e5628369b9ac83998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592065/commits/2d3a33eb94bbbcbe857aa19e55e27f46d7fb9d3c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skelsec/minikerberos/releases/tag/0.4.13
+Changelog: https://github.com/skelsec/asyauth/releases/tag/0.0.26
 ---
- pkgs/development/python-modules/minikerberos/default.nix | 4 ++--
+ pkgs/development/python-modules/asyauth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/minikerberos/default.nix b/pkgs/development/python-modules/minikerberos/default.nix
-index 700e3c7245f0..f4d04170c961 100644
---- a/pkgs/development/python-modules/minikerberos/default.nix
-+++ b/pkgs/development/python-modules/minikerberos/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/asyauth/default.nix b/pkgs/development/python-modules/asyauth/default.nix
+index 879e9c687ec9..5d749b2b0756 100644
+--- a/pkgs/development/python-modules/asyauth/default.nix
++++ b/pkgs/development/python-modules/asyauth/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "minikerberos";
--  version = "0.4.12";
-+  version = "0.4.13";
+   pname = "asyauth";
+-  version = "0.0.25";
++  version = "0.0.26";
    pyproject = true;
  
    src = fetchPypi {
      inherit (finalAttrs) pname version;
--    hash = "sha256-YHSY1DAELWulPzkKWhHgopyx03RLuxMO8ue/L16GsGw=";
-+    hash = "sha256-BbmmuKeqrYw2Vdz/TZ9zHqLvH67uJ5xaOXhxg6Dz6X8=";
+-    hash = "sha256-YyZZnnlRvfn9Hf7iCBHbvvQfX91ZHbzLjYr21O3DZ3U=";
++    hash = "sha256-TA3yfpuhppzVnjdVEYFpi6d/UD5OzZlmsKUI9MRy9NI=";
    };
  
    build-system = [ setuptools ];
