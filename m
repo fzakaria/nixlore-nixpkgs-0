@@ -1,27 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1-hdr: 4.2.0 -> 4.3.1
-Date: Mon, 23 Nov 2026 19:57:48 +0000
-Message-ID: <592042.c7112358705@nixpkgs.nixlore.dev>
-In-Reply-To: <592042@nixpkgs.nixlore.dev>
-References: <592042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.74.1 -> 2.74.2
+Date: Mon, 23 Nov 2026 20:05:41 +0000
+Message-ID: <592044.c7112548489@nixpkgs.nixlore.dev>
+In-Reply-To: <592044@nixpkgs.nixlore.dev>
+References: <592044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592042#issuecomment-7112358705
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592044#issuecomment-7112548489
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592042`
-Commit: `6f8ed0ec2f68f0bb5ef9aa9ac257a953e165113f`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- svt-av1-hdr
+@NixOS/nixpkgs-merge-bot merge
