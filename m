@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-secrets: unpin pycryptodome
-Date: Mon, 23 Nov 2026 05:40:54 +0000
-Message-ID: <591140.merged.1795412454@nixpkgs.nixlore.dev>
-In-Reply-To: <591140@nixpkgs.nixlore.dev>
-References: <591140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strfry: 1.0.4 -> 1.1.3
+Date: Mon, 23 Nov 2026 09:25:14 +0000
+Message-ID: <591213.r6019154583@nixpkgs.nixlore.dev>
+In-Reply-To: <591213@nixpkgs.nixlore.dev>
+References: <591213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591140
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591213#pullrequestreview-6019154583
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as df8ad37e2d4e0056046bd20d644f34e757083bb4.
+Approved.
+
+Reviewed-by: felixzieger <felixzieger@users.noreply.github.com>
