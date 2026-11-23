@@ -1,27 +1,15 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] basedpyright: 1.39.8 -> 1.40.2
-Date: Mon, 23 Nov 2026 17:43:55 +0000
-Message-ID: <591458.rc4669648654@nixpkgs.nixlore.dev>
-In-Reply-To: <591458.rc4667398737@nixpkgs.nixlore.dev>
-References: <591458@nixpkgs.nixlore.dev> <591458.rc4667398737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Anydesk: 8.1.0 -> 8.1.1, fix build
+Date: Mon, 23 Nov 2026 18:55:51 +0000
+Message-ID: <591447.c7110853805@nixpkgs.nixlore.dev>
+In-Reply-To: <591447@nixpkgs.nixlore.dev>
+References: <591447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591458#discussion_r4669648654
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591447#issuecomment-7110853805
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-> @@ -16,40 +20,75 @@
-> [...]
-> +
-> +    makeWrapper ${lib.getExe nodejs} $out/bin/basedpyright \
-> +      --add-flags $pkg/index.js
-> +    makeWrapper ${lib.getExe nodejs} $out/bin/basedpyright-langserver \
-> +      --add-flags $pkg/langserver.index.js
-> +
-> +    runHook postInstall
->    '';
-
-Added the suggested code the build succeeds..
+Fixed everything except number 4, because my editor alerted me that those were unused imports to the derivation. It would have been optimized away by the interpreter, which makes the removal of the unused imports basically clutter-removal, which does not require a mention of removal imo
