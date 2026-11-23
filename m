@@ -1,80 +1,56 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "udf" <udf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pureref
-Date: Mon, 23 Nov 2026 21:53:23 +0000
-Message-ID: <592289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpdris2: 0.9.1 -> 0.10.0
+Date: Mon, 23 Nov 2026 21:53:32 +0000
+Message-ID: <592290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592289
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592290
+X-GitHub-Login: udf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Upgrade mpdris from 0.9.1 to 0.10.0
+Changelog here: https://github.com/eonpatapon/mpDris2/releases/tag/0.10.0
 
-- Unstable (26.11)
+0.9.1 was released on Jan 20, 2021, so there _might_ be some breakages, but none that I could find on my end*. So I would consider this a minor update despite the 5 year difference in commit age.
 
-### Steps to reproduce
+*I have been using [this commit](https://github.com/eonpatapon/mpDris2/commit/d73f32c2b74528e94032331cd6cecb0b7e7bcada) for a while now without issue, which should be functionally identical to the 0.10.0 release.
 
-```bash
-$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#pureref
-```
+## Things done
 
-### Can Hydra reproduce this build failure?
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Hydra doesn’t try to build the package.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-error: hash mismatch in fixed-output derivation '/nix/store/fcg1x5dnnbv6rmn3fqqasjcnak6kcphx-PureRef-2.1.3.AppImage.drv':
-         specified: sha256-N5iyT/WFOFBZdfjHX6lZD2EqiOmTdYQEf2YIlN2o7/M=
-            got:    sha256-7HhONcMLT7/Ntn+cG3jyYsIlvp4dRP8YvlvMRNLX+ZU=
-error: Cannot build '/nix/store/0hfqdq600lrr8nriw5a3ji9kxi3n9dir-pureref-2.1.3.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/06780qk56n15hzy6iyyd6n65xd49v8hh-pureref-2.1.3
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.58, NixOS, 26.11 (Zokor), 26.11.20261023.3ec6363`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - nixpkgs: `/nix/store/6nwzgfvznah5rg192x0hnl5ykchdgi59-source`
-
-### Notify maintainers
-
-@ElnuDev @husjon @lnk3
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/592289
+GitHub: https://github.com/NixOS/nixpkgs/pull/592290
+base-commit: 8ed16af8de06a5941dc797b4e9ed27aae5cf7960
