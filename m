@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.9.4 -> 0.9.5
-Date: Mon, 23 Nov 2026 05:37:13 +0000
-Message-ID: <591825.merged.1795412233@nixpkgs.nixlore.dev>
-In-Reply-To: <591825@nixpkgs.nixlore.dev>
-References: <591825@nixpkgs.nixlore.dev>
+Subject: Re: nixos/drupal: passthru tests failure, settings.php isn't writeable
+Date: Mon, 23 Nov 2026 05:54:16 +0000
+Message-ID: <591849.c7092833874@nixpkgs.nixlore.dev>
+In-Reply-To: <591849@nixpkgs.nixlore.dev>
+References: <591849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591849#issuecomment-7092833874
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20b841102af98d39a177f7a2718abf04f06c8b4b.
+I'll stew on this some more, but in the meantime, I've got a fix ready to deploy. I'll probably backport this too if I get a chance.
