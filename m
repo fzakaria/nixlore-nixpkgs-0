@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] amazon-ec2-utils: name EBS volumes with nvme-cli
-Date: Mon, 23 Nov 2026 07:54:40 +0000
-Message-ID: <590319.r6018125054@nixpkgs.nixlore.dev>
-In-Reply-To: <590319@nixpkgs.nixlore.dev>
-References: <590319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/amazon-image: grow the root partition with systemd-repart
+Date: Mon, 23 Nov 2026 07:54:48 +0000
+Message-ID: <590320.r6018126450@nixpkgs.nixlore.dev>
+In-Reply-To: <590320@nixpkgs.nixlore.dev>
+References: <590320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319#pullrequestreview-6018125054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320#pullrequestreview-6018126450
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
