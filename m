@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptsetup: 2.8.8 -> 2.8.9
-Date: Mon, 23 Nov 2026 22:35:00 +0000
-Message-ID: <592306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptsetup: 2.8.8 -> 2.8.9
+Date: Mon, 23 Nov 2026 22:35:01 +0000
+Message-ID: <592306.patch.382faccde66e@nixpkgs.nixlore.dev>
+In-Reply-To: <592306@nixpkgs.nixlore.dev>
+References: <592306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592306/commits/382faccde66e42b8ccbf0ed21281699e43c929eb
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.com/cryptsetup/cryptsetup/-/compare/v2.8.8...v2.8.9
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592306
-base-commit: 5246f379d8954f703b450cdcfa5cc9750b338f2f
+ pkgs/by-name/cr/cryptsetup/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
+index 3cb9df938375..2fbaf40bf543 100644
+--- a/pkgs/by-name/cr/cryptsetup/package.nix
++++ b/pkgs/by-name/cr/cryptsetup/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cryptsetup";
+-  version = "2.8.8";
++  version = "2.8.9";
+ 
+   outputs = [
+     "bin"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url =
+       "mirror://kernel/linux/utils/cryptsetup/v${lib.versions.majorMinor finalAttrs.version}/"
+       + "cryptsetup-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Os+mhfLdf8yDLgt3vHCTqn2lVKUc6Nr7tBOOqoVO7jU=";
++    hash = "sha256-hmcIWk9ZF0kolItQG0oqaPfxzOHP5GFwuPQPplNHQrM=";
+   };
+ 
+   patches = [
