@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-css-languageserver: 1.139.0 -> 1.149.0
-Date: Mon, 23 Nov 2026 11:31:49 +0000
-Message-ID: <592080.c7099761200@nixpkgs.nixlore.dev>
-In-Reply-To: <592080@nixpkgs.nixlore.dev>
-References: <592080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-html-languageserver: 1.138.0 -> 1.149.0
+Date: Mon, 23 Nov 2026 11:32:42 +0000
+Message-ID: <592083.c7099780078@nixpkgs.nixlore.dev>
+In-Reply-To: <592083@nixpkgs.nixlore.dev>
+References: <592083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592080#issuecomment-7099761200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592083#issuecomment-7099780078
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 592080`
-Commit: [`531aea9f4d0cf32de5267529a166aa87f398bd8d`](https://github.com/NixOS/nixpkgs/commit/531aea9f4d0cf32de5267529a166aa87f398bd8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/531aea9f4d0cf32de5267529a166aa87f398bd8d..pull/592080/head))
-Merge: [`9285264c45c9f849625a2e084cb282a0e8409562`](https://github.com/NixOS/nixpkgs/commit/9285264c45c9f849625a2e084cb282a0e8409562)
+Command: `nixpkgs-review pr 592083`
+Commit: [`3a7b8a46886f97f94407d513ecb374c67e29960d`](https://github.com/NixOS/nixpkgs/commit/3a7b8a46886f97f94407d513ecb374c67e29960d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a7b8a46886f97f94407d513ecb374c67e29960d..pull/592083/head))
+Merge: [`11ae9478e3850978e2f58bc864bd8a3d41d47341`](https://github.com/NixOS/nixpkgs/commit/11ae9478e3850978e2f58bc864bd8a3d41d47341)
 
 Triggered by @ryota2357 (61523777)
-Logs: https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/45165111056/attempts/1
+Logs: https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/45165211993/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- vscode-css-languageserver
+- vscode-html-languageserver
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- vscode-css-languageserver
+- vscode-html-languageserver
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 1 package built:
 
-- vscode-css-languageserver
+- vscode-html-languageserver
