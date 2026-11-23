@@ -1,31 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] canokey-qemu: enable strictDeps
-Date: Mon, 23 Nov 2026 19:15:50 +0000
-Message-ID: <592224.patch.75969a4e5418@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] canokey-qemu: add pkgConfigModules/hasPkgConfigModules
+Date: Mon, 23 Nov 2026 19:15:51 +0000
+Message-ID: <592224.patch.71b5bee3f171@nixpkgs.nixlore.dev>
 In-Reply-To: <592224@nixpkgs.nixlore.dev>
 References: <592224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592224/commits/75969a4e54188ffd1d06a158ae165d4e3e09a298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592224/commits/71b5bee3f171402bbdece87346e5aead7d92625f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/canokey-qemu/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ca/canokey-qemu/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ca/canokey-qemu/package.nix b/pkgs/by-name/ca/canokey-qemu/package.nix
-index 59aaa99d984c..b13fecc4ac8b 100644
+index b13fecc4ac8b..039567861ab7 100644
 --- a/pkgs/by-name/ca/canokey-qemu/package.nix
 +++ b/pkgs/by-name/ca/canokey-qemu/package.nix
-@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-     python3Packages.jinja2
-   ];
+@@ -5,6 +5,7 @@
+   cmake,
+   python3Packages,
+   unstableGitUpdater,
++  testers,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "canokey-qemu";
+@@ -73,7 +74,13 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  strictDeps = true;
-+
-   passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+   strictDeps = true;
+ 
+-  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++  passthru = {
++    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      version = "1";
++    };
++  };
  
    __structuredAttrs = true;
+ 
+@@ -83,5 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
+     longDescription = "A virtual OPENPGP and FIDO2 card. Only for testing purpose. There is no warranty on security.";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ symphorien ];
++    pkgConfigModules = [ "canokey-qemu" ];
+   };
+ })
