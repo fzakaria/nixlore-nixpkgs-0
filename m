@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/thermald: follow upstream as much as possible
-Date: Mon, 23 Nov 2026 02:07:20 +0000
-Message-ID: <587565.rc4661183683@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 04:23:47 +0000
+Message-ID: <587565.rc4661811880@nixpkgs.nixlore.dev>
 In-Reply-To: <587565.rc4659683335@nixpkgs.nixlore.dev>
 References: <587565@nixpkgs.nixlore.dev> <587565.rc4659683335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587565#discussion_r4661183683
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587565#discussion_r4661811880
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,21 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStart = [
 > +          ""
 
-This does not help me understand. `ExecStart` [documentation](https://freedesktop.org/software/systemd/man/latest/systemd.service.html#ExecStart=) specifies that unless the type is `oneshot` only one command may be specified. You have changed the original definition of `ExecStart` from a multiline string to a list of multiline strings.
-Further your first item is an empty string, the second is a function that generates a string.
+Since the module now has `systemd.packages = [ cfg.package ]`, the upstream `thermald.service` is installed as-is, and that unit already sets `ExecStart=`. When a unit comes from a package, NixOS doesn't generate a whole new unit from `systemd.services.thermald`; it writes the module's settings as a drop-in (`thermald.service.d/overrides.conf`) on top of upstream's.
 
-I do not understand why the `ExecStart=` isn't as follows:
-```nix
-          ExecStart = lib.concatStringsSep " " (
-            [
-              "${cfg.package}/sbin/thermald"
-              "--systemd"
-              "--dbus-enable"
-              (if cfg.configFile != null then "--config-file ${cfg.configFile}" else "--adaptive")
-            ]
-            ++ lib.optional cfg.debug "--loglevel=debug"
-            ++ lib.optional cfg.ignoreCpuidCheck "--ignore-cpuid-check"
-          ));
+In a drop-in, `ExecStart=` adds to the existing value instead of replacing it. With your version the service would end up with two `ExecStart=` lines (upstream's and ours), and since this isn't `Type=oneshot`, systemd refuses to start it.
+
+Assigning an empty value clears the list, which is documented under `ExecStart=` in `systemd.service(5)`, and `systemd.unit(5)` uses the same pattern in its drop-in example. The list makes NixOS write:
+
+```ini
+ExecStart=
+ExecStart=/nix/store/…/thermald --systemd --dbus-enable …
 ```
 
-Could you help me understand so I can learn what you mean?
+The first line clears upstream's command and the second sets ours, so there's still only one command in the end. You can check with `systemctl cat thermald` on a machine running this: it shows upstream's unit followed by overrides.conf.
