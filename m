@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.24.18 -> 0.24.20
-Date: Mon, 23 Nov 2026 09:54:01 +0000
-Message-ID: <592049.patch.6519b501380d@nixpkgs.nixlore.dev>
-In-Reply-To: <592049@nixpkgs.nixlore.dev>
-References: <592049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.32.0 -> 1.33.1
+Date: Mon, 23 Nov 2026 09:56:07 +0000
+Message-ID: <592006.r6019533944@nixpkgs.nixlore.dev>
+In-Reply-To: <592006@nixpkgs.nixlore.dev>
+References: <592006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592049/commits/6519b501380d695fc44d5643a31d6990c1abecfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592006#pullrequestreview-6019533944
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mp/mpd/package.nix b/pkgs/by-name/mp/mpd/package.nix
-index b343a621ab15..3e6b26ddedbe 100644
---- a/pkgs/by-name/mp/mpd/package.nix
-+++ b/pkgs/by-name/mp/mpd/package.nix
-@@ -197,13 +197,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mpd";
--  version = "0.24.18";
-+  version = "0.24.20";
- 
-   src = fetchFromGitHub {
-     owner = "MusicPlayerDaemon";
-     repo = "MPD";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Qc0aJTfUoOXCmxPqfdvTNTqGyzdJ41ixxRS5d4VhyAw=";
-+    sha256 = "sha256-+Beui0eOdXrtdK4uCO34Kat/YCZlArgMHB7FxxLNC9g=";
-   };
- 
-   buildInputs = [
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592006`
+Commit: `85e2d4508135afbb28dcf8dc2e018393113713f3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
