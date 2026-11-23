@@ -1,27 +1,17 @@
-From: "SolidEva" <SolidEva@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesurvey: 6.17.19+260832 -> 7.12.1+261125
-Date: Mon, 23 Nov 2026 10:38:59 +0000
-Message-ID: <585992.c7098274622@nixpkgs.nixlore.dev>
-In-Reply-To: <585992@nixpkgs.nixlore.dev>
-References: <585992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goland: 2026.2.4 -> 2026.3
+Date: Mon, 23 Nov 2026 16:27:13 +0000
+Message-ID: <585984.c7107156828@nixpkgs.nixlore.dev>
+In-Reply-To: <585984@nixpkgs.nixlore.dev>
+References: <585984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585992#issuecomment-7098274622
-X-GitHub-Login: SolidEva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585984#issuecomment-7107156828
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This actually seems to resolve CVEs CVE-2026-118697 and CVE-2026-118696.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585992`
-Commit: `f331f7e8e6c09f885573e0dfebee48b06b8499a2`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- limesurvey
+Edit: No, it seems https://www.jetbrains.com/privacy-security/issues-fixed/?product=DataGrip is just wrong, according to CVE-2026-118696 is already fixed in 2026.2.4 and the first is only relevant when using Toolbox.
