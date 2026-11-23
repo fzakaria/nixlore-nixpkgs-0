@@ -1,49 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pint: 0.87.0 -> 0.90.0
-Date: Mon, 23 Nov 2026 10:21:37 +0000
-Message-ID: <592056.patch.0be10c0dc4ca@nixpkgs.nixlore.dev>
-In-Reply-To: <592056@nixpkgs.nixlore.dev>
-References: <592056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailcat: 0.7.0 -> 0.8.0
+Date: Mon, 23 Nov 2026 10:30:58 +0000
+Message-ID: <592059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592056/commits/0be10c0dc4ca7fc7d8612cc0abf1e551ce83d3e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592059
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-diff --git a/pkgs/by-name/pi/pint/package.nix b/pkgs/by-name/pi/pint/package.nix
-index 1a0962ddbfbf..b6917c07211d 100644
---- a/pkgs/by-name/pi/pint/package.nix
-+++ b/pkgs/by-name/pi/pint/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pint";
--  version = "0.87.0";
-+  version = "0.90.0";
- 
-   __structuredAttrs = true;
-   # required for tests
-@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
-     owner = "cloudflare";
-     repo = "pint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JPUEseo2J8JcsQ8BqYCh+jtw1p5gt5Av9z041M26rIs=";
-+    hash = "sha256-MCB0H9j+m1x+stT2L1o28MkADYdyP+kXoXAdSPAv9EA=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-BjFX0RWvNQq6BCR24FpIWT2CTJkRK5mkg3kCEInGE2E=";
-+  vendorHash = "sha256-gRx8DrbqNaO/KlNY2nq8Bmu6L2c42iOia7dy595Awe4=";
- 
-   ldflags = [
-     "-s"
+## Things done
+Targetting to `staging` as go version 1.27.4 is available there.
+
+Drop un-needed patch which is already upstream.
+
+Diff: https://github.com/tailscale/tailcat/compare/v0.7.0...v0.8.0
+Changelog: https://github.com/tailscale/tailcat/blob/v0.8.0/CHANGELOG.md
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592059
+base-commit: 9a0772b9b90a2d9cb0d60a78d83845080e1df90b
