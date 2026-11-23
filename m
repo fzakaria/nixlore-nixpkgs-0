@@ -1,41 +1,27 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 23 Nov 2026 05:19:32 +0000
-Message-ID: <591970.patch.2500ef87a6ac@nixpkgs.nixlore.dev>
-In-Reply-To: <591970@nixpkgs.nixlore.dev>
-References: <591970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziggity: 0.62.0 -> 0.66.0
+Date: Mon, 23 Nov 2026 05:19:51 +0000
+Message-ID: <591965.c7092312823@nixpkgs.nixlore.dev>
+In-Reply-To: <591965@nixpkgs.nixlore.dev>
+References: <591965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591970/commits/2500ef87a6acf0fb335e7064fe39609e10cdd2b5
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591965#issuecomment-7092312823
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 17395f607ca3..9ff959391a5f 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4448,8 +4448,9 @@
-         aiohasupervisor
-         aiousbwatcher
-         ifaddr
-+        marantz-rs232
-         serialx
--      ]; # missing inputs: marantz-rs232
-+      ];
-     "marketplace" =
-       ps: with ps; [
-         aiogithubapi
-@@ -9457,6 +9458,7 @@
-     "manual_mqtt"
-     "map_tiles"
-     "marantz_infrared"
-+    "marantz_rs232"
-     "marketplace"
-     "marytts"
-     "mastodon"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591965`
+Commit: `5081aeae335dbac7c4077bcf59e60979fa79296c`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- ziggity
