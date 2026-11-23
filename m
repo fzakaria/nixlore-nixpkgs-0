@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-11-16
-Date: Mon, 23 Nov 2026 13:25:42 +0000
-Message-ID: <588926.merged.1795440342@nixpkgs.nixlore.dev>
-In-Reply-To: <588926@nixpkgs.nixlore.dev>
-References: <588926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt_12: 12.2.0 -> 12.2.1
+Date: Mon, 23 Nov 2026 15:40:42 +0000
+Message-ID: <588900.r6024553612@nixpkgs.nixlore.dev>
+In-Reply-To: <588900@nixpkgs.nixlore.dev>
+References: <588900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588900#pullrequestreview-6024553612
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91e8120f66d9b1e913e53d97ac4b20974f2cf196.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
