@@ -1,31 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] obs-scene-as-transition: 1.1.1 -> 1.3.1; modernise
-Date: Sun, 22 Nov 2026 13:07:11 +0000
-Message-ID: <591724.rc4658224864@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 05:28:25 +0000
+Message-ID: <591724.rc4662121791@nixpkgs.nixlore.dev>
 In-Reply-To: <591724.patch.3ce1322ce594@nixpkgs.nixlore.dev>
 References: <591724@nixpkgs.nixlore.dev> <591724.patch.3ce1322ce594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#discussion_r4658224864
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591724#discussion_r4662121791
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122130711.UUWyXTw1sWiyogEh6oA-meni8mLF8Wk_y0sVPiJJ0rY@z>
+Message-ID: <20261123052825.mCDQyqWspaV3nDbOZJznnHBsORwQzh1AIKpXS2pbjqM@z>
 
 > diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
-> @@ -4,17 +4,18 @@
+> @@ -24,9 +25,11 @@ stdenv.mkDerivation rec {
 > [...]
->    src = fetchFromGitHub {
-> -    owner = "andilippi";
-> -    repo = "obs-scene-as-transition";
-> -    rev = "v${version}";
-> -    hash = "sha256-qeiJR68MqvhpzvY7yNnR6w77SvavlZTdbnGBWrd7iZM=";
-> +    owner = "StreamUPTips";
-> +    repo = "obs-streamup-scene-as-transition";
-> +    rev = "${version}";
+>    '';
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = {
+>      description = "OBS Studio plugin that will allow you to use a Scene as a transition";
+> -    homepage = "https://github.com/andilippi/obs-scene-as-transition";
+> +    homepage = "https://https://github.com/StreamUPTips/obs-streamup-scene-as-transition";
 
 ```suggestion
-    tag = "${version}";
+    homepage = "https://github.com/StreamUPTips/obs-streamup-scene-as-transition";
 ```
-If we're going to modernize :)
