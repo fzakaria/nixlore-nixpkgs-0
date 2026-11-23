@@ -1,18 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeCoshBin: support structured attributes
-Date: Mon, 23 Nov 2026 23:12:28 +0000
-Message-ID: <591876.c7116677897@nixpkgs.nixlore.dev>
-In-Reply-To: <591876@nixpkgs.nixlore.dev>
-References: <591876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcs: 5.42.0 -> 5.63.0
+Date: Mon, 23 Nov 2026 23:17:32 +0000
+Message-ID: <591872.rc4673331667@nixpkgs.nixlore.dev>
+In-Reply-To: <591872.rc4672910984@nixpkgs.nixlore.dev>
+References: <591872@nixpkgs.nixlore.dev> <591872.rc4672910984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591876#issuecomment-7116677897
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591872#discussion_r4673331667
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that this new `passAsFile` got introduced and I'm glad to see a PR to remove it.
-There is also ongoing work to remove it from the other writers: https://github.com/NixOS/nixpkgs/pull/498938 / https://github.com/NixOS/nixpkgs/pull/556579 , which take a different path.
+> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+> @@ -4,68 +4,75 @@
+> [...]
+> +    in
+> +    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+> +
+>    installPhase = ''
+>      runHook preInstall
+>      install -Dm755 $GOPATH/bin/gcs -t $out/bin
+>      runHook postInstall
+>    '';
 
-I'd also prefer to see `strictDeps`/`structuredAttrs` enabled from the start where appropriate (e.g. in the new `runCommandLocal` call).
+That works, but we will lose test coverage, is that okay? I tested it and only `TestGoSourcesHaveCopyrightHeader` and `TestExtractArchivesMountsDMG` need to be skipped after that change, the root package has 8 tests and the other packages ~2600, which would no longer run.
