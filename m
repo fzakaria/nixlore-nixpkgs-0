@@ -1,57 +1,36 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maven_4: add passthru.updateScript
-Date: Mon, 23 Nov 2026 08:31:37 +0000
-Message-ID: <592019.patch.a57ba64e758b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maven: 3.10.1 -> 3.10.2
+Date: Mon, 23 Nov 2026 08:31:38 +0000
+Message-ID: <592019.patch.75c82a18ac80@nixpkgs.nixlore.dev>
 In-Reply-To: <592019@nixpkgs.nixlore.dev>
 References: <592019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592019/commits/a57ba64e758bcd49eeb55ca672b52d962807a746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592019/commits/75c82a18ac80fbf483e052f9d1fbc0c63d3971e2
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses the GitHub atom feed to identify new releases.
-Requires unstable version flag, because 4.x-rc releases are
-marked as prereleases in GitHub which excludes them from the
-GitHub release atom feed. Requires a regex to prevent 3.x
-releases from matching.
-
-Assisted-By: OpenCode (GLM-5.3-Flash)
 ---
- pkgs/by-name/ma/maven_4/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/ma/maven/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maven_4/package.nix b/pkgs/by-name/ma/maven_4/package.nix
-index 65bffa442a08..1e9f0367f5ec 100644
---- a/pkgs/by-name/ma/maven_4/package.nix
-+++ b/pkgs/by-name/ma/maven_4/package.nix
-@@ -4,6 +4,7 @@
-   jdk25_headless,
-   makeWrapper,
-   maven,
-+  nix-update-script,
-   stdenvNoCC,
-   testers,
+diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
+index 082ed1c4db12..2c81a0eca705 100644
+--- a/pkgs/by-name/ma/maven/package.nix
++++ b/pkgs/by-name/ma/maven/package.nix
+@@ -10,11 +10,11 @@
  }:
-@@ -47,6 +48,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # Reuse maven's builder so build-maven-package.nix is not duplicated.
-     buildMavenPackage = maven.mkBuildMavenPackage finalAttrs.finalPackage;
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "maven";
+-  version = "3.10.1";
++  version = "3.10.2";
  
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--url"
-+        "https://github.com/apache/maven"
-+        "--use-github-releases"
-+        "--version-regex"
-+        "maven-(4\\..*)"
-+        # required as long as Maven 4 only releases RC versions. Remove once
-+        # Maven 4 goes GA
-+        "--version=unstable"
-+      ];
-+    };
-+
-     tests = {
-       version = testers.testVersion {
-         package = finalAttrs.finalPackage;
+   src = fetchurl {
+     url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/apache-maven-${finalAttrs.version}-bin.tar.gz";
+-    hash = "sha256-gQuDSPCkD5EWwgIJP64Afr6r9naZvzTYHuficiieCFo=";
++    hash = "sha256-i6ExIXlCQ+YE28pQQ59q5knOYCZ1oWcSlVb9UClHskk=";
+   };
+ 
+   sourceRoot = ".";
