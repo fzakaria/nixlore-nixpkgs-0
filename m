@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sopwith: 2.8.0 -> 2.9.0
-Date: Mon, 23 Nov 2026 13:41:23 +0000
-Message-ID: <590299.merged.1795441283@nixpkgs.nixlore.dev>
-In-Reply-To: <590299@nixpkgs.nixlore.dev>
-References: <590299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,bin}: 2026.1115.0 -> 2026.1117.0
+Date: Mon, 23 Nov 2026 16:10:37 +0000
+Message-ID: <590336.rc4668457543@nixpkgs.nixlore.dev>
+In-Reply-To: <590336.patch.d8f4e148a249@nixpkgs.nixlore.dev>
+References: <590336@nixpkgs.nixlore.dev> <590336.patch.d8f4e148a249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590299
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590336#discussion_r4668457543
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 332be32d7d0c4a8958a51915e145e99171b16107.
+> diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+
+didnt update the hash 😅
