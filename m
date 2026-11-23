@@ -1,51 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bakelite: enable structuredAttrs, enable strictDeps
-Date: Mon, 23 Nov 2026 15:12:32 +0000
-Message-ID: <592156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bakelite: enable structuredAttrs, enable strictDeps
+Date: Mon, 23 Nov 2026 15:12:33 +0000
+Message-ID: <592156.patch.bf6a3c8f37c3@nixpkgs.nixlore.dev>
+In-Reply-To: <592156@nixpkgs.nixlore.dev>
+References: <592156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592156/commits/bf6a3c8f37c3268406afdbca258888c0e8b5d103
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592156
-base-commit: 21a89953e617b561a60d934b979aa47f3e2c48d5
+ pkgs/by-name/ba/bakelite/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bakelite/package.nix b/pkgs/by-name/ba/bakelite/package.nix
+index 299c4b8e4a4b..987ec25ef4da 100644
+--- a/pkgs/by-name/ba/bakelite/package.nix
++++ b/pkgs/by-name/ba/bakelite/package.nix
+@@ -16,11 +16,13 @@ stdenv.mkDerivation {
+     hash = "sha256-rRJrtCcgfbqC/4qQiTVeUUcPqoJlNfitYRqIO58AmpA=";
+   };
+ 
+-  preBuild = ''
++  strictDeps = true;
++
++  makeFlags = [
+     # pipe2() is only exposed with _GNU_SOURCE
+     # Upstream makefile explicitly uses -O3 to improve SHA-3 performance
+-    makeFlagsArray+=( CFLAGS="-D_GNU_SOURCE -g -O3" )
+-  '';
++    "CFLAGS=-D_GNU_SOURCE -g -O3"
++  ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+@@ -33,6 +35,8 @@ stdenv.mkDerivation {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://github.com/richfelker/bakelite";
+     description = "Incremental backup with strong cryptographic confidentality";
