@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: 3.4.0 -> 3.4.1
-Date: Mon, 23 Nov 2026 11:58:18 +0000
-Message-ID: <590826.merged.1795435098@nixpkgs.nixlore.dev>
-In-Reply-To: <590826@nixpkgs.nixlore.dev>
-References: <590826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: enable strictDeps, enable structuredAttrs, fix passthru test
+Date: Mon, 23 Nov 2026 18:00:07 +0000
+Message-ID: <590860.merged.1795456807@nixpkgs.nixlore.dev>
+In-Reply-To: <590860@nixpkgs.nixlore.dev>
+References: <590860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590826
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590860
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a09d049f6987f8bb8980e17d8733db2dbbb66257.
+Merged into staging as 841fb58bdc3a796abf00b0bc84e584bc56eb5a18.
