@@ -1,51 +1,31 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fiona: ignore some warnings in tests
-Date: Mon, 23 Nov 2026 07:57:37 +0000
-Message-ID: <592000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fiona: ignore some warnings in tests
+Date: Mon, 23 Nov 2026 07:57:38 +0000
+Message-ID: <592000.patch.ca0bac7d1731@nixpkgs.nixlore.dev>
+In-Reply-To: <592000@nixpkgs.nixlore.dev>
+References: <592000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592000/commits/ca0bac7d1731f33bb48c636cc15d01bf7b071477
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-A deprecation warning in click triggers errors in tests, failing the build. We ignore that for now. cc @vcunat : this is a fix for fiona in https://github.com/NixOS/nixpkgs/pull/588926.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592000
-base-commit: cc50c0329ae025c2474f399584bef1ad1bf12776
+ pkgs/development/python-modules/fiona/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+index 53ff21fdfa53..3b927340ee2e 100644
+--- a/pkgs/development/python-modules/fiona/default.nix
++++ b/pkgs/development/python-modules/fiona/default.nix
+@@ -101,6 +101,8 @@ buildPythonPackage (finalAttrs: {
+   pytestFlags = [
+     # UserWarning: The parameter --where is used more than once. Remove its duplicate as parameters should be unique.
+     "-Wignore::UserWarning"
++    # DeprecationWarning: 'get_text_stream' is deprecated and will be removed in Click 9.0.
++    "-Wignore::DeprecationWarning"
+   ];
+ 
+   disabledTests = [
