@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611221 -> 0.1.202611231
-Date: Mon, 23 Nov 2026 08:23:25 +0000
-Message-ID: <592007.c7095390507@nixpkgs.nixlore.dev>
-In-Reply-To: <592007@nixpkgs.nixlore.dev>
-References: <592007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp, pyarrow: 24.0.0 -> 26.0.1
+Date: Mon, 23 Nov 2026 08:28:19 +0000
+Message-ID: <592017.r6018515561@nixpkgs.nixlore.dev>
+In-Reply-To: <592017@nixpkgs.nixlore.dev>
+References: <592017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592007#issuecomment-7095390507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592017#pullrequestreview-6018515561
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592007`
-Commit: `a04a1f633b4248c2f5630ad7450bf7247ecd2a6b`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- prowler
+The PR's base branch is set to `master`, but this PR causes 1965 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
