@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: enable strictDeps, enable structuredAttrs, fix passthru test
-Date: Mon, 23 Nov 2026 18:00:07 +0000
-Message-ID: <590860.merged.1795456807@nixpkgs.nixlore.dev>
-In-Reply-To: <590860@nixpkgs.nixlore.dev>
-References: <590860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: add SEV-SNP support
+Date: Mon, 23 Nov 2026 19:12:54 +0000
+Message-ID: <590802.c7111260181@nixpkgs.nixlore.dev>
+In-Reply-To: <590802@nixpkgs.nixlore.dev>
+References: <590802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590860
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590802#issuecomment-7111260181
+X-GitHub-Login: DDoSolitary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 841fb58bdc3a796abf00b0bc84e584bc56eb5a18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590802`
+Commit: `897ca31c8926f07964d6a0bd461417156bc2e92d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloud-hypervisor
