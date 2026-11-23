@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonpath: 2.2.2 -> 2.3.0
-Date: Mon, 23 Nov 2026 17:49:07 +0000
-Message-ID: <591932.merged.1795456147@nixpkgs.nixlore.dev>
-In-Reply-To: <591932@nixpkgs.nixlore.dev>
-References: <591932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatch-gettext: 1.1.2 -> 1.1.3
+Date: Mon, 23 Nov 2026 18:05:22 +0000
+Message-ID: <591996.r6026884421@nixpkgs.nixlore.dev>
+In-Reply-To: <591996@nixpkgs.nixlore.dev>
+References: <591996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591932
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591996#pullrequestreview-6026884421
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e38850d73d498934dcd642c4ffdf5b4c2827517.
+Approved.
+
+Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>
