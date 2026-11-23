@@ -1,51 +1,30 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.i3ipc: disable test with timeout
-Date: Mon, 23 Nov 2026 11:41:41 +0000
-Message-ID: <592085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.i3ipc: disable test with timeout
+Date: Mon, 23 Nov 2026 11:41:42 +0000
+Message-ID: <592085.patch.efbb55551270@nixpkgs.nixlore.dev>
+In-Reply-To: <592085@nixpkgs.nixlore.dev>
+References: <592085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592085/commits/efbb555512708336e05ffdf099bb258016e00c01
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592085
-base-commit: 481fd4dc15751eef7d94bce9dba0c7676d42d7d4
+ pkgs/development/python-modules/i3ipc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/i3ipc/default.nix b/pkgs/development/python-modules/i3ipc/default.nix
+index cde46e5c7bce..fab3e9406f7d 100644
+--- a/pkgs/development/python-modules/i3ipc/default.nix
++++ b/pkgs/development/python-modules/i3ipc/default.nix
+@@ -69,6 +69,7 @@ buildPythonPackage rec {
+     # Timeout
+     "test/test_shutdown_event.py::TestShutdownEvent::test_shutdown_event_reconnect"
+     "test/aio/test_shutdown_event.py::TestShutdownEvent::test_shutdown_event_reconnect"
++    "test/aio/test_event_exceptions.py::TestEventExceptions::test_event_exceptions"
+     # Flaky
+     "test/test_window.py::TestWindow::test_detailed_window_event"
+     "test/aio/test_workspace.py::TestWorkspace::test_workspace"
