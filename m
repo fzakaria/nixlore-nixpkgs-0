@@ -1,69 +1,69 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.graphql-core: 3.2.13 -> 3.3.2
-Date: Mon, 23 Nov 2026 21:37:32 +0000
-Message-ID: <592278.patch.ae076365dcb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gql: 4.0.0 -> 4.4.0
+Date: Mon, 23 Nov 2026 21:37:33 +0000
+Message-ID: <592278.patch.13711835e3ff@nixpkgs.nixlore.dev>
 In-Reply-To: <592278@nixpkgs.nixlore.dev>
 References: <592278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592278/commits/ae076365dcb8a685bab1981aa18d4555a8d334b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592278/commits/13711835e3ff96e06b54c6c62af758cc12d162b1
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/graphql-core/default.nix     | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/gql/default.nix          | 6 ++++--
+ pkgs/development/python-modules/graphql-core/default.nix | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graphql-core/default.nix b/pkgs/development/python-modules/graphql-core/default.nix
-index 9704e34cdfee..b348cd12ef22 100644
---- a/pkgs/development/python-modules/graphql-core/default.nix
-+++ b/pkgs/development/python-modules/graphql-core/default.nix
-@@ -2,7 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  uv-build,
-+  anyio,
-   pytest-describe,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -10,30 +11,28 @@
+diff --git a/pkgs/development/python-modules/gql/default.nix b/pkgs/development/python-modules/gql/default.nix
+index 2ece9094ad0f..d30db46995c4 100644
+--- a/pkgs/development/python-modules/gql/default.nix
++++ b/pkgs/development/python-modules/gql/default.nix
+@@ -16,6 +16,7 @@
+   requests,
+   requests-toolbelt,
+   setuptools,
++  tenacity,
+   vcrpy,
+   websockets,
+   yarl,
+@@ -23,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "graphql-core";
--  version = "3.2.13";
-+  version = "3.3.2";
+   pname = "gql";
+-  version = "4.0.0";
++  version = "4.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "graphql-python";
-     repo = "graphql-core";
+     repo = "gql";
      tag = "v${version}";
--    hash = "sha256-06oxzqUVgmfEQXGmJLgMKw3/gCIMNyyXpwIO4rj7FYc=";
-+    hash = "sha256-bn3Am0ulF1zD5dwFkuXBfxSc46CxUBKwTmCEl7SqAuM=";
+-    hash = "sha256-bPdlFN6MRT6G9Mw2g2BBfsOGpQmT7pbRatpqa7CImSs=";
++    hash = "sha256-JsW+bbMWa7lQcebbAczbfKS4uzmI8Q9uU/tvq6aoevE=";
    };
  
+   build-system = [ setuptools ];
+@@ -39,6 +40,7 @@ buildPythonPackage rec {
+     anyio
+     backoff
+     graphql-core
++    tenacity
+     yarl
+   ];
+ 
+diff --git a/pkgs/development/python-modules/graphql-core/default.nix b/pkgs/development/python-modules/graphql-core/default.nix
+index b348cd12ef22..bf9e52e1f410 100644
+--- a/pkgs/development/python-modules/graphql-core/default.nix
++++ b/pkgs/development/python-modules/graphql-core/default.nix
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
    postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail ', "setuptools>=59,<85"' ""
--
      # avoid big pytest-benchmark dependency
--    substituteInPlace setup.cfg \
--      --replace-fail "addopts = --benchmark-disable" ""
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "addopts = \"--benchmark-disable\"" ""
+     substituteInPlace pyproject.toml \
+-      --replace-fail "addopts = \"--benchmark-disable\"" ""
++      --replace-fail 'addopts = "--benchmark-disable"' ""
    '';
  
    build-system = [
--    poetry-core
-+    uv-build
-   ];
- 
-   nativeCheckInputs = [
-+    anyio
-     pytest-asyncio
-     pytest-describe
-     pytestCheckHook
