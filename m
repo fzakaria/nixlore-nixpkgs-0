@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.8.1 -> 3.9.0
-Date: Mon, 23 Nov 2026 15:34:33 +0000
-Message-ID: <591959.c7105779724@nixpkgs.nixlore.dev>
-In-Reply-To: <591959@nixpkgs.nixlore.dev>
-References: <591959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xacrodoc: 2.0.1 -> 2.0.2
+Date: Mon, 23 Nov 2026 16:10:42 +0000
+Message-ID: <591958.merged.1795450242@nixpkgs.nixlore.dev>
+In-Reply-To: <591958@nixpkgs.nixlore.dev>
+References: <591958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591959#issuecomment-7105779724
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591958
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Up to you, I don't use the integration.
+Merged into master as 8d1b6fac9c125bbb649a2ec10fd4927915e5e4b5.
