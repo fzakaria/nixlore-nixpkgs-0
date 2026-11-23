@@ -1,44 +1,48 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] aspell: enable strictDeps
-Date: Mon, 23 Nov 2026 18:02:54 +0000
-Message-ID: <592206.patch.f846810c5145@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] aspell: enable structuredAttrs
+Date: Mon, 23 Nov 2026 18:02:55 +0000
+Message-ID: <592206.patch.d1e7528f2c8b@nixpkgs.nixlore.dev>
 In-Reply-To: <592206@nixpkgs.nixlore.dev>
 References: <592206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592206/commits/f846810c514533dbe9eea1e29646d8eaa94f217a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592206/commits/d1e7528f2c8beacab2a6922c467c40f7b7c6b2f5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aspell/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/aspell/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-index db294c8325bd..67435de93a74 100644
+index 67435de93a74..119ed6afce65 100644
 --- a/pkgs/development/libraries/aspell/default.nix
 +++ b/pkgs/development/libraries/aspell/default.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   fetchzip,
-   perl,
-+  bashNonInteractive,
-   ncurses,
+@@ -55,12 +55,10 @@ stdenv.mkDerivation rec {
  
-   # for tests
-@@ -45,8 +46,13 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     ncurses
-     perl
-+  ]
-+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
-+    bashNonInteractive
-   ];
- 
-+  strictDeps = true;
-+
    doCheck = true;
  
-   preConfigure = ''
+-  preConfigure = ''
+-    configureFlagsArray=(
+-      --enable-pkglibdir=$out/lib/aspell
+-      --enable-pkgdatadir=$out/lib/aspell
+-    );
+-  '';
++  configureFlags = [
++    "--enable-pkglibdir=$(out)/lib/aspell"
++    "--enable-pkgdatadir=$(out)/lib/aspell"
++  ];
+ 
+   # Include u-deva.cmap and u-deva.cset in the aspell package
+   # to avoid conflict between 'mr' and 'hi' dictionaries as they
+@@ -85,6 +83,8 @@ stdenv.mkDerivation rec {
+         '';
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Spell checker for many languages";
+     homepage = "http://aspell.net/";
