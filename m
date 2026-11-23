@@ -1,63 +1,61 @@
-From: "LilDojd" <LilDojd@users.noreply.github.com>
+From: "LilDojd" <yawner@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmseqs2: 18-8cc5c -> 20-ae60e
-Date: Mon, 23 Nov 2026 21:49:42 +0000
-Message-ID: <592288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmseqs2: 18-8cc5c -> 20-ae60e
+Date: Mon, 23 Nov 2026 21:49:43 +0000
+Message-ID: <592288.patch.826e5f53d20b@nixpkgs.nixlore.dev>
+In-Reply-To: <592288@nixpkgs.nixlore.dev>
+References: <592288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592288/commits/826e5f53d20bae011d6d86e7ad56b3dcc62edcbf
 X-GitHub-Login: LilDojd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/mmseqs2/2026-11-19.log
-
- ```text
-   CMake Error at lib/corrosion/cmake/FindRust.cmake:23 (message):
-     `rustc` not found in PATH or `/homeless-shelter/.cargo/bin`.
- ```
-Release: https://github.com/soedinglab/MMseqs2/releases/tag/20-ae60e
-
-MMSeqs2 introduced rustc into their build. This change adds rustc to build dependencies and bumps to the latest version
-
-\+ fixes version repported by `mmseqs version`
-
-Release:
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592288
-base-commit: 8ed16af8de06a5941dc797b4e9ed27aae5cf7960
+ pkgs/by-name/mm/mmseqs2/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mm/mmseqs2/package.nix b/pkgs/by-name/mm/mmseqs2/package.nix
+index 0c01238ae534..655fa1ecc1e3 100644
+--- a/pkgs/by-name/mm/mmseqs2/package.nix
++++ b/pkgs/by-name/mm/mmseqs2/package.nix
+@@ -4,6 +4,8 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  cargo,
++  rustc,
+   xxd,
+   perl,
+   installShellFiles,
+@@ -26,17 +28,19 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mmseqs2";
+-  version = "18-8cc5c";
++  version = "20-ae60e";
+ 
+   src = fetchFromGitHub {
+     owner = "soedinglab";
+     repo = "mmseqs2";
+     tag = finalAttrs.version;
+-    hash = "sha256-xOdtAE6qpEOH13ubs7KEFAEwsYbB3a5t+QXTC+QxgLs=";
++    hash = "sha256-grBp+j8C9SaftCj45yzAEMX/AJxFHJui60fvtqr23nA=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
++    cargo
++    rustc
+     xxd
+     perl
+     installShellFiles
+@@ -46,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
++    (lib.cmakeFeature "VERSION_OVERRIDE" finalAttrs.version)
+     (lib.cmakeBool "HAVE_AVX2" enableAvx2)
+     (lib.cmakeBool "HAVE_SSE4_1" enableSse4_1)
+     (lib.cmakeBool "HAVE_MPI" enableMpi)
