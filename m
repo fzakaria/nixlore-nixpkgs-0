@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open62541: 1.4.22 -> 1.5.10, open62541pp: mark broken
-Date: Sun, 22 Nov 2026 13:19:25 +0000
-Message-ID: <561440.merged.1795353565@nixpkgs.nixlore.dev>
-In-Reply-To: <561440@nixpkgs.nixlore.dev>
-References: <561440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi-wasm: init at 20260905
+Date: Mon, 23 Nov 2026 10:36:53 +0000
+Message-ID: <561449.rc4664600186@nixpkgs.nixlore.dev>
+In-Reply-To: <561449.patch.fc3466c141ac@nixpkgs.nixlore.dev>
+References: <561449@nixpkgs.nixlore.dev> <561449.patch.fc3466c141ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561449#discussion_r4664600186
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f48e47886b5409874484a043d5654ce40946d05.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5944,7 +5944,15 @@ with pkgs;
+> [...]
+> +  # wasm32-wasi uses a limited libffi implementation because upstream libffi's wasm backend requires Emscripten.
+> +  libffi =
+> +    if stdenv.hostPlatform.isDarwin then
+> +      darwin.libffi
+> +    else if stdenv.hostPlatform.isWasi && stdenv.hostPlatform.is32bit then
+> +      libffi-wasm
+> +    else
+> +      libffiReal;
+
+@sternenseemann So this is the only part you object to? We could add it to the haskell world only in some way though?
