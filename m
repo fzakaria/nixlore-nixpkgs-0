@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fontconfig: 2.18.3 -> 2.18.4
-Date: Mon, 23 Nov 2026 03:26:01 +0000
-Message-ID: <591676.c7090739035@nixpkgs.nixlore.dev>
-In-Reply-To: <591676@nixpkgs.nixlore.dev>
-References: <591676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 24.10 -> 24.12
+Date: Mon, 23 Nov 2026 04:17:37 +0000
+Message-ID: <591654.r6016523689@nixpkgs.nixlore.dev>
+In-Reply-To: <591654@nixpkgs.nixlore.dev>
+References: <591654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591676#issuecomment-7090739035
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591654#pullrequestreview-6016523689
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #591955
+Approved.
+
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>
