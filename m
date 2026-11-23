@@ -1,48 +1,35 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod: 6.18.64 -> 6.18.65
-Date: Mon, 23 Nov 2026 20:14:57 +0000
-Message-ID: <592246.patch.48c9217f41e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_xanmod_latest: 7.3.5 -> 7.3.6
+Date: Mon, 23 Nov 2026 20:14:58 +0000
+Message-ID: <592246.patch.365396a39774@nixpkgs.nixlore.dev>
 In-Reply-To: <592246@nixpkgs.nixlore.dev>
 References: <592246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592246/commits/48c9217f41e7d1d48407bcae7e2be7482ceb7b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592246/commits/365396a397740fd5b20acf83b91a068853503e4c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.65-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.64-xanmod1..6.18.65-xanmod1?from_project_id=51590166
+- Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.6-xanmod1.gz
+- Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.5-xanmod1..7.3.6-xanmod1?from_project_id=51590166
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- pkgs/top-level/linux-kernels.nix                 | 1 -
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index ba87840679f3..ecbc89a43101 100644
+index ecbc89a43101..a87a6b5a3f2c 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -17,8 +17,8 @@ let
-   variants = {
-     # ./update-xanmod.sh lts
-     lts = {
--      version = "6.18.64";
--      hash = "sha256-yuXFJkXizzUuvN92INIz+cVkSZL+cgXWqyKiDgi1qBw=";
-+      version = "6.18.65";
-+      hash = "sha256-ccAxFHx2MItSB+bdauiPMi3uLF2qy+fwADXuc9rtLnU=";
-       isLTS = true;
+@@ -23,8 +23,8 @@ let
      };
      # ./update-xanmod.sh main
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 19b3545c87fc..fbb90bb9cae1 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -118,7 +118,6 @@ in
-           kernelPatches = [
-             kernelPatches.bridge_stp_helper
-             kernelPatches.request_key_helper
--            kernelPatches.tools_128bit_types
-           ];
-         };
-         linux_xanmod_stable = xanmodKernels {
+     main = {
+-      version = "7.3.5";
+-      hash = "sha256-SdqWUBVOjpOb9mXCXuEA8AZNAbIhpf5LD+f+zcvVZgM=";
++      version = "7.3.6";
++      hash = "sha256-MlHAQXRGd6w4pNatDleAAN4OnodXfG+6WwLcaj/9jo4=";
+     };
+   };
+ 
