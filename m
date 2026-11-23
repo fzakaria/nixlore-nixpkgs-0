@@ -1,33 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: 1.32.0 -> 1.33.1
-Date: Mon, 23 Nov 2026 09:56:07 +0000
-Message-ID: <592006.r6019533944@nixpkgs.nixlore.dev>
-In-Reply-To: <592006@nixpkgs.nixlore.dev>
-References: <592006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytouchline-extended: 1.1.2 -> 1.3.1
+Date: Mon, 23 Nov 2026 10:00:28 +0000
+Message-ID: <592011.merged.1795428028@nixpkgs.nixlore.dev>
+In-Reply-To: <592011@nixpkgs.nixlore.dev>
+References: <592011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592006#pullrequestreview-6019533944
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592011
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592006`
-Commit: `85e2d4508135afbb28dcf8dc2e018393113713f3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zizmor
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as 80358f2c77e2b2b9e45519595d4105977a84dd1f.
