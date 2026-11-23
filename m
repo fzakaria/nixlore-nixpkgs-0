@@ -1,50 +1,41 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sdl3-image: pick patch for CVE-2026-117557
-Date: Mon, 23 Nov 2026 08:15:45 +0000
-Message-ID: <592008.patch.12786bb3ca8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sdl3-image: 3.4.4 -> 3.4.6
+Date: Mon, 23 Nov 2026 08:15:46 +0000
+Message-ID: <592008.patch.902f057a5f96@nixpkgs.nixlore.dev>
 In-Reply-To: <592008@nixpkgs.nixlore.dev>
 References: <592008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592008/commits/12786bb3ca8ad1a67be81dbaf3ac4a3324a7b9c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592008/commits/902f057a5f968276d803ddf7566af8735351feb7
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://nvd.nist.gov/vuln/detail/cve-2026-117557 and https://github.com/libsdl-org/SDL_image/issues/769 for details.
-
-(cherry picked from commit 9def2611b43ddddf1ad09bf5e78bcfac62615349)
+(cherry picked from commit a209747adf99beb73cc5ee110b0b71abb362345f)
 ---
- pkgs/by-name/sd/sdl3-image/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/sd/sdl3-image/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
-index b915e67b3418..339dfffda3fd 100644
+index 339dfffda3fd..0fc5bc754f36 100644
 --- a/pkgs/by-name/sd/sdl3-image/package.nix
 +++ b/pkgs/by-name/sd/sdl3-image/package.nix
-@@ -7,6 +7,7 @@
-   stdenv,
-   cmake,
-   fetchFromGitHub,
-+  fetchpatch,
-   validatePkgConfig,
-   libpng,
-   libjpeg,
-@@ -35,7 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ttnoe9bTtA8+eUMOs55v58xb+cWpNEiiTDEeX9GBxaw=";
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3-image";
+-  version = "3.4.4";
++  version = "3.4.6";
+ 
+   outputs = [
+     "lib"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL_image";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-ttnoe9bTtA8+eUMOs55v58xb+cWpNEiiTDEeX9GBxaw=";
++    hash = "sha256-J2rg2DBcZt47lgivPhRJzeKgrYF6gOCZ0Ep2C9GndGg=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2026-117557.patch";
-+      url = "https://github.com/libsdl-org/SDL_image/commit/5cfbe85f3a783417eec4d5aa0660b40c2cff5292.patch";
-+      hash = "sha256-mcwXphjE5haGrWmH0oQBUY3TigJas4dRRD2Rd7PJ1vI=";
-+    })
-+  ];
-+
-   strictDeps = true;
-+  __structuredAttrs = true;
-   doCheck = true;
- 
-   nativeBuildInputs = [
+   patches = [
