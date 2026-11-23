@@ -1,17 +1,15 @@
 From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clickhouse-lts: 26.8.37.168-lts -> 26.8.44.3-lts
-Date: Mon, 23 Nov 2026 18:42:43 +0000
-Message-ID: <592189.r6027416288@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 18:43:06 +0000
+Message-ID: <592189.c7110555030@nixpkgs.nixlore.dev>
 In-Reply-To: <592189@nixpkgs.nixlore.dev>
 References: <592189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592189#pullrequestreview-6027416288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592189#issuecomment-7110555030
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
