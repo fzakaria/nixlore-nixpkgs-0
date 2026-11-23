@@ -1,15 +1,41 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc-menu-generator: 0.2.0-unstable-2026-11-06 -> 0.2.2-unstable-2026-11-15
-Date: Mon, 23 Nov 2026 10:55:28 +0000
-Message-ID: <592028.merged.1795431328@nixpkgs.nixlore.dev>
-In-Reply-To: <592028@nixpkgs.nixlore.dev>
-References: <592028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.4.8 -> 0.5.0
+Date: Mon, 23 Nov 2026 10:57:46 +0000
+Message-ID: <592037.c7098792316@nixpkgs.nixlore.dev>
+In-Reply-To: <592037@nixpkgs.nixlore.dev>
+References: <592037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592028
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592037#issuecomment-7098792316
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31edcbd396c5d1c07a2e2c296806c62aa2bffedc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592037`
+Commit: `44ca5fe17ac1918f15c7dca4d32343b7aeca9e81`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.avante-nvim
