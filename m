@@ -1,19 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/amazon-image: optional erofs Nix store and ESP size
-Date: Mon, 23 Nov 2026 08:29:29 +0000
-Message-ID: <590219.r6018529123@nixpkgs.nixlore.dev>
-In-Reply-To: <590219@nixpkgs.nixlore.dev>
-References: <590219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benchexec: 3.35 -> 3.36
+Date: Mon, 23 Nov 2026 09:59:21 +0000
+Message-ID: <590159.c7097349597@nixpkgs.nixlore.dev>
+In-Reply-To: <590159@nixpkgs.nixlore.dev>
+References: <590159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590219#pullrequestreview-6018529123
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590159#issuecomment-7097349597
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-One comment rest of the commits looks good
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
