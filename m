@@ -1,17 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rayburst: give the bundled Aria2 Next engine a CA bundle
-Date: Mon, 23 Nov 2026 00:11:57 +0000
-Message-ID: <591623.r6015283723@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 00:24:02 +0000
+Message-ID: <591623.c7088317623@nixpkgs.nixlore.dev>
 In-Reply-To: <591623@nixpkgs.nixlore.dev>
 References: <591623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591623#pullrequestreview-6015283723
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591623#issuecomment-7088317623
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3532
