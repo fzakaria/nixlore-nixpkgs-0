@@ -1,59 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cvs-fast-export: enable structuredAttrs, use hash
-Date: Mon, 23 Nov 2026 18:39:22 +0000
-Message-ID: <592211.patch.30832465edba@nixpkgs.nixlore.dev>
-In-Reply-To: <592211@nixpkgs.nixlore.dev>
-References: <592211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.05] rsync: fix pkgsStatic build
+Date: Mon, 23 Nov 2026 18:46:36 +0000
+Message-ID: <592212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592211/commits/30832465edbad01a78b312c008e79f1c76451f24
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cv/cvs-fast-export/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #586590.
 
-diff --git a/pkgs/by-name/cv/cvs-fast-export/package.nix b/pkgs/by-name/cv/cvs-fast-export/package.nix
-index 07338a107e3d..fc0270dd291a 100644
---- a/pkgs/by-name/cv/cvs-fast-export/package.nix
-+++ b/pkgs/by-name/cv/cvs-fast-export/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "http://www.catb.org/~esr/cvs-fast-export/cvs-fast-export-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-YZF2QebWbvn/N9pLpccudZsFHzocJp/3M0Gx9p7fQ5Y=";
-+    hash = "sha256-YZF2QebWbvn/N9pLpccudZsFHzocJp/3M0Gx9p7fQ5Y=";
-   };
- 
-   strictDeps = true;
-@@ -35,13 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs .
-   '';
- 
--  preBuild = ''
--    makeFlagsArray=(
--      XML_CATALOG_FILES="${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml"
--      LIBS=""
--      prefix="$out"
--    )
--  '';
-+  makeFlags = [
-+    "XML_CATALOG_FILES=${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml"
-+    "LIBS="
-+    "prefix=$(out)"
-+  ];
- 
-   env = lib.optionalAttrs stdenv.cc.isClang {
-     NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
-@@ -60,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
-     }
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Export an RCS or CVS history as a fast-import stream";
-     license = lib.licenses.gpl2Plus;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592212
+base-commit: ef3d1d24617aa62a086c610af0b8ede0e6203043
