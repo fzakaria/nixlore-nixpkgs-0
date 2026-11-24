@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.05]_tor-browser:_16.0.1_?= =?utf-8?q?=E2=86=92_16.0.3,_mullvad-browser:_16.0.2_=E2=86=92_16.0.3?=
-Date: Tue, 24 Nov 2026 21:30:34 +0000
-Message-ID: <592710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_tor-browser:_16.0.1_=E2=86=92_16.0.3?=
+Date: Tue, 24 Nov 2026 21:30:35 +0000
+Message-ID: <592710.patch.45da56700567@nixpkgs.nixlore.dev>
+In-Reply-To: <592710@nixpkgs.nixlore.dev>
+References: <592710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592710/commits/45da5670056794682f998fcfbb36fff010d6afc2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #592626.
+tb changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/tbb-16.0.3-build1/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
+firefox esr: https://www.firefox.com/en-US/firefox/153.8.0/releasenotes/
+firefox advisory: https://www.mozilla.org/en-US/security/advisories/mfsa2026-133/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bab8caccc0f0176db6e9b6e4b3cfedc9dc3d7f8c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592710
-base-commit: ed00e78c59015a2e4158fc88f4cd72ec2ddb917d
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 6057459aafd9..441ed3a63258 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -102,7 +102,7 @@ let
+     ++ lib.optionals mediaSupport [ ffmpeg_8 ]
+   );
+ 
+-  version = "16.0.1";
++  version = "16.0.3";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -115,7 +115,7 @@ let
+         "mirror://sourceforge/project/tor-browser.mirror/16.0/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://cdimage.debian.org/mirror/torproject.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-WzatYQwgyB+qcsryfRzToR8UoyfDILTOxYFAABa6eLA=";
++      hash = "sha256-sDnWmVTJQcPjb7gTlBisrZvBnBEBip62z8q7WmL92r4=";
+     };
+ 
+     aarch64-linux = fetchurl {
+@@ -128,7 +128,7 @@ let
+         "mirror://sourceforge/project/tor-browser.mirror/16.0/tor-browser-linux-aarch64-${version}.tar.xz"
+         "https://cdimage.debian.org/mirror/torproject.org/dist/torbrowser/${version}/tor-browser-linux-aarch64-${version}.tar.xz"
+       ];
+-      hash = "sha256-Tup5yHpnQaR3e+9zduN0VlqUGrP3WLwyvyJCW1QXADE=";
++      hash = "sha256-yycnMDqUzvuDHYv0RS7vmltx4+wOTUnYskPICfspsHA=";
+     };
+   };
+ 
