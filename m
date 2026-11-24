@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.credsweeper: 1.19.6 -> 1.19.7
-Date: Tue, 24 Nov 2026 13:19:57 +0000
-Message-ID: <592567.patch.727b1fc88538@nixpkgs.nixlore.dev>
-In-Reply-To: <592567@nixpkgs.nixlore.dev>
-References: <592567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] leptosfmt: 0.1.33 -> 0.1.34
+Date: Tue, 24 Nov 2026 13:23:59 +0000
+Message-ID: <592568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592567/commits/727b1fc885385e1df6da2df843fcd8411fe8514e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592568
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/credsweeper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #591450.
 
-diff --git a/pkgs/development/python-modules/credsweeper/default.nix b/pkgs/development/python-modules/credsweeper/default.nix
-index f8e9957836ca..eba557af2e7e 100644
---- a/pkgs/development/python-modules/credsweeper/default.nix
-+++ b/pkgs/development/python-modules/credsweeper/default.nix
-@@ -46,14 +46,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "credsweeper";
--  version = "1.19.6";
-+  version = "1.19.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Samsung";
-     repo = "CredSweeper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZVui8Dz9r2CAGL20UQ9XW/HmuqfsqjtNOfVSIdjrVK8=";
-+    hash = "sha256-6tLwogkV8R7A9lM9Gg1vDn1LxMB7yFxqTr2qSF/uKIM=";
-   };
- 
-   build-system = [ hatchling ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592568
+base-commit: 68c416b3ad7816daee2b2c3b016f401e3ecaeefa
