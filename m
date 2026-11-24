@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomi: 1.10.1 -> 1.11.0
-Date: Tue, 24 Nov 2026 04:05:33 +0000
-Message-ID: <590927.merged.1795493133@nixpkgs.nixlore.dev>
-In-Reply-To: <590927@nixpkgs.nixlore.dev>
-References: <590927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scroll-reverser: 1.9 -> 2.1.1
+Date: Tue, 24 Nov 2026 17:46:14 +0000
+Message-ID: <590946.merged.1795542374@nixpkgs.nixlore.dev>
+In-Reply-To: <590946@nixpkgs.nixlore.dev>
+References: <590946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590927
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590946
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2f34946bae6841bde44c5bb586ecda870f92b1d.
+Merged into master as 45796699d945bcb053a081314e4dc8aa5444e941.
