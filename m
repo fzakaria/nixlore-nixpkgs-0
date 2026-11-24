@@ -1,41 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] gpgme: 2.2.0 -> 2.3.1
-Date: Tue, 24 Nov 2026 15:08:07 +0000
-Message-ID: <592615.patch.ca14ba3199d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gpgme: fix passthru.tests
+Date: Tue, 24 Nov 2026 15:08:08 +0000
+Message-ID: <592615.patch.50c3b78ff8ab@nixpkgs.nixlore.dev>
 In-Reply-To: <592615@nixpkgs.nixlore.dev>
 References: <592615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592615/commits/ca14ba3199d483df7a00e7be6bcfd3457337a6a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592615/commits/50c3b78ff8abf3865baecc96b4f4f97f4082dea6
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff4c4c66ad9baf5faa4e713b25deafc041a4e63b)
+(cherry picked from commit 4f1ee3220c37af5c8f20f651052e0ffc35658b7f)
 ---
- pkgs/by-name/gp/gpgme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gp/gpgme/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gp/gpgme/package.nix b/pkgs/by-name/gp/gpgme/package.nix
-index d87c8e9e73b4..516658b874de 100644
+index 516658b874de..427ff1970109 100644
 --- a/pkgs/by-name/gp/gpgme/package.nix
 +++ b/pkgs/by-name/gp/gpgme/package.nix
-@@ -22,7 +22,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpgme";
--  version = "2.2.0";
-+  version = "2.3.1";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gpgme/gpgme-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-cWDoDoTa/QDZVshIkcUzu3qxampU++FXSy86zwSWl3s=";
-+    hash = "sha256-K/lODmd+Wo/DH3ndMj+RxUFrNvuFEFi8HovOOfJkJDQ=";
+@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+       package = finalAttrs.finalPackage;
+       versionCheck = true;
+     };
+-    python = python3.pkgs.gpgme;
++    python = python3.pkgs.gpg;
+     qt5 = libsForQt5.qgpgme;
+     qt6 = qt6Packages.qgpgme;
    };
- 
-   postPatch = ''
