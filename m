@@ -1,17 +1,17 @@
-From: "straight-shoota" <straight-shoota@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: add crystal 1_22
-Date: Mon, 23 Nov 2026 15:56:56 +0000
-Message-ID: <575447.r6024820727@nixpkgs.nixlore.dev>
-In-Reply-To: <575447@nixpkgs.nixlore.dev>
-References: <575447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: move toPythonApplication packages from all-packages.nix to by-name
+Date: Tue, 24 Nov 2026 22:37:00 +0000
+Message-ID: <575218.c7146443245@nixpkgs.nixlore.dev>
+In-Reply-To: <575218@nixpkgs.nixlore.dev>
+References: <575218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575447#pullrequestreview-6024820727
-X-GitHub-Login: straight-shoota
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575218#issuecomment-7146443245
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Just in case you haven't seen it, you may be interested in the discussion in this previous attempt: #454559
 
-Reviewed-by: straight-shoota <straight-shoota@users.noreply.github.com>
+Thanks, I bit off more than I could chew here I think.
