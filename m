@@ -1,62 +1,32 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ipv6calc: 4.4.0 -> 4.4.1
-Date: Tue, 24 Nov 2026 08:13:59 +0000
-Message-ID: <592474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipv6calc: add kamadorueda to maintainers
+Date: Tue, 24 Nov 2026 08:14:00 +0000
+Message-ID: <592474.patch.e71c6471ecd6@nixpkgs.nixlore.dev>
+In-Reply-To: <592474@nixpkgs.nixlore.dev>
+References: <592474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592474/commits/e71c6471ecd6f85a2389ba63a5e012b0f04bffb7
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update ipv6calc from 4.4.0 to 4.4.1, and add myself as maintainer.
-
-Changelog: https://github.com/pbiering/ipv6calc/blob/4.4.1/ChangeLog
-
-- Remove the glibc 2.44 patch: it is in 4.4.1.
-- `rev` -> `tag`, `sha256` -> `hash`, add `meta.mainProgram` and `meta.changelog`.
-- No version check: the 4.4.1 tag still says 4.4.0 in `configure.ac`, so `ipv6calc --version` prints 4.4.0.
-
-  nixpkgs-review (x86_64-linux): 1 package built: ipv6calc
-`nixpkgs-review rev adopt-ipv6calc` on master ce9fc27f80ce
-
-This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592474
-base-commit: 1af98da0e962397eaa834399a06006e51666a572
+ pkgs/by-name/ip/ipv6calc/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ip/ipv6calc/package.nix b/pkgs/by-name/ip/ipv6calc/package.nix
+index 533ca9257a5d..4617c485a162 100644
+--- a/pkgs/by-name/ip/ipv6calc/package.nix
++++ b/pkgs/by-name/ip/ipv6calc/package.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "http://www.deepspace6.net/projects/ipv6calc.html";
+     license = lib.licenses.gpl2Only;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
+     platforms = lib.platforms.linux;
+   };
+ })
