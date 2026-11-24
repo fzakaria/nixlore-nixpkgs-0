@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 15.2.0 -> 16.0.0
-Date: Tue, 24 Nov 2026 21:08:11 +0000
-Message-ID: <591928.merged.1795554491@nixpkgs.nixlore.dev>
-In-Reply-To: <591928@nixpkgs.nixlore.dev>
-References: <591928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qtile: missing test dependency, incorrect name
+Date: Tue, 24 Nov 2026 22:49:38 +0000
+Message-ID: <591983.r6048625811@nixpkgs.nixlore.dev>
+In-Reply-To: <591983@nixpkgs.nixlore.dev>
+References: <591983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591928
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591983#pullrequestreview-6048625811
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4f7a85dd71889eb91b0737044de7b3f94481bea.
+Approved.
+
+seems ok to me
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
