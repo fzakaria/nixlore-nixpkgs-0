@@ -1,51 +1,57 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.11.2 -> 2.11.3
-Date: Tue, 24 Nov 2026 13:50:24 +0000
-Message-ID: <592577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.11.2 -> 2.11.3
+Date: Tue, 24 Nov 2026 13:50:25 +0000
+Message-ID: <592577.patch.50c40ceef318@nixpkgs.nixlore.dev>
+In-Reply-To: <592577@nixpkgs.nixlore.dev>
+References: <592577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592577/commits/50c40ceef318b3b45dc6430393bca4487bba8826
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/composer/composer/releases/tag/2.11.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592577
-base-commit: d69946ab88adb0efe1b5beccc67d4ffecd5e6275
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 91a369186edd..f25acef4bcb4 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -13,14 +13,14 @@
+ }:
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "composer";
+-  version = "2.11.2";
++  version = "2.11.3";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "composer";
+     repo = "composer";
+     tag = finalAttrs.version;
+-    hash = "sha256-AWCzo2S69TnC8vmXbGWqh2df4l+S3ZRQqIRzI8Av+YM=";
++    hash = "sha256-BxDRFb4oMb7U+Ta3gVkCdcZSzvUTM3qYyUw4iJdA4ug=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ php.buildComposerProject2 (finalAttrs: {
+     inherit (finalAttrs.passthru) pharHash;
+   };
+ 
+-  vendorHash = "sha256-CxgrNIiNgu5va+uB91BzwRkxGP3BddzZgbSs14FaYWU=";
++  vendorHash = "sha256-6749y4jWraTDYBijGWFwSDSPdejsnEoe6CFX9HrtavY=";
+ 
+   postInstall = ''
+     wrapProgram $out/bin/composer \
+@@ -56,7 +56,7 @@ php.buildComposerProject2 (finalAttrs: {
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-3RWMCv1B0V+sieG05HtdQpEf4xbDaHzV7ayYMZsl0Cg=";
++  passthru.pharHash = "sha256-BPiwA9pOOiRZBWWR+/69ArTcPlresVhha5DPVaZRE+w=";
+ 
+   meta = {
+     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
