@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goperf: 0-unstable-2026-10-09 -> 0-unstable-2026-11-17
-Date: Tue, 24 Nov 2026 15:51:09 +0000
-Message-ID: <592629.patch.22046e5b92bf@nixpkgs.nixlore.dev>
-In-Reply-To: <592629@nixpkgs.nixlore.dev>
-References: <592629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] karere: 3.1.1 -> 4.6.3
+Date: Tue, 24 Nov 2026 15:52:14 +0000
+Message-ID: <592630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592629/commits/22046e5b92bff642e6ed27fceead692975aba668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592630
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goperf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/tobagin/karere/blob/v4.6.3/CHANGELOG.md
 
-diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
-index 8d93b3b0cd42..4b5cc83bb4c2 100644
---- a/pkgs/by-name/go/goperf/package.nix
-+++ b/pkgs/by-name/go/goperf/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goperf";
--  version = "0-unstable-2026-10-09";
-+  version = "0-unstable-2026-11-17";
- 
-   src = fetchgit {
-     url = "https://go.googlesource.com/perf";
--    rev = "be2c69fb417e05de5fec05c732911f4c5f172606";
--    hash = "sha256-Ura+yZPbWLQDB/R+OTSrUpKZtEjDvpitdpabKgDSm2M=";
-+    rev = "4febdb082b2ce2a0f9f6f496698aa5a2273279b8";
-+    hash = "sha256-nHcqLEsIkT6GaF42hKsgGcoqCFgHY8bmPf5kdccjVE8=";
-   };
- 
--  vendorHash = "sha256-caW4rox/r2eq0HxACaAsuDLAeGIKUiLgKtJol8OXzDE=";
-+  vendorHash = "sha256-wJDyOBQ6aoOSv81QjCj+sUSeFkyvTnbNQLmG4H3eyDs=";
- 
-   # httptest: failed to listen on a port
-   __darwinAllowLocalNetworking = true;
+v4 replaces WebKitGTK with CEF. It uses upstream's own CEF 156.0.26 build, the same archive [the Flathub manifest uses](https://github.com/flathub/io.github.tobagin.karere/blob/f5d69e96e929/io.github.tobagin.karere.yml#L65-L70). Unlike nixpkgs's `cef-binary`, it is built with H.264/AAC (WhatsApp videos) and upstream's [patches](https://github.com/tobagin/karere/tree/v4.6.3/tools/cef-patches).
+
+E.g. one of the patches fixes high CPU use on one core while idle. I reproduced this with `cef-binary` overridden to 156.0.26, and also confirmed idle CPU stays at ~0% with upstream's CEF.
+
+Will keep this as a draft until #571896 lands, as this one depends on that one.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592630
+base-commit: d900443302fa99aeb632a056a522f8e9129a19c7
