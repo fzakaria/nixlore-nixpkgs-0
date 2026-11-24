@@ -1,44 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datalad: migrate wrapper to by-name
-Date: Tue, 24 Nov 2026 00:49:11 +0000
-Message-ID: <592364.patch.7a407b1d8fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <592364@nixpkgs.nixlore.dev>
-References: <592364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.11] shadow: 4.20.3 -> 4.20.4
+Date: Tue, 24 Nov 2026 00:50:32 +0000
+Message-ID: <592365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592364/commits/7a407b1d8fb1d4a786d5f54411f47d0dffed932d
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/datalad/package.nix | 5 +++++
- pkgs/top-level/all-packages.nix     | 2 --
- 2 files changed, 5 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/da/datalad/package.nix
+Bot-based backport to `staging-26.11`, triggered by a label in #591862.
 
-diff --git a/pkgs/by-name/da/datalad/package.nix b/pkgs/by-name/da/datalad/package.nix
-new file mode 100644
-index 000000000000..e129ee2f3933
---- /dev/null
-+++ b/pkgs/by-name/da/datalad/package.nix
-@@ -0,0 +1,5 @@
-+{
-+  python3Packages,
-+}:
-+
-+python3Packages.toPythonApplication python3Packages.datalad
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99696acf2d8d..29dffbd7d09f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1040,8 +1040,6 @@ with pkgs;
- 
-   bump2version = with python3Packages; toPythonApplication bump2version;
- 
--  datalad = with python3Packages; toPythonApplication datalad;
--
-   datalad-gooey = with python3Packages; toPythonApplication datalad-gooey;
- 
-   forgejo-lts = callPackage ../by-name/fo/forgejo/lts.nix { };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592365
+base-commit: a79c8c9c5bff86c66648f96ea507af03b48b1772
