@@ -1,51 +1,79 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "Nidhish Chauhan" <solemnsquire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimail: init at 0.52
-Date: Tue, 24 Nov 2026 07:42:15 +0000
-Message-ID: <592459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimail: init at 0.52
+Date: Tue, 24 Nov 2026 07:42:16 +0000
+Message-ID: <592459.patch.b15e006b9b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <592459@nixpkgs.nixlore.dev>
+References: <592459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592459/commits/b15e006b9b5bf77eb3622d854f770488761512af
 X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [multimail](https://github.com/wmcbrine/MultiMail) which is an offline mail and news reader for QWK, Blue Wave, OMEN, SOUP and OPX packets, with a curses interface.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592459
-base-commit: 61c03931f28232263e9b41a011034c3e2fc38b0c
+ pkgs/by-name/mu/multimail/package.nix | 54 +++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/mu/multimail/package.nix
+
+diff --git a/pkgs/by-name/mu/multimail/package.nix b/pkgs/by-name/mu/multimail/package.nix
+new file mode 100644
+index 000000000000..07805422875c
+--- /dev/null
++++ b/pkgs/by-name/mu/multimail/package.nix
+@@ -0,0 +1,54 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  ncurses,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "multimail";
++  version = "0.52";
++
++  src = fetchFromGitHub {
++    owner = "wmcbrine";
++    repo = "MultiMail";
++    tag = finalAttrs.version;
++    hash = "sha256-Pi/mXGpdDaAxDNN3zBmCqO4xC91dauzdh4zw5U8+TvY=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  buildInputs = [ ncurses ];
++
++  makeFlags = [
++    "CXX=${stdenv.cc.targetPrefix}c++"
++    "LIBS=-lncurses"
++    #upstream strips the binary itself
++    "POST="
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 mm $out/bin/mm
++    install -Dm644 mm.1 $out/share/man/man1/mm.1
++    ln -s mm.1 $out/share/man/man1/mmail.1
++    runHook postInstall
++  '';
++
++  # mm has no --version flag. It prints the version on
++  # very first run.
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Offline reader for QWK, Blue Wave, etc. Multi-platform, curses-based";
++    homepage = "https://github.com/wmcbrine/MultiMail";
++    changelog = "https://github.com/wmcbrine/MultiMail/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "mm";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ castorNova2 ];
++  };
++})
