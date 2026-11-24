@@ -1,27 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
-Date: Tue, 24 Nov 2026 03:07:03 +0000
-Message-ID: <592304.rc4675021258@nixpkgs.nixlore.dev>
-In-Reply-To: <592304.patch.93b2c205e962@nixpkgs.nixlore.dev>
-References: <592304@nixpkgs.nixlore.dev> <592304.patch.93b2c205e962@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 03:15:45 +0000
+Message-ID: <592304.r6033075908@nixpkgs.nixlore.dev>
+In-Reply-To: <592304@nixpkgs.nixlore.dev>
+References: <592304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#discussion_r4675021258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#pullrequestreview-6033075908
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-> @@ -158,6 +158,16 @@ cargoSetupBuildJobs() {
-> [...]
-> +# build dependencies and proc macros can probe libraries for the Nix host.
-> +cargoSetupPkgConfig() {
-> +  if [[ -n "${PKG_CONFIG_FOR_BUILD-}" && ! -v HOST_PKG_CONFIG ]]; then
-> +    export HOST_PKG_CONFIG="$PKG_CONFIG_FOR_BUILD"
-> +  fi
-> +}
-> +
-> +postHooks+=(cargoSetupPkgConfig)
+Changes requested.
 
-Please put this in a hook array that makes sense
+Please be consistent with splicing, by that I mean: use it
