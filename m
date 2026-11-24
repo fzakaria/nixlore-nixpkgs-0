@@ -1,15 +1,26 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] plantuml: fix build on darwin
-Date: Tue, 24 Nov 2026 22:25:39 +0000
-Message-ID: <592716.c7146215493@nixpkgs.nixlore.dev>
-In-Reply-To: <592716@nixpkgs.nixlore.dev>
-References: <592716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.14.30819 -> 3.14.30833
+Date: Tue, 24 Nov 2026 22:27:52 +0000
+Message-ID: <592717.rc4687398150@nixpkgs.nixlore.dev>
+In-Reply-To: <592717.rc4687271070@nixpkgs.nixlore.dev>
+References: <592717@nixpkgs.nixlore.dev> <592717.rc4687271070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592716#issuecomment-7146215493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592717#discussion_r4687398150
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-plantuml-c4 seems to have failed due to a flaky network test. unrelated to the PR changes.
+> diff --git a/pkgs/by-name/de/devin-desktop/info.json b/pkgs/by-name/de/devin-desktop/info.json
+> @@ -1,14 +1,14 @@
+>  {
+>    "aarch64-darwin": {
+> -    "version": "3.14.30819",
+> +    "version": "3.14.30833",
+>      "vscodeVersion": "1.141.2",
+> -    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/c3f852dad740063cc1773032aefce24eb5acf833/Devin-darwin-arm64-3.14.30819.zip",
+> -    "sha256": "1742560e7e958e2efe2b150ae423a66be5a588d08618f32850d06ca28dbe38bc"
+> +    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-arm64-3.14.30833.zip",
+
+The spotify update script saves a new snapshot during runtime, but I agree it is far from an ideal option.
