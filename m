@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.10.14 -> 2.10.15
-Date: Tue, 24 Nov 2026 06:14:34 +0000
-Message-ID: <592165.c7123731426@nixpkgs.nixlore.dev>
-In-Reply-To: <592165@nixpkgs.nixlore.dev>
-References: <592165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsvpn: 0.1.5 -> 1.0.0
+Date: Tue, 24 Nov 2026 06:15:02 +0000
+Message-ID: <592163.c7123739579@nixpkgs.nixlore.dev>
+In-Reply-To: <592163@nixpkgs.nixlore.dev>
+References: <592163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592165#issuecomment-7123731426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592163#issuecomment-7123739579
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592165`
-Commit: [`fe7a166f8ea45347b03b430ac9a90a29ef2f436f`](https://github.com/NixOS/nixpkgs/commit/fe7a166f8ea45347b03b430ac9a90a29ef2f436f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe7a166f8ea45347b03b430ac9a90a29ef2f436f..pull/592165/head))
-Merge: [`b9a04380eec30aa58313e5e72419ec699858021b`](https://github.com/NixOS/nixpkgs/commit/b9a04380eec30aa58313e5e72419ec699858021b)
+Command: `nixpkgs-review pr 592163`
+Commit: [`3bb73d725edf388c64335158f233d910059d93d5`](https://github.com/NixOS/nixpkgs/commit/3bb73d725edf388c64335158f233d910059d93d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bb73d725edf388c64335158f233d910059d93d5..pull/592163/head))
+Merge: [`adab501a211cd55532ebff8ab96c2e8e8a9e7e59`](https://github.com/NixOS/nixpkgs/commit/adab501a211cd55532ebff8ab96c2e8e8a9e7e59)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45337652421/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45337732033/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y14ipwdawq6vkrmhx6baydj16gjmv4fq-whistle-2.10.15
+  /nix/store/aga61brw3fzrmvx5gl2kzs2pacf4aj4k-dsvpn-1.0.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jsfsjj9262l62kzplilg8hxxxalhzwfr-whistle-2.10.15
+  /nix/store/nv34khh7b2ch881zmha4h9rcl4jbcx5s-dsvpn-1.0.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ih5kdsqrgj70bp6n478ldla4wh92m9p3-whistle-2.10.15
+  /nix/store/3idvc8bv9kpbcam0059m5xsd32sfsfnx-dsvpn-1.0.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- whistle
+- dsvpn
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- whistle
+- dsvpn
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- whistle
+- dsvpn
