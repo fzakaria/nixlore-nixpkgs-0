@@ -1,17 +1,23 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: enable tests
-Date: Tue, 24 Nov 2026 11:23:31 +0000
-Message-ID: <592215.r6038321199@nixpkgs.nixlore.dev>
-In-Reply-To: <592215@nixpkgs.nixlore.dev>
-References: <592215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faircamp: fix darwin
+Date: Tue, 24 Nov 2026 11:27:49 +0000
+Message-ID: <592227.r6038380054@nixpkgs.nixlore.dev>
+In-Reply-To: <592227@nixpkgs.nixlore.dev>
+References: <592227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592215#pullrequestreview-6038321199
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592227#pullrequestreview-6038380054
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building in debug mode with `--print-errorlogs` meson check flag reveals `pam_start` fails in most tests, likely in `_pam_init_handlers`. I have yet to investigate this, but i'd like to enable some more checks if possible.
+Approved.
 
-I also think the slow test should be enabled. It is 12 seconds, its not that bad.
+Thanks!
+
+> I can also add myself as maintainer to this package so you have a darwin maintainer available
+
+Sure, if you're up for it it's appreciated
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
