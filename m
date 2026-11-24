@@ -1,53 +1,52 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kitty: update kitty-bin in updateScript
-Date: Tue, 24 Nov 2026 07:43:15 +0000
-Message-ID: <592460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kitty: update kitty-bin in updateScript
+Date: Tue, 24 Nov 2026 07:43:16 +0000
+Message-ID: <592460.patch.0e58c4adc89a@nixpkgs.nixlore.dev>
+In-Reply-To: <592460@nixpkgs.nixlore.dev>
+References: <592460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592460/commits/0e58c4adc89ab363c5b80083442108c734116463
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kitty-bin` is darwin-only, so @r-ryantm cannot build it on `x86_64-linux` and auto-update PRs fail during the build check, leaving `kitty-bin` stuck at `0.49.2`. Following the pattern in `pkgs/by-name/gh/ghostty`, this PR updates `kitty`'s `passthru.updateScript` to run `nix-update kitty-bin` after `nix-update kitty`.
-
-It also applies the result of running the updated `updateScript`, bumping `kitty-bin` from `0.49.2` to `0.51.1`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592460
-base-commit: c69e5cfcbd75641a225c00230cd15c9f59fa309c
+ pkgs/by-name/ki/kitty/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index 3c0ded4007ab..4a4bcbce4037 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -42,7 +42,8 @@
+   nixosTests,
+   go_1_26,
+   buildGo126Module,
+-  nix-update-script,
++  nix-update,
++  writeShellApplication,
+   makeBinaryWrapper,
+   darwin,
+   cairo,
+@@ -337,7 +338,18 @@ buildPythonApplication rec {
+     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+       default = nixosTests.terminal-emulators.kitty;
+     };
+-    updateScript = nix-update-script { };
++    # kitty-bin is darwin-only, so nixpkgs-update cannot build it directly on x86_64-linux.
++    # Update it alongside kitty, without failing if the macOS DMG is not uploaded yet.
++    updateScript = lib.getExe (writeShellApplication {
++      name = "kitty-update";
++      runtimeInputs = [ nix-update ];
++      text = ''
++        nix-update kitty "$@"
++        if ! nix-update kitty-bin "$@"; then
++          echo "Warning: failed to update kitty-bin (is the DMG uploaded yet?)" >&2
++        fi
++      '';
++    });
+   };
+ 
+   meta = {
