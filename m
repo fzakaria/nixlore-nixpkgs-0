@@ -1,12 +1,12 @@
 From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocmUpdateScript: take maxMajor and tagPrefixes
-Date: Tue, 24 Nov 2026 15:54:27 +0000
-Message-ID: <579510.c7136811045@nixpkgs.nixlore.dev>
-In-Reply-To: <579510@nixpkgs.nixlore.dev>
-References: <579510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensplat: add pkg-config for ROCm 10
+Date: Tue, 24 Nov 2026 15:54:30 +0000
+Message-ID: <579511.c7136812406@nixpkgs.nixlore.dev>
+In-Reply-To: <579511@nixpkgs.nixlore.dev>
+References: <579511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579510#issuecomment-7136811045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579511#issuecomment-7136812406
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
