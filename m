@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl5Packages.XSParseKeyword: actually update src
-Date: Tue, 24 Nov 2026 12:46:03 +0000
-Message-ID: <592393.c7131890883@nixpkgs.nixlore.dev>
-In-Reply-To: <592393@nixpkgs.nixlore.dev>
-References: <592393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart_1: 1.1.1 -> 1.2.0; stalwart_1.webui: 2.0.5 -> 2.1.1
+Date: Tue, 24 Nov 2026 13:37:27 +0000
+Message-ID: <592374.merged.1795527447@nixpkgs.nixlore.dev>
+In-Reply-To: <592374@nixpkgs.nixlore.dev>
+References: <592374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592393#issuecomment-7131890883
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592374
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no need. i already cherry-picked it into the 26.05 pr.
+Merged into master as 52a93865f031ba894c0d19121dda6b75c0f2b2b8.
