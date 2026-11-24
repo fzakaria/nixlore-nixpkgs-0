@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] sogo: 5.12.13 -> 5.12.14
-Date: Tue, 24 Nov 2026 15:31:38 +0000
-Message-ID: <592623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sogo: 5.12.13 -> 5.12.14
+Date: Tue, 24 Nov 2026 15:31:39 +0000
+Message-ID: <592623.patch.98139ee282fd@nixpkgs.nixlore.dev>
+In-Reply-To: <592623@nixpkgs.nixlore.dev>
+References: <592623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592623/commits/98139ee282fd4bca08e70ecadec8862574cf9c9b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #592566.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 62a9aa7592f1afea6721377fcf808d34c631b1be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592623
-base-commit: 8256078be845f3aeb144a1bb9f40908ddd2ed762
+ pkgs/by-name/so/sogo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/sogo/package.nix b/pkgs/by-name/so/sogo/package.nix
+index 2d6c783fdeb1..ed3a01a644ee 100644
+--- a/pkgs/by-name/so/sogo/package.nix
++++ b/pkgs/by-name/so/sogo/package.nix
+@@ -25,14 +25,14 @@
+ 
+ clangStdenv.mkDerivation rec {
+   pname = "sogo";
+-  version = "5.12.13";
++  version = "5.12.14";
+ 
+   # always update the sope package as well, when updating sogo
+   src = fetchFromGitHub {
+     owner = "Alinto";
+     repo = "sogo";
+     rev = "SOGo-${version}";
+-    hash = "sha256-AhJv9VyuJhLHatNhD3wfzpaaDmdM0MHVda1n7NQImBM=";
++    hash = "sha256-ArYaQRkFqUwDqyfrLXHYuk/Xakti4sKFcC7DSawNxBc=";
+   };
+ 
+   nativeBuildInputs = [
