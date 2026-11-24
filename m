@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbs: 3.3.1 -> 3.4.0
-Date: Tue, 24 Nov 2026 00:51:12 +0000
-Message-ID: <592366.patch.69a99270e41f@nixpkgs.nixlore.dev>
-In-Reply-To: <592366@nixpkgs.nixlore.dev>
-References: <592366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 158.0.8127.36 -> 158.0.8127.88
+Date: Tue, 24 Nov 2026 00:55:03 +0000
+Message-ID: <592354.merged.1795481703@nixpkgs.nixlore.dev>
+In-Reply-To: <592354@nixpkgs.nixlore.dev>
+References: <592354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592366/commits/69a99270e41fc1c5f1e82fdbac6f4dc97cec72d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592354
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qb/qbs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qb/qbs/package.nix b/pkgs/by-name/qb/qbs/package.nix
-index 5151f71603e5..10d130b876f8 100644
---- a/pkgs/by-name/qb/qbs/package.nix
-+++ b/pkgs/by-name/qb/qbs/package.nix
-@@ -9,12 +9,12 @@
- stdenv.mkDerivation rec {
-   pname = "qbs";
- 
--  version = "3.3.1";
-+  version = "3.4.0";
- 
-   src = fetchgit {
-     url = "https://code.qt.io/qbs/qbs.git";
-     tag = "v${version}";
--    sha256 = "sha256-1W7+CZt1mtx8RdcZxhEhgi6+4/SPQAjic8yYXckBuJg=";
-+    sha256 = "sha256-UNwKu1Z9Z6JsV0l/zayzHSyY1A/oBOJ18i2rxPlsUf0=";
-   };
- 
-   dontWrapQtApps = true;
+Merged into release-26.05 as 47369fd23e6779c9ee622c0775058ee9ce0f41a0.
