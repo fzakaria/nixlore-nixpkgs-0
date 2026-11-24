@@ -1,41 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cmdliner: 2.1.1 -> 2.1.2
-Date: Tue, 24 Nov 2026 07:58:44 +0000
-Message-ID: <592467.patch.74f3e67d07fc@nixpkgs.nixlore.dev>
-In-Reply-To: <592467@nixpkgs.nixlore.dev>
-References: <592467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.matrix: disable tests on Darwin
+Date: Tue, 24 Nov 2026 08:00:57 +0000
+Message-ID: <592462.c7125625528@nixpkgs.nixlore.dev>
+In-Reply-To: <592462@nixpkgs.nixlore.dev>
+References: <592462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592467/commits/74f3e67d07fc86eb79b01ad2f3792221472fafb9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592462#issuecomment-7125625528
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b24fa6318cba3d58d393ba857fb1bcb6082b3deb)
----
- pkgs/development/ocaml-modules/cmdliner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-index 3c8900103c7c..fe17d9d50d5f 100644
---- a/pkgs/development/ocaml-modules/cmdliner/default.nix
-+++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   ocaml,
--  version ? "2.1.1",
-+  version ? "2.1.2",
- }:
- 
- stdenv.mkDerivation {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-       {
-         "1.0.4" = "sha256-XCqT1Er4o4mWosD4D715cP5HUfEEvkcMr6BpNT/ABMA=";
-         "1.3.0" = "sha256-joGA9XO0QPanqMII2rLK5KgjhP7HMtInhNG7bmQWjLs=";
--        "2.1.1" = "sha256-Bbk40d709UxHgXjxmCgig0UQQx7ZjyrGfLTZCqEg1rY=";
-+        "2.1.2" = "sha256-g5XmIAViTDHJ9y0OaITVyW/sa/LF6N6L9+hLddZii50=";
-       }
-       ."${version}";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592462`
+Commit: `8a727d574671a35a3084f1cabfa07db4878d62c9`
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- ocamlPackages.matrix (ocamlPackages_latest.matrix)
+- ocamlPackages.mosaic (ocamlPackages_latest.mosaic)
+- ocamlPackages.k7 (ocamlPackages_latest.k7)
+- ocamlPackages.console (ocamlPackages_latest.console)
+- ocamlPackages.console-eio (ocamlPackages_latest.console-eio)
+- nixtamal
