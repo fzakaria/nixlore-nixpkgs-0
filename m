@@ -1,55 +1,46 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/graphics: expose driver runtime closures
-Date: Tue, 24 Nov 2026 21:27:02 +0000
-Message-ID: <592709.patch.d99a2104c2e1@nixpkgs.nixlore.dev>
-In-Reply-To: <592709@nixpkgs.nixlore.dev>
-References: <592709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augustus: fetch CMake 4.5 fix from upstream
+Date: Tue, 24 Nov 2026 21:27:33 +0000
+Message-ID: <592706.c7144956381@nixpkgs.nixlore.dev>
+In-Reply-To: <592706@nixpkgs.nixlore.dev>
+References: <592706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592709/commits/d99a2104c2e141f0844b19750599ea7e457d1a14
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592706#issuecomment-7144956381
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- nixos/modules/hardware/graphics.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/hardware/graphics.nix b/nixos/modules/hardware/graphics.nix
-index 627cf19333bf..39174b53982a 100644
---- a/nixos/modules/hardware/graphics.nix
-+++ b/nixos/modules/hardware/graphics.nix
-@@ -16,6 +16,8 @@ let
-     name = "graphics-drivers-32bit";
-     paths = [ cfg.package32 ] ++ cfg.extraPackages32;
-   };
-+
-+  driverClosure = drivers: "${pkgs.closureInfo { rootPaths = [ drivers ]; }}/store-paths";
- in
- {
-   imports = [
-@@ -132,6 +134,8 @@ in
- 
-     systemd.tmpfiles.settings.graphics-driver = {
-       "/run/opengl-driver"."L+".argument = toString driversEnv;
-+      # Let sandboxed clients find the dependencies of the installed graphics drivers.
-+      "/run/opengl-driver-closure"."L+".argument = driverClosure driversEnv;
-       "/run/opengl-driver-32" =
-         if pkgs.stdenv.hostPlatform.isi686 then
-           { "L+".argument = "opengl-driver"; }
-@@ -139,6 +143,13 @@ in
-           { "L+".argument = toString driversEnv32; }
-         else
-           { "r" = { }; };
-+      "/run/opengl-driver-32-closure" =
-+        if pkgs.stdenv.hostPlatform.isi686 then
-+          { "L+".argument = "opengl-driver-closure"; }
-+        else if cfg.enable32Bit then
-+          { "L+".argument = driverClosure driversEnv32; }
-+        else
-+          { "r" = { }; };
-     };
- 
-     hardware.graphics.package = lib.mkDefault pkgs.mesa;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 592706`
+Commit: [`bf2f0b068ea919df58679a347d98429535016f93`](https://github.com/NixOS/nixpkgs/commit/bf2f0b068ea919df58679a347d98429535016f93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf2f0b068ea919df58679a347d98429535016f93..pull/592706/head))
+Merge: [`307c01e212e210d9e9207a46bd59a7604dad8956`](https://github.com/NixOS/nixpkgs/commit/307c01e212e210d9e9207a46bd59a7604dad8956)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45489650026/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- augustus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- augustus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- augustus
