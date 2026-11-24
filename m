@@ -1,42 +1,24 @@
-From: "areif-dev" <aj@ajreifsnyder.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river-bsp-layout: 2.1.1 -> 2.2.0
-Date: Tue, 24 Nov 2026 03:08:34 +0000
-Message-ID: <592397.patch.96c4cebd427b@nixpkgs.nixlore.dev>
-In-Reply-To: <592397@nixpkgs.nixlore.dev>
-References: <592397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] perl5Packages.XSParseKeyword: actually update src
+Date: Tue, 24 Nov 2026 03:08:43 +0000
+Message-ID: <592398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592397/commits/96c4cebd427bd9979a6d693b7ff57f16fb4e0a6d
-X-GitHub-Login: areif-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/river-bsp-layout/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #592393.
 
-diff --git a/pkgs/by-name/ri/river-bsp-layout/package.nix b/pkgs/by-name/ri/river-bsp-layout/package.nix
-index 7705ee94a668..075f65ba8715 100644
---- a/pkgs/by-name/ri/river-bsp-layout/package.nix
-+++ b/pkgs/by-name/ri/river-bsp-layout/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "river-bsp-layout";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "areif-dev";
-     repo = "river-bsp-layout";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/R9v3NGsSG4JJtdk0sJX7ahRolRmJMwMP48JRmLffXc=";
-+    hash = "sha256-GfNCMYm97XMKm4oBkUZp1L28IqUL17kiDOEL4C9ZF78=";
-   };
- 
--  cargoHash = "sha256-kfeRGT/qgZRPfXl03JYRF1CVPIIiGPIdxLORiA6QWu4=";
-+  cargoHash = "sha256-iooSaG/eWcNnQ5GJrUaSWoulA9zuGZ0CqgWuj/9t44s=";
- 
-   meta = {
-     homepage = "https://github.com/areif-dev/river-bsp-layout";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592398
+base-commit: 5b8d26b366c4234511ba927e7b7e2ee8c3d486ca
