@@ -1,15 +1,23 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libconfig: enable strictDeps, enable structuredAttrs, clean up
-Date: Mon, 23 Nov 2026 18:07:05 +0000
-Message-ID: <579423.merged.1795457225@nixpkgs.nixlore.dev>
-In-Reply-To: <579423@nixpkgs.nixlore.dev>
-References: <579423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-bandwidth-test: remove
+Date: Tue, 24 Nov 2026 15:54:25 +0000
+Message-ID: <579509.c7136810100@nixpkgs.nixlore.dev>
+In-Reply-To: <579509@nixpkgs.nixlore.dev>
+References: <579509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579423
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579509#issuecomment-7136810100
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d7c78447709150781e24976343e739cceae13983.
+Hi all, a quick update on this series:
+
+- **Rebased** all 19 PRs onto current master (`6bd0125b6ffe`, 2026-11-22). 26.11 has branched, so release notes are now in `rl-2705`
+- **Rebuilt** the ROCm 10.1 stack and its consumers on x86_64-linux: 142 derivations from source, including torch 2.15.0 (Python 3.13 and 3.14), vllm, ollama, llama-cpp and blender
+- **Tested** on real GPUs, gfx1102 (Radeon Pro W7500) and gfx906 (MI50): all smoke tests pass, with the same results as before the rebase (table in #579527)
+- **Known failures, both from master:** opensplat (C++20, fixed by #553190), and mslk → xformers → vllm (unpackaged flydsl, fixed by the new #592609)
+- **In this PR:** the release note moved from `rl-2611` to `rl-2705`
+
+Thanks for taking a look!
