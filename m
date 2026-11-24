@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valijson: 1.1.4 -> 1.1.5
-Date: Tue, 24 Nov 2026 12:11:19 +0000
-Message-ID: <592544.patch.2a9e8726a278@nixpkgs.nixlore.dev>
-In-Reply-To: <592544@nixpkgs.nixlore.dev>
-References: <592544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: fix build on darwin
+Date: Tue, 24 Nov 2026 12:13:41 +0000
+Message-ID: <592541.c7131143515@nixpkgs.nixlore.dev>
+In-Reply-To: <592541@nixpkgs.nixlore.dev>
+References: <592541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592544/commits/2a9e8726a278fce07b977089545d328cde0292f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592541#issuecomment-7131143515
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valijson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/valijson/package.nix b/pkgs/by-name/va/valijson/package.nix
-index 7d9ca9cc4057..ca540c21111e 100644
---- a/pkgs/by-name/va/valijson/package.nix
-+++ b/pkgs/by-name/va/valijson/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valijson";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "tristanpenman";
-     repo = "valijson";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LTOz7GWICeWKfQ05tUpqZoXL9IZPc7V4t9hgtSsrHAQ=";
-+    hash = "sha256-xcmusREbcOc2O4WVsQtXD2sRFlbeJLjtnnZbHf7TCxg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592541`
+Commit: `e69503ddc43e70cf7c4f6e851305d61c97427cc7`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- remmina
