@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-cloudfront: 1.44.8 -> 1.44.10
-Date: Tue, 24 Nov 2026 15:04:21 +0000
-Message-ID: <592499.merged.1795532661@nixpkgs.nixlore.dev>
-In-Reply-To: <592499@nixpkgs.nixlore.dev>
-References: <592499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611231 -> 0.1.202611241
+Date: Tue, 24 Nov 2026 15:04:45 +0000
+Message-ID: <592497.merged.1795532685@nixpkgs.nixlore.dev>
+In-Reply-To: <592497@nixpkgs.nixlore.dev>
+References: <592497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592497
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a210d9dd0085154dcbd2dae5f12aa2e2bfe9bc0f.
+Merged into master as 13c9661725edc6b4eb78588010c7bc62c9ed151b.
