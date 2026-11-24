@@ -1,44 +1,31 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] garage_2: 2.5.0 -> 2.6.0
-Date: Tue, 24 Nov 2026 16:40:39 +0000
-Message-ID: <592639.patch.6927c1f8717c@nixpkgs.nixlore.dev>
-In-Reply-To: <592639@nixpkgs.nixlore.dev>
-References: <592639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.php-cs-fixer: 3.95.30 -> 3.95.32; fix update script
+Date: Tue, 24 Nov 2026 16:50:37 +0000
+Message-ID: <592636.rc4683450287@nixpkgs.nixlore.dev>
+In-Reply-To: <592636.patch.b84061d8e1c9@nixpkgs.nixlore.dev>
+References: <592636@nixpkgs.nixlore.dev> <592636.patch.b84061d8e1c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592639/commits/6927c1f8717c72503b9090db6ada6277336d4e76
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592636#discussion_r4683450287
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v2.6.0
----
- pkgs/by-name/ga/garage_2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/php-packages/php-cs-fixer/update.sh b/pkgs/development/php-packages/php-cs-fixer/update.sh
+> @@ -23,7 +23,24 @@ trap 'rm -rf -- "${TMPDIR}"' EXIT
+> [...]
+> +    pkgs = import ./. { };
+> +    inherit (pkgs) lib;
+> +    interpreters = pkgs.callPackage ./pkgs/development/interpreters/php { };
+> +    versions = lib.mapAttrsToList (_: php: php.version) (
+> +      lib.filterAttrs (name: _: builtins.match "php[0-9]+" name != null) interpreters
+> +    );
+> +  in
+> +  "${lib.versions.majorMinor (lib.head (lib.sort lib.versionOlder versions))}.0"
 
-diff --git a/pkgs/by-name/ga/garage_2/package.nix b/pkgs/by-name/ga/garage_2/package.nix
-index 2cb70c52998a..93b26ac0b11e 100644
---- a/pkgs/by-name/ga/garage_2/package.nix
-+++ b/pkgs/by-name/ga/garage_2/package.nix
-@@ -15,17 +15,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "garage";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitea {
-     domain = "git.deuxfleurs.fr";
-     owner = "Deuxfleurs";
-     repo = "garage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5jWgH+hi0Ouqszapw00KOBHFjxlV/y4T7IB22IRaEHE=";
-+    hash = "sha256-Tabc1LHCY5vAmRba5YsOPh+bKhU+Xn8Fc3LUdVgIuFE=";
-   };
- 
--  cargoHash = "sha256-xk1lMNnGp4qWK7BvgdUKIvc+cR5HDw0GFfV6q64yMso=";
-+  cargoHash = "sha256-CHOpkA4JZX9ZxLScKW3XsGVp4zFBXHFXmUFcY07tRJg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+```suggestion
+  lib.head (lib.sort lib.versionOlder versions)
+```
+
+"${majorMinor ...}.0" sets the platform to 8.3.0 even though nixpkgs ships 8.3.37. There's no need to that, right?
