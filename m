@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ggml: 0.29.0 -> 1.0.0
-Date: Tue, 24 Nov 2026 05:48:11 +0000
-Message-ID: <592431.patch.acce303e8dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <592431@nixpkgs.nixlore.dev>
-References: <592431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 7.3.5 -> 7.3.6
+Date: Tue, 24 Nov 2026 05:50:09 +0000
+Message-ID: <592432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592431/commits/acce303e8dd5f499a2de6180aa50032072759ff3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592432
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gg/ggml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Changes
 
-diff --git a/pkgs/by-name/gg/ggml/package.nix b/pkgs/by-name/gg/ggml/package.nix
-index 071e2169e32a..b2ce3d647cbf 100644
---- a/pkgs/by-name/gg/ggml/package.nix
-+++ b/pkgs/by-name/gg/ggml/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ggml";
--  version = "0.29.0";
-+  version = "1.0.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "ggml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C/DHJ9cPJfUJyn1pl/8hWb2yIVpT4StiJg2vhxE/bGI=";
-+    hash = "sha256-USFSV1NpPJ+8h/d+mIjnNKTw7X+LDS7n1Fw1MpLf6SE=";
-   };
- 
-   # The cmake package does not handle absolute CMAKE_INSTALL_LIBDIR and CMAKE_INSTALL_INCLUDEDIR
+- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.3.6-zen1
+- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.3.5-zen1...v7.3.6-zen1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592432
+base-commit: 67cfb889b4fc8ae425d2086721ec70c5a6334a23
