@@ -1,32 +1,23 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] beam29Packages.erlang: 29.1.2 -> 29.1.3
-Date: Tue, 24 Nov 2026 17:51:15 +0000
-Message-ID: <592657.patch.9172503bbef8@nixpkgs.nixlore.dev>
-In-Reply-To: <592657@nixpkgs.nixlore.dev>
-References: <592657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linuxPackages.hailo8, hailo8-firmware: fix installation and modernize
+Date: Tue, 24 Nov 2026 17:56:39 +0000
+Message-ID: <592652.rc4684288477@nixpkgs.nixlore.dev>
+In-Reply-To: <592652.patch.c5260eca71c8@nixpkgs.nixlore.dev>
+References: <592652@nixpkgs.nixlore.dev> <592652.patch.c5260eca71c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592657/commits/9172503bbef8c9003cdc675e25d4e03ec4e8acbf
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652#discussion_r4684288477
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-29.1.3
----
- pkgs/development/interpreters/erlang/29.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/hailo8/default.nix b/pkgs/os-specific/linux/hailo8/default.nix
+> @@ -50,8 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      };
+>    };
+>  
+> -  __structuredAttrs = true;
+> -
 
-diff --git a/pkgs/development/interpreters/erlang/29.nix b/pkgs/development/interpreters/erlang/29.nix
-index ef612dc0c165..26d5bb392b1c 100644
---- a/pkgs/development/interpreters/erlang/29.nix
-+++ b/pkgs/development/interpreters/erlang/29.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "29.1.2";
--  hash = "sha256-bu5ynOJ+hq0hmVG8zEeMQ2nM0CuK6jAyh7XpewcoYXY=";
-+  version = "29.1.3";
-+  hash = "sha256-4iE84PlRkdVoZVNBOmGc+/kNINGipY4TEyGqJ4PiIFc=";
- }
+Moving to Kbuild does not explain moving this attribute. It is deliberately down here.
