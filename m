@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dockerfile: 8.4.7 -> 8.4.8
-Date: Tue, 24 Nov 2026 14:47:34 +0000
-Message-ID: <592607.patch.9ba1ad653a09@nixpkgs.nixlore.dev>
-In-Reply-To: <592607@nixpkgs.nixlore.dev>
-References: <592607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.122.0 -> 0.122.1
+Date: Tue, 24 Nov 2026 14:48:04 +0000
+Message-ID: <592600.c7134967861@nixpkgs.nixlore.dev>
+In-Reply-To: <592600@nixpkgs.nixlore.dev>
+References: <592600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592607/commits/9ba1ad653a09612c0fef9ecc32b577b70e24325d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592600#issuecomment-7134967861
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/dockerfile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/dockerfile/default.nix b/pkgs/development/ocaml-modules/dockerfile/default.nix
-index aa8e5b45650f..7f367e092ed2 100644
---- a/pkgs/development/ocaml-modules/dockerfile/default.nix
-+++ b/pkgs/development/ocaml-modules/dockerfile/default.nix
-@@ -10,13 +10,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "dockerfile";
--  version = "8.4.7";
-+  version = "8.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "ocurrent";
-     repo = "ocaml-dockerfile";
-     tag = finalAttrs.version;
--    hash = "sha256-v4oNYCV2Ggi57pGdYxWFczilcV1IAjhqZAncewWhVeo=";
-+    hash = "sha256-iGtTJL+cTaISMsEk0j3bBzSg0T6+Oiisj6F8P8hppdU=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592600`
+Commit: `c64233a0497b03e3ff08173f5f4ef8f946e81ed0`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- grype
+- bomly
+- grummage
+- sbomnix
