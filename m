@@ -1,66 +1,15 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sphinx-lint: use python3Packages.sphinx-lint
-Date: Tue, 24 Nov 2026 23:15:04 +0000
-Message-ID: <592731.patch.8606dcd25f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <592731@nixpkgs.nixlore.dev>
-References: <592731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: opt out of telemetry by default
+Date: Tue, 24 Nov 2026 23:15:44 +0000
+Message-ID: <592653.merged.1795562144@nixpkgs.nixlore.dev>
+In-Reply-To: <592653@nixpkgs.nixlore.dev>
+References: <592653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731/commits/8606dcd25f6b3f6fca0d5c7f60d426e7bc20d342
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592653
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sphinx-lint/package.nix | 42 ++-----------------------
- 1 file changed, 2 insertions(+), 40 deletions(-)
-
-diff --git a/pkgs/by-name/sp/sphinx-lint/package.nix b/pkgs/by-name/sp/sphinx-lint/package.nix
-index ceef5e37c016..8e1c50477d22 100644
---- a/pkgs/by-name/sp/sphinx-lint/package.nix
-+++ b/pkgs/by-name/sp/sphinx-lint/package.nix
-@@ -1,41 +1,3 @@
--{
--  lib,
--  python3,
--  fetchFromGitHub,
--}:
-+{ python3Packages }:
- 
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "sphinx-lint";
--  version = "1.0.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "sphinx-contrib";
--    repo = "sphinx-lint";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-Cg/14asXB1ivKSoGuLghne7kmQiXuimYTUqmdVqba6M=";
--  };
--
--  build-system = [
--    python3.pkgs.hatch-vcs
--    python3.pkgs.hatchling
--  ];
--
--  dependencies = with python3.pkgs; [
--    polib
--    regex
--  ];
--
--  nativeCheckInputs = with python3.pkgs; [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Check for stylistic and formal issues in .rst and .py files included in the documentation";
--    homepage = "https://github.com/sphinx-contrib/sphinx-lint";
--    license = lib.licenses.psfl;
--    maintainers = with lib.maintainers; [ doronbehar ];
--    mainProgram = "sphinx-lint";
--  };
--})
-+python3Packages.toPythonApplication python3Packages.sphinx-lint
+Merged into master as bbfdeeae08fc3669d23bb4e984229ad967562523.
