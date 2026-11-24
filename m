@@ -1,42 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-pureio: 1.1.12 -> 1.1.13
-Date: Tue, 24 Nov 2026 14:36:06 +0000
-Message-ID: <592597.patch.c1522424794c@nixpkgs.nixlore.dev>
-In-Reply-To: <592597@nixpkgs.nixlore.dev>
-References: <592597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goshs: 2.1.7 -> 2.1.8
+Date: Tue, 24 Nov 2026 14:36:17 +0000
+Message-ID: <592598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592597/commits/c1522424794c60c17ef1e81f76bf8c4984179578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592598
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adafruit/Adafruit_Python_PureIO/compare/1.1.12...1.1.13
+Diff: https://github.com/goshs-labs/goshs/compare/v2.1.7...v2.1.8
 
-Changelog: https://github.com/adafruit/Adafruit_Python_PureIO/releases/tag/1.1.13
+Changelog: https://github.com/goshs-labs/goshs/releases/tag/v2.1.8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/adafruit-pureio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/adafruit-pureio/default.nix b/pkgs/development/python-modules/adafruit-pureio/default.nix
-index 33c08d4b6905..406abfa2de18 100644
---- a/pkgs/development/python-modules/adafruit-pureio/default.nix
-+++ b/pkgs/development/python-modules/adafruit-pureio/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "adafruit-pureio";
--  version = "1.1.12";
-+  version = "1.1.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "adafruit";
-     repo = "Adafruit_Python_PureIO";
-     tag = finalAttrs.version;
--    hash = "sha256-yuDPQ30W8tU6kdruE3I0estRIoMU0RyXlowXsgP2r1I=";
-+    hash = "sha256-eXms4hL7tVu8d/6/Gocx3zuwZIgcBhwgOebE/Kku+iM=";
-   };
- 
-   build-system = [ setuptools-scm ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/592598
+base-commit: 33e65b6d4c7d50653fa0a79aad8d4408c757b35f
