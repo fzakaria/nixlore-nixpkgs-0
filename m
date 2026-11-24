@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] libseccomp: 2.6.1 -> 2.6.2
-Date: Tue, 24 Nov 2026 02:26:49 +0000
-Message-ID: <592384.merged.1795487209@nixpkgs.nixlore.dev>
-In-Reply-To: <592384@nixpkgs.nixlore.dev>
-References: <592384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augustus: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 02:32:55 +0000
+Message-ID: <592369.merged.1795487575@nixpkgs.nixlore.dev>
+In-Reply-To: <592369@nixpkgs.nixlore.dev>
+References: <592369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592384
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592369
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 5b8d26b366c4234511ba927e7b7e2ee8c3d486ca.
+Merged into master as fac896de695396511d2f0cc6cb45347469b824b1.
