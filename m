@@ -1,55 +1,46 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fex: fix build with CMake 4.5
-Date: Tue, 24 Nov 2026 07:15:40 +0000
-Message-ID: <592455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fex: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 07:15:41 +0000
+Message-ID: <592455.patch.5b862472077d@nixpkgs.nixlore.dev>
+In-Reply-To: <592455@nixpkgs.nixlore.dev>
+References: <592455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592455/commits/5b862472077d6c7229a29bafb2af2996d73693fe
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/354488282
-
-Fixes build error due to CMake 4.5 with upstreamed patched.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592455
-base-commit: 9b6df5821fe42c7e10cb45273c746dd9d50391f4
+ pkgs/by-name/fe/fex/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+index a7ccbd9850db..68380b71b12e 100644
+--- a/pkgs/by-name/fe/fex/package.nix
++++ b/pkgs/by-name/fe/fex/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   llvmPackages,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   ninja,
+   pkg-config,
+@@ -131,6 +132,14 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  patches = [
++    # CMake 4.5 rejects the DEPENDS argument to install(CODE)
++    (fetchpatch {
++      url = "https://github.com/FEX-Emu/FEX/commit/e1ae133ddd31959b9050b619714950996f21c4ac.patch";
++      hash = "sha256-CCjLsfyTeY9ZnCMnGbdQxY77JXOgXLgEJDizqscANIk=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace FEXCore/include/git_version.h.in \
+       --replace-fail "@GIT_HASH_ARRAY@" "" \
