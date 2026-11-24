@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charge-lnd: 0.3.1 -> 0.3.2
-Date: Mon, 23 Nov 2026 22:00:53 +0000
-Message-ID: <589960.c7115213527@nixpkgs.nixlore.dev>
-In-Reply-To: <589960@nixpkgs.nixlore.dev>
-References: <589960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: build manpage in man output
+Date: Tue, 24 Nov 2026 08:48:07 +0000
+Message-ID: <589959.merged.1795510087@nixpkgs.nixlore.dev>
+In-Reply-To: <589959@nixpkgs.nixlore.dev>
+References: <589959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589960#issuecomment-7115213527
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589959
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #592294
+Merged into master as b98edf16ea6a92209468ceaedd1ff8ad175935a7.
