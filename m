@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastapi-pagination: 0.16.2 -> 0.16.3
-Date: Tue, 24 Nov 2026 23:21:07 +0000
-Message-ID: <591911.merged.1795562467@nixpkgs.nixlore.dev>
-In-Reply-To: <591911@nixpkgs.nixlore.dev>
-References: <591911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/phpfpm: more aggressive hardening
+Date: Tue, 24 Nov 2026 23:44:43 +0000
+Message-ID: <591856.r6049248590@nixpkgs.nixlore.dev>
+In-Reply-To: <591856@nixpkgs.nixlore.dev>
+References: <591856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591911
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591856#pullrequestreview-6049248590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e6a5104d5f12a3e3721ce3bcf16b55edab2621b.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
