@@ -1,15 +1,15 @@
-From: "c4lliope" <c4lliope@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemonade: drop maintainerless package.
-Date: Tue, 24 Nov 2026 01:03:40 +0000
-Message-ID: <592331.c7118712054@nixpkgs.nixlore.dev>
-In-Reply-To: <592331@nixpkgs.nixlore.dev>
-References: <592331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] home-assistant: 2026.11.2 -> 2026.11.3
+Date: Tue, 24 Nov 2026 01:06:57 +0000
+Message-ID: <592317.merged.1795482417@nixpkgs.nixlore.dev>
+In-Reply-To: <592317@nixpkgs.nixlore.dev>
+References: <592317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592331#issuecomment-7118712054
-X-GitHub-Login: c4lliope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the github org is `lemonade-sdk`, and even `lemonade-ai` is (at this point) basically unambiguous. another naming scheme could be `amd-lemonade`, especially if there are other amd packages to group in a namespace (`amd.lemonade`).
+Merged into master as 568a55ef1814ad243735e7909aea84f669b408ef.
