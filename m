@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4est-sc-dbg: 2.8.7 -> 2.8.8
-Date: Tue, 24 Nov 2026 05:54:18 +0000
-Message-ID: <592266.c7123384565@nixpkgs.nixlore.dev>
-In-Reply-To: <592266@nixpkgs.nixlore.dev>
-References: <592266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4est-sc: 2.8.7 -> 2.8.8
+Date: Tue, 24 Nov 2026 05:58:09 +0000
+Message-ID: <592265.c7123445772@nixpkgs.nixlore.dev>
+In-Reply-To: <592265@nixpkgs.nixlore.dev>
+References: <592265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592266#issuecomment-7123384565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592265#issuecomment-7123445772
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592266`
-Commit: [`85ffc219265902fb1627130a4d2913b04c46560a`](https://github.com/NixOS/nixpkgs/commit/85ffc219265902fb1627130a4d2913b04c46560a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85ffc219265902fb1627130a4d2913b04c46560a..pull/592266/head))
-Merge: [`b38ba10b6237699adc8449dfd62de9d074f38622`](https://github.com/NixOS/nixpkgs/commit/b38ba10b6237699adc8449dfd62de9d074f38622)
+Command: `nixpkgs-review pr 592265`
+Commit: [`6155424ed284f3c1742cecdabab707cd84c27649`](https://github.com/NixOS/nixpkgs/commit/6155424ed284f3c1742cecdabab707cd84c27649) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6155424ed284f3c1742cecdabab707cd84c27649..pull/592265/head))
+Merge: [`b45f4bba8ec17e400138c2811fbbb04c140a479b`](https://github.com/NixOS/nixpkgs/commit/b45f4bba8ec17e400138c2811fbbb04c140a479b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45334498969/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45335056757/attempts/1
 
 Download packages from cache:
 
@@ -79,8 +79,8 @@ nix-store -r \
   :white_check_mark: 4 packages built:
 
 - p4est-sc
-- p4est
 - p4est-sc-dbg
+- p4est
 - p4est-dbg
 
 ---
