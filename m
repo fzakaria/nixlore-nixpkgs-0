@@ -1,43 +1,50 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linuxPackages.hailo8, hailo8-firmware: fix installation and modernize
-Date: Tue, 24 Nov 2026 19:43:18 +0000
-Message-ID: <592652.rc4685562074@nixpkgs.nixlore.dev>
-In-Reply-To: <592652.rc4684368299@nixpkgs.nixlore.dev>
-References: <592652@nixpkgs.nixlore.dev> <592652.rc4684368299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: fix build on darwin
+Date: Tue, 24 Nov 2026 19:43:29 +0000
+Message-ID: <592677.c7142499594@nixpkgs.nixlore.dev>
+In-Reply-To: <592677@nixpkgs.nixlore.dev>
+References: <592677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652#discussion_r4685562074
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592677#issuecomment-7142499594
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
-> @@ -25,15 +32,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->    '';
->  
->    meta = {
->      description = "Hailo 8 AI Accelerator firmware";
->      downloadPage = "https://github.com/hailo-ai/hailort-drivers/blob/hailo8/download_firmware.sh";
-> -    # https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula
->      license = lib.licenses.unfreeRedistributable;
-> +    sourceProvenance = [ lib.sourceTypes.binaryFirmware ];
+## :x: `nixpkgs-review` result
 
-> What is our position on shipping EULA files?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-We currently don't really have any guidelines regarding that, but we tend to not include it, but some EULA (also some FOSS licenses) have it written in them that we are required to-do to include it (which we often don't), so yeah we should include those, but are currently missing any specifics of how we want to do that. 
+Command: `nixpkgs-review pr 592677`
+Commit: [`de60b9e0a5efd741b34d57ac1ee9136bc4478f27`](https://github.com/NixOS/nixpkgs/commit/de60b9e0a5efd741b34d57ac1ee9136bc4478f27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de60b9e0a5efd741b34d57ac1ee9136bc4478f27..pull/592677/head))
+Merge: [`e92338ddb3065315c432f58292c3bbe76ca31eff`](https://github.com/NixOS/nixpkgs/commit/e92338ddb3065315c432f58292c3bbe76ca31eff)
 
-> Can we attach the EULA to the license somehow?
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45472209252/attempts/1
 
-We can use `lib.licenses.mkLicense` to create a custom license for the EULA here. Something like this:
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-```
-lib.licenses.mkLicense {
-  shortName = "hailoEula";
-  fullName = "Hailo Firmware EULA";
-  url = "https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula";
-  free = false;
-  redistributable = true;
-}
-```
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = false)
+:x: 9 packages failed to build:
+
+- plantuml
+- plantuml-c4
+- python313Packages.mkdocs-build-plantuml-plugin
+- python313Packages.plantuml-markdown
+- python313Packages.sphinxcontrib-plantuml
+- python314Packages.mkdocs-build-plantuml-plugin
+- python314Packages.plantuml-markdown
+- python314Packages.sphinxcontrib-plantuml
+- vscode-extensions.jebbs.plantuml
