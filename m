@@ -1,51 +1,60 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pinentry_mac: 1.1.1.1 -> 1.3.1.1
-Date: Tue, 24 Nov 2026 14:32:07 +0000
-Message-ID: <592592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pinentry_mac: fix update script
+Date: Tue, 24 Nov 2026 14:32:08 +0000
+Message-ID: <592592.patch.bc680c93978c@nixpkgs.nixlore.dev>
+In-Reply-To: <592592@nixpkgs.nixlore.dev>
+References: <592592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592592/commits/bc680c93978c3b10ee12fb1fc33d543a27c7a722
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GPGTools/pinentry/compare/v1.1.1.1...v1.3.1.1
+The source may be copied to the store. Instead of modifying the source
+in the store, modify the source in the user’s tree. This uses the same
+logic as `update-source-version` to update the version and hash.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Additionally, make sure the script uses `ibtool` from Xcode and not from
+the SDK, which does not have `ibtool`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592592
-base-commit: a7d9cda44667742f4a535c9c1bc05fd7b18927f4
+ pkgs/tools/security/pinentry/mac.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index 6b354ef48d23..bfb0e156cb84 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
+@@ -71,13 +71,21 @@ stdenv.mkDerivation rec {
+     updateScript = writers.writeBash "update-pinentry-mac" ''
+       set -euxo pipefail
+ 
++      # Avoid using the SDK from Nixpkgs
++      unset DEVELOPER_DIR
++      unset SRCROOT
++
+       main() {
++        macNix=$(nix-instantiate --eval --strict -A "pinentry_mac.meta.position" | sed -re 's/^"(.*):[0-9]+"$/\1/')
++        pinentry_macDir=$(dirname "$macNix")
++
+         tag="$(queryLatestTag)"
+         ver="$(expr "$tag" : 'v\(.*\)')"
+ 
+         ${common-updater-scripts}/bin/update-source-version pinentry_mac "$ver"
+ 
+-        cd ${lib.escapeShellArg ./.}
++        pushd "$pinentry_macDir"
++
+         rm -rf mac
+         mkdir mac
+ 
+@@ -86,6 +94,8 @@ stdenv.mkDerivation rec {
+           filename="''${path##*/}"
+           /usr/bin/ibtool --compile "mac/''${filename%.*}.nib" "$path"
+         done
++
++        popd
+       }
+ 
+       queryLatestTag() {
