@@ -1,44 +1,51 @@
-From: "Yiheng He" <yiheng.he@proton.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: opt out of telemetry by default
-Date: Tue, 24 Nov 2026 17:37:46 +0000
-Message-ID: <592653.patch.012c675ecf52@nixpkgs.nixlore.dev>
-In-Reply-To: <592653@nixpkgs.nixlore.dev>
-References: <592653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: clarify correct location of versionCheckHook
+Date: Tue, 24 Nov 2026 17:43:30 +0000
+Message-ID: <592654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592653/commits/012c675ecf52acf762db0984b06a00cb1dc77777
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592654
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t3/t3code/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+A number of versionCheckHooks are living in nativeCheckInputs instead of nativeInstallCheckInputs, possibly because it's referenced in the checkPhase section of the manual. Clarify this.
 
-diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 6e06b4909ca5..2391b3c2f315 100644
---- a/pkgs/by-name/t3/t3code/package.nix
-+++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -28,6 +28,7 @@
-   enableOpencode ? false,
-   opencode,
-   enableResourceMonitor ? true,
-+  enableTelemetry ? false,
-   t3code-unwrapped ? callPackage ./unwrapped.nix { },
-   t3code-resource-monitor ? callPackage ./resource-monitor.nix { inherit t3code-unwrapped; },
- }:
-@@ -65,6 +66,13 @@ let
-       "T3CODE_CLOUDFLARED_PATH"
-       (lib.getExe cloudflared)
-     ]
-+    # Upstream has no setting to turn telemetry off, so opt out by default.
-+    # https://github.com/pingdotgg/t3code/issues/1397
-+    ++ [
-+      "--set-default"
-+      "T3CODE_TELEMETRY_ENABLED"
-+      (lib.boolToString enableTelemetry)
-+    ]
-     ++ lib.optionals enableResourceMonitor [
-       "--set-default"
-       "T3CODE_RESOURCE_MONITOR_PATH"
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592654
+base-commit: f9c3ecaa59fa1f935ef8e8307f8403dec96f5973
