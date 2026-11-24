@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose: 3.30.0 -> 3.30.1
-Date: Tue, 24 Nov 2026 07:19:07 +0000
-Message-ID: <591987.c7124857332@nixpkgs.nixlore.dev>
-In-Reply-To: <591987@nixpkgs.nixlore.dev>
-References: <591987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdownlint-cli2: 0.24.0 -> 0.24.2
+Date: Tue, 24 Nov 2026 07:19:43 +0000
+Message-ID: <591962.c7124867788@nixpkgs.nixlore.dev>
+In-Reply-To: <591962@nixpkgs.nixlore.dev>
+References: <591962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591987#issuecomment-7124857332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591962#issuecomment-7124867788
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 591987`
-Commit: [`9e89d7c7b73be44a4fb7f2e9f187b29d26fd2026`](https://github.com/NixOS/nixpkgs/commit/9e89d7c7b73be44a4fb7f2e9f187b29d26fd2026) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e89d7c7b73be44a4fb7f2e9f187b29d26fd2026..pull/591987/head))
-Merge: [`70afbfa2190e1d83d124438952bb805c34a1d0df`](https://github.com/NixOS/nixpkgs/commit/70afbfa2190e1d83d124438952bb805c34a1d0df)
+Command: `nixpkgs-review pr 591962`
+Commit: [`4032652289385972ab11af1588c80060a3505372`](https://github.com/NixOS/nixpkgs/commit/4032652289385972ab11af1588c80060a3505372) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4032652289385972ab11af1588c80060a3505372..pull/591962/head))
+Merge: [`7f53e33842e3b2af536d060e50386aab201e1d3a`](https://github.com/NixOS/nixpkgs/commit/7f53e33842e3b2af536d060e50386aab201e1d3a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45345988881/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45346072657/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wyb6ldysikc3z8bccsh8724cc0962ksk-goose-3.30.1
+  /nix/store/8nxrs708ws5zfd3133knva8lmxhhwl88-markdownlint-cli2-0.24.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/05wpzb3yxlkdyldsy12xzf30hrzd6ynd-goose-3.30.1
+  /nix/store/ipy7qdyn4661v7apqx2kxjqyd54fyrkw-markdownlint-cli2-0.24.2
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n85bp5888jcv12c146aadfly6d9zqmzs-goose-3.30.1
+  /nix/store/q5v7k339rp94c9m2xvkqlpnzmqym5ab4-markdownlint-cli2-0.24.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- goose
+- markdownlint-cli2
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- goose
+- markdownlint-cli2
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- goose
+- markdownlint-cli2
