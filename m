@@ -1,27 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circup: 3.2.0 -> 3.2.1
-Date: Tue, 24 Nov 2026 15:14:12 +0000
-Message-ID: <592066.c7135682358@nixpkgs.nixlore.dev>
-In-Reply-To: <592066@nixpkgs.nixlore.dev>
-References: <592066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailcat: 0.7.0 -> 0.8.0
+Date: Tue, 24 Nov 2026 16:13:47 +0000
+Message-ID: <592059.r6043013907@nixpkgs.nixlore.dev>
+In-Reply-To: <592059@nixpkgs.nixlore.dev>
+References: <592059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592066#issuecomment-7135682358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592059#pullrequestreview-6043013907
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+built on `aarch64-darwin`.
+ran successfully:
 
-Command: `nixpkgs-review pr 592066`
-Commit: `b6261aca0944f555a5dd068e66d20d0433a2bf85`
+```
+tailcat --help
+tailcat perf --help
+```
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- circup
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
