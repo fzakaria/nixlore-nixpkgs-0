@@ -1,62 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hueble: 2.3.0 -> 2.4.1
-Date: Tue, 24 Nov 2026 23:12:32 +0000
-Message-ID: <592730.patch.53fe201f28d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.hueble: use finalAttrs
+Date: Tue, 24 Nov 2026 23:12:33 +0000
+Message-ID: <592730.patch.5fa8a4276c46@nixpkgs.nixlore.dev>
 In-Reply-To: <592730@nixpkgs.nixlore.dev>
 References: <592730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592730/commits/53fe201f28d9c9e0059f06f56b8d4f725e9beb5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592730/commits/5fa8a4276c46366361fd22a3ebbc89b900ae92ab
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flip-dots/HueBLE/compare/v2.3.0...v2.4.1
-
-Changelog: https://github.com/flip-dots/HueBLE/blob/v2.4.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/hueble/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hueble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hueble/default.nix b/pkgs/development/python-modules/hueble/default.nix
-index 71bb1a2fcd28..a9c19516c38b 100644
+index a9c19516c38b..e01fc52bb07d 100644
 --- a/pkgs/development/python-modules/hueble/default.nix
 +++ b/pkgs/development/python-modules/hueble/default.nix
-@@ -5,20 +5,23 @@
-   setuptools,
-   bleak,
-   bleak-retry-connector,
-+  construct,
-+  dbus-fast,
-   pytest-asyncio,
-   pytestCheckHook,
-+  stdenv,
+@@ -12,7 +12,7 @@
+   stdenv,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "hueble";
--  version = "2.3.0";
-+  version = "2.4.1";
+   version = "2.4.1";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "flip-dots";
      repo = "HueBLE";
-     tag = "v${version}";
--    hash = "sha256-a6lWgcRI+0PvTZ7D2g/c6lbDi+VDUSysjox0032J9qE=";
-+    hash = "sha256-+d81XiZ5Ue8XO/SuztD6GMx3WHsCbOfr2XPfDsdY5Ss=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-+d81XiZ5Ue8XO/SuztD6GMx3WHsCbOfr2XPfDsdY5Ss=";
    };
  
-   build-system = [ setuptools ];
-@@ -26,6 +29,10 @@ buildPythonPackage rec {
-   dependencies = [
-     bleak
-     bleak-retry-connector
-+    construct
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    dbus-fast
+@@ -43,10 +43,10 @@ buildPythonPackage rec {
    ];
  
-   pythonImportsCheck = [ "HueBLE" ];
+   meta = {
+-    changelog = "https://github.com/flip-dots/HueBLE/blob/${src.tag}/CHANGELOG.rst";
++    changelog = "https://github.com/flip-dots/HueBLE/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     description = "Python module for controlling Bluetooth Philips Hue lights";
+     homepage = "https://github.com/flip-dots/HueBLE";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.dotlambda ];
+   };
+-}
++})
