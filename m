@@ -1,20 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop ffmpeg_4
-Date: Tue, 24 Nov 2026 12:55:59 +0000
-Message-ID: <554358.c7132116182@nixpkgs.nixlore.dev>
-In-Reply-To: <554358@nixpkgs.nixlore.dev>
-References: <554358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 1.9.11 -> 2.2.3
+Date: Tue, 24 Nov 2026 14:59:16 +0000
+Message-ID: <554221.c7135273383@nixpkgs.nixlore.dev>
+In-Reply-To: <554221@nixpkgs.nixlore.dev>
+References: <554221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-7132116182
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554221#issuecomment-7135273383
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Naxdy for mediastreamer2 I found the following issue:
-https://github.com/BelledonneCommunications/mediastreamer2/issues/49
-The patch link there doesn't work, but we can use the patch file from AUR:
-https://aur.archlinux.org/cgit/aur.git/tree/fix-build-ffmpeg5.patch?h=mediastreamer
-
-Do you believe this is a viable solution for the moment? We would be stuck on ffmpeg 5 but it would at leas unblock the removal of ffmpeg 4
+Could you do one more bump to [2.2.3](https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.3)? Then let's get this merged.
