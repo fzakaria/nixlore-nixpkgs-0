@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.passlib: 1.9.4 -> 1.9.5
-Date: Tue, 24 Nov 2026 11:11:32 +0000
-Message-ID: <592231.merged.1795518692@nixpkgs.nixlore.dev>
-In-Reply-To: <592231@nixpkgs.nixlore.dev>
-References: <592231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: enable tests
+Date: Tue, 24 Nov 2026 11:23:31 +0000
+Message-ID: <592215.r6038321199@nixpkgs.nixlore.dev>
+In-Reply-To: <592215@nixpkgs.nixlore.dev>
+References: <592215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592231
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592215#pullrequestreview-6038321199
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 53b9fb5dc784f084b89ea8ac6c4221fdba010099.
+building in debug mode with `--print-errorlogs` meson check flag reveals `pam_start` fails in most tests, likely in `_pam_init_handlers`. I have yet to investigate this, but i'd like to enable some more checks if possible.
+
+I also think the slow test should be enabled. It is 12 seconds, its not that bad.
