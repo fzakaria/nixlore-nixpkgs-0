@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-fsharp: 0.3.12-unstable-2026-09-12 -> 0.3.13-unstable-2026-11-27
-Date: Tue, 24 Nov 2026 05:30:10 +0000
-Message-ID: <592310.c7123007553@nixpkgs.nixlore.dev>
-In-Reply-To: <592310@nixpkgs.nixlore.dev>
-References: <592310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-compressor: 4.6 -> 4.7
+Date: Tue, 24 Nov 2026 05:33:14 +0000
+Message-ID: <592301.c7123055680@nixpkgs.nixlore.dev>
+In-Reply-To: <592301@nixpkgs.nixlore.dev>
+References: <592301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592310#issuecomment-7123007553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592301#issuecomment-7123055680
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592310`
-Commit: [`9ae38cf2196bfa18b13ea8feb64ce971e8915a39`](https://github.com/NixOS/nixpkgs/commit/9ae38cf2196bfa18b13ea8feb64ce971e8915a39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ae38cf2196bfa18b13ea8feb64ce971e8915a39..pull/592310/head))
-Merge: [`6fb1c452dbf87b71fa0ec555d109eff315d22524`](https://github.com/NixOS/nixpkgs/commit/6fb1c452dbf87b71fa0ec555d109eff315d22524)
+Command: `nixpkgs-review pr 592301`
+Commit: [`899b46fe65bf8a55b5f28f05bad43921bc5d8f14`](https://github.com/NixOS/nixpkgs/commit/899b46fe65bf8a55b5f28f05bad43921bc5d8f14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/899b46fe65bf8a55b5f28f05bad43921bc5d8f14..pull/592301/head))
+Merge: [`4881f88b2826a1d904002388ae88fdf51f9280fe`](https://github.com/NixOS/nixpkgs/commit/4881f88b2826a1d904002388ae88fdf51f9280fe)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45331912610/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45332552552/attempts/1
 
 Download packages from cache:
 
@@ -32,15 +32,21 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/64vpbqjjf0y14xzk8wdxlkms2fb2kcs3-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
-  /nix/store/2abwlr7rsr4lsfplfy1qmc3m69pyx7gc-tree-sitter-fsharp-0.3.13-unstable-2026-11-19 \
-  /nix/store/6r5n12b0214k3mccn21myzmzyyz53nlb-steelix-0-unstable-2026-10-22 \
-  /nix/store/m2pxvh0fhwwi96mcx9gsw5h4dzygxfp3-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119 \
-  /nix/store/i0yd5j0b0hxk34as2isjrq29zjzl15w4-evil-helix-20250915 \
-  /nix/store/9qwzjsmxizprcz15ggiaj7akr7rmr7xh-diffsitter-0.8.4 \
-  /nix/store/h8zahmcqin5nbkrmbymb8sgw4fcbk3mi-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
-  /nix/store/2lbggvfb1rrca990zqplk8yjalqsrsqf-helix-25.07.1 \
-  /nix/store/bifknl0dqn0jjifphy34ddghvpjcncxv-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119
+  /nix/store/dd8maap46z7knnmag84d30nbrsx3mx43-python3.14-django-libsass-0.9 \
+  /nix/store/lmmas51519id8g7sn6rr8267g7vpqkyi-python3.14-django-libsass-0.9-dist \
+  /nix/store/aqcfx021a1a7fpk7ljdd1h3l61fi0qqz-python3.14-mailman_web-0.0.9-dist \
+  /nix/store/fzavbnrmsydq5akmjxfpwk914dz0wif0-python3.14-django-compressor-4.7 \
+  /nix/store/0w2cqcrg361ygk0sfnfpmpcwq9h72884-healthchecks-5.0.3 \
+  /nix/store/jvdkm9s3r90978xzgyyhirf0ppz45q5j-pretix-2026.9.3 \
+  /nix/store/nnc4zrm6yipplrq64f3vw33w2i8r5l2i-python3.14-hyperkitty-1.3.12 \
+  /nix/store/9krvww5liqf4s338qwfzga5vh312n34c-python3.13-django-libsass-0.9-dist \
+  /nix/store/crjlwlm65w28zk8yyipm5c7v6vn0l4jz-pretix-2026.9.3-dist \
+  /nix/store/4bcrq7siwm657aymm43rmsf5v01qa5m8-python3.13-django-compressor-4.7 \
+  /nix/store/sjdfdyg06jvyfgl7n615q3y6b0b36gb2-python3.13-django-libsass-0.9 \
+  /nix/store/awqsy6l534lxna4581hbqdgb2ymrx3ab-python3.14-django-compressor-4.7-dist \
+  /nix/store/lz4rwbjk69br3alfrmv86v0z47c6grhc-python3.14-mailman_web-0.0.9 \
+  /nix/store/0asf1ifyqngxgik1g8m7xcgq00z17ggx-python3.13-django-compressor-4.7-dist \
+  /nix/store/ig6ddbx15p90zy4c32f9k48775lg11bg-python3.14-hyperkitty-1.3.12-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -50,15 +56,21 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/a1qp02gg3nnjzk08r5yh2x5z6g8gvjgg-helix-25.07.1 \
-  /nix/store/p9vn0nfnkn0v6k8l3zd87qnnsxkfw49p-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
-  /nix/store/py25b4an8cpvx91r1s7gx2gls3b62cwl-evil-helix-20250915 \
-  /nix/store/5bz25x319rzr90bd8cy2amf2rnnbc9zl-steelix-0-unstable-2026-10-22 \
-  /nix/store/3vdg47fw1ih5qgisvwkc3ljv911qhgz9-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119 \
-  /nix/store/saiv9wp3n2lk1bifrqdqj0y2r1ncadm8-diffsitter-0.8.4 \
-  /nix/store/jngmysddpviqrzhpmrjdavfhfzd05bm4-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119 \
-  /nix/store/r4njm0rfgp6848q08g96j97yk016y1qh-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
-  /nix/store/9jnjipdvmcisw0wrb2i5knsdnywq9xfv-tree-sitter-fsharp-0.3.13-unstable-2026-11-19
+  /nix/store/91vjgvhah94kxmjcm59981nbhmhib6ws-pretix-2026.9.3 \
+  /nix/store/qpknplz5rnx9fkmin45cfzpp6c9mqcf0-python3.14-hyperkitty-1.3.12-dist \
+  /nix/store/xx3ff4nv89j1hflj6jn8065qh17cw8m2-python3.13-django-libsass-0.9 \
+  /nix/store/safgrq81j5qinpzbf31cfm6xflh9bhw3-python3.13-django-libsass-0.9-dist \
+  /nix/store/lwhyzpxj2dv2lf2bbr28rm60wjspy4i3-python3.14-django-libsass-0.9 \
+  /nix/store/2n64jjga14qazp5hlqq5b95arijkgc5l-python3.14-mailman_web-0.0.9 \
+  /nix/store/g1plj8b7f1dvkrj00a79lwpiqh2z8ws3-python3.14-mailman_web-0.0.9-dist \
+  /nix/store/9gnh6n6agmhwklnfwfv8fcc5sm16rn1a-python3.14-django-compressor-4.7-dist \
+  /nix/store/zcw1fyax4wam2n1syzfczbds7g240cs1-python3.13-django-compressor-4.7-dist \
+  /nix/store/m80gi4jkvj8d92mbq63y7i38w0w2vmp0-python3.14-hyperkitty-1.3.12 \
+  /nix/store/j0l30sxmmqhkfnq19awnm13ay93bn9mz-python3.14-django-libsass-0.9-dist \
+  /nix/store/pwikj1a3q9801djr0cknxjkn3j7wys42-python3.14-django-compressor-4.7 \
+  /nix/store/fc52apn3f0zwkisqid58ilgbmrcvv9qx-healthchecks-5.0.3 \
+  /nix/store/jivxrqgb19lc1474prd8dr0s23fa636v-python3.13-django-compressor-4.7 \
+  /nix/store/fwi0gji2fxd800mmz4x5zalmni5zkbad-pretix-2026.9.3-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -68,51 +80,51 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7cdwwcqhd17a3fijpglm42naxb5dfdmp-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119 \
-  /nix/store/mbjsgci6a1caw9c1sk4sg9s3xwi4iqld-helix-25.07.1 \
-  /nix/store/z7iz6n2vsi9a9jrcql42cl7kcl9lk5v4-steelix-0-unstable-2026-10-22 \
-  /nix/store/1d73a3c8s462bwjzsps1p34ynxsrsss8-evil-helix-20250915 \
-  /nix/store/0zkbi4220hrqx2zxbrfagfd4wyrvf6rk-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119 \
-  /nix/store/8xfw292w78pvb2h120bi7bhma54ks2ba-diffsitter-0.8.4 \
-  /nix/store/ykxksp41q2j8865wzpvg6jvby3am4mqv-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
-  /nix/store/hscfs0yag0vjx1pyg52y48gfq227ia5d-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
-  /nix/store/zd7swxhr1vwbwbgyj1m4124q9zbdc6rc-tree-sitter-fsharp-0.3.13-unstable-2026-11-19
+  /nix/store/dw1r2x2naq9jfmqrahr8m6lpnpwbcdkj-python3.14-django-compressor-4.7 \
+  /nix/store/ralix0mik49xv9xsz6vq6w6v18lay2cw-python3.13-django-libsass-0.9-dist \
+  /nix/store/2pyiw6san3xxw114fbfjm25rp7wslygy-python3.13-django-compressor-4.7-dist \
+  /nix/store/8m6xhqd3acwl7fwdinkjbzgy1f7xcq5m-python3.13-django-compressor-4.7 \
+  /nix/store/7m9a2rq9g3108vghi51cqpgiqrs0qydd-python3.14-django-libsass-0.9-dist \
+  /nix/store/2zl45wjalrrdwjwd5dwzwrnn1v94a1k9-python3.14-django-compressor-4.7-dist \
+  /nix/store/gyl543724cc222njfk2gr10qi0rfy6hx-healthchecks-5.0.3 \
+  /nix/store/2apa0isx56fna3d7mxgbx45jkw83yz4q-python3.13-django-libsass-0.9 \
+  /nix/store/qngnabx2g50nz3lp4vpwkyhq5w6hlqgl-python3.14-django-libsass-0.9
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 8 packages built:
 
-- helix
-- evil-helix
-- diffsitter
-- steelix
-- tree-sitter-grammars.tree-sitter-fsharp
-- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
-- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
+- healthchecks
+- mailmanPackages.hyperkitty
+- mailman-web (mailmanPackages.web)
+- python313Packages.django-compressor
+- python313Packages.django-libsass
+- python314Packages.django-compressor
+- python314Packages.django-libsass
+- pretix
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 8 packages built:
 
-- evil-helix
-- helix
-- diffsitter
-- steelix
-- tree-sitter-grammars.tree-sitter-fsharp
-- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
-- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
+- healthchecks
+- mailmanPackages.hyperkitty
+- mailman-web (mailmanPackages.web)
+- python313Packages.django-compressor
+- python313Packages.django-libsass
+- python314Packages.django-libsass
+- python314Packages.django-compressor
+- pretix
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 5 packages built:
 
-- diffsitter
-- evil-helix
-- helix
-- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
-- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
-- steelix
-- tree-sitter-grammars.tree-sitter-fsharp
+- healthchecks
+- python313Packages.django-compressor
+- python313Packages.django-libsass
+- python314Packages.django-compressor
+- python314Packages.django-libsass
