@@ -1,42 +1,15 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pelican-wings: 1.0.0-rc.2 -> 1.0.0-rc.3
-Date: Tue, 24 Nov 2026 17:09:00 +0000
-Message-ID: <592649.patch.18c27e417f12@nixpkgs.nixlore.dev>
-In-Reply-To: <592649@nixpkgs.nixlore.dev>
-References: <592649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmod: enable signature inspection
+Date: Tue, 24 Nov 2026 17:10:36 +0000
+Message-ID: <592642.closed.1795540236@nixpkgs.nixlore.dev>
+In-Reply-To: <592642@nixpkgs.nixlore.dev>
+References: <592642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592649/commits/18c27e417f12442172b54163b69537433debe014
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592642
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pelican-wings/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pe/pelican-wings/package.nix b/pkgs/by-name/pe/pelican-wings/package.nix
-index 0fcd3309bf17..60bc02964505 100644
---- a/pkgs/by-name/pe/pelican-wings/package.nix
-+++ b/pkgs/by-name/pe/pelican-wings/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pelican-wings";
--  version = "1.0.0-rc.2";
-+  version = "1.0.0-rc.3";
- 
-   src = fetchFromGitHub {
-     owner = "pelican";
-     repo = "wings";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BYrBL1zXygPLZKGfsLrrRDzIrTWvSn5F1Z3sVoTgGTA=";
-+    hash = "sha256-ycTb0LgwRHTEfo9sCiriYL4XoyGtDWa7bs2VgCZdp0g=";
-   };
- 
--  vendorHash = "sha256-mOba5VECZIj+u9Dw1nOdaxom/zV4PltEE4QpqbHDdTw=";
-+  vendorHash = "sha256-q5VAvf2jRew7wHSoGSI4t7hUrHJ/o0NbQ5c0JFybgCo=";
- 
-   env.CGO_ENABLED = "0";
- 
+Closed without merging.
