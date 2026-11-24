@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-vhdl: 2.0.3-unstable-2026-10-24 -> 2.1.0-unstable-2026-11-15
-Date: Tue, 24 Nov 2026 05:28:28 +0000
-Message-ID: <592308.c7122981065@nixpkgs.nixlore.dev>
-In-Reply-To: <592308@nixpkgs.nixlore.dev>
-References: <592308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-fsharp: 0.3.12-unstable-2026-09-12 -> 0.3.13-unstable-2026-11-27
+Date: Tue, 24 Nov 2026 05:30:10 +0000
+Message-ID: <592310.c7123007553@nixpkgs.nixlore.dev>
+In-Reply-To: <592310@nixpkgs.nixlore.dev>
+References: <592310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592308#issuecomment-7122981065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592310#issuecomment-7123007553
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592308`
-Commit: [`3373d8604bde9569a17043d5f503b39921b1e083`](https://github.com/NixOS/nixpkgs/commit/3373d8604bde9569a17043d5f503b39921b1e083) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3373d8604bde9569a17043d5f503b39921b1e083..pull/592308/head))
-Merge: [`0ea24ddb21b017f3d388b3ce710e4b15cc306aa1`](https://github.com/NixOS/nixpkgs/commit/0ea24ddb21b017f3d388b3ce710e4b15cc306aa1)
+Command: `nixpkgs-review pr 592310`
+Commit: [`9ae38cf2196bfa18b13ea8feb64ce971e8915a39`](https://github.com/NixOS/nixpkgs/commit/9ae38cf2196bfa18b13ea8feb64ce971e8915a39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ae38cf2196bfa18b13ea8feb64ce971e8915a39..pull/592310/head))
+Merge: [`6fb1c452dbf87b71fa0ec555d109eff315d22524`](https://github.com/NixOS/nixpkgs/commit/6fb1c452dbf87b71fa0ec555d109eff315d22524)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45332131748/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45331912610/attempts/1
 
 Download packages from cache:
 
@@ -32,15 +32,15 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/dxl87m7n6gkk48wlsxjmndjm1nnbvaij-python3.14-tree-sitter-vhdl-2.1.0+unstable20261115-dist \
-  /nix/store/yn2a4y6x97nvhnb6qpw1ba2x9inr8d0d-steelix-0-unstable-2026-10-22 \
-  /nix/store/xgx1ny8bbq1k0759y747wpwvl0nd99hz-evil-helix-20250915 \
-  /nix/store/827khkx7shbq0bm8v64zlq79dklwgijn-diffsitter-0.8.4 \
-  /nix/store/iff1lb8lzp534v52z7n6fxgshp393xb9-python3.13-tree-sitter-vhdl-2.1.0+unstable20261115-dist \
-  /nix/store/bd6w3a1wmwy3ya9194wr1yh0xk55svk4-python3.14-tree-sitter-vhdl-2.1.0+unstable20261115 \
-  /nix/store/hkjk5n84pdhkbz7jj2p5py5mngz7x00h-helix-25.07.1 \
-  /nix/store/di4gpn658ks2k0jrz4gwmgif3a4xcjcd-python3.13-tree-sitter-vhdl-2.1.0+unstable20261115 \
-  /nix/store/yrmylk20qzq2i69ynyv3z5j0fnqpjxsa-tree-sitter-vhdl-2.1.0-unstable-2026-11-15
+  /nix/store/64vpbqjjf0y14xzk8wdxlkms2fb2kcs3-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
+  /nix/store/2abwlr7rsr4lsfplfy1qmc3m69pyx7gc-tree-sitter-fsharp-0.3.13-unstable-2026-11-19 \
+  /nix/store/6r5n12b0214k3mccn21myzmzyyz53nlb-steelix-0-unstable-2026-10-22 \
+  /nix/store/m2pxvh0fhwwi96mcx9gsw5h4dzygxfp3-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119 \
+  /nix/store/i0yd5j0b0hxk34as2isjrq29zjzl15w4-evil-helix-20250915 \
+  /nix/store/9qwzjsmxizprcz15ggiaj7akr7rmr7xh-diffsitter-0.8.4 \
+  /nix/store/h8zahmcqin5nbkrmbymb8sgw4fcbk3mi-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
+  /nix/store/2lbggvfb1rrca990zqplk8yjalqsrsqf-helix-25.07.1 \
+  /nix/store/bifknl0dqn0jjifphy34ddghvpjcncxv-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119
 ```
 - `aarch64-linux`
 ```shell
@@ -50,15 +50,15 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/f3hqaw4lpvla4nl3jdlx2mkrsrky7llk-helix-25.07.1 \
-  /nix/store/vh74c40rn6n393kn4bl957ibhgcyf82d-python3.14-tree-sitter-vhdl-2.1.0+unstable20261115-dist \
-  /nix/store/rsdf8zx3kyjd0n93aqjkqdqaq5q8ngx0-evil-helix-20250915 \
-  /nix/store/xcigyc0hyskjp5y312x3al4mimpcnmvq-steelix-0-unstable-2026-10-22 \
-  /nix/store/78yklj4d951xlb9lqp1vcdildci54091-python3.13-tree-sitter-vhdl-2.1.0+unstable20261115-dist \
-  /nix/store/492597ssmac27ria4776xa8780sqqv1p-python3.13-tree-sitter-vhdl-2.1.0+unstable20261115 \
-  /nix/store/wp0p4syrl5hi314xiwfs6cixdj6lzkd0-tree-sitter-vhdl-2.1.0-unstable-2026-11-15 \
-  /nix/store/7vjk5gkq5k8nch5bxg9yyly648w7xxzc-diffsitter-0.8.4 \
-  /nix/store/vsi6hfifhgwsvzia4hk8yxk0hwpn0laq-python3.14-tree-sitter-vhdl-2.1.0+unstable20261115
+  /nix/store/a1qp02gg3nnjzk08r5yh2x5z6g8gvjgg-helix-25.07.1 \
+  /nix/store/p9vn0nfnkn0v6k8l3zd87qnnsxkfw49p-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
+  /nix/store/py25b4an8cpvx91r1s7gx2gls3b62cwl-evil-helix-20250915 \
+  /nix/store/5bz25x319rzr90bd8cy2amf2rnnbc9zl-steelix-0-unstable-2026-10-22 \
+  /nix/store/3vdg47fw1ih5qgisvwkc3ljv911qhgz9-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119 \
+  /nix/store/saiv9wp3n2lk1bifrqdqj0y2r1ncadm8-diffsitter-0.8.4 \
+  /nix/store/jngmysddpviqrzhpmrjdavfhfzd05bm4-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119 \
+  /nix/store/r4njm0rfgp6848q08g96j97yk016y1qh-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
+  /nix/store/9jnjipdvmcisw0wrb2i5knsdnywq9xfv-tree-sitter-fsharp-0.3.13-unstable-2026-11-19
 ```
 - `aarch64-darwin`
 ```shell
@@ -68,15 +68,15 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/36agrzaw2jjl198xm7qqk7nq5fgk9kis-python3.13-tree-sitter-vhdl-2.1.0+unstable20261115-dist \
-  /nix/store/sy8vv53j4m04y2dyph46m1pvi6dz5860-helix-25.07.1 \
-  /nix/store/blssf94q8jzpjqayvg1x5q2vqc14ih6n-steelix-0-unstable-2026-10-22 \
-  /nix/store/p2rd9dj5gs47j29fkv20qb9rm5sc8zaj-evil-helix-20250915 \
-  /nix/store/jbc9cq5gcfnwfrnbvrhhimvq84dlv6gg-diffsitter-0.8.4 \
-  /nix/store/z4l5mkfn762rd0h94lfks5hm3w0r43m0-python3.14-tree-sitter-vhdl-2.1.0+unstable20261115-dist \
-  /nix/store/lwjffyy2z7rhfzfvp27a5vapl4j8ykdy-python3.14-tree-sitter-vhdl-2.1.0+unstable20261115 \
-  /nix/store/h0ikd42fb726pn14yhf064ngxwvs0s96-python3.13-tree-sitter-vhdl-2.1.0+unstable20261115 \
-  /nix/store/m4sjpznlnqap5lqa50719sj2dxxsiplx-tree-sitter-vhdl-2.1.0-unstable-2026-11-15
+  /nix/store/7cdwwcqhd17a3fijpglm42naxb5dfdmp-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119 \
+  /nix/store/mbjsgci6a1caw9c1sk4sg9s3xwi4iqld-helix-25.07.1 \
+  /nix/store/z7iz6n2vsi9a9jrcql42cl7kcl9lk5v4-steelix-0-unstable-2026-10-22 \
+  /nix/store/1d73a3c8s462bwjzsps1p34ynxsrsss8-evil-helix-20250915 \
+  /nix/store/0zkbi4220hrqx2zxbrfagfd4wyrvf6rk-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119 \
+  /nix/store/8xfw292w78pvb2h120bi7bhma54ks2ba-diffsitter-0.8.4 \
+  /nix/store/ykxksp41q2j8865wzpvg6jvby3am4mqv-python3.14-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
+  /nix/store/hscfs0yag0vjx1pyg52y48gfq227ia5d-python3.13-tree-sitter-fsharp-0.3.13+unstable20261119-dist \
+  /nix/store/zd7swxhr1vwbwbgyj1m4124q9zbdc6rc-tree-sitter-fsharp-0.3.13-unstable-2026-11-19
 ```
 ---
 ### `x86_64-linux`
@@ -87,9 +87,9 @@ nix-store -r \
 - evil-helix
 - diffsitter
 - steelix
-- tree-sitter-grammars.tree-sitter-vhdl
-- python314Packages.tree-sitter-grammars.tree-sitter-vhdl
-- python313Packages.tree-sitter-grammars.tree-sitter-vhdl
+- tree-sitter-grammars.tree-sitter-fsharp
+- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
+- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
 
 ---
 ### `aarch64-linux`
@@ -100,9 +100,9 @@ nix-store -r \
 - helix
 - diffsitter
 - steelix
-- tree-sitter-grammars.tree-sitter-vhdl
-- python313Packages.tree-sitter-grammars.tree-sitter-vhdl
-- python314Packages.tree-sitter-grammars.tree-sitter-vhdl
+- tree-sitter-grammars.tree-sitter-fsharp
+- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
+- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
 
 ---
 ### `aarch64-darwin` (sandbox = true)
@@ -112,7 +112,7 @@ nix-store -r \
 - diffsitter
 - evil-helix
 - helix
-- python313Packages.tree-sitter-grammars.tree-sitter-vhdl
-- python314Packages.tree-sitter-grammars.tree-sitter-vhdl
+- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
+- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
 - steelix
-- tree-sitter-grammars.tree-sitter-vhdl
+- tree-sitter-grammars.tree-sitter-fsharp
