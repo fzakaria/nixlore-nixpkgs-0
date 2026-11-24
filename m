@@ -1,12 +1,12 @@
 From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] rocmPackages_10: add runtime
-Date: Tue, 24 Nov 2026 15:54:39 +0000
-Message-ID: <579516.c7136816673@nixpkgs.nixlore.dev>
-In-Reply-To: <579516@nixpkgs.nixlore.dev>
-References: <579516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] rocmPackages_10: add profiling and debugging tools, RCCL
+Date: Tue, 24 Nov 2026 15:54:41 +0000
+Message-ID: <579517.c7136817510@nixpkgs.nixlore.dev>
+In-Reply-To: <579517@nixpkgs.nixlore.dev>
+References: <579517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579516#issuecomment-7136816673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579517#issuecomment-7136817510
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,6 @@ Hi all, a quick update on this series:
 - **Rebuilt** the ROCm 10.1 stack and its consumers on x86_64-linux: 142 derivations from source, including torch 2.15.0 (Python 3.13 and 3.14), vllm, ollama, llama-cpp and blender
 - **Tested** on real GPUs, gfx1102 (Radeon Pro W7500) and gfx906 (MI50): all smoke tests pass, with the same results as before the rebase (table in #579527)
 - **Known failures, both from master:** opensplat (C++20, fixed by #553190), and mslk → xformers → vllm (unpackaged flydsl, fixed by the new #592609)
-- **In this PR:** no changes beyond the rebase
+- **In this PR:** the copy commit is redone from master's current aqlprofile, rdc and rocgdb, so their recent master fixes carry over to 10.1
 
 Thanks for taking a look!
