@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cri-o: modernize module
-Date: Mon, 23 Nov 2026 20:14:24 +0000
-Message-ID: <559187.merged.1795464864@nixpkgs.nixlore.dev>
-In-Reply-To: <559187@nixpkgs.nixlore.dev>
-References: <559187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] collabora-desktop: 25.04.9.2-2 -> 26.04.2.4-3; libreoffice-collabora: 25.04.9.2-2 -> 26.04.2.4-3
+Date: Tue, 24 Nov 2026 21:04:51 +0000
+Message-ID: <559472.c7144448225@nixpkgs.nixlore.dev>
+In-Reply-To: <559472@nixpkgs.nixlore.dev>
+References: <559472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559187
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559472#issuecomment-7144448225
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8fb6a252471f29ce773feb29a72c3652d28bc8a.
+Hi, are you still working on this?
