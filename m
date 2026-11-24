@@ -1,22 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-copilot-app: 1.1.32 -> 1.6.2
-Date: Tue, 24 Nov 2026 12:37:16 +0000
-Message-ID: <592113.c7131692713@nixpkgs.nixlore.dev>
-In-Reply-To: <592113@nixpkgs.nixlore.dev>
-References: <592113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagineer: 0.24.0 -> 0.25.1
+Date: Tue, 24 Nov 2026 13:15:47 +0000
+Message-ID: <592095.r6039844251@nixpkgs.nixlore.dev>
+In-Reply-To: <592095@nixpkgs.nixlore.dev>
+References: <592095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592113#issuecomment-7131692713
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592095#pullrequestreview-6039844251
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now builds on x86_64-linux but when launching throws the cryptic error below, haven't researched much further.
+Approved.
 
-```
-Failed to list plugins
-request cancelled
-```
-
-Also 1.5.0 (or later) is out, we should probably bump again in this PR?
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
