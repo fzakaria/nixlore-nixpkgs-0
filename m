@@ -1,36 +1,53 @@
-From: "Wes Mason" <wes@1stvamp.org>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add 1stvamp
+Subject: [PATCH 0/3] beamPackages.erlang: 27.3.4.19 -> 27.3.4.20, 28.5.0.8 -> 28.5.0.9, 29.1.2 -> 29.1.3
 Date: Tue, 24 Nov 2026 17:51:12 +0000
-Message-ID: <592656.patch.087db08f0117@nixpkgs.nixlore.dev>
-In-Reply-To: <592656@nixpkgs.nixlore.dev>
-References: <592656@nixpkgs.nixlore.dev>
+Message-ID: <592657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592656/commits/087db08f0117e51665ab303382f9b54018e5a4b3
-X-GitHub-Login: 1stvamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592657
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+- **beam27Packages.erlang: 27.3.4.19 -> 27.3.4.20**
+- **beam28Packages.erlang: 28.5.0.8 -> 28.5.0.9**
+- **beam29Packages.erlang: 29.1.2 -> 29.1.3**
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0b598019aeee..aded802bb8ae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -213,6 +213,12 @@
-     github = "1nv0k32";
-     githubId = 30079271;
-   };
-+  _1stvamp = {
-+    name = "Wes Mason";
-+    email = "wes@1stvamp.org";
-+    github = "1stvamp";
-+    githubId = 35831;
-+  };
-   _21CSM = {
-     name = "21CSM";
-     email = "21CSM@tutanota.com";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592657
+base-commit: 5d30acb63c06f908081b37c26e5c5f6ad5f1a4e7
