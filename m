@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages_10: init
-Date: Tue, 24 Nov 2026 19:48:17 +0000
-Message-ID: <579514.c7142612616@nixpkgs.nixlore.dev>
-In-Reply-To: <579514@nixpkgs.nixlore.dev>
-References: <579514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages_10.llvm: init at 10.1 (LLVM 24)
+Date: Tue, 24 Nov 2026 19:48:18 +0000
+Message-ID: <579515.c7142613187@nixpkgs.nixlore.dev>
+In-Reply-To: <579515@nixpkgs.nixlore.dev>
+References: <579515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579514#issuecomment-7142612616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579515#issuecomment-7142613187
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
