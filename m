@@ -1,71 +1,32 @@
 From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0 Upstream Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.2.0/CHANGELOG.md
-Date: Tue, 24 Nov 2026 18:05:20 +0000
-Message-ID: <592662.patch.86c54bb28b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.linkify-it-py: adopt
+Date: Tue, 24 Nov 2026 18:05:21 +0000
+Message-ID: <592662.patch.df0b29cecd41@nixpkgs.nixlore.dev>
 In-Reply-To: <592662@nixpkgs.nixlore.dev>
 References: <592662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592662/commits/86c54bb28b6a402e1a06a3fbcae3d271133d6762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592662/commits/df0b29cecd412935a4b42cb395ec4540de33a91c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Xu Colin <colinxu2020@gmail.com>
-(cherry picked from commit e1cac0a2c667210130539d5803a37821713af7f2)
+(cherry picked from commit 8d87693c7477f543e2f4882013b3c26233b4c1f5)
 ---
- .../python-modules/linkify-it-py/default.nix  | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/linkify-it-py/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
-index 64a371b36281..5ea6a6faa2c9 100644
+index 5ea6a6faa2c9..c2b2beb72b57 100644
 --- a/pkgs/development/python-modules/linkify-it-py/default.nix
 +++ b/pkgs/development/python-modules/linkify-it-py/default.nix
-@@ -3,34 +3,36 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  uc-micro-py,
-+  pytest-timeout,
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "linkify-it-py";
--  version = "2.0.3";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tsutsu3";
-     repo = "linkify-it-py";
--    tag = "v${version}";
--    hash = "sha256-BLwIityUZDVdSbvTpLf6QUlZUavWzG/45Nfffn18/vU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uFZBEBlM5IDN64ZydeNsUAZ2ssO4XRFPqPv5RoKEWwY=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [ uc-micro-py ];
-+  build-system = [ setuptools ];
- 
-   pythonImportsCheck = [ "linkify_it" ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-timeout
-+  ];
- 
-   meta = {
-+    changelog = "https://github.com/tsutsu3/linkify-it-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+@@ -33,6 +33,6 @@ buildPythonPackage (finalAttrs: {
      description = "Links recognition library with full unicode support";
      homepage = "https://github.com/tsutsu3/linkify-it-py";
      license = lib.licenses.mit;
-     maintainers = [ ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ colinxu2020 ];
    };
--}
-+})
+ })
