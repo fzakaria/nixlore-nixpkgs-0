@@ -1,51 +1,37 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: clarify correct location of versionCheckHook
-Date: Tue, 24 Nov 2026 17:43:30 +0000
-Message-ID: <592654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: clarify correct location of versionCheckHook
+Date: Tue, 24 Nov 2026 17:43:31 +0000
+Message-ID: <592654.patch.dbccca531f34@nixpkgs.nixlore.dev>
+In-Reply-To: <592654@nixpkgs.nixlore.dev>
+References: <592654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592654/commits/dbccca531f34b2f592541d5ee692ad72a802dcf1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A number of versionCheckHooks are living in nativeCheckInputs instead of nativeInstallCheckInputs, possibly because it's referenced in the checkPhase section of the manual. Clarify this.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+A number of versionCheckHooks are living in nativeCheckInputs instead
+of nativeInstallCheckInputs, possibly because it's referenced in the
+checkPhase section of the manual. Clarify this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592654
-base-commit: f9c3ecaa59fa1f935ef8e8307f8403dec96f5973
+ doc/stdenv/stdenv.chapter.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 24ebe31d45f4..27c7e6112760 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -859,6 +859,11 @@ The check phase checks whether the package was built correctly by running its te
+ 
+ It is highly recommended, for packages' sources that are not distributed with any tests, to at least use [`versionCheckHook`](#versioncheckhook) to test that the resulting executable is basically functional.
+ 
++::: {.note}
++A [`versionCheckHook`](#versioncheckhook) runs in the [`installCheckPhase`](#ssec-installCheck-phase), not the `checkPhase`.
++The hook should therefore be added to the `nativeInstallCheckInputs`, not the `nativeCheckInputs`, and the `installCheckPhase` should be explicitly enabled.
++:::
++
+ #### Variables controlling the check phase {#variables-controlling-the-check-phase}
+ 
+ ##### `doCheck` {#var-stdenv-doCheck}
