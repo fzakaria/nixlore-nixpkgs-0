@@ -1,51 +1,69 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perf: Enable BPF skeletons
-Date: Tue, 24 Nov 2026 07:56:12 +0000
-Message-ID: <592465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perf: Enable BPF skeletons
+Date: Tue, 24 Nov 2026 07:56:13 +0000
+Message-ID: <592465.patch.cc2169777da6@nixpkgs.nixlore.dev>
+In-Reply-To: <592465@nixpkgs.nixlore.dev>
+References: <592465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592465/commits/cc2169777da6339ccab7a9aca3a6af25a62a119e
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide clang and some headers so that eBPF progams and skeletons can be built. This enables more features in perf, such as off-cpu profiling.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Provide clang and some headers so that eBPF progams and skeletons can be
+built. This enables more features in perf, such as off-cpu profiling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592465
-base-commit: c69e5cfcbd75641a225c00230cd15c9f59fa309c
+ pkgs/by-name/pe/perf/package.nix | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/pe/perf/package.nix b/pkgs/by-name/pe/perf/package.nix
+index 52ecffffed34..c6f21ef14a50 100644
+--- a/pkgs/by-name/pe/perf/package.nix
++++ b/pkgs/by-name/pe/perf/package.nix
+@@ -33,6 +33,8 @@
+   withLibcap ? true,
+   libcap,
+   withPython ? true,
++  withBpf ? true,
++  linuxHeaders,
+   buildPackages,
+ }:
+ let
+@@ -59,7 +61,10 @@ stdenv.mkDerivation {
+ 
+   strictDeps = true;
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++  ]
++  ++ lib.optional withBpf buildPackages.llvmPackages.clang-unwrapped;
+ 
+   postPatch = ''
+     # Linux scripts
+@@ -131,12 +136,17 @@ stdenv.mkDerivation {
+     python3.pkgs.setuptools
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    "-Wno-error=cpp"
+-    "-Wno-error=bool-compare"
+-    "-Wno-error=deprecated-declarations"
+-    "-Wno-error=stringop-truncation"
+-  ];
++  env = {
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=cpp"
++      "-Wno-error=bool-compare"
++      "-Wno-error=deprecated-declarations"
++      "-Wno-error=stringop-truncation"
++    ];
++  }
++  // lib.optionalAttrs withBpf {
++    EXTRA_BPF_FLAGS = "-I${linuxHeaders}/include";
++  };
+ 
+   doCheck = false; # requires "sparse"
+ 
