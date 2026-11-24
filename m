@@ -1,46 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augustus: fetch CMake 4.5 fix from upstream
-Date: Tue, 24 Nov 2026 21:27:33 +0000
-Message-ID: <592706.c7144956381@nixpkgs.nixlore.dev>
-In-Reply-To: <592706@nixpkgs.nixlore.dev>
-References: <592706@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.05]_tor-browser:_16.0.1_?= =?utf-8?q?=E2=86=92_16.0.3,_mullvad-browser:_16.0.2_=E2=86=92_16.0.3?=
+Date: Tue, 24 Nov 2026 21:30:34 +0000
+Message-ID: <592710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592706#issuecomment-7144956381
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #592626.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 592706`
-Commit: [`bf2f0b068ea919df58679a347d98429535016f93`](https://github.com/NixOS/nixpkgs/commit/bf2f0b068ea919df58679a347d98429535016f93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf2f0b068ea919df58679a347d98429535016f93..pull/592706/head))
-Merge: [`307c01e212e210d9e9207a46bd59a7604dad8956`](https://github.com/NixOS/nixpkgs/commit/307c01e212e210d9e9207a46bd59a7604dad8956)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45489650026/attempts/2
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- augustus
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- augustus
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- augustus
+GitHub: https://github.com/NixOS/nixpkgs/pull/592710
+base-commit: ed00e78c59015a2e4158fc88f4cd72ec2ddb917d
