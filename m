@@ -1,52 +1,29 @@
-From: "81reap" <prayag.bhakar@gmail.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/fail2ban: tighten systemd sandbox
-Date: Tue, 24 Nov 2026 00:05:24 +0000
-Message-ID: <592334.patch.e36b8da0443a@nixpkgs.nixlore.dev>
-In-Reply-To: <592334@nixpkgs.nixlore.dev>
-References: <592334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpnote: 1.27.5 -> 1.27.6
+Date: Tue, 24 Nov 2026 00:06:02 +0000
+Message-ID: <592335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592334/commits/e36b8da0443a7a61090a50ae7a1276ed012a6adc
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592335
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fail2ban runs as root and parses log lines that attackers control. Add a system call filter, restrict socket families to Unix, IP and netlink, and lock namespaces, personality, realtime scheduling, the clock, kernel logs and other users' processes. Blocked system calls return EPERM so a custom action fails with a logged error.
+Changelog: https://github.com/getreu/tp-note/releases/tag/v1.27.6
 
-The score in systemd-analyze security drops from 5.8 MEDIUM to 2.4 OK.
+## Things done
 
-Ref: NixOS/nixpkgs#377827
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
 
-Assisted-By: Claude Code Opus 5.5
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
 ---
- nixos/modules/services/security/fail2ban.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 0d4ebc3dd956..f6b21b6c9ba7 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -411,6 +411,22 @@ in
-         ProtectKernelTunables = true;
-         ProtectKernelModules = true;
-         ProtectControlGroups = true;
-+        ProtectClock = true;
-+        ProtectKernelLogs = true;
-+        ProtectProc = "invisible";
-+        LockPersonality = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_NETLINK"
-+        ];
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" ];
-+        SystemCallErrorNumber = "EPERM";
-       };
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/592335
+base-commit: b25594d191fbfc0c42b2f128817a07c9ad9d1347
