@@ -1,131 +1,52 @@
-From: "EvilBoi123" <EvilBoi123@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.systems: PkgsCross.msp430.buildPackage.gcc fails to build
-Date: Tue, 24 Nov 2026 15:47:32 +0000
-Message-ID: <592627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmms: 1.2.2-unstable-2026-04-21 -> 1.3.0-alpha.2
+Date: Tue, 24 Nov 2026 15:51:01 +0000
+Message-ID: <592628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592627
-X-GitHub-Login: EvilBoi123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592628
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changelog: https://github.com/LMMS/lmms/releases/tag/v1.3.0-alpha.2
+Assisted-by: Pi (OpenAI gpt-6.2-sol)
 
-- Unstable (26.11)
+## Things done
 
-### Describe the bug
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-whenever tries to build any package in pkgsCross.msp430.* fails with infinite recursion..
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-cancel@nixos ~ [1]> NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix build --impure nixpkgs#pkgsCross.msp430.buildPackages.gcc
-
-### Minimal reproducer
-```nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/f9049db6bf22140acbba6eb6cff398f8c4a941b0";
-
-  outputs =
-    { nixpkgs, ... }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-        config = {
-          allowUnsupportedSystem = true;
-        };
-      };
-    in
-    {
-      packages.${system}.default = pkgs.pkgsCross.msp430.buildPackages.gcc;
-    };
-}
-```
-### Expected behaviour
-
-would cause failure to build for the package
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-cancel@nixos ~> nix build ./test
-error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'msp430-elf-gcc-wrapper-16.2.0'
-         whose name attribute is located at «github:NixOS/nixpkgs/f9049db6bf22140acbba6eb6cff398f8c4a941b0?narHash=sha256-zIMFYC2DxXiZ9cHoyFMNrvScJUcdxICmB5PVrRnk1Cc%3D»/pkgs/stdenv/generic/make-derivation.nix:651:11
-
-       … while evaluating attribute 'bintools' of derivation 'msp430-elf-gcc-wrapper-16.2.0'
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: infinite recursion encountered
-       at «nix-internal»/derivation-internal.nix:50:17:
-           49|     value = commonAttrs // {
-           50|       outPath = strict.${outputName};
-             |                 ^
-           51|       drvPath = strict.drvPath;
-```
-### Additional context
-
-if <nixpkgs>{}; were imported with config for
-crossSystem = {
-    config = "msp430-elf";
-    libc = null;
-  };
-
-it would compile, but standard
-
-#include <stdio.h>
-
-int main(){
-	printf("Hello World\n");
-	return 0;
-}
-
-would not compile with complains due to lack of stdio.h not being found
-
-### System metadata
-
-cancel@nixos ~> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.5, NixOS, 26.11 (Zokor), 26.11.20261123.f9049db`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/n6pjl4q9r7is4vq31n2d97z4ibs31sg5-source`
-
-### Notify maintainers
-
-@alyssais
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-i am not sure to ping to whom, your name is the only one that comes up
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/592627
+GitHub: https://github.com/NixOS/nixpkgs/pull/592628
+base-commit: cd332582c1403f77f057195b7c22afc44ffda00a
