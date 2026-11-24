@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torchcodec: add libdrm for ROCm 10
-Date: Tue, 24 Nov 2026 19:48:13 +0000
-Message-ID: <579512.c7142611313@nixpkgs.nixlore.dev>
-In-Reply-To: <579512@nixpkgs.nixlore.dev>
-References: <579512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: take comgr and runtime from scope
+Date: Tue, 24 Nov 2026 19:48:15 +0000
+Message-ID: <579513.c7142611927@nixpkgs.nixlore.dev>
+In-Reply-To: <579513@nixpkgs.nixlore.dev>
+References: <579513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579512#issuecomment-7142611313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579513#issuecomment-7142611927
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
