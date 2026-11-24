@@ -1,22 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.microhs: 0.15.4.0 -> 0.16.8.0
-Date: Sun, 22 Nov 2026 23:11:27 +0000
-Message-ID: <570645.rc4660490658@nixpkgs.nixlore.dev>
-In-Reply-To: <570645.rc4660485412@nixpkgs.nixlore.dev>
-References: <570645@nixpkgs.nixlore.dev> <570645.rc4660485412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.7.0 -> 1.8.0
+Date: Tue, 24 Nov 2026 03:36:08 +0000
+Message-ID: <570639.c7121249785@nixpkgs.nixlore.dev>
+In-Reply-To: <570639@nixpkgs.nixlore.dev>
+References: <570639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570645#discussion_r4660490658
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570639#issuecomment-7121249785
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/microhs/cpphs.nix b/pkgs/development/compilers/microhs/cpphs.nix
-> @@ -35,6 +35,7 @@ stdenv.mkDerivation (
->  
->        mkdir -p bin generated
->        touch cpphssrc/malcolm-wallace-universe/.git targets.conf
-> +      cp ${microhs}/lib/mcabal/${microhs.haskellCompilerName}/packages/${microhs.haskellCompilerName}/data/mhs.conf mhs.conf
+For follow-up this made it in 6.18.65 (and various other older stable branches, from 5.10 to 6.18)
 
-Never mind, rereading this, this is less important. It would save a tiny amount of data copying but that's about it.
+I'm now getting asked why did I just fix the check instead of backporting the full layout section handling feature, so implementation details might change again in future versions if maintainers prefer to rework it that way, but build shouldn't break again (hopefully, for this specific problem at least)
+
+Thanks again for the report and offering to bisect!
