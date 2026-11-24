@@ -1,40 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] busybox: enable structuredAttrs
-Date: Tue, 24 Nov 2026 14:52:48 +0000
-Message-ID: <592610.patch.d17e5b6c0a40@nixpkgs.nixlore.dev>
-In-Reply-To: <592610@nixpkgs.nixlore.dev>
-References: <592610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julius-go: init at 1.7.6
+Date: Tue, 24 Nov 2026 14:54:43 +0000
+Message-ID: <592589.c7135149810@nixpkgs.nixlore.dev>
+In-Reply-To: <592589@nixpkgs.nixlore.dev>
+References: <592589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610/commits/d17e5b6c0a40731a93b8c1e86dc8070ebc379af8
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592589#issuecomment-7135149810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/busybox/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/busybox/package.nix b/pkgs/by-name/bu/busybox/package.nix
-index a5afbcb92b2c..4f04e39f06b2 100644
---- a/pkgs/by-name/bu/busybox/package.nix
-+++ b/pkgs/by-name/bu/busybox/package.nix
-@@ -197,7 +197,7 @@ stdenv'.mkDerivation (finalAttrs: {
-   '';
- 
-   postConfigure = lib.optionalString (useMusl && stdenv.hostPlatform.libc != "musl") ''
--    makeFlagsArray+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-+    makeFlags+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-   '';
- 
-   makeFlags = [ "SKIP_STRIP=y" ];
-@@ -289,6 +289,8 @@ stdenv'.mkDerivation (finalAttrs: {
-     });
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Tiny versions of common UNIX utilities in a single small executable";
-     homepage = "https://busybox.net/";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592589`
+Commit: `e6b7737c665bc71a7d5ac9fa849f397728b1f8d8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- julius-go
