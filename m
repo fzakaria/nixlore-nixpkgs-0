@@ -1,50 +1,56 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: fix build on darwin
-Date: Tue, 24 Nov 2026 19:03:18 +0000
-Message-ID: <592677.c7141528334@nixpkgs.nixlore.dev>
-In-Reply-To: <592677@nixpkgs.nixlore.dev>
-References: <592677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mailhog: use binary wrapper for sendmail
+Date: Tue, 24 Nov 2026 19:05:36 +0000
+Message-ID: <592681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592677#issuecomment-7141528334
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592681
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+After #570085 the build for this module fails because mailhog-sendmail is a shell script. This commit changes this to makeBinaryWrapper which turns into an executable instead.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+(I don't use mailhog myself, I only noticed this because listmonk fails which I use).
 
-Command: `nixpkgs-review pr 592677`
-Commit: [`de60b9e0a5efd741b34d57ac1ee9136bc4478f27`](https://github.com/NixOS/nixpkgs/commit/de60b9e0a5efd741b34d57ac1ee9136bc4478f27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de60b9e0a5efd741b34d57ac1ee9136bc4478f27..pull/592677/head))
-Merge: [`e92338ddb3065315c432f58292c3bbe76ca31eff`](https://github.com/NixOS/nixpkgs/commit/e92338ddb3065315c432f58292c3bbe76ca31eff)
+Fixes: https://hydra.nixos.org/build/353996407
+ZHF: #584347
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45463277344/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 9 packages failed to build:
-
-- plantuml
-- plantuml-c4
-- python313Packages.mkdocs-build-plantuml-plugin
-- python313Packages.plantuml-markdown
-- python313Packages.sphinxcontrib-plantuml
-- python314Packages.mkdocs-build-plantuml-plugin
-- python314Packages.plantuml-markdown
-- python314Packages.sphinxcontrib-plantuml
-- vscode-extensions.jebbs.plantuml
+GitHub: https://github.com/NixOS/nixpkgs/pull/592681
+base-commit: d5c5e2c77221641a550dd43f0f958e94e22a9178
