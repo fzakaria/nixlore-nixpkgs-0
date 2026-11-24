@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent-nox: 5.3.0 -> 5.3.1
-Date: Tue, 24 Nov 2026 21:26:46 +0000
-Message-ID: <592531.c7144939530@nixpkgs.nixlore.dev>
-In-Reply-To: <592531@nixpkgs.nixlore.dev>
-References: <592531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-ollama: 0.10.0 -> 0.11.0
+Date: Tue, 24 Nov 2026 21:35:23 +0000
+Message-ID: <592536.c7145129286@nixpkgs.nixlore.dev>
+In-Reply-To: <592536@nixpkgs.nixlore.dev>
+References: <592536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592531#issuecomment-7144939530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592536#issuecomment-7145129286
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592531`
-Commit: [`b368629c0545010cbaf306e7cfc8bccd1f09d4c1`](https://github.com/NixOS/nixpkgs/commit/b368629c0545010cbaf306e7cfc8bccd1f09d4c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b368629c0545010cbaf306e7cfc8bccd1f09d4c1..pull/592531/head))
-Merge: [`d9acb2c5dd8c58a078e265f35a5ff6f4d1337745`](https://github.com/NixOS/nixpkgs/commit/d9acb2c5dd8c58a078e265f35a5ff6f4d1337745)
+Command: `nixpkgs-review pr 592536`
+Commit: [`b6f765974d9d275649e5e4972c422ad0d7b5fc7c`](https://github.com/NixOS/nixpkgs/commit/b6f765974d9d275649e5e4972c422ad0d7b5fc7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6f765974d9d275649e5e4972c422ad0d7b5fc7c..pull/592536/head))
+Merge: [`ecb14a6dca85fd6f28c3cabd518483ef1eb0ef70`](https://github.com/NixOS/nixpkgs/commit/ecb14a6dca85fd6f28c3cabd518483ef1eb0ef70)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45486645234/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45486523318/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7a3lsck7xnkai8n5wzpbx5xnx2bga3m9-qbittorrent-5.3.1 \
-  /nix/store/lvx3z270pc6ylr9fmdi98cr4a7v963z2-qbittorrent-nox-5.3.1
+  /nix/store/aac14w5hx2jxshh0qjp88ijpqw8gqr1w-python3.14-llama-index-embeddings-ollama-0.11.0 \
+  /nix/store/jic735xhld68mynwl07wdbpkb353qzrr-python3.14-llama-index-embeddings-ollama-0.11.0-dist \
+  /nix/store/02mbg6mx4hzq4rzklj3ab44p3y3lj6g3-paperless-ngx-3.5.1 \
+  /nix/store/8c7n3g06fia359ibm0k9z0nz0fkzb58v-paperless-ngx-3.5.1-dist \
+  /nix/store/8mjjxkvsyjay11qidn5wv0v1id9kj5gp-python3.13-llama-index-embeddings-ollama-0.11.0-dist \
+  /nix/store/r397nljyrwyy0r4by83mncykzzsvhnzb-python3.13-llama-index-embeddings-ollama-0.11.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +47,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/gahwqsn1qyl0kgaawsix828hp2p4s3jp-qbittorrent-5.3.1 \
-  /nix/store/z445h51xpb3hqwp4lmjxz14gs08mycdb-qbittorrent-nox-5.3.1
+  /nix/store/4r260sw22y183wkjfw4vhgm44p3nx6ys-python3.13-llama-index-embeddings-ollama-0.11.0 \
+  /nix/store/q1gfkg71zzsih6dxz1jss7n9iis5cf7d-python3.14-llama-index-embeddings-ollama-0.11.0 \
+  /nix/store/n9d2kx45kn2bliwm08i9z8s050aya0vf-python3.13-llama-index-embeddings-ollama-0.11.0-dist \
+  /nix/store/d75i2736snrnf5gyjhci5jfqvbqyji96-python3.14-llama-index-embeddings-ollama-0.11.0-dist \
+  /nix/store/l9igjsbizg456yh0dgk4p1396wj00vdk-paperless-ngx-3.5.1-dist \
+  /nix/store/vdh29zldz5xrap66gxskllkh4a6b5h9g-paperless-ngx-3.5.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,29 +62,36 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n7md3w81wf6xw5ki54xgk8712x19nl5d-qbittorrent-nox-5.3.1 \
-  /nix/store/fdk5mnq4z5id05nqmy5ifz2w8ip4hb87-qbittorrent-5.3.1
+  /nix/store/0ksn9i4a5j975mgvh8rzz08apzwi1fwn-python3.13-llama-index-embeddings-ollama-0.11.0-dist \
+  /nix/store/qj3nzcxpzr5lj1z9w2ji24wzcvb5xlw6-paperless-ngx-3.5.1 \
+  /nix/store/sq04s7l6n0sqwfis90qzp4yrgqxiv1kq-python3.14-llama-index-embeddings-ollama-0.11.0 \
+  /nix/store/qmpcyykc03v9pazcpmqrjklbv44kqas9-python3.14-llama-index-embeddings-ollama-0.11.0-dist \
+  /nix/store/94sa8plr80gx1byzx4wdz349qz5x3g2l-paperless-ngx-3.5.1-dist \
+  /nix/store/nf1m0wbbcyxh9hxygi6ggmsqyj76x6k3-python3.13-llama-index-embeddings-ollama-0.11.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- qbittorrent-nox
-- qbittorrent
+- python314Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama
+- paperless-ngx
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- qbittorrent
-- qbittorrent-nox
+- python313Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-ollama
+- paperless-ngx
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- qbittorrent
-- qbittorrent-nox
+- paperless-ngx
+- python313Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-ollama
