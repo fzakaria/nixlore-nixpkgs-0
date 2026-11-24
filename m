@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: take comgr and runtime from scope
-Date: Tue, 24 Nov 2026 19:48:15 +0000
-Message-ID: <579513.c7142611927@nixpkgs.nixlore.dev>
-In-Reply-To: <579513@nixpkgs.nixlore.dev>
-References: <579513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages_10: init
+Date: Tue, 24 Nov 2026 19:48:17 +0000
+Message-ID: <579514.c7142612616@nixpkgs.nixlore.dev>
+In-Reply-To: <579514@nixpkgs.nixlore.dev>
+References: <579514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579513#issuecomment-7142611927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579514#issuecomment-7142612616
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
