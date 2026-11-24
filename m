@@ -1,32 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toml11: enable strictDeps, enable structuredAttrs
-Date: Tue, 24 Nov 2026 11:56:31 +0000
-Message-ID: <592540.patch.6abc9eadacb3@nixpkgs.nixlore.dev>
-In-Reply-To: <592540@nixpkgs.nixlore.dev>
-References: <592540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doctest: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Tue, 24 Nov 2026 11:57:26 +0000
+Message-ID: <592539.r6038755353@nixpkgs.nixlore.dev>
+In-Reply-To: <592539@nixpkgs.nixlore.dev>
+References: <592539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592540/commits/6abc9eadacb36c8f719ea8cce64d26cdde583b23
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592539#pullrequestreview-6038755353
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/toml11/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
-index 74b4ec4f1d4e..803a56b9f773 100644
---- a/pkgs/by-name/to/toml11/package.nix
-+++ b/pkgs/by-name/to/toml11/package.nix
-@@ -48,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
-     doctest
-     nlohmann_json
-   ];
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   doCheck = true;
- 
-   meta = {
+The PR's base branch is set to `master`, but this PR causes 4189 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
