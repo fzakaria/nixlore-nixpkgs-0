@@ -1,51 +1,51 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-pam: enable checks
-Date: Tue, 24 Nov 2026 14:29:02 +0000
-Message-ID: <592590.patch.e2ba1d094ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <592590@nixpkgs.nixlore.dev>
-References: <592590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] lapack{,-reference}: enable strictDeps, structuredAttrs, fix version, modernize
+Date: Tue, 24 Nov 2026 14:31:57 +0000
+Message-ID: <592591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592590/commits/e2ba1d094ab74434ecb2935821e53ab63e535a07
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592591
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-pam/package.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+Was there a reason why not all `.pc` files were listed in `pkgConfigModules`?
 
-diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-index d660c4b17d2b..65bd963083f4 100644
---- a/pkgs/by-name/li/linux-pam/package.nix
-+++ b/pkgs/by-name/li/linux-pam/package.nix
-@@ -130,9 +130,27 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     moveToOutput sbin/pam_namespace_helper $scripts
-     moveToOutput etc/security/namespace.init $scripts
-+    mkdir -p $out/etc/pam.d
-   '';
- 
--  doCheck = false; # fails
-+  doInstallCheck = true;
-+
-+  preInstallCheck = ''
-+    touch $out/etc/pam.d/{dummy,other}
-+  '';
-+
-+  # hack: pam tests try to read $vendordir/pam.d/{other,dummy} and fail if those don't exist
-+  # to make this work, we run the tests in installCheckPhase when $vendordir/pam.d exists
-+  # we also create and remove the required files for testing
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    mesonCheckPhase
-+    runHook postInstallCheck
-+  '';
-+
-+  postInstallCheck = ''
-+    rm $out/etc/pam.d/{dummy,other}
-+  '';
- 
-   outputChecks.out.disallowedRequisites = [
-     bash
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592591
+base-commit: cf0c33e43eaa6b085252fdb7efeb5585426bd7a2
