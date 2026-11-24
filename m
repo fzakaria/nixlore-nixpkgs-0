@@ -1,27 +1,15 @@
-From: "cktiel" <cktiel@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librepods: Crashes when opening the QT panel
-Date: Tue, 24 Nov 2026 15:36:39 +0000
-Message-ID: <592302.c7136316817@nixpkgs.nixlore.dev>
-In-Reply-To: <592302@nixpkgs.nixlore.dev>
-References: <592302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] charge-lnd: 0.3.1 -> 0.3.2
+Date: Tue, 24 Nov 2026 15:38:40 +0000
+Message-ID: <592294.merged.1795534720@nixpkgs.nixlore.dev>
+In-Reply-To: <592294@nixpkgs.nixlore.dev>
+References: <592294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592302#issuecomment-7136316817
-X-GitHub-Login: cktiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592294
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you see if this issue persists on the linuxPackages_testing kernel?
-I tested this and it works completely fine for me. I'm on `7.4.0-rc3 #1-NixOS SMP PREEMPT_DYNAMIC @315532800`. I did manage to successfully click `Open` and `Settings`.
-```
-[nix-shell:~]$ librepods
-qt.bluetooth.bluez: Missing CAP_NET_ADMIN permission. Cannot determine whether a found address is of random or public type.
-librepods:  Initializing LibrePods 
-librepods:  PulseAudio controller initialized 
-librepods:  Set ear detection behavior to:  MediaController::PauseWhenBothRemoved 
-librepods:  AirPodsTrayApp initialized 
-librepods:  Noise control mode is already set to:  2 
-qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'me.kavishdevar.librepods'")
-qt.qpa.wayland.textinput: virtual void QtWaylandClient::QWaylandTextInputv3::disableSurface(wl_surface*) Trying to disable 0x5b292dada450 but 0x0 is focused
-```
+Merged into release-26.05 as 343335fc48c4df24ea3e57c95da75d1a46ba6772.
