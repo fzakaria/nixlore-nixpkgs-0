@@ -1,105 +1,61 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "blaze-developer" <blaze-developer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mhcflurry: 2.3.32 -> 2.5.31
-Date: Tue, 24 Nov 2026 09:51:52 +0000
-Message-ID: <592509.patch.741d13b8f2d8@nixpkgs.nixlore.dev>
-In-Reply-To: <592509@nixpkgs.nixlore.dev>
-References: <592509@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_emscripten_6.0.9_=E2=86=92_7.0.1?=
+Date: Tue, 24 Nov 2026 09:52:06 +0000
+Message-ID: <592510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592509/commits/741d13b8f2d88274e9fc81b8a8c72f37ef731d6a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592510
+X-GitHub-Login: blaze-developer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openvax/mhcflurry/compare/2.3.32...2.5.31
+### Nixpkgs version
 
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.31
+- Unstable (26.11)
 
-Assisted-by: Claude Code (claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+### Package name
+
+emscripten
+
+### Upstream version
+
+7.0.1
+
+### Nixpkgs version
+
+6.0.9
+
+### Changelog
+
+https://github.com/emscripten-core/emscripten/compare/6.0.9...7.0.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@qknight @willcohen
+
 ---
- .../python-modules/mhcflurry/default.nix      | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
-index 5abcef87748b..71ea370cdba4 100644
---- a/pkgs/development/python-modules/mhcflurry/default.nix
-+++ b/pkgs/development/python-modules/mhcflurry/default.nix
-@@ -8,10 +8,8 @@
-   setuptools,
- 
-   # dependencies
--  ahocorasick-rs,
--  appdirs,
-   argcomplete,
--  filelock,
-+  datacache,
-   matplotlib,
-   mhcgnomes,
-   numpy,
-@@ -25,6 +23,7 @@
- 
-   # tests
-   addBinToPathHook,
-+  ahocorasick-rs,
-   gitMinimal,
-   pytestCheckHook,
-   versionCheckHook,
-@@ -32,14 +31,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mhcflurry";
--  version = "2.3.32";
-+  version = "2.5.31";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openvax";
-     repo = "mhcflurry";
-     tag = finalAttrs.version;
--    hash = "sha256-Jrgvg8wU3dClo9sHErp6Jku4E/QLdxTGVdJdh+HBJeE=";
-+    hash = "sha256-dkaK2dooyslP9n3Yyz9/Yt6MvoDqtfC6TM4rXwY9cJA=";
-   };
- 
-   build-system = [
-@@ -47,10 +46,8 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   dependencies = [
--    ahocorasick-rs
--    appdirs
-     argcomplete
--    filelock
-+    datacache
-     matplotlib
-     mhcgnomes
-     numpy
-@@ -65,6 +62,7 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     addBinToPathHook # Some tests invoke the `mhcflurry` executable
-+    ahocorasick-rs
-     gitMinimal
-     pytestCheckHook
-     versionCheckHook
-@@ -87,7 +85,10 @@ buildPythonPackage (finalAttrs: {
-         "env['PYTHONPATH'] = root + os.pathsep + os.environ['PYTHONPATH']" \
-       --replace-fail \
-         "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])" \
--        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']"
-+        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']" \
-+      --replace-fail \
-+        "env = dict(os.environ, PYTHONPATH=root)" \
-+        "env = dict(os.environ, PYTHONPATH=root + os.pathsep + os.environ['PYTHONPATH'])"
-   '';
- 
-   disabledTests = [
-@@ -142,6 +143,7 @@ buildPythonPackage (finalAttrs: {
-     "test_deploy_creates_draft_noninteractively_with_release_notes"
-     "test_deploy_packages_only_requested_processing_variants"
-     "test_deploy_rejects_artifacts_from_a_different_commit"
-+    "test_deploy_trained_models_presentation_only_packages_single_tarball"
-     "test_release_workflow_brev_prepare_uses_remote_postprocess"
-     "test_release_workflow_ssh_preflight_is_dry_run_visible"
-     "test_release_workflow_validates_selected_runplz_interpreter"
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/592510
