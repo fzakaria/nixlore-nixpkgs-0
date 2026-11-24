@@ -1,22 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linuxPackages.hailo8, hailo8-firmware: fix installation and modernize
-Date: Tue, 24 Nov 2026 17:56:54 +0000
-Message-ID: <592652.rc4684292216@nixpkgs.nixlore.dev>
-In-Reply-To: <592652.patch.21058e06a5b5@nixpkgs.nixlore.dev>
-References: <592652@nixpkgs.nixlore.dev> <592652.patch.21058e06a5b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] ada: 4.0.0 -> 4.1.1
+Date: Tue, 24 Nov 2026 17:57:00 +0000
+Message-ID: <592659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652#discussion_r4684292216
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
-> @@ -3,7 +3,6 @@
->    stdenvNoCC,
->    fetchurl,
->    linuxPackages,
-> -  ...
+Bot-based backport to `staging-26.11`, triggered by a label in #591681.
 
-not sure how that relates to "fix install path"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592659
+base-commit: 80e6613af2531e9b4b59f74aa7fa8f811f259b80
