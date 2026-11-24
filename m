@@ -1,28 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "robinheghan" <robinheghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-enhanced: fix Darwin build with Qt 6.12
-Date: Tue, 24 Nov 2026 07:54:17 +0000
-Message-ID: <592454.c7125501054@nixpkgs.nixlore.dev>
-In-Reply-To: <592454@nixpkgs.nixlore.dev>
-References: <592454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbs: 3.3.1 -> 3.4.0
+Date: Tue, 24 Nov 2026 07:57:48 +0000
+Message-ID: <592366.c7125567118@nixpkgs.nixlore.dev>
+In-Reply-To: <592366@nixpkgs.nixlore.dev>
+References: <592366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592454#issuecomment-7125501054
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592366#issuecomment-7125567118
+X-GitHub-Login: robinheghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592454`
-Commit: `419ecd481c1d1b3086e232bec82d1ad72b25aa1a`
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- qbittorrent-enhanced
-- qbittorrent-enhanced-nox
+@NixOS/nixpkgs-merge-bot merge
