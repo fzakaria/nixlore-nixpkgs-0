@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libretranslate: 1.9.6 -> 1.10.0
-Date: Tue, 24 Nov 2026 13:18:06 +0000
-Message-ID: <592555.c7132633448@nixpkgs.nixlore.dev>
-In-Reply-To: <592555@nixpkgs.nixlore.dev>
-References: <592555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libblake3: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Tue, 24 Nov 2026 13:21:30 +0000
+Message-ID: <592549.merged.1795526490@nixpkgs.nixlore.dev>
+In-Reply-To: <592549@nixpkgs.nixlore.dev>
+References: <592549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592555#issuecomment-7132633448
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592549
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #592564
+Merged into staging as 42c2b392034cdbe73db1a87fa4bec3896d5347c3.
