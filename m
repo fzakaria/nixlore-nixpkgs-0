@@ -1,63 +1,32 @@
 From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linuxPackages.hailo8: use Kbuild
-Date: Tue, 24 Nov 2026 17:33:45 +0000
-Message-ID: <592652.patch.98cc6b0481f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] hailo8-firmware: fix install path
+Date: Tue, 24 Nov 2026 17:33:46 +0000
+Message-ID: <592652.patch.abafc17d66f9@nixpkgs.nixlore.dev>
 In-Reply-To: <592652@nixpkgs.nixlore.dev>
 References: <592652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652/commits/98cc6b0481f86c2cc6fcd0c3cba66d7e3c862a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652/commits/abafc17d66f9c28d47752396b9c9a89b58e7a0de
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/hailo8/default.nix | 26 ++++++++---------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ pkgs/by-name/ha/hailo8-firmware/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hailo8/default.nix b/pkgs/os-specific/linux/hailo8/default.nix
-index 63cd1a430262..1ee1dd9eff25 100644
---- a/pkgs/os-specific/linux/hailo8/default.nix
-+++ b/pkgs/os-specific/linux/hailo8/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   kernel,
-+  kernelModuleMakeFlags,
-   nix-update-script,
-   hailo8-firmware,
- }:
-@@ -21,24 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
+index ef12f345d5a7..a5bf99ec5273 100644
+--- a/pkgs/by-name/ha/hailo8-firmware/package.nix
++++ b/pkgs/by-name/ha/hailo8-firmware/package.nix
+@@ -24,8 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
  
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+-    mkdir -p $out/lib/firmware
+-    cp -a $src $out/lib/firmware/hailo8_fw.bin
++    install -Dm644 "$src" "$out/lib/firmware/hailo/hailo8_fw.bin"
  
--  buildPhase = ''
--    runHook preBuild
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "-C"
-+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(PWD)/linux/pcie"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=extra"
-+  ];
- 
--    make -C linux/pcie all \
--      KERNEL_DIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D \
--      $(find linux/pcie/build -name hailo_pci.ko -print -quit) \
--      $out/lib/modules/${kernel.modDirVersion}/extra/hailo_pci.ko
--
--    runHook postInstall
--  '';
-+  installTargets = [ "modules_install" ];
- 
-   passthru = {
-     updateScript = nix-update-script {
+     runHook postInstall
+   '';
