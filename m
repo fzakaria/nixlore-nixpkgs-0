@@ -1,54 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "hey2022" <hey2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tomlkit: 0.15.2 -> 0.15.3
-Date: Tue, 24 Nov 2026 19:52:25 +0000
-Message-ID: <592690.patch.79e0f1b392dd@nixpkgs.nixlore.dev>
-In-Reply-To: <592690@nixpkgs.nixlore.dev>
-References: <592690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: opt out of telemetry by default
+Date: Tue, 24 Nov 2026 19:53:49 +0000
+Message-ID: <592653.c7142743503@nixpkgs.nixlore.dev>
+In-Reply-To: <592653@nixpkgs.nixlore.dev>
+References: <592653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592690/commits/79e0f1b392dd02dd3970a10ca91007e5ad15bd71
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592653#issuecomment-7142743503
+X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-poetry/tomlkit/blob/0.15.3/CHANGELOG.md
----
- pkgs/development/python-modules/tomlkit/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-index 69833309102f..d02e115ba047 100644
---- a/pkgs/development/python-modules/tomlkit/default.nix
-+++ b/pkgs/development/python-modules/tomlkit/default.nix
-@@ -12,18 +12,17 @@
- 
-   # passthru.tests
-   remarshal,
--  tomlkit,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tomlkit";
--  version = "0.15.2";
-+  version = "0.15.3";
-   pyproject = true;
- 
--  # github fetcher causes infinite recursion via gtk-doc
-+  # github fetcher with `fetchSubmodules = true` causes infinite recursion via gtk-doc
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-g+MnVbodINk0C9Bp7pfp9iMrojRrY//LpCXeAffjJ6Y=";
-+    hash = "sha256-s8MCDsGkvUadEuMftNqTjn9rp1jNvsP9kEfbYxIOr4E=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -39,7 +38,7 @@ buildPythonPackage (finalAttrs: {
- 
-   passthru.tests = {
-     inherit remarshal;
--    pytest = tomlkit.overrideAttrs { doCheck = true; };
-+    pytest = finalAttrs.finalPackage.overrideAttrs { doInstallCheck = true; };
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592653`
+Commit: `012c675ecf52acf762db0984b06a00cb1dc77777`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- t3code
