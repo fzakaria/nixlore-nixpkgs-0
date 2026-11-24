@@ -1,37 +1,42 @@
-From: "areif-dev" <areif-dev@users.noreply.github.com>
+From: "areif-dev" <aj@ajreifsnyder.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river-bsp-layout: 2.1.1 -> 2.2.0
-Date: Tue, 24 Nov 2026 03:08:33 +0000
-Message-ID: <592397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river-bsp-layout: 2.1.1 -> 2.2.0
+Date: Tue, 24 Nov 2026 03:08:34 +0000
+Message-ID: <592397.patch.96c4cebd427b@nixpkgs.nixlore.dev>
+In-Reply-To: <592397@nixpkgs.nixlore.dev>
+References: <592397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592397/commits/96c4cebd427bd9979a6d693b7ff57f16fb4e0a6d
 X-GitHub-Login: areif-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specify reverse option per output. https://github.com/areif-dev/river-bsp-layout/releases/tag/v2.2.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592397
-base-commit: 2b6a7fad4e1ea8197719296d30ed2c9b1b86e7aa
+ pkgs/by-name/ri/river-bsp-layout/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/river-bsp-layout/package.nix b/pkgs/by-name/ri/river-bsp-layout/package.nix
+index 7705ee94a668..075f65ba8715 100644
+--- a/pkgs/by-name/ri/river-bsp-layout/package.nix
++++ b/pkgs/by-name/ri/river-bsp-layout/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "river-bsp-layout";
+-  version = "2.1.1";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "areif-dev";
+     repo = "river-bsp-layout";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-/R9v3NGsSG4JJtdk0sJX7ahRolRmJMwMP48JRmLffXc=";
++    hash = "sha256-GfNCMYm97XMKm4oBkUZp1L28IqUL17kiDOEL4C9ZF78=";
+   };
+ 
+-  cargoHash = "sha256-kfeRGT/qgZRPfXl03JYRF1CVPIIiGPIdxLORiA6QWu4=";
++  cargoHash = "sha256-iooSaG/eWcNnQ5GJrUaSWoulA9zuGZ0CqgWuj/9t44s=";
+ 
+   meta = {
+     homepage = "https://github.com/areif-dev/river-bsp-layout";
