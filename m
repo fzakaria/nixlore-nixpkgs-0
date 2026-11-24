@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vala: enable strictDeps, structuredAttrs, use finalAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Mon, 23 Nov 2026 18:01:08 +0000
-Message-ID: <590952.merged.1795456868@nixpkgs.nixlore.dev>
-In-Reply-To: <590952@nixpkgs.nixlore.dev>
-References: <590952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomi: 1.10.1 -> 1.11.0
+Date: Tue, 24 Nov 2026 04:05:33 +0000
+Message-ID: <590927.merged.1795493133@nixpkgs.nixlore.dev>
+In-Reply-To: <590927@nixpkgs.nixlore.dev>
+References: <590927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590952
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590927
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1358ad39bfee00c2946331c8f47d4393bf563d1e.
+Merged into master as c2f34946bae6841bde44c5bb586ecda870f92b1d.
