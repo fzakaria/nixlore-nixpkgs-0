@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamedig: init at 5.3.3-unstable-2026-11-16
-Date: Sun, 22 Nov 2026 23:23:54 +0000
-Message-ID: <467867.c7087543469@nixpkgs.nixlore.dev>
-In-Reply-To: <467867@nixpkgs.nixlore.dev>
-References: <467867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chromium: implementing chromium browser/prefs via options
+Date: Tue, 24 Nov 2026 10:21:49 +0000
+Message-ID: <467869.c7128673804@nixpkgs.nixlore.dev>
+In-Reply-To: <467869@nixpkgs.nixlore.dev>
+References: <467869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467867#issuecomment-7087543469
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467869#issuecomment-7128673804
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto current master and rebuilt (`--check`, so rebuilt from scratch) on `x86_64-linux` and `aarch64-linux`. Both build without changes, and `gamedig` runs (`{"error":"No game specified"}` without arguments).
+hello @buckley310, could i get some review on this please :)
+
+@eclairevoyant, could you review this as well please, not sure why github isn't letting me add you as a reviewer
