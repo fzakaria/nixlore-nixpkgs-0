@@ -1,17 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.3.0 -> 2.4.1
-Date: Tue, 24 Nov 2026 15:17:26 +0000
-Message-ID: <592133.r6041999935@nixpkgs.nixlore.dev>
-In-Reply-To: <592133@nixpkgs.nixlore.dev>
-References: <592133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-twitter: 0.6.0 -> 0.7.0
+Date: Tue, 24 Nov 2026 15:17:56 +0000
+Message-ID: <592182.r6042008962@nixpkgs.nixlore.dev>
+In-Reply-To: <592182@nixpkgs.nixlore.dev>
+References: <592182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592133#pullrequestreview-6041999935
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592182#pullrequestreview-6042008962
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Could you merge those two commits?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
