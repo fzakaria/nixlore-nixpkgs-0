@@ -1,15 +1,15 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
-Date: Mon, 23 Nov 2026 19:30:32 +0000
-Message-ID: <571580.c7111704980@nixpkgs.nixlore.dev>
-In-Reply-To: <571580@nixpkgs.nixlore.dev>
-References: <571580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yocto-cooker: 1.5.0 -> 1.6.0
+Date: Tue, 24 Nov 2026 04:09:43 +0000
+Message-ID: <572036.merged.1795493383@nixpkgs.nixlore.dev>
+In-Reply-To: <572036@nixpkgs.nixlore.dev>
+References: <572036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#issuecomment-7111704980
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572036
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have rebased and fixed the commit message and applied feedback :)
+Merged into master as 5d7de2b8bf4069f3c89d9dc02d45fe4324103b22.
