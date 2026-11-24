@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.7.4 -> 1.7.5
-Date: Tue, 24 Nov 2026 23:17:15 +0000
-Message-ID: <591879.c7147227821@nixpkgs.nixlore.dev>
-In-Reply-To: <591879@nixpkgs.nixlore.dev>
-References: <591879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi-pagination: 0.16.2 -> 0.16.3
+Date: Tue, 24 Nov 2026 23:21:07 +0000
+Message-ID: <591911.merged.1795562467@nixpkgs.nixlore.dev>
+In-Reply-To: <591911@nixpkgs.nixlore.dev>
+References: <591911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591879#issuecomment-7147227821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591911
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #592734
+Merged into master as 5e6a5104d5f12a3e3721ce3bcf16b55edab2621b.
