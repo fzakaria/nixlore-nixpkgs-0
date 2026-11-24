@@ -1,41 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "AereNaim" <AereNaim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.philips-sonicare-ble: 0.35.0 -> 0.36.0
-Date: Tue, 24 Nov 2026 02:02:25 +0000
-Message-ID: <592380.patch.490cabb8b289@nixpkgs.nixlore.dev>
-In-Reply-To: <592380@nixpkgs.nixlore.dev>
-References: <592380@nixpkgs.nixlore.dev>
+Subject: multiviewer-for-f1: stuck at 2.8.4 in unstable (2 months behind; upstream API change broke the updateScript)
+Date: Tue, 24 Nov 2026 02:06:20 +0000
+Message-ID: <592381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592380/commits/490cabb8b2891d7f70a7406df934c7558e5a5d9b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592381
+X-GitHub-Login: AereNaim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.35.0...v0.36.0
+### Describe the bug
 
-Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.36.0
+`multiviewer-for-f1` in nixos-unstable has been stuck at **2.8.4** since 2026-08-26 (https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/by-name/mu/multiviewer-for-f1/package.nix). Upstream has moved on substantially — current release is **2.17.3** (2026-11-21, via https://api.multiviewer.app/api/v1/releases/latest/), including a full Player V2 migration ahead of Player V1's removal on 2027-02-01.
+
+The package's own `updateScript` appears to be broken by an upstream API change: the releases API no longer returns a numeric `id` for the `linux_deb` download (it now returns `id: null` and direct versioned URLs), but the update script builds the download URL as `https://releases.multiviewer.app/download/${id}/multiviewer_<version>_amd64.deb` and does `sed "s/id = \"[0-9]*\"/id = \"$id\"/"`. With `id = null` this produces a nonsense URL and the automated bump fails.
+
+The legacy `/download/<id>/` URL does still work with the old id (`518116281`) for the current version, so a manual bump should be straightforward:
+```
+version = "2.17.3";
+src = fetchurl {
+  url = "https://releases.multiviewer.app/v/2.17.3/1/warf8H0Z5LEHa5VkzA9c4947wakf8v7i/multiviewer_2.17.3_amd64.deb";
+  hash = "sha256-...";
+};
+```
+(alternatively keep the legacy `download/518116281/multiviewer_2.17.3_amd64.deb` form).
+
+The update script also needs fixing to grab `url` directly from the API response instead of synthesizing it from `id`.
+
+### Notify maintainers
+
+@maintainers cc @babeuh
+
 ---
- .../custom-components/philips-sonicare-ble/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index 974ff426d3f1..9e2fccf0000b 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hzydPQ2qFGWRvCFBTrh+a+mappcxp8+QZHp4xQGkY6o=";
-+    hash = "sha256-l/O0e8EyfCwSwTGzl14v0GlMksDera0uiHTyJcrzMqs=";
-   };
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/592381
