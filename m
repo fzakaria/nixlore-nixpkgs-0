@@ -1,42 +1,50 @@
-From: "XYenon" <i@xyenon.bid>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kitty-bin: 0.49.2 -> 0.51.1
-Date: Tue, 24 Nov 2026 07:43:17 +0000
-Message-ID: <592460.patch.d8ce1ddffa01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: update kitty-bin in updateScript
+Date: Tue, 24 Nov 2026 07:50:27 +0000
+Message-ID: <592460.c7125429861@nixpkgs.nixlore.dev>
 In-Reply-To: <592460@nixpkgs.nixlore.dev>
 References: <592460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592460/commits/d8ce1ddffa016111cb9a9ee37b9f083cd552fd96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592460#issuecomment-7125429861
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kovidgoyal/kitty/compare/v0.49.2...v0.51.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/kovidgoyal/kitty/blob/v0.51.1/docs/changelog.rst
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592460 --tests`
+Commit: [`d8ce1ddffa016111cb9a9ee37b9f083cd552fd96`](https://github.com/NixOS/nixpkgs/commit/d8ce1ddffa016111cb9a9ee37b9f083cd552fd96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8ce1ddffa016111cb9a9ee37b9f083cd552fd96..pull/592460/head))
+Merge: [`55daf7cf728885b90ccb6b82616b4f8344945ddd`](https://github.com/NixOS/nixpkgs/commit/55daf7cf728885b90ccb6b82616b4f8344945ddd)
+
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/45350244260/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/6f6pwgdbn35y0gr30c62jmy91b17fmkm-kitty-bin-0.51.1
+```
 ---
- pkgs/by-name/ki/kitty-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/ki/kitty-bin/package.nix b/pkgs/by-name/ki/kitty-bin/package.nix
-index 8134ef3142d2..da8ebdd60767 100644
---- a/pkgs/by-name/ki/kitty-bin/package.nix
-+++ b/pkgs/by-name/ki/kitty-bin/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kitty-bin";
--  version = "0.49.2";
-+  version = "0.51.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/kovidgoyal/kitty/releases/download/v${finalAttrs.version}/kitty-${finalAttrs.version}.dmg";
--    hash = "sha256-5SS4lBRdict2tYTjqWkRlq5Wv6MdUThKRKp3QlK3zvc=";
-+    hash = "sha256-ehxJIQPX5f+CU1G92hgzvfb5XTPanhriLlL2HMXsAT4=";
-   };
- 
-   nativeBuildInputs = [ _7zz ];
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kitty-bin
