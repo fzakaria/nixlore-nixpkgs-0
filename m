@@ -1,43 +1,99 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] pkgs/python/mk-python-derivation: move pythonAtLeast call upwards
-Date: Tue, 24 Nov 2026 19:50:41 +0000
-Message-ID: <592689.patch.607bb7bcba33@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] pkgs/python/python-packages-base: inherit lib functions
+Date: Tue, 24 Nov 2026 19:50:42 +0000
+Message-ID: <592689.patch.46504a36e0ae@nixpkgs.nixlore.dev>
 In-Reply-To: <592689@nixpkgs.nixlore.dev>
 References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/607bb7bcba3357d583220a8ed28caaa6fe3af2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/46504a36e0ae1bcf24e336945aba855658e39e43
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/mk-python-derivation.nix           | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python/python-packages-base.nix           | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 9b3ade378368..bb70628fa2d3 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -53,6 +53,7 @@ let
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index ad335a1c0ac8..90f28c4b26f0 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -7,9 +7,18 @@
+ 
+ let
+   inherit (lib)
++    addErrorContext
++    catAttrs
++    concatLists
++    filter
++    isAttrs
+     isFunction
++    makeSearchPath
++    mirrorFunctionArgs
+     recursiveUpdate
++    removePrefix
+     toExtension
++    unique
      ;
+ in
  
-   buildIsHost = lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
-+  pythonAtLeast33 = python.pythonAtLeast "3.3";
+@@ -34,7 +43,7 @@ let
+       boilerplateDisabledAttrNames = [ "disabled" ];
+     in
+     f:
+-    lib.mirrorFunctionArgs f (
++    mirrorFunctionArgs f (
+       origArgs':
+       let
+         # Transparently transition `disabled` -> `meta.problems.unsupportedPython`
+@@ -73,7 +82,7 @@ let
+           else
+             origArgs // newArgs;
+       in
+-      if lib.isAttrs result then
++      if isAttrs result then
+         result
+         // {
+           overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
+@@ -86,7 +95,7 @@ let
+     // {
+       # Support overriding `f` itself, e.g. `buildPythonPackage.override { }`.
+       # Ensure `makeOverridablePythonPackage` is applied to the result.
+-      override = lib.mirrorFunctionArgs f.override (
++      override = mirrorFunctionArgs f.override (
+         newArgs: makeOverridablePythonPackage (f.override newArgs)
+       );
+     };
+@@ -148,17 +157,15 @@ let
+   requiredPythonModules =
+     drvs:
+     let
+-      modules = lib.filter hasPythonModule drvs;
++      modules = filter hasPythonModule drvs;
+     in
+-    lib.unique (
+-      [ python ] ++ modules ++ lib.concatLists (lib.catAttrs "requiredPythonModules" modules)
+-    );
++    unique ([ python ] ++ modules ++ concatLists (catAttrs "requiredPythonModules" modules));
  
-   leftPadName =
-     name: against:
-@@ -405,10 +406,8 @@ lib.extendMkDerivation {
-           && pyproject == true
-           && !isBootstrapPackage
-         ) metadataCheckHooks
--        ++ optionals (
--          # Optionally enforce PEP420 for python3
--          python.pythonAtLeast "3.3"
--        ) namespaceHooks
-+        # Optionally enforce PEP420 for python3
-+        ++ optionals pythonAtLeast33 namespaceHooks
-         ++ optionals withDistOutput withDistHooks
-         ++ nativeBuildInputs
-         ++ getFinalPassthru "build-system";
+   # Create a PYTHONPATH from a list of derivations. This function recurses into the items to find derivations
+   # providing Python modules.
+-  makePythonPath = drvs: lib.makeSearchPath python.sitePackages (requiredPythonModules drvs);
++  makePythonPath = drvs: makeSearchPath python.sitePackages (requiredPythonModules drvs);
+ 
+-  removePythonPrefix = lib.removePrefix namePrefix;
++  removePythonPrefix = removePrefix namePrefix;
+ 
+   mkPythonEditablePackage = callPackage ./editable.nix { };
+ 
+@@ -172,7 +179,7 @@ let
+       passthru = (oldAttrs.passthru or { }) // {
+         pythonModule = python;
+         pythonPath = [ ]; # Deprecated, for compatibility.
+-        requiredPythonModules = builtins.addErrorContext "while calculating requiredPythonModules for ${drv.name or drv.pname}:" (
++        requiredPythonModules = addErrorContext "while calculating requiredPythonModules for ${drv.name or drv.pname}:" (
+           requiredPythonModules drv.propagatedBuildInputs
+         );
+       };
