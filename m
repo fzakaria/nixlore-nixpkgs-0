@@ -1,99 +1,52 @@
-From: "Philipp Middendorf" <philipp.middendorf@desy.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nlojet: Fix outdated source and homepage URL
-Date: Tue, 24 Nov 2026 15:26:37 +0000
-Message-ID: <592620.patch.1dc36069287e@nixpkgs.nixlore.dev>
-In-Reply-To: <592620@nixpkgs.nixlore.dev>
-References: <592620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcp-searxng: 2.10.1 -> 2.12.0
+Date: Tue, 24 Nov 2026 15:26:59 +0000
+Message-ID: <592621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592620/commits/1dc36069287e901083672698769998eddcf28fc2
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592621
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nl/nlojet/nlojet_clang_fix.patch | 30 -------------------
- pkgs/by-name/nl/nlojet/package.nix            | 22 ++++++--------
- 2 files changed, 9 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/by-name/nl/nlojet/nlojet_clang_fix.patch
+Diff: https://github.com/ihor-sokoliuk/mcp-searxng/compare/v2.10.1...v2.12.0
+Changelog: https://github.com/ihor-sokoliuk/mcp-searxng/releases/tag/v2.12.0
 
-diff --git a/pkgs/by-name/nl/nlojet/nlojet_clang_fix.patch b/pkgs/by-name/nl/nlojet/nlojet_clang_fix.patch
-deleted file mode 100644
-index 917c57e8cb47..000000000000
---- a/pkgs/by-name/nl/nlojet/nlojet_clang_fix.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
--diff -rupN nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h
----- nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h	2010-05-11 11:06:00.000000000 -0400
--+++ nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-lorentzvector_complex.h	2014-08-23 03:22:51.000000000 -0400
--@@ -26,8 +26,11 @@
-- namespace nlo {
-- 
--   //   Spacializations
--+  template<>
--   class lorentzvector<std::complex<float> >;
--+  template<>
--   class lorentzvector<std::complex<double> >;
--+  template<>
--   class lorentzvector<std::complex<long double> >;
--   
--   template<>
--diff -rupN nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h
----- nlojet++-4.1.3-orig/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h	2010-05-11 11:06:00.000000000 -0400
--+++ nlojet++-4.1.3/nlo-hep/hep-lorentz/bits/hep-threevector_complex.h	2014-08-23 03:23:09.000000000 -0400
--@@ -26,8 +26,11 @@
-- namespace nlo {
--   
--   //    Specializations
--+  template<>
--   class threevector<std::complex<float> >;
--+  template<>
--   class threevector<std::complex<double> >;
--+  template<>
--   class threevector<std::complex<long double> >;
--   
--   template<>
-diff --git a/pkgs/by-name/nl/nlojet/package.nix b/pkgs/by-name/nl/nlojet/package.nix
-index cece7a15604e..6b4dd3e43a41 100644
---- a/pkgs/by-name/nl/nlojet/package.nix
-+++ b/pkgs/by-name/nl/nlojet/package.nix
-@@ -1,29 +1,25 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitLab,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: rec {
-   pname = "nlojet++";
-   version = "4.1.3";
- 
--  src = fetchurl {
--    url = "https://desy.de/~znagy/hep-programs/nlojet++/nlojet++-${finalAttrs.version}.tar.gz";
--    sha256 = "18qfn5kjzvnyh29x40zm2maqzfmrnay9r58n8pfpq5lcphdhhv8p";
-+  src = fetchFromGitLab {
-+    owner = "NLO";
-+    repo = "nlojetxx";
-+    rev = version;
-+    domain = "gitlab.desy.de";
-+    hash = "sha256-tVWjCX+O1ZtefxtyzKU7hfBodIeFDBRyqAcwLama9YE=";
-   };
- 
--  patches = [
--    ./nlojet_clang_fix.patch
--  ];
--
-   env.CXXFLAGS = "-std=c++11";
- 
--  # error: no member named 'finite' in the global namespace; did you mean simply 'finite'?
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Dfinite=isfinite";
--
-   meta = {
--    homepage = "http://www.desy.de/~znagy/Site/NLOJet++.html";
-+    homepage = "https://gitlab.desy.de/nlo/nlojetxx";
-     license = lib.licenses.gpl2;
-     description = "Implementation of calculation of the hadron jet cross sections";
-     platforms = lib.platforms.unix;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592621
+base-commit: c8cc39b15d3ce26a87f3a5b7e547818f0cbaf074
