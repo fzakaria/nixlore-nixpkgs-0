@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Cinnamon updates 2026-11-22
-Date: Tue, 24 Nov 2026 16:00:14 +0000
-Message-ID: <591760.merged.1795536014@nixpkgs.nixlore.dev>
-In-Reply-To: <591760@nixpkgs.nixlore.dev>
-References: <591760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] letos: 4.0.3 -> 4.0.4
+Date: Tue, 24 Nov 2026 16:55:47 +0000
+Message-ID: <591789.merged.1795539347@nixpkgs.nixlore.dev>
+In-Reply-To: <591789@nixpkgs.nixlore.dev>
+References: <591789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591760
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591789
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ce48f147a3a7c55909b6a00e761f905c35c4ef3.
+Merged into master as e69665b9800c8d4e3e3e01704e3c4dbadc81b1a6.
