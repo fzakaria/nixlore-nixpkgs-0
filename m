@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-desktop: mark as broken due to downloads being unavailable
-Date: Tue, 24 Nov 2026 18:53:58 +0000
-Message-ID: <592672.c7141307453@nixpkgs.nixlore.dev>
-In-Reply-To: <592672@nixpkgs.nixlore.dev>
-References: <592672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update for 27.05
+Date: Tue, 24 Nov 2026 18:54:40 +0000
+Message-ID: <592671.r6045407604@nixpkgs.nixlore.dev>
+In-Reply-To: <592671@nixpkgs.nixlore.dev>
+References: <592671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592672#issuecomment-7141307453
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592671#pullrequestreview-6045407604
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> empty diff
+Approved.
 
-$BADWORD. Sorry. Saved and pushed. (I need to restore "save on focus change", clearly.)
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
