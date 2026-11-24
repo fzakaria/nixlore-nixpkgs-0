@@ -1,26 +1,21 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devin-desktop: 3.14.30819 -> 3.14.30833
-Date: Tue, 24 Nov 2026 22:27:52 +0000
-Message-ID: <592717.rc4687398150@nixpkgs.nixlore.dev>
-In-Reply-To: <592717.rc4687271070@nixpkgs.nixlore.dev>
-References: <592717@nixpkgs.nixlore.dev> <592717.rc4687271070@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 22:29:04 +0000
+Message-ID: <592717.c7146284629@nixpkgs.nixlore.dev>
+In-Reply-To: <592717@nixpkgs.nixlore.dev>
+References: <592717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592717#discussion_r4687398150
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592717#issuecomment-7146284629
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devin-desktop/info.json b/pkgs/by-name/de/devin-desktop/info.json
-> @@ -1,14 +1,14 @@
->  {
->    "aarch64-darwin": {
-> -    "version": "3.14.30819",
-> +    "version": "3.14.30833",
->      "vscodeVersion": "1.141.2",
-> -    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/c3f852dad740063cc1773032aefce24eb5acf833/Devin-darwin-arm64-3.14.30819.zip",
-> -    "sha256": "1742560e7e958e2efe2b150ae423a66be5a588d08618f32850d06ca28dbe38bc"
-> +    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/a165b2eb0a68542b92a3c89cc68b4700e819a409/Devin-darwin-arm64-3.14.30833.zip",
+> I mentioned this in the other PR but we did a one-time yank of a bunch of old versions. in normal circumstances we retain versions indefinitely so download links should always work (besides this incident)
+> 
+> i'm not familiar with when nixpkgs uses archive.org snapshots but lmk if it's still necessary
 
-The spotify update script saves a new snapshot during runtime, but I agree it is far from an ideal option.
+It's not needed. We query your update API endpoint to get the URLs and then download from you.
+
+We use archive.org when we need a really old release or something like a printer driver that we can't download directly from the manufacturer.
