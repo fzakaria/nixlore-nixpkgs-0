@@ -1,42 +1,71 @@
 From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add colinxu2020
-Date: Tue, 24 Nov 2026 18:05:09 +0000
-Message-ID: <592661.patch.78fe793dde4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0 Upstream Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.2.0/CHANGELOG.md
+Date: Tue, 24 Nov 2026 18:05:10 +0000
+Message-ID: <592661.patch.2fd8ccbb9ef1@nixpkgs.nixlore.dev>
 In-Reply-To: <592661@nixpkgs.nixlore.dev>
 References: <592661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592661/commits/78fe793dde4bce6b3fc518a160e2750d46bf77d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592661/commits/2fd8ccbb9ef14d848d41e000ed30dea7df3b724b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Xu Colin <colinxu2020@gmail.com>
-(cherry picked from commit 837238b0e5c8699fc0a4119b5dbe13bcf8fcef33)
+(cherry picked from commit e1cac0a2c667210130539d5803a37821713af7f2)
 ---
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/linkify-it-py/default.nix  | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d73505b97276..cd162be361ac 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5471,6 +5471,17 @@
-     github = "uninsane";
-     githubId = 106709944;
+diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
+index 64a371b36281..5ea6a6faa2c9 100644
+--- a/pkgs/development/python-modules/linkify-it-py/default.nix
++++ b/pkgs/development/python-modules/linkify-it-py/default.nix
+@@ -3,34 +3,36 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  uc-micro-py,
++  pytest-timeout,
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "linkify-it-py";
+-  version = "2.0.3";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tsutsu3";
+     repo = "linkify-it-py";
+-    tag = "v${version}";
+-    hash = "sha256-BLwIityUZDVdSbvTpLf6QUlZUavWzG/45Nfffn18/vU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uFZBEBlM5IDN64ZydeNsUAZ2ssO4XRFPqPv5RoKEWwY=";
    };
-+  colinxu2020 = {
-+    email = "colinxu2020@gmail.com";
-+    github = "colinxu2020";
-+    githubId = 63941938;
-+    name = "Xu Colin";
-+    keys = [
-+      {
-+        fingerprint = "8135 7B65 4FBE F2AD 009C EB3A 30CA D8CC 8FD6 EE77";
-+      }
-+    ];
-+  };
-   collares = {
-     email = "mauricio@collares.org";
-     github = "collares";
+ 
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [ uc-micro-py ];
++  build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "linkify_it" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-timeout
++  ];
+ 
+   meta = {
++    changelog = "https://github.com/tsutsu3/linkify-it-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Links recognition library with full unicode support";
+     homepage = "https://github.com/tsutsu3/linkify-it-py";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
