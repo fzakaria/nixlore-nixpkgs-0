@@ -1,54 +1,49 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] pkgs/python/mk-python-derivation: avoid pos variable until necessary
-Date: Tue, 24 Nov 2026 19:50:37 +0000
-Message-ID: <592689.patch.0062ceb43cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] pkgs/python/mk-python-derivation: put python in constant list
+Date: Tue, 24 Nov 2026 19:50:38 +0000
+Message-ID: <592689.patch.db50ac8874b4@nixpkgs.nixlore.dev>
 In-Reply-To: <592689@nixpkgs.nixlore.dev>
 References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/0062ceb43cfbc3000cb79a59f86788e3613fa6d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/db50ac8874b41c149593e68a268ed370fcfb42a5
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/mk-python-derivation.nix           | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ .../interpreters/python/mk-python-derivation.nix    | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 57357911a5df..3f6f7a158897 100644
+index 3f6f7a158897..d2b5f3cdfbde 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -272,18 +272,20 @@ lib.extendMkDerivation {
+@@ -112,6 +112,9 @@ let
+     ensureNewerSourcesForZipFilesHook # move to wheel installer (pip) or builder (setuptools, flit, ...)?
+     pythonRemoveTestsDirHook
+   ];
++  repropagatedPython = [
++    python
++  ];
+   catchConflictHooks = [
+     pythonCatchConflictsHook
+   ];
+@@ -414,12 +417,10 @@ lib.extendMkDerivation {
+         validatePythonMatches "propagatedBuildInputs" (
+           propagatedBuildInputs ++ getFinalPassthru "dependencies"
+         )
+-        ++ [
+-          # we propagate python even for packages transformed with 'toPythonApplication'
+-          # this pollutes the PATH but avoids rebuilds
+-          # see https://github.com/NixOS/nixpkgs/issues/170887 for more context
+-          python
+-        ];
++        # we propagate python even for packages transformed with 'toPythonApplication'
++        # this pollutes the PATH but avoids rebuilds
++        # see https://github.com/NixOS/nixpkgs/issues/170887 for more context
++        ++ repropagatedPython;
  
-     let
-       getFinalPassthru =
--        let
--          pos = unsafeGetAttrPos "passthru" finalAttrs;
--        in
-         attrName:
--        finalAttrs.passthru.${attrName} or (throw (
--          ''
--            ${finalAttrs.name}: passthru.${attrName} missing after overrideAttrs overriding.
--          ''
--          + optionalString (pos != null) ''
--            Last overridden at ${pos.file}:${toString pos.line}
--          ''
--        ));
-+        finalAttrs.passthru.${attrName} or (
-+          let
-+            pos = unsafeGetAttrPos "passthru" finalAttrs;
-+          in
-+          throw (
-+            ''
-+              ${finalAttrs.name}: passthru.${attrName} missing after overrideAttrs overriding.
-+            ''
-+            + optionalString (pos != null) ''
-+              Last overridden at ${pos.file}:${toString pos.line}
-+            ''
-+          )
-+        );
+       inherit __structuredAttrs strictDeps;
  
-       format' =
-         assert (getFinalPassthru "pyproject" != null) -> (format == null);
