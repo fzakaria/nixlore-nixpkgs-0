@@ -1,35 +1,51 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "pedropinho60" <pedropinho60@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stuntrally: fix mygui build with gcc 16
-Date: Tue, 24 Nov 2026 02:43:04 +0000
-Message-ID: <592358.r6032891251@nixpkgs.nixlore.dev>
-In-Reply-To: <592358@nixpkgs.nixlore.dev>
-References: <592358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cemu: fix desktop entry installation
+Date: Tue, 24 Nov 2026 02:45:22 +0000
+Message-ID: <592389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592358#pullrequestreview-6032891251
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592389
+X-GitHub-Login: pedropinho60
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The pull request #518882 intended to remove the absolute path from many `.desktop` files. However, it accidentally removed the entire `.desktop` entry for Cemu. This PR readds it using `install` so it doesn't use the absolute path.
 
-Segfault on launch, but it's probably preexisting. It at least builds now.
+## Things done
 
-```
-C::# Init MyGui
-* Initialise: RenderManager
-RenderManager successfully initialized
-* Initialise: DataManager
-DataManager successfully initialized
-* Initialise: Gui
-* MyGUI version 3.2.3
-* Initialise: ResourceManager
-ResourceManager successfully initialized
-* Initialise: LayerManager
-LayerManager successfully initialized
-* Initialise: WidgetManager
-[1]    3498315 segmentation fault  stuntrally3
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592389
+base-commit: 520bf08a9d4ef9684ceb978b3ac351d9ed8cc63e
