@@ -1,15 +1,34 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fceumm: 0-unstable-2026-11-02 -> 0-unstable-2026-11-22
-Date: Tue, 24 Nov 2026 06:06:21 +0000
-Message-ID: <592255.merged.1795500381@nixpkgs.nixlore.dev>
-In-Reply-To: <592255@nixpkgs.nixlore.dev>
-References: <592255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.77.2 -> 0.78.0
+Date: Tue, 24 Nov 2026 06:41:28 +0000
+Message-ID: <592253.c7124192227@nixpkgs.nixlore.dev>
+In-Reply-To: <592253@nixpkgs.nixlore.dev>
+References: <592253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592253#issuecomment-7124192227
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aabfd0e7fca6be9ba49293f09b934f273300438b.
+@Kumm-Kai wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: Kumm-Kai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: Kumm-Kai is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - DerRockWolf
+
+:x: Pull Request could not be merged (#305350)
