@@ -1,55 +1,56 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plantuml: fix build on darwin
-Date: Tue, 24 Nov 2026 18:46:39 +0000
-Message-ID: <592677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plantuml: fix build on darwin
+Date: Tue, 24 Nov 2026 18:46:40 +0000
+Message-ID: <592677.patch.21c7ec798522@nixpkgs.nixlore.dev>
+In-Reply-To: <592677@nixpkgs.nixlore.dev>
+References: <592677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592677/commits/21c7ec798522c51a251ffcfcc3270833b2ef200b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #592209
-
-Fixes build by skipping 6 VegaTest cases that fail on darwin, confirmed to be a macOS-specific issue by running the upstream tests, which failed exactly like the nixpkgs package.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592677
-base-commit: 2d72d504a356f5888d95ca2776a91385ad09e3dd
+ pkgs/by-name/pl/plantuml/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/pl/plantuml/package.nix b/pkgs/by-name/pl/plantuml/package.nix
+index 3d75feeacad3..6958f5f89ec6 100644
+--- a/pkgs/by-name/pl/plantuml/package.nix
++++ b/pkgs/by-name/pl/plantuml/package.nix
+@@ -54,10 +54,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         }
+     }
+     EOF
++  ''
++  + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
++    # Some pixels of the scaled stdlib sprites are off by one on darwin, failing the
++    # byte-exact SVG comparison. The test runs every .puml file in src/test/resources/vega
++    # https://github.com/plantuml/plantuml/issues/3045
++    rm src/test/resources/vega/{stdlib,stdlib2}/azure/{azure_iot,azure_simple}.puml \
++      src/test/resources/vega/{stdlib,stdlib2}/osa2/example.puml
+   '';
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  # Java's dual-stack sockets prevent Gradle from connecting to its daemon
++  # inside the Darwin sandbox.
++  env = lib.optionalAttrs stdenvNoCC.hostPlatform.isDarwin {
++    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
++  };
++
+   mitmCache = gradle.fetchDeps {
+     inherit (finalAttrs) pname;
+     data = ./deps.json;
+@@ -97,6 +110,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
++  # Java segfaults inside the build without HOME on darwin
++  versionCheckKeepEnvironment = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ "HOME" ];
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
