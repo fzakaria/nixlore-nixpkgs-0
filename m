@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.vl-convert-python: fix system libs
-Date: Tue, 24 Nov 2026 12:05:00 +0000
-Message-ID: <578848.reopened.1795521900@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 12:05:16 +0000
+Message-ID: <578848.closed.1795521916@nixpkgs.nixlore.dev>
 In-Reply-To: <578848@nixpkgs.nixlore.dev>
 References: <578848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578848
-X-GitHub-Login: siraben
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
