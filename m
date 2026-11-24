@@ -1,48 +1,44 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stalwart_1: 1.1.1 -> 1.2.0
-Date: Tue, 24 Nov 2026 01:43:10 +0000
-Message-ID: <592374.patch.9d66def4376d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stalwart_1.webui: 2.0.5 -> 2.1.1
+Date: Tue, 24 Nov 2026 01:43:11 +0000
+Message-ID: <592374.patch.8378c7f64a22@nixpkgs.nixlore.dev>
 In-Reply-To: <592374@nixpkgs.nixlore.dev>
 References: <592374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592374/commits/9d66def4376de836d9fcfac0cabc4288f1db72f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592374/commits/8378c7f64a22dd930feb7bfaec05894adcd215b6
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* changelog: https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.0
-* diff: https://github.com/stalwartlabs/stalwart/compare/v1.1.1...v1.2.0
-
-Resolves: #592190
+* diff: https://github.com/stalwartlabs/webui/compare/v2.0.5...v2.1.1
+* changelog: https://github.com/stalwartlabs/webui/releases/tag/v2.1.1
 ---
- pkgs/by-name/st/stalwart_1/package.nix | 6 +++---
+ pkgs/by-name/st/stalwart_1/webui.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart_1/package.nix b/pkgs/by-name/st/stalwart_1/package.nix
-index aa89ad040796..f3199caa9181 100644
---- a/pkgs/by-name/st/stalwart_1/package.nix
-+++ b/pkgs/by-name/st/stalwart_1/package.nix
-@@ -24,7 +24,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
--  version = "1.1.1";
-+  version = "1.2.0";
+diff --git a/pkgs/by-name/st/stalwart_1/webui.nix b/pkgs/by-name/st/stalwart_1/webui.nix
+index 12e16629a5b6..e2bc0ddf062c 100644
+--- a/pkgs/by-name/st/stalwart_1/webui.nix
++++ b/pkgs/by-name/st/stalwart_1/webui.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "webui";
+-  version = "2.0.5";
++  version = "2.1.1";
  
-   __structuredAttrs = true;
- 
-@@ -32,10 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "stalwartlabs";
-     repo = "stalwart";
+     repo = "webui";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-qspkVWx2myrPzctMRrPse3m1tniRe5L7+cAOr8avML8=";
-+    hash = "sha256-YZbnObGT94N31yQwEwERDeC0QoOOBs6oSxfbptRw1Zc=";
+-    hash = "sha256-3kOGg3RGSJeGK4/hX/yxSPcpOs7VhyYCtC7HwuKlk/U=";
++    hash = "sha256-lNyU74O807vdQ0oNYU1PdqdxzNZAl/dU9j6buFCo7C4=";
    };
  
--  cargoHash = "sha256-Wdqv6GAsQZNlt6xdiM/iEyP8WBYK26z0d3fA7iedVoU=";
-+  cargoHash = "sha256-2pMTJYkvmc3hryTv0N5aMD2VHiE52ZcCctJqZOC8uU8=";
+-  npmDepsHash = "sha256-AOgnRg8lcNvQUm7kAgdPKgttBj78pUz0oFU26C/7Z6A=";
++  npmDepsHash = "sha256-j9HR3oeJUJBlnAOS4e1pCN6ADmmJHonstrO2y09RyEc=";
+   __structuredAttrs = true;
  
    env = {
-     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
