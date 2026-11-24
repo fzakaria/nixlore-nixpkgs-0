@@ -1,29 +1,30 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.paste: 3.10.1 -> 3.11.0
-Date: Tue, 24 Nov 2026 14:40:46 +0000
-Message-ID: <592453.rc4681649019@nixpkgs.nixlore.dev>
-In-Reply-To: <592453.rc4679956067@nixpkgs.nixlore.dev>
-References: <592453@nixpkgs.nixlore.dev> <592453.rc4679956067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkd3d: 2.1 -> 2.2
+Date: Tue, 24 Nov 2026 14:51:23 +0000
+Message-ID: <592362.c7135060467@nixpkgs.nixlore.dev>
+In-Reply-To: <592362@nixpkgs.nixlore.dev>
+References: <592362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592453#discussion_r4681649019
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592362#issuecomment-7135060467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mediagoblin/package.nix b/pkgs/by-name/me/mediagoblin/package.nix
-> @@ -5,18 +5,12 @@
-> [...]
-> -  pythonPackages = python3Packages.overrideScope (
-> -    final: prev: {
-> -      paste = prev.paste.override { setuptools = prev.setuptools_80; };
-> -    }
-> -  );
-> -
-> -  inherit (pythonPackages.python) sitePackages;
-> +  python = python3;
+@liberodark wants to merge this PR.
 
-Done, switched to `python3` everywhere and dropped the alias.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
 
-Thanks for the review!
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
