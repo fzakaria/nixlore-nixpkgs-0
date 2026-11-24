@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sdkmanager: migrate toPythonApplication call to by-name
-Date: Tue, 24 Nov 2026 16:00:14 +0000
-Message-ID: <592356.merged.1795536014@nixpkgs.nixlore.dev>
-In-Reply-To: <592356@nixpkgs.nixlore.dev>
-References: <592356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.9.0 -> 0.9.1
+Date: Tue, 24 Nov 2026 16:00:54 +0000
+Message-ID: <592422.merged.1795536054@nixpkgs.nixlore.dev>
+In-Reply-To: <592422@nixpkgs.nixlore.dev>
+References: <592422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592356
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592422
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e23a65d923209b25564603d77c98efbaaa0cd10.
+Merged into master as b4a36768227b4185c5152d91a594806642bd8265.
