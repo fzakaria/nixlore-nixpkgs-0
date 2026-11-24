@@ -1,15 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocsigen=5Fserver:_7.0.0_=E2=86=92?= =?utf-8?q?_8.0.0?=
-Date: Tue, 24 Nov 2026 07:56:53 +0000
-Message-ID: <589357.merged.1795507013@nixpkgs.nixlore.dev>
-In-Reply-To: <589357@nixpkgs.nixlore.dev>
-References: <589357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgbackrest: 2.58.0 -> 2.60.1
+Date: Tue, 24 Nov 2026 09:17:34 +0000
+Message-ID: <589381.rc4677821281@nixpkgs.nixlore.dev>
+In-Reply-To: <589381.patch.eb133ba50260@nixpkgs.nixlore.dev>
+References: <589381@nixpkgs.nixlore.dev> <589381.patch.eb133ba50260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589357
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#discussion_r4677821281
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3af60ad59cf89954cc99f7d61826b2a0350997c.
+> diff --git a/pkgs/by-name/pg/pgbackrest/package.nix b/pkgs/by-name/pg/pgbackrest/package.nix
+> @@ -13,29 +13,43 @@
+> [...]
+> +  # The source tree ships a top-level build/ directory; with meson's default
+> +  # build directory (source/build) meson 1.12 mis-resolves ../../.. paths in
+> +  # depend_files, so keep the build directory outside the source tree.
+> +  mesonBuildDir = "../build";
+> +
+> +  # build/build.py is executed directly by meson custom commands and starts
+> +  # with #!/usr/bin/env python3; the Linux sandbox has no /usr/bin/env, so
+> +  # rewrite the shebang to the build-time python3.
+
+This comment is redundant. It explains exactly what `patchShebangs` does.
+
+
+```suggestion
+```
