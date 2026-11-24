@@ -1,39 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] .github/labeler-no-sync: add release-26.11 for CI stuff
-Date: Tue, 24 Nov 2026 18:45:44 +0000
-Message-ID: <592676.patch.51c7f209de06@nixpkgs.nixlore.dev>
-In-Reply-To: <592676@nixpkgs.nixlore.dev>
-References: <592676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] sqlite: add patches for CVE-2026-119586
+Date: Tue, 24 Nov 2026 18:45:59 +0000
+Message-ID: <592670.merged.1795545959@nixpkgs.nixlore.dev>
+In-Reply-To: <592670@nixpkgs.nixlore.dev>
+References: <592670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592676/commits/51c7f209de067b0edb67a6c1a7d18a74dc7f9cf7
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592670
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- .github/labeler-no-sync.yml | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-index 88a2b267484a..90441bc8e594 100644
---- a/.github/labeler-no-sync.yml
-+++ b/.github/labeler-no-sync.yml
-@@ -33,4 +33,15 @@
-               - maintainers/github-teams.json
-       - base-branch: ['master']
- 
-+"backport release-26.11":
-+  - all:
-+      - changed-files:
-+          - any-glob-to-any-file:
-+              - .github/actions/**/*
-+              - .github/workflows/*
-+              - .github/labeler*.yml
-+              - ci/**/*.*
-+              - maintainers/github-teams.json
-+      - base-branch: ['master']
-+
- # keep-sorted end
+Merged into staging-26.11 as f0e810d396e257430f8f6eec93bf2c7d8fb9dad8.
