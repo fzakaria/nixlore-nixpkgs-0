@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rsl-rl-lib: 5.5.2 -> 6.0.0
-Date: Tue, 24 Nov 2026 04:25:08 +0000
-Message-ID: <592421.patch.1af5e65d3da9@nixpkgs.nixlore.dev>
-In-Reply-To: <592421@nixpkgs.nixlore.dev>
-References: <592421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azdo: init at 0.8.5
+Date: Tue, 24 Nov 2026 04:25:10 +0000
+Message-ID: <592419.c7122001132@nixpkgs.nixlore.dev>
+In-Reply-To: <592419@nixpkgs.nixlore.dev>
+References: <592419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592421/commits/1af5e65d3da90bba4b0f1ea60a199f43cd0c4c8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592419#issuecomment-7122001132
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rsl-rl-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rsl-rl-lib/default.nix b/pkgs/development/python-modules/rsl-rl-lib/default.nix
-index 5e88f4dd2891..d48deeaa3331 100644
---- a/pkgs/development/python-modules/rsl-rl-lib/default.nix
-+++ b/pkgs/development/python-modules/rsl-rl-lib/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rsl-rl-lib";
--  version = "5.5.2";
-+  version = "6.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "leggedrobotics";
-     repo = "rsl_rl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vSKy5Yg4Wk3kildaBoNnin9aVAZnp72U/jWoWd5QIYU=";
-+    hash = "sha256-XTrRus4D6BxQU1KriKQscvRu//JepBH0Q8WqslGYzT8=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592419`
+Commit: [`9e0979095181156e9729b92f87b1fd97699560b0`](https://github.com/NixOS/nixpkgs/commit/9e0979095181156e9729b92f87b1fd97699560b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e0979095181156e9729b92f87b1fd97699560b0..pull/592419/head))
+Merge: [`3ae92a0b1fac360c1a92fb519ca213b5e6fcab6d`](https://github.com/NixOS/nixpkgs/commit/3ae92a0b1fac360c1a92fb519ca213b5e6fcab6d)
+
+Triggered by @KangaZero (107836643)
+Logs: https://github.com/KangaZero/nixpkgs-review-gha/actions/runs/45325455641/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- azdo
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- azdo
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- azdo
