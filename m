@@ -1,118 +1,70 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <mbaerenz@heilmannsoftware.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] haskellPackages: refactor optionalString for flags with optionals
-Date: Tue, 24 Nov 2026 13:25:00 +0000
-Message-ID: <592570.patch.87dd57161dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] haskellPackages: pass default configure flags as separate attribute
+Date: Tue, 24 Nov 2026 13:25:01 +0000
+Message-ID: <592570.patch.f79c9aef159a@nixpkgs.nixlore.dev>
 In-Reply-To: <592570@nixpkgs.nixlore.dev>
 References: <592570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592570/commits/87dd57161dc9bbadff74ebf5ee8ce4ed79054b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592570/commits/f79c9aef159a587dd9d6d500e394784ec20bac11
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preparation for structured attrs
 ---
- .../haskell-modules/generic-builder.nix       | 68 +++++++++++--------
- 1 file changed, 39 insertions(+), 29 deletions(-)
+ .../haskell-modules/generic-builder.nix       | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index dce47013baee..f0bed687bfe5 100644
+index f0bed687bfe5..e5c70a53e2f1 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -353,10 +353,14 @@ let
-     "--with-strip=${stdenv.cc.bintools.targetPrefix}strip"
-   ]
-   ++ optional doHaddock "--with-haddock=${ghc.targetPrefix}haddock"
--  ++ optionals (!isHaLVM) [
--    "--hsc2hs-option=--cross-compile"
--    (optionalString enableHsc2hsViaAsm "--hsc2hs-option=--via-asm")
--  ]
-+  ++ optionals (!isHaLVM) (
-+    [
-+      "--hsc2hs-option=--cross-compile"
-+    ]
-+    ++ optionals enableHsc2hsViaAsm [
-+      "--hsc2hs-option=--via-asm"
-+    ]
-+  )
-   ++ optional (allPkgconfigDepends != [ ]) "--with-pkg-config=${pkg-config.targetPrefix}pkg-config"
- 
-   ++ optionals enableExternalInterpreter (
-@@ -373,7 +377,7 @@ let
-     )
-   );
- 
--  makeGhcOptions = opts: lib.concatStringsSep " " (map (opt: "--ghc-option=${opt}") opts);
-+  makeGhcOptions = map (opt: "--ghc-option=${opt}");
- 
-   defaultConfigureFlags = [
+@@ -383,8 +383,8 @@ let
      "--verbose"
-@@ -381,36 +385,42 @@ let
+     "--prefix=${placeholder "out"}"
      # Note: This must be kept in sync manually with mkGhcLibdir
-     ("--libdir=\\$prefix/lib/\\$compiler" + lib.optionalString (ghc ? hadrian) "/lib")
-     "--libsubdir=\\$abi/\\$libname"
--    (optionalString enableSeparateDataOutput "--datadir=${placeholder "data"}/share/${ghcNameWithPrefix}")
--    (optionalString enableSeparateDocOutput "--docdir=${docdir (placeholder "doc")}")
-+  ]
-+  ++ optionals enableSeparateDataOutput [
-+    "--datadir=${placeholder "data"}/share/${ghcNameWithPrefix}"
-+  ]
-+  ++ optionals enableSeparateDocOutput [
-+    "--docdir=${docdir (placeholder "doc")}"
+-    ("--libdir=\\$prefix/lib/\\$compiler" + lib.optionalString (ghc ? hadrian) "/lib")
+-    "--libsubdir=\\$abi/\\$libname"
++    ("--libdir=$prefix/lib/$compiler" + lib.optionalString (ghc ? hadrian) "/lib")
++    "--libsubdir=$abi/$libname"
    ]
-   ++ optionals stdenv.hasCC [
-     "--with-gcc=${lib.getExe stdenv.cc}" # Clang won't work without that extra information.
-   ]
-+  ++ optionals (enableSharedExecutables && stdenv.hostPlatform.isLinux) [
-+    "--ghc-option=-optl=-Wl,-rpath=${placeholder "out"}/${ghcLibdir}/${pname}-${version}"
-+  ]
-+  ++ optionals (enableSharedExecutables && stdenv.hostPlatform.isDarwin) [
-+    "--ghc-option=-optl=-Wl,-headerpad_max_install_names"
-+  ]
-+  ++ optionals enableParallelBuilding (makeGhcOptions [
-+    "+RTS"
-+    "-A64M"
-+    "-RTS"
-+  ])
-+  ++ optionals useCpphs (
-+    [ "--with-cpphs=${cpphs}/bin/cpphs" ]
-+    ++ (makeGhcOptions [
-+      "-cpp"
-+      "-pgmP${cpphs}/bin/cpphs"
-+      "-optP--cpp"
-+    ])
-+  )
-   ++ [
--    (optionalString (
--      enableSharedExecutables && stdenv.hostPlatform.isLinux
--    ) "--ghc-option=-optl=-Wl,-rpath=${placeholder "out"}/${ghcLibdir}/${pname}-${version}")
--    (optionalString (
--      enableSharedExecutables && stdenv.hostPlatform.isDarwin
--    ) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
--    (optionalString enableParallelBuilding (makeGhcOptions [
--      "+RTS"
--      "-A64M"
--      "-RTS"
--    ]))
--    (optionalString useCpphs (
--      "--with-cpphs=${cpphs}/bin/cpphs "
--      + (makeGhcOptions [
--        "-cpp"
--        "-pgmP${cpphs}/bin/cpphs"
--        "-optP--cpp"
--      ])
--    ))
-     (enableFeature enableLibraryProfiling "library-profiling")
--    (optionalString (
--      enableExecutableProfiling || enableLibraryProfiling
--    ) "--profiling-detail=${profilingDetail}")
-+  ]
-+  ++ optionals (enableExecutableProfiling || enableLibraryProfiling) [
-+    "--profiling-detail=${profilingDetail}"
-+  ]
-+  ++ [
-     (enableFeature enableExecutableProfiling "profiling")
-     (enableFeature enableSharedLibraries "shared")
-     (enableFeature doCoverage "coverage")
+   ++ optionals enableSeparateDataOutput [
+     "--datadir=${placeholder "data"}/share/${ghcNameWithPrefix}"
+@@ -726,7 +726,6 @@ lib.fix (
+ 
+         setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
+ 
+-        configureFlags="${concatStringsSep " " defaultConfigureFlags} $configureFlags"
+         # Pass in configure flags that are only known at this phase
+         prependToVar configureFlags "--package-db=$packageConfDir"
+         ${optionalString enableParallelBuilding ''
+@@ -829,7 +828,13 @@ lib.fix (
+ 
+       # Cabal takes flags like `--configure-option=--host=...` instead
+       configurePlatforms = [ ];
+-      inherit configureFlags buildFlags;
++      inherit
++        # Standard flags the builder sets which are kept when the user overrides configureFlags.
++        # These are used only in the configurePhase, so no hooks can see them in configureFlags.
++        defaultConfigureFlags
++        configureFlags
++        buildFlags
++        ;
+ 
+       # Note: the options here must be always added, regardless of whether the
+       # package specifies `hardeningDisable`.
+@@ -840,8 +845,11 @@ lib.fix (
+       configurePhase = ''
+         runHook preConfigure
+ 
+-        echo configureFlags: $configureFlags
+-        ${setupCommand} configure $configureFlags 2>&1 | ${coreutils}/bin/tee "$NIX_BUILD_TOP/cabal-configure.log"
++        local -a haskellConfigureFlagsArray
++        concatTo haskellConfigureFlagsArray defaultConfigureFlags configureFlags
++
++        echo configureFlags: "''${haskellConfigureFlagsArray[@]}"
++        ${setupCommand} configure "''${haskellConfigureFlagsArray[@]}" 2>&1 | ${coreutils}/bin/tee "$NIX_BUILD_TOP/cabal-configure.log"
+         ${lib.optionalString (!allowInconsistentDependencies) ''
+           if grep -E -q -z 'Warning:.*depends on multiple versions' "$NIX_BUILD_TOP/cabal-configure.log"; then
+             echo >&2 "*** abort because of serious configure-time warning from Cabal"
