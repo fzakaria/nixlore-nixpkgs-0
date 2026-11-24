@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-compose-parser: 1.1.0 -> 1.4.0
-Date: Tue, 24 Nov 2026 07:08:07 +0000
-Message-ID: <592025.c7124655303@nixpkgs.nixlore.dev>
-In-Reply-To: <592025@nixpkgs.nixlore.dev>
-References: <592025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1-hdr: 4.2.0 -> 4.3.1
+Date: Tue, 24 Nov 2026 07:09:55 +0000
+Message-ID: <592042.c7124690429@nixpkgs.nixlore.dev>
+In-Reply-To: <592042@nixpkgs.nixlore.dev>
+References: <592042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592025#issuecomment-7124655303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592042#issuecomment-7124690429
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592025`
-Commit: [`37a6b02be79751fa68c74927922e2ad561927c58`](https://github.com/NixOS/nixpkgs/commit/37a6b02be79751fa68c74927922e2ad561927c58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37a6b02be79751fa68c74927922e2ad561927c58..pull/592025/head))
-Merge: [`0a29037b5cf59550dac23bd62686e67dd1eafa44`](https://github.com/NixOS/nixpkgs/commit/0a29037b5cf59550dac23bd62686e67dd1eafa44)
+Command: `nixpkgs-review pr 592042`
+Commit: [`6f8ed0ec2f68f0bb5ef9aa9ac257a953e165113f`](https://github.com/NixOS/nixpkgs/commit/6f8ed0ec2f68f0bb5ef9aa9ac257a953e165113f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f8ed0ec2f68f0bb5ef9aa9ac257a953e165113f..pull/592042/head))
+Merge: [`e0623f8e00cf8a2b5db10ccaa6b29c16f880ea55`](https://github.com/NixOS/nixpkgs/commit/e0623f8e00cf8a2b5db10ccaa6b29c16f880ea55)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45344512103/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45343932600/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/r3mvs8wgjsmyrhz7r2skm8b7p6fbymw8-balena-cli-25.2.15 \
-  /nix/store/pvpy9i1sb17crshchpxh78q6c8calmlj-balena-compose-parser-1.3.2
+  /nix/store/y1bac5y6aqyf9pmjnzyb1fxj7f4bwyqa-svt-av1-hdr-4.3.1
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fdllp0k66b3m014fqw5229byzycbr3nf-balena-cli-25.2.15 \
-  /nix/store/kkj1f371x13yz8ji32qic69491pgibc4-balena-compose-parser-1.3.2
+  /nix/store/qx5jn1cls293zhbdjf1k0c8znkk1awwr-svt-av1-hdr-4.3.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,29 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/480wv3865ng9ws3kbawwy6fjhy5705py-balena-cli-25.2.15 \
-  /nix/store/01crnm7jd8qnbw6m07k5xn45gcjbhrh3-balena-compose-parser-1.3.2
+  /nix/store/gmlgrb89f5lj6smj9jqlqpxcm2p3s19q-svt-av1-hdr-4.3.1
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- balena-compose-parser
-- balena-cli
+- svt-av1-hdr
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- balena-compose-parser
-- balena-cli
+- svt-av1-hdr
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- balena-cli
-- balena-compose-parser
+- svt-av1-hdr
