@@ -1,39 +1,17 @@
-From: "Oliver Davies" <oliver@oliverdavies.uk>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sculpin: add the real version number with `-V`
-Date: Tue, 24 Nov 2026 15:16:09 +0000
-Message-ID: <592617.patch.8d42cb37c5e4@nixpkgs.nixlore.dev>
-In-Reply-To: <592617@nixpkgs.nixlore.dev>
-References: <592617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isa-l: silence pointer warnings to fix build with Clang 23
+Date: Tue, 24 Nov 2026 15:18:23 +0000
+Message-ID: <592616.r6042017414@nixpkgs.nixlore.dev>
+In-Reply-To: <592616@nixpkgs.nixlore.dev>
+References: <592616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592617/commits/8d42cb37c5e4e2c21297cba48bf0598d560ab85d
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592616#pullrequestreview-6042017414
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sculpin -V` should show the real version number, e.g. `3.3.1`
-instead of `dev/debug` which the default for Symfony Console
-applications.`
----
- pkgs/by-name/sc/sculpin/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/sc/sculpin/package.nix b/pkgs/by-name/sc/sculpin/package.nix
-index 90adca3eab5d..f1ba6d3f3d4c 100644
---- a/pkgs/by-name/sc/sculpin/package.nix
-+++ b/pkgs/by-name/sc/sculpin/package.nix
-@@ -19,6 +19,13 @@ php.buildComposerProject2 rec {
- 
-   vendorHash = "sha256-y2W4GZNC7atxHkboNVWd2CWPDqWU2XIyWGC5Q47QqQs=";
- 
-+  postPatch = ''
-+    substituteInPlace bin/sculpin.php \
-+      --replace-fail \
-+        '$application = new Application($kernel);' \
-+        '$application = new Application($kernel); $application->setVersion("${version}");'
-+  '';
-+
-   meta = {
-     description = "PHP static site generator";
-     license = lib.licenses.mit;
+The PR's base branch is set to `master`, but this PR causes 9808 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
