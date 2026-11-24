@@ -1,31 +1,46 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libcpuid: enable structuredAttrs
-Date: Tue, 24 Nov 2026 12:48:25 +0000
-Message-ID: <592554.patch.799ff8fa7181@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libcpuid: enable pkgConfigModules/testMetaPkgConfig
+Date: Tue, 24 Nov 2026 12:48:26 +0000
+Message-ID: <592554.patch.bcd5e90e4497@nixpkgs.nixlore.dev>
 In-Reply-To: <592554@nixpkgs.nixlore.dev>
 References: <592554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592554/commits/799ff8fa718158ec429540a18b729f1781ceca99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592554/commits/bcd5e90e4497e2cdd9cc96743ff5245d26b66375
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcpuid/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libcpuid/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/li/libcpuid/package.nix b/pkgs/by-name/li/libcpuid/package.nix
-index 944a410cd189..1577a50c68b0 100644
+index 1577a50c68b0..46853a6dd957 100644
 --- a/pkgs/by-name/li/libcpuid/package.nix
 +++ b/pkgs/by-name/li/libcpuid/package.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
      "dev"
    ];
  
-+  __structuredAttrs = true;
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
+   __structuredAttrs = true;
+ 
    meta = {
-     homepage = "https://libcpuid.sourceforge.net/";
-     description = "Small C library for CPU detection and feature extraction";
+@@ -36,5 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [
+     ];
+     platforms = lib.platforms.x86 ++ lib.platforms.arm ++ lib.platforms.aarch64;
++    pkgConfigModules = [ "libcpuid" ];
+   };
+ })
