@@ -1,49 +1,38 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocqPackages.rocq-elpi: 3.5.0 -> 3.7.0
-Date: Tue, 24 Nov 2026 08:45:34 +0000
-Message-ID: <592485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.hierarchy-builder: 1.10.3 -> 1.10.4
+Date: Tue, 24 Nov 2026 08:45:35 +0000
+Message-ID: <592485.patch.cae1efe008ab@nixpkgs.nixlore.dev>
+In-Reply-To: <592485@nixpkgs.nixlore.dev>
+References: <592485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592485/commits/cae1efe008abada09c0ac7c9573b30a80fb2fa14
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592485
-base-commit: bacdfce5ddaf0c0adc2be662c8e8c14d647c2f28
+ pkgs/development/rocq-modules/hierarchy-builder/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/rocq-modules/hierarchy-builder/default.nix b/pkgs/development/rocq-modules/hierarchy-builder/default.nix
+index 5e0a438b07e4..e4a7409f2865 100644
+--- a/pkgs/development/rocq-modules/hierarchy-builder/default.nix
++++ b/pkgs/development/rocq-modules/hierarchy-builder/default.nix
+@@ -17,6 +17,7 @@ let
+       in
+       with lib.versions;
+       lib.switch rocq-core.rocq-version [
++        (case (range "9.0" "9.3") "1.10.4")
+         (case (range "9.0" "9.3") "1.10.3")
+         (case (range "9.0" "9.1") "1.10.2")
+         (case (range "9.0" "9.1") "1.10.0")
+@@ -30,6 +31,7 @@ let
+         (case (range "8.12" "8.13") "1.1.0")
+         (case (isEq "8.11") "0.10.0")
+       ] null;
++    release."1.10.4".hash = "sha256-tShc5OvsJZudjtm6nzPVVvO3lYxIJszeRzWEUk0WnmE=";
+     release."1.10.3".hash = "sha256-y13KxzLulIu39Ci3aMc1cZG4tw3LL2ab7U9snI6jrXc=";
+     release."1.10.2".sha256 = "sha256-Uzni9qrYQP45Tr+JkHs0BuRARwmWSMwA/iHhIzkolxc=";
+     release."1.10.0".sha256 = "sha256-c52nS8I0tia7Q8lZTFJyHVPVabW9xv55m7w6B7y3+e8=";
