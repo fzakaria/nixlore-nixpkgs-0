@@ -1,51 +1,34 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Maintainers/add mishowhd
-Date: Tue, 24 Nov 2026 16:52:46 +0000
-Message-ID: <592640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add MishowHD
+Date: Tue, 24 Nov 2026 16:52:47 +0000
+Message-ID: <592640.patch.86c520b81e50@nixpkgs.nixlore.dev>
+In-Reply-To: <592640@nixpkgs.nixlore.dev>
+References: <592640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592640/commits/86c520b81e50b888fa1b3513234810a4e19578c6
 X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to help with opencode development, I use it often and have opened various PR to update it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592640
-base-commit: 8c1f751ae3ddd27d79147148e41babc70d578f1c
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d3fc43fd0423..b7bcf3826282 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19769,6 +19769,11 @@
+     githubId = 54669781;
+     keys = [ { fingerprint = "293B 93D8 A471 059F 85D7  16A6 5BA9 2099 D9BE 2DAA"; } ];
+   };
++  MishowHD = {
++    name = "Giacomo Di Clerico";
++    github = "MishowHD";
++    githubId = 84620724;
++  };
+   mishushakov = {
+     email = "mish@e2b.dev";
+     github = "mishushakov";
