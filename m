@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexpatch: 1.13.1 -> 1.13.2
-Date: Tue, 24 Nov 2026 06:46:30 +0000
-Message-ID: <592446.patch.2d8d3406e69d@nixpkgs.nixlore.dev>
-In-Reply-To: <592446@nixpkgs.nixlore.dev>
-References: <592446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-dune: 0-unstable-2026-05-21 -> 0.1.1
+Date: Tue, 24 Nov 2026 06:46:39 +0000
+Message-ID: <592447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592446/commits/2d8d3406e69d18818bccff4d13d49eceb295028c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592447
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hexpatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Assisted-By: Claude Opus 5.5
 
-diff --git a/pkgs/by-name/he/hexpatch/package.nix b/pkgs/by-name/he/hexpatch/package.nix
-index 5db0a2954fe6..420d7e1ee861 100644
---- a/pkgs/by-name/he/hexpatch/package.nix
-+++ b/pkgs/by-name/he/hexpatch/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hexpatch";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "Etto48";
-     repo = "HexPatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t6iwJxtQBVYqrTcScITSjj3rs/3tIkQ/+udy3C8UhZo=";
-+    hash = "sha256-9UjIgthhkVaf51pICmJ3acONAVGu75YBTS0R1tc2zCk=";
-   };
- 
--  cargoHash = "sha256-fgLhsJGPF0EjhP0NnIM3+XtD2Y+lYWqvGnQgrWIb2aY=";
-+  cargoHash = "sha256-3xQoHSwx0/xXU4nXt6/edZtNjPrusL4OPK4P5amOA0M=";
- 
-   nativeBuildInputs = [
-     cmake
+Supersedes #581247
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592447
+base-commit: 1d25d2e2817d3d0122b7dcb42d215e1f38eb9de2
