@@ -1,105 +1,51 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] pkgs/python/passthrufun: remove extendDerivation usage
-Date: Tue, 24 Nov 2026 19:50:33 +0000
-Message-ID: <592689.patch.b49f67f54fc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] pkgs/python/mk-python-derivation: avoid unnecessary quotes for ?
+Date: Tue, 24 Nov 2026 19:50:34 +0000
+Message-ID: <592689.patch.75c18fe6e4bb@nixpkgs.nixlore.dev>
 In-Reply-To: <592689@nixpkgs.nixlore.dev>
 References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/b49f67f54fc634a3b7efcbfcc8d1a020a8eada04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/75c18fe6e4bb57d1eb9450b99aa9172d603fe233
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't need to be done at instantiation - we can detect these
-failures at eval time. Also much better for performance.
 ---
- .../python/mk-python-derivation.nix             | 10 ++++------
- .../interpreters/python/passthrufun.nix         | 17 +++++++++--------
- 2 files changed, 13 insertions(+), 14 deletions(-)
+ .../interpreters/python/mk-python-derivation.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 87b7b31f657c..d2ebc828c177 100644
+index d2ebc828c177..7e06921710d0 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -35,9 +35,9 @@
- let
-   inherit (builtins) unsafeGetAttrPos;
-   inherit (lib)
-+    all
-     concatMapStrings
-     elem
--    extendDerivation
-     fixedWidthString
-     flip
-     getName
-@@ -45,13 +45,11 @@ let
-     isBool
-     max
-     optional
--    optionalAttrs
--    optionals
-     optionalString
-+    optionals
-     removePrefix
--    stringLength
--    all
-     seq
-+    stringLength
-     ;
- 
-   leftPadName =
-@@ -66,7 +64,7 @@ let
+@@ -64,7 +64,7 @@ let
    isPythonModule =
      drv:
      # all pythonModules have the pythonModule attribute
--    (drv ? "pythonModule")
-+    drv ? "pythonModule"
+-    drv ? "pythonModule"
++    drv ? pythonModule
      # Some pythonModules are turned in to a pythonApplication by setting the field to false
      && (!isBool drv.pythonModule);
  
-diff --git a/pkgs/development/interpreters/python/passthrufun.nix b/pkgs/development/interpreters/python/passthrufun.nix
-index f12e9adc6516..83292c43d212 100644
---- a/pkgs/development/interpreters/python/passthrufun.nix
-+++ b/pkgs/development/interpreters/python/passthrufun.nix
-@@ -14,7 +14,6 @@ let
-     composeExtensions
-     composeManyExtensions
-     elem
--    extendDerivation
-     extends
-     hasInfix
-     isDerivation
-@@ -47,22 +46,24 @@ in
- let
-   pythonPackages =
-     let
-+      # TODO: only run these checks in CI, since they now pass for every package
-       ensurePythonModules =
-         items:
-         let
-+          inherit (pythonPackages) hasPythonModule;
-+          providesSetupHook = attrByPath [ "provides" "setupHook" ] false;
-           exceptions = [
-             stdenv
-           ];
--          providesSetupHook = attrByPath [ "provides" "setupHook" ] false;
--          valid =
--            value: pythonPackages.hasPythonModule value || providesSetupHook value || elem value exceptions;
-           func =
-             name: value:
-             if isDerivation value then
--              extendDerivation (
--                valid value
--                || throw "${name} should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python packages set."
--              ) { } value
-+              assert
-+                hasPythonModule value
-+                || providesSetupHook value
-+                || elem value exceptions
-+                || throw "${name} should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python packages set.";
-+              value
-             else
-               value;
-         in
+@@ -242,7 +242,7 @@ lib.extendMkDerivation {
+               theirName = "'${drv.name}'";
+               optionalLocation =
+                 let
+-                  pos = unsafeGetAttrPos (if attrs ? "pname" then "pname" else "name") attrs;
++                  pos = unsafeGetAttrPos (if attrs ? pname then "pname" else "name") attrs;
+                 in
+                 optionalString (pos != null) " at ${pos.file}:${toString pos.line}:${toString pos.column}";
+             in
+@@ -350,8 +350,8 @@ lib.extendMkDerivation {
+       ++
+         optionals
+           (
+-            finalAttrs ? "pname"
+-            && finalAttrs ? "version"
++            finalAttrs ? pname
++            && finalAttrs ? version
+             # We don't care about the METADATA of Python applications.
+             && isPythonModule finalAttrs.passthru
+             # METADATA is unlikely to be correct if pyproject is false or null.
