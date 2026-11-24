@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pydantic: security issues < 2.14.2
-Date: Tue, 24 Nov 2026 22:38:42 +0000
-Message-ID: <591283.closed.1795559922@nixpkgs.nixlore.dev>
-In-Reply-To: <591283@nixpkgs.nixlore.dev>
-References: <591283@nixpkgs.nixlore.dev>
+Subject: Re: libXfont2 FreeType backend uninitialised strike_index out-of-bounds read
+Date: Tue, 24 Nov 2026 22:39:00 +0000
+Message-ID: <591273.closed.1795559940@nixpkgs.nixlore.dev>
+In-Reply-To: <591273@nixpkgs.nixlore.dev>
+References: <591273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591273
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
