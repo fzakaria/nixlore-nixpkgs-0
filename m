@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 7.3.5 -> 7.3.6
-Date: Tue, 24 Nov 2026 06:32:00 +0000
-Message-ID: <592432.c7124030987@nixpkgs.nixlore.dev>
-In-Reply-To: <592432@nixpkgs.nixlore.dev>
-References: <592432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-11-09 -> 0-unstable-2026-11-23
+Date: Tue, 24 Nov 2026 06:34:00 +0000
+Message-ID: <592424.merged.1795502040@nixpkgs.nixlore.dev>
+In-Reply-To: <592424@nixpkgs.nixlore.dev>
+References: <592424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592432#issuecomment-7124030987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592424
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #592444
+Merged into master as 61c844a964b6aa3a8e068f22d14849eb0de9f1b4.
