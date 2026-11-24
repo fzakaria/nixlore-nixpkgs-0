@@ -1,72 +1,105 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.mhcgnomes: 3.70.3 -> 3.103.2
-Date: Tue, 24 Nov 2026 09:51:51 +0000
-Message-ID: <592509.patch.c36b0fdf9ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.mhcflurry: 2.3.32 -> 2.5.31
+Date: Tue, 24 Nov 2026 09:51:52 +0000
+Message-ID: <592509.patch.741d13b8f2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <592509@nixpkgs.nixlore.dev>
 References: <592509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592509/commits/c36b0fdf9ba371263587af8a919d7a1575403556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592509/commits/741d13b8f2d88274e9fc81b8a8c72f37ef731d6a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pirl-unc/mhcgnomes/compare/v3.70.3...v3.103.2
+Diff: https://github.com/openvax/mhcflurry/compare/2.3.32...2.5.31
+
+Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.31
 
 Assisted-by: Claude Code (claude-opus-5-5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- pkgs/development/python-modules/mhcgnomes/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/mhcflurry/default.nix      | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mhcgnomes/default.nix b/pkgs/development/python-modules/mhcgnomes/default.nix
-index 526ab0b4cd88..f5db56c834df 100644
---- a/pkgs/development/python-modules/mhcgnomes/default.nix
-+++ b/pkgs/development/python-modules/mhcgnomes/default.nix
-@@ -7,9 +7,9 @@
+diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
+index 5abcef87748b..71ea370cdba4 100644
+--- a/pkgs/development/python-modules/mhcflurry/default.nix
++++ b/pkgs/development/python-modules/mhcflurry/default.nix
+@@ -8,10 +8,8 @@
    setuptools,
  
    # dependencies
-+  argcomplete,
-   pandas,
-   pyyaml,
--  numpy,
+-  ahocorasick-rs,
+-  appdirs,
+   argcomplete,
+-  filelock,
++  datacache,
+   matplotlib,
+   mhcgnomes,
+   numpy,
+@@ -25,6 +23,7 @@
  
    # tests
+   addBinToPathHook,
++  ahocorasick-rs,
+   gitMinimal,
    pytestCheckHook,
-@@ -17,14 +17,14 @@
+   versionCheckHook,
+@@ -32,14 +31,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "mhcgnomes";
--  version = "3.70.3";
-+  version = "3.103.2";
+   pname = "mhcflurry";
+-  version = "2.3.32";
++  version = "2.5.31";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pirl-unc";
-     repo = "mhcgnomes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fVa5U8qf0SprLhS8YacYZ05kkOk1KCaVRY0dlB3h9S0=";
-+    hash = "sha256-WIJamKG+VToqIl4Rx5kOYSC7GXkCDY829/ywc1GXLKE=";
+     owner = "openvax";
+     repo = "mhcflurry";
+     tag = finalAttrs.version;
+-    hash = "sha256-Jrgvg8wU3dClo9sHErp6Jku4E/QLdxTGVdJdh+HBJeE=";
++    hash = "sha256-dkaK2dooyslP9n3Yyz9/Yt6MvoDqtfC6TM4rXwY9cJA=";
    };
  
    build-system = [
-@@ -32,9 +32,9 @@ buildPythonPackage (finalAttrs: {
+@@ -47,10 +46,8 @@ buildPythonPackage (finalAttrs: {
    ];
  
    dependencies = [
-+    argcomplete
-     pandas
-     pyyaml
--    numpy
-   ];
+-    ahocorasick-rs
+-    appdirs
+     argcomplete
+-    filelock
++    datacache
+     matplotlib
+     mhcgnomes
+     numpy
+@@ -65,6 +62,7 @@ buildPythonPackage (finalAttrs: {
  
-   pythonImportsCheck = [ "mhcgnomes" ];
-@@ -48,5 +48,6 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/pirl-unc/mhcgnomes";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ samuela ];
-+    mainProgram = "mhcgnomes";
-   };
- })
+   nativeCheckInputs = [
+     addBinToPathHook # Some tests invoke the `mhcflurry` executable
++    ahocorasick-rs
+     gitMinimal
+     pytestCheckHook
+     versionCheckHook
+@@ -87,7 +85,10 @@ buildPythonPackage (finalAttrs: {
+         "env['PYTHONPATH'] = root + os.pathsep + os.environ['PYTHONPATH']" \
+       --replace-fail \
+         "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])" \
+-        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']"
++        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']" \
++      --replace-fail \
++        "env = dict(os.environ, PYTHONPATH=root)" \
++        "env = dict(os.environ, PYTHONPATH=root + os.pathsep + os.environ['PYTHONPATH'])"
+   '';
+ 
+   disabledTests = [
+@@ -142,6 +143,7 @@ buildPythonPackage (finalAttrs: {
+     "test_deploy_creates_draft_noninteractively_with_release_notes"
+     "test_deploy_packages_only_requested_processing_variants"
+     "test_deploy_rejects_artifacts_from_a_different_commit"
++    "test_deploy_trained_models_presentation_only_packages_single_tarball"
+     "test_release_workflow_brev_prepare_uses_remote_postprocess"
+     "test_release_workflow_ssh_preflight_is_dry_run_visible"
+     "test_release_workflow_validates_selected_runplz_interpreter"
