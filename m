@@ -1,58 +1,40 @@
 From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatcable: 1.5.0 -> 1.5.1
-Date: Tue, 24 Nov 2026 22:37:53 +0000
-Message-ID: <592720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatcable: 1.5.0 -> 1.5.1
+Date: Tue, 24 Nov 2026 22:37:54 +0000
+Message-ID: <592720.patch.188d1b39dd3b@nixpkgs.nixlore.dev>
+In-Reply-To: <592720@nixpkgs.nixlore.dev>
+References: <592720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592720/commits/188d1b39dd3b09f41cb21b5de538bdd5b8e2cdbd
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `whatcable` from `1.5.0` to `1.5.1`.
-
-Upstream release: https://github.com/darrylmorley/whatcable/releases/tag/v1.5.1
-
-Ran the package's declared nixpkgs update script and successfully ran `nix-build --no-out-link -A whatcable` on `aarch64-darwin`.
-No derivation-valued `whatcable.passthru.tests` were present.
-
-Nixpkgs base: `57275be9b3c4c282dbf08f3e6984854041e51b04`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/darrylmorley/whatcable/releases/tag/v1.5.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592720
-base-commit: 57275be9b3c4c282dbf08f3e6984854041e51b04
+ pkgs/by-name/wh/whatcable/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatcable/package.nix b/pkgs/by-name/wh/whatcable/package.nix
+index ec74171916b2..8dc149c77a86 100644
+--- a/pkgs/by-name/wh/whatcable/package.nix
++++ b/pkgs/by-name/wh/whatcable/package.nix
+@@ -10,14 +10,14 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "whatcable";
+-  version = "1.5.0";
++  version = "1.5.1";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+   src = fetchzip {
+     url = "https://github.com/darrylmorley/whatcable/releases/download/v${finalAttrs.version}/WhatCable.zip";
+-    hash = "sha256-iiUeQSYFOwJYv3LtVygBTkA/00r4r72XlpypScMCpLM=";
++    hash = "sha256-Him5IvK0tPwcUeEOrNwXgK4scGHmU8ViSYm2vnCZSUk=";
+   };
+ 
+   dontPatch = true;
