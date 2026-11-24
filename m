@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openblas: enable strictDeps
-Date: Tue, 24 Nov 2026 14:47:06 +0000
-Message-ID: <592606.patch.3b4b854f7e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openblas: enable structuredAttrs
+Date: Tue, 24 Nov 2026 14:47:07 +0000
+Message-ID: <592606.patch.dc8581795f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <592606@nixpkgs.nixlore.dev>
 References: <592606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592606/commits/3b4b854f7e023838d6f98a1fcb9382a6273b9f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592606/commits/dc8581795f0a9f1a260dc6f47fa9ce2dc8ea1ee5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 89ad14774c9f..6ead13420802 100644
+index 6ead13420802..d453855ce500 100644
 --- a/pkgs/development/libraries/science/math/openblas/default.nix
 +++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -242,6 +242,8 @@ stdenv.mkDerivation (finalAttrs: {
-     buildPackages.stdenv.cc
-   ];
+@@ -340,6 +340,8 @@ stdenv.mkDerivation (finalAttrs: {
+     aarch64-multiplatform = pkgsCross.aarch64-multiplatform.openblas;
+   };
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   cmakeFlags = [
-     (lib.cmakeFeature "TARGET" config.TARGET)
-     (lib.cmakeBool "DYNAMIC_ARCH" config.DYNAMIC_ARCH)
+   meta = {
+     description = "Basic Linear Algebra Subprograms";
+     license = lib.licenses.bsd3;
