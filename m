@@ -1,35 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jibri: 8.0-235-g87bcd3c -> 8.0-245-gc238ad7
-Date: Tue, 24 Nov 2026 07:55:28 +0000
-Message-ID: <592464.patch.5ebca9cd0e26@nixpkgs.nixlore.dev>
-In-Reply-To: <592464@nixpkgs.nixlore.dev>
-References: <592464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perf: Enable BPF skeletons
+Date: Tue, 24 Nov 2026 07:56:12 +0000
+Message-ID: <592465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592464/commits/5ebca9cd0e264b981b05a353dace7e9f1f69043a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592465
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jibri/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Provide clang and some headers so that eBPF progams and skeletons can be built. This enables more features in perf, such as off-cpu profiling.
 
-diff --git a/pkgs/by-name/ji/jibri/package.nix b/pkgs/by-name/ji/jibri/package.nix
-index 2102aeceee37..638df5a30847 100644
---- a/pkgs/by-name/ji/jibri/package.nix
-+++ b/pkgs/by-name/ji/jibri/package.nix
-@@ -24,10 +24,10 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jibri";
--  version = "8.0-235-g87bcd3c";
-+  version = "8.0-245-gc238ad7";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/jibri_${finalAttrs.version}-1_all.deb";
--    hash = "sha256-4OAe3Sfi7gXNqAY5GgyHDeA0BJeaTtYfOTiAeGnyhrU=";
-+    hash = "sha256-qZfpOa1uOniw6KIlH9ZQcOYMF0l0qis3G1dXazikB4g=";
-   };
- 
-   dontBuild = true;
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592465
+base-commit: c69e5cfcbd75641a225c00230cd15c9f59fa309c
