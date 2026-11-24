@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysmartyplants: init at 0.2.1
-Date: Tue, 24 Nov 2026 00:51:03 +0000
-Message-ID: <592276.merged.1795481463@nixpkgs.nixlore.dev>
-In-Reply-To: <592276@nixpkgs.nixlore.dev>
-References: <592276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: 2.6.1 -> 2.6.2
+Date: Tue, 24 Nov 2026 02:04:35 +0000
+Message-ID: <592263.r6032538287@nixpkgs.nixlore.dev>
+In-Reply-To: <592263@nixpkgs.nixlore.dev>
+References: <592263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592276
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592263#pullrequestreview-6032538287
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd412d47cc85e07e81553425471999dc5b3ee84a.
+Approved.
+
+far from a seccomp expert, but we read through the diff and see nothing that looks likely to cause api breakage or anything of the sort. built `libseccomp` and `libseccomp.tests` on {x86_64,aarch64}-linux, and several high-profile dependents (`swtpm`, `systemd`, `virtiofsd`, `chrony`, `lxc`, `runc`, `podman`, `tor`, `libglycin`, `glycin-loaders`, `flatpak`, `qemu`) on x86_64-linux.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
