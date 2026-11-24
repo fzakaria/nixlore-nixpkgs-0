@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Andrew Berry" <andrew@furrypawsca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] sqlite: add patches for CVE-2026-119586
-Date: Tue, 24 Nov 2026 18:25:58 +0000
-Message-ID: <592670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: add patches for CVE-2026-119586
+Date: Tue, 24 Nov 2026 18:25:59 +0000
+Message-ID: <592670.patch.19c50b3046eb@nixpkgs.nixlore.dev>
+In-Reply-To: <592670@nixpkgs.nixlore.dev>
+References: <592670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592670/commits/19c50b3046ebad08a80fb4fbbff7af05dd373f3d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #591125.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 3f3a74f250ade5aec1999a19f35e48670b5f2fcd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592670
-base-commit: d4375189e10fd4da3b20a15aa482f432f1c68dac
+ pkgs/development/libraries/sqlite/default.nix | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 1f3aaf56692f..2f26968708c8 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -67,6 +67,28 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://src.fedoraproject.org/rpms/sqlite/raw/faea37529752d0134154f3678443e2822a105834/f/sqlite-3.53.3-fix-fts3corrupt4-test.patch";
+       hash = "sha256-cfwBOomIjm8szInOqKZfg2lmRM9K663ujKR3wVmAtrE=";
+     })
++
++    # CVE-2026-119586, backported by openSUSE
++    # https://sqlite.org/src/info/d684ccc9ec4e41d8
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-recover-strip-trailing-sql.patch?rev=180";
++      hash = "sha256-DyHzz+bTMZOIMIdLlQKfwYEzkIalwKV6dN7YSUNwg+M=";
++    })
++    # https://sqlite.org/src/info/f2be7c2a98f2dc65
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-recover-safe-mode.patch?rev=180";
++      hash = "sha256-WH3oOdvDqr379IjP9c7+eW5rKvo9YuJ8cMEIbQVHQlY=";
++    })
++    # https://sqlite.org/src/info/d486e997908bbd1b
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-safe-mode-hardening.patch?rev=180";
++      hash = "sha256-4tk8k1JWVY8v0lQ2Vj/zPiScShvob+6NmgP3jn0JqQQ=";
++    })
++    # https://sqlite.org/src/info/8981033053d69c0a
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch?rev=180";
++      hash = "sha256-mzTIhEfZY0U1UPcw+1We4mfxBhwOUoMEd33tr9Q5ZLE=";
++    })
+   ];
+ 
+   # capi3c.test is a copy of capi3.test, but upstream only disabled the
