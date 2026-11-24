@@ -1,50 +1,50 @@
-From: "Peter Lehmann" <xgwq@xnee.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudprober: 0.14.3 -> 0.14.7
-Date: Tue, 24 Nov 2026 19:02:24 +0000
-Message-ID: <592680.patch.ce06ec2f1ecf@nixpkgs.nixlore.dev>
-In-Reply-To: <592680@nixpkgs.nixlore.dev>
-References: <592680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: fix build on darwin
+Date: Tue, 24 Nov 2026 19:03:18 +0000
+Message-ID: <592677.c7141528334@nixpkgs.nixlore.dev>
+In-Reply-To: <592677@nixpkgs.nixlore.dev>
+References: <592677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592680/commits/ce06ec2f1ecf8d60b526da2732756f55c4d71473
-X-GitHub-Login: peterablehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592677#issuecomment-7141528334
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudprober/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloudprober/package.nix b/pkgs/by-name/cl/cloudprober/package.nix
-index 01a286bae6d3..bd84fb022a8a 100644
---- a/pkgs/by-name/cl/cloudprober/package.nix
-+++ b/pkgs/by-name/cl/cloudprober/package.nix
-@@ -8,16 +8,16 @@
- # test TestCompressBytes fail because the output changed
- buildGo126Module (finalAttrs: {
-   pname = "cloudprober";
--  version = "0.14.3";
-+  version = "0.14.7";
- 
-   src = fetchFromGitHub {
-     owner = "cloudprober";
-     repo = "cloudprober";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dMogW0NQAMiSBC7//7gGmadvK5vS2H+170aW0RK58fU=";
-+    hash = "sha256-qvHrHBAsQkCkWy5DOrMKO+qPlwr9lwFWBqlpj+YyLJQ=";
-   };
- 
--  vendorHash = "sha256-YEueI/Ms350bNkKPmLNzLljr9FDL0R7zACF4HQwHLdk=";
-+  vendorHash = "sha256-Cgb+/dKfX9yhAhGIMb7piC1/nrQIOX+7suobPMuFWTQ=";
- 
-   checkFlags =
-     let
-@@ -26,6 +26,7 @@ buildGo126Module (finalAttrs: {
-         "TestSaveProbesConfig"
-         "TestRunProbeRealICMP"
-         "TestMultipleTargetsMultipleRequests"
-+        "TestCommandNotifierReapsChild"
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 592677`
+Commit: [`de60b9e0a5efd741b34d57ac1ee9136bc4478f27`](https://github.com/NixOS/nixpkgs/commit/de60b9e0a5efd741b34d57ac1ee9136bc4478f27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de60b9e0a5efd741b34d57ac1ee9136bc4478f27..pull/592677/head))
+Merge: [`e92338ddb3065315c432f58292c3bbe76ca31eff`](https://github.com/NixOS/nixpkgs/commit/e92338ddb3065315c432f58292c3bbe76ca31eff)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45463277344/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 9 packages failed to build:
+
+- plantuml
+- plantuml-c4
+- python313Packages.mkdocs-build-plantuml-plugin
+- python313Packages.plantuml-markdown
+- python313Packages.sphinxcontrib-plantuml
+- python314Packages.mkdocs-build-plantuml-plugin
+- python314Packages.plantuml-markdown
+- python314Packages.sphinxcontrib-plantuml
+- vscode-extensions.jebbs.plantuml
