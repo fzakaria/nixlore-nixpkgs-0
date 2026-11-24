@@ -1,20 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: enable strictDeps and structuredAttrs for nix (the package)
-Date: Tue, 24 Nov 2026 17:08:10 +0000
-Message-ID: <592647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmod: enable signature inspection
+Date: Tue, 24 Nov 2026 17:08:26 +0000
+Message-ID: <592642.r6043877401@nixpkgs.nixlore.dev>
+In-Reply-To: <592642@nixpkgs.nixlore.dev>
+References: <592642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592647
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592642#pullrequestreview-6043877401
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to get `strictDeps` and `structuredAttrs` enabled on everything on the dependency path to `nix`: most of it has been merged and I have a small number of open PRs for the rest. However, the packaging of nix itself seems rather complicated to an outsider (with all the layering and sub-packages). I would appreciate it if someone from the nix packaging team could do that last bit - I expect that it would be rather trivial for someone who knows what they're doing in that part of the code.
-
-I use https://github.com/SFrijters/nixpkgs/tree/warn-sasd-staging to see which packages need adjusting (via `nix-build -A nix`. Everything that doesn't start with `nix` has been taken care of as far as I can see.
-
-@Artturin @Ericson2314 @lovesegfault @Mic92 @philiptaron @roberth @tomberek @xokdvium
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/592647
+The PR's base branch is set to `master`, but this PR causes 27816 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
