@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: 3.27.5 -> 3.28
-Date: Tue, 24 Nov 2026 16:56:54 +0000
-Message-ID: <592574.merged.1795539414@nixpkgs.nixlore.dev>
-In-Reply-To: <592574@nixpkgs.nixlore.dev>
-References: <592574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfpm: 2.48.0 -> 2.49.0
+Date: Tue, 24 Nov 2026 17:02:58 +0000
+Message-ID: <592579.c7138606032@nixpkgs.nixlore.dev>
+In-Reply-To: <592579@nixpkgs.nixlore.dev>
+References: <592579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592574
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592579#issuecomment-7138606032
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ed76e32119714305e77b05537949535e0654079.
+@NixOS/nixpkgs-merge-bot merge
