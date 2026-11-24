@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer.{simpleUefiGrub,simpleUefiGrubSpecialisation}: Raise ESP size
-Date: Tue, 24 Nov 2026 09:46:44 +0000
-Message-ID: <573582.c7127875618@nixpkgs.nixlore.dev>
-In-Reply-To: <573582@nixpkgs.nixlore.dev>
-References: <573582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
+Date: Tue, 24 Nov 2026 19:48:03 +0000
+Message-ID: <573885.c7142607393@nixpkgs.nixlore.dev>
+In-Reply-To: <573885@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573582#issuecomment-7127875618
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#issuecomment-7142607393
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :green_heart:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/help-wanted-reviewing-the-rocm-10-1-update-for-nixpkgs-19-small-prs/81407/1
