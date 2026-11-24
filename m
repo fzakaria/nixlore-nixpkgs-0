@@ -1,49 +1,44 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intellij-idea-oss: 2025.3.4 -> 2026.3
-Date: Tue, 24 Nov 2026 01:57:51 +0000
-Message-ID: <592379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intellij-idea-oss: 2025.3.4 -> 2026.3
+Date: Tue, 24 Nov 2026 01:57:52 +0000
+Message-ID: <592379.patch.a7b2260b080c@nixpkgs.nixlore.dev>
+In-Reply-To: <592379@nixpkgs.nixlore.dev>
+References: <592379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592379/commits/a7b2260b080c41931ce81bd4c40d7f97e46f167b
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592379
-base-commit: 4bc952c2fabc8836438e0077ad58b5078a3e5606
+ .../bump-jackson-core-in-source-2026.3.patch  |   10 +
+ .../disable-sbom-generation-2026.3.patch      |   11 +
+ .../patches/jps-bootstrap-2026.3.patch        |   36 +
+ .../patches/jps-compilation-2026.3.patch      |   39 +
+ .../patches/no-download-2026.3.patch          |  186 +
+ .../editors/jetbrains/source/build.nix        |   65 +-
+ .../in/intellij-idea-oss/maven_artefacts.json | 5753 +++++++++--------
+ pkgs/by-name/in/intellij-idea-oss/package.nix |   82 +-
+ .../in/intellij-idea-oss/source_args.json     |   19 +-
+ 9 files changed, 3358 insertions(+), 2843 deletions(-)
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source-2026.3.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/disable-sbom-generation-2026.3.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/jps-bootstrap-2026.3.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/jps-compilation-2026.3.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/no-download-2026.3.patch
+
+[nixlore: this patch is 550568 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source-2026.3.patch b/pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source-2026.3.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/disable-sbom-generation-2026.3.patch b/pkgs/applications/editors/jetbrains/patches/disable-sbom-generation-2026.3.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/jps-bootstrap-2026.3.patch b/pkgs/applications/editors/jetbrains/patches/jps-bootstrap-2026.3.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/jps-compilation-2026.3.patch b/pkgs/applications/editors/jetbrains/patches/jps-compilation-2026.3.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/no-download-2026.3.patch b/pkgs/applications/editors/jetbrains/patches/no-download-2026.3.patch
+diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+diff --git a/pkgs/by-name/in/intellij-idea-oss/maven_artefacts.json b/pkgs/by-name/in/intellij-idea-oss/maven_artefacts.json
+diff --git a/pkgs/by-name/in/intellij-idea-oss/package.nix b/pkgs/by-name/in/intellij-idea-oss/package.nix
+diff --git a/pkgs/by-name/in/intellij-idea-oss/source_args.json b/pkgs/by-name/in/intellij-idea-oss/source_args.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a7b2260b080c41931ce81bd4c40d7f97e46f167b.patch
