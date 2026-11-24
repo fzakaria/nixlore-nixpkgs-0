@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsebcli: 3.27.3 -> 3.27.7
-Date: Tue, 24 Nov 2026 03:45:02 +0000
-Message-ID: <592410.patch.de67d6070b38@nixpkgs.nixlore.dev>
-In-Reply-To: <592410@nixpkgs.nixlore.dev>
-References: <592410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.hatch-argparse-manpage: 1.0.2 -> 1.0.3
+Date: Tue, 24 Nov 2026 03:47:58 +0000
+Message-ID: <592411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592410/commits/de67d6070b3816002319fb6a011a623586ad139c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awsebcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #591994.
 
-diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
-index 6efd8d221e81..4a15e16ae375 100644
---- a/pkgs/by-name/aw/awsebcli/package.nix
-+++ b/pkgs/by-name/aw/awsebcli/package.nix
-@@ -27,7 +27,7 @@ in
- 
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "awsebcli";
--  version = "3.27.3";
-+  version = "3.27.7";
-   pyproject = true;
-   doInstallCheck = true;
- 
-@@ -35,7 +35,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "aws";
-     repo = "aws-elastic-beanstalk-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-p7W9HoFND28jcqrMp7cFOzmarxvcA3wFhrOCHyvoj5E=";
-+    hash = "sha256-5K3Z5W1Y216JplpqTBiaULuJocI+eWGNd/6jmYidWTw=";
-   };
- 
-   pythonRelaxDeps = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592411
+base-commit: 47369fd23e6779c9ee622c0775058ee9ce0f41a0
