@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] ocamlPackages.cmdliner: 2.1.1 -> 2.1.2
-Date: Tue, 24 Nov 2026 07:58:43 +0000
-Message-ID: <592467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.cmdliner: 2.1.1 -> 2.1.2
+Date: Tue, 24 Nov 2026 07:58:44 +0000
+Message-ID: <592467.patch.74f3e67d07fc@nixpkgs.nixlore.dev>
+In-Reply-To: <592467@nixpkgs.nixlore.dev>
+References: <592467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592467/commits/74f3e67d07fc86eb79b01ad2f3792221472fafb9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #592352.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b24fa6318cba3d58d393ba857fb1bcb6082b3deb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592467
-base-commit: 769c7e09ac4c657badfa62e4b1ac626c9b439a45
+ pkgs/development/ocaml-modules/cmdliner/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+index 3c8900103c7c..fe17d9d50d5f 100644
+--- a/pkgs/development/ocaml-modules/cmdliner/default.nix
++++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchurl,
+   ocaml,
+-  version ? "2.1.1",
++  version ? "2.1.2",
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+       {
+         "1.0.4" = "sha256-XCqT1Er4o4mWosD4D715cP5HUfEEvkcMr6BpNT/ABMA=";
+         "1.3.0" = "sha256-joGA9XO0QPanqMII2rLK5KgjhP7HMtInhNG7bmQWjLs=";
+-        "2.1.1" = "sha256-Bbk40d709UxHgXjxmCgig0UQQx7ZjyrGfLTZCqEg1rY=";
++        "2.1.2" = "sha256-g5XmIAViTDHJ9y0OaITVyW/sa/LF6N6L9+hLddZii50=";
+       }
+       ."${version}";
+   };
