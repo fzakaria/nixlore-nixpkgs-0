@@ -1,15 +1,15 @@
-From: "ArthurSonzogni" <ArthurSonzogni@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtxui: init at 0.1.5
-Date: Sun, 22 Nov 2026 16:35:42 +0000
-Message-ID: <581701.closed.1795365342@nixpkgs.nixlore.dev>
-In-Reply-To: <581701@nixpkgs.nixlore.dev>
-References: <581701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] unpackerr: 0.16.1 -> 1.0.1, nixos/unpackerr: configure via environment variables
+Date: Tue, 24 Nov 2026 20:43:56 +0000
+Message-ID: <581672.c7143981682@nixpkgs.nixlore.dev>
+In-Reply-To: <581672@nixpkgs.nixlore.dev>
+References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581701
-X-GitHub-Login: ArthurSonzogni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#issuecomment-7143981682
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Wekuz `release-26.11` just branched off, so we can make breaking changes on `master` again. Would be great if you could test this out. I've been running it on my system for two weeks without issue.
