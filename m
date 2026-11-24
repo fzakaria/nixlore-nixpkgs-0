@@ -1,103 +1,180 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/modules: init 0wm program
-Date: Tue, 24 Nov 2026 11:32:31 +0000
-Message-ID: <592528.patch.25ef8e51f587@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixosTests._0wm: init
+Date: Tue, 24 Nov 2026 11:32:32 +0000
+Message-ID: <592528.patch.028fb9c1520e@nixpkgs.nixlore.dev>
 In-Reply-To: <592528@nixpkgs.nixlore.dev>
 References: <592528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528/commits/25ef8e51f587527b219e2a97135f80bb2e156418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528/commits/028fb9c1520e00864e7a9bc63e814e82887067a9
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Migrated and adapted from:
-https://github.com/ngi-nix/ngipkgs/blob/e743e792ea/projects/0WM/programs/0wm-client/module.nix
+https://github.com/ngi-nix/ngipkgs/blob/e743e792ea/projects/0WM/tests/basic.nix
 ---
- nixos/modules/module-list.nix  |  1 +
- nixos/modules/programs/0wm.nix | 63 ++++++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/modules/programs/0wm.nix
+ nixos/tests/0wm.nix       | 140 ++++++++++++++++++++++++++++++++++++++
+ nixos/tests/all-tests.nix |   1 +
+ 2 files changed, 141 insertions(+)
+ create mode 100644 nixos/tests/0wm.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3ed6d9b1055f..e63d7bf53d89 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -162,6 +162,7 @@
-   ./misc/passthru.nix
-   ./misc/version.nix
-   ./misc/wordlist.nix
-+  ./programs/0wm.nix
-   ./programs/_1password-gui.nix
-   ./programs/_1password.nix
-   ./programs/alvr.nix
-diff --git a/nixos/modules/programs/0wm.nix b/nixos/modules/programs/0wm.nix
+diff --git a/nixos/tests/0wm.nix b/nixos/tests/0wm.nix
 new file mode 100644
-index 000000000000..517cfa1935c8
+index 000000000000..c3888ee2cf1e
 --- /dev/null
-+++ b/nixos/modules/programs/0wm.nix
-@@ -0,0 +1,63 @@
++++ b/nixos/tests/0wm.nix
+@@ -0,0 +1,140 @@
 +{
-+  config,
-+  pkgs,
-+  lib,
 +  ...
 +}:
++
 +let
-+  inherit (lib)
-+    literalExpression
-+    mkOption
-+    types
-+    ;
-+
-+  cfg = config.programs.zwm-client;
-+  cfgServer = config.services.zwm-server;
-+
-+  settingsFormat = pkgs.formats.json { };
-+  configFile = settingsFormat.generate "config.json" cfg.settings;
++  ports = {
++    ap-mock = 8003;
++    client = 8002;
++    opmode = 8001;
++    server = 3000;
++  };
 +in
++
 +{
-+  options.programs.zwm-client = {
-+    enable = lib.mkEnableOption "0wm-client";
-+    package = lib.mkPackageOption pkgs "_0wm-client" { };
++  name = "0WM server + client";
 +
-+    finalPackage = lib.mkOption {
-+      type = lib.types.package;
-+      description = "0WM package wrapped with config file.";
-+      internal = true;
-+      readOnly = true;
-+      visible = false;
-+    };
++  nodes = {
++    machine =
++      {
++        lib,
++        pkgs,
++        ...
++      }:
++      {
++        imports = [
++          {
++            programs.zwm-client = {
++              enable = true;
++            };
++          }
++          {
++            services.zwm-server = {
++              enable = true;
++              openFirewall = true;
++              settings = {
++                port = ports.server;
++                aps = [ "http://127.0.0.1:${toString ports.ap-mock}" ];
++                ssids = [ "Production" ];
++              };
++            };
++          }
 +
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = settingsFormat.type;
-+        options = {
-+          api = mkOption {
-+            type = types.str;
-+            default = "http://${cfgServer.settings.interface}:${toString cfgServer.settings.port}";
-+            defaultText = literalExpression "http://\${config.services.zwm-server.settings.interface}:\${toString config.services.zwm-server.settings.port}";
-+            description = "0WM server address";
-+          };
-+        };
++          # enable graphical session + users (alice, bob)
++          ../tests/common/x11.nix
++          ../tests/common/user-account.nix
++        ];
++
++        services.xserver.enable = true;
++        test-support.displayManager.auto.user = "alice";
++
++        programs.chromium.enable = true;
++        programs.chromium.extensions = [
++          "cgffilbpcibhmcfbgggfhfolhkfbhmik" # Immersive Web Emulator (XR)
++          "lfhmikememgdcahcdlaciloancbhjino" # CORS Unblock
++        ];
++
++        environment.systemPackages = with pkgs; [
++          chromium
++          xdotool # automate clicks
++        ];
++
++        # browser requires more memory
++        virtualisation.memorySize = 4096;
 +      };
-+      default = { };
-+      description = "0WM config settings.";
-+    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    programs.zwm-client.finalPackage = cfg.package.override {
-+      inherit configFile;
-+    };
++  enableOCR = true;
 +
-+    environment.systemPackages = [
-+      cfg.finalPackage
++  testScript =
++    { nodes, ... }:
++    let
++      user = nodes.machine.users.users.alice;
++      bus = "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${toString user.uid}/bus";
++    in
++    # python
++    ''
++      def click_position(x: int, y: int):
++        machine.succeed(f"su - alice -c 'DISPLAY=:0 ${bus} xdotool mousemove --sync {x} {y} click 1'")
++        machine.sleep(1)
 +
-+      # TODO: hide behind a debug option?
-+      pkgs._0wm-opmode
-+      pkgs._0wm-server.ap-mock
-+    ];
++      def click_start():
++        machine.wait_for_text(r"(Click|here|start)")
++        click_position(513, 467)
++
++      start_all()
++
++      machine.wait_for_unit("zwm-server.service")
++
++      machine.succeed("mkdir -p /logs")
++
++      machine.succeed("0wm-client &> /logs/client.log &")
++      machine.succeed("0wm-opmode &> /logs/opmode.log &")
++      machine.succeed("0wm-ap-mock &> /logs/ap-mock.log &")
++
++      machine.wait_for_x()
++
++      # open browser
++      machine.succeed("su - alice -c 'DISPLAY=:0 ${bus} chromium http://127.0.0.1:${toString ports.client} >&2 &'")
++
++      click_start()
++
++      # allow location permissions
++      machine.wait_for_text(r"(Allow|visiting|site|this time|location)")
++      click_position(294, 229)
++
++      # start scan
++      machine.sleep(5)
++      click_position(982, 450)
++
++      msg = '\"GET /cgi-bin/scan/radio0 HTTP/1.1\" 200'
++      machine.wait_until_succeeds(f"grep -q {msg} /logs/ap-mock.log")
++    '';
++
++  # Debug interactively with:
++  # - nix run -f . nixosTests._0wm.driverInteractive -L
++  # - run_tests()
++  interactive.sshBackdoor.enable = true; # ssh -o User=root vsock/3
++  interactive.nodes = {
++    machine =
++      { lib, ... }:
++      {
++        # forward ports from VM to host
++        virtualisation.forwardPorts = map (port: {
++          from = "host";
++          host.port = port;
++          guest.port = port;
++        }) (lib.attrValues ports);
++
++        # forwarded ports need to be accessible
++        networking.firewall.enable = false;
++
++        # make ports reachable on host and VM
++        environment.variables = lib.genAttrs [
++          "CLIENT_ADDRESS"
++          "OP_MODE_ADDRESS"
++          "AP_MOCK_ADDRESS"
++        ] (_: "0.0.0.0");
++      };
 +  };
 +}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 665615ca3806..4b9c8be065f8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -233,6 +233,7 @@ in
+   # NixOS vm tests and non-vm unit tests
+ 
+   # keep-sorted start case=no numeric=no block=yes
++  _0wm = runTest ./0wm.nix;
+   _3proxy = runTest ./3proxy.nix;
+   aaaaxy = runTest ./aaaaxy.nix;
+   accountsservice = runTest ./accountsservice.nix;
