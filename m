@@ -1,36 +1,27 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: clean up rebuild avoidance
-Date: Tue, 24 Nov 2026 15:41:05 +0000
-Message-ID: <592625.patch.257152458e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <592625@nixpkgs.nixlore.dev>
-References: <592625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] penpot-desktop: 0.23.2 -> 1.0.1
+Date: Tue, 24 Nov 2026 15:41:15 +0000
+Message-ID: <592613.c7136443437@nixpkgs.nixlore.dev>
+In-Reply-To: <592613@nixpkgs.nixlore.dev>
+References: <592613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592625/commits/257152458e5d49c5e62c050b82a8bf1afe58f928
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592613#issuecomment-7136443437
+X-GitHub-Login: NTBBloodbath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fbefe2c255e183f166a261a33aba77c103816205)
----
- pkgs/development/compilers/go/generic.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
-index f9b6aec36897..157a84ca4cb7 100644
---- a/pkgs/development/compilers/go/generic.nix
-+++ b/pkgs/development/compilers/go/generic.nix
-@@ -64,10 +64,9 @@ lib.extendMkDerivation {
-           inherit tzdata;
-         })
-         ./remove-tools-1.11.patch
-+        ./go-env-go_ldso.patch
-       ]
--      ++ patches
--      # Rebuild avoidance
--      ++ [ ./go-env-go_ldso.patch ];
-+      ++ patches;
- 
-       env = {
-         # These control the architectures we're building the toolchain itself for in make.bash.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592613`
+Commit: `0b45cad7f807864912a91806b847698a57c7ddc6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- penpot-desktop
