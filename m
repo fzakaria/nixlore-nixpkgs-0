@@ -1,17 +1,29 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.129 -> 3.16.132
-Date: Tue, 24 Nov 2026 08:58:32 +0000
-Message-ID: <592426.r6036285441@nixpkgs.nixlore.dev>
-In-Reply-To: <592426@nixpkgs.nixlore.dev>
-References: <592426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fex: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 08:59:59 +0000
+Message-ID: <592455.c7126826902@nixpkgs.nixlore.dev>
+In-Reply-To: <592455@nixpkgs.nixlore.dev>
+References: <592455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592426#pullrequestreview-6036285441
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592455#issuecomment-7126826902
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592455`
+Commit: `9a943ff4338f891111473ead547f4bd056ac4d60`
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- fex-headless
+- fex
+- muvm
