@@ -1,27 +1,17 @@
 From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ant: build from source
-Date: Tue, 24 Nov 2026 15:06:07 +0000
-Message-ID: <592514.rc4682015521@nixpkgs.nixlore.dev>
-In-Reply-To: <592514.rc4681868371@nixpkgs.nixlore.dev>
-References: <592514@nixpkgs.nixlore.dev> <592514.rc4681868371@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 15:06:13 +0000
+Message-ID: <592514.rc4682016926@nixpkgs.nixlore.dev>
+In-Reply-To: <592514.rc4681885749@nixpkgs.nixlore.dev>
+References: <592514@nixpkgs.nixlore.dev> <592514.rc4681885749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592514#discussion_r4682015521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592514#discussion_r4682016926
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
-> @@ -2,83 +2,57 @@
-> [...]
-> -
-> -    LOCALCLASSPATH="\$ANT_HOME/lib/ant-launcher.jar\''${LOCALCLASSPATH:+:}\$LOCALCLASSPATH"
-> +  nativeBuildInputs = [ makeWrapper ];
-> 
-> -    if [ -n "\$ANT_LIB" ]; then
-> -        ANT_LIB_ARG="-Dant.library.dir=\$ANT_LIB"
-> -    fi
-> +  JAVA_HOME = jdk.home;
 
 Done
