@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "glop102" <glop102@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.8.1 -> 0.9.1
-Date: Tue, 24 Nov 2026 15:17:47 +0000
-Message-ID: <592323.merged.1795533467@nixpkgs.nixlore.dev>
-In-Reply-To: <592323@nixpkgs.nixlore.dev>
-References: <592323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
+Date: Tue, 24 Nov 2026 15:26:12 +0000
+Message-ID: <592304.rc4682305897@nixpkgs.nixlore.dev>
+In-Reply-To: <592304.rc4675021258@nixpkgs.nixlore.dev>
+References: <592304@nixpkgs.nixlore.dev> <592304.rc4675021258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592323
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304#discussion_r4682305897
+X-GitHub-Login: glop102
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cbadf86d30f0c76c168c329e03e1466101f2924.
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -158,6 +158,16 @@ cargoSetupBuildJobs() {
+> [...]
+> +# build dependencies and proc macros can probe libraries for the Nix host.
+> +cargoSetupPkgConfig() {
+> +  if [[ -n "${PKG_CONFIG_FOR_BUILD-}" && ! -v HOST_PKG_CONFIG ]]; then
+> +    export HOST_PKG_CONFIG="$PKG_CONFIG_FOR_BUILD"
+> +  fi
+> +}
+> +
+> +postHooks+=(cargoSetupPkgConfig)
+
+moving it to preConfigureHooks
