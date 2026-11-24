@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] release-26.11 CI changes
-Date: Tue, 24 Nov 2026 20:21:21 +0000
-Message-ID: <592683.merged.1795551681@nixpkgs.nixlore.dev>
-In-Reply-To: <592683@nixpkgs.nixlore.dev>
-References: <592683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.php-cs-fixer: 3.95.30 -> 3.95.32; fix update script
+Date: Tue, 24 Nov 2026 20:22:35 +0000
+Message-ID: <592636.merged.1795551755@nixpkgs.nixlore.dev>
+In-Reply-To: <592636@nixpkgs.nixlore.dev>
+References: <592636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592683
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592636
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2c087720ed8c24b687c3e8abba03432f7e1f9d10.
+Merged into master as 63123bb2b571a2aee8c478b34c48be43517dae30.
