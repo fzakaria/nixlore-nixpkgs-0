@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611231 -> 0.1.202611241
-Date: Tue, 24 Nov 2026 15:04:45 +0000
-Message-ID: <592497.merged.1795532685@nixpkgs.nixlore.dev>
-In-Reply-To: <592497@nixpkgs.nixlore.dev>
-References: <592497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ant: build from source
+Date: Tue, 24 Nov 2026 15:06:07 +0000
+Message-ID: <592514.rc4682015521@nixpkgs.nixlore.dev>
+In-Reply-To: <592514.rc4681868371@nixpkgs.nixlore.dev>
+References: <592514@nixpkgs.nixlore.dev> <592514.rc4681868371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592497
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592514#discussion_r4682015521
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13c9661725edc6b4eb78588010c7bc62c9ed151b.
+> diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
+> @@ -2,83 +2,57 @@
+> [...]
+> -
+> -    LOCALCLASSPATH="\$ANT_HOME/lib/ant-launcher.jar\''${LOCALCLASSPATH:+:}\$LOCALCLASSPATH"
+> +  nativeBuildInputs = [ makeWrapper ];
+> 
+> -    if [ -n "\$ANT_LIB" ]; then
+> -        ANT_LIB_ARG="-Dant.library.dir=\$ANT_LIB"
+> -    fi
+> +  JAVA_HOME = jdk.home;
+
+Done
