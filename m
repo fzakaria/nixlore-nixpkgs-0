@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yardstick: init at 0.17.0
-Date: Tue, 24 Nov 2026 15:54:28 +0000
-Message-ID: <588454.merged.1795535668@nixpkgs.nixlore.dev>
-In-Reply-To: <588454@nixpkgs.nixlore.dev>
-References: <588454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-11-03 -> 0.99.0-unstable-2026-11-05
+Date: Tue, 24 Nov 2026 16:38:15 +0000
+Message-ID: <588438.c7137975652@nixpkgs.nixlore.dev>
+In-Reply-To: <588438@nixpkgs.nixlore.dev>
+References: <588438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588454
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588438#issuecomment-7137975652
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e4c6dff914f2b78287fc036eaa903f3ff088e7.
+@NixOS/nixpkgs-merge-bot merge
