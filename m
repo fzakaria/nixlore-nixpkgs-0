@@ -1,19 +1,17 @@
-From: "brancengregory" <brancengregory@users.noreply.github.com>
+From: "justkrysteq" <justkrysteq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arf: 0.7.1 -> 0.7.2
-Date: Mon, 23 Nov 2026 19:38:18 +0000
-Message-ID: <590883.r6028223084@nixpkgs.nixlore.dev>
-In-Reply-To: <590883@nixpkgs.nixlore.dev>
-References: <590883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.88.0 -> 2.98.0
+Date: Tue, 24 Nov 2026 15:52:47 +0000
+Message-ID: <590905.r6042665879@nixpkgs.nixlore.dev>
+In-Reply-To: <590905@nixpkgs.nixlore.dev>
+References: <590905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590883#pullrequestreview-6028223084
-X-GitHub-Login: brancengregory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590905#pullrequestreview-6042665879
+X-GitHub-Login: justkrysteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: brancengregory <brancengregory@users.noreply.github.com>
+Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
