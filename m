@@ -1,15 +1,19 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 2.7.2 -> 2.7.8
-Date: Tue, 24 Nov 2026 09:38:50 +0000
-Message-ID: <592337.c7127696775@nixpkgs.nixlore.dev>
-In-Reply-To: <592337@nixpkgs.nixlore.dev>
-References: <592337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaugePlugins.ruby: 0.9.3 -> 1.1.1
+Date: Tue, 24 Nov 2026 10:35:58 +0000
+Message-ID: <592324.r6037651881@nixpkgs.nixlore.dev>
+In-Reply-To: <592324@nixpkgs.nixlore.dev>
+References: <592324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592337#issuecomment-7127696775
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592324#pullrequestreview-6037651881
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2.7.7 was just released
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
