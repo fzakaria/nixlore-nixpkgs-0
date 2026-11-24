@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] valgrind: enable strictDeps, enable structuredAttrs
-Date: Mon, 23 Nov 2026 21:09:56 +0000
-Message-ID: <577819.merged.1795468196@nixpkgs.nixlore.dev>
-In-Reply-To: <577819@nixpkgs.nixlore.dev>
-References: <577819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libipld: 3.4.1 -> 3.5.0
+Date: Tue, 24 Nov 2026 04:03:22 +0000
+Message-ID: <577618.merged.1795493002@nixpkgs.nixlore.dev>
+In-Reply-To: <577618@nixpkgs.nixlore.dev>
+References: <577618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577819
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577618
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eca541073706579503f550bcba7916085e480dfd.
+Merged into master as 7a3ca19177aa0f0599daa8fbc28a3858f24a949d.
