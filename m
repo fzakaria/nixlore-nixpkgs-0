@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actions-languageserver: 0.3.61 -> 0.3.62
-Date: Tue, 24 Nov 2026 00:42:18 +0000
-Message-ID: <592360.patch.30e1468b60d9@nixpkgs.nixlore.dev>
-In-Reply-To: <592360@nixpkgs.nixlore.dev>
-References: <592360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bump2version: migrate toPythonApplication wrapper to by-name
+Date: Tue, 24 Nov 2026 00:45:29 +0000
+Message-ID: <592361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592360/commits/30e1468b60d9f1097291fc21865c7bf56a798caa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592361
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/actions-languageserver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+migrate toPythonApplication wrapper to by-name
 
-diff --git a/pkgs/by-name/ac/actions-languageserver/package.nix b/pkgs/by-name/ac/actions-languageserver/package.nix
-index ed9dbaa1fd75..80bb3a95beb3 100644
---- a/pkgs/by-name/ac/actions-languageserver/package.nix
-+++ b/pkgs/by-name/ac/actions-languageserver/package.nix
-@@ -8,14 +8,14 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "actions-languageserver";
--  version = "0.3.61";
-+  version = "0.3.62";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "languageservices";
-     tag = "release-v${finalAttrs.version}";
--    hash = "sha256-hNb4QcgBYfoiaa/X4BZeahiHsF11UwdNa4d+nh8sb3M=";
-+    hash = "sha256-FF8DhHxMaYG3dQmTn4fO45hJqf1ALBkrslBRcN5m+yE=";
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-       ${lib.getExe jq} 'del(.packages[].devDependencies.["rest-api-description"])' $out/package-lock.json | ${moreutils}/bin/sponge $out/package-lock.json
-@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
- 
-   npmWorkspace = "languageserver";
- 
--  npmDepsHash = "sha256-OozKfgupmOYX4LnKnPFw14sWD/yjRPk7a63hoJ4LD/Y=";
-+  npmDepsHash = "sha256-4i6z4SmgVpxj+LFBUptcubiuGGYeQtzN66LP4xJpgV0=";
- 
-   preBuild = ''
-     patchShebangs .
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592361
+base-commit: dfb37f01441567576179fbabef233faa3f458ea6
