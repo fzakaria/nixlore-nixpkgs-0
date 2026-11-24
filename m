@@ -1,12 +1,12 @@
 From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocm-bandwidth-test: remove
-Date: Tue, 24 Nov 2026 15:54:25 +0000
-Message-ID: <579509.c7136810100@nixpkgs.nixlore.dev>
-In-Reply-To: <579509@nixpkgs.nixlore.dev>
-References: <579509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocmUpdateScript: take maxMajor and tagPrefixes
+Date: Tue, 24 Nov 2026 15:54:27 +0000
+Message-ID: <579510.c7136811045@nixpkgs.nixlore.dev>
+In-Reply-To: <579510@nixpkgs.nixlore.dev>
+References: <579510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579509#issuecomment-7136810100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579510#issuecomment-7136811045
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,6 @@ Hi all, a quick update on this series:
 - **Rebuilt** the ROCm 10.1 stack and its consumers on x86_64-linux: 142 derivations from source, including torch 2.15.0 (Python 3.13 and 3.14), vllm, ollama, llama-cpp and blender
 - **Tested** on real GPUs, gfx1102 (Radeon Pro W7500) and gfx906 (MI50): all smoke tests pass, with the same results as before the rebase (table in #579527)
 - **Known failures, both from master:** opensplat (C++20, fixed by #553190), and mslk → xformers → vllm (unpackaged flydsl, fixed by the new #592609)
-- **In this PR:** the release note moved from `rl-2611` to `rl-2705`
+- **In this PR:** no changes beyond the rebase
 
 Thanks for taking a look!
