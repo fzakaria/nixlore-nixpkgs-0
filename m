@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] ada: 4.0.0 -> 4.1.1
-Date: Tue, 24 Nov 2026 17:57:00 +0000
-Message-ID: <592659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ada: 4.0.0 -> 4.1.1
+Date: Tue, 24 Nov 2026 17:57:01 +0000
+Message-ID: <592659.patch.4e7b5efad426@nixpkgs.nixlore.dev>
+In-Reply-To: <592659@nixpkgs.nixlore.dev>
+References: <592659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592659/commits/4e7b5efad426289b533d794c5a7981226899686b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #591681.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a6b17131bf09117c3dc23b359873eec511c6838a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592659
-base-commit: 80e6613af2531e9b4b59f74aa7fa8f811f259b80
+ pkgs/by-name/ad/ada/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
+index 1b94fac3cef7..a2e016096e24 100644
+--- a/pkgs/by-name/ad/ada/package.nix
++++ b/pkgs/by-name/ad/ada/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ada";
+-  version = "4.0.0";
++  version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ada-url";
+     repo = "ada";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TvjoLUKO2+YgS1mlyglLb+rBLTO/SWSBVA2S34Z6kMI=";
++    hash = "sha256-Rwn8bKG6PEVUMCj0Oz6/BGFRH25IoyGf1iMWvGXm4r4=";
+   };
+ 
+   outputs = [
