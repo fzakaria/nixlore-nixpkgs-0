@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgsrip: 0.2.1 -> 0.3.0
-Date: Tue, 24 Nov 2026 00:10:38 +0000
-Message-ID: <592338.patch.b9e7c4644871@nixpkgs.nixlore.dev>
-In-Reply-To: <592338@nixpkgs.nixlore.dev>
-References: <592338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubash: init at 1.5.1 & default runtime shell
+Date: Tue, 24 Nov 2026 00:14:19 +0000
+Message-ID: <592305.r6031626031@nixpkgs.nixlore.dev>
+In-Reply-To: <592305@nixpkgs.nixlore.dev>
+References: <592305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592338/commits/b9e7c4644871522ba936cef8e5dd16799917e397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592305#pullrequestreview-6031626031
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgsrip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pg/pgsrip/package.nix b/pkgs/by-name/pg/pgsrip/package.nix
-index 72ef39f5de5d..d2b8eb3edad2 100644
---- a/pkgs/by-name/pg/pgsrip/package.nix
-+++ b/pkgs/by-name/pg/pgsrip/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pgsrip";
--  version = "0.2.1";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ratoaq2";
-     repo = "pgsrip";
-     tag = finalAttrs.version;
--    hash = "sha256-jFFPrjWacUSCgjheLblvwKhbTFOB4sHvN5tyAhSJxhY=";
-+    hash = "sha256-tv5Fd6B9Fni7LEXmnZ0D14pfbOOlkO286N9848Xq80I=";
-   };
- 
-   # Before click 8.5.0 [1^], `ParamType` didn't have a `__class_getitem__` [2^],
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
