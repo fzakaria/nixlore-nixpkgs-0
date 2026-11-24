@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.looptime: 0.7 -> 0.9
+Subject: Re: [PATCH 0/1] jwt-cpp: 0.7.2 -> 0.7.3
 Date: Tue, 24 Nov 2026 22:15:04 +0000
-Message-ID: <592457.merged.1795558504@nixpkgs.nixlore.dev>
-In-Reply-To: <592457@nixpkgs.nixlore.dev>
-References: <592457@nixpkgs.nixlore.dev>
+Message-ID: <592461.merged.1795558504@nixpkgs.nixlore.dev>
+In-Reply-To: <592461@nixpkgs.nixlore.dev>
+References: <592461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592457
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592461
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f18cd3d65d1f3366ab2909f070883dcc5c8b3209.
+Merged into master as 63680493aba66ccd8d668953c4b57c630ce68828.
