@@ -1,76 +1,32 @@
-From: "Wes Mason" <wes@1stvamp.org>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knixl: init at 1.11.3
+Subject: [PATCH 1/3] beam27Packages.erlang: 27.3.4.19 -> 27.3.4.20
 Date: Tue, 24 Nov 2026 17:51:13 +0000
-Message-ID: <592656.patch.a86e01c551db@nixpkgs.nixlore.dev>
-In-Reply-To: <592656@nixpkgs.nixlore.dev>
-References: <592656@nixpkgs.nixlore.dev>
+Message-ID: <592657.patch.0445f9734673@nixpkgs.nixlore.dev>
+In-Reply-To: <592657@nixpkgs.nixlore.dev>
+References: <592657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592656/commits/a86e01c551db8d32e65e287214cb32285aa4ff39
-X-GitHub-Login: 1stvamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592657/commits/0445f9734673b5ce9794f893757e09aae9b44392
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.20
 ---
- pkgs/by-name/kn/knixl/package.nix | 50 +++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/kn/knixl/package.nix
+ pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/kn/knixl/package.nix b/pkgs/by-name/kn/knixl/package.nix
-new file mode 100644
-index 000000000000..34d75153361f
---- /dev/null
-+++ b/pkgs/by-name/kn/knixl/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  nixfmt,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "knixl";
-+  version = "1.11.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "1stvamp";
-+    repo = "knixl";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RBMKQssJQ/+jPYKmTE+GcsCuSepBhEY1PaPJ2y6tpFs=";
-+  };
-+
-+  cargoHash = "sha256-WFTcyG2uXp7WRkO4skP9DXBDUco1BUe0aAVl4FhSKJ0=";
-+
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # always prefer nixfmt in project prefix, as nixfmt is pinned in the lockfile as knixl formats
-+  # what it generates and different versions of nixfmt would create drift and version skew.
-+  postInstall = ''
-+    wrapProgram $out/bin/knixl --suffix PATH : ${lib.makeBinPath [ nixfmt ]}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Generate maintainable, human-readable Nix from small amounts of opinionated KDL";
-+    homepage = "https://knixl.dev";
-+    changelog = "https://github.com/1stvamp/knixl/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [ _1stvamp ];
-+    mainProgram = "knixl";
-+  };
-+})
+diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
+index aa78964c03c2..ae8f1cde20b7 100644
+--- a/pkgs/development/interpreters/erlang/27.nix
++++ b/pkgs/development/interpreters/erlang/27.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
+ 
+ genericBuilder {
+-  version = "27.3.4.19";
+-  hash = "sha256-C063keymnQ43LN0AOyG9CsiVCoaitgXHG1hhvM2iTvo=";
++  version = "27.3.4.20";
++  hash = "sha256-HPuiLm2mH+KlWOvtLufcn81sxEqNqc2XZ1fhazf98mA=";
+ }
