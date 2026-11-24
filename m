@@ -1,15 +1,32 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.156.0 -> 1.157.0
-Date: Tue, 24 Nov 2026 18:30:19 +0000
-Message-ID: <592402.merged.1795545019@nixpkgs.nixlore.dev>
-In-Reply-To: <592402@nixpkgs.nixlore.dev>
-References: <592402@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ltspice
+Date: Tue, 24 Nov 2026 18:48:49 +0000
+Message-ID: <592355.c7141187749@nixpkgs.nixlore.dev>
+In-Reply-To: <592355@nixpkgs.nixlore.dev>
+References: <592355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592402
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592355#issuecomment-7141187749
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 888a54a84f2874d94dd0f8ed8ad0ed31bbcba932.
+the fix is in https://github.com/NixOS/nixpkgs/pull/582240
+till the backport reaches stable you could add this overlay to fix the build
+```
+    nixpkgs.overlays = [
+      (prev: final: {
+        msitools = final.msitools.overrideAttrs {
+          patches = [
+            # Cherry-picked from upstream to fix test failure. Drop for ver >= 0.106
+            (prev.fetchpatch2 {
+              name = "libmsi-open-0-byte-streams-with-libgsf-1.14.59.patch";
+              url = "https://gitlab.gnome.org/GNOME/msitools/-/commit/fc2daea77a1186a946304c930727223333266a1b.patch?full_index=1";
+              hash = "sha256-SomD7V5pb8Ai9io7FLS7W3MnqsRxMsPwLlNVBwmgerY=";
+            })
+          ];
+        };
+      })
+    ];
+```
