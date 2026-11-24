@@ -1,31 +1,73 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losslesscut, losslesscut-bin: update to 3.70.2
-Date: Tue, 24 Nov 2026 18:46:50 +0000
-Message-ID: <592557.c7141141304@nixpkgs.nixlore.dev>
-In-Reply-To: <592557@nixpkgs.nixlore.dev>
-References: <592557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janus-gateway: 1.4.3 -> 1.4.5
+Date: Tue, 24 Nov 2026 20:32:56 +0000
+Message-ID: <592558.c7143715332@nixpkgs.nixlore.dev>
+In-Reply-To: <592558@nixpkgs.nixlore.dev>
+References: <592558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592557#issuecomment-7141141304
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592558#issuecomment-7143715332
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for my mistake, at a glance it felt like a "SNAPSHOT" version of it, I should have looked more into it.
+## :white_check_mark: `nixpkgs-review` result
 
-Nevermind. It was my mistake not checking the update script carefully enough to prevent it from going nut.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-> Is the change for the `losslesscut-bin` package still valid?
+Command: `nixpkgs-review pr 592558`
+Commit: [`8cbde61abcb0a3aa255359fa0ba35ff883d64166`](https://github.com/NixOS/nixpkgs/commit/8cbde61abcb0a3aa255359fa0ba35ff883d64166) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cbde61abcb0a3aa255359fa0ba35ff883d64166..pull/592558/head))
+Merge: [`d930efdcffbc996aeb49c6d52a4a6c12c44a085e`](https://github.com/NixOS/nixpkgs/commit/d930efdcffbc996aeb49c6d52a4a6c12c44a085e)
 
-I think so.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45481381442/attempts/1
 
-In addition, it should probably be marked insecure on `master` to highlight the security implication of the Electron 42 EOL, but let's ping @teutat3s   for input on this matter first.
+Download packages from cache:
 
-> Also, my goal was to backport both packages on the latest stable version to the release branch after this PR. If we decide to update and backport the `losslesscut-bin` package, what should be done about `losslesscut` since it does not have a commit on `master` for the `3.70.2` version?
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/p4g00f5zrmiiwkrrl36bwdfc501alx9n-janus-gateway-1.4.4 \
+  /nix/store/q0yin4b8hxlv7ryc02pc16fqd1k9bf0b-janus-gateway-1.4.4-doc \
+  /nix/store/w6ixx3pi12zljqimb31fpzpq4d7a962g-ustreamer-6.67 \
+  /nix/store/v71dsvzl5npz04npar38pq29kmpq3ssp-janus-gateway-1.4.4-dev \
+  /nix/store/fhbwcpn03r6cj9zr7rsh57nw1sxqplmg-janus-gateway-1.4.4-man \
+  /nix/store/gy2ifhhdjzdqv8d6nmh1i8hakhziz659-ustreamer-6.67
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/s4ssnv10a5fc3ry2p65zabgkxfy53rdw-janus-gateway-1.4.4-doc \
+  /nix/store/8yjwlqxwf7vk9nf6gf7lxmpwgklnl8bc-janus-gateway-1.4.4 \
+  /nix/store/9xm7bjgachl9mj2x1jjd6n1psrvk9bbr-janus-gateway-1.4.4-dev \
+  /nix/store/c82qcv20lhyhk02ynrik0nx1cqlskq1c-janus-gateway-1.4.4-man \
+  /nix/store/z43b5j65l1arb0m2i4kp13ami973lsa0-ustreamer-6.67 \
+  /nix/store/m8f9q9i8i3s70p3zq5kwk037y2jrsj8y-ustreamer-6.67
+```
+---
+### `x86_64-linux`
 
-I tried to backport the source built `losslesscut`, but was blocked by the `master`-only yarn-berry update that changes the FOD hashes (therefore backward incompatible).
+  :white_check_mark: 3 packages built:
 
-I am uncertain whether our users would prefer a newer `losslesscut-bin` version or a consisstent `losslesscut` and `losslesscut-bin` version.
+- janus-gateway
+- python313Packages.ustreamer
+- ustreamer (python314Packages.ustreamer)
 
-Pinging @Br1ght0ne and @shelvacu
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- janus-gateway
+- ustreamer (python314Packages.ustreamer)
+- python313Packages.ustreamer
