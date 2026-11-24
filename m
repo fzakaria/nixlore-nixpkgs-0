@@ -1,39 +1,27 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "Circuit-Overtime" <Circuit-Overtime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocketchat-desktop: 4.19.3 -> 4.19.4
-Date: Tue, 24 Nov 2026 08:51:10 +0000
-Message-ID: <592488.patch.277d55a891fc@nixpkgs.nixlore.dev>
-In-Reply-To: <592488@nixpkgs.nixlore.dev>
-References: <592488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plum: init at 2.2.0
+Date: Tue, 24 Nov 2026 08:51:16 +0000
+Message-ID: <592489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592488/commits/277d55a891fcff0669a50b8e3c74336118967895
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592489
+X-GitHub-Login: Circuit-Overtime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.4
----
- pkgs/by-name/ro/rocketchat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**First commit:** Adds a new package, `plum`, version `2.2.0`, under `pkgs/by-name/pl/plum/`.
 
-diff --git a/pkgs/by-name/ro/rocketchat-desktop/package.nix b/pkgs/by-name/ro/rocketchat-desktop/package.nix
-index dceaba6a06e6..efa7008c3705 100644
---- a/pkgs/by-name/ro/rocketchat-desktop/package.nix
-+++ b/pkgs/by-name/ro/rocketchat-desktop/package.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocketchat-desktop";
--  version = "4.19.3";
-+  version = "4.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "RocketChat";
-     repo = "Rocket.Chat.Electron";
-     tag = finalAttrs.version;
--    hash = "sha256-6G43E11jYTqsTDCDM6VShMfdt2TwMW3oCto2YHDbaSM=";
-+    hash = "sha256-/9iIC2+pjV+nAOxxygtRgm6sCdYL7wDSmiRUS/1KEEw=";
- 
-     # Remove after upstream updates to Yarn 4.15
-     # https://github.com/RocketChat/Rocket.Chat.Electron/blob/master/package.json#L187
+**About:** Plum is the compiler, virtual machine, and toolchain for the Plumlang programming language, distributed as a single binary.
+
+**Homepage:** https://plum.elixpo.com/  
+**Source:** https://github.com/plumlang/plumlang  
+**License:** Apache-2.0
+
+The package is built from source using `make` and has no dependencies other than a C compiler.
+
+**Second commit:** Adds `Circuit-Overtime` to `maintainers/maintainer-list.nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592489
+base-commit: 1c86e16bde77dbba351a539f4e71694db98f4ad8
