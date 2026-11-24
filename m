@@ -1,32 +1,29 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ltspice
-Date: Tue, 24 Nov 2026 18:48:49 +0000
-Message-ID: <592355.c7141187749@nixpkgs.nixlore.dev>
-In-Reply-To: <592355@nixpkgs.nixlore.dev>
-References: <592355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fex: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 19:08:54 +0000
+Message-ID: <592455.c7141668623@nixpkgs.nixlore.dev>
+In-Reply-To: <592455@nixpkgs.nixlore.dev>
+References: <592455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592355#issuecomment-7141187749
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592455#issuecomment-7141668623
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the fix is in https://github.com/NixOS/nixpkgs/pull/582240
-till the backport reaches stable you could add this overlay to fix the build
-```
-    nixpkgs.overlays = [
-      (prev: final: {
-        msitools = final.msitools.overrideAttrs {
-          patches = [
-            # Cherry-picked from upstream to fix test failure. Drop for ver >= 0.106
-            (prev.fetchpatch2 {
-              name = "libmsi-open-0-byte-streams-with-libgsf-1.14.59.patch";
-              url = "https://gitlab.gnome.org/GNOME/msitools/-/commit/fc2daea77a1186a946304c930727223333266a1b.patch?full_index=1";
-              hash = "sha256-SomD7V5pb8Ai9io7FLS7W3MnqsRxMsPwLlNVBwmgerY=";
-            })
-          ];
-        };
-      })
-    ];
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592455`
+Commit: `5b862472077d6c7229a29bafb2af2996d73693fe`
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- fex-headless
+- fex
+- muvm
