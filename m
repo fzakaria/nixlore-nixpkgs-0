@@ -1,35 +1,32 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] pythonPackages/neuron-full: remove
-Date: Tue, 24 Nov 2026 19:50:31 +0000
-Message-ID: <592689.patch.345692c1a90a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] pkgs/nixops: convert to python module
+Date: Tue, 24 Nov 2026 19:50:32 +0000
+Message-ID: <592689.patch.bb09eeaad8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <592689@nixpkgs.nixlore.dev>
 References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/345692c1a90a7eb73a48cfaedbf700eed4249469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/bb09eeaad8dcb24554759881533e2e1e18fc0563
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails evaluation on instantiation. It's only used inside
-`neuronpy`, so inline it there.
+Prevents an error on instantiation.
 ---
- pkgs/top-level/python-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/nixops/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9636520fb335..c2713698ba61 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12194,9 +12194,7 @@ self: super: with self; {
- 
-   neurokit2 = callPackage ../development/python-modules/neurokit2 { };
- 
--  neuron-full = pkgs.neuron-full.override { python3 = python; };
--
--  neuronpy = toPythonModule neuron-full;
-+  neuronpy = toPythonModule (pkgs.neuron-full.override { python3 = python; });
- 
-   nevow = callPackage ../development/python-modules/nevow { };
- 
+diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
+index 8dc8c1bb8c44..95c71625ca57 100644
+--- a/pkgs/applications/networking/cluster/nixops/default.nix
++++ b/pkgs/applications/networking/cluster/nixops/default.nix
+@@ -23,7 +23,7 @@ let
+       packageOverrides =
+         self: super:
+         {
+-          nixops = self.callPackage ./unwrapped.nix { };
++          nixops = self.toPythonModule (self.callPackage ./unwrapped.nix { });
+         }
+         // (this.plugins self super);
+     };
