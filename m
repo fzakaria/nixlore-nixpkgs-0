@@ -1,55 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gcr-ssh-agent: fix usage over ssh
-Date: Tue, 24 Nov 2026 20:25:43 +0000
-Message-ID: <592697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gcr-ssh-agent: fix usage over ssh
+Date: Tue, 24 Nov 2026 20:25:44 +0000
+Message-ID: <592697.patch.4e4935963b16@nixpkgs.nixlore.dev>
+In-Reply-To: <592697@nixpkgs.nixlore.dev>
+References: <592697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592697/commits/4e4935963b16dce45d8ccadebcdd5590ed8d7c53
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Explicitly set SSH_AUTH_SOCK to the gcr-ssh-agent socket, if not set
 before. This fixes usage over ssh, or other logins that do not inherit
 the systemd user environment.
-
-I tested my system with it (on NixOS 26.05), and now I get ssh-agent functionality out of the box over ssh, where before it would only work in the graphical/desktop environment.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592697
-base-commit: 63123bb2b571a2aee8c478b34c48be43517dae30
+ nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
+index eb1bad3b15c4..db498847fb67 100644
+--- a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
++++ b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
+@@ -40,6 +40,14 @@ in
+         These options conflict because only one SSH agent can be installed at a time.'';
+     };
+ 
++    environment.extraInit = ''
++      # For non-graphical logins. (Or, any login not inheriting the systemd
++      # user environment.)
++      if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
++        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
++      fi
++    '';
++
+     systemd = {
+       packages = [ cfg.package ];
+       user.services.gcr-ssh-agent.wantedBy = [ "default.target" ];
