@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] ocamlPackages.cmdliner: 2.1.1 -> 2.1.2
-Date: Tue, 24 Nov 2026 08:39:30 +0000
-Message-ID: <592467.merged.1795509570@nixpkgs.nixlore.dev>
-In-Reply-To: <592467@nixpkgs.nixlore.dev>
-References: <592467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adwsteamgtk: 0.9.1 -> 0.9.2
+Date: Tue, 24 Nov 2026 08:44:03 +0000
+Message-ID: <592484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592484
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 8256078be845f3aeb144a1bb9f40908ddd2ed762.
+Update __adwsteamgtk__ from 0.9.1 to 0.9.2.
+
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Built locally with `nix-build -A adwsteamgtk`.
+  - [x] Verified binary with `./result/bin/adwsteamgtk --help`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592484
+base-commit: bacdfce5ddaf0c0adc2be662c8e8c14d647c2f28
