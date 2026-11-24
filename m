@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] yt-dlp: 2026.10.26 -> 2026.11.23
-Date: Tue, 24 Nov 2026 11:37:05 +0000
-Message-ID: <592529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yt-dlp: 2026.10.26 -> 2026.11.23
+Date: Tue, 24 Nov 2026 11:37:06 +0000
+Message-ID: <592529.patch.2f6e0d168664@nixpkgs.nixlore.dev>
+In-Reply-To: <592529@nixpkgs.nixlore.dev>
+References: <592529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592529/commits/2f6e0d1686640d6684ffa4e2ae89df027855fab5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #592367.
+Diff: https://github.com/yt-dlp/yt-dlp/compare/2026.10.26...2026.11.23
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/Changelog.md
+(cherry picked from commit 0272ac610273d98374bc71fc70225ab224cb18eb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592529
-base-commit: ed48181cbe819c281a5834795e59bfe1b1664f31
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index 71d713a2e3ef..5d3fac867036 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -32,14 +32,14 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2026.10.26";
++  version = "2026.11.23";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yt-dlp";
+     repo = "yt-dlp";
+     tag = version;
+-    hash = "sha256-0gX99Q45+1L4eH0YK0942DVTq5Wwscq3Qkj+N/EjHek=";
++    hash = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
+   };
+ 
+   postPatch = ''
