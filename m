@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] home-assistant: 2026.11.2 -> 2026.11.3
-Date: Tue, 24 Nov 2026 01:06:57 +0000
-Message-ID: <592317.merged.1795482417@nixpkgs.nixlore.dev>
-In-Reply-To: <592317@nixpkgs.nixlore.dev>
-References: <592317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 01:10:05 +0000
+Message-ID: <592344.r6032096990@nixpkgs.nixlore.dev>
+In-Reply-To: <592344@nixpkgs.nixlore.dev>
+References: <592344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592317
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592344#pullrequestreview-6032096990
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 568a55ef1814ad243735e7909aea84f669b408ef.
+Approved.
+
+The diff looks good to me. The patch is merged upstream, so it should be stable.
+
+Reviewed-by: magicquark <magicquark@users.noreply.github.com>
