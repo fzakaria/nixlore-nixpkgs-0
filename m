@@ -1,34 +1,55 @@
-From: "Mio" <mio@mio19.uk>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbittorrent-enhanced: fix Darwin build with Qt 6.12
-Date: Tue, 24 Nov 2026 07:15:00 +0000
-Message-ID: <592454.patch.419ecd481c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <592454@nixpkgs.nixlore.dev>
-References: <592454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fex: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 07:15:40 +0000
+Message-ID: <592455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592454/commits/419ecd481c1d1b3086e232bec82d1ad72b25aa1a
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592455
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qb/qbittorrent-enhanced/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Hydra log: https://hydra.nixos.org/build/354488282
 
-diff --git a/pkgs/by-name/qb/qbittorrent-enhanced/package.nix b/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
-index 31ee4a365f90..d48125e026dc 100644
---- a/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
-+++ b/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
-@@ -16,6 +16,11 @@
-     hash = "sha256-frAmiYQekEzIgWeSqHVAlTY5u6j7eH8Nx8MaqHjZU9E=";
-   };
- 
-+  postPatch = (old.postPatch or "") + ''
-+    substituteInPlace src/gui/log/loglistview.cpp src/gui/optionsdialog.cpp \
-+      --replace-fail "#ifdef Q_OS_MAC" "#ifdef Q_OS_MACOS"
-+  '';
-+
-   meta = old.meta // {
-     description = "Unofficial enhanced version of qBittorrent, a BitTorrent client";
-     homepage = "https://github.com/c0re100/qBittorrent-Enhanced-Edition";
+Fixes build error due to CMake 4.5 with upstreamed patched.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592455
+base-commit: 9b6df5821fe42c7e10cb45273c746dd9d50391f4
