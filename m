@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] purple-ssh: init at 3.34.2
-Date: Tue, 24 Nov 2026 15:56:35 +0000
-Message-ID: <587566.c7136869455@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrot: 1.12.1 -> 2.0.0
+Date: Tue, 24 Nov 2026 21:08:32 +0000
+Message-ID: <587587.r6047437953@nixpkgs.nixlore.dev>
+In-Reply-To: <587587@nixpkgs.nixlore.dev>
+References: <587587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-7136869455
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587587#pullrequestreview-6047437953
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8055
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
