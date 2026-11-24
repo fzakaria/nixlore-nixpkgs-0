@@ -1,49 +1,42 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pelican-wings: 1.0.0-rc.2 -> 1.0.0-rc.3
-Date: Tue, 24 Nov 2026 17:08:59 +0000
-Message-ID: <592649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pelican-wings: 1.0.0-rc.2 -> 1.0.0-rc.3
+Date: Tue, 24 Nov 2026 17:09:00 +0000
+Message-ID: <592649.patch.18c27e417f12@nixpkgs.nixlore.dev>
+In-Reply-To: <592649@nixpkgs.nixlore.dev>
+References: <592649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592649/commits/18c27e417f12442172b54163b69537433debe014
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592649
-base-commit: f9f2588a4eae7eab0a071091117cb736c49da841
+ pkgs/by-name/pe/pelican-wings/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pe/pelican-wings/package.nix b/pkgs/by-name/pe/pelican-wings/package.nix
+index 0fcd3309bf17..60bc02964505 100644
+--- a/pkgs/by-name/pe/pelican-wings/package.nix
++++ b/pkgs/by-name/pe/pelican-wings/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pelican-wings";
+-  version = "1.0.0-rc.2";
++  version = "1.0.0-rc.3";
+ 
+   src = fetchFromGitHub {
+     owner = "pelican";
+     repo = "wings";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BYrBL1zXygPLZKGfsLrrRDzIrTWvSn5F1Z3sVoTgGTA=";
++    hash = "sha256-ycTb0LgwRHTEfo9sCiriYL4XoyGtDWa7bs2VgCZdp0g=";
+   };
+ 
+-  vendorHash = "sha256-mOba5VECZIj+u9Dw1nOdaxom/zV4PltEE4QpqbHDdTw=";
++  vendorHash = "sha256-q5VAvf2jRew7wHSoGSI4t7hUrHJ/o0NbQ5c0JFybgCo=";
+ 
+   env.CGO_ENABLED = "0";
+ 
