@@ -1,23 +1,37 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freshrss: 1.30.2 -> 1.31.0
-Date: Tue, 24 Nov 2026 22:34:02 +0000
-Message-ID: <577082.rc4687458467@nixpkgs.nixlore.dev>
-In-Reply-To: <577082.patch.f461b3878b04@nixpkgs.nixlore.dev>
-References: <577082@nixpkgs.nixlore.dev> <577082.patch.f461b3878b04@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 22:39:23 +0000
+Message-ID: <577082.c7146489414@nixpkgs.nixlore.dev>
+In-Reply-To: <577082@nixpkgs.nixlore.dev>
+References: <577082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577082#discussion_r4687458467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577082#issuecomment-7146489414
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/freshrss/updater.nix b/nixos/tests/freshrss/updater.nix
-> @@ -14,7 +14,7 @@ in
->        services.freshrss = {
->          enable = true;
->          baseUrl = "http://localhost";
-> -        passwordFile = pkgs.writeText "password" "secret";
-> +        passwordFile = pkgs.writeText "password" "secret123";
+## `nixpkgs-review` result
 
-at least 7 characters
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577082 --additional-package freshrss.tests`
+Commit: `f461b3878b046dd6bc2d76a907f72c8f04ce62cb`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 tests built:
+
+- freshrss.tests.freshrss.nginx-sqlite
+- freshrss.tests.freshrss.http-auth
+- freshrss.tests.freshrss.updater
+- freshrss.tests.freshrss.none-auth
+- freshrss.tests.freshrss.extensions
+- freshrss.tests.freshrss.caddy-sqlite
+- freshrss.tests.freshrss.pgsql
+
+  ✅ 1 package built:
+
+- freshrss
