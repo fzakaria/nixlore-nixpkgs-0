@@ -1,50 +1,27 @@
-From: =?utf-8?q?Stefan_N=C3=BCrnberger?= <stefan.nuernberger@cyberus-technology.de>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kmod: enable signature inspection
-Date: Tue, 24 Nov 2026 17:02:00 +0000
-Message-ID: <592642.patch.4152e1cb3601@nixpkgs.nixlore.dev>
-In-Reply-To: <592642@nixpkgs.nixlore.dev>
-References: <592642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.php-cs-fixer: 3.95.30 -> 3.95.32; fix update script
+Date: Tue, 24 Nov 2026 17:03:45 +0000
+Message-ID: <592636.rc4683624239@nixpkgs.nixlore.dev>
+In-Reply-To: <592636.rc4683450287@nixpkgs.nixlore.dev>
+References: <592636@nixpkgs.nixlore.dev> <592636.rc4683450287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592642/commits/4152e1cb36010caeb5aaf385ad77977a0a503fd2
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592636#discussion_r4683624239
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add openssl to the build to enable signature information in modinfo etc.
----
- pkgs/os-specific/linux/kmod/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/php-packages/php-cs-fixer/update.sh b/pkgs/development/php-packages/php-cs-fixer/update.sh
+> @@ -23,7 +23,24 @@ trap 'rm -rf -- "${TMPDIR}"' EXIT
+> [...]
+> +    pkgs = import ./. { };
+> +    inherit (pkgs) lib;
+> +    interpreters = pkgs.callPackage ./pkgs/development/interpreters/php { };
+> +    versions = lib.mapAttrsToList (_: php: php.version) (
+> +      lib.filterAttrs (name: _: builtins.match "php[0-9]+" name != null) interpreters
+> +    );
+> +  in
+> +  "${lib.versions.majorMinor (lib.head (lib.sort lib.versionOlder versions))}.0"
 
-diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-index 8d991af68fca..943bf9dd2882 100644
---- a/pkgs/os-specific/linux/kmod/default.nix
-+++ b/pkgs/os-specific/linux/kmod/default.nix
-@@ -14,6 +14,8 @@
-   meson,
-   ninja,
-   zlib,
-+  openssl,
-+  withOpenssl ? true,
- }:
- 
- let
-@@ -58,13 +60,16 @@ stdenv.mkDerivation (finalAttrs: {
-     xz
-     zstd
-     zlib
-+  ]
-+  ++ lib.optionals withOpenssl [
-+    openssl
-   ];
- 
-   mesonFlags = [
-     (lib.mesonOption "sysconfdir" "/etc")
-     (lib.mesonEnable "xz" true)
-     (lib.mesonEnable "zstd" true)
--    (lib.mesonEnable "openssl" false)
-+    (lib.mesonEnable "openssl" withOpenssl)
-     (lib.mesonOption "modulesdirs" modulesDirs)
-     (lib.mesonBool "docs" withDevdoc)
-     (lib.mesonBool "manpages" true)
+applied
