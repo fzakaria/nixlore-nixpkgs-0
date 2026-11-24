@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weasis: 4.8.0 -> 4.8.1
-Date: Tue, 24 Nov 2026 21:34:31 +0000
-Message-ID: <592516.c7145110207@nixpkgs.nixlore.dev>
-In-Reply-To: <592516@nixpkgs.nixlore.dev>
-References: <592516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 1.5.0 -> 2.0.2
+Date: Tue, 24 Nov 2026 21:40:16 +0000
+Message-ID: <592508.c7145236143@nixpkgs.nixlore.dev>
+In-Reply-To: <592508@nixpkgs.nixlore.dev>
+References: <592508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592516#issuecomment-7145110207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592508#issuecomment-7145236143
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592516`
-Commit: [`d43400f5543dc9145a2608ea9764e63d3aa01bb2`](https://github.com/NixOS/nixpkgs/commit/d43400f5543dc9145a2608ea9764e63d3aa01bb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d43400f5543dc9145a2608ea9764e63d3aa01bb2..pull/592516/head))
-Merge: [`49f68713d80bf727931e232000eaa3feb6df458c`](https://github.com/NixOS/nixpkgs/commit/49f68713d80bf727931e232000eaa3feb6df458c)
+Command: `nixpkgs-review pr 592508`
+Commit: [`24f548a1ced43416be028ee5d61392c8bdf4459c`](https://github.com/NixOS/nixpkgs/commit/24f548a1ced43416be028ee5d61392c8bdf4459c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24f548a1ced43416be028ee5d61392c8bdf4459c..pull/592508/head))
+Merge: [`a37a3cc2f8bd12337ad73815f2c577e3a868b1ee`](https://github.com/NixOS/nixpkgs/commit/a37a3cc2f8bd12337ad73815f2c577e3a868b1ee)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45490264796/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45491232613/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/k12i5c144i506xy9f7p18kyh39nmsh35-weasis-4.8.1
+  /nix/store/n97v096m93vghxwqlaxscly3gqycdh62-unison-code-manager-2.0.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/av8wmmhygigac58czlsccj30m5bsgyim-weasis-4.8.1
+  /nix/store/8gd4sfnp4ik37g0zmdky6045smfjw80d-unison-code-manager-2.0.2
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/326g2w3sm3lrmmi0k4dadjzdwgqw0qz6-weasis-4.8.1
+  /nix/store/c4s875v7p15z0g7d887lg7m3fr1lmj6m-unison-code-manager-2.0.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- weasis
+- unison-ucm
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- weasis
+- unison-ucm
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- weasis
+- unison-ucm
