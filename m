@@ -1,10 +1,12 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peacock: 8.10.1 -> 8.10.2
-Date: Tue, 24 Nov 2026 11:15:48 +0000
-Message-ID: <592523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peacock: 8.10.1 -> 8.10.2
+Date: Tue, 24 Nov 2026 11:15:49 +0000
+Message-ID: <592523.patch.e10356e16936@nixpkgs.nixlore.dev>
+In-Reply-To: <592523@nixpkgs.nixlore.dev>
+References: <592523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592523/commits/e10356e169362a535f8e51da7f5b0356d3d5f0e4
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/thepeacockproject/Peacock/compare/v8.10.1...v8.10.2
 
 Changelog: https://github.com/thepeacockproject/Peacock/releases/tag/v8.10.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592523
-base-commit: de595646db0814a59da3d68f7f7fe472fbe48f8e
+ pkgs/by-name/pe/peacock/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pe/peacock/package.nix b/pkgs/by-name/pe/peacock/package.nix
+index c089313cd3c7..4a06a6e312a6 100644
+--- a/pkgs/by-name/pe/peacock/package.nix
++++ b/pkgs/by-name/pe/peacock/package.nix
+@@ -14,13 +14,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "peacock";
+-  version = "8.10.1";
++  version = "8.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "thepeacockproject";
+     repo = "Peacock";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FKYZHyIU1M6P4oktO7U59JSJHkf/Hzs8PttmfdWE/UU=";
++    hash = "sha256-yEJLVAUeSRUwPjg6gMz/EHZmR2uNvsG7TnKE+3YTVSI=";
+ 
+     # Remove after upstream updates to Yarn 4.15
+     # https://github.com/thepeacockproject/Peacock/blob/master/package.json#L107
