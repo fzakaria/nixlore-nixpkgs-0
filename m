@@ -1,18 +1,54 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wrappers: migrate to use overlayfs
-Date: Mon, 23 Nov 2026 08:06:36 +0000
-Message-ID: <570566.c7095050441@nixpkgs.nixlore.dev>
-In-Reply-To: <570566@nixpkgs.nixlore.dev>
-References: <570566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verible: fix build in darwin sandbox on Bazel 9
+Date: Tue, 24 Nov 2026 16:09:16 +0000
+Message-ID: <592633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570566#issuecomment-7095050441
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592633
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- I don't think `makeShellWrapper` matters at least. Going through shell wrappers has MASSIVE security flaws due to `$BASH_ENV` variable being trivial LPE (it can load bash code before any sort of auth happens). #570085 should have already made bash wrappers not be a thing.
-- we could (in theory) make `makeBinaryWrapper` check `argv0`/`/proc/self/exe` and caps in the effective set to see if `makeBinaryWrapper` should raise caps to ambient. This may be slightly better than status quo, as then only `makeBinaryWrapper` will run in the weaker security context of having ambient caps. Whether that is a good idea, i don't know.
-- `argv0` and `/proc/self/exe` being different is an interesting point, but i don't think we can do anything about that. I mean, we could in theory move the overlayfs mount *over the nix store* instead, but that is awful and i really want to avoid that if at all possible.
-- iirc for unpriv containers we need 6.14 or newer? Something like that, with 6.18 being the first LTS kernel we could support. That may be a tall ask.
+* #584881 switched verible build to Bazel 9.
+* On Bazel 8+ `enableNixHacks` is absent, so `buildBazelPackage` enables https://github.com/NixOS/nixpkgs/blob/06f8c733266a75dbf6862f38a002288a3033c760/pkgs/build-support/build-bazel-package/default.nix#L339 and moves fetched repositories to a separate vendor directory.
+* As the result `preBuild` hook from #576185 did nothing, as it did not match any files, and the build broke again in Darwin sandbox.
+* This PR updates the path in the `preBuild` hook, so it fixes the shebang in the script and fixes the build once again.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592633
+base-commit: 06f8c733266a75dbf6862f38a002288a3033c760
