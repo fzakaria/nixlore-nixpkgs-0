@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lubelogger: 1.7.0 -> 1.7.1
-Date: Sun, 22 Nov 2026 21:15:43 +0000
-Message-ID: <554487.c7085914114@nixpkgs.nixlore.dev>
-In-Reply-To: <554487@nixpkgs.nixlore.dev>
-References: <554487@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: drop ffmpeg_4
+Date: Tue, 24 Nov 2026 12:55:59 +0000
+Message-ID: <554358.c7132116182@nixpkgs.nixlore.dev>
+In-Reply-To: <554358@nixpkgs.nixlore.dev>
+References: <554358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554487#issuecomment-7085914114
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-7132116182
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #591855
+@Naxdy for mediastreamer2 I found the following issue:
+https://github.com/BelledonneCommunications/mediastreamer2/issues/49
+The patch link there doesn't work, but we can use the patch file from AUR:
+https://aur.archlinux.org/cgit/aur.git/tree/fix-build-ffmpeg5.patch?h=mediastreamer
+
+Do you believe this is a viable solution for the moment? We would be stuck on ffmpeg 5 but it would at leas unblock the removal of ffmpeg 4
