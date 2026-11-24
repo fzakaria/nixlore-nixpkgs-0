@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sxbar: init at 1.0
-Date: Tue, 24 Nov 2026 02:11:36 +0000
-Message-ID: <591188.c7119848956@nixpkgs.nixlore.dev>
-In-Reply-To: <591188@nixpkgs.nixlore.dev>
-References: <591188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix60.*: Drop
+Date: Tue, 24 Nov 2026 03:39:26 +0000
+Message-ID: <591252.c7121299335@nixpkgs.nixlore.dev>
+In-Reply-To: <591252@nixpkgs.nixlore.dev>
+References: <591252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591188#issuecomment-7119848956
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591252#issuecomment-7121299335
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Generally for deprecation schedules like this we: 
+1. Mark as vulnerable (well now we would mark with `meta.problems.deprecated`) on stable when it goes EOL (in February)
+2. Just drop it wholesale on unstable when it goes EOL (in February) 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8048
+Unless these packages are not maintained right now, there's not a huge reason to drop ahead of time.
