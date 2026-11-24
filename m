@@ -1,15 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashmq: 1.27.3 -> 1.27.4
-Date: Tue, 24 Nov 2026 05:52:13 +0000
-Message-ID: <592349.merged.1795499533@nixpkgs.nixlore.dev>
-In-Reply-To: <592349@nixpkgs.nixlore.dev>
-References: <592349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] expat: 2.10.0 -> 2.11.0
+Date: Tue, 24 Nov 2026 05:52:21 +0000
+Message-ID: <592434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592349
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592434
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b11ddbec37dd980ceebfecda80c877ef09d9b006.
+Bot-based backport to `staging-26.05`, triggered by a label in #592225.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592434
+base-commit: 9f91ada272ae439ff288ad4de97d214f30717fae
