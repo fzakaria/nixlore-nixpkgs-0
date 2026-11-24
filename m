@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaugePlugins.java: 0.12.0 -> 1.0.5
-Date: Tue, 24 Nov 2026 07:13:31 +0000
-Message-ID: <592012.c7124755020@nixpkgs.nixlore.dev>
-In-Reply-To: <592012@nixpkgs.nixlore.dev>
-References: <592012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-desktop: 2.1.0-pre1-unstable-2026-11-07 -> 2.1.0-pre2-unstable-2026-11-30
+Date: Tue, 24 Nov 2026 07:14:41 +0000
+Message-ID: <592024.c7124776141@nixpkgs.nixlore.dev>
+In-Reply-To: <592024@nixpkgs.nixlore.dev>
+References: <592024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592012#issuecomment-7124755020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592024#issuecomment-7124776141
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592012`
-Commit: [`054bbd298f1503f2212902fff9e58a0e2b9364d0`](https://github.com/NixOS/nixpkgs/commit/054bbd298f1503f2212902fff9e58a0e2b9364d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/054bbd298f1503f2212902fff9e58a0e2b9364d0..pull/592012/head))
-Merge: [`40e43df056328f898351603860beb732ff3c0ebb`](https://github.com/NixOS/nixpkgs/commit/40e43df056328f898351603860beb732ff3c0ebb)
+Command: `nixpkgs-review pr 592024`
+Commit: [`a251e3ceb270a9bc3b54bc5e0ede92e5afa414cc`](https://github.com/NixOS/nixpkgs/commit/a251e3ceb270a9bc3b54bc5e0ede92e5afa414cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a251e3ceb270a9bc3b54bc5e0ede92e5afa414cc..pull/592024/head))
+Merge: [`8629fd8f48f1196b10f54a073a8cfaba05a91fff`](https://github.com/NixOS/nixpkgs/commit/8629fd8f48f1196b10f54a073a8cfaba05a91fff)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45345095522/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45344590327/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/32phr234vyh6bdf2xmh1p611i8bygc4s-gauge-plugin-java-1.0.5
+  /nix/store/dybhmzxmvjsglv7hymzs1kg942v2615m-jellyfin-desktop-2.1.0-pre2-unstable-2026-11-20
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1kjwsbb06hfy1vrgksygskfdn1vcyql6-gauge-plugin-java-1.0.5
+  /nix/store/dhym70y1mcn6y219lk93xkji6scyp70w-jellyfin-desktop-2.1.0-pre2-unstable-2026-11-20
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/g4hhzpvw86gr1qkqm1f6fj4cbmdznysf-gauge-plugin-java-1.0.5
+  /nix/store/ld8h10ryv2a9jkrrqiwlm5ha11y9651l-jellyfin-desktop-2.1.0-pre2-unstable-2026-11-20
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gaugePlugins.java
+- jellyfin-desktop
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- gaugePlugins.java
+- jellyfin-desktop
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- gaugePlugins.java
+- jellyfin-desktop
