@@ -1,48 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lagrange-tui: migrate to by-name
-Date: Tue, 24 Nov 2026 00:02:25 +0000
-Message-ID: <592332.patch.87ed4ece290a@nixpkgs.nixlore.dev>
-In-Reply-To: <592332@nixpkgs.nixlore.dev>
-References: <592332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esptool: 5.6.0 -> 5.7.0
+Date: Tue, 24 Nov 2026 00:04:53 +0000
+Message-ID: <592333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592332/commits/87ed4ece290a0ef6a24cd3a6527709b581497b13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592333
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lagrange-tui/package.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix          | 2 --
- 2 files changed, 9 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/la/lagrange-tui/package.nix
+Diff: https://github.com/espressif/esptool/compare/v5.6.0...v5.7.0
 
-diff --git a/pkgs/by-name/la/lagrange-tui/package.nix b/pkgs/by-name/la/lagrange-tui/package.nix
-new file mode 100644
-index 000000000000..e08eb67dc788
---- /dev/null
-+++ b/pkgs/by-name/la/lagrange-tui/package.nix
-@@ -0,0 +1,9 @@
-+{ lagrange }:
-+
-+# nixpkgs-update: no auto update
-+(lagrange.override { enableTUI = true; }).overrideAttrs (oldAttrs: {
-+  meta = oldAttrs.meta // {
-+    # Re-anchor meta.position here so nixpkgs-update sees the opt-out above.
-+    inherit (oldAttrs.meta) description;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b59bc332495c..1d862fb0cd21 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2113,8 +2113,6 @@ with pkgs;
-   };
-   logstash = logstash7;
- 
--  lagrange-tui = lagrange.override { enableTUI = true; };
--
-   matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
- 
-   md2gemini = with python3.pkgs; toPythonApplication md2gemini;
+Changelog: https://github.com/espressif/esptool/blob/v5.7.0/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592333
+base-commit: b25594d191fbfc0c42b2f128817a07c9ad9d1347
