@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-documents: 0.8.5 -> 0.8.7
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-topology-views: 5.0.0 -> 5.0.3
 Date: Tue, 24 Nov 2026 05:15:43 +0000
-Message-ID: <592406.c7122779748@nixpkgs.nixlore.dev>
-In-Reply-To: <592406@nixpkgs.nixlore.dev>
-References: <592406@nixpkgs.nixlore.dev>
+Message-ID: <592407.c7122779987@nixpkgs.nixlore.dev>
+In-Reply-To: <592407@nixpkgs.nixlore.dev>
+References: <592407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592406#issuecomment-7122779748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592407#issuecomment-7122779987
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
