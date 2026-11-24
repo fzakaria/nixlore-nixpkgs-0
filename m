@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 5.7.1 -> 5.8.0
+Subject: [PATCH 0/1] tinycast: v0.11.13-beta.111 -> v0.12.15
 Date: Tue, 24 Nov 2026 06:29:51 +0000
-Message-ID: <592442.patch.54d1a0458829@nixpkgs.nixlore.dev>
-In-Reply-To: <592442@nixpkgs.nixlore.dev>
-References: <592442@nixpkgs.nixlore.dev>
+Message-ID: <592443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592442/commits/54d1a0458829c24349b1689aa1d6a32d7c00cff2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592443
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-compose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
-index 5cb685cf78b1..4ca1ab94602a 100644
---- a/pkgs/by-name/do/docker-compose/package.nix
-+++ b/pkgs/by-name/do/docker-compose/package.nix
-@@ -7,17 +7,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "docker-compose";
--  version = "5.7.1";
-+  version = "5.8.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wLs2QPEP2lmB4rh5qktE4f7g1PefET5ftY9IgPzkSZs=";
-+    hash = "sha256-6K4Bb1Qqah0O41eG0bFldBs6r7XNIBCV3x9JpZMnMs8=";
-   };
- 
--  vendorHash = "sha256-piqswZpDyIgiYhBFy0g+5tWgzBlahhcOYM7cFFbrAFE=";
-+  vendorHash = "sha256-D7DahSav5KW2gBIiKgnZD1rRXG39jlwVkA23TqVs5AI=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Update tinycast from the v0.11.13-beta.111 to v0.12.15
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592443
+base-commit: 41e2eae2723c549fab440570f1b03a06f84f265e
