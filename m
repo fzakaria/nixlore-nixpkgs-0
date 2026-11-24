@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "brancengregory" <brancengregory@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 23 Nov 2026 20:26:19 +0000
-Message-ID: <573350.merged.1795465579@nixpkgs.nixlore.dev>
-In-Reply-To: <573350@nixpkgs.nixlore.dev>
-References: <573350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rv: init at 0.23.1
+Date: Tue, 24 Nov 2026 18:03:24 +0000
+Message-ID: <573525.c7140092645@nixpkgs.nixlore.dev>
+In-Reply-To: <573525@nixpkgs.nixlore.dev>
+References: <573525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573350
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573525#issuecomment-7140092645
+X-GitHub-Login: brancengregory
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 49e8a94926e38186bf28db7e409e2c2912cd8b2b.
+I've moved away from rv after additional investigation and resolution of the issues I noted above with a pure nix strategy. Remote team-wide caching has solved the issue. I'm not going to push this PR forward. Someone can reopen if they want to maintain it!
