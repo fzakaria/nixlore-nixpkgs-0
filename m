@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] s2n-tls: 1.7.12 -> 1.7.14
-Date: Mon, 23 Nov 2026 21:13:12 +0000
-Message-ID: <591755.merged.1795468392@nixpkgs.nixlore.dev>
-In-Reply-To: <591755@nixpkgs.nixlore.dev>
-References: <591755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.17 -> 1.15.18
+Date: Tue, 24 Nov 2026 19:20:41 +0000
+Message-ID: <591728.r6045806560@nixpkgs.nixlore.dev>
+In-Reply-To: <591728@nixpkgs.nixlore.dev>
+References: <591728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591755
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591728#pullrequestreview-6045806560
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as a2ef303daecd97057e62314115106be10f6f0b0a.
+Approved.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
