@@ -1,16 +1,16 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 158.0.8127.36-1 -> 158.0.8127.88-1
-Date: Tue, 24 Nov 2026 17:04:14 +0000
-Message-ID: <592643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 158.0.8127.36-1 -> 158.0.8127.88-1
+Date: Tue, 24 Nov 2026 17:04:15 +0000
+Message-ID: <592643.patch.c0222128f8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <592643@nixpkgs.nixlore.dev>
+References: <592643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592643/commits/c0222128f8bf4f9e01ad3fd9890b936764735ac6
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Same underlying changes as https://github.com/NixOS/nixpkgs/pull/592300
 
 https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html
 
@@ -18,41 +18,41 @@ This update includes 1 security fixes.
 
 CVEs:
 CVE-2026-134401
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592643
-base-commit: a9770bb003d9e774691dedbe8a5473ee5663712e
+ .../networking/browsers/chromium/info.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index 3513675371a0..4068cf6f0e5b 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -868,7 +868,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "158.0.8127.36",
++    "version": "158.0.8127.88",
+     "deps": {
+       "depot_tools": {
+         "rev": "b86fc981b72ab966f8260f73b4eca600b3b12677",
+@@ -880,16 +880,16 @@
+         "hash": "sha256-KF8o+xqqQOeATs30Ln6+FXS800IQcGawP3XCXy7xfw8="
+       },
+       "ungoogled-patches": {
+-        "rev": "158.0.8127.36-1",
+-        "hash": "sha256-SZs07QfTiv0JLmK3jle0ORetQat7pAYXIinDu/oZBFE="
++        "rev": "158.0.8127.88-1",
++        "hash": "sha256-79yT+CWumuIOybnCLxV33Tuin5oyweNAH026W/ZP6v8="
+       },
+       "npmHash": "sha256-P7EOD/Tsur9/R6/lYSMxPjzwWaje10VepIZUUQo3dU0="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "14d6f648e8cd7ad750a4044200ce94d3321be260",
+-        "hash": "sha256-b9NAaYO2KCx0OLOYsDEW2v83+axrq+mco5Bg/k5/ROg=",
++        "rev": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
++        "hash": "sha256-5dnehm5RhW5A8GNDdK6cuLmdsKnyNHHOjtfOhh+3QPU=",
+         "postFetch": "find $out/third_party/blink/{manual_tests,perf_tests,tools,web_tests} $out/{chrome,chrome/updater,media,components,content}/test/data $out/third_party/sqlite/fuzz $out/tools/perf/testdata -type f ! -regex '.*\\.\\(gn\\|gni\\|grd\\|grdp\\|pydeps\\)$' -delete"
+       },
+       "src/third_party/clang-format/script": {
