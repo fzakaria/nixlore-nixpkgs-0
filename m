@@ -1,30 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 2.2.2 -> 2.2.3
-Date: Tue, 24 Nov 2026 15:38:01 +0000
-Message-ID: <592559.c7136354278@nixpkgs.nixlore.dev>
-In-Reply-To: <592559@nixpkgs.nixlore.dev>
-References: <592559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sogo: 5.12.13 -> 5.12.14
+Date: Tue, 24 Nov 2026 15:40:40 +0000
+Message-ID: <592566.c7136427599@nixpkgs.nixlore.dev>
+In-Reply-To: <592566@nixpkgs.nixlore.dev>
+References: <592566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592559#issuecomment-7136354278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592566#issuecomment-7136427599
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nightconcept wants to merge this PR.
+@jceb If you attempt is to backport to 26.11, that isn't necessary yet. Branch off from master hasn't happened yet. Will though probably within the next few hours. But for now is merging to master sufficient to get it into 26.11.
+That's also why there currently are only the staging and stagging-next backport labels.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nightconcept is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: nightconcept is a maintainer of all touched packages on the master branch.
+More info about how our branches work can be found here: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#flow-of-merged-pull-requests
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+But we are admittedly currently in a rather weird transition period.
