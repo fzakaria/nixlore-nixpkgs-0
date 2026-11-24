@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ausweisapp: 2.6.2 -> 2.6.3
-Date: Tue, 24 Nov 2026 03:12:20 +0000
-Message-ID: <592401.patch.f31295000a97@nixpkgs.nixlore.dev>
-In-Reply-To: <592401@nixpkgs.nixlore.dev>
-References: <592401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paseo: 0.17.3 -> 0.17.4
+Date: Tue, 24 Nov 2026 03:15:18 +0000
+Message-ID: <592395.c7120916507@nixpkgs.nixlore.dev>
+In-Reply-To: <592395@nixpkgs.nixlore.dev>
+References: <592395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592401/commits/f31295000a974fccd46f09230d287efafbe53c8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592395#issuecomment-7120916507
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/ausweisapp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/ausweisapp/package.nix b/pkgs/by-name/au/ausweisapp/package.nix
-index 16f83bb571b7..d88bed3434b0 100644
---- a/pkgs/by-name/au/ausweisapp/package.nix
-+++ b/pkgs/by-name/au/ausweisapp/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ausweisapp";
--  version = "2.6.2";
-+  version = "2.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "Governikus";
-     repo = "AusweisApp";
-     rev = finalAttrs.version;
--    hash = "sha256-arJECA7SjVfXQLptpZOjLPeMR5t9/3jWByLMgAUUpu8=";
-+    hash = "sha256-yNFQHI/Xua/KaJTxXQWTS4LaW4iA0LnIoCK+eyEWuuk=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592395`
+Commit: `7426cfc82438332b465e23fbb6f71a8a2a77bb34`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- paseo
+- paseo-desktop
