@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 23 Nov 2026 20:25:23 +0000
-Message-ID: <558940.merged.1795465523@nixpkgs.nixlore.dev>
-In-Reply-To: <558940@nixpkgs.nixlore.dev>
-References: <558940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-jdk: 25.0.3b508.4 -> 25.0.4.1b583.48
+Date: Tue, 24 Nov 2026 18:00:38 +0000
+Message-ID: <558606.closed.1795543238@nixpkgs.nixlore.dev>
+In-Reply-To: <558606@nixpkgs.nixlore.dev>
+References: <558606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558940
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558606
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a83aac049e558c24f1f218be0c10b16b72f56465.
+Closed without merging.
