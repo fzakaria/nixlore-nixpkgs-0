@@ -1,18 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openexr: 3.5.2 -> 3.5.4
-Date: Tue, 24 Nov 2026 05:27:12 +0000
-Message-ID: <589853.c7122961030@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 05:27:52 +0000
+Message-ID: <589853.c7122971556@nixpkgs.nixlore.dev>
 In-Reply-To: <589853@nixpkgs.nixlore.dev>
 References: <589853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589853#issuecomment-7122961030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589853#issuecomment-7122971556
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I build `openexr.tests` with this atop nixpkgs master, I get
-> substituteStream() in derivation python3.14-openexr-3.5.4: ERROR: pattern cmake.targets doesn't match anything in file 'pyproject.toml'
-
-but I don't think that needs to block merging this security fix.
+There's also 3.5.5 with more security already:
+https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.5.5
