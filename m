@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-26.05] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0
-Date: Tue, 24 Nov 2026 18:05:08 +0000
-Message-ID: <592661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add colinxu2020
+Date: Tue, 24 Nov 2026 18:05:09 +0000
+Message-ID: <592661.patch.78fe793dde4b@nixpkgs.nixlore.dev>
+In-Reply-To: <592661@nixpkgs.nixlore.dev>
+References: <592661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592661/commits/78fe793dde4bce6b3fc518a160e2750d46bf77d8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #591951.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Xu Colin <colinxu2020@gmail.com>
+(cherry picked from commit 837238b0e5c8699fc0a4119b5dbe13bcf8fcef33)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592661
-base-commit: 12ffc8bdf21ef69b4ed877d2ba8ad8c7477a91f5
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d73505b97276..cd162be361ac 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5471,6 +5471,17 @@
+     github = "uninsane";
+     githubId = 106709944;
+   };
++  colinxu2020 = {
++    email = "colinxu2020@gmail.com";
++    github = "colinxu2020";
++    githubId = 63941938;
++    name = "Xu Colin";
++    keys = [
++      {
++        fingerprint = "8135 7B65 4FBE F2AD 009C EB3A 30CA D8CC 8FD6 EE77";
++      }
++    ];
++  };
+   collares = {
+     email = "mauricio@collares.org";
+     github = "collares";
