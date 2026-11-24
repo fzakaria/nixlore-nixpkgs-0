@@ -1,19 +1,36 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl{,_4_2,_4_3}: back-apply security patch
-Date: Tue, 24 Nov 2026 14:42:31 +0000
-Message-ID: <592173.c7134818302@nixpkgs.nixlore.dev>
-In-Reply-To: <592173@nixpkgs.nixlore.dev>
-References: <592173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-10-05 -> 0-unstable-2026-11-23
+Date: Tue, 24 Nov 2026 14:59:33 +0000
+Message-ID: <592126.c7135281048@nixpkgs.nixlore.dev>
+In-Reply-To: <592126@nixpkgs.nixlore.dev>
+References: <592126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592173#issuecomment-7134818302
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592126#issuecomment-7135281048
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to make the minimal change possible to get the security fix, and there wasn't an obvious need to upgrade _4_3.
+## :white_check_mark: `nixpkgs-review` result
 
-That does make sense in general, but for something as subtle as LibreSSL, I would prefer to just update it and ship what is upstream, rather than us shipping a version with one version number but which has slightly different properties than what that version number means in different places.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-We do sometimes apply patches for LibreSSL, but the ones I remember were mainly for things like build problems, that don’t affect the logic of the library.
+Command: `nixpkgs-review pr 592126`
+Commit: [`f1d715e6d8f63b09cc5f94d38d34cc974906384f`](https://github.com/NixOS/nixpkgs/commit/f1d715e6d8f63b09cc5f94d38d34cc974906384f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1d715e6d8f63b09cc5f94d38d34cc974906384f..pull/592126/head))
+Merge: [`7f25faa821adc5436172c6490904132ea0b310c8`](https://github.com/NixOS/nixpkgs/commit/7f25faa821adc5436172c6490904132ea0b310c8)
+
+Triggered by @timon-schelling (36821505)
+Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/45185463513/attempts/3
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- graphite
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- graphite
