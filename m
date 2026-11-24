@@ -1,40 +1,49 @@
-From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mslk: drop the flydsl requirement on ROCm
-Date: Tue, 24 Nov 2026 14:51:08 +0000
-Message-ID: <592609.patch.a96937fd7a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <592609@nixpkgs.nixlore.dev>
-References: <592609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] busybox: enable structuredAttrs
+Date: Tue, 24 Nov 2026 14:52:47 +0000
+Message-ID: <592610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592609/commits/a96937fd7a7af1a5842a46ae81705b9356226181
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mslk's setup.py adds flydsl==<pinned> to install_requires whenever torch
-is a ROCm build. flydsl is not packaged, so pythonRuntimeDepsCheck fails
-mslk, and xformers with it, under config.rocmSupport. mslk only imports
-flydsl lazily behind is_flydsl_available(), so the requirement can go.
+## Things done
 
-Assisted-by: Claude Code (claude-opus-5-5)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/mslk/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/mslk/default.nix b/pkgs/development/python-modules/mslk/default.nix
-index d5427badc34d..4acd0f75aff4 100644
---- a/pkgs/development/python-modules/mslk/default.nix
-+++ b/pkgs/development/python-modules/mslk/default.nix
-@@ -56,6 +56,11 @@ buildPythonPackage (finalAttrs: {
-     torch
-   ];
- 
-+  # setup.py makes flydsl a hard requirement whenever torch is a ROCm build,
-+  # but mslk only imports it lazily behind is_flydsl_available(). flydsl is
-+  # not packaged, so drop it to keep mslk (and xformers) building with ROCm.
-+  pythonRemoveDeps = [ "flydsl" ];
-+
-   pythonImportsCheck = [
-     "mslk"
-     "mslk.attention.fmha"
+GitHub: https://github.com/NixOS/nixpkgs/pull/592610
+base-commit: fdf64b4ca5c9e7761334bd12f2cab0e9c59325ed
