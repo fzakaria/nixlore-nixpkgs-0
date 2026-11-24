@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] shadow: 4.20.3 -> 4.20.4
-Date: Tue, 24 Nov 2026 00:50:32 +0000
-Message-ID: <592365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadow: 4.20.3 -> 4.20.4
+Date: Tue, 24 Nov 2026 00:50:33 +0000
+Message-ID: <592365.patch.4cbe4795b689@nixpkgs.nixlore.dev>
+In-Reply-To: <592365@nixpkgs.nixlore.dev>
+References: <592365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592365/commits/4cbe4795b6896289b9090d4c2c311d2374c7bde4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #591862.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 274b00fa746168ee8e9fc5f2291b84dc8a795643)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592365
-base-commit: a79c8c9c5bff86c66648f96ea507af03b48b1772
+ pkgs/by-name/sh/shadow/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
+index edc318bd2e98..7da78f0868ce 100644
+--- a/pkgs/by-name/sh/shadow/package.nix
++++ b/pkgs/by-name/sh/shadow/package.nix
+@@ -33,13 +33,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shadow";
+-  version = "4.20.3";
++  version = "4.20.4";
+ 
+   src = fetchFromGitHub {
+     owner = "shadow-maint";
+     repo = "shadow";
+     tag = finalAttrs.version;
+-    hash = "sha256-BD0EWOhpFyNeb4WDcLQNmUYWcXthe4o7WV4sG8kJB7E=";
++    hash = "sha256-GQEKnH3un4TYhmyDBdBKTw2gry62tmG/M6l4j8N6PR0=";
+   };
+ 
+   outputs = [
