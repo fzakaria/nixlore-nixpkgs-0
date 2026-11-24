@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searchix: 0.4.10 -> 0.4.11
-Date: Tue, 24 Nov 2026 15:15:34 +0000
-Message-ID: <592545.merged.1795533334@nixpkgs.nixlore.dev>
-In-Reply-To: <592545@nixpkgs.nixlore.dev>
-References: <592545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bc: enable structuredAttrs
+Date: Tue, 24 Nov 2026 15:26:12 +0000
+Message-ID: <592537.merged.1795533972@nixpkgs.nixlore.dev>
+In-Reply-To: <592537@nixpkgs.nixlore.dev>
+References: <592537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592545
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592537
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 768df580463a5388745610858ecfdf8bc819e235.
+Merged into staging as 39e702ddea961575b6c09df6eb03de6e0b8bc47b.
