@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: modernize
-Date: Tue, 24 Nov 2026 04:00:22 +0000
-Message-ID: <550766.merged.1795492822@nixpkgs.nixlore.dev>
-In-Reply-To: <550766@nixpkgs.nixlore.dev>
-References: <550766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
+Date: Tue, 24 Nov 2026 07:37:05 +0000
+Message-ID: <550761.c7125185249@nixpkgs.nixlore.dev>
+In-Reply-To: <550761@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550766
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7125185249
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 140ea05204593dfe36784c9cddeb097af132adcd.
+> I think using hooks and adding the dependencies properly instead of using cmake flags would be better here.
+
+The current situation is not too bad, and we can work on that later. These changes have been waiting for too long and without cross compilation working, it is hard to test whether the following PRs cause any cross compilation breakage:
+
+- https://github.com/NixOS/nixpkgs/pull/533069
+- https://github.com/NixOS/nixpkgs/pull/528151
+
+See also other PRs like this one:
+
+- https://github.com/NixOS/nixpkgs/pull/447041
+- https://github.com/NixOS/nixpkgs/pull/561181
+
+Another PR that I'm pretty sure depends on this PR:
+
+- https://github.com/NixOS/nixpkgs/pull/526288
