@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plausible: 3.2.1 -> 3.2.2
-Date: Tue, 24 Nov 2026 04:35:02 +0000
-Message-ID: <592385.c7122151841@nixpkgs.nixlore.dev>
-In-Reply-To: <592385@nixpkgs.nixlore.dev>
-References: <592385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apl387: 2026-10-30 -> 2026-11-24
+Date: Tue, 24 Nov 2026 04:36:40 +0000
+Message-ID: <592375.c7122177164@nixpkgs.nixlore.dev>
+In-Reply-To: <592375@nixpkgs.nixlore.dev>
+References: <592375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592385#issuecomment-7122151841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592375#issuecomment-7122177164
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592385`
-Commit: [`9e6f04649002143cb048e39b369a245a86cd7f36`](https://github.com/NixOS/nixpkgs/commit/9e6f04649002143cb048e39b369a245a86cd7f36) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e6f04649002143cb048e39b369a245a86cd7f36..pull/592385/head))
-Merge: [`0326c173af7e3e0fe3c76dc656866cb54cff894a`](https://github.com/NixOS/nixpkgs/commit/0326c173af7e3e0fe3c76dc656866cb54cff894a)
+Command: `nixpkgs-review pr 592375`
+Commit: [`d2bfde79a8321b2dab0ba1cf599c82390e8e22d4`](https://github.com/NixOS/nixpkgs/commit/d2bfde79a8321b2dab0ba1cf599c82390e8e22d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2bfde79a8321b2dab0ba1cf599c82390e8e22d4..pull/592375/head))
+Merge: [`1e0b76bcafdf14e81e828defb659c01d789e2169`](https://github.com/NixOS/nixpkgs/commit/1e0b76bcafdf14e81e828defb659c01d789e2169)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45325389183/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45326137995/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/v5c5k0bcsw2x49vs2kzy17jss5zmaxs0-plausible-3.2.2
+  /nix/store/dhhllq50jg8yga412krfyw7g6nzp42wn-apl387-2026-11-24-webfont \
+  /nix/store/xh5bb0jgpcpbvy18qpxfkwy4a7rhf139-apl387-2026-11-24
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zsmkjazi4rxm08w5ppqz9pw5z4vnnz8n-plausible-3.2.2
+  /nix/store/wjms0b7qh9snnmdxl696hgbc1ny143px-apl387-2026-11-24 \
+  /nix/store/v39dgs9rnraqvxkcc9nid9lfm38p81jh-apl387-2026-11-24-webfont
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/x691ybgrw0iv9mj8z5cksdfgrp39s8k7-plausible-3.2.2
+  /nix/store/vr7qqikni9l1h6k5lirqr2g6zi9x0qjq-apl387-2026-11-24-webfont \
+  /nix/store/xkqjvj70fzskkf64lk8m8xcc6b8n0rs1-apl387-2026-11-24
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- plausible
+- apl387
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- plausible
+- apl387
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- plausible
+- apl387
