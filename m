@@ -1,55 +1,42 @@
-From: "zax71" <zax71@users.noreply.github.com>
+From: "Zax71" <67716263+zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] josm: 19678 -> 19700
-Date: Tue, 24 Nov 2026 00:19:49 +0000
-Message-ID: <592346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] josm: 19678 -> 19700
+Date: Tue, 24 Nov 2026 00:19:50 +0000
+Message-ID: <592346.patch.f0cb1b82de98@nixpkgs.nixlore.dev>
+In-Reply-To: <592346@nixpkgs.nixlore.dev>
+References: <592346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592346/commits/f0cb1b82de9875c5bdc9d7876b1f8d76e16b0300
 X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://josm.openstreetmap.de/wiki/Changelog
-
-I had to update the MacOS version to Java 25 as new JOSM versions don't seem to support Java 21 as was used before.
-
-I have made this as [the current version of JOSM crashes on launch](https://josm.openstreetmap.de/ticket/25045) due to network data & 19700 fixes that issue
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592346
-base-commit: b25594d191fbfc0c42b2f128817a07c9ad9d1347
+ pkgs/by-name/jo/josm/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
+index 3690d318d689..b4f30efbcd55 100644
+--- a/pkgs/by-name/jo/josm/package.nix
++++ b/pkgs/by-name/jo/josm/package.nix
+@@ -12,15 +12,15 @@
+ }:
+ let
+   pname = "josm";
+-  version = "19678";
++  version = "19700";
+   srcs = {
+     jar = fetchurl {
+       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-      hash = "sha256-m64rKxBQAuSpSEQafopfpMGE98/d0DHZpk0YqNbWRf0=";
++      hash = "sha256-s196GTMma5MavZvs4H08LsSaJnr0ca6l5wsK0Jwt7kY=";
+     };
+     macosx = fetchurl {
+-      url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java21.zip";
+-      hash = "sha256-gXHfIZQplUJAUR45ICrP0ZoAsB5m38hUGqdGXgbC0Ow=";
++      url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java25.zip";
++      hash = "sha256-b355W3thp+qTpM73aTEQlMbBG9Q4dtj9RxB2pxAlJPQ=";
+     };
+     pkg = fetchsvn {
+       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
