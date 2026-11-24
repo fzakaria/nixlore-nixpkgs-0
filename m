@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nlohmann_json: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig, modernize
-Date: Tue, 24 Nov 2026 12:24:21 +0000
-Message-ID: <592542.closed.1795523061@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 12:24:23 +0000
+Message-ID: <592542.reopened.1795523063@nixpkgs.nixlore.dev>
 In-Reply-To: <592542@nixpkgs.nixlore.dev>
 References: <592542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
