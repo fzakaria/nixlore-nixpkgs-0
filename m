@@ -1,51 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tomlkit: 0.15.2 -> 0.15.3
-Date: Tue, 24 Nov 2026 19:52:24 +0000
-Message-ID: <592690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tomlkit: 0.15.2 -> 0.15.3
+Date: Tue, 24 Nov 2026 19:52:25 +0000
+Message-ID: <592690.patch.79e0f1b392dd@nixpkgs.nixlore.dev>
+In-Reply-To: <592690@nixpkgs.nixlore.dev>
+References: <592690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592690/commits/79e0f1b392dd02dd3970a10ca91007e5ad15bd71
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/python-poetry/tomlkit/blob/0.15.3/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592690
-base-commit: e75e7cfa6f7135570ae9eddfa8aad28c26fdc852
+ pkgs/development/python-modules/tomlkit/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index 69833309102f..d02e115ba047 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -12,18 +12,17 @@
+ 
+   # passthru.tests
+   remarshal,
+-  tomlkit,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tomlkit";
+-  version = "0.15.2";
++  version = "0.15.3";
+   pyproject = true;
+ 
+-  # github fetcher causes infinite recursion via gtk-doc
++  # github fetcher with `fetchSubmodules = true` causes infinite recursion via gtk-doc
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-g+MnVbodINk0C9Bp7pfp9iMrojRrY//LpCXeAffjJ6Y=";
++    hash = "sha256-s8MCDsGkvUadEuMftNqTjn9rp1jNvsP9kEfbYxIOr4E=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -39,7 +38,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   passthru.tests = {
+     inherit remarshal;
+-    pytest = tomlkit.overrideAttrs { doCheck = true; };
++    pytest = finalAttrs.finalPackage.overrideAttrs { doInstallCheck = true; };
+   };
+ 
+   meta = {
