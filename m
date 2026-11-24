@@ -1,54 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seq-cli: 2026.1.02662 -> 2026.2.02674
-Date: Tue, 24 Nov 2026 14:20:19 +0000
-Message-ID: <592588.patch.01b1eb4cd6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <592588@nixpkgs.nixlore.dev>
-References: <592588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julius-go: init at 1.7.6
+Date: Tue, 24 Nov 2026 14:26:13 +0000
+Message-ID: <592589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592588/commits/01b1eb4cd6c01b75cfc279f6c5b828f632f2f607
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seq-cli/deps.json   | 4 ++--
- pkgs/by-name/se/seq-cli/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Tool for LLM service identification
 
-diff --git a/pkgs/by-name/se/seq-cli/deps.json b/pkgs/by-name/se/seq-cli/deps.json
-index 002e24ab609b..0393a4665f41 100644
---- a/pkgs/by-name/se/seq-cli/deps.json
-+++ b/pkgs/by-name/se/seq-cli/deps.json
-@@ -136,8 +136,8 @@
-   },
-   {
-     "pname": "Seq.Api",
--    "version": "2026.1.0",
--    "hash": "sha256-jOxgOAGeJgh686/krCSeq8/oYLv58nn5FfxOIWbn6Sc="
-+    "version": "2026.2.0",
-+    "hash": "sha256-G5cT7mPCKulFcOB4iKC/jyCK+ZpLvR6FWe8YZMkL9K4="
-   },
-   {
-     "pname": "Seq.Apps",
-diff --git a/pkgs/by-name/se/seq-cli/package.nix b/pkgs/by-name/se/seq-cli/package.nix
-index 216e26e4d19c..416e5e4b2bba 100644
---- a/pkgs/by-name/se/seq-cli/package.nix
-+++ b/pkgs/by-name/se/seq-cli/package.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "seq-cli";
--  version = "2026.1.02662";
-+  version = "2026.2.02674";
- 
-   src = fetchFromGitHub {
-     owner = "datalust";
-     repo = "seqcli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vvcYT1u3+puJVZ/LoxiOpLIsk17bnRB8/ivzCPfPj5U=";
-+    hash = "sha256-WTXC4+Fuv8gxgkq1zHWPwSeEzr762IeVbg0HgmsZqrA=";
-   };
- 
-   projectFile = "src/SeqCli/SeqCli.csproj";
+https://github.com/praetorian-inc/julius
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592589
+base-commit: 7613bb74d9b549c6224e9fb4e63a2abf1eca1daa
