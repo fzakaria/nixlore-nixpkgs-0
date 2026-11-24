@@ -1,53 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wand: use finalAttrs
-Date: Tue, 24 Nov 2026 18:56:17 +0000
-Message-ID: <592678.patch.84b71456bc27@nixpkgs.nixlore.dev>
-In-Reply-To: <592678@nixpkgs.nixlore.dev>
-References: <592678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] msitools: fix test
+Date: Tue, 24 Nov 2026 19:01:28 +0000
+Message-ID: <592679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592678/commits/84b71456bc278b80dd217faceba4dcbccff226f8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592679
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wand/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Manual backport of #582240 which fixes #592355
+## Things done
 
-diff --git a/pkgs/development/python-modules/wand/default.nix b/pkgs/development/python-modules/wand/default.nix
-index 1634d454b461..ac352ed8698b 100644
---- a/pkgs/development/python-modules/wand/default.nix
-+++ b/pkgs/development/python-modules/wand/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "wand";
-   version = "0.7.3";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "emcconville";
-     repo = "wand";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Ckoa1d9Nh5tSQVmrcCkI/Xn/dEYaj/6gyMPnmO/Joao=";
-   };
- 
-@@ -40,10 +40,10 @@ buildPythonPackage rec {
-   passthru.imagemagick = imagemagickBig;
- 
-   meta = {
--    changelog = "https://docs.wand-py.org/en/${version}/changes.html";
-+    changelog = "https://docs.wand-py.org/en/${finalAttrs.version}/changes.html";
-     description = "Ctypes-based simple MagickWand API binding for Python";
-     homepage = "http://wand-py.org/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592679
+base-commit: 888a54a84f2874d94dd0f8ed8ad0ed31bbcba932
