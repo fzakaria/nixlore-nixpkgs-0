@@ -1,51 +1,53 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wand: 0.7.2 -> 0.7.3
-Date: Tue, 24 Nov 2026 23:01:12 +0000
-Message-ID: <592678.c7146916253@nixpkgs.nixlore.dev>
-In-Reply-To: <592678@nixpkgs.nixlore.dev>
-References: <592678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onionshare: 2.7.2 -> 2.7.3
+Date: Tue, 24 Nov 2026 23:01:38 +0000
+Message-ID: <592727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592678#issuecomment-7146916253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592727
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/onionshare/onionshare/compare/v2.7.2...v2.7.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/onionshare/onionshare/releases/tag/v2.7.3
 
-Command: `nixpkgs-review pr 592678`
-Commit: `84b71456bc278b80dd217faceba4dcbccff226f8`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- froide-govplan
-
-  ✅ 21 packages built:
-
-- conjure
-- halftone
-- python313Packages.py-pdf-parser
-- calibre-web
-- python313Packages.wagtail
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-modeladmin
-- python313Packages.wand
-- python313Packages.willow
-- python313Packages.wagtail-factories
-- python314Packages.py-pdf-parser
-- python314Packages.wagtail
-- python314Packages.wagtail-factories
-- python314Packages.wagtail-localize
-- python314Packages.wagtail-modeladmin
-- python314Packages.wand
-- python314Packages.willow
-- win2xcur
-- python313Packages.django-filingcabinet
-- python314Packages.django-filingcabinet
-- froide
+GitHub: https://github.com/NixOS/nixpkgs/pull/592727
+base-commit: d6a673b0fdc573db70755dee4fd723617786e197
