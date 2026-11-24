@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openexr: 3.5.2 -> 3.5.4
-Date: Tue, 24 Nov 2026 05:58:16 +0000
-Message-ID: <592437.patch.558329a997c6@nixpkgs.nixlore.dev>
-In-Reply-To: <592437@nixpkgs.nixlore.dev>
-References: <592437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: update hash and deps
+Date: Tue, 24 Nov 2026 06:00:03 +0000
+Message-ID: <592427.c7123475091@nixpkgs.nixlore.dev>
+In-Reply-To: <592427@nixpkgs.nixlore.dev>
+References: <592427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592437/commits/558329a997c643b850817437b8b1fecfc1bb73de
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592427#issuecomment-7123475091
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50ad8446914db123706f65f6deb18a0be0b0a95e)
----
- pkgs/by-name/op/openexr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openexr/package.nix b/pkgs/by-name/op/openexr/package.nix
-index a78f6e95c33b..3416c6132f36 100644
---- a/pkgs/by-name/op/openexr/package.nix
-+++ b/pkgs/by-name/op/openexr/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openexr";
--  version = "3.5.2";
-+  version = "3.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6COvxY+LU4YxubpqjNTnYXMfDmMWXslQUYvd68+GgMQ=";
-+    hash = "sha256-IUo2VLBlAiOvUyz+KJ/PBOIhJ7nOv9EwmuGgDF+G8os=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 592427`
+Commit: [`91f5631342820488814426a64a2de17f2f14609d`](https://github.com/NixOS/nixpkgs/commit/91f5631342820488814426a64a2de17f2f14609d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91f5631342820488814426a64a2de17f2f14609d..pull/592427/head))
+Merge: [`fa72e241e784749657a9b9b734d27711072ac474`](https://github.com/NixOS/nixpkgs/commit/fa72e241e784749657a9b9b734d27711072ac474)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45336720324/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- osu-lazer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- osu-lazer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
