@@ -1,53 +1,46 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modsecurity-crs: 3.3.4 -> 4.31.0
-Date: Tue, 24 Nov 2026 07:21:55 +0000
-Message-ID: <592450.c7124907841@nixpkgs.nixlore.dev>
-In-Reply-To: <592450@nixpkgs.nixlore.dev>
-References: <592450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: fix build on darwin
+Date: Tue, 24 Nov 2026 07:25:44 +0000
+Message-ID: <592452.c7124981210@nixpkgs.nixlore.dev>
+In-Reply-To: <592452@nixpkgs.nixlore.dev>
+References: <592452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592450#issuecomment-7124907841
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592452#issuecomment-7124981210
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 592450`
-Commit: [`5f7a0a12b51c930daf20e942e9f1b881a394fcca`](https://github.com/NixOS/nixpkgs/commit/5f7a0a12b51c930daf20e942e9f1b881a394fcca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f7a0a12b51c930daf20e942e9f1b881a394fcca..pull/592450/head))
-Merge: [`3891931330e0d84205a94e448583f283ac8ac4ef`](https://github.com/NixOS/nixpkgs/commit/3891931330e0d84205a94e448583f283ac8ac4ef)
+Command: `nixpkgs-review pr 592452`
+Commit: [`8cbd74eda5e7cf78efffefd7a0f0ebb308c875d9`](https://github.com/NixOS/nixpkgs/commit/8cbd74eda5e7cf78efffefd7a0f0ebb308c875d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cbd74eda5e7cf78efffefd7a0f0ebb308c875d9..pull/592452/head))
+Merge: [`cbf546a56390c92bfac06ac1fe0900e473d00e1d`](https://github.com/NixOS/nixpkgs/commit/cbf546a56390c92bfac06ac1fe0900e473d00e1d)
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45345006540/attempts/3
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45345664915/attempts/1
 
 ---
 ### `x86_64-linux`
-:fast_forward: 1 package blacklisted:
+:white_check_mark: 1 package built:
 
-- tests.nixos-functions.nixos-test
-:white_check_mark: 3 packages built:
-
-- libmodsecurity
-- modsecurity-crs
-- nixpkgs-manual
+- redumper
 
 ---
 ### `aarch64-linux`
-:fast_forward: 1 package blacklisted:
+:white_check_mark: 1 package built:
 
-- tests.nixos-functions.nixos-test
-:white_check_mark: 3 packages built:
+- redumper
 
-- libmodsecurity
-- modsecurity-crs
-- nixpkgs-manual
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
+:white_check_mark: 1 package built:
 
-- libmodsecurity
-- modsecurity-crs
-- nixpkgs-manual
+- redumper
