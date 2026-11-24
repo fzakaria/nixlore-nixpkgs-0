@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-credential-gcr: 2.2.1 -> 2.2.2
-Date: Tue, 24 Nov 2026 07:13:09 +0000
-Message-ID: <592001.c7124748405@nixpkgs.nixlore.dev>
-In-Reply-To: <592001@nixpkgs.nixlore.dev>
-References: <592001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaugePlugins.java: 0.12.0 -> 1.0.5
+Date: Tue, 24 Nov 2026 07:13:31 +0000
+Message-ID: <592012.c7124755020@nixpkgs.nixlore.dev>
+In-Reply-To: <592012@nixpkgs.nixlore.dev>
+References: <592012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592001#issuecomment-7124748405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592012#issuecomment-7124755020
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592001`
-Commit: [`0ecf6aa4e4e2e60259a5411ba6c25374f7bf791b`](https://github.com/NixOS/nixpkgs/commit/0ecf6aa4e4e2e60259a5411ba6c25374f7bf791b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ecf6aa4e4e2e60259a5411ba6c25374f7bf791b..pull/592001/head))
-Merge: [`74d1b87fe073533b30b4dd382312764de7e8ca5a`](https://github.com/NixOS/nixpkgs/commit/74d1b87fe073533b30b4dd382312764de7e8ca5a)
+Command: `nixpkgs-review pr 592012`
+Commit: [`054bbd298f1503f2212902fff9e58a0e2b9364d0`](https://github.com/NixOS/nixpkgs/commit/054bbd298f1503f2212902fff9e58a0e2b9364d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/054bbd298f1503f2212902fff9e58a0e2b9364d0..pull/592012/head))
+Merge: [`40e43df056328f898351603860beb732ff3c0ebb`](https://github.com/NixOS/nixpkgs/commit/40e43df056328f898351603860beb732ff3c0ebb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45345175881/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45345095522/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6h0bingcq6izmr0qycslvffv4jpz94k2-docker-credential-gcr-2.2.2
+  /nix/store/32phr234vyh6bdf2xmh1p611i8bygc4s-gauge-plugin-java-1.0.5
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cz5vfpbh6zzksri7qz7zwnv0cm45ncbx-docker-credential-gcr-2.2.2
+  /nix/store/1kjwsbb06hfy1vrgksygskfdn1vcyql6-gauge-plugin-java-1.0.5
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/954q79ap8i6slbc9mc9lc5jk3nij4gbc-docker-credential-gcr-2.2.2
+  /nix/store/g4hhzpvw86gr1qkqm1f6fj4cbmdznysf-gauge-plugin-java-1.0.5
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- docker-credential-gcr
+- gaugePlugins.java
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- docker-credential-gcr
+- gaugePlugins.java
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- docker-credential-gcr
+- gaugePlugins.java
