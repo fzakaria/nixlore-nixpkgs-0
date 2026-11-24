@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziggity: 0.62.0 -> 0.66.0
-Date: Tue, 24 Nov 2026 23:24:03 +0000
-Message-ID: <591965.merged.1795562643@nixpkgs.nixlore.dev>
-In-Reply-To: <591965@nixpkgs.nixlore.dev>
-References: <591965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhx: 5.5 -> 5.6; pam_mount: 2.22 -> 2.23
+Date: Tue, 24 Nov 2026 23:48:19 +0000
+Message-ID: <591941.merged.1795564099@nixpkgs.nixlore.dev>
+In-Reply-To: <591941@nixpkgs.nixlore.dev>
+References: <591941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591965
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591941
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43620c108d07b1ebd7e87d201036ce42245c86c3.
+Merged into master as f037e8f0dbad46f6fb2164c4a1466e6ace5bb517.
