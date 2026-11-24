@@ -1,15 +1,18 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-backend: 0.2.4 -> 0.3.0
-Date: Tue, 24 Nov 2026 04:12:12 +0000
-Message-ID: <589874.merged.1795493532@nixpkgs.nixlore.dev>
-In-Reply-To: <589874@nixpkgs.nixlore.dev>
-References: <589874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: 3.5.2 -> 3.5.4
+Date: Tue, 24 Nov 2026 05:27:12 +0000
+Message-ID: <589853.c7122961030@nixpkgs.nixlore.dev>
+In-Reply-To: <589853@nixpkgs.nixlore.dev>
+References: <589853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589874
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589853#issuecomment-7122961030
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f158c08a3998b42884579977806dfc9424b12b5.
+When I build `openexr.tests` with this atop nixpkgs master, I get
+> substituteStream() in derivation python3.14-openexr-3.5.4: ERROR: pattern cmake.targets doesn't match anything in file 'pyproject.toml'
+
+but I don't think that needs to block merging this security fix.
