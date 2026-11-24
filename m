@@ -1,53 +1,48 @@
-From: "eduhoribe" <eduhoribe@users.noreply.github.com>
+From: "Eduwardo Horibe" <eduhoribe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] losslesscut, losslesscut-bin: update to 3.70.2
-Date: Tue, 24 Nov 2026 12:57:29 +0000
-Message-ID: <592557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] losslesscut: 3.70.2-unstable-2026-10-24 -> 3.70.2
+Date: Tue, 24 Nov 2026 12:57:30 +0000
+Message-ID: <592557.patch.e98aa13533a9@nixpkgs.nixlore.dev>
+In-Reply-To: <592557@nixpkgs.nixlore.dev>
+References: <592557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592557/commits/e98aa13533a9b24264779230b32da9c095b550b4
 X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the `losslesscut` and `losslesscut-bin` packages to the latest stable version, release notes available [here](https://github.com/mifi/lossless-cut/releases/tag/v3.70.2).
-
-This should supersede #585698 and might affect #578830.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592557
-base-commit: b18fe2c3a1c98204f04020230031b9430a8b677a
+ pkgs/by-name/lo/losslesscut/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+index 89284c0148c9..e3a8cddc3c42 100644
+--- a/pkgs/by-name/lo/losslesscut/package.nix
++++ b/pkgs/by-name/lo/losslesscut/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "losslesscut";
+-  version = "3.70.2-unstable-2026-10-24";
++  version = "3.70.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mifi";
+     repo = "lossless-cut";
+-    rev = "14b89b425213b447396e3c3cddc2ef2a7d45d61f";
+-    hash = "sha256-9iYZT3/cQyU7uVHvXdHoM/jNzubZMX4XYkKhAePl6uo=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dG1jLOsAcRZHNcpWyrdYQEvK9fNEUG+YNZVwUKL0UUQ=";
+   };
+ 
+   patches = [
+@@ -177,7 +177,7 @@ stdenv.mkDerivation (finalAttrs: {
+   missingHashes = ./missing-hashes.json;
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-xsw9AqsOTCGHDNPqt+dspXw7dvBhaKcQY35XZQ0Cmag=";
++    hash = "sha256-RPdiO/q99BN+gCPttBKb5/KBfGP1kRz/egMisR6WcEU=";
+   };
+ 
+   postConfigure = ''
