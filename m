@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] capstone: modernize
-Date: Mon, 23 Nov 2026 22:00:03 +0000
-Message-ID: <565405.r6030200594@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 10:49:57 +0000
+Message-ID: <565405.c7129302362@nixpkgs.nixlore.dev>
 In-Reply-To: <565405@nixpkgs.nixlore.dev>
 References: <565405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565405#pullrequestreview-6030200594
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565405#issuecomment-7129302362
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1049 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Thanks. Final nit / question: I just learned that this hook exists (I was thinking about `testers.testMetaPkgConfig` when I wrote my review comment) and looked at the PR where you introduced it. There you added `inherit (finalAttrs) pkgConfigModules;` to `meta`, even to `clickhouse-cpp`, which didn't have that attribute before. Any reason to (not) do that here as well?
+
+Comment on the side: maybe consider adding some output to the hook that also works when `NIX_DEBUG` is not set - I had a hard time figuring out if anything was happening at all (e.g. `versionCheckHook` also reports something on success).
