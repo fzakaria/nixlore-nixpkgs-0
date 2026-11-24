@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
-Date: Tue, 24 Nov 2026 12:17:03 +0000
-Message-ID: <571580.rc4679852564@nixpkgs.nixlore.dev>
-In-Reply-To: <571580.rc4599274710@nixpkgs.nixlore.dev>
-References: <571580@nixpkgs.nixlore.dev> <571580.rc4599274710@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 16:40:14 +0000
+Message-ID: <571580.rc4683316866@nixpkgs.nixlore.dev>
+In-Reply-To: <571580.rc4679823975@nixpkgs.nixlore.dev>
+References: <571580@nixpkgs.nixlore.dev> <571580.rc4679823975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4679852564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4683316866
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -638,6 +647,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +                ''
-> +              else
-> +                ''
-> +                  [ "$(git var GIT_CONFIG_SYSTEM)" = /etc/gitconfig ]
-> +                ''
-> +            }
-> +            touch $out
-> +          '';
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -15,6 +15,13 @@
+>  
+>  - `perlPackages.buildPerlPackage` and `perlPackages.buildPerlModule` now enable `strictDeps` and `__structuredAttrs` by default.
+>  
+> +- `git` on Darwin now reads {file}`/etc/gitconfig` and {file}`/etc/gitattributes`, the same as on Linux and as Apple's {command}`/usr/bin/git` does. Before, it read only the {file}`gitconfig` in its own store path and ignored {file}`/etc`. The macOS keychain stays the default credential helper; to turn it off, reset the helper list in {file}`/etc/gitconfig` or {file}`~/.gitconfig`:
 
-Yes, this is not a very good test. We want to set some option in /etc/gitconfig and verify if that is being read. We don't really care about the details how that is loaded, but it should be loaded.
+simplified readme
