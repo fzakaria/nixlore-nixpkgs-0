@@ -1,17 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyphen: refactor, update, and add new languages
-Date: Tue, 24 Nov 2026 18:14:33 +0000
-Message-ID: <584346.r6044852276@nixpkgs.nixlore.dev>
-In-Reply-To: <584346@nixpkgs.nixlore.dev>
-References: <584346@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 26.11 - Zero Hydra Failures
+Date: Tue, 24 Nov 2026 19:33:39 +0000
+Message-ID: <584347.c7142272277@nixpkgs.nixlore.dev>
+In-Reply-To: <584347@nixpkgs.nixlore.dev>
+References: <584347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584346#pullrequestreview-6044852276
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584347#issuecomment-7142272277
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+`release-26.11` has been branched off so remember to also add the `backport release-26.11` to your Pull Requests :tada:
