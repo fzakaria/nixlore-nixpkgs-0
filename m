@@ -1,72 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequeler: 0.9.0 -> 0.9.1
-Date: Tue, 24 Nov 2026 04:32:53 +0000
-Message-ID: <592422.patch.8f4111c333ba@nixpkgs.nixlore.dev>
-In-Reply-To: <592422@nixpkgs.nixlore.dev>
-References: <592422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: 3.2.1 -> 3.2.2
+Date: Tue, 24 Nov 2026 04:35:02 +0000
+Message-ID: <592385.c7122151841@nixpkgs.nixlore.dev>
+In-Reply-To: <592385@nixpkgs.nixlore.dev>
+References: <592385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592422/commits/8f4111c333ba8eae5f6063d0338c6d821be720fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592385#issuecomment-7122151841
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ellie-commons/sequeler/compare/v0.9.0...v0.9.1
----
- pkgs/by-name/se/sequeler/package.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sequeler/package.nix b/pkgs/by-name/se/sequeler/package.nix
-index dcc580a8720c..7c5c9dd64612 100644
---- a/pkgs/by-name/se/sequeler/package.nix
-+++ b/pkgs/by-name/se/sequeler/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sequeler";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "ellie-commons";
-     repo = "sequeler";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dFmR5SfzT/1UVwcnB3Y3kB1h0DapwN/2/KQAHiMpk/8=";
-+    hash = "sha256-woZkQP28+SloWSkLhtlvkR3RpJE0iGT64cXAfM3JsEI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk3
-     glib
-     pantheon.granite
-+    pantheon.elementary-icon-theme
-     libgee
-     sqlGda
-     gtksourceview4
-@@ -61,6 +62,24 @@ stdenv.mkDerivation (finalAttrs: {
-     libssh2
-   ];
- 
-+  postPatch = ''
-+    # Avoid flatpak-specific theme setting.
-+    # https://github.com/ellie-commons/sequeler/pull/436#discussion_r2649202543
-+    # https://github.com/elementary/flatpak-platform/blob/9.1.0/io.elementary.Sdk.json.in#L229
-+    substituteInPlace src/Application.vala --replace-fail \
-+      'gtk_settings.gtk_theme_name = "elementary"' \
-+      'gtk_settings.gtk_theme_name = "io.elementary.stylesheet.blueberry"'
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      # The GTK theme is hardcoded.
-+      --prefix XDG_DATA_DIRS : "${pantheon.elementary-gtk-theme}/share"
-+      # The icon theme is hardcoded.
-+      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
-+    )
-+  '';
-+
-   passthru = {
-     updateScript = gitUpdater {
-       # Upstream frequently tags these to fix flatpak builds, which are mostly irrelevant to us.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 592385`
+Commit: [`9e6f04649002143cb048e39b369a245a86cd7f36`](https://github.com/NixOS/nixpkgs/commit/9e6f04649002143cb048e39b369a245a86cd7f36) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e6f04649002143cb048e39b369a245a86cd7f36..pull/592385/head))
+Merge: [`0326c173af7e3e0fe3c76dc656866cb54cff894a`](https://github.com/NixOS/nixpkgs/commit/0326c173af7e3e0fe3c76dc656866cb54cff894a)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45325389183/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/v5c5k0bcsw2x49vs2kzy17jss5zmaxs0-plausible-3.2.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zsmkjazi4rxm08w5ppqz9pw5z4vnnz8n-plausible-3.2.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/x691ybgrw0iv9mj8z5cksdfgrp39s8k7-plausible-3.2.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plausible
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plausible
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- plausible
