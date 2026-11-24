@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsrip: 0.2.1 -> 0.3.0
-Date: Tue, 24 Nov 2026 04:56:56 +0000
-Message-ID: <592338.c7122483838@nixpkgs.nixlore.dev>
-In-Reply-To: <592338@nixpkgs.nixlore.dev>
-References: <592338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.30.0 -> 2.30.1
+Date: Tue, 24 Nov 2026 05:01:34 +0000
+Message-ID: <592336.c7122553718@nixpkgs.nixlore.dev>
+In-Reply-To: <592336@nixpkgs.nixlore.dev>
+References: <592336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592338#issuecomment-7122483838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592336#issuecomment-7122553718
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592338`
-Commit: [`b9e7c4644871522ba936cef8e5dd16799917e397`](https://github.com/NixOS/nixpkgs/commit/b9e7c4644871522ba936cef8e5dd16799917e397) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9e7c4644871522ba936cef8e5dd16799917e397..pull/592338/head))
-Merge: [`b34258f10e170787e96ded3f87c0aba0a9345bee`](https://github.com/NixOS/nixpkgs/commit/b34258f10e170787e96ded3f87c0aba0a9345bee)
+Command: `nixpkgs-review pr 592336`
+Commit: [`3204b9dc791a4a89a58ef5e9b795f51cd7c36fe6`](https://github.com/NixOS/nixpkgs/commit/3204b9dc791a4a89a58ef5e9b795f51cd7c36fe6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3204b9dc791a4a89a58ef5e9b795f51cd7c36fe6..pull/592336/head))
+Merge: [`0e646b423c2abce8301dfd13270138e93baad17f`](https://github.com/NixOS/nixpkgs/commit/0e646b423c2abce8301dfd13270138e93baad17f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45328272921/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45329030983/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rfqcaaqjrc5ak8w6x5b9m86qag9j95lx-pgsrip-0.3.0 \
-  /nix/store/hx5qd2dhnigz21rbz1xrn6flln04hb1k-pgsrip-0.3.0-dist
+  /nix/store/qcf2i3drgbzgd8xyzhwydl28wdyx7vzf-vscode-extension-discloud-discloud-2.30.1
 ```
 - `aarch64-linux`
 ```shell
@@ -43,26 +42,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ijrdhn362434r7anzmxf0x5slig7ndls-pgsrip-0.3.0 \
-  /nix/store/989ad1y2nvqz9fr48z7jw75ynganzaa5-pgsrip-0.3.0-dist
+  /nix/store/pdcdac7yb3cvk97agw44r5ygymy5b07h-vscode-extension-discloud-discloud-2.30.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/2xslaxc2krfb31mdyqhkzlrqk7yarvzb-vscode-extension-discloud-discloud-2.30.1
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- pgsrip
+- vscode-extensions.discloud.discloud
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- pgsrip
+- vscode-extensions.discloud.discloud
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- pgsrip
+- vscode-extensions.discloud.discloud
