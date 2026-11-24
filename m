@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-parse: 7.25.0 -> 7.28.0
-Date: Tue, 24 Nov 2026 20:14:03 +0000
-Message-ID: <592685.merged.1795551243@nixpkgs.nixlore.dev>
-In-Reply-To: <592685@nixpkgs.nixlore.dev>
-References: <592685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] release-26.11 CI changes
+Date: Tue, 24 Nov 2026 20:16:00 +0000
+Message-ID: <592683.r6046651394@nixpkgs.nixlore.dev>
+In-Reply-To: <592683@nixpkgs.nixlore.dev>
+References: <592683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592685
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592683#pullrequestreview-6046651394
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9299adcd89efc9865ba557e5bfc40ab05227b748.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
