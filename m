@@ -1,32 +1,24 @@
-From: "Xu Colin" <colinxu2020@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.linkify-it-py: adopt
-Date: Tue, 24 Nov 2026 18:05:11 +0000
-Message-ID: <592661.patch.1d1cea658257@nixpkgs.nixlore.dev>
-In-Reply-To: <592661@nixpkgs.nixlore.dev>
-References: <592661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.11] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0
+Date: Tue, 24 Nov 2026 18:05:19 +0000
+Message-ID: <592662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592661/commits/1d1cea658257ad604b2c2698d1df0e4f9f624341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592662
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Xu Colin <colinxu2020@gmail.com>
-(cherry picked from commit 8d87693c7477f543e2f4882013b3c26233b4c1f5)
----
- pkgs/development/python-modules/linkify-it-py/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #591951.
 
-diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
-index 5ea6a6faa2c9..c2b2beb72b57 100644
---- a/pkgs/development/python-modules/linkify-it-py/default.nix
-+++ b/pkgs/development/python-modules/linkify-it-py/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage (finalAttrs: {
-     description = "Links recognition library with full unicode support";
-     homepage = "https://github.com/tsutsu3/linkify-it-py";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ colinxu2020 ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592662
+base-commit: 80e6613af2531e9b4b59f74aa7fa8f811f259b80
