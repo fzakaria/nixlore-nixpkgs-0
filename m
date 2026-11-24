@@ -1,32 +1,36 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] README: restore contributor badge
-Date: Tue, 24 Nov 2026 05:41:29 +0000
-Message-ID: <592429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] README: restore contributor badge
+Date: Tue, 24 Nov 2026 05:41:30 +0000
+Message-ID: <592429.patch.b2594433e094@nixpkgs.nixlore.dev>
+In-Reply-To: <592429@nixpkgs.nixlore.dev>
+References: <592429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592429/commits/b2594433e094d74677d86bb7af242a1c127e20cc
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This restores the contributor count badge with some limitations
+Limitations: 14K -> 11028
+- we used to count anonymous count (people without github accounts)
+- display will be exact count the github sidebar reports, not possible
+to format it without overengineering it
 
-Previously it was 14K but now it shows as 11028 exact count.
-
-- we used to show anonymous count (people without github accounts) which github doesn't expose anywhere
-- display will be exact count the github sidebar reports, not possible to format it without overengineering it
-
-Other option is to have a github workflow which commits a `badge.json` in a `badge` github branch which we show in the readme using similar json endpoint of shields.io, and generate it using `git shortlog -s HEAD | wc -l`. Which I can do if we need to keep the 14K.
-
-Related:
-
-- https://github.com/NixOS/nixpkgs/pull/590043
-- https://github.com/NixOS/nixpkgs/issues/589589
-- https://github.com/badges/shields/issues/12186
-- https://github.com/orgs/community/discussions/50146
-- https://github.com/orgs/community/discussions/45433
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592429
-base-commit: 67cfb889b4fc8ae425d2086721ec70c5a6334a23
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/README.md b/README.md
+index 4177ab3630c5..8d92e64408fc 100644
+--- a/README.md
++++ b/README.md
+@@ -9,6 +9,7 @@
+ </p>
+ 
+ <p align="center">
++  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs%2F_sidebar&query=%24.contributors.contributorCount&label=contributors&color=brightgreen" alt="Contributors badge" /></a>
+   <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=supporters&color=brightgreen" alt="Open Collective supporters" /></a>
+ </p>
+ 
