@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redumper: fix build on darwin
-Date: Tue, 24 Nov 2026 13:46:55 +0000
-Message-ID: <592452.merged.1795528015@nixpkgs.nixlore.dev>
-In-Reply-To: <592452@nixpkgs.nixlore.dev>
-References: <592452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: 3.2.1 -> 3.2.2
+Date: Tue, 24 Nov 2026 13:50:49 +0000
+Message-ID: <592385.c7133423869@nixpkgs.nixlore.dev>
+In-Reply-To: <592385@nixpkgs.nixlore.dev>
+References: <592385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592452
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592385#issuecomment-7133423869
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d69946ab88adb0efe1b5beccc67d4ffecd5e6275.
+> This patch release fixes a remote code execution vulnerability ([GHSA-g297-gc38-5wjr](https://github.com/plausible/analytics/security/advisories/GHSA-g297-gc38-5wjr))
+
+> `GET /api/plugins/v1/goals` and `GET /api/plugins/v1/shared_links` take `after` and `before` cursors from the client and decode them without checking that the server issued them. A crafted cursor can lead to code execution as the user running Plausible.
