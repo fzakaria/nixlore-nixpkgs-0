@@ -1,12 +1,12 @@
 From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: take comgr and runtime from scope
-Date: Tue, 24 Nov 2026 15:54:34 +0000
-Message-ID: <579513.c7136814418@nixpkgs.nixlore.dev>
-In-Reply-To: <579513@nixpkgs.nixlore.dev>
-References: <579513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages_10: init
+Date: Tue, 24 Nov 2026 15:54:36 +0000
+Message-ID: <579514.c7136815152@nixpkgs.nixlore.dev>
+In-Reply-To: <579514@nixpkgs.nixlore.dev>
+References: <579514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579513#issuecomment-7136814418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579514#issuecomment-7136815152
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,6 @@ Hi all, a quick update on this series:
 - **Rebuilt** the ROCm 10.1 stack and its consumers on x86_64-linux: 142 derivations from source, including torch 2.15.0 (Python 3.13 and 3.14), vllm, ollama, llama-cpp and blender
 - **Tested** on real GPUs, gfx1102 (Radeon Pro W7500) and gfx906 (MI50): all smoke tests pass, with the same results as before the rebase (table in #579527)
 - **Known failures, both from master:** opensplat (C++20, fixed by #553190), and mslk → xformers → vllm (unpackaged flydsl, fixed by the new #592609)
-- **In this PR:** no changes beyond the rebase
+- **In this PR:** the cherry-picked openmp fix (#575569) is gone, now that it is in master
 
 Thanks for taking a look!
