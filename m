@@ -1,17 +1,44 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zipline: 4.8.2 -> 4.8.4
-Date: Mon, 23 Nov 2026 19:15:23 +0000
-Message-ID: <590724.c7111326259@nixpkgs.nixlore.dev>
-In-Reply-To: <590724@nixpkgs.nixlore.dev>
-References: <590724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hoomd-blue: 7.2.1 -> 7.2.2
+Date: Tue, 24 Nov 2026 00:27:07 +0000
+Message-ID: <590754.c7118081912@nixpkgs.nixlore.dev>
+In-Reply-To: <590754@nixpkgs.nixlore.dev>
+References: <590754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590724#issuecomment-7111326259
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590754#issuecomment-7118081912
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Defelo any plans on backporting this? Or does that not make much sense, as 26.11 is coming?
+## `nixpkgs-review` result
 
-26.05 is still on 4.7.0 because 4.8.0 was a pretty big update which probably shouldn't be backported (see https://github.com/diced/zipline/releases/tag/v4.8.0).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590754`
+Commit: `82d40a85d84480a66d1cfcc7861006632258dada`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.hoomd-blue
+- python313Packages.hoomd-blue
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.hoomd-blue
+- python314Packages.hoomd-blue
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.hoomd-blue
+- python313Packages.hoomd-blue
