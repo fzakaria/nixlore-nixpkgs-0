@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] splayer-next: 1.1.0 -> 1.2.0, use bundled ffmpeg, add missing system lib
-Date: Sat, 14 Nov 2026 09:51:42 +0000
-Message-ID: <578621.merged.1794649902@nixpkgs.nixlore.dev>
-In-Reply-To: <578621@nixpkgs.nixlore.dev>
-References: <578621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
+Date: Tue, 24 Nov 2026 18:30:32 +0000
+Message-ID: <578642.c7140742982@nixpkgs.nixlore.dev>
+In-Reply-To: <578642@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578621
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#issuecomment-7140742982
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53146bb805338b1561cbe5f58eecefb2c7ca2298.
+A bunch of things end up broken here, needs more work.
