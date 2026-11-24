@@ -1,21 +1,29 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] authentik: 2026.5.6 -> 2026.8.5
-Date: Mon, 23 Nov 2026 07:22:59 +0000
-Message-ID: <580618.rc4662797465@nixpkgs.nixlore.dev>
-In-Reply-To: <580618.rc4420188019@nixpkgs.nixlore.dev>
-References: <580618@nixpkgs.nixlore.dev> <580618.rc4420188019@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 21:34:34 +0000
+Message-ID: <580618.rc4686865251@nixpkgs.nixlore.dev>
+In-Reply-To: <580618.patch.f7e39b01e2c0@nixpkgs.nixlore.dev>
+References: <580618@nixpkgs.nixlore.dev> <580618.patch.f7e39b01e2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#discussion_r4662797465
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580618#discussion_r4686865251
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
-> @@ -1,11 +1,11 @@
->  {
-> -  buildGoModule,
-> +  buildGo127Module,
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -2,41 +2,42 @@
+> [...]
+>  
+> -  version = "2026.5.6";
+> -
+> -  cargoPackageFlags = [
+> -    "--package"
+> -    "authentik"
+> -  ];
+> +  version = "2026.8.5";
 
-#537108 is now in `master`
+```suggestion
+  version = "2026.8.6";
+```
