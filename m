@@ -1,36 +1,24 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] README: restore contributor badge
-Date: Tue, 24 Nov 2026 05:41:30 +0000
-Message-ID: <592429.patch.b2594433e094@nixpkgs.nixlore.dev>
-In-Reply-To: <592429@nixpkgs.nixlore.dev>
-References: <592429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] krb5: update upstream patch, revert rebuild avoidance
+Date: Tue, 24 Nov 2026 05:44:39 +0000
+Message-ID: <592430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592429/commits/b2594433e094d74677d86bb7af242a1c127e20cc
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592430
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Limitations: 14K -> 11028
-- we used to count anonymous count (people without github accounts)
-- display will be exact count the github sidebar reports, not possible
-to format it without overengineering it
+Bot-based backport to `staging-26.11`, triggered by a label in #590733.
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- README.md | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/README.md b/README.md
-index 4177ab3630c5..8d92e64408fc 100644
---- a/README.md
-+++ b/README.md
-@@ -9,6 +9,7 @@
- </p>
- 
- <p align="center">
-+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs%2F_sidebar&query=%24.contributors.contributorCount&label=contributors&color=brightgreen" alt="Contributors badge" /></a>
-   <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=supporters&color=brightgreen" alt="Open Collective supporters" /></a>
- </p>
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/592430
+base-commit: b60d31210aa0e8b3a029c0f13982a9db121fb4e3
