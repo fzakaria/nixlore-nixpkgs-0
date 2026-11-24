@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libblake3: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Tue, 24 Nov 2026 12:44:23 +0000
-Message-ID: <592549.closed.1795524263@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 12:44:24 +0000
+Message-ID: <592549.reopened.1795524264@nixpkgs.nixlore.dev>
 In-Reply-To: <592549@nixpkgs.nixlore.dev>
 References: <592549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
