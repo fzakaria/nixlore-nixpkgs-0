@@ -1,55 +1,64 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] crystfel: devendor deps
-Date: Tue, 24 Nov 2026 11:41:52 +0000
-Message-ID: <592532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] millepede-ii: init at 04-17-06
+Date: Tue, 24 Nov 2026 11:41:53 +0000
+Message-ID: <592532.patch.4dda9b2bb752@nixpkgs.nixlore.dev>
+In-Reply-To: <592532@nixpkgs.nixlore.dev>
+References: <592532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592532/commits/4dda9b2bb752cd1640494e2eef99b757e6b54529
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving those into their own packages makes it cleaner and more easily to track dependencies.
-
-Also add missing meta like licenses to those packages.
-
-@pmiddend I hope you are okay with me adding you as the maintainer of those packages as those where all part of the `crystfel` package definition.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592532
-base-commit: 72ed0b162efeb9c51f2e65576f8bb5d34a38ac9e
+ pkgs/by-name/mi/millepede-ii/package.nix | 39 ++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/mi/millepede-ii/package.nix
+
+diff --git a/pkgs/by-name/mi/millepede-ii/package.nix b/pkgs/by-name/mi/millepede-ii/package.nix
+new file mode 100644
+index 000000000000..14bc375b2b4e
+--- /dev/null
++++ b/pkgs/by-name/mi/millepede-ii/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  gfortran,
++  zlib,
++  gitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "millepede-ii";
++  version = "04-17-06";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.desy.de";
++    owner = "claus.kleinwort";
++    repo = "millepede-ii";
++    tag = "V${finalAttrs.version}";
++    hash = "sha256-bcJQHcR6qfLsZTYOgWAeZzJKPo5mH1vq9PFlTowJ/Zs=";
++  };
++
++  nativeBuildInputs = [ gfortran ];
++  buildInputs = [ zlib ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.updateScript = gitUpdater { rev-prefix = "V"; };
++
++  meta = {
++    description = "Package for linear least squares fits with a large number of parameters";
++    homepage = "https://gitlab.desy.de/claus.kleinwort/millepede-ii";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ pmiddend ];
++    platforms = lib.platforms.unix;
++  };
++})
