@@ -1,56 +1,59 @@
-From: "squat" <lserven@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] putioarr: init at v0.6.17
-Date: Tue, 24 Nov 2026 11:30:50 +0000
-Message-ID: <592527.patch.b99195c644fc@nixpkgs.nixlore.dev>
-In-Reply-To: <592527@nixpkgs.nixlore.dev>
-References: <592527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] _0wm-{client,server}: init
+Date: Tue, 24 Nov 2026 11:32:26 +0000
+Message-ID: <592528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592527/commits/b99195c644fc66873b44dbf7ebd5219e3e9a406b
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce [putioarr](https://github.com/wouterdebie/putioarr), an *arr->putio proxy.
-Nixpkgs already has broad support for *arr ecosystem packages.
----
- pkgs/by-name/pu/putioarr/package.nix | 29 ++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/pu/putioarr/package.nix
+Migrated [from NGIpkgs](https://github.com/ngi-nix/ngipkgs/tree/e743e792ead6b70db7fdebc1c8507f21fd7b40f4/projects/0WM).
 
-diff --git a/pkgs/by-name/pu/putioarr/package.nix b/pkgs/by-name/pu/putioarr/package.nix
-new file mode 100644
-index 000000000000..3e4e7f57720f
---- /dev/null
-+++ b/pkgs/by-name/pu/putioarr/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "putioarr";
-+  version = "0.6.17";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "wouterdebie";
-+    repo = "putioarr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZFVj0ubuC6cjKpVMpgCNkqH1bikVIuc0UFhodZt2KGA=";
-+  };
-+
-+  cargoHash = "sha256-vK5O2s5r+tvinE1HBowEjVNYzD1UceQWYCZE0WrBN80=";
-+
-+  meta = {
-+    description = "put.io to sonarr/radarr/whisparr proxy";
-+    homepage = "https://github.com/wouterdebie/putioarr";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.squat ];
-+    mainProgram = "putioarr";
-+  };
-+})
+Requires: https://github.com/NixOS/nixpkgs/pull/484748
+Tracking: https://github.com/ngi-nix/projects/issues/137
+
+Assisted-By: `DeepSeek V4.1 Flash 1017` in debugging the Irmin issue for `_0wm-server`.
+
+> [!NOTE]
+> Work done as part of the Nix@NGI packaging effort for  [0WM](https://nlnet.nl/project/0WM/)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592528
+base-commit: b12f160c70c1b744a4c75eb7dcf96a1fcf47239c
