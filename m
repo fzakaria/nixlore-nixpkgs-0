@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4est-sc: 2.8.7 -> 2.8.8
-Date: Tue, 24 Nov 2026 06:00:21 +0000
-Message-ID: <592265.c7123479769@nixpkgs.nixlore.dev>
-In-Reply-To: <592265@nixpkgs.nixlore.dev>
-References: <592265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4est: 2.8.7 -> 2.8.8
+Date: Tue, 24 Nov 2026 06:00:22 +0000
+Message-ID: <592264.c7123480100@nixpkgs.nixlore.dev>
+In-Reply-To: <592264@nixpkgs.nixlore.dev>
+References: <592264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592265#issuecomment-7123479769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592264#issuecomment-7123480100
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
