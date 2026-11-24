@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] rocmPackages_10: add profiling and debugging tools, RCCL
-Date: Tue, 24 Nov 2026 19:48:22 +0000
-Message-ID: <579517.c7142614614@nixpkgs.nixlore.dev>
-In-Reply-To: <579517@nixpkgs.nixlore.dev>
-References: <579517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] rocmPackages_10: add rocPRIM, rocRAND, rocFFT
+Date: Tue, 24 Nov 2026 19:48:23 +0000
+Message-ID: <579518.c7142615213@nixpkgs.nixlore.dev>
+In-Reply-To: <579518@nixpkgs.nixlore.dev>
+References: <579518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579517#issuecomment-7142614614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579518#issuecomment-7142615213
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
