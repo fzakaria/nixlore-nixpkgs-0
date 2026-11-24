@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymetno: 0.13.0 -> 0.14.0
-Date: Tue, 24 Nov 2026 19:32:50 +0000
-Message-ID: <592688.patch.8817f03c63a4@nixpkgs.nixlore.dev>
-In-Reply-To: <592688@nixpkgs.nixlore.dev>
-References: <592688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: fix build on darwin
+Date: Tue, 24 Nov 2026 19:36:36 +0000
+Message-ID: <592677.c7142341341@nixpkgs.nixlore.dev>
+In-Reply-To: <592677@nixpkgs.nixlore.dev>
+References: <592677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592688/commits/8817f03c63a40f0e7125e0b1eb2a21cde97153db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592677#issuecomment-7142341341
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymetno/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [@iedame](https://github.com/iedame): What changed in the nixpkgs-review setups for aarch64-darwin between the first run (failed) and the 2nd run (passed)?
 
-diff --git a/pkgs/development/python-modules/pymetno/default.nix b/pkgs/development/python-modules/pymetno/default.nix
-index ed2da81a1f8c..cf0255ff2313 100644
---- a/pkgs/development/python-modules/pymetno/default.nix
-+++ b/pkgs/development/python-modules/pymetno/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymetno";
--  version = "0.13.0";
-+  version = "0.14.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "PyMetno";
-     tag = version;
--    hash = "sha256-0QODCJmGxgSKsTbsq4jsoP3cTy/0y6hq63j36bj7Dvo=";
-+    hash = "sha256-ewLvA0nyrsmcR5JcdUKHqaf7eHM86sV/wzgpzGuW0LE=";
-   };
- 
-   propagatedBuildInputs = [
+I went through the older PRs and it seems gha runners with `sandbox = true` or `relaxed` always failed for this package due to the gradle IPv4 setting. I fixed it in this PR, so it finished the build correctly but failed on `versionCheckHook` (empty). I am unable to reproduce that, so it seems like a gha runner issue with gradle + sandbox.
+
+Edit: I found out the reason, it needed a HOME or else it segfaults, unrelated to the sandbox.
+
+The 2nd run is on a baremetal darwin builder with `sandbox = relaxed`, it works as expected.
+
+I will run nixpkgs-review-gha a 3rd time using sandbox = false, just in case. But it should build correctly on sandbox now.
