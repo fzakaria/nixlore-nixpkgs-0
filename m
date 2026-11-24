@@ -1,28 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: 0.17.3 -> 0.17.4
-Date: Tue, 24 Nov 2026 03:15:18 +0000
-Message-ID: <592395.c7120916507@nixpkgs.nixlore.dev>
-In-Reply-To: <592395@nixpkgs.nixlore.dev>
-References: <592395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.156.0 -> 1.157.0
+Date: Tue, 24 Nov 2026 03:16:23 +0000
+Message-ID: <592402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592395#issuecomment-7120916507
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #592257.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 592395`
-Commit: `7426cfc82438332b465e23fbb6f71a8a2a77bb34`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- paseo
-- paseo-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/592402
+base-commit: 47369fd23e6779c9ee622c0775058ee9ce0f41a0
