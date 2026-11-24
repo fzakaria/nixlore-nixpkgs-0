@@ -1,15 +1,15 @@
-From: "ostermayer" <ostermayer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] charge-lnd: 0.3.1 -> 0.3.2
-Date: Tue, 24 Nov 2026 14:33:49 +0000
-Message-ID: <591318.closed.1795530829@nixpkgs.nixlore.dev>
-In-Reply-To: <591318@nixpkgs.nixlore.dev>
-References: <591318@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pydantic: security issues < 2.14.2
+Date: Tue, 24 Nov 2026 22:38:42 +0000
+Message-ID: <591283.closed.1795559922@nixpkgs.nixlore.dev>
+In-Reply-To: <591283@nixpkgs.nixlore.dev>
+References: <591283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591318
-X-GitHub-Login: ostermayer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591283
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
