@@ -1,23 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datalad: migrate wrapper to by-name
-Date: Tue, 24 Nov 2026 22:42:56 +0000
-Message-ID: <592364.c7146559060@nixpkgs.nixlore.dev>
-In-Reply-To: <592364@nixpkgs.nixlore.dev>
-References: <592364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-bsp-layout: 2.1.1 -> 2.2.0
+Date: Tue, 24 Nov 2026 23:22:36 +0000
+Message-ID: <592397.c7147328638@nixpkgs.nixlore.dev>
+In-Reply-To: <592397@nixpkgs.nixlore.dev>
+References: <592397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592364#issuecomment-7146559060
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592397#issuecomment-7147328638
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've had at least two years to do such a mass migration ("treewide" update) and it hasn't been a priority. The `all-packages.nix` approach is much cleaner for these packages.
+## `nixpkgs-review` result
 
-We've evolved to use `pkgs/by-name` when we can build the whole python application there and nobody needs the library. `cairo`, `scalene`, etc. have stubs in by-name because they are 1) libraries that 2) have a CLI, and 3) how we did things a couple of years ago.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-My major concern is these changes can have unintended consequences (see `ollama`).  My other concern is that your recent PRs all appear to be AI-generated without the appropriate disclosures. Those disclosures signal the reviewer to take a much closer look.
+Command: `nixpkgs-review pr 592397`
+Commit: `96c4cebd427bd9979a6d693b7ff57f16fb4e0a6d`
 
-We're also in a crunch to get `release-26.11` out the door. This is the time to fix broken packages; stylistic adjustments can wait until we're between releases.
+---
+### `x86_64-linux`
 
-How about looking at  https://malob.github.io/nix-review-tools-reports/ and finding a package to fix. It would help us release and be a good learning experience.
+  ✅ 1 package built:
+
+- river-bsp-layout
