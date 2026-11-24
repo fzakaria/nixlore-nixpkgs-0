@@ -1,48 +1,27 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qbittorrent-nox: migrate to by-name
-Date: Tue, 24 Nov 2026 11:38:26 +0000
-Message-ID: <592531.patch.ded120fc24d1@nixpkgs.nixlore.dev>
-In-Reply-To: <592531@nixpkgs.nixlore.dev>
-References: <592531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putioarr: init at v0.6.17
+Date: Tue, 24 Nov 2026 11:39:45 +0000
+Message-ID: <592527.c7130385108@nixpkgs.nixlore.dev>
+In-Reply-To: <592527@nixpkgs.nixlore.dev>
+References: <592527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592531/commits/ded120fc24d12c72ff371abd03a7762621e617d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592527#issuecomment-7130385108
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qb/qbittorrent-nox/package.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix             | 2 --
- 2 files changed, 9 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/qb/qbittorrent-nox/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qb/qbittorrent-nox/package.nix b/pkgs/by-name/qb/qbittorrent-nox/package.nix
-new file mode 100644
-index 000000000000..ff8d03db0f8f
---- /dev/null
-+++ b/pkgs/by-name/qb/qbittorrent-nox/package.nix
-@@ -0,0 +1,9 @@
-+{ qbittorrent }:
-+
-+# nixpkgs-update: no auto update
-+(qbittorrent.override { guiSupport = false; }).overrideAttrs (oldAttrs: {
-+  meta = oldAttrs.meta // {
-+    # Re-anchor meta.position here so nixpkgs-update sees the opt-out above.
-+    inherit (oldAttrs.meta) description;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e0766380387..8f8f6a465ad5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8311,8 +8311,6 @@ with pkgs;
-   puredata-with-plugins =
-     plugins: callPackage ../by-name/pu/puredata/wrapper.nix { inherit plugins; };
- 
--  qbittorrent-nox = qbittorrent.override { guiSupport = false; };
--
-   qbittorrent-enhanced-nox = qbittorrent-enhanced.override { guiSupport = false; };
- 
-   qemu-python-utils = python3Packages.toPythonApplication (
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592527`
+Commit: `f2334dc0f5debbab57da63ac96161a7688137da8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- putioarr
