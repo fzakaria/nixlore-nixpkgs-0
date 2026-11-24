@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: remove check for vendorSha256
-Date: Tue, 24 Nov 2026 18:33:45 +0000
-Message-ID: <578103.c7140818003@nixpkgs.nixlore.dev>
-In-Reply-To: <578103@nixpkgs.nixlore.dev>
-References: <578103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: prune deps before install
+Date: Tue, 24 Nov 2026 19:34:57 +0000
+Message-ID: <578159.c7142303255@nixpkgs.nixlore.dev>
+In-Reply-To: <578159@nixpkgs.nixlore.dev>
+References: <578159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578103#issuecomment-7140818003
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578159#issuecomment-7142303255
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@supersandro2000 branch-off has occurred
+Wooow LGTM! thanks! I assume it's tested and works, so thanks for the contrib!
