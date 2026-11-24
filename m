@@ -1,51 +1,44 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bump2version: migrate toPythonApplication wrapper to by-name
-Date: Tue, 24 Nov 2026 00:45:29 +0000
-Message-ID: <592361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bump2version: migrate toPythonApplication wrapper to by-name
+Date: Tue, 24 Nov 2026 00:45:30 +0000
+Message-ID: <592361.patch.0439054dafb9@nixpkgs.nixlore.dev>
+In-Reply-To: <592361@nixpkgs.nixlore.dev>
+References: <592361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592361/commits/0439054dafb93b139390817ea9087f7b99f802bc
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate toPythonApplication wrapper to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592361
-base-commit: dfb37f01441567576179fbabef233faa3f458ea6
+ pkgs/by-name/bu/bump2version/package.nix | 5 +++++
+ pkgs/top-level/all-packages.nix          | 2 --
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/bu/bump2version/package.nix
+
+diff --git a/pkgs/by-name/bu/bump2version/package.nix b/pkgs/by-name/bu/bump2version/package.nix
+new file mode 100644
+index 000000000000..2d90ad21646f
+--- /dev/null
++++ b/pkgs/by-name/bu/bump2version/package.nix
+@@ -0,0 +1,5 @@
++{
++  python3Packages,
++}:
++
++python3Packages.toPythonApplication python3Packages.bump2version
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99696acf2d8d..e43be13d3e07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1038,8 +1038,6 @@ with pkgs;
+ 
+   winbox = winbox4;
+ 
+-  bump2version = with python3Packages; toPythonApplication bump2version;
+-
+   datalad = with python3Packages; toPythonApplication datalad;
+ 
+   datalad-gooey = with python3Packages; toPythonApplication datalad-gooey;
