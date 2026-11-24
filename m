@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] palp: modernize and fix dimension option
-Date: Tue, 24 Nov 2026 21:31:36 +0000
-Message-ID: <592711.r6047746521@nixpkgs.nixlore.dev>
-In-Reply-To: <592711@nixpkgs.nixlore.dev>
-References: <592711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2026.94.0 -> 2026.98.0
+Date: Tue, 24 Nov 2026 21:34:04 +0000
+Message-ID: <592668.merged.1795556044@nixpkgs.nixlore.dev>
+In-Reply-To: <592668@nixpkgs.nixlore.dev>
+References: <592668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592711#pullrequestreview-6047746521
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592668
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Merged into master as f5cc89f91a30c13ebc76c3d14053419c8b5239cd.
