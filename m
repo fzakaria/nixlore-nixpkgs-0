@@ -1,23 +1,19 @@
-From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: add SEV-SNP support
-Date: Tue, 24 Nov 2026 07:36:39 +0000
-Message-ID: <590802.c7125177413@nixpkgs.nixlore.dev>
-In-Reply-To: <590802@nixpkgs.nixlore.dev>
-References: <590802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql19Packages.apache_datasketches: fix build
+Date: Tue, 24 Nov 2026 08:16:41 +0000
+Message-ID: <590824.c7125939859@nixpkgs.nixlore.dev>
+In-Reply-To: <590824@nixpkgs.nixlore.dev>
+References: <590824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590802#issuecomment-7125177413
-X-GitHub-Login: DDoSolitary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590824#issuecomment-7125939859
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added override flags for the features. Still enabled by default.
+> > The commit message prefix should be a valid attrpath.
+> 
+> This still needs to be fixed, otherwise LGTM.
 
-> It does appear both need runtime flags to enable.
-
-AFAIK they do need to be explicitly activated at runtime.
-
-`sev_snp`: Requires `--platform sev_snp=on`. This one needs host hardware support.
-
-`fw_cfg`: Requires `--fw-cfg-config`. Omitting the flag disables the fw_cfg device, and `--fw-cfg-config ""` enables the device with default settings.
+done.
