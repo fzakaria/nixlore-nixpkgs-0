@@ -1,72 +1,109 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fail2ban sandbox
-Date: Tue, 24 Nov 2026 00:05:22 +0000
-Message-ID: <592334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/fail2ban: test the iptables ban action
+Date: Tue, 24 Nov 2026 00:05:23 +0000
+Message-ID: <592334.patch.5ad7ab08244d@nixpkgs.nixlore.dev>
+In-Reply-To: <592334@nixpkgs.nixlore.dev>
+References: <592334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592334/commits/5ad7ab08244df0b43041e4ba7447c21588cd5d6b
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nixos/tests/fail2ban: test the iptables ban action**
-- **nixos/fail2ban: tighten systemd sandbox**
+The test only covered nftables. Add a second server that uses the default iptables firewall and the iptables-multiport ban action, and run the same ban and unban checks against both servers.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-```bash
-$ systemd-analyze security --offline=true $(nix-build fail2ban-sandbox.nix -A iptables --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"' --no-out-link)/fail2ban.service | tail -1
-→ Overall exposure level for fail2ban.service: 5.8 MEDIUM 😐
-
-$ systemd-analyze security --offline=true $(nix-build fail2ban-sandbox.nix -A iptables --no-out-link)/fail2ban.service | tail -1
-→ Overall exposure level for fail2ban.service: 2.4 OK 🙂
-```
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-```bash
-$ nix run nixpkgs#nixpkgs-review -- pr 592334 --no-shell --print-result
-```
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-```bash
-$ nix-build -A nixosTests.fail2ban --no-out-link
-/nix/store/j2jb44qk4dz0g42w1s53d1q8fm8zxqzc-vm-test-run-fail2ban
-
-$ nix-build fail2ban-exporter-vm.nix --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"' --no-out-link
-/nix/store/33bfpdic75wgi8q0x5dn8wqnrj6aw877-vm-test-run-fail2ban-exporter-vm
-
-$ nix-build fail2ban-exporter-vm.nix --no-out-link
-/nix/store/7hb9z4nc6b0kdq75ndsj0d30vyq6d2g5-vm-test-run-fail2ban-exporter-vm
-```
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: Claude Code Opus 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592334
-base-commit: b25594d191fbfc0c42b2f128817a07c9ad9d1347
+ nixos/tests/fail2ban.nix | 50 +++++++++++++++++++++++++++-------------
+ 1 file changed, 34 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
+index 2e2accb04e88..a957ac94bcf1 100644
+--- a/nixos/tests/fail2ban.nix
++++ b/nixos/tests/fail2ban.nix
+@@ -1,16 +1,23 @@
+ { pkgs, ... }:
+-{
+-  name = "fail2ban";
+-
+-  nodes.machine = { ... }: {
++let
++  fail2banWithSsh = {
+     services.fail2ban = {
+       enable = true;
+       bantime-increment.enable = true;
+     };
+     services.openssh.enable = true;
++  };
++in
++{
++  name = "fail2ban";
++
++  nodes.machine = {
++    imports = [ fail2banWithSsh ];
+     networking.nftables.enable = true;
+   };
+ 
++  nodes.machineIptables = fail2banWithSsh;
++
+   nodes.client = { pkgs, ... }: {
+     environment.systemPackages = [
+       pkgs.sshpass
+@@ -26,10 +33,13 @@
+     machine.wait_for_unit("multi-user.target")
+     machine.wait_for_unit("fail2ban")
+     machine.wait_for_unit("sshd")
++    machineIptables.wait_for_unit("fail2ban")
++    machineIptables.wait_for_unit("sshd")
+     client.wait_for_unit("multi-user.target")
+ 
+     client_addr = "2001:db8:1::1"
+     machine_addr = "2001:db8:1::2"
++    machine_iptables_addr = "2001:db8:1::3"
+ 
+     # Verify that querying the version works
+     clientVersion = machine.succeed("fail2ban-client -V").rstrip()
+@@ -43,21 +53,29 @@
+     # Verify that fail2ban-client can communicate with the server
+     machine.succeed("fail2ban-client ping")
+ 
+-    # Verify there is not ban and the port is reachable from the client.
+-    machine.succeed(f"test 0 -eq $(fail2ban-client get sshd banned {client_addr})")
+-    client.succeed(f"nc -w3 -z {machine_addr} 22")
++    def assert_ssh_ban_and_unban(server, server_addr):
++        # Verify there is not ban and the port is reachable from the client.
++        server.succeed(f"test 0 -eq $(fail2ban-client get sshd banned {client_addr})")
++        client.succeed(f"nc -w3 -z {server_addr} 22")
++
++        # Cause authentication failure log entries (detach second command since ban may cause timeout).
++        client.fail(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {server_addr}")
++        client.execute(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {server_addr} >&2 &")
++
++        # Verify there is a ban and the port is unreachable from the client.
++        server.wait_until_succeeds(f"test 1 -eq $(fail2ban-client get sshd banned {client_addr})")
++        client.fail(f"nc -w3 -z {server_addr} 22")
+ 
+-    # Cause authentication failure log entries (detach second command since ban may cause timeout).
+-    client.fail(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {machine_addr}")
+-    client.execute(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {machine_addr} >&2 &")
++        # Verify that unbanning works
++        server.succeed(f"fail2ban-client unban {client_addr}")
++        client.succeed(f"nc -w3 -z {server_addr} 22")
+ 
+-    # Verify there is a ban and the port is unreachable from the client.
+-    machine.wait_until_succeeds(f"test 1 -eq $(fail2ban-client get sshd banned {client_addr})")
+-    client.fail(f"nc -w3 -z {machine_addr} 22")
++    with subtest("nftables ban action"):
++        assert_ssh_ban_and_unban(machine, machine_addr)
+ 
+-    # Verify that unbanning works
+-    machine.succeed(f"fail2ban-client unban {client_addr}")
+-    client.succeed(f"nc -w3 -z {machine_addr} 22")
++    with subtest("iptables ban action"):
++        assert_ssh_ban_and_unban(machineIptables, machine_iptables_addr)
++        machineIptables.succeed("ip6tables -S | grep -q f2b-sshd")
+ 
+     # Verify that fail2ban-regex works
+     regex = r"^matching log entry: <HOST>$"
