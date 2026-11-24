@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
-Date: Tue, 24 Nov 2026 12:14:32 +0000
-Message-ID: <571580.rc4679823975@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 12:15:42 +0000
+Message-ID: <571580.rc4679838194@nixpkgs.nixlore.dev>
 In-Reply-To: <571580.patch.b57a95aba11e@nixpkgs.nixlore.dev>
 References: <571580@nixpkgs.nixlore.dev> <571580.patch.b57a95aba11e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4679823975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4679838194
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -15,6 +15,13 @@
->  
->  - `perlPackages.buildPerlPackage` and `perlPackages.buildPerlModule` now enable `strictDeps` and `__structuredAttrs` by default.
->  
-> +- `git` on Darwin now reads {file}`/etc/gitconfig` and {file}`/etc/gitattributes`, the same as on Linux and as Apple's {command}`/usr/bin/git` does. Before, it read only the {file}`gitconfig` in its own store path and ignored {file}`/etc`. The macOS keychain stays the default credential helper; to turn it off, reset the helper list in {file}`/etc/gitconfig` or {file}`~/.gitconfig`:
+> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+> @@ -470,11 +474,15 @@ stdenv.mkDerivation (finalAttrs: {
+>        ''
+>    )
+>    + lib.optionalString osxkeychainSupport ''
+> -    # enable git-credential-osxkeychain on darwin if desired (default)
+> +    # git reads this file as its system config. It sets the keychain default
+> +    # and then includes /etc/gitconfig, so settings there override it.
+> +    # git ignores the include if /etc/gitconfig does not exist.
 
 ```suggestion
-- `git` on Darwin now reads again {file}`/etc/gitconfig` and {file}`/etc/gitattributes`, the same as on Linux and as Apple's {command}`/usr/bin/git` does.
-  The macOS keychain stays the default credential helper. To undo that setting, set credential.helper to empty in your {file}`gitconfig`:
+    # git reads this config file as its system config and /etc/gitconfig must be manually included
 ```
-there are also at least the repos gitconfig and .config/git/config where this can be written and I do not think we need to list them all.
