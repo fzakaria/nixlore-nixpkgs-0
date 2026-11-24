@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "damien-urruty-sonarsource" <damien-urruty-sonarsource@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isa-l: silence pointer warnings to fix build with Clang 23
-Date: Tue, 24 Nov 2026 15:18:23 +0000
-Message-ID: <592616.r6042017414@nixpkgs.nixlore.dev>
-In-Reply-To: <592616@nixpkgs.nixlore.dev>
-References: <592616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarqube-cli: update maintainers
+Date: Tue, 24 Nov 2026 15:19:18 +0000
+Message-ID: <592618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592616#pullrequestreview-6042017414
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592618
+X-GitHub-Login: damien-urruty-sonarsource
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 9808 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Update the maintainers of SonarQube CLI to list the people contributing to this tool.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592618
+base-commit: 2821416bd7c9fdb2a38b0023c1a7e483dbbaced2
