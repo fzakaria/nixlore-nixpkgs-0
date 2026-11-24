@@ -1,12 +1,12 @@
 From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/58] rocmPackages_10: add composable_kernel
-Date: Tue, 24 Nov 2026 15:54:49 +0000
-Message-ID: <579522.c7136821192@nixpkgs.nixlore.dev>
-In-Reply-To: <579522@nixpkgs.nixlore.dev>
-References: <579522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] rocmPackages_10: add rocMLIR
+Date: Tue, 24 Nov 2026 15:54:51 +0000
+Message-ID: <579523.c7136821912@nixpkgs.nixlore.dev>
+In-Reply-To: <579523@nixpkgs.nixlore.dev>
+References: <579523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579522#issuecomment-7136821192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579523#issuecomment-7136821912
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
