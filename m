@@ -1,13 +1,13 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pocket-id: 2.19.2 -> 2.19.3
-Date: Mon, 23 Nov 2026 22:18:54 +0000
-Message-ID: <588893.c7115598461@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 15:07:33 +0000
+Message-ID: <588893.c7135499251@nixpkgs.nixlore.dev>
 In-Reply-To: <588893@nixpkgs.nixlore.dev>
 References: <588893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588893#issuecomment-7115598461
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588893#issuecomment-7135499251
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588893 --tests`
+Command: `nixpkgs-review pr 588893`
 Commit: `c404c0f7f4ee0c81507504b48f25a7c44e68ca72`
 
 ---
 ### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- pocket-id.tests.pocket-id
 
   ✅ 1 package built:
 
