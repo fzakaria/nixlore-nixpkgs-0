@@ -1,34 +1,19 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.156.0 -> 1.157.0
-Date: Tue, 24 Nov 2026 18:23:54 +0000
-Message-ID: <592402.c7140588118@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 18:23:55 +0000
+Message-ID: <592402.r6044987716@nixpkgs.nixlore.dev>
 In-Reply-To: <592402@nixpkgs.nixlore.dev>
 References: <592402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592402#issuecomment-7140588118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592402#pullrequestreview-6044987716
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 592402 --additional-package victoriametrics.tests`
-Commit: `c9b3c3e67f9e7d44c2450d4b1f1fa17ade3f0666`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- victoriametrics.tests.external-promscrape-config
-- victoriametrics.tests.vmalert
-- victoriametrics.tests.remote-write
-
-  ✅ 2 packages built:
-
-- victoriametrics
-- vmagent
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
