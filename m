@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] expat: 2.10.0 -> 2.11.0
-Date: Tue, 24 Nov 2026 05:52:32 +0000
-Message-ID: <592435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expat: 2.10.0 -> 2.11.0
+Date: Tue, 24 Nov 2026 05:52:33 +0000
+Message-ID: <592435.patch.231c5ea6b99c@nixpkgs.nixlore.dev>
+In-Reply-To: <592435@nixpkgs.nixlore.dev>
+References: <592435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592435/commits/231c5ea6b99c806ad42f523ab0d0261ba691c192
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #592225.
+blog: https://blog.hartwork.org/posts/expat-2-11-0-released/
+changelog: https://github.com/libexpat/libexpat/blob/R_2_11_0/expat/Changes
+diff: https://github.com/libexpat/libexpat/compare/R_2_10_0...R_2_11_0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-124317, CVE-2026-128241, CVE-2026-134703
+(cherry picked from commit 37fa0caf8c565f57b0d4fb92c94a5406e8719bef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592435
-base-commit: b79f4995dfb4ab38c72e61b4cba91fbb93eb9a60
+ pkgs/by-name/ex/expat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
+index 429588cae9fb..a13201979027 100644
+--- a/pkgs/by-name/ex/expat/package.nix
++++ b/pkgs/by-name/ex/expat/package.nix
+@@ -23,13 +23,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "expat";
+-  version = "2.10.0";
++  version = "2.11.0";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/libexpat/libexpat/releases/download/${tagFor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-xiS6KZj8Zd8RY6SWQf8/mrcxOLEWQdkshr7g+wGxvH8=";
++    hash = "sha256-YedhS2AiAcKKGJ2v7nj1vOruGSu95GqTB1L/Cc9VQvo=";
+   };
+ 
+   strictDeps = true;
