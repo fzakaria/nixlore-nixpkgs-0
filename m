@@ -1,17 +1,17 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifast: 0.17.1 -> 0.17.2
-Date: Tue, 24 Nov 2026 21:40:35 +0000
-Message-ID: <591910.r6047854314@nixpkgs.nixlore.dev>
-In-Reply-To: <591910@nixpkgs.nixlore.dev>
-References: <591910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi-pagination: 0.16.2 -> 0.16.3
+Date: Tue, 24 Nov 2026 23:14:26 +0000
+Message-ID: <591911.r6048911532@nixpkgs.nixlore.dev>
+In-Reply-To: <591911@nixpkgs.nixlore.dev>
+References: <591911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591910#pullrequestreview-6047854314
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591911#pullrequestreview-6048911532
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
