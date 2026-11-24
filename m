@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] hdrhistogram_c: 0.11.10 -> 0.12.1
-Date: Tue, 24 Nov 2026 17:56:40 +0000
-Message-ID: <592658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdrhistogram_c: 0.11.10 -> 0.12.1
+Date: Tue, 24 Nov 2026 17:56:41 +0000
+Message-ID: <592658.patch.fbc0f41b20f4@nixpkgs.nixlore.dev>
+In-Reply-To: <592658@nixpkgs.nixlore.dev>
+References: <592658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592658/commits/fbc0f41b20f42f7dd567e29242460cf6f1563a6c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #589060.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 146a7435d7c73ad6cd4a67a79d2a5613da8d8aa5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592658
-base-commit: 80e6613af2531e9b4b59f74aa7fa8f811f259b80
+ pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch | 13 -------------
+ pkgs/by-name/hd/hdrhistogram_c/package.nix        | 10 ++--------
+ 2 files changed, 2 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch
+
+diff --git a/pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch b/pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch
+deleted file mode 100644
+index 84f2575526e9..000000000000
+--- a/pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/hdr_histogram.c b/src/hdr_histogram.c
+-index b2041f8..a5dd8d7 100644
+---- a/src/hdr_histogram.c
+-+++ b/src/hdr_histogram.c
+-@@ -36,7 +36,7 @@
+- 
+- /* Runtime-dispatched AVX2 path: keep the rest of this TU at the project's
+-    baseline ISA so the shipped binary does not silently require AVX2. */
+--#if (defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || defined(_M_IX86)) \
+-+#if (defined(__x86_64__) || defined(_M_X64)) \
+-     && (defined(__GNUC__) || defined(__clang__)) && !defined(__INTEL_COMPILER)
+- #  define HDR_HAS_AVX2_DISPATCH 1
+- #  include <immintrin.h>
+diff --git a/pkgs/by-name/hd/hdrhistogram_c/package.nix b/pkgs/by-name/hd/hdrhistogram_c/package.nix
+index 41a7646ef050..28495059a83e 100644
+--- a/pkgs/by-name/hd/hdrhistogram_c/package.nix
++++ b/pkgs/by-name/hd/hdrhistogram_c/package.nix
+@@ -11,21 +11,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hdrhistogram_c";
+-  version = "0.11.10";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "HdrHistogram";
+     repo = "HdrHistogram_c";
+     tag = finalAttrs.version;
+-    hash = "sha256-LMZj7vuxOA1bgU/J10IKnyNe3R0dk2AA1ydLTHun4vg=";
++    hash = "sha256-g21W1XHP/GxTI5Ifsj49SjLQdaXh0SFKzQiAnMZmv10=";
+   };
+ 
+-  # Fix build on i686 by not trying to build AVX2 code
+-  # Submitted upstream: https://github.com/HdrHistogram/HdrHistogram_c/pull/143
+-  patches = [
+-    ./no-avx2-i386.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     validatePkgConfig
