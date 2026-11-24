@@ -1,19 +1,16 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easytier: 2.7.0 -> 2.7.1; use system CA roots
-Date: Tue, 24 Nov 2026 16:50:18 +0000
-Message-ID: <592068.r6043594463@nixpkgs.nixlore.dev>
-In-Reply-To: <592068@nixpkgs.nixlore.dev>
-References: <592068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome: add sh to wrapper path
+Date: Tue, 24 Nov 2026 20:28:52 +0000
+Message-ID: <592099.c7143610654@nixpkgs.nixlore.dev>
+In-Reply-To: <592099@nixpkgs.nixlore.dev>
+References: <592099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592068#pullrequestreview-6043594463
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592099#issuecomment-7143610654
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thank you!
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+We could btw also just inherit maintainers, like in #581862 - if that's prefered
+https://github.com/NixOS/nixpkgs/blob/3fb62dd3cee1fdc73826748a6194dbb52eaa4ccf/nixos/modules/services/web-apps/immich.nix#L507
