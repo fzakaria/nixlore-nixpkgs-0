@@ -1,51 +1,62 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netcdf-mpi: migrate override to by-name to reduce merge conflicts
-Date: Tue, 24 Nov 2026 13:10:45 +0000
-Message-ID: <592562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netcdf-mpi: migrate override to by-name to reduce merge conflicts
+Date: Tue, 24 Nov 2026 13:10:46 +0000
+Message-ID: <592562.patch.5c739d598104@nixpkgs.nixlore.dev>
+In-Reply-To: <592562@nixpkgs.nixlore.dev>
+References: <592562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592562/commits/5c739d598104118c524b113e56df54e2b3561eeb
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate `netcdf-mpi` override to by-name to reduce merge conflicts in all-packages.nix
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592562
-base-commit: 23bf1d665d29b72813d2b60128fde447ed85d398
+ pkgs/by-name/ne/netcdf-mpi/package.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  4 ----
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/ne/netcdf-mpi/package.nix
+
+diff --git a/pkgs/by-name/ne/netcdf-mpi/package.nix b/pkgs/by-name/ne/netcdf-mpi/package.nix
+new file mode 100644
+index 000000000000..496fb01d8079
+--- /dev/null
++++ b/pkgs/by-name/ne/netcdf-mpi/package.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  netcdf,
++  hdf5-mpi,
++  ...
++}@args:
++
++lib.pipe args [
++  (
++    attrs:
++    removeAttrs attrs [
++      "lib"
++      "netcdf"
++      "hdf5-mpi"
++    ]
++  )
++  (lib.mergeAttrs {
++    hdf5 = hdf5-mpi.override { apiVersion = "v110"; };
++  })
++  netcdf.override
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1398d711535c..2625cfe9820f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2241,10 +2241,6 @@ with pkgs;
+ 
+   maple-mono = recurseIntoAttrs (callPackage ../data/fonts/maple-font { });
+ 
+-  netcdf-mpi = netcdf.override {
+-    hdf5 = hdf5-mpi.override { apiVersion = "v110"; };
+-  };
+-
+   ioskeley-mono = recurseIntoAttrs (callPackage ../data/fonts/ioskeley-mono { });
+ 
+   netbox_4_7 = netbox;
