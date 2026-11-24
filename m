@@ -1,43 +1,43 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/modules: init 0wm service
-Date: Tue, 24 Nov 2026 11:32:30 +0000
-Message-ID: <592528.patch.b0ada7608ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/modules: init 0wm program
+Date: Tue, 24 Nov 2026 11:32:31 +0000
+Message-ID: <592528.patch.25ef8e51f587@nixpkgs.nixlore.dev>
 In-Reply-To: <592528@nixpkgs.nixlore.dev>
 References: <592528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528/commits/b0ada7608ced9eb1c00497b41479141797b4778e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528/commits/25ef8e51f587527b219e2a97135f80bb2e156418
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Migrated and adapted from:
-https://github.com/ngi-nix/ngipkgs/blob/e743e792ea/projects/0WM/services/0wm-server/module.nix
+https://github.com/ngi-nix/ngipkgs/blob/e743e792ea/projects/0WM/programs/0wm-client/module.nix
 ---
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/networking/0wm.nix | 103 ++++++++++++++++++++++
- 2 files changed, 104 insertions(+)
- create mode 100644 nixos/modules/services/networking/0wm.nix
+ nixos/modules/module-list.nix  |  1 +
+ nixos/modules/programs/0wm.nix | 63 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 nixos/modules/programs/0wm.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b87750c762d9..3ed6d9b1055f 100644
+index 3ed6d9b1055f..e63d7bf53d89 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -1183,6 +1183,7 @@
-   ./services/network-filesystems/webdav-server-rs.nix
-   ./services/network-filesystems/webdav.nix
-   ./services/network-filesystems/yandex-disk.nix
-+  ./services/networking/0wm.nix
-   ./services/networking/3proxy.nix
-   ./services/networking/acme-dns.nix
-   ./services/networking/adguardhome.nix
-diff --git a/nixos/modules/services/networking/0wm.nix b/nixos/modules/services/networking/0wm.nix
+@@ -162,6 +162,7 @@
+   ./misc/passthru.nix
+   ./misc/version.nix
+   ./misc/wordlist.nix
++  ./programs/0wm.nix
+   ./programs/_1password-gui.nix
+   ./programs/_1password.nix
+   ./programs/alvr.nix
+diff --git a/nixos/modules/programs/0wm.nix b/nixos/modules/programs/0wm.nix
 new file mode 100644
-index 000000000000..cb0fcd2c00e9
+index 000000000000..517cfa1935c8
 --- /dev/null
-+++ b/nixos/modules/services/networking/0wm.nix
-@@ -0,0 +1,103 @@
++++ b/nixos/modules/programs/0wm.nix
+@@ -0,0 +1,63 @@
 +{
 +  config,
 +  pkgs,
@@ -46,57 +46,39 @@ index 000000000000..cb0fcd2c00e9
 +}:
 +let
 +  inherit (lib)
++    literalExpression
 +    mkOption
 +    types
 +    ;
 +
-+  cfg = config.services.zwm-server;
++  cfg = config.programs.zwm-client;
++  cfgServer = config.services.zwm-server;
++
 +  settingsFormat = pkgs.formats.json { };
 +  configFile = settingsFormat.generate "config.json" cfg.settings;
-+
-+  stateDir = "/var/lib/0wm";
 +in
 +{
-+  options.services.zwm-server = {
-+    enable = lib.mkEnableOption "0wm-server";
-+    package = lib.mkPackageOption pkgs "_0wm-server" { };
++  options.programs.zwm-client = {
++    enable = lib.mkEnableOption "0wm-client";
++    package = lib.mkPackageOption pkgs "_0wm-client" { };
 +
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      description = ''
-+        Whether to open the `port` specified in `settings` in the firewall.
-+      '';
-+      default = false;
-+      example = true;
++    finalPackage = lib.mkOption {
++      type = lib.types.package;
++      description = "0WM package wrapped with config file.";
++      internal = true;
++      readOnly = true;
++      visible = false;
 +    };
 +
 +    settings = mkOption {
 +      type = types.submodule {
 +        freeformType = settingsFormat.type;
 +        options = {
-+          interface = mkOption {
++          api = mkOption {
 +            type = types.str;
-+            default = "127.0.0.1";
++            default = "http://${cfgServer.settings.interface}:${toString cfgServer.settings.port}";
++            defaultText = literalExpression "http://\${config.services.zwm-server.settings.interface}:\${toString config.services.zwm-server.settings.port}";
 +            description = "0WM server address";
-+          };
-+          port = mkOption {
-+            type = types.port;
-+            default = 8000;
-+            description = "0WM server port";
-+          };
-+          aps = mkOption {
-+            type = with types; listOf str;
-+            default = [ ];
-+            description = "0WM access point addresses";
-+            example = [
-+              "http://ap.local"
-+              "http://127.0.0.1:8003"
-+            ];
-+          };
-+          ssids = mkOption {
-+            type = with types; listOf str;
-+            default = [ ];
-+            description = "WiFi SSIDs";
 +          };
 +        };
 +      };
@@ -106,38 +88,16 @@ index 000000000000..cb0fcd2c00e9
 +  };
 +
 +  config = lib.mkIf cfg.enable {
-+    systemd.services.zwm-server = {
-+      description = "0WM Server";
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe cfg.package}";
-+        DynamicUser = true;
-+        User = "zwm-server";
-+        Group = "zwm-server";
-+        Restart = "on-failure";
-+        RestartSec = 2;
-+        StateDirectory = "0wm";
-+        StateDirectoryMode = "0750";
-+        RuntimeDirectory = "0wm";
-+        RuntimeDirectoryMode = "0750";
-+        UMask = "0007";
-+      };
-+      environment = {
-+        ZWM_SPOOL = stateDir;
-+        ZWM_SHARE = cfg.package + "/share/0wm";
-+      };
-+      unitConfig = {
-+        StartLimitBurst = 5;
-+        StartLimitInterval = 100;
-+      };
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      preStart = ''
-+        install -m 600 ${configFile} $STATE_DIRECTORY/config
-+      '';
++    programs.zwm-client.finalPackage = cfg.package.override {
++      inherit configFile;
 +    };
 +
-+    networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall [
-+      cfg.settings.port
++    environment.systemPackages = [
++      cfg.finalPackage
++
++      # TODO: hide behind a debug option?
++      pkgs._0wm-opmode
++      pkgs._0wm-server.ap-mock
 +    ];
 +  };
 +}
