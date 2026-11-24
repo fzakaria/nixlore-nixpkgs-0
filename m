@@ -1,15 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.330 -> 2.1.331
-Date: Tue, 24 Nov 2026 15:58:30 +0000
-Message-ID: <592448.merged.1795535910@nixpkgs.nixlore.dev>
-In-Reply-To: <592448@nixpkgs.nixlore.dev>
-References: <592448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sdkmanager: migrate toPythonApplication call to by-name
+Date: Tue, 24 Nov 2026 16:00:14 +0000
+Message-ID: <592356.merged.1795536014@nixpkgs.nixlore.dev>
+In-Reply-To: <592356@nixpkgs.nixlore.dev>
+References: <592356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592356
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7d12b1992c8bc155ae3c8ad5dc257906c240047.
+Merged into master as 6e23a65d923209b25564603d77c98efbaaa0cd10.
