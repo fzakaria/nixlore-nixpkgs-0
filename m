@@ -1,31 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intellij-idea-oss: 2025.3.4 -> 2026.3
-Date: Tue, 24 Nov 2026 02:25:49 +0000
-Message-ID: <592379.c7120133265@nixpkgs.nixlore.dev>
-In-Reply-To: <592379@nixpkgs.nixlore.dev>
-References: <592379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augustus: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 02:26:04 +0000
+Message-ID: <592369.r6032741839@nixpkgs.nixlore.dev>
+In-Reply-To: <592369@nixpkgs.nixlore.dev>
+References: <592369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592379#issuecomment-7120133265
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592369#pullrequestreview-6032741839
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592379`
-Commit: `a7b2260b080c41931ce81bd4c40d7f97e46f167b`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- pycharm-oss
-
-  ❌ 1 package failed to build:
-
-- intellij-idea-oss
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
