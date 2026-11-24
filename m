@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.7.0 -> 2.8.0
-Date: Tue, 24 Nov 2026 06:06:39 +0000
-Message-ID: <592416.merged.1795500399@nixpkgs.nixlore.dev>
-In-Reply-To: <592416@nixpkgs.nixlore.dev>
-References: <592416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] expat: 2.10.0 -> 2.11.0
+Date: Tue, 24 Nov 2026 06:06:55 +0000
+Message-ID: <592435.merged.1795500415@nixpkgs.nixlore.dev>
+In-Reply-To: <592435@nixpkgs.nixlore.dev>
+References: <592435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592416
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41e2eae2723c549fab440570f1b03a06f84f265e.
+Merged into staging-26.11 as 24520d8183b71ed98d0399dedc0e7f7e0ce27378.
