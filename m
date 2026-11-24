@@ -1,42 +1,30 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] modsecurity_standalone: add updateScript
-Date: Tue, 24 Nov 2026 07:01:08 +0000
-Message-ID: <592450.patch.a117a39eff8c@nixpkgs.nixlore.dev>
-In-Reply-To: <592450@nixpkgs.nixlore.dev>
-References: <592450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.35.0 -> 1.36.0
+Date: Tue, 24 Nov 2026 07:01:09 +0000
+Message-ID: <592348.c7124527146@nixpkgs.nixlore.dev>
+In-Reply-To: <592348@nixpkgs.nixlore.dev>
+References: <592348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592450/commits/a117a39eff8c32b231769b9360a128fe338a0966
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592348#issuecomment-7124527146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modsecurity_standalone/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@lafrenierejm wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/modsecurity_standalone/package.nix b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-index 774b07c0bfb1..5bc08c4401b9 100644
---- a/pkgs/by-name/mo/modsecurity_standalone/package.nix
-+++ b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-@@ -14,6 +14,7 @@
-   lua5_5,
-   perl,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- let
-@@ -77,7 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckProgramArg = "-v";
-   versionCheckProgram = "${placeholder "out"}/bin/mlogc";
- 
-+  # The upstream repository also hosts the v3 library (libmodsecurity) tags.
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v(2\\..*)$" ]; };
-+
-   meta = {
-+    changelog = "https://github.com/owasp-modsecurity/ModSecurity/releases/tag/${finalAttrs.src.tag}";
-     description = "Open source, cross-platform web application firewall (WAF)";
-     license = lib.licenses.asl20;
-     homepage = "https://github.com/owasp-modsecurity/ModSecurity";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lafrenierejm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: lafrenierejm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
