@@ -1,17 +1,585 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
-Date: Tue, 24 Nov 2026 19:48:03 +0000
-Message-ID: <573885.c7142607393@nixpkgs.nixlore.dev>
-In-Reply-To: <573885@nixpkgs.nixlore.dev>
-References: <573885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: enable strictDeps and __structuredAttrs on unwrapped derivation
+Date: Tue, 24 Nov 2026 23:42:08 +0000
+Message-ID: <574046.c7147699123@nixpkgs.nixlore.dev>
+In-Reply-To: <574046@nixpkgs.nixlore.dev>
+References: <574046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#issuecomment-7142607393
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574046#issuecomment-7147699123
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/help-wanted-reviewing-the-rocm-10-1-update-for-nixpkgs-19-small-prs/81407/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574046`
+Commit: `d2d009fc3718dfc8218a1b66efe328d5576a0c0c`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- tests.php.overrideAttrs-preserves-enabled-extensions
+- tests.php.withExtensions-enables-previously-disabled-extensions
+
+  ❌ 1 package failed to build:
+
+- php83Packages.php-cs-fixer
+
+  ✅ 526 packages built:
+
+- adminneo
+- php (apacheHttpdPackages.php, php85)
+- adminerevo
+- arcanist
+- bellepoule
+- adminer
+- davis
+- deployer
+- drupal
+- baikal
+- agorakit
+- filesender
+- civicrm
+- bookstack
+- flarum_1
+- flarum_2
+- flyspray
+- composer-require-checker
+- freshrss
+- frankenphp
+- cv
+- icingaweb2
+- ifm-web
+- engelsystem
+- kimai
+- laravel
+- grocy
+- firefly-iii
+- firefly-iii-data-importer
+- magento-cloud
+- loops-server
+- matomo
+- lsp-plugins
+- n98-magerun2
+- movim
+- nagios
+- invoiceplane
+- pdepend
+- paratest
+- pelican-panel
+- phel
+- pest
+- phoronix-test-suite
+- php83
+- php83Extensions.amqp
+- php83Extensions.ast
+- php83Extensions.bcmath
+- php83Extensions.bz2
+- php83Extensions.apcu
+- php83Extensions.calendar
+- php83Extensions.ctype
+- php83Extensions.curl
+- php83Extensions.dba
+- php83Extensions.decimal
+- php83Extensions.dom
+- php83Extensions.ds
+- php83Extensions.datadog_trace
+- php83Extensions.event
+- php83Extensions.excimer
+- php83Extensions.exif
+- php83Extensions.ffi
+- php83Extensions.fileinfo
+- php83Extensions.filter
+- php83Extensions.ftp
+- php83Extensions.gd
+- php83Extensions.gettext
+- php83Extensions.gmp
+- part-db
+- php83Extensions.grpc
+- php83Extensions.iconv
+- php83Extensions.igbinary
+- php83Extensions.gnupg
+- php83Extensions.imap
+- php83Extensions.inotify
+- php83Extensions.intl
+- php83Extensions.ldap
+- php83Extensions.luasandbox
+- php83Extensions.mailparse
+- php83Extensions.maxminddb
+- php83Extensions.mbstring
+- php83Extensions.memcache
+- php83Extensions.memcached
+- php83Extensions.meminfo
+- php83Extensions.memprof
+- php83Extensions.mongodb
+- php83Extensions.msgpack
+- php83Extensions.mysqli
+- php83Extensions.mysqlnd
+- php83Extensions.oci8
+- php83Extensions.opcache
+- php83Extensions.openssl
+- php83Extensions.openswoole
+- php83Extensions.opentelemetry
+- php83Extensions.pcntl
+- php83Extensions.pcov
+- php83Extensions.pdlib
+- php83Extensions.pdo
+- php83Extensions.imagick
+- php83Extensions.pdo_mysql
+- php83Extensions.pdo_dblib
+- php83Extensions.pdo_odbc
+- php83Extensions.pdo_pgsql
+- php83Extensions.pdo_sqlite
+- php83Extensions.pdo_sqlsrv
+- php83Extensions.pgsql
+- php83Extensions.phalcon
+- php83Extensions.pdo_oci
+- php83Extensions.pinba
+- php83Extensions.posix
+- php83Extensions.protobuf
+- php83Extensions.rdkafka
+- php83Extensions.readline
+- php83Extensions.pspell
+- php83Extensions.redis
+- php83Extensions.rrd
+- php83Extensions.session
+- php83Extensions.shmop
+- php83Extensions.simplexml
+- php83Extensions.relay
+- php83Extensions.snmp
+- php83Extensions.snuffleupagus
+- php83Extensions.soap
+- php83Extensions.sockets
+- php83Extensions.sodium
+- php83Extensions.spx
+- php83Extensions.sqlite3
+- php83Extensions.sqlsrv
+- php83Extensions.ssh2
+- php83Extensions.swoole
+- php83Extensions.smbclient
+- php83Extensions.sysvmsg
+- php83Extensions.sysvsem
+- php83Extensions.sysvshm
+- php83Extensions.tidy
+- php83Extensions.tokenizer
+- php83Extensions.uuid
+- php83Extensions.uv
+- php83Extensions.vld
+- php83Extensions.wikidiff2
+- php83Extensions.xdebug
+- php83Extensions.xml
+- php83Extensions.xmlreader
+- php83Extensions.xmlwriter
+- php83Extensions.xsl
+- php83Extensions.yaml
+- php83Extensions.zend_test
+- php83Extensions.zip
+- php83Extensions.zlib
+- php83Extensions.zstd
+- php83Packages.box
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Extensions.systemd
+- php83Packages.phan
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.phing
+- php83Packages.phpspy
+- php83Packages.psalm
+- php84
+- php84Extensions.amqp
+- php84Extensions.apcu
+- php84Extensions.bcmath
+- php84Extensions.ast
+- php84Extensions.calendar
+- php84Extensions.bz2
+- php84Extensions.ctype
+- php84Extensions.curl
+- php84Extensions.dba
+- php84Extensions.decimal
+- php84Extensions.datadog_trace
+- php84Extensions.dom
+- php84Extensions.ds
+- php84Extensions.event
+- php84Extensions.excimer
+- php84Extensions.exif
+- php84Extensions.ffi
+- php84Extensions.fileinfo
+- php84Extensions.filter
+- php84Extensions.ftp
+- php84Extensions.gd
+- php84Extensions.gettext
+- php84Extensions.gmp
+- php84Extensions.gnupg
+- php84Extensions.grpc
+- php84Extensions.iconv
+- php84Extensions.igbinary
+- php84Extensions.imagick
+- php84Extensions.imap
+- php84Extensions.inotify
+- php84Extensions.intl
+- php84Extensions.ldap
+- php84Extensions.luasandbox
+- php84Extensions.mailparse
+- php84Extensions.maxminddb
+- php84Extensions.mbstring
+- php84Extensions.memcache
+- php84Extensions.memcached
+- php84Extensions.meminfo
+- php84Extensions.memprof
+- mask
+- php84Extensions.mongodb
+- php84Extensions.mysqli
+- php84Extensions.mysqlnd
+- php84Extensions.msgpack
+- php84Extensions.opcache
+- php84Extensions.oci8
+- php84Extensions.openssl
+- php84Extensions.openswoole
+- php84Extensions.pcntl
+- php84Extensions.opentelemetry
+- php84Extensions.pcov
+- php84Extensions.pdo
+- php84Extensions.pdlib
+- php84Extensions.pdo_dblib
+- php84Extensions.pdo_mysql
+- php84Extensions.pdo_oci
+- php84Extensions.pdo_pgsql
+- php84Extensions.pdo_odbc
+- php84Extensions.pdo_sqlite
+- php84Extensions.pgsql
+- php84Extensions.pdo_sqlsrv
+- php84Extensions.phalcon
+- php84Extensions.pinba
+- php84Extensions.posix
+- php84Extensions.protobuf
+- php84Extensions.pspell
+- php84Extensions.readline
+- php84Extensions.redis
+- php84Extensions.rdkafka
+- php84Extensions.relay
+- php84Extensions.session
+- php84Extensions.shmop
+- php84Extensions.simplexml
+- php84Extensions.smbclient
+- php84Extensions.snmp
+- php84Extensions.snuffleupagus
+- php84Extensions.soap
+- php84Extensions.sockets
+- php84Extensions.sodium
+- php84Extensions.rrd
+- php84Extensions.spx
+- php84Extensions.sqlite3
+- php84Extensions.sqlsrv
+- php84Extensions.ssh2
+- php84Extensions.swoole
+- php84Extensions.sysvmsg
+- php84Extensions.sysvsem
+- php84Extensions.sysvshm
+- php84Extensions.tidy
+- php84Extensions.tokenizer
+- php84Extensions.uuid
+- php84Extensions.uv
+- php84Extensions.vld
+- php84Extensions.wikidiff2
+- php84Extensions.xdebug
+- php84Extensions.xml
+- php84Extensions.xmlreader
+- php84Extensions.xmlwriter
+- php84Extensions.xsl
+- php84Extensions.yaml
+- php84Extensions.zend_test
+- php84Extensions.zip
+- php84Extensions.zlib
+- php84Extensions.zstd
+- php84Packages.box
+- php84Packages.castor
+- php84Packages.composer
+- php84Packages.composer-local-repo-plugin
+- php84Packages.cyclonedx-php-composer
+- php84Packages.grumphp
+- php84Packages.phan
+- php84Extensions.systemd
+- php84Packages.phing
+- php84Packages.php-codesniffer
+- php84Packages.phive
+- php84Packages.php-parallel-lint
+- php84Packages.php-cs-fixer
+- php84Packages.phpmd
+- php84Packages.phpinsights
+- php84Packages.phpspy
+- php84Packages.psalm
+- phpExtensions.amqp (php85Extensions.amqp)
+- phpExtensions.apcu (php85Extensions.apcu)
+- phpExtensions.bcmath (php85Extensions.bcmath)
+- phpExtensions.ast (php85Extensions.ast)
+- phpExtensions.calendar (php85Extensions.calendar)
+- phpExtensions.bz2 (php85Extensions.bz2)
+- phpExtensions.ctype (php85Extensions.ctype)
+- phpExtensions.curl (php85Extensions.curl)
+- phpExtensions.dba (php85Extensions.dba)
+- phpExtensions.decimal (php85Extensions.decimal)
+- phpExtensions.dom (php85Extensions.dom)
+- phpExtensions.ds (php85Extensions.ds)
+- php83Extensions.enchant
+- phpExtensions.event (php85Extensions.event)
+- phpExtensions.excimer (php85Extensions.excimer)
+- phpExtensions.exif (php85Extensions.exif)
+- phpExtensions.ffi (php85Extensions.ffi)
+- phpExtensions.fileinfo (php85Extensions.fileinfo)
+- phpExtensions.filter (php85Extensions.filter)
+- phpExtensions.ftp (php85Extensions.ftp)
+- phpExtensions.gd (php85Extensions.gd)
+- phpExtensions.gettext (php85Extensions.gettext)
+- phpExtensions.gmp (php85Extensions.gmp)
+- phpExtensions.datadog_trace (php85Extensions.datadog_trace)
+- phpExtensions.grpc (php85Extensions.grpc)
+- phpExtensions.iconv (php85Extensions.iconv)
+- phpExtensions.gnupg (php85Extensions.gnupg)
+- phpExtensions.imap (php85Extensions.imap)
+- phpExtensions.inotify (php85Extensions.inotify)
+- easyeffects
+- phpExtensions.intl (php85Extensions.intl)
+- phpExtensions.ldap (php85Extensions.ldap)
+- phpExtensions.mailparse (php85Extensions.mailparse)
+- phpExtensions.imagick (php85Extensions.imagick)
+- phpExtensions.mbstring (php85Extensions.mbstring)
+- phpExtensions.maxminddb (php85Extensions.maxminddb)
+- phpExtensions.luasandbox (php85Extensions.luasandbox)
+- phpExtensions.meminfo (php85Extensions.meminfo)
+- phpExtensions.memcached (php85Extensions.memcached)
+- phpExtensions.msgpack (php85Extensions.msgpack)
+- phpExtensions.mongodb (php85Extensions.mongodb)
+- phpExtensions.mysqli (php85Extensions.mysqli)
+- phpExtensions.mysqlnd (php85Extensions.mysqlnd)
+- phpExtensions.memprof (php85Extensions.memprof)
+- phpExtensions.openssl (php85Extensions.openssl)
+- phpExtensions.openswoole (php85Extensions.openswoole)
+- phpExtensions.opentelemetry (php85Extensions.opentelemetry)
+- phpExtensions.pcntl (php85Extensions.pcntl)
+- phpExtensions.pcov (php85Extensions.pcov)
+- phpExtensions.pdo (php85Extensions.pdo)
+- phpExtensions.pdlib (php85Extensions.pdlib)
+- phpExtensions.pdo_mysql (php85Extensions.pdo_mysql)
+- phpExtensions.oci8 (php85Extensions.oci8)
+- phpExtensions.pdo_odbc (php85Extensions.pdo_odbc)
+- phpExtensions.pdo_dblib (php85Extensions.pdo_dblib)
+- phpExtensions.pdo_pgsql (php85Extensions.pdo_pgsql)
+- phpExtensions.pdo_sqlite (php85Extensions.pdo_sqlite)
+- phpExtensions.pgsql (php85Extensions.pgsql)
+- phpExtensions.pdo_sqlsrv (php85Extensions.pdo_sqlsrv)
+- phpExtensions.posix (php85Extensions.posix)
+- phpExtensions.pinba (php85Extensions.pinba)
+- phpExtensions.protobuf (php85Extensions.protobuf)
+- phpExtensions.pdo_oci (php85Extensions.pdo_oci)
+- phpExtensions.readline (php85Extensions.readline)
+- phpExtensions.rdkafka (php85Extensions.rdkafka)
+- phpExtensions.pspell (php85Extensions.pspell)
+- phpExtensions.redis (php85Extensions.redis)
+- phpExtensions.session (php85Extensions.session)
+- phpExtensions.rrd (php85Extensions.rrd)
+- phpExtensions.simplexml (php85Extensions.simplexml)
+- phpExtensions.shmop (php85Extensions.shmop)
+- phpExtensions.relay (php85Extensions.relay)
+- phpExtensions.snmp (php85Extensions.snmp)
+- phpExtensions.snuffleupagus (php85Extensions.snuffleupagus)
+- phpExtensions.soap (php85Extensions.soap)
+- phpExtensions.sockets (php85Extensions.sockets)
+- phpExtensions.sodium (php85Extensions.sodium)
+- phpExtensions.sqlite3 (php85Extensions.sqlite3)
+- phpExtensions.spx (php85Extensions.spx)
+- phpExtensions.sqlsrv (php85Extensions.sqlsrv)
+- phpExtensions.ssh2 (php85Extensions.ssh2)
+- phpExtensions.sysvmsg (php85Extensions.sysvmsg)
+- phpExtensions.sysvsem (php85Extensions.sysvsem)
+- phpExtensions.sysvshm (php85Extensions.sysvshm)
+- phpExtensions.tidy (php85Extensions.tidy)
+- phpExtensions.tokenizer (php85Extensions.tokenizer)
+- phpExtensions.uuid (php85Extensions.uuid)
+- librenms
+- phpExtensions.uv (php85Extensions.uv)
+- phpExtensions.vld (php85Extensions.vld)
+- phpExtensions.wikidiff2 (php85Extensions.wikidiff2)
+- phpExtensions.xdebug (php85Extensions.xdebug)
+- phpExtensions.xml (php85Extensions.xml)
+- phpExtensions.xmlreader (php85Extensions.xmlreader)
+- phpExtensions.xmlwriter (php85Extensions.xmlwriter)
+- phpExtensions.xsl (php85Extensions.xsl)
+- phpExtensions.yaml (php85Extensions.yaml)
+- phpExtensions.zip (php85Extensions.zip)
+- phpExtensions.zend_test (php85Extensions.zend_test)
+- phpExtensions.zlib (php85Extensions.zlib)
+- phpExtensions.zstd (php85Extensions.zstd)
+- phpPackages.box (php85Packages.box)
+- phpPackages.composer (php85Packages.composer)
+- phpPackages.castor (php85Packages.castor)
+- phpPackages.composer-local-repo-plugin (php85Packages.composer-local-repo-plugin)
+- phpExtensions.smbclient (php85Extensions.smbclient)
+- phpPackages.cyclonedx-php-composer (php85Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php85Packages.grumphp)
+- phpPackages.phive (php85Packages.phive)
+- phpPackages.php-codesniffer (php85Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php85Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php85Packages.php-parallel-lint)
+- phpPackages.phpinsights (php85Packages.phpinsights)
+- phpPackages.phpmd (php85Packages.phpmd)
+- phpPackages.phpspy (php85Packages.phpspy)
+- phpPackages.psalm (php85Packages.psalm)
+- phpExtensions.systemd (php85Extensions.systemd)
+- php86Extensions.apcu
+- phpPackages.phing (php85Packages.phing)
+- phpPackages.phan (php85Packages.phan)
+- php86Extensions.ast
+- php86Extensions.calendar
+- php86Extensions.ctype
+- php86Extensions.bcmath
+- php86Extensions.curl
+- php86Extensions.bz2
+- php86Extensions.dom
+- php86Extensions.dba
+- php86Extensions.exif
+- php86Extensions.ffi
+- php86Extensions.event
+- php86Extensions.fileinfo
+- php86Extensions.filter
+- php86Extensions.ftp
+- php86Extensions.gd
+- php86Extensions.gettext
+- php86
+- php86Extensions.gmp
+- php86Extensions.iconv
+- php86Extensions.intl
+- php86Extensions.ldap
+- php86Extensions.inotify
+- php86Extensions.mailparse
+- php86Extensions.maxminddb
+- php86Extensions.mbstring
+- php86Extensions.meminfo
+- php86Extensions.mongodb
+- php86Extensions.memprof
+- php86Extensions.mysqlnd
+- php86Extensions.mysqli
+- php86Extensions.openssl
+- php86Extensions.openswoole
+- php86Extensions.opentelemetry
+- php86Extensions.oci8
+- php86Extensions.pdo
+- php86Extensions.pcntl
+- php86Extensions.pdo_mysql
+- php86Extensions.pdo_dblib
+- php86Extensions.pdo_odbc
+- php86Extensions.pdo_pgsql
+- php86Extensions.pgsql
+- php86Extensions.pdo_sqlite
+- php86Extensions.posix
+- php86Extensions.session
+- php86Extensions.readline
+- php86Extensions.shmop
+- php86Extensions.simplexml
+- php86Extensions.soap
+- php86Extensions.sockets
+- php86Extensions.sodium
+- php86Extensions.sqlite3
+- php86Extensions.snmp
+- php86Extensions.ssh2
+- php86Extensions.sysvmsg
+- php86Extensions.sysvsem
+- php86Extensions.sysvshm
+- php86Extensions.tidy
+- php86Extensions.tokenizer
+- php86Extensions.uuid
+- php86Extensions.uv
+- php86Extensions.vld
+- php86Extensions.xml
+- php86Extensions.xmlreader
+- php86Extensions.xmlwriter
+- php86Extensions.xsl
+- php86Extensions.zend_test
+- php86Extensions.zip
+- php86Extensions.zlib
+- php86Extensions.zstd
+- php86Extensions.systemd
+- php86Packages.box
+- php86Packages.composer
+- php86Packages.composer-local-repo-plugin
+- php86Packages.cyclonedx-php-composer
+- php86Extensions.imagick
+- php86Packages.grumphp
+- php86Packages.castor
+- php86Packages.phive
+- php86Packages.php-codesniffer
+- php86Packages.php-cs-fixer
+- php86Packages.php-parallel-lint
+- php86Packages.phpinsights
+- php86Packages.phpmd
+- php86Packages.phpspy
+- php86Packages.phing
+- php86Packages.phan
+- phpExtensions.enchant (php85Extensions.enchant)
+- php84Extensions.enchant
+- phpdocumentor
+- phpactor
+- phpunit
+- pretty-php
+- psysh
+- postfixadmin
+- reaper-reapack-extension
+- reaper-sws-extension
+- roave-backward-compatibility-check
+- phpstan
+- sculpin
+- rss-bridge-cli
+- pixelfed
+- speedtest-tracker
+- strichliste
+- terminus
+- snipe-it
+- weechat
+- weechat-matrix-rs
+- weechat-unwrapped
+- signaturepdf
+- vimPlugins.phpactor
+- wordpressPackages.languages.de_DE
+- wordpressPackages.languages.ro_RO
+- wordpressPackages.languages.ru_RU
+- wordpressPackages.languages.fr_FR
+- wp-cli
+- gnomeExtensions.easyeffects-preset-selector
+- windmill
+- php86Extensions.enchant
+- pulseeffects-legacy
+
+---
+
+php83Packages.php-cs-fixer
+<pre>  Problem 3
+    - symfony/filesystem is locked to version v8.1.11 and an update of this package was not requested.
+    - symfony/filesystem v8.1.11 requires php &gt;=8.4.1 -&gt; your php version (8.3.37) does not satisfy that requirement.
+  Problem 4
+    - symfony/finder is locked to version v8.1.11 and an update of this package was not requested.
+    - symfony/finder v8.1.11 requires php &gt;=8.4.1 -&gt; your php version (8.3.37) does not satisfy that requirement.
+  Problem 5
+    - symfony/options-resolver is locked to version v8.1.10 and an update of this package was not requested.
+    - symfony/options-resolver v8.1.10 requires php &gt;=8.4.1 -&gt; your php version (8.3.37) does not satisfy that requirement.
+  Problem 6
+    - symfony/process is locked to version v8.1.10 and an update of this package was not requested.
+    - symfony/process v8.1.10 requires php &gt;=8.4.1 -&gt; your php version (8.3.37) does not satisfy that requirement.
+  Problem 7
+    - symfony/stopwatch is locked to version v8.1.0 and an update of this package was not requested.
+    - symfony/stopwatch v8.1.0 requires php &gt;=8.4.1 -&gt; your php version (8.3.37) does not satisfy that requirement.
+  Problem 8
+    - symfony/string is locked to version v8.1.10 and an update of this package was not requested.
+    - symfony/string v8.1.10 requires php &gt;=8.4.1 -&gt; your php version (8.3.37) does not satisfy that requirement.
+
+7501;state=error:app=composer</pre>
