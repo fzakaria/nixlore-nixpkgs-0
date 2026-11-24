@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_tor-browser:_16.0.1_=E2=86=92_16.0.3,_mullvad-b?= =?utf-8?q?rowser:_16.0.2_=E2=86=92_16.0.3?=
-Date: Tue, 24 Nov 2026 21:30:48 +0000
-Message-ID: <592626.c7145028567@nixpkgs.nixlore.dev>
-In-Reply-To: <592626@nixpkgs.nixlore.dev>
-References: <592626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: Add wrapGAppsHook3 to avoid crash on GNOME when opening file dialogue
+Date: Tue, 24 Nov 2026 21:40:28 +0000
+Message-ID: <592599.merged.1795556428@nixpkgs.nixlore.dev>
+In-Reply-To: <592599@nixpkgs.nixlore.dev>
+References: <592599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592626#issuecomment-7145028567
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592599
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #592712
+Merged into master as 98bfaa0bdc8a85464992542e82c5398232eb0ccb.
