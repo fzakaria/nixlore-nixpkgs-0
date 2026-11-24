@@ -1,15 +1,15 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
-Date: Sat, 21 Nov 2026 19:38:35 +0000
-Message-ID: <580697.c7068170796@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 19:45:46 +0000
+Message-ID: <580697.c7142553565@nixpkgs.nixlore.dev>
 In-Reply-To: <580697@nixpkgs.nixlore.dev>
 References: <580697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#issuecomment-7068170796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#issuecomment-7142553565
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on master
+rebased on master again
