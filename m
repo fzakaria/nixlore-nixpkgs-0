@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] osu-lazer: update hash and deps
-Date: Tue, 24 Nov 2026 09:14:43 +0000
-Message-ID: <592494.merged.1795511683@nixpkgs.nixlore.dev>
-In-Reply-To: <592494@nixpkgs.nixlore.dev>
-References: <592494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltex-ls-plus: 18.7.0 -> 19.0.0
+Date: Tue, 24 Nov 2026 09:15:29 +0000
+Message-ID: <592486.c7127166323@nixpkgs.nixlore.dev>
+In-Reply-To: <592486@nixpkgs.nixlore.dev>
+References: <592486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592494
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592486#issuecomment-7127166323
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ed48181cbe819c281a5834795e59bfe1b1664f31.
+Ok, sorry, didn't find it :+1:
