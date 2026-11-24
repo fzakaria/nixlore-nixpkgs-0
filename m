@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-switch-cli: 5.11.3 -> 5.11.4
-Date: Tue, 24 Nov 2026 12:17:10 +0000
-Message-ID: <592546.patch.ebd81f528564@nixpkgs.nixlore.dev>
-In-Reply-To: <592546@nixpkgs.nixlore.dev>
-References: <592546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libseccomp: enable strictDeps, enable structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Tue, 24 Nov 2026 12:23:17 +0000
+Message-ID: <592547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592546/commits/ebd81f52856432a6cfc19b71ca14440b7400f8aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592547
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cc/cc-switch-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No change in the CA hashes of the outputs (when cherry-picked onto master), except for `$pythonsrc`, which contains only path changes.
 
-diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
-index 384b0fb3a8eb..c4c75137ebbd 100644
---- a/pkgs/by-name/cc/cc-switch-cli/package.nix
-+++ b/pkgs/by-name/cc/cc-switch-cli/package.nix
-@@ -14,18 +14,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cc-switch-cli";
--  version = "5.11.3";
-+  version = "5.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "SaladDay";
-     repo = "cc-switch-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xws/t6NKnIwK651uC/IzhGLW90/VZBJtaDX8QzVBFEs=";
-+    hash = "sha256-qrkvHhvKLQVkCfcwsHr/IPPXL9Jp7fFjR6oel65K/Do=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
--  cargoHash = "sha256-VEpDWh8fHG+889IMVFmq2d+6TGStbqdJolD2cpfkjxc=";
-+  cargoHash = "sha256-2shi1FVCTmVY/9oJuXWj9QX/ATGG9Fs4T1TmNLMgb8o=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+`libseccomp.tests` still builds successfully (on master).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592547
+base-commit: 53b9fb5dc784f084b89ea8ac6c4221fdba010099
