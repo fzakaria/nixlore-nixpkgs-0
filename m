@@ -1,17 +1,27 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] harmony: init at 1.9.7
-Date: Tue, 24 Nov 2026 04:29:35 +0000
-Message-ID: <592192.r6033663562@nixpkgs.nixlore.dev>
-In-Reply-To: <592192@nixpkgs.nixlore.dev>
-References: <592192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] midicomp: init at 0.2.0
+Date: Tue, 24 Nov 2026 04:35:45 +0000
+Message-ID: <592184.rc4675564089@nixpkgs.nixlore.dev>
+In-Reply-To: <592184.rc4669500339@nixpkgs.nixlore.dev>
+References: <592184@nixpkgs.nixlore.dev> <592184.rc4669500339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592192#pullrequestreview-6033663562
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592184#discussion_r4675564089
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/midicomp/package.nix b/pkgs/by-name/mi/midicomp/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  doCheck = true;
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-Reviewed-by: samirbgno <samirbgno@users.noreply.github.com>
+Removed it. "--version" flag invoke two flags i.e., itself and "--help".
