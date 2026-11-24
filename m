@@ -1,41 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] buildMozillaMach: use nss_esr_3_125 for 153
-Date: Tue, 24 Nov 2026 09:32:19 +0000
-Message-ID: <592506.patch.7b6a31f7924e@nixpkgs.nixlore.dev>
-In-Reply-To: <592506@nixpkgs.nixlore.dev>
-References: <592506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: 0.11.0 -> 0.12.2
+Date: Tue, 24 Nov 2026 09:33:11 +0000
+Message-ID: <592504.c7127571171@nixpkgs.nixlore.dev>
+In-Reply-To: <592504@nixpkgs.nixlore.dev>
+References: <592504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592506/commits/7b6a31f7924e62a76444cc8da6e62341b0e1f91a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592504#issuecomment-7127571171
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51e55bd4fde2419999474edd03b6f5af25eb85d0)
----
- pkgs/build-support/build-mozilla-mach/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index e2dafe02755d..86f8e80ecc9d 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -92,7 +92,7 @@ in
-   libwebp,
-   nasm,
-   nspr,
--  nss_esr,
-+  nss_esr_3_125,
-   nss_latest,
-   onnxruntime,
-   pango,
-@@ -615,7 +615,7 @@ buildStdenv.mkDerivation {
-       pixman
-       xorgproto
-       zlib
--      (if (lib.versionAtLeast version "144") then nss_latest else nss_esr)
-+      (if (lib.versionAtLeast version "154") then nss_latest else nss_esr_3_125)
-     ]
-     ++ lib.optional alsaSupport alsa-lib
-     ++ lib.optional jackSupport libjack2
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
