@@ -1,13 +1,13 @@
-From: "Himura2la" <Himura2la@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocenaudio: 3.20.1 -> 3.22.3
-Date: Tue, 24 Nov 2026 06:20:12 +0000
-Message-ID: <592439.c7123827726@nixpkgs.nixlore.dev>
-In-Reply-To: <592439@nixpkgs.nixlore.dev>
-References: <592439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 7.3.5 -> 7.3.6
+Date: Tue, 24 Nov 2026 06:20:38 +0000
+Message-ID: <592432.c7123835096@nixpkgs.nixlore.dev>
+In-Reply-To: <592432@nixpkgs.nixlore.dev>
+References: <592432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592439#issuecomment-7123827726
-X-GitHub-Login: Himura2la
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592432#issuecomment-7123835096
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 592439`
-Commit: `104f1fa09cf324c3faf103e8eec9ade48ff4236d`
+Command: `nixpkgs-review pr 592432 --package linux_zen`
+Commit: `c9a9cd57592ccfb130d70b9016b152bcc8b1ef35`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- ocenaudio
+- linux_zen
