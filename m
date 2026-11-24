@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lagrange: 2.0.3 -> 2.0.4
-Date: Tue, 24 Nov 2026 00:02:24 +0000
-Message-ID: <592332.patch.3ee64c4d0980@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lagrange-tui: migrate to by-name
+Date: Tue, 24 Nov 2026 00:02:25 +0000
+Message-ID: <592332.patch.87ed4ece290a@nixpkgs.nixlore.dev>
 In-Reply-To: <592332@nixpkgs.nixlore.dev>
 References: <592332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592332/commits/3ee64c4d0980e3251d2a89f4958b45b95652d6b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592332/commits/87ed4ece290a0ef6a24cd3a6527709b581497b13
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lagrange/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/la/lagrange-tui/package.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix          | 2 --
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/la/lagrange-tui/package.nix
 
-diff --git a/pkgs/by-name/la/lagrange/package.nix b/pkgs/by-name/la/lagrange/package.nix
-index 34fa2aab5f99..5dab101eb35d 100644
---- a/pkgs/by-name/la/lagrange/package.nix
-+++ b/pkgs/by-name/la/lagrange/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lagrange";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kfp0uLTwZlxeBTzKADFCXx8dPMnOQukP4eGjPEz3hUg=";
-+    hash = "sha256-HKywr8GRGieIXNjmXj7t46lDoMjhAhsbX2eyFqjWGsY=";
+diff --git a/pkgs/by-name/la/lagrange-tui/package.nix b/pkgs/by-name/la/lagrange-tui/package.nix
+new file mode 100644
+index 000000000000..e08eb67dc788
+--- /dev/null
++++ b/pkgs/by-name/la/lagrange-tui/package.nix
+@@ -0,0 +1,9 @@
++{ lagrange }:
++
++# nixpkgs-update: no auto update
++(lagrange.override { enableTUI = true; }).overrideAttrs (oldAttrs: {
++  meta = oldAttrs.meta // {
++    # Re-anchor meta.position here so nixpkgs-update sees the opt-out above.
++    inherit (oldAttrs.meta) description;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b59bc332495c..1d862fb0cd21 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2113,8 +2113,6 @@ with pkgs;
    };
+   logstash = logstash7;
  
-   nativeBuildInputs = [
+-  lagrange-tui = lagrange.override { enableTUI = true; };
+-
+   matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
+ 
+   md2gemini = with python3.pkgs; toPythonApplication md2gemini;
