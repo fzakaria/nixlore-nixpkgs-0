@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leptosfmt: 0.1.33 -> 0.1.34
-Date: Tue, 24 Nov 2026 13:17:21 +0000
-Message-ID: <591450.c7132615958@nixpkgs.nixlore.dev>
-In-Reply-To: <591450@nixpkgs.nixlore.dev>
-References: <591450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turtle-build: 0.5.16 -> 0.5.19
+Date: Tue, 24 Nov 2026 13:17:25 +0000
+Message-ID: <591455.c7132617623@nixpkgs.nixlore.dev>
+In-Reply-To: <591455@nixpkgs.nixlore.dev>
+References: <591455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591450#issuecomment-7132615958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591455#issuecomment-7132617623
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
