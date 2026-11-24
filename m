@@ -1,24 +1,71 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0
-Date: Tue, 24 Nov 2026 18:05:19 +0000
-Message-ID: <592662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0 Upstream Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.2.0/CHANGELOG.md
+Date: Tue, 24 Nov 2026 18:05:20 +0000
+Message-ID: <592662.patch.86c54bb28b6a@nixpkgs.nixlore.dev>
+In-Reply-To: <592662@nixpkgs.nixlore.dev>
+References: <592662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592662/commits/86c54bb28b6a402e1a06a3fbcae3d271133d6762
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #591951.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Xu Colin <colinxu2020@gmail.com>
+(cherry picked from commit e1cac0a2c667210130539d5803a37821713af7f2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592662
-base-commit: 80e6613af2531e9b4b59f74aa7fa8f811f259b80
+ .../python-modules/linkify-it-py/default.nix  | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
+index 64a371b36281..5ea6a6faa2c9 100644
+--- a/pkgs/development/python-modules/linkify-it-py/default.nix
++++ b/pkgs/development/python-modules/linkify-it-py/default.nix
+@@ -3,34 +3,36 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  uc-micro-py,
++  pytest-timeout,
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "linkify-it-py";
+-  version = "2.0.3";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tsutsu3";
+     repo = "linkify-it-py";
+-    tag = "v${version}";
+-    hash = "sha256-BLwIityUZDVdSbvTpLf6QUlZUavWzG/45Nfffn18/vU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uFZBEBlM5IDN64ZydeNsUAZ2ssO4XRFPqPv5RoKEWwY=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [ uc-micro-py ];
++  build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "linkify_it" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-timeout
++  ];
+ 
+   meta = {
++    changelog = "https://github.com/tsutsu3/linkify-it-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Links recognition library with full unicode support";
+     homepage = "https://github.com/tsutsu3/linkify-it-py";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
