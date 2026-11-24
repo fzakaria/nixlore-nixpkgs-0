@@ -1,39 +1,27 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ada: 4.0.0 -> 4.1.1
-Date: Tue, 24 Nov 2026 17:57:01 +0000
-Message-ID: <592659.patch.4e7b5efad426@nixpkgs.nixlore.dev>
-In-Reply-To: <592659@nixpkgs.nixlore.dev>
-References: <592659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linuxPackages.hailo8, hailo8-firmware: fix installation and modernize
+Date: Tue, 24 Nov 2026 17:57:07 +0000
+Message-ID: <592652.rc4684294993@nixpkgs.nixlore.dev>
+In-Reply-To: <592652.patch.21058e06a5b5@nixpkgs.nixlore.dev>
+References: <592652@nixpkgs.nixlore.dev> <592652.patch.21058e06a5b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592659/commits/4e7b5efad426289b533d794c5a7981226899686b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652#discussion_r4684294993
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6b17131bf09117c3dc23b359873eec511c6838a)
----
- pkgs/by-name/ad/ada/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
+> @@ -19,19 +18,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -    cp -a $src $out/lib/firmware/hailo8_fw.bin
+> +    install -Dm644 "$src" "$out/lib/firmware/hailo/hailo8_fw.bin"
+>  
+>      runHook postInstall
+>    '';
+>  
+> -  __structuredAttrs = true;
+> -
 
-diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-index 1b94fac3cef7..a2e016096e24 100644
---- a/pkgs/by-name/ad/ada/package.nix
-+++ b/pkgs/by-name/ad/ada/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ada";
--  version = "4.0.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "ada-url";
-     repo = "ada";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TvjoLUKO2+YgS1mlyglLb+rBLTO/SWSBVA2S34Z6kMI=";
-+    hash = "sha256-Rwn8bKG6PEVUMCj0Oz6/BGFRH25IoyGf1iMWvGXm4r4=";
-   };
- 
-   outputs = [
+And moved again in another commit, please don't.
