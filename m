@@ -1,60 +1,43 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: 3.8.19 -> 3.8.20
-Date: Tue, 24 Nov 2026 19:39:10 +0000
-Message-ID: <592682.c7142400140@nixpkgs.nixlore.dev>
-In-Reply-To: <592682@nixpkgs.nixlore.dev>
-References: <592682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linuxPackages.hailo8, hailo8-firmware: fix installation and modernize
+Date: Tue, 24 Nov 2026 19:43:18 +0000
+Message-ID: <592652.rc4685562074@nixpkgs.nixlore.dev>
+In-Reply-To: <592652.rc4684368299@nixpkgs.nixlore.dev>
+References: <592652@nixpkgs.nixlore.dev> <592652.rc4684368299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592682#issuecomment-7142400140
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592652#discussion_r4685562074
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
+> @@ -25,15 +32,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>    '';
+>  
+>    meta = {
+>      description = "Hailo 8 AI Accelerator firmware";
+>      downloadPage = "https://github.com/hailo-ai/hailort-drivers/blob/hailo8/download_firmware.sh";
+> -    # https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula
+>      license = lib.licenses.unfreeRedistributable;
+> +    sourceProvenance = [ lib.sourceTypes.binaryFirmware ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> What is our position on shipping EULA files?
 
-Command: `nixpkgs-review pr 592682 --checkout commit`
-Commit: `8b29b5f5ed3f2d20044de5bac36f9cd9fd5b42d5`
+We currently don't really have any guidelines regarding that, but we tend to not include it, but some EULA (also some FOSS licenses) have it written in them that we are required to-do to include it (which we often don't), so yeah we should include those, but are currently missing any specifics of how we want to do that. 
 
----
-### `aarch64-darwin`
+> Can we attach the EULA to the license somehow?
 
-  ❌ 1 package failed to build:
+We can use `lib.licenses.mkLicense` to create a custom license for the EULA here. Something like this:
 
-- python313Packages.libretranslate
-
-  ✅ 30 packages built:
-
-- python313Packages.argostranslate
-- python313Packages.argos-translate-files
-- libretranslate
-- python313Packages.cltk
-- python313Packages.defeatbeta-api
-- python313Packages.pysbd
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-transformers
-- python313Packages.fastai
-- python313Packages.translatehtml
-- python313Packages.textacy
-- python313Packages.textnets
-- python314Packages.argos-translate-files
-- python314Packages.defeatbeta-api
-- python314Packages.fastai
-- python313Packages.kokoro
-- python314Packages.libretranslate
-- python314Packages.pysbd
-- python314Packages.spacy
-- python314Packages.spacy-curated-transformers
-- python314Packages.spacy-lookups-data
-- python314Packages.spacy-transformers
-- python314Packages.argostranslate
-- python314Packages.textnets
-- python314Packages.translatehtml
-- python314Packages.kokoro
-- python314Packages.textacy
-- python314Packages.cltk
+```
+lib.licenses.mkLicense {
+  shortName = "hailoEula";
+  fullName = "Hailo Firmware EULA";
+  url = "https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula";
+  free = false;
+  redistributable = true;
+}
+```
