@@ -1,82 +1,53 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iptstate: 2.2.7 -> 2.3.0
-Date: Tue, 24 Nov 2026 08:16:03 +0000
-Message-ID: <592476.patch.8b0c3baaba0d@nixpkgs.nixlore.dev>
-In-Reply-To: <592476@nixpkgs.nixlore.dev>
-References: <592476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neural-amp-modeler-lv2: fix build with CMake 4.5
+Date: Tue, 24 Nov 2026 08:16:48 +0000
+Message-ID: <592477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592476/commits/8b0c3baaba0dae22219400e7b034a02fbdcb700b
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592477
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/ip/iptstate/package.nix | 31 ++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+Hydra log: https://hydra.nixos.org/build/354550558 and https://hydra.nixos.org/build/354550555
 
-diff --git a/pkgs/by-name/ip/iptstate/package.nix b/pkgs/by-name/ip/iptstate/package.nix
-index b8726135c9b8..a03cdd6da817 100644
---- a/pkgs/by-name/ip/iptstate/package.nix
-+++ b/pkgs/by-name/ip/iptstate/package.nix
-@@ -1,36 +1,49 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   libnetfilter_conntrack,
-   ncurses,
-+  pkg-config,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "iptstate";
--  version = "2.2.7";
-+  version = "2.3.0";
- 
--  src = fetchurl {
--    url = "https://github.com/jaymzh/iptstate/releases/download/v${finalAttrs.version}/iptstate-${finalAttrs.version}.tar.bz2";
--    sha256 = "sha256-iW3wYCiFRWomMfeV1jT8ITEeUF+MkQNI5jEoYPIJeVU=";
-+  src = fetchFromGitHub {
-+    owner = "jaymzh";
-+    repo = "iptstate";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lur2YM4w/K5lgCpIBmV69r8iv/1XJ8eEJB3Fpw7j0B8=";
-   };
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     libnetfilter_conntrack
-     ncurses
-   ];
- 
-+  installPhase = ''
-+    install -m755 -D iptstate $out/bin/iptstate
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Conntrack top like tool";
-     mainProgram = "iptstate";
-     homepage = "https://github.com/jaymzh/iptstate";
-+    changelog = "https://github.com/jaymzh/iptstate/blob/v${finalAttrs.version}/CHANGELOG.md";
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ kamadorueda ];
-     downloadPage = "https://github.com/jaymzh/iptstate/releases";
-     license = lib.licenses.zlib;
-   };
--
--  installPhase = ''
--    install -m755 -D iptstate $out/bin/iptstate
--  '';
- })
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592477
+base-commit: 814b1881dfaa63ed714ef26cc465672ceb1e1876
