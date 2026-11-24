@@ -1,15 +1,15 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] hdrhistogram_c: 0.11.10 -> 0.12.1
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] ada: 4.0.0 -> 4.1.1
 Date: Tue, 24 Nov 2026 18:10:59 +0000
-Message-ID: <592658.merged.1795543859@nixpkgs.nixlore.dev>
-In-Reply-To: <592658@nixpkgs.nixlore.dev>
-References: <592658@nixpkgs.nixlore.dev>
+Message-ID: <592659.merged.1795543859@nixpkgs.nixlore.dev>
+In-Reply-To: <592659@nixpkgs.nixlore.dev>
+References: <592659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592659
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 75b91a54fb116c76a062705455d09dc870d004dd.
+Merged into staging-26.11 as b114590f59810b3517f6f9eec2428b4850a8cbe5.
