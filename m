@@ -1,19 +1,16 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkanscenegraph: 1.1.16 -> 1.1.17
-Date: Tue, 24 Nov 2026 13:18:04 +0000
-Message-ID: <592548.r6039876644@nixpkgs.nixlore.dev>
-In-Reply-To: <592548@nixpkgs.nixlore.dev>
-References: <592548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libretranslate: 1.9.6 -> 1.10.0
+Date: Tue, 24 Nov 2026 13:18:06 +0000
+Message-ID: <592555.c7132633448@nixpkgs.nixlore.dev>
+In-Reply-To: <592555@nixpkgs.nixlore.dev>
+References: <592555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592548#pullrequestreview-6039876644
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592555#issuecomment-7132633448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/45399539660/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #592564
