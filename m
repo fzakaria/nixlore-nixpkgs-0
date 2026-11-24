@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] znake: init at 1.18
-Date: Mon, 23 Nov 2026 20:51:20 +0000
-Message-ID: <521856.r6029313954@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 17:42:15 +0000
+Message-ID: <521856.c7139582683@nixpkgs.nixlore.dev>
 In-Reply-To: <521856@nixpkgs.nixlore.dev>
 References: <521856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521856#pullrequestreview-6029313954
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521856#issuecomment-7139582683
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Please rebase onto the newest master.
 
-Please rebase onto the newest master.
+done
