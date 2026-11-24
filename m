@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cwcwidth: 0.1.12 -> 0.1.13
-Date: Tue, 24 Nov 2026 02:10:48 +0000
-Message-ID: <592382.patch.98ac8128dded@nixpkgs.nixlore.dev>
-In-Reply-To: <592382@nixpkgs.nixlore.dev>
-References: <592382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libseccomp: 2.6.1 -> 2.6.2
+Date: Tue, 24 Nov 2026 02:13:37 +0000
+Message-ID: <592383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592382/commits/98ac8128dded76cf052fbe0d87e15ef70ae0eda6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cwcwidth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #592263.
 
-diff --git a/pkgs/development/python-modules/cwcwidth/default.nix b/pkgs/development/python-modules/cwcwidth/default.nix
-index 769f80d5dd41..e5e8c1ca7f58 100644
---- a/pkgs/development/python-modules/cwcwidth/default.nix
-+++ b/pkgs/development/python-modules/cwcwidth/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "cwcwidth";
--  version = "0.1.12";
-+  version = "0.1.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sebastinas";
-     repo = "cwcwidth";
-     tag = "v${version}";
--    hash = "sha256-mkyBtqAFqu7dxpb46qMOnXmXpUV3qtpknfIgVQQt5nY=";
-+    hash = "sha256-UO7jokfCzj98lDlHgJU/h52sx+f5oPb+gwS+bRUR+2I=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592383
+base-commit: b17633f39c019c396b04c228544de27140f35de3
