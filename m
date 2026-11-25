@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-components.philips-sonicare-ble: 0.35.0 -> 0.36.0
-Date: Wed, 25 Nov 2026 12:44:51 +0000
-Message-ID: <593030.merged.1795610691@nixpkgs.nixlore.dev>
-In-Reply-To: <593030@nixpkgs.nixlore.dev>
-References: <593030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc: general cleanup to release notes
+Date: Wed, 25 Nov 2026 12:45:19 +0000
+Message-ID: <593045.r6057844783@nixpkgs.nixlore.dev>
+In-Reply-To: <593045@nixpkgs.nixlore.dev>
+References: <593045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593045#pullrequestreview-6057844783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 85b288c4a4095579b3c0cd5cc680cf53ac505966.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
