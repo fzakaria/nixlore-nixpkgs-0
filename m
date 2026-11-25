@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmux: 0.64.22 -> 0.65.2.2
-Date: Tue, 24 Nov 2026 21:10:34 +0000
-Message-ID: <589096.c7144578006@nixpkgs.nixlore.dev>
-In-Reply-To: <589096@nixpkgs.nixlore.dev>
-References: <589096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/proton-vpn: Add module for splitting and Proton protocols
+Date: Wed, 25 Nov 2026 16:59:08 +0000
+Message-ID: <589141.r6038413035@nixpkgs.nixlore.dev>
+In-Reply-To: <589141@nixpkgs.nixlore.dev>
+References: <589141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589096#issuecomment-7144578006
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141#pullrequestreview-6038413035
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, cmux is macOS-only
-
-Ah, that makes sense https://public-files.tornaxo7.de/emojis/kekw.png
+Changes requested.
