@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 2.6.1 -> 2.7.0
-Date: Wed, 25 Nov 2026 01:40:57 +0000
-Message-ID: <591963.merged.1795570857@nixpkgs.nixlore.dev>
-In-Reply-To: <591963@nixpkgs.nixlore.dev>
-References: <591963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport staging-26.05] shadow: 4.19.4 -> 4.20.4, add tests, modernize
+Date: Wed, 25 Nov 2026 14:17:00 +0000
+Message-ID: <591949.r6059284653@nixpkgs.nixlore.dev>
+In-Reply-To: <591949@nixpkgs.nixlore.dev>
+References: <591949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591963
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591949#pullrequestreview-6059284653
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6705320f96294e5daa6c5962a915e4beb4e6f448.
+Approved.
+
+didn't review every cherry-picked change in detail, but the shadow package changes look good to me from building and testing + looking through upstream changes.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
