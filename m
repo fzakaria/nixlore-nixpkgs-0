@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivliostyle: 11.5.0 -> 11.6.0
-Date: Wed, 25 Nov 2026 20:47:33 +0000
-Message-ID: <593274.patch.1e10e8e327bf@nixpkgs.nixlore.dev>
-In-Reply-To: <593274@nixpkgs.nixlore.dev>
-References: <593274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exhaustive: 0.12.0 -> 0.17.1
+Date: Wed, 25 Nov 2026 20:51:09 +0000
+Message-ID: <593275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593274/commits/1e10e8e327bf11467c39077ec3c92d9f96cac761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593275
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivliostyle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/vi/vivliostyle/package.nix b/pkgs/by-name/vi/vivliostyle/package.nix
-index 8f286815f66e..efac6e60d964 100644
---- a/pkgs/by-name/vi/vivliostyle/package.nix
-+++ b/pkgs/by-name/vi/vivliostyle/package.nix
-@@ -24,13 +24,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vivliostyle";
--  version = "11.5.0";
-+  version = "11.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "vivliostyle";
-     repo = "vivliostyle-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Mruulx2Zz98Xgqs452DeNu+OADTmyyedYt82bzilyg4=";
-+    hash = "sha256-zaQmDi10E742pNwHty1jKtDMVevOr7eHY8dcgmzAS2s=";
-   };
- 
-   patches = [
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-AK1Q6Q7OyRDWO87WhIQepMAJaCVihocnAPIpF4x+waw=";
-+    hash = "sha256-Um+bfz4n/ocizH2GAXtmXPcj6vNR7fUzS0cU3AgwXmA=";
-   };
- 
-   nativeBuildInputs = [
+Fix build https://hydra.nixos.org/build/352579921
+
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593275
+base-commit: 21d70b3acd6b7a21a828b0b54cf7f20ebc2bbe2b
