@@ -1,15 +1,26 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixpkgs-vet: multi-by-name tests
-Date: Wed, 25 Nov 2026 06:27:40 +0000
-Message-ID: <592831.c7154813153@nixpkgs.nixlore.dev>
-In-Reply-To: <592831@nixpkgs.nixlore.dev>
-References: <592831@nixpkgs.nixlore.dev>
+Subject: nixos/dbus: remove system.path from services.dbus.packages
+Date: Wed, 25 Nov 2026 06:27:52 +0000
+Message-ID: <592854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592831#issuecomment-7154813153
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592854
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this pr doesn't make any sense because ci doesn't seem to use nixpkgs-vet from the pr branch, which kinda makes sense
+`services.dbus.packages` [includes](https://github.com/NixOS/nixpkgs/blob/4a8659832abc65bc4623cbddef21b4c06a8d6f0f/nixos/modules/services/system/dbus.nix#L150) `system.path` unconditionally, which has a few downsides:
+
+- Any package in environment.systemPackages that ships share/dbus-1/system.d or system-services gets loaded by the system bus automatically (unlike services.udev.packages, which requires explicit opt-in).
+- Packages that already set services.dbus.packages end up listed twice (causing the duplicate name warnings in https://github.com/NixOS/nixpkgs/issues/303078).
+
+We can't just drop it immediately because some modules still rely on it, e.g. systemd, pulseaudio, some KDE stuff, and likely lots more.
+
+Rough plan:
+- [ ] Add an opt-out option (services.dbus.includeSystemPath, default true)
+- [ ] Audit and fix modules that are missing services.dbus.packages
+- [ ] Flip the default to false (breaking change; release notes)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/592854
