@@ -1,48 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] px0: 0.1.4 -> 0.1.21
-Date: Wed, 25 Nov 2026 18:14:56 +0000
-Message-ID: <593201.c7170647587@nixpkgs.nixlore.dev>
-In-Reply-To: <593201@nixpkgs.nixlore.dev>
-References: <593201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmate: 2.38.1 -> 2.38.2
+Date: Wed, 25 Nov 2026 18:15:20 +0000
+Message-ID: <593179.r6062719581@nixpkgs.nixlore.dev>
+In-Reply-To: <593179@nixpkgs.nixlore.dev>
+References: <593179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593201#issuecomment-7170647587
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593179#pullrequestreview-6062719581
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 593201`
-Commit: [`ea1845d063a49fedf6c3802491824248bbe557c6`](https://github.com/NixOS/nixpkgs/commit/ea1845d063a49fedf6c3802491824248bbe557c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea1845d063a49fedf6c3802491824248bbe557c6..pull/593201/head))
-Merge: [`c96c20287acf75d01dd98595c332c71adf273836`](https://github.com/NixOS/nixpkgs/commit/c96c20287acf75d01dd98595c332c71adf273836)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45671930568/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- px0
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- px0
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- px0
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
