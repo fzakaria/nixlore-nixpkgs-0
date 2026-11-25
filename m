@@ -1,45 +1,24 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmdbinspect: 2.0.0 -> 2.1.0
-Date: Wed, 25 Nov 2026 07:09:56 +0000
-Message-ID: <592865.patch.d349b56c74d8@nixpkgs.nixlore.dev>
-In-Reply-To: <592865@nixpkgs.nixlore.dev>
-References: <592865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] arf: 0.7.1 -> 0.7.2
+Date: Wed, 25 Nov 2026 07:10:21 +0000
+Message-ID: <592866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592865/commits/d349b56c74d8ffe9cb48efd6e3a62fa1b8c71d16
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mm/mmdbinspect/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #590883.
 
-diff --git a/pkgs/by-name/mm/mmdbinspect/package.nix b/pkgs/by-name/mm/mmdbinspect/package.nix
-index d5fef634cf35..5c0e6307749c 100644
---- a/pkgs/by-name/mm/mmdbinspect/package.nix
-+++ b/pkgs/by-name/mm/mmdbinspect/package.nix
-@@ -6,17 +6,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mmdbinspect";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "maxmind";
-     repo = "mmdbinspect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3QEk8glTtUd1BACKNKNjli8cI8qsdGMeFb9fVVAbLSs=";
-+    hash = "sha256-mDBdKZzHKJz2uhqFcK/IQSAHf1KHijsbgve8aymALIA=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-qQTllOx1GRKven+zItnU9Uf0l9HfRt5b6YkloJSrDKk=";
-+  vendorHash = "sha256-iYrI2NJohPs7s5KMvw22buaw9OchvwPLKe6Ev8ESuw8=";
-+
-+  subPackages = [ "cmd/mmdbinspect" ];
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592866
+base-commit: f2528f9994facaf42bf198fd86acac75eb49ea18
