@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ca: set {NIX_,}SSL_CERT_FILE
-Date: Wed, 25 Nov 2026 14:36:43 +0000
-Message-ID: <578494.r6059659102@nixpkgs.nixlore.dev>
-In-Reply-To: <578494@nixpkgs.nixlore.dev>
-References: <578494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.9 -> 1.10.10
+Date: Wed, 25 Nov 2026 15:21:45 +0000
+Message-ID: <578210.c7166722357@nixpkgs.nixlore.dev>
+In-Reply-To: <578210@nixpkgs.nixlore.dev>
+References: <578210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578494#pullrequestreview-6059659102
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578210#issuecomment-7166722357
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think you are best qualified to adapt my changes to your package.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The crux of the issue is that the sandbox/container doesn't allow access to the Nix store, so the bundled Tor binary can't access the couple of libraries it needs from the underlying distro.
+
+My solution was to copy those libraries into the bundle.
+
+An alternative would be to continue replacing the bundled Tor, but also add in its dependencies to the bundle.
