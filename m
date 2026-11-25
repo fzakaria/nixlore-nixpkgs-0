@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] xed: fix building by cleaning up mbuild
-Date: Wed, 25 Nov 2026 06:05:12 +0000
-Message-ID: <592844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mbuild: init at 2026.08.23
+Date: Wed, 25 Nov 2026 06:05:13 +0000
+Message-ID: <592844.patch.54880429cc24@nixpkgs.nixlore.dev>
+In-Reply-To: <592844@nixpkgs.nixlore.dev>
+References: <592844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592844/commits/54880429cc2427cbbdb5beb7c752c5bfb1f2a466
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591913.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f82ffc165ad1022f410ddbb42f5e599e6400c18a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592844
-base-commit: 6086652f870986296ea735395ea06ce86275718f
+ pkgs/by-name/mb/mbuild/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/mb/mbuild/package.nix
+
+diff --git a/pkgs/by-name/mb/mbuild/package.nix b/pkgs/by-name/mb/mbuild/package.nix
+new file mode 100644
+index 000000000000..3eede829950e
+--- /dev/null
++++ b/pkgs/by-name/mb/mbuild/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  gitUpdater,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "mbuild";
++  version = "2026.08.23";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "intelxed";
++    repo = "mbuild";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-neccoffjGqXaund9QVo8CeI3QPn/ZB/EPLVZCN/wWTY=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "Python-based build system used for building XED";
++    homepage = "https://github.com/intelxed/mbuild";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++  };
++})
