@@ -1,41 +1,42 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "EntropyRoot" <EntropyRoot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
-Date: Sat, 21 Nov 2026 12:31:20 +0000
-Message-ID: <591265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/memos: fix port selection when opening the firewall
+Date: Wed, 25 Nov 2026 05:19:17 +0000
+Message-ID: <592826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592826
+X-GitHub-Login: EntropyRoot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121123120.gpkTJ3XPMxsA96SpwLs-GM-nlFvhPlk4kSPrvRRyZbE@z>
+Message-ID: <20261125051917.rkSJPxBiO7Fr6zLCEbOnbExLIBo5XdAITWRTuQ5-z_Q@z>
 
-### This Merge
+## Description of changes
 
-This PR is the regular merge of the `haskell-updates` branch into `staging`.
+Fixes #561969
 
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+`services.memos` configures its listening port via `settings.MEMOS_PORT` rather than a top-level `port` option, so enabling `services.memos.openFirewall` failed NixOS evaluation with `attribute 'port' missing`.
 
-We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+This change:
+- Derives `networking.firewall.allowedTCPPorts` from `cfg.settings.MEMOS_PORT` (handling both string and integer values, and falling back to Memos's default `8081` if `MEMOS_PORT` is unset).
+- Documents on `services.memos.environmentFile` that `settings.MEMOS_PORT` should match if the port is overridden via a runtime environment file, since Nix cannot inspect runtime files during evaluation.
 
-### haskellPackages Workflow Summary
+Also handle empty `MEMOS_PORT` (`""`) by falling back to `8081` (matching Memos v0.31.0 / viper behavior) instead of failing in `lib.toInt ""`.
 
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+## Testing
 
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+Evaluated the resulting `networking.firewall.allowedTCPPorts` on Linux across six cases (default `"5230"`, custom string/integer port, unset `MEMOS_PORT` falling back to `8081`, `openFirewall = false`, and custom `environmentFile`), and verified formatting with `nixfmt --check`:
 
-More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+```console
+$ nix-instantiate --eval --strict -E '(import ./nixos { configuration = { services.memos = { enable = true; openFirewall = true; }; }; }).config.networking.firewall.allowedTCPPorts'
+[ 5230 ]
+```
+
+## Things done
+
+- [x] `nix-instantiate --eval --strict` (x86_64-linux)
+- [x] `nixfmt --check nixos/modules/services/misc/memos.nix`
 
 ---
-
-This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/591265
-base-commit: d2eb3e51d14612e82fc602b83ab53d9ca0a1c067
+GitHub: https://github.com/NixOS/nixpkgs/pull/592826
+base-commit: 1023ab5a71031f5be93e3a516a22d062d5ebd993
