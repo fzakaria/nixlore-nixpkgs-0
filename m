@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.setuptools: 83.0.0 -> 84.2.1
-Date: Wed, 25 Nov 2026 19:43:33 +0000
-Message-ID: <588095.closed.1795635813@nixpkgs.nixlore.dev>
-In-Reply-To: <588095@nixpkgs.nixlore.dev>
-References: <588095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] driftmusic: init at 1.7.0
+Date: Wed, 25 Nov 2026 20:54:37 +0000
+Message-ID: <588092.c7174353685@nixpkgs.nixlore.dev>
+In-Reply-To: <588092@nixpkgs.nixlore.dev>
+References: <588092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588095
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588092#issuecomment-7174353685
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM
