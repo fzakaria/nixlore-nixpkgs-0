@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.66.0
-Date: Wed, 25 Nov 2026 19:26:06 +0000
-Message-ID: <582923.closed.1795634766@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 19:26:07 +0000
+Message-ID: <582923.reopened.1795634767@nixpkgs.nixlore.dev>
 In-Reply-To: <582923@nixpkgs.nixlore.dev>
 References: <582923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
