@@ -1,40 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gto: disable two tests that fail on cli output changes
-Date: Wed, 25 Nov 2026 19:58:44 +0000
-Message-ID: <593251.c7173017407@nixpkgs.nixlore.dev>
-In-Reply-To: <593251@nixpkgs.nixlore.dev>
-References: <593251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.53.2 -> 1.53.3
+Date: Wed, 25 Nov 2026 19:59:58 +0000
+Message-ID: <593215.c7173044487@nixpkgs.nixlore.dev>
+In-Reply-To: <593215@nixpkgs.nixlore.dev>
+References: <593215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593251#issuecomment-7173017407
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593215#issuecomment-7173044487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iamanaws wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 593251`
-Commit: `7c0b66bf7be434871a6df4a67d66e4f1a32a53af`
-
----
-### `x86_64-linux`
-
-  ✅ 14 packages built:
-
-- python314Packages.gto
-- python313Packages.gto
-- python313Packages.dvc
-- python313Packages.dvc-hdfs
-- python314Packages.dvc
-- python314Packages.dvc-hdfs
-- python313Packages.dvclive
-- dvc
-- dvc-with-remotes
-- python313Packages.mmengine
-- python313Packages.mmcv
-- python314Packages.dvclive
-- python314Packages.mmengine
-- python314Packages.mmcv
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
