@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] latte-integrale: fix build with stdc++17
-Date: Wed, 25 Nov 2026 01:06:49 +0000
-Message-ID: <592764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latte-integrale: fix build with stdc++17
+Date: Wed, 25 Nov 2026 01:06:50 +0000
+Message-ID: <592764.patch.d52e660c85d2@nixpkgs.nixlore.dev>
+In-Reply-To: <592764@nixpkgs.nixlore.dev>
+References: <592764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592764/commits/d52e660c85d29058baa141726433950af7581891
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #575710.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1cfa3904fd0003baef1f6accf6fbedda460da371)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592764
-base-commit: 6da7babba259bdb58a929b528bab337431ce81a1
+ pkgs/by-name/la/latte-integrale/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/la/latte-integrale/package.nix b/pkgs/by-name/la/latte-integrale/package.nix
+index 57060b7864e9..5798e43acc9b 100644
+--- a/pkgs/by-name/la/latte-integrale/package.nix
++++ b/pkgs/by-name/la/latte-integrale/package.nix
+@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
++  # fails with configure: error: C compiler cannot create executables
++  makeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "CXXFLAGS=-std=gnu++17" ];
++
+   buildInputs = [
+     gmp
+     ntl
