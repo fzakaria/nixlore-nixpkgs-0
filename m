@@ -1,88 +1,61 @@
-From: "tioan" <tioan@users.noreply.github.com>
+From: "tioan" <mail@tioan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paraview: fix build with libc++ 22
-Date: Wed, 25 Nov 2026 14:35:18 +0000
-Message-ID: <593101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vtk: fix vtkOpenFOAMReader.h with libc++ 22
+Date: Wed, 25 Nov 2026 14:35:19 +0000
+Message-ID: <593101.patch.93f3355cdfd7@nixpkgs.nixlore.dev>
+In-Reply-To: <593101@nixpkgs.nixlore.dev>
+References: <593101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593101/commits/93f3355cdfd76005b0402ac04894057e011757c4
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-paraview has recently started failing on aarch64-darwin. Hydra shows failures on Nov 23 and Nov 24. Linux is not affected.
-
-**Trigger:** libc++ 22 requires `T` to be a complete type for `std::vector<T>`. A forward declaration is no longer enough. Linux uses libstdc++, which is more lenient here, so paraview and vtk still build there.
-
-I collected all errors at once with `ninja -k 0`. Exactly two headers are affected:
-
-- **paraview:** `Utilities/VisItBridge/databases/readers/OpenFOAM/visit_vtkOpenFOAMReader.h` uses `std::vector<vtkStdString>`, but only forward-declares `vtkStdString`.
-- **vtk:** The installed header `IO/Geometry/vtkOpenFOAMReader.h` uses `std::vector<vtkSmartPointer<vtkUnsignedCharArray>>`, but does not include `vtkSmartPointer.h`. vtk itself still builds, because its own `.cxx` file includes that header first. paraview's generated wrappers include only this header and fail on it. The header is still unchanged in VTK 9.6.0 and on VTK master.
-
-## Changes
-
-- **vtk:** The missing `#include "vtkSmartPointer.h"` is added, on darwin only, for vtk 9.5 and 9.6.
-- **paraview:** The forward declaration of `vtkStdString` is replaced by `#include <vtkStdString.h>`, on all platforms.
-
-## Rebuilds
-
-- darwin: 42 packages, including vtk, paraview, itk, pcl, parmmg, optiland and 12 Python packages each for 3.13 and 3.14.
-- Linux: vtk is not rebuilt, only paraview and the packages that depend on it.
-
-## Tested (aarch64-darwin)
-
-- vtk 9.5.2 and paraview 6.0.1 build.
-- I could not do a start test of the GUI, as there was no graphical session (SSH only).
-
-The vtk fix actually belongs upstream at Kitware. As soon as it has been adopted there, the darwin patch can be dropped with the next VTK update.
-
-Found during the darwin review of #591727 (c-blosc2 update). The failure is unrelated to it and also occurs on master.
-
-ZHF: #584347
-cc @guibert @qbisi
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
+ pkgs/development/libraries/vtk/generic.nix | 31 +++++++++++++++-------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-AI disclosure: AI assistance was used in investigating and creating this fix. The bug analysis, the changes and the test results were reviewed.
-
-This description was written by me in German and machine-translated.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/593101
-base-commit: dfe5019b54f34c3a7dfd9a7e868e7bfbe89cb6a9
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 6266a60126d1..9b0b108a9590 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -128,16 +128,27 @@ stdenv.mkDerivation (finalAttrs: {
+   # The vendored pegtl module creates a `pegtl` CMake target, which clashes with the `pegtl` target
+   # exported by openusd >= 26.05 when VTK::IOUSD calls find_package(pxr).
+   # Rename the module VTK::pegtl -> VTK::vtkpegtl so that its target becomes `vtkpegtl`.
+-  postPatch = lib.optionalString (lib.versionAtLeast version "9.6") ''
+-    substituteInPlace ThirdParty/pegtl/vtk.module Common/DataModel/vtk.module IO/MotionFX/vtk.module \
+-      --replace-fail \
+-        "VTK::pegtl" \
+-        "VTK::vtkpegtl"
+-    substituteInPlace ThirdParty/pegtl/vtkpegtl/CMakeLists.txt \
+-      --replace-fail \
+-        "target_compile_features(pegtl" \
+-        "target_compile_features(vtkpegtl"
+-  '';
++  postPatch =
++    lib.optionalString (lib.versionAtLeast version "9.6") ''
++      substituteInPlace ThirdParty/pegtl/vtk.module Common/DataModel/vtk.module IO/MotionFX/vtk.module \
++        --replace-fail \
++          "VTK::pegtl" \
++          "VTK::vtkpegtl"
++      substituteInPlace ThirdParty/pegtl/vtkpegtl/CMakeLists.txt \
++        --replace-fail \
++          "target_compile_features(pegtl" \
++          "target_compile_features(vtkpegtl"
++    ''
++    # The installed header uses std::vector<vtkSmartPointer<...>> with only a
++    # forward declaration of vtkSmartPointer, which libc++ 22 rejects in
++    # consumers such as paraview
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace IO/Geometry/vtkOpenFOAMReader.h \
++        --replace-fail \
++          "#include <mutex> // For std::mutex" \
++          "#include <mutex> // For std::mutex
++      #include \"vtkSmartPointer.h\" // For std::vector<vtkSmartPointer<...>>"
++    '';
+ 
+   src = fetchurl {
+     url = "https://www.vtk.org/files/release/${lib.versions.majorMinor finalAttrs.version}/VTK-${finalAttrs.version}.tar.gz";
