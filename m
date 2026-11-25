@@ -1,83 +1,55 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] usearch: patch cmake instead of installing files manually
-Date: Wed, 25 Nov 2026 16:53:20 +0000
-Message-ID: <593139.c7168683333@nixpkgs.nixlore.dev>
-In-Reply-To: <593139@nixpkgs.nixlore.dev>
-References: <593139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogg: init at 0.5.2
+Date: Wed, 25 Nov 2026 16:54:55 +0000
+Message-ID: <593162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593139#issuecomment-7168683333
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593162
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+- Init [gogg](https://github.com/habedi/gogg)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+https://github.com/user-attachments/assets/f924a48c-e128-498e-b22f-fb009e3c1108
 
-Command: `nixpkgs-review pr 593139`
-Commit: [`cc322d612c8da8441530ac7e3b01dda2fa10ab7e`](https://github.com/NixOS/nixpkgs/commit/cc322d612c8da8441530ac7e3b01dda2fa10ab7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc322d612c8da8441530ac7e3b01dda2fa10ab7e..pull/593139/head))
-Merge: [`a32d591572b451713ff520a1632d3de49be76389`](https://github.com/NixOS/nixpkgs/commit/a32d591572b451713ff520a1632d3de49be76389)
+Darwin untested. Just guessing what it probably will need.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/45657654290/attempts/1
+## Things done
 
-Download packages from cache:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/bbvgjzj49b4q36202dspnp4rnl6z52jv-usearch-2.26.0-lib \
-  /nix/store/c1lkjk4p116fjghf7m7faabkvzk2r049-python3.14-usearch-2.26.0 \
-  /nix/store/4w80rmnkd96a0jv10dllr7hvz5gvgkis-usearch-2.26.0-dev \
-  /nix/store/pjiskwvxhv1fnvy1xhqi4acrsakhixdk-python3.13-usearch-2.26.0 \
-  /nix/store/bzkgxm42r9zyk9bnw75ky7f5k0r4ra7k-python3.14-usearch-2.26.0-dist \
-  /nix/store/3hk9hkg7pzqmkw0lr7k3pl6d0dgd5naf-python3.13-usearch-2.26.0-dist \
-  /nix/store/yl81vr1rlciqvmrdx9wplaixp1wwm3ib-usearch-2.26.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/p7qddb7ydnql4kipw4q82ydiqz16y1vb-usearch-2.26.0-lib \
-  /nix/store/ncs3j8858ni2kpwpbh5i3d561bisc7hn-python3.13-usearch-2.26.0-dist \
-  /nix/store/lxwbxdr43n25nhsjg4w8mgibrj7hn8v7-python3.14-usearch-2.26.0-dist \
-  /nix/store/2wfhsfy5vyzq20dnk9y0f4cllkcmlxsb-usearch-2.26.0 \
-  /nix/store/n0qrfx0jj4szj2avb75ynv6i014s7lgv-usearch-2.26.0-dev \
-  /nix/store/67rpkgw58vkjkv9gyjdhks3nyp0ay67d-python3.13-usearch-2.26.0 \
-  /nix/store/dwmkimd8syxlz6p3iy6ircj0wwdimrcm-python3.14-usearch-2.26.0
-```
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 1 package failed to build:
-
-- music-assistant
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.usearch
-- usearch
-- python313Packages.usearch
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- music-assistant
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.usearch
-- usearch
-- python313Packages.usearch
+GitHub: https://github.com/NixOS/nixpkgs/pull/593162
+base-commit: 26d70dd653ee680c3be544a3fead85a83bdeb1fb
