@@ -1,87 +1,102 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] nixos/tests/gitea: drop second client
-Date: Wed, 25 Nov 2026 10:07:52 +0000
-Message-ID: <592968.patch.5fc630c40c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] nixos/tests/gitea: remove specialisation
+Date: Wed, 25 Nov 2026 10:07:53 +0000
+Message-ID: <592968.patch.adcf82fc30e5@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/5fc630c40c3934572b217835451cf12ac621fd21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/adcf82fc30e55800e7bc008c183e22a0e88be762
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both clients where sharing the same ssh key anyhow, so we can improve eval time and reduce resource usage.
+It didn't add anything to the test and just increased eval time and resource usage.
 
-(cherry picked from commit a9af94e504ad2cf88faaa0e07e2d421f43e13c36)
+(cherry picked from commit 49686c0bae352e6552ef6eeedac56a57284a9911)
 ---
- nixos/tests/gitea.nix | 38 +++++++++++++++-----------------------
- 1 file changed, 15 insertions(+), 23 deletions(-)
+ nixos/tests/gitea.nix | 44 ++++++++++++++++++++-----------------------
+ 1 file changed, 20 insertions(+), 24 deletions(-)
 
 diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index 1efa986a4f7e..eb6583cd0437 100644
+index eb6583cd0437..81177059b171 100644
 --- a/nixos/tests/gitea.nix
 +++ b/nixos/tests/gitea.nix
-@@ -74,12 +74,7 @@ let
-               };
-             };
-           };
--        client1 =
--          { pkgs, ... }:
--          {
--            environment.systemPackages = [ pkgs.git ];
--          };
--        client2 =
-+        client =
+@@ -40,29 +40,21 @@ let
            { pkgs, ... }:
            {
-             environment.systemPackages = [ pkgs.git ];
-@@ -99,17 +94,17 @@ let
+             virtualisation.memorySize = 2047;
+-            services.gitea = {
+-              enable = true;
+-              database = { inherit type; };
+-              package = pkgs.gitea;
+-              metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
+-              settings = {
+-                "repository.signing".SIGNING_KEY = signingPrivateKeyId;
+-                actions.ENABLED = true;
+-                metrics.ENABLED = true;
+-                service.DISABLE_REGISTRATION = true;
++            services = {
++              gitea = {
++                enable = true;
++                database = { inherit type; };
++                package = pkgs.gitea;
++                metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
++                settings = {
++                  "repository.signing".SIGNING_KEY = signingPrivateKeyId;
++                  actions.ENABLED = true;
++                  metrics.ENABLED = true;
++                  service.DISABLE_REGISTRATION = true;
++                };
+               };
+-            };
+-            environment.systemPackages = [
+-              pkgs.gitea
+-              pkgs.gnupg
+-              pkgs.jq
+-            ];
+-            services.openssh.enable = true;
  
-           start_all()
+-            specialisation.runner = {
+-              inheritParentConfig = true;
+-
+-              configuration.services.gitea-actions-runner.instances."test" = {
++              gitea-actions-runner.instances."test" = {
+                 enable = true;
+                 name = "ci";
+                 url = "http://localhost:3000";
+@@ -72,7 +64,14 @@ let
+                 ];
+                 tokenFile = "/var/lib/gitea/runner_token";
+               };
++
++              openssh.enable = true;
+             };
++            environment.systemPackages = [
++              pkgs.gitea
++              pkgs.gnupg
++              pkgs.jq
++            ];
+           };
+         client =
+           { pkgs, ... }:
+@@ -82,10 +81,8 @@ let
+       };
  
--          client1.succeed("mkdir /tmp/repo")
--          client1.succeed("mkdir -p $HOME/.ssh")
--          client1.succeed(f"cat {PRIVK} > $HOME/.ssh/privk")
--          client1.succeed("chmod 0400 $HOME/.ssh/privk")
--          client1.succeed("git -C /tmp/repo init")
--          client1.succeed("echo hello world > /tmp/repo/testfile")
--          client1.succeed("git -C /tmp/repo add .")
--          client1.succeed("git config --global user.email test@localhost")
--          client1.succeed("git config --global user.name test")
--          client1.succeed("git -C /tmp/repo commit -m 'Initial import'")
--          client1.succeed(f"git -C /tmp/repo remote add origin {REPO}")
-+          client.succeed("mkdir /tmp/repo")
-+          client.succeed("mkdir -p $HOME/.ssh")
-+          client.succeed(f"cat {PRIVK} > $HOME/.ssh/privk")
-+          client.succeed("chmod 0400 $HOME/.ssh/privk")
-+          client.succeed("git -C /tmp/repo init")
-+          client.succeed("echo hello world > /tmp/repo/testfile")
-+          client.succeed("git -C /tmp/repo add .")
-+          client.succeed("git config --global user.email test@localhost")
-+          client.succeed("git config --global user.name test")
-+          client.succeed("git -C /tmp/repo commit -m 'Initial import'")
-+          client.succeed(f"git -C /tmp/repo remote add origin {REPO}")
- 
-           server.wait_for_unit("gitea.service")
-           server.wait_for_open_port(3000)
-@@ -152,15 +147,12 @@ let
-               + ' -d \'{"key":"${snakeOilPublicKey}","read_only":true,"title":"SSH"}\'''
-           )
- 
--          client1.succeed(
-+          client.succeed(
-               f"GIT_SSH_COMMAND='{GIT_SSH_COMMAND}' git -C /tmp/repo push origin master"
-           )
- 
--          client2.succeed("mkdir -p $HOME/.ssh")
--          client2.succeed(f"cat {PRIVK} > $HOME/.ssh/privk")
--          client2.succeed("chmod 0400 $HOME/.ssh/privk")
--          client2.succeed(f"GIT_SSH_COMMAND='{GIT_SSH_COMMAND}' git clone {REPO}")
--          client2.succeed('test "$(cat repo/testfile | xargs echo -n)" = "hello world"')
-+          client.succeed(f"GIT_SSH_COMMAND='{GIT_SSH_COMMAND}' git clone {REPO} repo2")
-+          client.succeed('test "$(cat repo2/testfile | xargs echo -n)" = "hello world"')
- 
-           server.wait_until_succeeds(
-               'test "$(curl http://localhost:3000/api/v1/repos/test/repo/commits '
+       testScript =
+-        { nodes, ... }:
+         let
+           inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
+-          serverSystem = nodes.server.system.build.toplevel;
+         in
+         /* python */ ''
+           GIT_SSH_COMMAND = "ssh -i $HOME/.ssh/privk -o StrictHostKeyChecking=no"
+@@ -169,7 +166,6 @@ let
+               server.succeed(
+                   "su -l gitea -c 'GITEA_WORK_DIR=/var/lib/gitea gitea actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/gitea/runner_token"
+               )
+-              server.succeed("${serverSystem}/specialisation/runner/bin/switch-to-configuration test")
+               server.wait_for_unit("gitea-runner-test.service")
+               server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
+         '';
