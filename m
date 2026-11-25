@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dps8m: 3.1.0 -> 3.2.0
-Date: Wed, 25 Nov 2026 12:44:08 +0000
-Message-ID: <593043.patch.379da11b4e16@nixpkgs.nixlore.dev>
-In-Reply-To: <593043@nixpkgs.nixlore.dev>
-References: <593043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.attestation: 1.0.0 -> 1.0.2
+Date: Wed, 25 Nov 2026 12:44:13 +0000
+Message-ID: <593034.c7162784103@nixpkgs.nixlore.dev>
+In-Reply-To: <593034@nixpkgs.nixlore.dev>
+References: <593034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593043/commits/379da11b4e16bb9e9e79de67c2cd6315a992e0e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593034#issuecomment-7162784103
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dps8m/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dps8m/package.nix b/pkgs/by-name/dp/dps8m/package.nix
-index b090321428ae..4d66a24dd43e 100644
---- a/pkgs/by-name/dp/dps8m/package.nix
-+++ b/pkgs/by-name/dp/dps8m/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dps8m";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitLab {
-     owner = "dps8m";
-     repo = "dps8m";
-     rev = "R${finalAttrs.version}";
--    hash = "sha256-2PTL9C1sV+UTZibjyxBkQh9Y1xqwawNPwWL4eX0ilvU=";
-+    hash = "sha256-QbOHmV+QShy/JKcw1xmaVZTsdCgmDLtFsO8+axaFYnQ=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593034`
+Commit: [`febc80bbd5526597bd1a3f489b86f54d657c9856`](https://github.com/NixOS/nixpkgs/commit/febc80bbd5526597bd1a3f489b86f54d657c9856) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/febc80bbd5526597bd1a3f489b86f54d657c9856..pull/593034/head))
+Merge: [`70a39302934f4f79a1051b1ce182b9c27e33085b`](https://github.com/NixOS/nixpkgs/commit/70a39302934f4f79a1051b1ce182b9c27e33085b)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45616232513/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- azure-cli-extensions.attestation
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- azure-cli-extensions.attestation
