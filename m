@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 160.0.1-1 -> 161.0-1
-Date: Wed, 25 Nov 2026 10:32:12 +0000
-Message-ID: <592972.c7159830208@nixpkgs.nixlore.dev>
-In-Reply-To: <592972@nixpkgs.nixlore.dev>
-References: <592972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] librewolf-unwrapped: 160.0.1-1 -> 161.0-1
+Date: Wed, 25 Nov 2026 10:32:14 +0000
+Message-ID: <592973.c7159830891@nixpkgs.nixlore.dev>
+In-Reply-To: <592973@nixpkgs.nixlore.dev>
+References: <592973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592972#issuecomment-7159830208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592973#issuecomment-7159830891
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: mBornand is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: mBornand is a maintainer of all touched packages on the release-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
