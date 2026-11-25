@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] templ: 0.3.1020 -> 0.3.1118
-Date: Tue, 24 Nov 2026 03:53:56 +0000
-Message-ID: <570519.merged.1795492436@nixpkgs.nixlore.dev>
-In-Reply-To: <570519@nixpkgs.nixlore.dev>
-References: <570519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strata: init at 1.2.1
+Date: Wed, 25 Nov 2026 06:23:42 +0000
+Message-ID: <570118.c7154745268@nixpkgs.nixlore.dev>
+In-Reply-To: <570118@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570519
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7154745268
+X-GitHub-Login: Shangshui0302
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9bf39c478603a983d82244f55b7e222413d9f41.
+Updated the PR to `1.2.1` (`48e7d6d`), and I'll keep it frozen at `1.2.1` until merge so review/build results stay valid. All CI checks are green and the earlier review requests (2-commit history and `finalAttrs.src.tag` changelog) remain resolved. Ready for final review and merge.
