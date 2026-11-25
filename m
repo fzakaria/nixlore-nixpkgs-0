@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust_1_100: init at 1.100.0
-Date: Wed, 25 Nov 2026 22:47:25 +0000
-Message-ID: <593324.merged.1795646845@nixpkgs.nixlore.dev>
-In-Reply-To: <593324@nixpkgs.nixlore.dev>
-References: <593324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.indevolt-api: 1.8.8 -> 1.9.0
+Date: Wed, 25 Nov 2026 22:49:28 +0000
+Message-ID: <593326.r6066053119@nixpkgs.nixlore.dev>
+In-Reply-To: <593326@nixpkgs.nixlore.dev>
+References: <593326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593324
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593326#pullrequestreview-6066053119
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff1db9827257be46cc71b12d51e21f221e79c113.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
