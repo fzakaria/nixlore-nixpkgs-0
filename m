@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rogue: 5.4.4 -> 5.4.5, adopt
-Date: Wed, 25 Nov 2026 15:03:42 +0000
-Message-ID: <591039.merged.1795619022@nixpkgs.nixlore.dev>
-In-Reply-To: <591039@nixpkgs.nixlore.dev>
-References: <591039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycoin: disable test requiring network
+Date: Wed, 25 Nov 2026 21:10:26 +0000
+Message-ID: <591034.r6065030616@nixpkgs.nixlore.dev>
+In-Reply-To: <591034@nixpkgs.nixlore.dev>
+References: <591034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591039
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591034#pullrequestreview-6065030616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec05a5cc58167221c334ce1814dfeefbf767abe.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
