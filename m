@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] canaille: 0.3.6 -> 0.4.3, fix build
-Date: Sat, 14 Nov 2026 23:42:43 +0000
-Message-ID: <581494.c6886056333@nixpkgs.nixlore.dev>
-In-Reply-To: <581494@nixpkgs.nixlore.dev>
-References: <581494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flock: add kamadorueda to maintainers
+Date: Wed, 25 Nov 2026 04:46:13 +0000
+Message-ID: <581502.closed.1795581973@nixpkgs.nixlore.dev>
+In-Reply-To: <581502@nixpkgs.nixlore.dev>
+References: <581502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494#issuecomment-6886056333
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581502
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct.
+Closed without merging.
