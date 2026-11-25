@@ -1,50 +1,105 @@
-From: "Darks1de42" <Darks1de42@users.noreply.github.com>
+From: "Darks1de" <git@darks1de.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htb-toolkit: readded
-Date: Wed, 25 Nov 2026 21:46:47 +0000
-Message-ID: <593311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htb-toolkit: readded
+Date: Wed, 25 Nov 2026 21:46:48 +0000
+Message-ID: <593311.patch.6b88348920a5@nixpkgs.nixlore.dev>
+In-Reply-To: <593311@nixpkgs.nixlore.dev>
+References: <593311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593311/commits/6b88348920a515a666daf2b9dac0197e22302730
 X-GitHub-Login: Darks1de42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package has been removed in commit 7c4811879c25c6108d0128663c5c36dc5cdc88d1 because the repo has been deleted. But this was not the end, the maintainer moved the project to https://github.com/Athena-OS/htb-toolkit.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593311
-base-commit: 3b87f791f0e066cafe03df9ca65f34239278c60f
+ pkgs/by-name/ht/htb-toolkit/package.nix | 67 +++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix              |  1 -
+ 2 files changed, 67 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ht/htb-toolkit/package.nix
+
+diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+new file mode 100644
+index 000000000000..04371722431d
+--- /dev/null
++++ b/pkgs/by-name/ht/htb-toolkit/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  pkg-config,
++  openssl,
++  stdenv,
++  coreutils,
++  gnome-keyring,
++  libsecret,
++  openvpn,
++  gzip,
++  killall,
++}:
++rustPlatform.buildRustPackage {
++  pname = "htb-toolkit";
++  version = "0-unstable-2026-10-30";
++
++  src = fetchFromGitHub {
++    owner = "Athena-OS";
++    repo = "htb-toolkit";
++    rev = "07ed6e36c47fda386b5fdb138d57e92cbcfc5206";
++    sha256 = "sha256-SlXpFn3Aim+EN95aLD36Ez+PiPyto1tPKs4Vu6bg/5U=";
++  };
++
++  cargoHash = "sha256-ReEe8pyW66GXIPwAy6IKsFEAUjxHmzw5mj21i/h4quQ=";
++
++  # Patch to disable prompt change of the shell when a target machine is run. Needed due to Nix declarative nature
++  # Patches are disabled for 1.0.0 as the shell prompt feature was refactored
++  patches = [
++    # ./disable-shell-prompt-change.patch
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    gnome-keyring
++  ];
++
++  postPatch = ''
++    substituteInPlace src/utils.rs \
++      --replace-fail "\"base64\"" "\"${coreutils}/bin/base64\"" \
++      --replace-fail "\"gunzip\"" "\"${gzip}/bin/gunzip\""
++    substituteInPlace src/appkey.rs \
++      --replace-fail secret-tool ${lib.getExe libsecret}
++    substituteInPlace src/vpn.rs \
++      --replace-fail "arg(\"openvpn\")" "arg(\"${openvpn}/bin/openvpn\")" \
++      --replace-fail "arg(\"killall\")" "arg(\"${killall}/bin/killall\")"
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Play Hack The Box directly on your system";
++    mainProgram = "htb-toolkit";
++    homepage = "https://github.com/Athena-OS/htb-toolkit";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 199fa1718531..15fcd8c1f08f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1259,7 +1259,6 @@ mapAliases {
+   hpmyroom = throw "hpmyroom has been removed because it has been marked as broken since May 2024."; # Added 2025-10-11
+   hpp-fcl = throw "'hpp-fcl' has been renamed to/replaced by 'coal'"; # Converted to throw 2025-10-27
+   hspellDicts = throw "'hspellDicts' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+-  htb-toolkit = throw "'htb-toolkit' has been removed as its upstream repository was deleted."; # Added 2026-09-04
+   hterm = throw "'hterm' has been removed as it depended on the deprecated GTK 2 engine."; # Added 2026-08-13
+   http-prompt = throw "'http-prompt' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-26
+   httperf = throw "'httperf' has been removed as it was unmaintained and broken"; # Added 2026-05-04
