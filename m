@@ -1,49 +1,37 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "Vinicius Deolindo" <git@vini.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reflex-app: 2.0 -> 2.1
-Date: Wed, 25 Nov 2026 21:11:57 +0000
-Message-ID: <593283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reflex-app: 2.0 -> 2.1
+Date: Wed, 25 Nov 2026 21:11:58 +0000
+Message-ID: <593283.patch.dbffa9e94d9e@nixpkgs.nixlore.dev>
+In-Reply-To: <593283@nixpkgs.nixlore.dev>
+References: <593283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593283/commits/dbffa9e94d9ee177994046a68b07ad9dbc403939
 X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Simple bump.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://stuntsoftware.com/reflex/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593283
-base-commit: 33a0979e59d6e59d9fa00870c9971232dc4414ee
+ pkgs/by-name/re/reflex-app/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/reflex-app/package.nix b/pkgs/by-name/re/reflex-app/package.nix
+index 2a3519f751d0..c64af684f9e8 100644
+--- a/pkgs/by-name/re/reflex-app/package.nix
++++ b/pkgs/by-name/re/reflex-app/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "reflex-app";
+-  version = "2.0";
++  version = "2.1";
+ 
+   src = fetchurl {
+     url = "https://stuntsoftware.com/download/reflex_${finalAttrs.version}.zip";
+-    hash = "sha256-2CfNMs9zDFyFgrIAuh37bB3wPjDDrGsyyFY65n0CtIk=";
++    hash = "sha256-wzFkRXjFfjmiuCRMALT9oiWG6NZWQTQqbFZZO3Aoi/w=";
+   };
+ 
+   strictDeps = true;
