@@ -1,55 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "hpenney2" <hpenney2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pythonocc-core: enable swig 4.5 in cmake
-Date: Wed, 25 Nov 2026 21:20:18 +0000
-Message-ID: <593288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slimetora: init at 1.5.3
+Date: Wed, 25 Nov 2026 21:20:19 +0000
+Message-ID: <593281.c7174941821@nixpkgs.nixlore.dev>
+In-Reply-To: <593281@nixpkgs.nixlore.dev>
+References: <593281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593288
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593281#issuecomment-7174941821
+X-GitHub-Login: hpenney2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/354641138
+## `nixpkgs-review` result
 
-Patch CMAKE to take swig 4.5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 593281`
+Commit: `c7cce181fcb4cf3e1d34d58452c4049cdffa2a67`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593288
-base-commit: 97a42a756756aa4ed317e0c5662f1d143e1218dc
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- slimetora
