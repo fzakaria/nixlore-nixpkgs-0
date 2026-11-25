@@ -1,85 +1,51 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] px0: 0.1.4 -> 0.1.21
-Date: Wed, 25 Nov 2026 18:06:22 +0000
-Message-ID: <593201.patch.be0479a2ea45@nixpkgs.nixlore.dev>
-In-Reply-To: <593201@nixpkgs.nixlore.dev>
-References: <593201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afx: init at 0.2.2
+Date: Wed, 25 Nov 2026 18:06:44 +0000
+Message-ID: <593202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593201/commits/be0479a2ea45b6ac690462bd6f50f25147ebe365
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593202
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream now generates web/app.js with scripts/build-web.js before the Go build, so run it in preBuild. The tests need git and, on Darwin, local networking. Skip TestStaticAssetServing, because the source tag does not contain the bundled Mermaid script.
+Add [afx](https://github.com/babarot/afx) which is a package manager for command-line tools and shell plugins, configured with YAML files.
 
-Changelog: https://github.com/px0-ai/px0/releases/tag/v0.1.21
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/px/px0/package.nix | 37 ++++++++++++++++++++++++++-------
- 1 file changed, 30 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/px/px0/package.nix b/pkgs/by-name/px/px0/package.nix
-index a8f45435b93b..78b579346c42 100644
---- a/pkgs/by-name/px/px0/package.nix
-+++ b/pkgs/by-name/px/px0/package.nix
-@@ -3,29 +3,52 @@
-   stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  git,
-+  nodejs,
-   versionCheckHook,
-   nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "px0";
--  version = "0.1.4";
-+  version = "0.1.21";
- 
-   src = fetchFromGitHub {
-     owner = "px0-ai";
-     repo = "px0";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1r000izgL1EFsBpIkyb8u6+RVhV58qHf+AshSYtINmY=";
-+    hash = "sha256-rOWJV6kEMHjnC0mEOGUeoB0HPOWk1Tv9OMRnRNk2Qvk=";
-   };
- 
-   __structuredAttrs = true;
- 
--  vendorHash = "sha256-71+6I0u3en/Aw3PVMXx6dF+NQtCiE1T+kd7MENCKnlk=";
-+  __darwinAllowLocalNetworking = true;
- 
--  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
--    "-skip"
--    "TestListenPortFallback|TestTelemetrySessionLifecycle"
--  ];
-+  vendorHash = "sha256-GJAd0mo4s7ybFizzXvfT79CyDR/qC6BkbUtS/2y1XEI=";
-+
-+  nativeBuildInputs = [ nodejs ];
-+
-+  nativeCheckInputs = [ git ];
-+
-+  preBuild = ''
-+    node scripts/build-web.js
-+  '';
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # The source tag does not contain the bundled Mermaid script.
-+        "TestStaticAssetServing"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        "TestListenPortFallback"
-+        "TestTelemetrySessionLifecycle"
-+      ];
-+    in
-+    [
-+      "-skip"
-+      "^(${lib.concatStringsSep "|" skippedTests})$"
-+    ];
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/593202
+base-commit: 2c6a10c790cb7a200837d0efb29003082d4d5691
