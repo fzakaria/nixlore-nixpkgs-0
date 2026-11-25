@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.simple-io: 1.11.0 -> 1.12.0
-Date: Wed, 25 Nov 2026 14:56:48 +0000
-Message-ID: <592979.c7166062078@nixpkgs.nixlore.dev>
-In-Reply-To: <592979@nixpkgs.nixlore.dev>
-References: <592979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libapparmor: fix python bindings detection when cross-compiling
+Date: Wed, 25 Nov 2026 15:10:24 +0000
+Message-ID: <592986.c7166418333@nixpkgs.nixlore.dev>
+In-Reply-To: <592986@nixpkgs.nixlore.dev>
+References: <592986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592979#issuecomment-7166062078
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592986#issuecomment-7166418333
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593118
+Can't we do something like `env.PYTHON_CONFIG = lib.getExe' python3Packages.python.pythonOnBuildForHost "python3-config";` instead of these bash hacks?
