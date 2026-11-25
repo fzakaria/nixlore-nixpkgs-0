@@ -1,46 +1,24 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-oscilloscope: fix build with glibc 2.44
-Date: Wed, 25 Nov 2026 20:15:13 +0000
-Message-ID: <593261.patch.4c29e88ed30b@nixpkgs.nixlore.dev>
-In-Reply-To: <593261@nixpkgs.nixlore.dev>
-References: <593261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] upki: 1.0.3 -> 1.0.4
+Date: Wed, 25 Nov 2026 20:18:34 +0000
+Message-ID: <593262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593261/commits/4c29e88ed30b54e8d2dd746ca736b231ff8fa28c
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Opus 5.5)
----
- pkgs/by-name/ii/iio-oscilloscope/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #593220.
 
-diff --git a/pkgs/by-name/ii/iio-oscilloscope/package.nix b/pkgs/by-name/ii/iio-oscilloscope/package.nix
-index b7629281cdc8..4626dd58bdb2 100644
---- a/pkgs/by-name/ii/iio-oscilloscope/package.nix
-+++ b/pkgs/by-name/ii/iio-oscilloscope/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   cmake,
-   pkg-config,
-   wrapGAppsHook3,
-@@ -32,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-lAP8rI1YnBMmwWBDxfQOV5W8NYscQbb7lh/ZhG893p0=";
-   };
- 
-+  patches = [
-+    # Fix -Wdiscarded-qualifiers errors with glibc 2.44's const-preserving strchr
-+    (fetchpatch2 {
-+      url = "https://github.com/analogdevicesinc/iio-oscilloscope/commit/1e2b49ac934c352d3698d874e00c1d35cf36a2a8.patch?full_index=1";
-+      hash = "sha256-KzIPYNJXBIssdBQ4obD4QwfBSfgiQ2AcBc6GWhAOwIM=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # error: 'idx' may be used uninitialized
-     substituteInPlace plugins/lidar.c --replace-fail "int i, j, idx;" "int i, j, idx = 0;"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593262
+base-commit: 5e9b6fd562ac6255d4f064d8f701b809e0b71420
