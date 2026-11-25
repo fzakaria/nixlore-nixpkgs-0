@@ -1,22 +1,42 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.datalad: 1.3.4 -> 1.7.4
-Date: Tue, 24 Nov 2026 16:42:52 +0000
-Message-ID: <582474.c7138093287@nixpkgs.nixlore.dev>
-In-Reply-To: <582474@nixpkgs.nixlore.dev>
-References: <582474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.9.1 -> 0.9.3
+Date: Wed, 25 Nov 2026 23:33:46 +0000
+Message-ID: <582489.c7177735407@nixpkgs.nixlore.dev>
+In-Reply-To: <582489@nixpkgs.nixlore.dev>
+References: <582489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582474#issuecomment-7138093287
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582489#issuecomment-7177735407
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Datalad just got bumped to https://github.com/datalad/datalad/releases/tag/1.8.0
-> > Also I've tried fixing `datalad-next` and failed. It is unlcear to me, why those tests expect the markers. I'm ok with marking it broken for now
-> 
-> Thanks for flagging the update. It's having strange build issues, so I'll bump and fix it in another PR.
-> 
-> The latest `datalad-next` now depends on the pypi-only `datalad-core` (v0.0.2 IIRC), so I'd like to hold off on packaging the update.
+## :x: `nixpkgs-review` result
 
-Its also available as source. If you have time, could you have a look at: https://github.com/NixOS/nixpkgs/pull/592601 ?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 582489`
+Commit: [`090a4a488e382d26fda7d3b57074e5620fb373dc`](https://github.com/NixOS/nixpkgs/commit/090a4a488e382d26fda7d3b57074e5620fb373dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/090a4a488e382d26fda7d3b57074e5620fb373dc..pull/582489/head))
+Merge: [`21f0f614094e5eb0dd41473d236f74de9524a797`](https://github.com/NixOS/nixpkgs/commit/21f0f614094e5eb0dd41473d236f74de9524a797)
+
+Triggered by @FliegendeWurst (12560461)
+Logs: https://github.com/FliegendeWurst/nixpkgs-review-gha/actions/runs/45702008480/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- quickwit
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- quickwit
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- quickwit
