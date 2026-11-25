@@ -1,49 +1,49 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] intellij-idea: 2026.3 -> 2026.3.0.1
-Date: Wed, 25 Nov 2026 13:21:01 +0000
-Message-ID: <593063.patch.533619f15496@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] jetbrains-gateway: 2026.2.4 -> 2026.3.0.1
+Date: Wed, 25 Nov 2026 13:21:02 +0000
+Message-ID: <593063.patch.f9666047b18f@nixpkgs.nixlore.dev>
 In-Reply-To: <593063@nixpkgs.nixlore.dev>
 References: <593063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/533619f154966a9e6a4133ba28f84827583b3a33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/f9666047b18f2794bb7e3c99a219cd9827a81e7b
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intellij-idea/version.json | 16 ++++++++--------
+ pkgs/by-name/je/jetbrains-gateway/version.json | 16 ++++++++--------
  1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/in/intellij-idea/version.json b/pkgs/by-name/in/intellij-idea/version.json
-index 04cc6f9c13cc..5b9108f46876 100644
---- a/pkgs/by-name/in/intellij-idea/version.json
-+++ b/pkgs/by-name/in/intellij-idea/version.json
+diff --git a/pkgs/by-name/je/jetbrains-gateway/version.json b/pkgs/by-name/je/jetbrains-gateway/version.json
+index 74725cbaf156..fb7b683dec11 100644
+--- a/pkgs/by-name/je/jetbrains-gateway/version.json
++++ b/pkgs/by-name/je/jetbrains-gateway/version.json
 @@ -1,18 +1,18 @@
  {
--  "version": "2026.3",
--  "buildNumber": "263.7307.200",
+-  "version": "2026.2.4",
+-  "buildNumber": "262.11879.99",
 +  "version": "2026.3.0.1",
-+  "buildNumber": "263.7307.353",
++  "buildNumber": "263.7307.337",
    "urls": {
      "x86_64-linux": {
--      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.tar.gz",
--      "hash": "sha256-alP/cfSgat1Ml+3E7+hsgxGf+C5bXp8dti/JWZW9ayU="
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1.tar.gz",
-+      "hash": "sha256-3vhpzAEJJz9aFErGacc5Ap6b1ReNE3ITuNFSmMAFWFg="
+-      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.2.4.tar.gz",
+-      "hash": "sha256-1yA0qzvMK52dBWi29X8qxy/IYy1110qm+JmV6KPzbc8="
++      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.0.1.tar.gz",
++      "hash": "sha256-zj9CMbLVAbHTKhoU8xhPT1o2Io4YCHvDmVlK/ujsUNU="
      },
      "aarch64-linux": {
--      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3-aarch64.tar.gz",
--      "hash": "sha256-Gcj/bhRBha5JYQgJhKZbEcSS8oIOl1AHtCdv4N7v/lI="
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1-aarch64.tar.gz",
-+      "hash": "sha256-cs1WGM7OLQbkz6b7S2kvzcfm1ZqvgR5n6bpIceAklbY="
+-      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.2.4-aarch64.tar.gz",
+-      "hash": "sha256-srGWcObMISv6U4yzf/+jT0K4CfBaUb2jnXtPmTkMXhs="
++      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.0.1-aarch64.tar.gz",
++      "hash": "sha256-sZL1trEOnE5b73hZH3Uc5dwagdo41yNozhrMOslANBs="
      },
      "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3-aarch64.dmg",
--      "hash": "sha256-beZRI3VzaRX67GFmAmp1ct0DoD+n6Mh7tR+P7z1cxao="
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1-aarch64.dmg",
-+      "hash": "sha256-uFU0UJnuhALi5sUp1pRn0Vgd2QplR356drCxGfIf2k4="
+-      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.2.4-aarch64.dmg",
+-      "hash": "sha256-tY9DqwG+k9CDU8QZhKtOSfe8bRifxFViSetrPtqQ09A="
++      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2026.3.0.1-aarch64.dmg",
++      "hash": "sha256-Ms3TDRMOMjl33aH8xvNqB5cUZGak5A63VzcjmunVN6M="
      }
    }
  }
