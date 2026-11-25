@@ -1,15 +1,16 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 5.4.2 -> 5.5.3
-Date: Wed, 25 Nov 2026 17:45:04 +0000
-Message-ID: <593029.closed.1795628704@nixpkgs.nixlore.dev>
-In-Reply-To: <593029@nixpkgs.nixlore.dev>
-References: <593029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.aksarc: 1.5.62 -> 1.5.117
+Date: Wed, 25 Nov 2026 17:51:43 +0000
+Message-ID: <593027.c7170102930@nixpkgs.nixlore.dev>
+In-Reply-To: <593027@nixpkgs.nixlore.dev>
+References: <593027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593029
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593027#issuecomment-7170102930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.11`:
+- #593186
