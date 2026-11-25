@@ -1,57 +1,24 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] draupnir: 3.1.0 -> 3.2.0
-Date: Wed, 25 Nov 2026 11:30:04 +0000
-Message-ID: <592999.patch.8c5b2302a773@nixpkgs.nixlore.dev>
-In-Reply-To: <592999@nixpkgs.nixlore.dev>
-References: <592999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] draupnir: 3.1.0 -> 3.2.0
+Date: Wed, 25 Nov 2026 11:30:12 +0000
+Message-ID: <593000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592999/commits/8c5b2302a773a37df6f49c900b6211850ebdb411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593000
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/the-draupnir-project/Draupnir/releases/tag/v3.2.0
-(cherry picked from commit c0b659ede4c13fc38cc8858dbf10dcd2deebe3bb)
----
- pkgs/by-name/dr/draupnir/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #588542.
 
-diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-index 83e8de422918..e72642c0faab 100644
---- a/pkgs/by-name/dr/draupnir/package.nix
-+++ b/pkgs/by-name/dr/draupnir/package.nix
-@@ -21,13 +21,13 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "draupnir";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "the-draupnir-project";
-     repo = "Draupnir";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e6d9z5dkJg4ZpkN+yJFr8J8RWl9tcAhEYTOM+9413Ok=";
-+    hash = "sha256-OcP7Zf6HgoUQksKUyg2GM6ztLkLNylJW3o6ZVpQrgWQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,14 +37,9 @@ buildNpmPackage (finalAttrs: {
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin cctools.libtool;
- 
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/the-draupnir-project/Draupnir/commit/4e63164046153c656050c6d0a325c79f1492153a.patch?full_index=1";
--      hash = "sha256-dVG0BAE8pATfGdcHvTV8jTC+OQP0gMB7v396MtJlG4o=";
--    })
--  ];
-+  npmDepsHash = "sha256-pn8oyi0mx8N/NmBUaQqArNzOVOMilf0lp9gNbNKROI0=";
- 
--  npmDepsHash = "sha256-7WAfSFfPQJ9d/U9hk5wypasSoU2JwkoCq/nKAnzFf1o=";
-+  npmFlags = [ "--ignore-scripts" ];
- 
-   preBuild = ''
-     # install proper version and branch info
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593000
+base-commit: 413e07a6bf82f1431432d17552a997332f9314ed
