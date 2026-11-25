@@ -1,15 +1,19 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wla-dx: 10.7 -> 10.8
-Date: Wed, 25 Nov 2026 14:12:38 +0000
-Message-ID: <593050.c7164925165@nixpkgs.nixlore.dev>
-In-Reply-To: <593050@nixpkgs.nixlore.dev>
-References: <593050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adno: 1.0.9 -> 1.1.2
+Date: Wed, 25 Nov 2026 14:16:39 +0000
+Message-ID: <593039.r6059278114@nixpkgs.nixlore.dev>
+In-Reply-To: <593039@nixpkgs.nixlore.dev>
+References: <593039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593050#issuecomment-7164925165
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593039#pullrequestreview-6059278114
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested locally. [Nixpkgs-review-gha](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/45624667206) fails on darwin because of GitHub runner availability.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
