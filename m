@@ -1,49 +1,35 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "Jade Wilk" <j.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intellij-idea: use jetbrains.jdk with jcef
-Date: Wed, 25 Nov 2026 15:59:06 +0000
-Message-ID: <593143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intellij-idea: use jetbrains.jdk with jcef
+Date: Wed, 25 Nov 2026 15:59:07 +0000
+Message-ID: <593143.patch.b505eeea152e@nixpkgs.nixlore.dev>
+In-Reply-To: <593143@nixpkgs.nixlore.dev>
+References: <593143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593143/commits/b505eeea152e8969f40a4a0884977b11078eb097
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593143
-base-commit: c589d36d2e568971ced3c50fd510f22e0d160e33
+ pkgs/by-name/in/intellij-idea/package.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/in/intellij-idea/package.nix b/pkgs/by-name/in/intellij-idea/package.nix
+index 1aa174138f8c..3287174759fe 100644
+--- a/pkgs/by-name/in/intellij-idea/package.nix
++++ b/pkgs/by-name/in/intellij-idea/package.nix
+@@ -29,11 +29,7 @@ jetbrains.mkJetBrainsProduct {
+   src = fetchurl (versionInfo.urls.${system} or (throw "Unsupported system: ${system}"));
+ 
+   # the jdk is bundled on Darwin.
+-  jdk =
+-    if lib.meta.availableOn stdenv.hostPlatform jetbrains.jdk-no-jcef then
+-      jetbrains.jdk-no-jcef
+-    else
+-      null;
++  jdk = if lib.meta.availableOn stdenv.hostPlatform jetbrains.jdk then jetbrains.jdk else null;
+ 
+   extraLdPath = [ zlib ];
+   extraWrapperArgs = [
