@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenCV through 4.14.0 and 5.0.0 through 5.1.0 Infinite Loop via YAMLParser::parse
-Date: Wed, 25 Nov 2026 07:45:02 +0000
-Message-ID: <592893@nixpkgs.nixlore.dev>
+Subject: FredrikNoren ungit /api/clone git-api.js argument injection
+Date: Wed, 25 Nov 2026 07:45:04 +0000
+Message-ID: <592894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592894
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3621)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3622)
 
-## [CVE-2026-135290](https://tracker.security.nixos.org/suggestions/by-id/77933) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135290))
+## [CVE-2026-135128](https://tracker.security.nixos.org/suggestions/by-id/77951) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135128))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,68 +48,24 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**OpenCV through 4.14.0 and 5.0.0 through 5.1.0 Infinite Loop via YAMLParser::parse**
-OpenCV through 4.14.0 and 5.0.0 through 5.1.0 contains an infinite loop vulnerability in YAMLParser::parse that allows attackers to cause denial of service via crafted YAML dash lines. Attackers can supply YAML files with a non-separator '-' line after the first document, opened through cv::FileStorage, to hang the thread at full CPU.
+**FredrikNoren ungit /api/clone git-api.js argument injection**
+A vulnerability was detected in FredrikNoren ungit 1.5.30. This vulnerability affects unknown code of the file source/git-api.js of the component /api/clone. The manipulation of the argument url results in argument injection. The attack can be launched remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ### References
 
-- https://github.com/opencv/opencv/pull/31041 (`patch`, `issue-tracking`)
-- https://github.com/opencv/opencv/commit/ede3313ae7157662b6c038adf758ad409cfedf40 (`patch`)
-- https://issues.oss-fuzz.com/issues/492921270 (`issue-tracking`)
-- https://github.com/opencv/opencv/blob/4.14.0/modules/core/src/persistence_yml.cpp#L797-L825 (`technical-description`)
-- https://github.com/opencv/opencv/blob/5.1.0/modules/core/src/persistence_yml.cpp#L820-L851 (`technical-description`)
-- [VulnCheck Advisory: OpenCV through 4.14.0 and 5.0.0 through 5.1.0 Infinite Loop via YAMLParser::parse](https://www.vulncheck.com/advisories/opencv-through-4.14.0-and-5.0.0-through-5.1.0-infinite-loop-via-yamlparser-parse) (`third-party-advisory`)
+- [VDB-442303 | FredrikNoren ungit /api/clone git-api.js argument injection](https://vuldb.com/vuln/442303) (`vdb-entry`, `technical-description`)
+- [VDB-442303 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/442303/cti) (`signature`, `permissions-required`)
+- [CVE-2026-135128 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-135128) (`third-party-advisory`)
+- [Submit #1055361 | FredrikNoren ungit 1.5.30 Argument Injection](https://vuldb.com/submit/1055361) (`third-party-advisory`)
+- https://github.com/FredrikNoren/ungit/issues/1690 (`exploit`, `issue-tracking`)
+- https://github.com/FredrikNoren/ungit/ (`product`)
 
 ## Affected packages
 
-- `opencv` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opencv+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `opencv4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opencv4+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `opencv4WithoutCuda` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opencv4WithoutCuda+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python313Packages.opencv4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv4+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python314Packages.opencv4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv4+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python313Packages.opencv4Full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv4Full+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python314Packages.opencv4Full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv4Full+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python313Packages.opencv-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv-python+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python314Packages.opencv-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv-python+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `pkgsRocm.python3Packages.opencv4Full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.opencv4Full+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python313Packages.opencv-contrib-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv-contrib-python+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python314Packages.opencv-contrib-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv-contrib-python+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python313Packages.opencv-python-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv-python-headless+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-- `python314Packages.opencv-python-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv-python-headless+in%3Atitle))
-  - 4.13.0@master
-  - 4.13.0@release-26.05
-
-## Affected package maintainers
-
-@basvandijk
+- `ungit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ungit+in%3Atitle))
+  - 1.5.30@master
+  - 1.5.30@release-26.05
 
 # Next steps
 
@@ -116,4 +73,4 @@ OpenCV through 4.14.0 and 5.0.0 through 5.1.0 contains an infinite loop vulnerab
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592893
+GitHub: https://github.com/NixOS/nixpkgs/issues/592894
