@@ -1,32 +1,32 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] gitea: 28.1.0 -> 28.2.0
-Date: Wed, 25 Nov 2026 10:08:08 +0000
-Message-ID: <592968.patch.899e21629808@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] gitea: 28.2.0 -> 28.3.0
+Date: Wed, 25 Nov 2026 10:08:09 +0000
+Message-ID: <592968.patch.afd88985f6cb@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/899e21629808609f2e2700feb96f8d78d168296a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/afd88985f6cbe5914e66861e1850d127e587f9c5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4464f5e431394f24be4d458bb94a3fbe0842747)
+(cherry picked from commit 453c328810aa4c9fe9a2162b1845b048cd8117b2)
 ---
  pkgs/by-name/gi/gitea/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index 62eb310b4afc..ad8f6e15a6db 100644
+index ad8f6e15a6db..28e2b51ed3bf 100644
 --- a/pkgs/by-name/gi/gitea/package.nix
 +++ b/pkgs/by-name/gi/gitea/package.nix
 @@ -53,7 +53,7 @@ let
  in
  buildGo127Module (finalAttrs: {
    pname = "gitea";
--  version = "28.1.0";
-+  version = "28.2.0";
+-  version = "28.2.0";
++  version = "28.3.0";
  
    outputs = [
      "out"
@@ -34,14 +34,14 @@ index 62eb310b4afc..ad8f6e15a6db 100644
      owner = "go-gitea";
      repo = "gitea";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-5lJ1ZpQViTOkw8XGwnCjMsKFFcsbnPhR0HyRZjTRQPU=";
-+    hash = "sha256-gCS27gw/zNYVlcbwBiAtqM5JGVOTzbk3LoTd+p+EzKM=";
+-    hash = "sha256-gCS27gw/zNYVlcbwBiAtqM5JGVOTzbk3LoTd+p+EzKM=";
++    hash = "sha256-y+sawjuhvZn9HBnrfzXtdBwH3i3oXQBYNoRhpsmdURY=";
    };
  
    proxyVendor = true;
  
--  vendorHash = "sha256-Khz02FbO01nKwhFfEgAwCRw5YsGS4hW9vl1JJGDS7fs=";
-+  vendorHash = "sha256-AXEzpW4nPXu0D5exmUwBYoe5Fb1PHFWSSvnwz7VSQos=";
+-  vendorHash = "sha256-AXEzpW4nPXu0D5exmUwBYoe5Fb1PHFWSSvnwz7VSQos=";
++  vendorHash = "sha256-H57+G/LeZobc6yzkeCdX4aPTc0mKdYUCTxOQFxzCeL4=";
  
    postPatch = ''
      substituteInPlace modules/setting/server.go \
