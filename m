@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.broadlink-async: 1.2.1 -> 1.4.1
-Date: Wed, 25 Nov 2026 09:51:41 +0000
-Message-ID: <592962.patch.4d083863081a@nixpkgs.nixlore.dev>
-In-Reply-To: <592962@nixpkgs.nixlore.dev>
-References: <592962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.ena: fix build with linux 6.1
+Date: Wed, 25 Nov 2026 09:52:28 +0000
+Message-ID: <592963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592962/commits/4d083863081a8d5bf40b9c8b6ed84bf7d7540c1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592963
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/broadlink-async/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/broadlink-async/default.nix b/pkgs/development/python-modules/broadlink-async/default.nix
-index 3c1aea0fd40e..fa7f5b2fbce0 100644
---- a/pkgs/development/python-modules/broadlink-async/default.nix
-+++ b/pkgs/development/python-modules/broadlink-async/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "broadlink-async";
--  version = "1.2.1";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "DAB-LABS";
-     repo = "broadlink-async";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AZo0DVRDK6gyV67EUPGujmv73MuXKPi7QPjegGwsl5g=";
-+    hash = "sha256-DEI8z5rURkE1vAvcLH52rPPVJ+Z2/N8l5p1S42ndUcA=";
-   };
- 
-   build-system = [ setuptools ];
+Fix build https://hydra.nixos.org/build/353090318
+
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592963
+base-commit: 69eb3cac9dea55a3b26a1e7fc25ca7f340361d31
