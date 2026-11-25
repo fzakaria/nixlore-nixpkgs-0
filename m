@@ -1,15 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionshare: 2.7.2 -> 2.7.3
-Date: Wed, 25 Nov 2026 16:46:07 +0000
-Message-ID: <592727.merged.1795625167@nixpkgs.nixlore.dev>
-In-Reply-To: <592727@nixpkgs.nixlore.dev>
-References: <592727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] freshrss: 1.30.2 -> 1.31.0
+Date: Wed, 25 Nov 2026 17:04:47 +0000
+Message-ID: <592723.c7168970884@nixpkgs.nixlore.dev>
+In-Reply-To: <592723@nixpkgs.nixlore.dev>
+References: <592723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592727
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592723#issuecomment-7168970884
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92fd7b140d654a0d91c0b1d26624da23c68ba1c5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592723 --additional-package freshrss.tests`
+Commit: `a4286080cbd2ff1c7ef3722a403ecd380a3f07b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 tests built:
+
+- freshrss.tests.freshrss.nginx-sqlite
+- freshrss.tests.freshrss.pgsql
+- freshrss.tests.freshrss.extensions
+- freshrss.tests.freshrss.none-auth
+- freshrss.tests.freshrss.updater
+- freshrss.tests.freshrss.caddy-sqlite
+- freshrss.tests.freshrss.http-auth
+
+  ✅ 1 package built:
+
+- freshrss
