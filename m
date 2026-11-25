@@ -1,12 +1,12 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocm-bandwidth-test: remove
-Date: Wed, 25 Nov 2026 15:04:01 +0000
-Message-ID: <579509.c7166249458@nixpkgs.nixlore.dev>
-In-Reply-To: <579509@nixpkgs.nixlore.dev>
-References: <579509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprof-trace-decoder: take comgr and runtime from scope
+Date: Wed, 25 Nov 2026 15:05:54 +0000
+Message-ID: <579513.c7166297998@nixpkgs.nixlore.dev>
+In-Reply-To: <579513@nixpkgs.nixlore.dev>
+References: <579513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579509#issuecomment-7166249458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579513#issuecomment-7166297998
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
