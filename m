@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-llms-ollama: 0.11.0 -> 0.12.0
-Date: Wed, 25 Nov 2026 13:20:00 +0000
-Message-ID: <593062.patch.45d90cc31393@nixpkgs.nixlore.dev>
-In-Reply-To: <593062@nixpkgs.nixlore.dev>
-References: <593062@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] jetbrains.*: update all IDEs (CVE-2026-114938)
+Date: Wed, 25 Nov 2026 13:20:55 +0000
+Message-ID: <593063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593062/commits/45d90cc3139323707c008dccb1c9a74e44e9e3b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-llms-ollama/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This updates all IDEs to fix CVE-2026-114938 for Darwin. For Linux this should already be covered by #574181 since we use our built JDK, not the bundled one.
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
-index dd70521d44ea..7585cb117adc 100644
---- a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-llms-ollama";
--  version = "0.11.0";
-+  version = "0.12.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_llms_ollama";
-     inherit (finalAttrs) version;
--    hash = "sha256-5rjKwgCp/2fK6lMf7OCmJyqJ41BrK5ZI7HCaz/5KeYA=";
-+    hash = "sha256-gTJi1TncjgL6z5jjzDMXwsuK6FjPsgqzCkrQkJHk0Ow=";
-   };
- 
-   build-system = [ hatchling ];
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593063
+base-commit: 664cacb7143cb21302fc05d88045af15955e6ba3
