@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wappalyzergo: 0.3.9 -> 0.3.11
-Date: Wed, 25 Nov 2026 10:57:55 +0000
-Message-ID: <592945.merged.1795604275@nixpkgs.nixlore.dev>
-In-Reply-To: <592945@nixpkgs.nixlore.dev>
-References: <592945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-commander-rs: 0.11.0 -> 0.13.0
+Date: Wed, 25 Nov 2026 10:59:02 +0000
+Message-ID: <592958.merged.1795604342@nixpkgs.nixlore.dev>
+In-Reply-To: <592958@nixpkgs.nixlore.dev>
+References: <592958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592945
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67c4a43cedcbfdd51e71f3d511030f7193aaac06.
+Merged into master as 843ccb9df2d34b885473b6bfdd0d94f233cea02b.
