@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.openswoole: 26.11.0 -> 26.11.1
-Date: Wed, 25 Nov 2026 07:37:30 +0000
-Message-ID: <592877.patch.98dac7b30ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <592877@nixpkgs.nixlore.dev>
-References: <592877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-unwrapped: 160.0.1-1 -> 161.0-1
+Date: Wed, 25 Nov 2026 07:37:43 +0000
+Message-ID: <592878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592877/commits/98dac7b30ea66f507ddbdfccd3ab879e4ae864ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592878
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/openswoole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://librewolf.dev/librewolf/source/compare/160.0.1-1...161.0-1
+Mozilla security advisory: https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/
+## Things done
 
-diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index be0cafc2f480..5d74d11b2093 100644
---- a/pkgs/development/php-packages/openswoole/default.nix
-+++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPecl (finalAttrs: {
-   pname = "openswoole";
--  version = "26.11.0";
-+  version = "26.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "openswoole";
-     repo = "swoole-src";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EGCAqlgFRVGBYNXxwK9qPFC4OcgUX/9hYSNyAX2CjLM=";
-+    hash = "sha256-yRJ4izIVz/pgtWUsINb1tpzhMth4B+fNVnLfwb1dkiQ=";
-   };
- 
-   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592878
+base-commit: 41dcf649ff4de90809046a42356a20d0ded472c1
