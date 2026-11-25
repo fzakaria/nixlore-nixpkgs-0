@@ -1,15 +1,21 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ghostunnel: enable landlock hardening
-Date: Wed, 25 Nov 2026 18:50:38 +0000
-Message-ID: <593212.c7171478435@nixpkgs.nixlore.dev>
-In-Reply-To: <593212@nixpkgs.nixlore.dev>
-References: <593212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogg: init at 0.5.2
+Date: Wed, 25 Nov 2026 18:50:46 +0000
+Message-ID: <593162.r6063197157@nixpkgs.nixlore.dev>
+In-Reply-To: <593162@nixpkgs.nixlore.dev>
+References: <593162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593212#issuecomment-7171478435
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593162#pullrequestreview-6063197157
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you intend to upstream the patches? I would prefer not to carry the patches but could be alright with it as long as it's intended to be temporary. this seems like something that would be accepted upstream
+Approved.
+
+https://github.com/user-attachments/assets/460c8391-a697-4776-ab08-bf3e7556318c
+
+Looks good on darwin 👍
+
+Reviewed-by: karstx <karstx@users.noreply.github.com>
