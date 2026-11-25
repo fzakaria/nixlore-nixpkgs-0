@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snes9x: patch CVE-2026-134856
-Date: Wed, 25 Nov 2026 22:11:46 +0000
-Message-ID: <593317.patch.68f5bae21960@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libretro.snes9x: 0-unstable-2026-09-24 -> 0-unstable-2026-12-04
+Date: Wed, 25 Nov 2026 22:11:47 +0000
+Message-ID: <593317.patch.cd9fde8a305c@nixpkgs.nixlore.dev>
 In-Reply-To: <593317@nixpkgs.nixlore.dev>
 References: <593317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593317/commits/68f5bae2196025dfd1a2a24afea67c0687d3c107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593317/commits/cd9fde8a305c7c580337cf6bddfe183011791778
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/sn/snes9x/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libretroPackages/cores/snes9x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
-index 5539a8e62f20..8df59800921c 100644
---- a/pkgs/by-name/sn/snes9x/package.nix
-+++ b/pkgs/by-name/sn/snes9x/package.nix
-@@ -50,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/snes9xgit/snes9x/commit/96b366100172723f6314c40e237b370f4f7b59f4.patch";
-       hash = "sha256-oYj0vqAeChlXNnuQOAmrg7x9SU0qH18r7+1wLe981oc=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2026-134856.patch";
-+      url = "https://github.com/snes9xgit/snes9x/commit/9a7ccd07e162f724ad36fff54b3dc44b23f3fc8b.patch";
-+      hash = "sha256-jVcJRGE4bWLmUAf/7LP0UdypgJ6kcSxfjc4PTeYJ0nw=";
-+    })
-   ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/snes9x.nix b/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
+index 6fe1f9c9fd78..95eb14014d05 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "snes9x";
+-  version = "0-unstable-2026-09-24";
++  version = "0-unstable-2026-12-04";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "snes9xgit";
+     repo = "snes9x";
+-    rev = "1bcc369e89f08243e0a462882fb1f3e42e51de3a";
+-    hash = "sha256-9YK7SMHOU/v2eyzXMYb8iXhfdcQ4bDyLYE0E3j11OBI=";
++    rev = "b7fb5914329fe95fa2231915b56e71a4c65e6ae3";
++    hash = "sha256-oLcWie5BovEYve3fkRr3ejQAlALBZV6JI1tkP2GWmxk=";
+   };
+ 
+   makefile = "Makefile";
