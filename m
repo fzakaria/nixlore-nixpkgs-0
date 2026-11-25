@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] azure-cli-extensions.connectedk8s: relax dependencies
-Date: Wed, 25 Nov 2026 17:53:31 +0000
-Message-ID: <593191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli-extensions.connectedk8s: relax dependencies
+Date: Wed, 25 Nov 2026 17:53:32 +0000
+Message-ID: <593191.patch.3e64f843a787@nixpkgs.nixlore.dev>
+In-Reply-To: <593191@nixpkgs.nixlore.dev>
+References: <593191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593191/commits/3e64f843a787f1b44d402db019d1ae7ea9d1a8e6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593053.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 813e1a2331c4536f54406eb998159964d3e73473)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593191
-base-commit: 5daa110a7464ee803c8782b2c109e48b96bc2f27
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index b0bc787999af..5b471c6713c7 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -205,6 +205,12 @@
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/connectedk8s-${version}-py2.py3-none-any.whl";
+     hash = "sha256-Hl/+mS1Aj5Vsq2VFWrJuYmhXglt/wCr0ld67tK+tMak=";
+     description = "Microsoft Azure Command-Line Tools Connectedk8s Extension";
++    pythonRelaxDeps = [
++      "azure-mgmt-hybridcompute"
++      "kubernetes"
++      "oras"
++      "pycryptodome"
++    ];
+     propagatedBuildInputs = with python3Packages; [
+       azure-graphrbac
+       azure-mgmt-hybridcompute
