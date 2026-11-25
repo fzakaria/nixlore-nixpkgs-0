@@ -1,38 +1,34 @@
-From: "Francis-Gurr" <francis@gurrmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/uwsm: don't restart wayland-wm-env@ on switch
-Date: Wed, 25 Nov 2026 22:15:29 +0000
-Message-ID: <593319.patch.d13562912539@nixpkgs.nixlore.dev>
-In-Reply-To: <593319@nixpkgs.nixlore.dev>
-References: <593319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-11-16 -> 2026-11-23
+Date: Wed, 25 Nov 2026 22:20:18 +0000
+Message-ID: <593315.c7176237287@nixpkgs.nixlore.dev>
+In-Reply-To: <593315@nixpkgs.nixlore.dev>
+References: <593315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593319/commits/d135629125394dbf6fcfe681e00f7befa89ed1c8
-X-GitHub-Login: Francis-Gurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593315#issuecomment-7176237287
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stopping wayland-wm-env@ on a switch also stops the compositor. This is
-because of the dependency chain, wayland-wm@ requires
-wayland-session-pre@ which requires wayland-wm-env@.
-wayland-wm-env@'s ExecStart contains the uwsm store path, so any uwsm
-rebuild triggers this.
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code 2.1.329 (Claude Opus 5.5)
-(cherry picked from commit 96a8646fe66edc0ffe1a02ec791533692cf2dc87)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593315`
+Commit: `0a168ef4776791b91c1db5e72950d7888a4b0aad`
+
 ---
- nixos/modules/programs/wayland/uwsm.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/programs/wayland/uwsm.nix b/nixos/modules/programs/wayland/uwsm.nix
-index 838ac2ef01de..8ca0534d71a5 100644
---- a/nixos/modules/programs/wayland/uwsm.nix
-+++ b/nixos/modules/programs/wayland/uwsm.nix
-@@ -41,6 +41,7 @@ let
-   sessionServices = [
-     "wayland-wm@"
-     "wayland-session-bindpid@"
-+    "wayland-wm-env@"
-   ];
- in
- {
+  ✅ 8 packages built:
+
+- rust-analyzer-unwrapped
+- rust-analyzer
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
+- vimPlugins.YouCompleteMe
+- luajitPackages.rustaceanvim
+- lua51Packages.rustaceanvim
+- vimPlugins.rustaceanvim
