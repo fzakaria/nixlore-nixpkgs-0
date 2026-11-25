@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.37.1 -> 1.38.0
-Date: Fri, 20 Nov 2026 18:00:21 +0000
-Message-ID: <515973.closed.1795197621@nixpkgs.nixlore.dev>
-In-Reply-To: <515973@nixpkgs.nixlore.dev>
-References: <515973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
+Date: Wed, 25 Nov 2026 14:44:33 +0000
+Message-ID: <515601.c7165743281@nixpkgs.nixlore.dev>
+In-Reply-To: <515601@nixpkgs.nixlore.dev>
+References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515973
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7165743281
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As long as it is updated to 2.5.24, I'm fine with merging this.
