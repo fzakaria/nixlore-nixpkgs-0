@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] s2n-tls: 1.7.12 -> 1.7.14
-Date: Wed, 25 Nov 2026 06:29:47 +0000
-Message-ID: <592855.patch.4dff18afe78c@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] haskellPackages.mkDerivation: avoid sed-ing missing file
+Date: Wed, 25 Nov 2026 06:29:48 +0000
+Message-ID: <592855.patch.ef0c537b5572@nixpkgs.nixlore.dev>
 In-Reply-To: <592855@nixpkgs.nixlore.dev>
 References: <592855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592855/commits/4dff18afe78ca686f1a7911f587d3b787257a8e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592855/commits/ef0c537b5572221e4368e590ceb969e418bd8721
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ebb9d64f19c8ff169f2c29ff4bd34a1d89ddd7d)
----
- pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Addresses https://github.com/NixOS/nixpkgs/pull/446922#issuecomment-4645499882.
+It is probably less confusing to handle multiple cabal files even
+though Cabal only allows one per directory.
 
-diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-index 201c70440d84..4a36940a7f59 100644
---- a/pkgs/by-name/s2/s2n-tls/package.nix
-+++ b/pkgs/by-name/s2/s2n-tls/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s2n-tls";
--  version = "1.7.12";
-+  version = "1.7.14";
+(cherry picked from commit 1daa01865357011e54d590d8df48bdf4691905af)
+---
+ pkgs/development/haskell-modules/generic-builder.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index c7d680c776af..8e9cbc533f30 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -688,7 +688,12 @@ lib.fix (
+         # cabal2nix-generated expressions run hpack not until prePatch to create
+         # the .cabal file (if necessary)
+         + lib.optionalString (!dontConvertCabalFileToUnix) ''
+-          sed -i -e 's/\r$//' *.cabal
++          echo -n 'Converting the following .cabal files to UNIX line endings: '
++          for cabalFile in *.cabal; do
++            echo -n "$cabalFile"
++            sed -i -e 's/\r$//' "$cabalFile"
++          done
++          echo ""
+         '';
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "s2n-tls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2DbRhS4TQCK8ttFLVlIL9QYa1LHMJSoZWF9q7qVqGaY=";
-+    hash = "sha256-GkRkhfOZsUn35A7S0EExxNcsVN5nudhdgKuEhfJto+w=";
-   };
- 
-   outputs = [
+       postPatch =
