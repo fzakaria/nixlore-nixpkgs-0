@@ -1,17 +1,24 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPackages.macaulay2: 1.26.06 -> 1.26.11
-Date: Wed, 25 Nov 2026 21:34:31 +0000
-Message-ID: <593302.rc4701133260@nixpkgs.nixlore.dev>
-In-Reply-To: <593302.patch.82b2983736f6@nixpkgs.nixlore.dev>
-References: <593302@nixpkgs.nixlore.dev> <593302.patch.82b2983736f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.borb: fix build with stale disabledTestPaths
+Date: Wed, 25 Nov 2026 21:34:33 +0000
+Message-ID: <593303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593302#discussion_r4701133260
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+Bot-based backport to `release-26.11`, triggered by a label in #588167.
 
-No hash change because nothing in this part of the repo has changed since the last release.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593303
+base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
