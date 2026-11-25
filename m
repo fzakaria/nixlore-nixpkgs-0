@@ -1,77 +1,172 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] toothspin: init at 0.7.1
-Date: Wed, 25 Nov 2026 02:23:14 +0000
-Message-ID: <592786.patch.6c4ad70fdc2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/toothspin: init
+Date: Wed, 25 Nov 2026 02:23:15 +0000
+Message-ID: <592786.patch.b7072342028d@nixpkgs.nixlore.dev>
 In-Reply-To: <592786@nixpkgs.nixlore.dev>
 References: <592786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592786/commits/6c4ad70fdc2d5a08ebb02f920ea2ed512dfcb114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592786/commits/b7072342028dc35c33e96fe51446e4da7d651998
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/toothspin/package.nix | 52 +++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/to/toothspin/package.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/audio/toothspin.nix | 134 +++++++++++++++++++++
+ 2 files changed, 135 insertions(+)
+ create mode 100644 nixos/modules/services/audio/toothspin.nix
 
-diff --git a/pkgs/by-name/to/toothspin/package.nix b/pkgs/by-name/to/toothspin/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b87750c762d9..d5a46a87f30d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -483,6 +483,7 @@
+   ./services/audio/soloist.nix
+   ./services/audio/spotifyd.nix
+   ./services/audio/squeezelite.nix
++  ./services/audio/toothspin.nix
+   ./services/audio/tts.nix
+   ./services/audio/ympd.nix
+   ./services/autotierfs.nix
+diff --git a/nixos/modules/services/audio/toothspin.nix b/nixos/modules/services/audio/toothspin.nix
 new file mode 100644
-index 000000000000..5d8c869c8eb3
+index 000000000000..317bd4da7956
 --- /dev/null
-+++ b/pkgs/by-name/to/toothspin/package.nix
-@@ -0,0 +1,52 @@
++++ b/nixos/modules/services/audio/toothspin.nix
+@@ -0,0 +1,134 @@
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  python3Packages,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.services.toothspin;
++in
++{
++  options.services.toothspin = {
++    enable = lib.mkEnableOption "ToothSpin Bluetooth audio input";
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "toothspin";
-+  version = "0.7.1";
-+  pyproject = true;
++    package = lib.mkPackageOption pkgs "toothspin" { };
 +
-+  src = fetchFromGitHub {
-+    owner = "eknoes";
-+    repo = "toothspin";
-+    tag = "v${version}";
-+    hash = "sha256-NgZFL+EQumvlPy+y7yLnykz5DuxDjcTZrZwMs9HGRuk=";
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      description = ''
++        Path to an environment file, as defined in {manpage}`systemd.exec(5)`,
++        Use this for secrets such as `MA_TOKEN`.
++        See <https://github.com/eknoes/toothspin/blob/main/README.md#configuration> for a full list of environment variables.
++      '';
++    };
++
++    bluetoothName = lib.mkOption {
++      type = lib.types.str;
++      default = "ToothSpin";
++      description = "Bluetooth device name to advertise.";
++    };
++
++    webPort = lib.mkOption {
++      type = lib.types.port;
++      default = 8080;
++      description = "TCP port for the ToothSpin web interface.";
++    };
++
++    musicAssistantUrl = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
++      default = null;
++      description = ''
++        URL of the Music Assistant server. When this is null, mDNS is used to discover Music Assistant.
++      '';
++    };
++
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "toothspin";
++      description = "User account under which ToothSpin runs.";
++    };
++
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "toothspin";
++      description = "Primary group for the ToothSpin service user.";
++    };
 +  };
 +
-+  pythonRelaxDeps = [ "aiosendspin" ];
++  config = lib.mkIf cfg.enable {
++    hardware.bluetooth = {
++      enable = true;
++      # The hostname plugin would otherwise override General.Class.
++      disabledPlugins = [ "hostname" ];
++      # https://github.com/eknoes/toothspin/blob/main/deploy/bluetooth/main.conf
++      settings = {
++        General = {
++          Class = "0x000414";
++          DiscoverableTimeout = 0;
++          PairableTimeout = 0;
++          FastConnectable = true;
++        };
++        Policy = {
++          AutoEnable = true;
++          ReconnectAttempts = 0;
++        };
++      };
++    };
 +
-+  build-system = with python3Packages; [ setuptools ];
++    services.pipewire = {
++      enable = true;
++      audio.enable = true;
++      systemWide = true;
++      wireplumber.configPackages = [
++        (pkgs.runCommand "50-toothspin.conf" { } ''
++          dir=$out/share/wireplumber/wireplumber.conf.d/
++          mkdir -p $dir
++          cp ${cfg.package.src}/deploy/pipewire/50-toothspin.conf $dir
++        '')
++      ];
++    };
 +
-+  dependencies = with python3Packages; [
-+    aiomqtt
-+    aiosendspin
-+    dbus-fast
-+  ];
++    systemd.services.toothspin = {
++      description = "ToothSpin Bluetooth audio input";
++      after = [
++        "network.target"
++        "pipewire.target"
++      ];
++      wantedBy = [ "multi-user.target" ];
++      path = [ pkgs.pipewire ];
 +
-+  nativeCheckInputs =
-+    with python3Packages;
-+    [
-+      pytest-timeout
-+      pytestCheckHook
-+    ]
-+    ++ aiosendspin.optional-dependencies.server;
++      environment = {
++        BT_NAME = cfg.bluetoothName;
++        DATA_DIR = "/var/lib/toothspin";
++        PIPEWIRE_RUNTIME_DIR = "/run/pipewire";
++        PYTHONUNBUFFERED = "1";
++        WEB_PORT = toString cfg.webPort;
++      }
++      // lib.optionalAttrs (cfg.musicAssistantUrl != null) {
++        MA_URL = cfg.musicAssistantUrl;
++      };
 +
-+  pythonImportsCheck = [ "toothspin" ];
++      serviceConfig = {
++        ExecStart = lib.getExe cfg.package;
++        Restart = "on-failure";
++        StateDirectory = "toothspin";
++        User = cfg.user;
++        Group = cfg.group;
++      }
++      // lib.optionalAttrs (cfg.environmentFile != null) {
++        EnvironmentFile = [ cfg.environmentFile ];
++      };
++    };
 +
-+  disabledTestPaths = [
-+    # no mDNS in the sandbox
-+    "tests/test_server.py"
-+  ];
-+
-+  meta = {
-+    description = "Bluetooth audio input for Sendspin and Music Assistant";
-+    homepage = "https://github.com/eknoes/toothspin";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.SuperSandro2000 ];
-+    mainProgram = "toothspin";
-+    platforms = lib.platforms.linux;
++    users = {
++      groups.${cfg.group} = { };
++      users.${cfg.user} = {
++        description = "ToothSpin service user";
++        inherit (cfg) group;
++        isSystemUser = true;
++        extraGroups = [ "pipewire" ];
++      };
++    };
 +  };
 +}
