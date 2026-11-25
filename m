@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jumppad: 0.29.0 -> 0.30.0
-Date: Wed, 25 Nov 2026 16:41:21 +0000
-Message-ID: <593154.patch.e8cd3bfb5ae5@nixpkgs.nixlore.dev>
-In-Reply-To: <593154@nixpkgs.nixlore.dev>
-References: <593154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hddtemp: allow to use shell wildcards & eval when building a list of drives to monitor
+Date: Wed, 25 Nov 2026 16:41:39 +0000
+Message-ID: <593155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593154/commits/e8cd3bfb5ae5778928872d23a45f6db8b4880c06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/jumppad/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #566889.
 
-diff --git a/pkgs/by-name/ju/jumppad/package.nix b/pkgs/by-name/ju/jumppad/package.nix
-index 0d3649ed1f6d..f1e53abb8c6c 100644
---- a/pkgs/by-name/ju/jumppad/package.nix
-+++ b/pkgs/by-name/ju/jumppad/package.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jumppad";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "jumppad-labs";
-     repo = "jumppad";
-     rev = finalAttrs.version;
--    hash = "sha256-COD3kKtHOG5JHujT2+Z6sjZx3zZ9eiwPLIhKj5wxKsE=";
-+    hash = "sha256-FsFpom34wuFt8E7R3w0ZrFJMk+W+69ulxjJ2oeuyroc=";
-   };
--  vendorHash = "sha256-5eI41EKgi61dVFAvsgxI2Vk1zrxtVinxYKquKlaSOyQ=";
-+  vendorHash = "sha256-QHvpDMNRFr0ONjv73pDUTylHhknpPtDsi2vN9n+YlZE=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593155
+base-commit: d1455842edee97b936ee286b36c9b7d01e19c099
