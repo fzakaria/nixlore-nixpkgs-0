@@ -1,39 +1,52 @@
-From: =?utf-8?q?J=C3=A9r=C3=A9mie_Rodon?= <jeremie.rodon@gmail.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisper-cpp: fix ROCm support by using GGML_HIP cmake flag
-Date: Wed, 25 Nov 2026 14:59:36 +0000
-Message-ID: <593121.patch.d69abc69a9ab@nixpkgs.nixlore.dev>
-In-Reply-To: <593121@nixpkgs.nixlore.dev>
-References: <593121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shapelib: fix CVE-2026-133217
+Date: Wed, 25 Nov 2026 14:59:41 +0000
+Message-ID: <593122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593121/commits/d69abc69a9abb4e3256cd6f6d649829213236bdd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593122
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GGML_HIPBLAS flag does not exist (anymore?) upstream in ggml. It
-is ignored and ROCm acceleration is not enabled. The GGML_HIP flag
-matches the whisper.cpp README documentation and correctly enables ROCm
-acceleration.
 
-Tested locally with a Radeon RX 7900 XTX.
+## Things done
 
-(cherry picked from commit 9aee03d851d2b7ae4339c1983dfd8157c911391f)
+Fix Reference [CVE-2026-133217](https://vuldb.com/cve/CVE-2026-133217), cf #591295
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/wh/whisper-cpp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
-index 7d031fe3a93d..84494e15852c 100644
---- a/pkgs/by-name/wh/whisper-cpp/package.nix
-+++ b/pkgs/by-name/wh/whisper-cpp/package.nix
-@@ -127,7 +127,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (cmakeBool "WHISPER_BUILD_EXAMPLES" true)
-     (cmakeBool "GGML_CUDA" cudaSupport)
--    (cmakeBool "GGML_HIPBLAS" rocmSupport)
-+    (cmakeBool "GGML_HIP" rocmSupport)
-     (cmakeBool "GGML_VULKAN" vulkanSupport)
-     (cmakeBool "WHISPER_SDL2" withSDL)
-     (cmakeBool "GGML_LTO" true)
+GitHub: https://github.com/NixOS/nixpkgs/pull/593122
+base-commit: dfe5019b54f34c3a7dfd9a7e868e7bfbe89cb6a9
