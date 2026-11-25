@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.modbus-connection: 4.12.4 -> 4.12.7
-Date: Tue, 17 Nov 2026 09:54:09 +0000
-Message-ID: <584715.closed.1794909249@nixpkgs.nixlore.dev>
-In-Reply-To: <584715@nixpkgs.nixlore.dev>
-References: <584715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 1.122.0 -> 1.124.0
+Date: Wed, 25 Nov 2026 19:37:56 +0000
+Message-ID: <584723.c7172561570@nixpkgs.nixlore.dev>
+In-Reply-To: <584723@nixpkgs.nixlore.dev>
+References: <584723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584715
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584723#issuecomment-7172561570
+X-GitHub-Login: cappuccinocosmico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
