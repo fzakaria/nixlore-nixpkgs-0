@@ -1,52 +1,64 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFishPlugin: enable structuredAttrs and strictDeps by default
-Date: Wed, 25 Nov 2026 14:55:55 +0000
-Message-ID: <593115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFishPlugin: enable structuredAttrs and strictDeps by default
+Date: Wed, 25 Nov 2026 14:55:56 +0000
+Message-ID: <593115.patch.08737f901395@nixpkgs.nixlore.dev>
+In-Reply-To: <593115@nixpkgs.nixlore.dev>
+References: <593115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593115/commits/08737f901395cdba973bc80233f17ad403dd7bc4
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly trivial, forgit needed bash as an input.
-All plugins produce identical CA hashes
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593115
-base-commit: 35aae783da597ade51b29ffaac0db4e659a56702
+ pkgs/shells/fish/plugins/build-fish-plugin.nix | 5 +++++
+ pkgs/shells/fish/plugins/forgit.nix            | 5 +++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+index 350f7f41cd17..1d9fc219b701 100644
+--- a/pkgs/shells/fish/plugins/build-fish-plugin.nix
++++ b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+@@ -28,6 +28,9 @@ lib.extendMkDerivation {
+       checkPhase ? "",
+       doCheck ? checkPhase != "",
+ 
++      strictDeps ? true,
++      __structuredAttrs ? true,
++
+       ...
+     }:
+     {
+@@ -72,5 +75,7 @@ lib.extendMkDerivation {
+       checkPhase = ''
+         fish "${writeScript "${finalAttrs.name}-test" checkPhase}"
+       '';
++
++      inherit strictDeps __structuredAttrs;
+     };
+ }
+diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
+index 892ddec9cf30..f57b410846d7 100644
+--- a/pkgs/shells/fish/plugins/forgit.nix
++++ b/pkgs/shells/fish/plugins/forgit.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildFishPlugin,
+   fetchFromGitHub,
++  bashNonInteractive,
+ }:
+ buildFishPlugin (finalAttrs: {
+   pname = "forgit";
+@@ -14,6 +15,10 @@ buildFishPlugin (finalAttrs: {
+     hash = "sha256-XjGNq7ezjX6xPTS0p/1b0An9fFGn3Xm+4ojuq2EZf1I=";
+   };
+ 
++  buildInputs = [
++    bashNonInteractive
++  ];
++
+   postInstall = ''
+     cp -r bin $out/share/fish/vendor_conf.d/
+   '';
