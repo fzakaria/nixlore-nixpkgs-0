@@ -1,43 +1,34 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gogup: 1.10.4 -> 1.10.5
-Date: Wed, 25 Nov 2026 10:07:07 +0000
-Message-ID: <592968.patch.42c27ccf0e89@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] mailpit: 1.33.1 -> 1.34.0
+Date: Wed, 25 Nov 2026 10:07:08 +0000
+Message-ID: <592968.patch.e43b72ea51ab@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/42c27ccf0e89331ced62a49ebd9e840dc7a196b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/e43b72ea51ab7f2356c8fa66483de3da70131d16
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4b9b300b7976ab082396609fb3e5dba0e94a114)
+(cherry picked from commit 5c89290584744da001882d920a3f752257673c6a)
 ---
- pkgs/by-name/go/gogup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index 753fb9e1aad3..acb23bb1ae7f 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gogup";
--  version = "1.10.4";
-+  version = "1.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-d9AKmx5ZWPuET/IDkjlTOvWWRN3mN3vu1NW9j2bvGNE=";
-+    hash = "sha256-vvSbIEeWrvbX75OEaxnBqDJHuOMKfR7DF61h4nW5hYw=";
-   };
- 
--  vendorHash = "sha256-HBTdxXyyvE0f9xx7V+v0HH7WMBnY8lB9PVrHUOxoPx0=";
-+  vendorHash = "sha256-Ix+wzomD6udHKJgKXbC9MSBE7mokyWkomWcvZL+6pA0=";
-   doCheck = false;
- 
-   ldflags = [
+diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
+index 46fb15ff4008..6b4da243c506 100644
+--- a/pkgs/by-name/ma/mailpit/source.nix
++++ b/pkgs/by-name/ma/mailpit/source.nix
+@@ -1,6 +1,6 @@
+ {
+-  version = "1.33.1";
+-  hash = "sha256-A9FvIDHNNS0qfkpgH4AZefF8BdO5NmVIjTRALywcCeQ=";
+-  npmDepsHash = "sha256-DxKer4+7kFAaJyLnD00yduXMkNzm75lTQt7KjjnEbrk=";
+-  vendorHash = "sha256-9i/otSRihQx8zL+Ab4JUYgCHtuN8ZrmKTNtz3Ldmt9o=";
++  version = "1.34.0";
++  hash = "sha256-joYrqD3/c4DvGx5MKazDe2P6JQslLcW8XDjLIMgkyfo=";
++  npmDepsHash = "sha256-cuVradUkFHwMTNKEM26l+2aAnxMDHc5vPO6fQ1slhjQ=";
++  vendorHash = "sha256-elGJGTzDy7aHrkRKvALjcJziCGQh+bDAUCIAB9PPfTM=";
+ }
