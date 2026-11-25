@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.3.308 -> 4.3.352
-Date: Wed, 25 Nov 2026 19:38:32 +0000
-Message-ID: <593232.merged.1795635512@nixpkgs.nixlore.dev>
-In-Reply-To: <593232@nixpkgs.nixlore.dev>
-References: <593232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pyannote-metric: relax hatchling constraint
+Date: Wed, 25 Nov 2026 19:39:49 +0000
+Message-ID: <593204.merged.1795635589@nixpkgs.nixlore.dev>
+In-Reply-To: <593204@nixpkgs.nixlore.dev>
+References: <593204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593232
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593204
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b65b4af6eb52cfcc0d8ce4dcc79235c577093c.
+Merged into release-26.11 as 5e9b6fd562ac6255d4f064d8f701b809e0b71420.
