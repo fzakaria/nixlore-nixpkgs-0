@@ -1,17 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ant: build from source
-Date: Wed, 25 Nov 2026 06:49:18 +0000
-Message-ID: <592514.c7155193414@nixpkgs.nixlore.dev>
-In-Reply-To: <592514@nixpkgs.nixlore.dev>
-References: <592514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: update kitty-bin in updateScript
+Date: Wed, 25 Nov 2026 07:03:40 +0000
+Message-ID: <592460.r6053213098@nixpkgs.nixlore.dev>
+In-Reply-To: <592460@nixpkgs.nixlore.dev>
+References: <592460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592514#issuecomment-7155193414
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592460#pullrequestreview-6053213098
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did @pyrox0 have anything else they wanted to ask about?
+Approved.
 
-ended up not having any other concerns, but thank you for checking
+Thanks! I wouldn't have thought this was an accepted pattern!
+
+Reviewed-by: karstx <karstx@users.noreply.github.com>
