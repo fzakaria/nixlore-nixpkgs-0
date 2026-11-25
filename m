@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odin: dev-2026-11a -> dev-2026-11
-Date: Wed, 25 Nov 2026 21:11:15 +0000
-Message-ID: <593282.patch.4e2b021ed551@nixpkgs.nixlore.dev>
-In-Reply-To: <593282@nixpkgs.nixlore.dev>
-References: <593282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reflex-app: 2.0 -> 2.1
+Date: Wed, 25 Nov 2026 21:11:57 +0000
+Message-ID: <593283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593282/commits/4e2b021ed551fb8f371fbd01b54774e94744b893
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593283
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odin/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index 4fe772cee451..080e1d543815 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -24,17 +24,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odin";
--  version = "dev-2026-11a";
-+  version = "dev-2026-11";
- 
-   src = fetchFromGitHub {
-     owner = "odin-lang";
-     repo = "Odin";
-     tag = finalAttrs.version;
--    hash = "sha256-LzvPcA6CA0p9DZi1cuFUizDPkVODMZ0OC9/y+NAO0Kc=";
-+    hash = "sha256-626+yeBVtfY3Q7AzOY5vtSHSe8mvVDruC2RawzUu+eg=";
-   };
- 
-   patches = [
--    ./darwin-remove-impure-links.patch
-     # The default behavior is to use the statically linked Raylib libraries,
-     # but GLFW still attempts to load Xlib at runtime, which won't normally be
-     # available on Nix based systems. Instead, use the "system" Raylib version,
+Simple bump.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593283
+base-commit: 33a0979e59d6e59d9fa00870c9971232dc4414ee
