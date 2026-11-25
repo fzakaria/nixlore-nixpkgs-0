@@ -1,55 +1,58 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24,nodejs_26: fix build with shared hdrhistogram_c
-Date: Wed, 25 Nov 2026 13:32:54 +0000
-Message-ID: <593069.patch.e7506c35c4ec@nixpkgs.nixlore.dev>
-In-Reply-To: <593069@nixpkgs.nixlore.dev>
-References: <593069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport staging-26.05] zstd: 1.5.7 -> 1.6.0
+Date: Wed, 25 Nov 2026 13:36:32 +0000
+Message-ID: <593070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593069/commits/e7506c35c4ec75ccfbb3927d702f0005c2aefb8c
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593070
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 7 +++++++
- pkgs/development/web/nodejs/v26.nix | 7 +++++++
- 2 files changed, 14 insertions(+)
+manual backport of #592575
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 31b7342245fb..cf8df7d1fc2d 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -49,6 +49,13 @@ buildNodejs {
-       ./use-correct-env-in-tests.patch
-       ./bin-sh-node-run-v22.patch
-       ./use-nix-codesign.patch
-+
-+      # TODO: remove once upstream has caught up with updated histogram support
-+      (fetchpatch2 {
-+        url = "https://github.com/nodejs/node/commit/9f57d91e42c7400cf0a5d22ea2aface1e9077531.patch?full_index=1";
-+        hash = "sha256-9mDytOz3MLHr/yUMmGELN6lp4PWrq5KqpfjyYejYjBQ=";
-+        excludes = [ "deps/*" ];
-+      })
-     ]
-     ++ gypPatches
-     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
-diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
-index 28645f92e2c7..a4c03ee01448 100644
---- a/pkgs/development/web/nodejs/v26.nix
-+++ b/pkgs/development/web/nodejs/v26.nix
-@@ -49,6 +49,13 @@ buildNodejs {
- 
-       # TODO: remove once https://github.com/nodejs/node/pull/66735 in included in a release
-       ./gtest-integration-fix.patch
-+
-+      # TODO: remove once upstream has caught up with updated histogram support
-+      (fetchpatch2 {
-+        url = "https://github.com/nodejs/node/commit/9f57d91e42c7400cf0a5d22ea2aface1e9077531.patch?full_index=1";
-+        hash = "sha256-9mDytOz3MLHr/yUMmGELN6lp4PWrq5KqpfjyYejYjBQ=";
-+        excludes = [ "deps/*" ];
-+      })
-     ]
-     ++ gypPatches;
- }
+changelog: https://github.com/meta/zstd/releases/tag/v1.6.0
+diff: https://github.com/meta/zstd/compare/v1.5.7...v1.6.0
+
+Fixes: CVE-2026-124851
+
+(cherry picked from commit b662f702a44e5f570a1fe74540e4a4d6bedaed87)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593070
+base-commit: a4f336a42af7eb83ff71368df8a1ee3938fed657
