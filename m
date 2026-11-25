@@ -1,48 +1,35 @@
-From: "hpenney2" <hpenney2@users.noreply.github.com>
+From: "hpenney2" <24281994+hpenney2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] slimetora: init at 1.5.3
-Date: Wed, 25 Nov 2026 21:04:42 +0000
-Message-ID: <593281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hpenney2
+Date: Wed, 25 Nov 2026 21:04:43 +0000
+Message-ID: <593281.patch.0f1b74433e54@nixpkgs.nixlore.dev>
+In-Reply-To: <593281@nixpkgs.nixlore.dev>
+References: <593281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593281/commits/0f1b74433e54775e7d189b375c0d846c2a31606e
 X-GitHub-Login: hpenney2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SlimeTora is a middleware program to connect HaritoraX trackers to the SlimeVR server.
-https://github.com/OCSYT/SlimeTora
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593281
-base-commit: 7bdd9c4f9ebfaee2e1bc86bc902ab998c9075199
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 28162a7e4f30..6a8048abcc47 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11844,6 +11844,12 @@
+     githubId = 130903;
+     name = "Ana Hobden";
+   };
++  hpenney2 = {
++    name = "purpld";
++    github = "hpenney2";
++    githubId = 24281994;
++    email = "me@purpld.dev";
++  };
+   hpfr = {
+     email = "liam@hpfr.net";
+     github = "hpfr";
