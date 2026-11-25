@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar-lyric: 0.18.2 -> 0.18.3
-Date: Wed, 25 Nov 2026 10:01:38 +0000
-Message-ID: <592965.patch.ea6d0fa3af22@nixpkgs.nixlore.dev>
-In-Reply-To: <592965@nixpkgs.nixlore.dev>
-References: <592965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-bin-unwrapped: 160.0-1 -> 160.0.1-1
+Date: Wed, 25 Nov 2026 10:04:42 +0000
+Message-ID: <592966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592965/commits/ea6d0fa3af226b454c76431787efd0f7f1149494
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waybar-lyric/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #592033.
 
-diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-index 39b5672edb11..db5c628176c1 100644
---- a/pkgs/by-name/wa/waybar-lyric/package.nix
-+++ b/pkgs/by-name/wa/waybar-lyric/package.nix
-@@ -12,13 +12,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "waybar-lyric";
--  version = "0.18.2";
-+  version = "0.18.3";
- 
-   src = fetchFromGitHub {
-     owner = "Nadim147c";
-     repo = "waybar-lyric";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1AGa+/asfGwAzcqHD6LvbvM6JDma5aNuuXnL6vYOxsE=";
-+    hash = "sha256-LD5nbn6l34GPYLR4SZpHS1BNihTK5K/zkvi44gc56U0=";
-   };
- 
-   vendorHash = "sha256-9hXIWrqYExXHfIntXCUbrSkhjmLjM163UOHRq/odaAA=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592966
+base-commit: 745e113eb57b715df36c7817bfbb270d9a6ba925
