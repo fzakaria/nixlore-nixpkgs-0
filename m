@@ -1,12 +1,12 @@
 From: "Jorge B. | Noob In The Net" <103246614+NoobInTheNet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add NoobInTheNet
-Date: Wed, 25 Nov 2026 14:28:11 +0000
-Message-ID: <593096.patch.b2ae58d6a909@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] insta360-wave-controller: init at 1.1.0-build7
+Date: Wed, 25 Nov 2026 14:28:12 +0000
+Message-ID: <593096.patch.6ca036c881a3@nixpkgs.nixlore.dev>
 In-Reply-To: <593096@nixpkgs.nixlore.dev>
 References: <593096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593096/commits/b2ae58d6a909d468100d40798a558bd1953677b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593096/commits/6ca036c881a316ecab5f205a823bf32e9658d6bb
 X-GitHub-Login: NoobInTheNet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,100 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../in/insta360-wave-controller/package.nix   | 87 +++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/in/insta360-wave-controller/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0b598019aeee..b27835495e82 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21906,6 +21906,11 @@
-     github = "NONPLAYT";
-     githubId = 76615486;
-   };
-+  NoobInTheNet = {
-+    github = "NoobInTheNet";
-+    githubId = 103246614;
-+    name = "Jorge B.";
+diff --git a/pkgs/by-name/in/insta360-wave-controller/package.nix b/pkgs/by-name/in/insta360-wave-controller/package.nix
+new file mode 100644
+index 000000000000..901a33f0fc75
+--- /dev/null
++++ b/pkgs/by-name/in/insta360-wave-controller/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  cpio,
++  xar,
++  writeShellApplication,
++  cacert,
++  curl,
++  jq,
++  common-updater-scripts,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "insta360-wave-controller";
++  version = "1.1.0-build7";
++
++  # The vendor URL holds an upload hash and a build timestamp that do not
++  # follow from the version, so the update script rewrites the whole URL.
++  src = fetchurl {
++    url = "https://wassets.insta360.com/common/85661444411946edb17399282f5b0683/Insta360WaveController_1.1.0(build7)_20261008_101106_signed_1791425478377.pkg";
++    name = "insta360-wave-controller-${finalAttrs.version}.pkg";
++    hash = "sha256-9jlYFF5tZYoClvYjLHd2cS99xSXYXaEfXWMt9J/S/h0=";
 +  };
-   noodlez1232 = {
-     email = "contact@nathanielbarragan.xyz";
-     matrix = "@noodlez1232:matrix.org";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    cpio
++    xar
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    xar -xf $src
++    zcat Insta360_Wave_Controller.pkg/Payload | cpio -i
++
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -R "Applications/Insta360 Wave Controller.app" $out/Applications
++
++    runHook postInstall
++  '';
++
++  # The app is signed and notarized; fixup would invalidate the signature.
++  dontFixup = true;
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "insta360-wave-controller-update-script";
++    runtimeInputs = [
++      cacert
++      curl
++      jq
++      common-updater-scripts
++    ];
++    # app_id 144 is the "Desktop Software" entry of the Insta360 Wave group.
++    text = ''
++      release=$(
++        curl --silent --fail "https://openapi.insta360.com/app/appDownload/getGroupApp?group=insta360-wave&X-Language=en-us" |
++          jq --exit-status '
++            .data.apps[] | select(.app_id == 144)
++            | [.items[] | select(.platform == "mac")]
++            | max_by(.version | [scan("[0-9]+") | tonumber])
++          '
++      )
++      version=$(jq --exit-status --raw-output '.version // empty | sub("_"; "-")' <<<"$release")
++      url=$(jq --exit-status --raw-output '.channels[] | select(.channel == "official") | .download_url // empty' <<<"$release")
++      update-source-version insta360-wave-controller "$version" "" "$url"
++    '';
++  });
++
++  meta = {
++    description = "Controller for Insta360 Wave devices";
++    homepage = "https://www.insta360.com/download/insta360-wave";
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ NoobInTheNet ];
++    platforms = lib.platforms.darwin;
++  };
++})
