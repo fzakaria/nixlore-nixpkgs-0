@@ -1,77 +1,80 @@
 From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/doc: correct 26.11 release notes
-Date: Wed, 25 Nov 2026 12:44:38 +0000
-Message-ID: <593045.patch.a4589f2d409e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/doc: update upgrade examples for 26.11
+Date: Wed, 25 Nov 2026 12:44:39 +0000
+Message-ID: <593045.patch.880d524e8b10@nixpkgs.nixlore.dev>
 In-Reply-To: <593045@nixpkgs.nixlore.dev>
 References: <593045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593045/commits/a4589f2d409e35a5f4895df8a7f42a0be1b45bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593045/commits/880d524e8b10300cf31886055bc16c222da1b8ac
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: NotAShelf <raf@notashelf.dev>
-Change-Id: I6a957c3159a6cd194f7961370d14a2396a6a6964
+Change-Id: I2a33c628062bb4329ce363db07dddb6c6a6a6964
 ---
- .../manual/release-notes/rl-2611.section.md    | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../doc/manual/installation/upgrading.chapter.md | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index cb915304c0fa..b2f205829009 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -418,14 +418,14 @@
+diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+index c96861002237..688f91838062 100644
+--- a/nixos/doc/manual/installation/upgrading.chapter.md
++++ b/nixos/doc/manual/installation/upgrading.chapter.md
+@@ -8,7 +8,7 @@ passed and a selection of packages has been built successfully
+ (see `nixos/release-combined.nix` and `nixos/release-small.nix`).
+ These channels are:
  
- - `services.alps` has been rewritten, see [upstream repository](https://github.com/migadu/alps) for configuration.
+--   *Stable channels*, such as [`nixos-26.05`](https://channels.nixos.org/nixos-26.05).
++-   *Stable channels*, such as [`nixos-26.11`](https://channels.nixos.org/nixos-26.11).
+     These only get conservative bug fixes and package upgrades. For
+     instance, a channel update may cause the Linux kernel on your system
+     to be upgraded from 4.19.34 to 4.19.38 (a minor bug fix), but not
+@@ -21,7 +21,7 @@ These channels are:
+     radical changes between channel updates. It's not recommended for
+     production systems.
  
--- Nginx no longer includes the unmaintained dav module per default.
--  If you happened to use it via a `dav_*` directive, you can include it with `services.nginx.additionalModules = [ pkgs.nginxModules.dav ]` again.
-+- Nginx no longer includes the third-party `nginx-dav-ext-module` by default. The built-in HTTP DAV module is unchanged.
-+  If you use a directive from the extension, such as `dav_ext_methods`, add `services.nginx.additionalModules = [ pkgs.nginxModules.dav ];`.
+--   *Small channels*, such as [`nixos-26.05-small`](https://channels.nixos.org/nixos-26.05-small)
++-   *Small channels*, such as [`nixos-26.11-small`](https://channels.nixos.org/nixos-26.11-small)
+     or [`nixos-unstable-small`](https://channels.nixos.org/nixos-unstable-small).
+     These are identical to the stable and unstable channels described above,
+     except that they contain fewer binary packages. This means they get updated
+@@ -40,8 +40,8 @@ supported stable release.
  
- - Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
+ When you first install NixOS, you're automatically subscribed to the
+ NixOS channel that corresponds to your installation source. For
+-instance, if you installed from a 26.05 ISO, you will be subscribed to
+-the `nixos-26.05` channel.
++instance, if you installed from a 26.11 ISO, you will be subscribed to
++the `nixos-26.11` channel.
  
- - `services.pid-fan-controller` no longer provides deep configuration rewriting and adheres now fully to RFC42.
+ Commands below are prefixed with `#` and have to be run as root in a
+ login shell:
+@@ -70,16 +70,16 @@ To switch to a different NixOS channel, do
+ ```
  
--- `strongSwan` has been updated to 6.1.0, which defaults to only accepts IKEv2 connections as responder.
-+- `strongSwan` has been updated to 6.1.0. The package is built without IKEv1 support.
+ (Be sure to include the `nixos` parameter at the end.) For instance, to
+-use the NixOS 26.05 stable channel:
++use the NixOS 26.11 stable channel:
  
- - `hime` has been removed, please consider `fcitx5` with input method modules, for examples: `fcitx5-array` or `fcitx5-anthy`.
+ ```ShellSession
+-# nix-channel --add https://channels.nixos.org/nixos-26.05 nixos
++# nix-channel --add https://channels.nixos.org/nixos-26.11 nixos
+ ```
  
-@@ -681,7 +681,7 @@
+ If you have a server, you may want to use the "small" channel instead:
  
- - NixOS tests using `systemd-nspawn` containers now support graphical X11 applications, including keyboard input, screenshots, and OCR. The [interactive test driver](#sec-nixos-test-interactive-graphical) opens each container's default X11 display in TigerVNC for observation and input.
+ ```ShellSession
+-# nix-channel --add https://channels.nixos.org/nixos-26.05-small nixos
++# nix-channel --add https://channels.nixos.org/nixos-26.11-small nixos
+ ```
  
--- The {option}`programs.fish.shellFunctions` option can now be used to create custom fish functions in a structured manner, as opposed to concatenating strings with {option}`program.fish.interactiveShellInit`.
-+- The {option}`programs.fish.shellFunctions` option can now be used to create custom fish functions in a structured manner, as opposed to concatenating strings with {option}`programs.fish.interactiveShellInit`.
- :::{.example}
- # Migrating fish functions to `programs.fish.shellFunctions`
+ And if you want to live on the bleeding edge:
+@@ -138,5 +138,5 @@ the new generation contains a different kernel, initrd or kernel
+ modules. You can also specify a channel explicitly, e.g.
  
-@@ -779,7 +779,7 @@ The above example can be migrated via the following structured code block:
- 
- - The `programs.fuse` module, which provides the `fusermount3` executable and the `/etc/fuse.conf` config file, is now opt-in. The obligation to enable it has been shifted to its various consumers (e.g. gvfs, flatpak, appimage, sshfs). This can break fuse consumers at runtime, that don't explicitly declare that dependency with a module, e.g the mounting functionality in various backup tools (borg, restic, rclone, ...).
- 
--- The [Grav CMS][https://getgrav.org/] package `grav` is now deprecated and users are directed to `grav_2`.
-+- The [Grav CMS](https://getgrav.org/) package `grav` is now deprecated and users are directed to `grav_2`.
-   Migrating sites to Grav 2 is a [manual process](https://learn.getgrav.org/20/migration/manual-migration) with this package since the migration plugin cannot modify the Nix store.
-   The [`services.grav.package`](#opt-services.grav.package) option defaults to `pkgs.grav_2` if [`system.stateVersion`](#opt-system.stateVersion) >=26.11.
- 
-@@ -812,12 +812,12 @@ The above example can be migrated via the following structured code block:
- 
- - `programs.kdeconnect` gained an [`openFirewall`](#opt-programs.kdeconnect.openFirewall) option (defaults to `true`, preserving previous behavior), allowing the firewall ports (1714-1764) to be opened independently of installing the package.
- 
--- The latest available version of Nextcloud is v34 (available as `pkgs.nextcloud34`). The installation logic is as follows:
-+- The latest available version of Nextcloud is v35 (available as `pkgs.nextcloud35`). The installation logic is as follows:
-   - If [`services.nextcloud.package`](#opt-services.nextcloud.package) is specified explicitly, this package will be installed (**recommended**)
--  - If `system.stateVersion` is >=26.11, `pkgs.nextcloud34` will be installed by default.
--  - If [`system.stateVersion`](#opt-system.stateVersion) is >=26.05, `pkgs.nextcloud33` will be installed by default.
-+  - If `system.stateVersion` is 26.11 or later, `pkgs.nextcloud35` will be installed by default.
-+  - If `system.stateVersion` is at least 26.05 but older than 26.11, `pkgs.nextcloud33` will be installed by default.
-   - `nextcloud32` is EOL and was thus removed.
--  - Please note that an upgrade from v32 (or older) to v34 directly is not possible. Please upgrade to `nextcloud33` (or earlier) first. Nextcloud prohibits skipping major versions while upgrading. You can upgrade by declaring `services.nextcloud.package = pkgs.nextcloud33;`.
-+  - Nextcloud prohibits skipping major versions. If you are running v32, upgrade to v33 by setting `services.nextcloud.package = pkgs.nextcloud33;`. To upgrade from v33 to v35, first set `services.nextcloud.package = pkgs.nextcloud34;` and let the background migrations finish. If you are running a version older than v32, complete the earlier upgrade steps on a NixOS release that still packages those versions. See the [Nextcloud upgrade guide](https://docs.nextcloud.com/server/35/admin_manual/maintenance/upgrade.html).
- 
- - `trilium-desktop` and `trilium-server` have been updated to 0.104.0. This release includes security hardening fixes that may break functionality. [See upstream release note for details](https://github.com/TriliumNext/Trilium/releases/tag/v0.104.0).
- 
+ ```nix
+-{ system.autoUpgrade.channel = "https://channels.nixos.org/nixos-26.05"; }
++{ system.autoUpgrade.channel = "https://channels.nixos.org/nixos-26.11"; }
+ ```
