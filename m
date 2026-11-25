@@ -1,15 +1,15 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocm: 1.0.17 -> 1.0.18
-Date: Wed, 25 Nov 2026 20:09:08 +0000
-Message-ID: <593252.c7173259598@nixpkgs.nixlore.dev>
-In-Reply-To: <593252@nixpkgs.nixlore.dev>
-References: <593252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upki: 1.0.3 -> 1.0.4
+Date: Wed, 25 Nov 2026 20:10:44 +0000
+Message-ID: <593220.c7173296090@nixpkgs.nixlore.dev>
+In-Reply-To: <593220@nixpkgs.nixlore.dev>
+References: <593220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593252#issuecomment-7173259598
-X-GitHub-Login: jfchevrette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593220#issuecomment-7173296090
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Feel free to merge without me; changelog and diff look good
