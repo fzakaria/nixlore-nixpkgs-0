@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vl-convert-python: fix system libs
-Date: Tue, 24 Nov 2026 12:05:25 +0000
-Message-ID: <578848.c7130949177@nixpkgs.nixlore.dev>
-In-Reply-To: <578848@nixpkgs.nixlore.dev>
-References: <578848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libgda{5,6}: drop
+Date: Wed, 25 Nov 2026 17:30:43 +0000
+Message-ID: <578874.c7169607817@nixpkgs.nixlore.dev>
+In-Reply-To: <578874@nixpkgs.nixlore.dev>
+References: <578874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578848#issuecomment-7130949177
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578874#issuecomment-7169607817
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopening for the remaining Zstd fix: SQLite already resolves correctly, but zstd still resolves to the Python binding rather than pkgs.zstd.
+26.11 has now branched off :)
