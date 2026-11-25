@@ -1,51 +1,51 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptomator: 1.19.6 -> 1.19.7
-Date: Wed, 25 Nov 2026 21:26:15 +0000
-Message-ID: <593296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptomator: 1.19.6 -> 1.19.7
+Date: Wed, 25 Nov 2026 21:26:16 +0000
+Message-ID: <593296.patch.d82bfa093998@nixpkgs.nixlore.dev>
+In-Reply-To: <593296@nixpkgs.nixlore.dev>
+References: <593296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593296/commits/d82bfa093998a8ea8827afe26c56b05da8e2e7b9
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.19.7 only disables the JVM's Base64 intrinsics (-XX:-UseBASE64Intrinsics) to remove the attack surface for CVE-2026-114938. The packaged JDK is the Zulu 27 JavaFX build, which is not part of the November security release (only the plain Linux JDKs were updated for that CVE), so carry the flag in the wrapper to match upstream.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+1.19.7 only disables the JVM's Base64 intrinsics (-XX:-UseBASE64Intrinsics)
+to remove the attack surface for CVE-2026-114938. The packaged JDK is the
+Zulu 27 JavaFX build, which is not part of the November security release
+(only the plain Linux JDKs were updated for that CVE), so carry the flag
+in the wrapper to match upstream.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593296
-base-commit: d10912b9e519bd457e52ed97c45918802ceb39a5
+ pkgs/by-name/cr/cryptomator/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
+index a280c9d6a1ae..10ce29bb5b0d 100644
+--- a/pkgs/by-name/cr/cryptomator/package.nix
++++ b/pkgs/by-name/cr/cryptomator/package.nix
+@@ -18,13 +18,13 @@ let
+ in
+ maven.buildMavenPackage rec {
+   pname = "cryptomator";
+-  version = "1.19.6";
++  version = "1.19.7";
+ 
+   src = fetchFromGitHub {
+     owner = "cryptomator";
+     repo = "cryptomator";
+     tag = version;
+-    hash = "sha256-g9DWxQYyfZ9Tk44jIrbFh0ee4/CXUEFVC+1AZr66QSo=";
++    hash = "sha256-l2A/C1FuxOs6SvW7j7uHM89cZb9ljNpcEO9DvBKr21s=";
+   };
+ 
+   mvnJdk = jdk;
+@@ -68,6 +68,7 @@ maven.buildMavenPackage rec {
+       --add-flags "-Dcryptomator.appVersion='${version}'" \
+       --add-flags "-Djava.net.useSystemProxies=true" \
+       --add-flags "-Xss20m" \
++      --add-flags "-XX:-UseBASE64Intrinsics" \
+       --add-flags "-Xmx512m" \
+       --add-flags "-Dcryptomator.disableUpdateCheck=true" \
+       --add-flags "-Dcryptomator.integrationsLinux.trayIconsDir='$out/share/icons/hicolor/symbolic/apps'" \
