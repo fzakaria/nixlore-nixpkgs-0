@@ -1,16 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "oxidase" <oxidase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Tue, 24 Nov 2026 21:05:23 +0000
-Message-ID: <576743.c7144460169@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: 9.2.0 -> 9.3.3
+Date: Wed, 25 Nov 2026 14:00:56 +0000
+Message-ID: <576696.c7164627038@nixpkgs.nixlore.dev>
+In-Reply-To: <576696@nixpkgs.nixlore.dev>
+References: <576696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7144460169
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576696#issuecomment-7164627038
+X-GitHub-Login: oxidase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👋🏻 im interested in helping with PR
-`mitos` is 0.2.1 as of right now
+@NixOS/nixpkgs-merge-bot merge
