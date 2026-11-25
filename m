@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pq-cli: 1.0.4 -> 1.1.0
-Date: Wed, 25 Nov 2026 15:12:14 +0000
-Message-ID: <591205.merged.1795619534@nixpkgs.nixlore.dev>
-In-Reply-To: <591205@nixpkgs.nixlore.dev>
-References: <591205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sxbar: init at 1.0
+Date: Wed, 25 Nov 2026 17:01:41 +0000
+Message-ID: <591188.r6061683868@nixpkgs.nixlore.dev>
+In-Reply-To: <591188@nixpkgs.nixlore.dev>
+References: <591188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591205
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591188#pullrequestreview-6061683868
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e58fd8b236d65825926fb80d080b323266b3c5c.
+Approved.
+
+Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
