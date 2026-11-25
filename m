@@ -1,30 +1,15 @@
-From: "Henry Dettmer" <hdettmer@meshcloud.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] meshstack-cli: add henryde to maintainers
-Date: Wed, 25 Nov 2026 12:44:15 +0000
-Message-ID: <593044.patch.84019a291057@nixpkgs.nixlore.dev>
-In-Reply-To: <593044@nixpkgs.nixlore.dev>
-References: <593044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-lovelace-modules.flower-card: 2026.11.3 -> 2026.11.4
+Date: Wed, 25 Nov 2026 12:44:34 +0000
+Message-ID: <593031.merged.1795610674@nixpkgs.nixlore.dev>
+In-Reply-To: <593031@nixpkgs.nixlore.dev>
+References: <593031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593044/commits/84019a291057a150aee6c80f5a1913ef1b3cec68
-X-GitHub-Login: henryde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meshstack-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/me/meshstack-cli/package.nix b/pkgs/by-name/me/meshstack-cli/package.nix
-index 66ce8ddb423a..b719589cf099 100644
---- a/pkgs/by-name/me/meshstack-cli/package.nix
-+++ b/pkgs/by-name/me/meshstack-cli/package.nix
-@@ -53,6 +53,7 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       grubmeshi
-+      henryde
-       malhussan
-     ];
-     mainProgram = "meshstack";
+Merged into release-26.11 as cbec35cba66a6e6de8e0ee5207fdcb942254fa69.
