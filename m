@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-iothub: 4.0.0 -> 5.0.0
-Date: Wed, 25 Nov 2026 23:03:34 +0000
-Message-ID: <593333.patch.9da519352730@nixpkgs.nixlore.dev>
-In-Reply-To: <593333@nixpkgs.nixlore.dev>
-References: <593333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.compressed-tensors: 0.18.0 -> 0.20.1
+Date: Wed, 25 Nov 2026 23:05:38 +0000
+Message-ID: <593310.c7177138116@nixpkgs.nixlore.dev>
+In-Reply-To: <593310@nixpkgs.nixlore.dev>
+References: <593310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593333/commits/9da519352730f0fecd4245d6c5dcb2701b255256
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593310#issuecomment-7177138116
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-mgmt-iothub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-iothub/default.nix b/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
-index 1f8119d6ccaf..6c7dab57531f 100644
---- a/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-iothub";
--  version = "4.0.0";
-+  version = "5.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "azure_mgmt_iothub";
-     inherit version;
--    hash = "sha256-B/Jb1vZzdLqxfMEZL5+SGzUONWAlHxkGnmZlg1Qe1Ng=";
-+    hash = "sha256-WPLCSTjBlbMsBaKaOKw64WH01Le6aI4Pd1JfooXKJds=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593310`
+Commit: `a9780146169ff8e74a2d07e1a456951915a625f2`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.compressed-tensors
+- python313Packages.compressed-tensors
+- vllm
+- python313Packages.vllm
+- python313Packages.torchrl
+- python313Packages.kserve
