@@ -1,19 +1,27 @@
-From: "rytswd" <rytswd@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] obs-studio: 32.2.2 -> 33.0.3, update & fix plugins with OBS 33
-Date: Wed, 25 Nov 2026 11:43:53 +0000
-Message-ID: <591735.r6056984255@nixpkgs.nixlore.dev>
-In-Reply-To: <591735@nixpkgs.nixlore.dev>
-References: <591735@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 12:30:12 +0000
+Message-ID: <591735.rc4694890749@nixpkgs.nixlore.dev>
+In-Reply-To: <591735.rc4692809572@nixpkgs.nixlore.dev>
+References: <591735@nixpkgs.nixlore.dev> <591735.rc4692809572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591735#pullrequestreview-6056984255
-X-GitHub-Login: rytswd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591735#discussion_r4694890749
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
+> @@ -9,13 +9,14 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "norihiro";
+>      repo = "obs-color-monitor";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-2TjkPsudGwB2TNdfVnRqMiUQquAnCdBEmG9N9JLfewo=";
+> +    hash = "sha256-QXhFYZLo5TFReI6xsOwB0Ty+Jf9KaefWcCnjMiHJyno=";
+> +    fetchSubmodules = true;
 
-Other than those outstanding comments, LGTM from my end
-
-Reviewed-by: rytswd <rytswd@users.noreply.github.com>
+Done, thanks!
