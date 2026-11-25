@@ -1,52 +1,24 @@
-From: "LordMZTE" <lord@mzte.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotatui: 0.48.0 -> 0.49.0, enable __structuredAttrs and strictDeps
-Date: Wed, 25 Nov 2026 13:14:40 +0000
-Message-ID: <593058.patch.644eee134cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <593058@nixpkgs.nixlore.dev>
-References: <593058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.11]_ocamlPackages.dream:_1.0.0?= =?utf-8?q?-=CE=B18_=E2=86=92_1.0.0?=
+Date: Wed, 25 Nov 2026 13:16:53 +0000
+Message-ID: <593059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593058/commits/644eee134cf88bfde17827a7637f7be63d398fb6
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593059
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotatui/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592705.
 
-diff --git a/pkgs/by-name/sp/spotatui/package.nix b/pkgs/by-name/sp/spotatui/package.nix
-index 55dbef14d74c..a928e274ecf8 100644
---- a/pkgs/by-name/sp/spotatui/package.nix
-+++ b/pkgs/by-name/sp/spotatui/package.nix
-@@ -14,16 +14,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spotatui";
--  version = "0.48.0";
-+  version = "0.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "LargeModGames";
-     repo = "spotatui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sKR5fqExcLJ/QkYwMmYjuLVJZS9yJRDtpNIyBxubSDE=";
-+    hash = "sha256-9E16LTkV4i1ltmyJHd4mWpGaqNVS0fNDnzW7dEWeCj4=";
-   };
- 
--  cargoHash = "sha256-rLvDD6Sa9lXWd4jLh26veCHsn5ooGG/McZ0jN3Aa2aw=";
-+  cargoHash = "sha256-9piwsgn1w2VPkW3MxzQIS1k3OI8yrpvYSMozgA7xLAk=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optional withPipewireVisualizer rustPlatform.bindgenHook;
- 
-@@ -54,6 +54,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   meta = {
-     description = "Fully standalone Spotify client for the terminal";
-     homepage = "https://github.com/LargeModGames/spotatui";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593059
+base-commit: 85b288c4a4095579b3c0cd5cc680cf53ac505966
