@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pelican-wings: 1.0.0-rc.2 -> 1.0.0-rc.3
-Date: Wed, 25 Nov 2026 08:25:05 +0000
-Message-ID: <592926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pelican-wings: 1.0.0-rc.2 -> 1.0.0-rc.3
+Date: Wed, 25 Nov 2026 08:25:06 +0000
+Message-ID: <592926.patch.d8c2adf6c7d8@nixpkgs.nixlore.dev>
+In-Reply-To: <592926@nixpkgs.nixlore.dev>
+References: <592926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592926/commits/d8c2adf6c7d86d5883435e515c16958e5156ab92
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592649.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 18c27e417f12442172b54163b69537433debe014)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592926
-base-commit: db6ee59a86d4439a30fa9a7acf8d5774d8c0d208
+ pkgs/by-name/pe/pelican-wings/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pe/pelican-wings/package.nix b/pkgs/by-name/pe/pelican-wings/package.nix
+index 0fcd3309bf17..60bc02964505 100644
+--- a/pkgs/by-name/pe/pelican-wings/package.nix
++++ b/pkgs/by-name/pe/pelican-wings/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pelican-wings";
+-  version = "1.0.0-rc.2";
++  version = "1.0.0-rc.3";
+ 
+   src = fetchFromGitHub {
+     owner = "pelican";
+     repo = "wings";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BYrBL1zXygPLZKGfsLrrRDzIrTWvSn5F1Z3sVoTgGTA=";
++    hash = "sha256-ycTb0LgwRHTEfo9sCiriYL4XoyGtDWa7bs2VgCZdp0g=";
+   };
+ 
+-  vendorHash = "sha256-mOba5VECZIj+u9Dw1nOdaxom/zV4PltEE4QpqbHDdTw=";
++  vendorHash = "sha256-q5VAvf2jRew7wHSoGSI4t7hUrHJ/o0NbQ5c0JFybgCo=";
+ 
+   env.CGO_ENABLED = "0";
+ 
