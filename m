@@ -1,38 +1,19 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: enable SECURITY_NETWORK_XFRM
-Date: Wed, 25 Nov 2026 05:08:59 +0000
-Message-ID: <592825.patch.77ba777e85ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable SECURITY_NETWORK_XFRM
+Date: Wed, 25 Nov 2026 05:14:49 +0000
+Message-ID: <592825.r6052193685@nixpkgs.nixlore.dev>
 In-Reply-To: <592825@nixpkgs.nixlore.dev>
 References: <592825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592825/commits/77ba777e85abfdb61aa84b2d06bb5b7a4db48862
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592825#pullrequestreview-6052193685
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stock NixOS kernels already enable SELinux, SECURITY_NETWORK, and XFRM,
-so this is the only missing piece for SELinux labeled IPsec. Since it's
-a bool option it can't be built as a module, so using labeled IPsec
-currently requires a custom kernel build.
+Changes requested.
 
-Debian, Ubuntu, Fedora, and Arch all enable it by default.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 3d7e5a2159e6..3ef913b68ebb 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -814,6 +814,9 @@ let
-       # This does not have any effect if a program does not support it
-       SECURITY_LANDLOCK = yes;
- 
-+      # XFRM (IPsec) security hooks for SELinux labeled IPsec
-+      SECURITY_NETWORK_XFRM = yes;
-+
-       # IPE (Integrity Policy Enforcement) - LSM that can enforce file integrity based on
-       # fs-verity measurements or dm-verity. Useful for verified boot and immutable /nix/store.
-       SECURITY_IPE = whenAtLeast "6.12" yes;
+The PR's base branch is set to `master`, but this PR causes 1781 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
