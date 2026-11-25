@@ -1,27 +1,24 @@
-From: "xqtc161" <xqtc161@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziglint: 0.8.3 -> 0.9.0
-Date: Wed, 25 Nov 2026 14:06:47 +0000
-Message-ID: <593082.c7164775379@nixpkgs.nixlore.dev>
-In-Reply-To: <593082@nixpkgs.nixlore.dev>
-References: <593082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] spaceship-prompt: 4.22.6 -> 4.22.7
+Date: Wed, 25 Nov 2026 14:07:10 +0000
+Message-ID: <593087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593082#issuecomment-7164775379
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #593060.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593082`
-Commit: `0743a637235c1a7cb52a60886b7ac5067d446e9d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ziglint
+GitHub: https://github.com/NixOS/nixpkgs/pull/593087
+base-commit: d1455842edee97b936ee286b36c9b7d01e19c099
