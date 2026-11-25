@@ -1,12 +1,12 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libc7zip: init at 1.10.0
-Date: Wed, 25 Nov 2026 23:39:55 +0000
-Message-ID: <593344.patch.d6077d5c4c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] butler: modernize, use libc7zip from nixpkgs
+Date: Wed, 25 Nov 2026 23:39:56 +0000
+Message-ID: <593344.patch.935c8bbc2cb3@nixpkgs.nixlore.dev>
 In-Reply-To: <593344@nixpkgs.nixlore.dev>
 References: <593344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593344/commits/d6077d5c4c750f12488c0209e238c11d68ec73fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593344/commits/935c8bbc2cb3fda82f1a15b9a76b5633c0be8186
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,83 +14,128 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/li/libc7zip/package.nix | 70 ++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/li/libc7zip/package.nix
+ pkgs/by-name/bu/butler/package.nix | 92 +++++++++++++++++++++++++++---
+ 1 file changed, 85 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/li/libc7zip/package.nix b/pkgs/by-name/li/libc7zip/package.nix
-new file mode 100644
-index 000000000000..be1a0e4fcfb5
---- /dev/null
-+++ b/pkgs/by-name/li/libc7zip/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
+diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
+index f13c11638138..23348dfdd30a 100644
+--- a/pkgs/by-name/bu/butler/package.nix
++++ b/pkgs/by-name/bu/butler/package.nix
+@@ -1,32 +1,110 @@
+ {
+-  buildGoModule,
+-  brotli,
+   lib,
 +  stdenv,
-+  fetchFromGitHub,
+   fetchFromGitHub,
 +  _7zz,
-+  cmake,
++  brotli,
++  buildGoModule,
++  libc7zip,
 +  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libc7zip";
-+  version = "1.10.0";
-+
++  runCommand,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "butler";
+   version = "15.32.0";
+ 
 +  __structuredAttrs = true;
-+  strictDeps = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "itchio";
-+    repo = "libc7zip";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dh761z1PK+G76r/cn0MV+kW2uaCPpK79jtYJ7fN1IdQ=";
-+  };
+   src = fetchFromGitHub {
+     owner = "itchio";
+     repo = "butler";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XODUoDjntEjc/sy92BirIDAJ4GmxzdDvD+laRDDd4CA=";
++    hash = "sha256-RNjOph2sxqu49cyfXwX0VFgiAxtAivulSnKoax1BRKQ=";
++    leaveDotGit = true;
 +
++    postFetch = ''
++      cd "$out"
++      git rev-parse HEAD > COMMIT
++      git log --max-count=1 --pretty=%ct > SOURCE_DATE_EPOCH
++      rm -rf .git
++    '';
+   };
+ 
+-  buildInputs = [ brotli ];
 +  postPatch = ''
-+    substituteInPlace vendor/lib7zip/CMakeLists.txt \
-+      --replace-fail 'URL ''${UPSTREAM_SRC_URL}' 'URL ${_7zz.src}'
-+    substituteInPlace vendor/lib7zip/Lib7Zip/OSFunctions_UnixLike.cpp \
-+      --replace-fail 'DirName(SelfPath()) + "/" +' '"${lib.getLib _7zz}/lib/" +'
++    substituteInPlace endpoints/launch/helpers_test.go \
++      --replace-fail '"/bin/sh"' '"${stdenv.shell}"'
++  '';
+ 
+-  doCheck = false; # disabled because the tests don't work in a non-FHS compliant environment.
++  buildInputs = [ brotli ];
+ 
+   vendorHash = "sha256-IJ/ODqn7dMwW/PZ7dmad/BdlhsR0FslSuGr6qJLQCSA=";
+ 
++  # Don't download prebuilt libc7zip
++  # Load libc7zip from the store
++  postConfigure = ''
++    substituteInPlace vendor/github.com/itchio/boar/szextractor/szextractor.go \
++      --replace-fail 'os.Getenv("BUTLER_NO_DEPS") == "1"' 'true'
++  ''
++  + lib.optionalString (lib.meta.availableOn stdenv.hostPlatform libc7zip) ''
++    substituteInPlace vendor/github.com/itchio/sevenzip-go/sz/glue.go \
++      --replace-fail 'execPath, err := os.Executable()' '_, err := os.Executable()' \
++      --replace-fail 'filepath.Dir(execPath)' '"${lib.getLib libc7zip}/lib"'
 +  '';
 +
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck) ];
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ctest --test-dir test --output-on-failure --no-tests=error
-+
-+    runHook postCheck
++  preBuild = ''
++    ldflags+=("-X=github.com/itchio/butler/buildinfo.Commit=$(cat COMMIT)")
++    ldflags+=("-X=github.com/itchio/butler/buildinfo.BuiltAt=$(cat SOURCE_DATE_EPOCH)")
 +  '';
 +
-+  installPhase = ''
-+    runHook preInstall
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++  # Test_DownloadsDrive needs network
++  checkFlags = [ "-skip=^Test_DownloadsDrive$" ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-+    install -Dm755 -t $out/lib libc7zip${stdenv.hostPlatform.extensions.sharedLibrary}
-+    install -Dm644 -t $out/include ../include/libc7zip.h
++  __darwinAllowLocalNetworking = true;
 +
-+    runHook postInstall
-+  '';
++  # Docs and code generator for butlerd, not a user tool
++  excludedPackages = [ "butlerd/generous" ];
 +
-+  passthru.updateScript = nix-update-script { };
++  # Otherwise version is 'head'
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/itchio/butler/buildinfo.Version=${finalAttrs.src.tag}"
++  ];
 +
-+  meta = {
-+    description = "C interface to lib7zip, used by butler to extract archives";
-+    homepage = "https://github.com/itchio/libc7zip";
-+    changelog = "https://github.com/itchio/libc7zip/releases/tag/${finalAttrs.src.tag}";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        mit
-+        lgpl21Plus
-+        mpl20
-+      ];
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  passthru = {
++    tests = lib.optionalAttrs (lib.meta.availableOn stdenv.hostPlatform libc7zip) {
++      extract-7z =
++        runCommand "butler-extract-7z"
++          {
++            nativeBuildInputs = [
++              _7zz
++              finalAttrs.finalPackage
++              writableTmpDirAsHomeHook
++            ];
++          }
++          ''
++            echo nixpkgs > a.txt
++            7zz a test.7z a.txt
++            butler extract -d out test.7z
++            grep -qx nixpkgs out/a.txt
++            touch $out
++          '';
++    };
++    updateScript = nix-update-script { };
 +  };
-+})
++
+   meta = {
+     description = "Command-line itch.io helper";
+-    changelog = "https://github.com/itchio/butler/releases/tag/v${finalAttrs.version}/CHANGELOG.md";
+-    homepage = "http://itch.io";
++    homepage = "https://itch.io/docs/butler";
++    changelog = "https://github.com/itchio/butler/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ naelstrof ];
++    mainProgram = "butler";
+   };
+ })
