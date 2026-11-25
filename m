@@ -1,44 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "aksiksi" <aksiksi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.29.3 -> 1.30.2
-Date: Wed, 25 Nov 2026 22:21:44 +0000
-Message-ID: <593257.c7176266765@nixpkgs.nixlore.dev>
-In-Reply-To: <593257@nixpkgs.nixlore.dev>
-References: <593257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sunshine: load uhid kernel module
+Date: Wed, 25 Nov 2026 22:25:21 +0000
+Message-ID: <593321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593257#issuecomment-7176266765
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593321
+X-GitHub-Login: aksiksi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+With `services.sunshine.enable = true`, Sunshine cannot emulate a PlayStation controller and silently falls back to an Xbox controller, so a DualSense Moonlight client loses its gyro/touchpad/adaptive-trigger buttons.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Root cause: nothing loads the `uhid` module by default. Until it loads, `/dev/uhid` is only the static node that kmod-static-nodes creates (`uhid c10:239`) with mode `root:root 0600`. Opening that node would normally autoload the module, but the permission check (EACCES) happens first, so it never loads. Sunshine's own udev rule (`60-sunshine.rules`) only matches `KERNEL=="uhid"` once the real device exists, so it never takes effect. The `uinput` rule in the same file carries `OPTIONS+="static_node=uinput"` and the module sets `hardware.uinput.enable = true`, so `uinput` works; `uhid` has neither.
 
-Command: `nixpkgs-review pr 593257`
-Commit: [`8ea25d13e44c65353c205106e9651e61743418dc`](https://github.com/NixOS/nixpkgs/commit/8ea25d13e44c65353c205106e9651e61743418dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ea25d13e44c65353c205106e9651e61743418dc..pull/593257/head))
-Merge: [`71c320f3235ea7e864a05c8c6419405604bb070d`](https://github.com/NixOS/nixpkgs/commit/71c320f3235ea7e864a05c8c6419405604bb070d)
+Load `uhid` explicitly so its node becomes `root:input 0660` and Sunshine can create a PS5 controller. The moonshine module already does the same.
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/45691770390/attempts/1
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor-fhs
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor-fhs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zed-editor
+GitHub: https://github.com/NixOS/nixpkgs/pull/593321
+base-commit: 6b70d204de0d00e673ecea4854453b7cffe8e0e4
