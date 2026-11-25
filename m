@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: 2.20.0 -> 2.20.2
-Date: Wed, 25 Nov 2026 12:15:22 +0000
-Message-ID: <592822.c7162126362@nixpkgs.nixlore.dev>
-In-Reply-To: <592822@nixpkgs.nixlore.dev>
-References: <592822@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cascade:_1.1.0_=E2=86=92_1.2.1?=
+Date: Wed, 25 Nov 2026 13:09:01 +0000
+Message-ID: <592852.r6058193640@nixpkgs.nixlore.dev>
+In-Reply-To: <592852@nixpkgs.nixlore.dev>
+References: <592852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592822#issuecomment-7162126362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592852#pullrequestreview-6058193640
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593025
+Approved.
+
+diff lgtm
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
