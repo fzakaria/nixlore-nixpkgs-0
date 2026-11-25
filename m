@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apps2samsung: 2.8.3 -> 3.2.1
-Date: Wed, 25 Nov 2026 08:28:11 +0000
-Message-ID: <586972.c7157062667@nixpkgs.nixlore.dev>
-In-Reply-To: <586972@nixpkgs.nixlore.dev>
-References: <586972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-libwebrtc: use ffmpeg_9
+Date: Wed, 25 Nov 2026 18:28:17 +0000
+Message-ID: <586977.c7170952256@nixpkgs.nixlore.dev>
+In-Reply-To: <586977@nixpkgs.nixlore.dev>
+References: <586977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586972#issuecomment-7157062667
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586977#issuecomment-7170952256
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #592928
+If both ffmpeg_8 and ffmpeg_9 work, I think it's fine to switch to ffmpeg_9
