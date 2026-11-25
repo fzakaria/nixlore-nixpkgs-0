@@ -1,17 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orca-slicer: 2.4.2 -> 2.5.3
-Date: Wed, 25 Nov 2026 05:55:58 +0000
-Message-ID: <588520.r6052543911@nixpkgs.nixlore.dev>
-In-Reply-To: <588520@nixpkgs.nixlore.dev>
-References: <588520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxker: fix the darwin help-panel test skips
+Date: Wed, 25 Nov 2026 07:58:13 +0000
+Message-ID: <588548.r6053784136@nixpkgs.nixlore.dev>
+In-Reply-To: <588548@nixpkgs.nixlore.dev>
+References: <588548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588520#pullrequestreview-6052543911
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588548#pullrequestreview-6053784136
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+Reviewed-by: siph <siph@users.noreply.github.com>
