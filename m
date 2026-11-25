@@ -1,51 +1,49 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: 1.29.3 -> 1.30.2
-Date: Wed, 25 Nov 2026 20:06:11 +0000
-Message-ID: <593257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: 1.29.3 -> 1.30.2
+Date: Wed, 25 Nov 2026 20:06:12 +0000
+Message-ID: <593257.patch.8ea25d13e44c@nixpkgs.nixlore.dev>
+In-Reply-To: <593257@nixpkgs.nixlore.dev>
+References: <593257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593257/commits/8ea25d13e44c65353c205106e9651e61743418dc
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v1.30.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593257
-base-commit: dd699f8919f95b3fece06a1baddae87582527c34
+ pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 6618db4ec675..73760cad450f 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -101,7 +101,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "1.29.3";
++  version = "1.30.2";
+ 
+   outputs = [
+     "out"
+@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RN6li+7iN8rO5B3jMUT+wg8NGfx2TwsTupqM0kjzSwY=";
++    hash = "sha256-exlXazwzBTm367MS1qMWCKazE6yZKGdt2LWhDvWeVaU=";
+   };
+ 
+   postPatch = ''
+@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+   '';
+ 
+-  cargoHash = "sha256-329E+0im6LRHiTf+PztCZ3+NLPpgemGVQVZz1aa2HF0=";
++  cargoHash = "sha256-ndc/gFMFHYHqZ2N+L/thrhnFRBb+o1Ik322oXAGehPg=";
+ 
+   __structuredAttrs = true;
+ 
