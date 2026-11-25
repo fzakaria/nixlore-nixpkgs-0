@@ -1,49 +1,49 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] goland: 2026.2.4 -> 2026.3.0.1
-Date: Wed, 25 Nov 2026 13:21:00 +0000
-Message-ID: <593063.patch.aede268e5d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] intellij-idea: 2026.3 -> 2026.3.0.1
+Date: Wed, 25 Nov 2026 13:21:01 +0000
+Message-ID: <593063.patch.533619f15496@nixpkgs.nixlore.dev>
 In-Reply-To: <593063@nixpkgs.nixlore.dev>
 References: <593063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/aede268e5d440521eb75f5bad620de96fe072663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/533619f154966a9e6a4133ba28f84827583b3a33
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goland/version.json | 16 ++++++++--------
+ pkgs/by-name/in/intellij-idea/version.json | 16 ++++++++--------
  1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/go/goland/version.json b/pkgs/by-name/go/goland/version.json
-index e7fc60eef0d9..fabf1cd2d0c8 100644
---- a/pkgs/by-name/go/goland/version.json
-+++ b/pkgs/by-name/go/goland/version.json
+diff --git a/pkgs/by-name/in/intellij-idea/version.json b/pkgs/by-name/in/intellij-idea/version.json
+index 04cc6f9c13cc..5b9108f46876 100644
+--- a/pkgs/by-name/in/intellij-idea/version.json
++++ b/pkgs/by-name/in/intellij-idea/version.json
 @@ -1,18 +1,18 @@
  {
--  "version": "2026.2.4",
--  "buildNumber": "262.11879.101",
+-  "version": "2026.3",
+-  "buildNumber": "263.7307.200",
 +  "version": "2026.3.0.1",
-+  "buildNumber": "263.7307.354",
++  "buildNumber": "263.7307.353",
    "urls": {
      "x86_64-linux": {
--      "url": "https://download.jetbrains.com/go/goland-2026.2.4.tar.gz",
--      "hash": "sha256-LZ7ZZrYwxGQEYgnwVxctLI260PGIc4oNRlyWDa6rgU0="
-+      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1.tar.gz",
-+      "hash": "sha256-aaTDH8VwtQVOK4SBF8pP0nmoAUochVCloGWZarOWTjU="
+-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.tar.gz",
+-      "hash": "sha256-alP/cfSgat1Ml+3E7+hsgxGf+C5bXp8dti/JWZW9ayU="
++      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1.tar.gz",
++      "hash": "sha256-3vhpzAEJJz9aFErGacc5Ap6b1ReNE3ITuNFSmMAFWFg="
      },
      "aarch64-linux": {
--      "url": "https://download.jetbrains.com/go/goland-2026.2.4-aarch64.tar.gz",
--      "hash": "sha256-N0g/RqQa3TtfMZzBCStZEsT0A24/qJ2M/vO+kJoX/2Y="
-+      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.tar.gz",
-+      "hash": "sha256-u3XbIl69LJ5+AnFT01JM6HaY7GhzqhYty800Kz2xg/4="
+-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3-aarch64.tar.gz",
+-      "hash": "sha256-Gcj/bhRBha5JYQgJhKZbEcSS8oIOl1AHtCdv4N7v/lI="
++      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1-aarch64.tar.gz",
++      "hash": "sha256-cs1WGM7OLQbkz6b7S2kvzcfm1ZqvgR5n6bpIceAklbY="
      },
      "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/go/goland-2026.2.4-aarch64.dmg",
--      "hash": "sha256-ujfGHkY392etAdf4jsqfj4eBOOIBW00vF4ZAZRlkqzM="
-+      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.dmg",
-+      "hash": "sha256-QjU3/ZW3fDskQ8Jy7cI6znrkohV2pkJ6EhHfudoc0TI="
+-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3-aarch64.dmg",
+-      "hash": "sha256-beZRI3VzaRX67GFmAmp1ct0DoD+n6Mh7tR+P7z1cxao="
++      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.0.1-aarch64.dmg",
++      "hash": "sha256-uFU0UJnuhALi5sUp1pRn0Vgd2QplR356drCxGfIf2k4="
      }
    }
  }
