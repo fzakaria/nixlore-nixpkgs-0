@@ -1,15 +1,15 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter-unattended-wayland: init at 1.5.0
-Date: Sun, 22 Nov 2026 19:44:46 +0000
-Message-ID: <561724.c7084643244@nixpkgs.nixlore.dev>
-In-Reply-To: <561724@nixpkgs.nixlore.dev>
-References: <561724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubebuilder: 4.15.0 -> 4.16.0
+Date: Wed, 25 Nov 2026 17:44:37 +0000
+Message-ID: <561931.c7169936231@nixpkgs.nixlore.dev>
+In-Reply-To: <561931@nixpkgs.nixlore.dev>
+References: <561931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#issuecomment-7084643244
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561931#issuecomment-7169936231
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have a status on this?
+26.11 has now branched off
