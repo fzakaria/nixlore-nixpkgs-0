@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: 1.21.1 -> 1.26.2, switch to maintained fork
-Date: Wed, 25 Nov 2026 01:04:37 +0000
-Message-ID: <590806.c7149180983@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 01:04:40 +0000
+Message-ID: <590806.c7149181689@nixpkgs.nixlore.dev>
 In-Reply-To: <590806@nixpkgs.nixlore.dev>
 References: <590806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590806#issuecomment-7149180983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590806#issuecomment-7149181689
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 590806`
 Commit: [`cdcee12b731740b95c85c5a71e2340dc43af35fd`](https://github.com/NixOS/nixpkgs/commit/cdcee12b731740b95c85c5a71e2340dc43af35fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdcee12b731740b95c85c5a71e2340dc43af35fd..pull/590806/head))
 Merge: [`2185761aeba5a6bfcf4a47b94ed476ffe0172bd7`](https://github.com/NixOS/nixpkgs/commit/2185761aeba5a6bfcf4a47b94ed476ffe0172bd7)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/45522291948/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/45522312849/attempts/1
 
 Download packages from cache:
 
