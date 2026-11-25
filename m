@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ghostunnel: enable landlock hardening
-Date: Wed, 25 Nov 2026 18:30:07 +0000
-Message-ID: <593212.r6062908238@nixpkgs.nixlore.dev>
-In-Reply-To: <593212@nixpkgs.nixlore.dev>
-References: <593212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuigreet: 0.11.1 -> 0.11.2
+Date: Wed, 25 Nov 2026 18:31:19 +0000
+Message-ID: <593205.merged.1795631479@nixpkgs.nixlore.dev>
+In-Reply-To: <593205@nixpkgs.nixlore.dev>
+References: <593205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593212#pullrequestreview-6062908238
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593205
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as f997d59ceaf5db0aeff2683074003d1f65737e3f.
