@@ -1,48 +1,55 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "lemueldls" <lemueldls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unimap: 0.7.0 -> 0.8.0
-Date: Wed, 25 Nov 2026 18:34:28 +0000
-Message-ID: <593207.c7171095432@nixpkgs.nixlore.dev>
-In-Reply-To: <593207@nixpkgs.nixlore.dev>
-References: <593207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] typbase: init at 0.5.3
+Date: Wed, 25 Nov 2026 18:35:18 +0000
+Message-ID: <593218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593207#issuecomment-7171095432
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593218
+X-GitHub-Login: lemueldls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Adds Typbase, a local-first knowledge base built on Typst and the AT Protocol.
+This builds the Tauri desktop application from source.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+https://github.com/lemueldls/typbase
+https://github.com/lemueldls/typbase/releases/tag/typbase-v0.5.3
 
-Command: `nixpkgs-review pr 593207`
-Commit: [`e5aa48029dd611c172de948b8ebf26b97dcd910f`](https://github.com/NixOS/nixpkgs/commit/e5aa48029dd611c172de948b8ebf26b97dcd910f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5aa48029dd611c172de948b8ebf26b97dcd910f..pull/593207/head))
-Merge: [`840ec2bd8a5fa63989c988950d48ac437e2f51a8`](https://github.com/NixOS/nixpkgs/commit/840ec2bd8a5fa63989c988950d48ac437e2f51a8)
+## Things done
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45674850285/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- unimap
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- unimap
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- unimap
+GitHub: https://github.com/NixOS/nixpkgs/pull/593218
+base-commit: 7b6cda9accfa6f574446164f1efa5ddbd918b140
