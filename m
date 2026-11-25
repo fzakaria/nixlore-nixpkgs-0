@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.installer: 1.0.1 -> 1.1.0
-Date: Wed, 25 Nov 2026 19:04:43 +0000
-Message-ID: <590216.closed.1795633483@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 19:04:45 +0000
+Message-ID: <590216.reopened.1795633485@nixpkgs.nixlore.dev>
 In-Reply-To: <590216@nixpkgs.nixlore.dev>
 References: <590216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
