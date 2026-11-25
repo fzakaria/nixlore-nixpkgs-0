@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpd-pocket-4-pipewire: 0.0.1 -> 0.0.3
-Date: Wed, 25 Nov 2026 12:41:38 +0000
-Message-ID: <593038.patch.68194f2c7365@nixpkgs.nixlore.dev>
-In-Reply-To: <593038@nixpkgs.nixlore.dev>
-References: <593038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.arcappliance: fix build
+Date: Wed, 25 Nov 2026 12:41:39 +0000
+Message-ID: <593033.c7162725520@nixpkgs.nixlore.dev>
+In-Reply-To: <593033@nixpkgs.nixlore.dev>
+References: <593033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593038/commits/68194f2c7365294df7ff60ba776e66547c6b1b18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593033#issuecomment-7162725520
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpd-pocket-4-pipewire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpd-pocket-4-pipewire/package.nix b/pkgs/by-name/gp/gpd-pocket-4-pipewire/package.nix
-index 8a160b24ab34..d8dc9397b23d 100644
---- a/pkgs/by-name/gp/gpd-pocket-4-pipewire/package.nix
-+++ b/pkgs/by-name/gp/gpd-pocket-4-pipewire/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpd-pocket-4-pipewire";
--  version = "0.0.1";
-+  version = "0.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "Manawyrm";
-     repo = "gpd-pocket-4-pipewire";
-     tag = finalAttrs.version;
--    hash = "sha256-FNnEfY1a3CeFCH+dRwb7NyOeDPeHDnwacw/8jLawDK0=";
-+    hash = "sha256-5jLOSknAubZXadaf7IPFVXRLfsLrYrB6vgAtjhy0PE8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593033`
+Commit: [`278bd3eae901e6fc83e484544f6ed89f9031d3b9`](https://github.com/NixOS/nixpkgs/commit/278bd3eae901e6fc83e484544f6ed89f9031d3b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/278bd3eae901e6fc83e484544f6ed89f9031d3b9..pull/593033/head))
+Merge: [`9d0beeab5b0176660bbc689e70eb69044e9127fa`](https://github.com/NixOS/nixpkgs/commit/9d0beeab5b0176660bbc689e70eb69044e9127fa)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45615745134/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- azure-cli-extensions.arcappliance
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- azure-cli-extensions.arcappliance
