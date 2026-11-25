@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlscript: 0.3.5 -> 0.3.7
-Date: Thu, 12 Nov 2026 19:05:22 +0000
-Message-ID: <580373.merged.1794510322@nixpkgs.nixlore.dev>
-In-Reply-To: <580373@nixpkgs.nixlore.dev>
-References: <580373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pkginfo: 1.13.3 -> 2.0
+Date: Wed, 25 Nov 2026 18:54:11 +0000
+Message-ID: <580372.closed.1795632851@nixpkgs.nixlore.dev>
+In-Reply-To: <580372@nixpkgs.nixlore.dev>
+References: <580372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580373
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00a5260a48e84dddcf5d17b799da508e53483f1e.
+Closed without merging.
