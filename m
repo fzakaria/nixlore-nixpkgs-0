@@ -1,26 +1,27 @@
-From: "r1w1s1" <r1w1s1@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sxbar: init at 1.0
-Date: Wed, 25 Nov 2026 10:54:09 +0000
-Message-ID: <591188.c7160324838@nixpkgs.nixlore.dev>
-In-Reply-To: <591188@nixpkgs.nixlore.dev>
-References: <591188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tayga: introduce RFC42 settings option
+Date: Wed, 25 Nov 2026 13:48:22 +0000
+Message-ID: <591242.rc4695833454@nixpkgs.nixlore.dev>
+In-Reply-To: <591242.rc4691686989@nixpkgs.nixlore.dev>
+References: <591242@nixpkgs.nixlore.dev> <591242.rc4691686989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591188#issuecomment-7160324838
-X-GitHub-Login: r1w1s1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591242#discussion_r4695833454
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When no user config exists, `get_config_path()` in `src/parser.c` falls back to `/usr/local/share/sxbarc`, but the package installs it as `$out/share/sxbarc`, so the shipped default config isn't loaded. Patching the fallback fixes it (tested):
-> 
-> ```nix
-> postPatch = ''
->   substituteInPlace src/parser.c \
->     --replace-fail '"/usr/local/share/sxbarc"' "\"$out/share/sxbarc\""
-> '';
-> ```
-> 
-> Also, `lib.licenses.gpl3` is a deprecated alias; upstream has no "or later" notice, so `gpl3Only`.
+> diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
+> @@ -12,24 +12,26 @@ let
+> [...]
+> -    ${optionalString (cfg.ipv6.address != null) "ipv6-addr ${cfg.ipv6.address}"}
+> -
+> -    prefix ${strAddr cfg.ipv6.pool}
+> -    dynamic-pool ${strAddr cfg.ipv4.pool}
+> -    data-dir ${cfg.dataDir}
+> -
+> -    ${concatStringsSep "\n" (mapAttrsToList (ipv4: ipv6: "map " + ipv4 + " " + ipv6) cfg.mappings)}
+> +  renderValue =
 
-Thanks for catching both issues. I've patched the fallback path to use $out/share/sxbarc and changed the license to gpl3Only.
+Done, thanks!
