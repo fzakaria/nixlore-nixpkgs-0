@@ -1,48 +1,40 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] px0: 0.1.4 -> 0.1.21
-Date: Wed, 25 Nov 2026 20:00:07 +0000
-Message-ID: <593201.c7173048048@nixpkgs.nixlore.dev>
-In-Reply-To: <593201@nixpkgs.nixlore.dev>
-References: <593201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gto: disable two tests that fail on cli output changes
+Date: Wed, 25 Nov 2026 20:01:41 +0000
+Message-ID: <593251.c7173085505@nixpkgs.nixlore.dev>
+In-Reply-To: <593251@nixpkgs.nixlore.dev>
+References: <593251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593201#issuecomment-7173048048
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593251#issuecomment-7173085505
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 593201`
-Commit: [`be0479a2ea45b6ac690462bd6f50f25147ebe365`](https://github.com/NixOS/nixpkgs/commit/be0479a2ea45b6ac690462bd6f50f25147ebe365) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be0479a2ea45b6ac690462bd6f50f25147ebe365..pull/593201/head))
-Merge: [`1dbdbb9e5f0dfcbb88163fbc776ef0f0f3f12696`](https://github.com/NixOS/nixpkgs/commit/1dbdbb9e5f0dfcbb88163fbc776ef0f0f3f12696)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45689144249/attempts/1
+Command: `nixpkgs-review pr 593251 --checkout commit`
+Commit: `7c0b66bf7be434871a6df4a67d66e4f1a32a53af`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  ✅ 14 packages built:
 
-- px0
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- px0
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- px0
+- dvc-with-remotes
+- dvc
+- python313Packages.dvc
+- python313Packages.dvc-hdfs
+- python313Packages.gto
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvclive
+- python314Packages.gto
+- python313Packages.dvclive
+- python313Packages.mmengine
+- python313Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.mmcv
