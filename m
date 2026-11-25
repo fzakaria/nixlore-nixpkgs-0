@@ -1,16 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 26-05-6-1 -> 26-11-0-1
-Date: Wed, 25 Nov 2026 12:27:21 +0000
-Message-ID: <592719.c7162396045@nixpkgs.nixlore.dev>
-In-Reply-To: <592719@nixpkgs.nixlore.dev>
-References: <592719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2026.11.0 -> 2026.11.1
+Date: Wed, 25 Nov 2026 12:31:37 +0000
+Message-ID: <592726.merged.1795609897@nixpkgs.nixlore.dev>
+In-Reply-To: <592726@nixpkgs.nixlore.dev>
+References: <592726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592719#issuecomment-7162396045
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592726
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently breaks `nix-scheduler-hook`. 
-@lisanna-dettwyler: is there a fix available?
+Merged into master as 47e17289505d429543d1fe48b2b67fb292ea148d.
