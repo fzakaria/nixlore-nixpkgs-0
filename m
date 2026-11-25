@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] percona-xtrabackup_9_7: init at 9.7.2-2
-Date: Wed, 25 Nov 2026 11:01:01 +0000
-Message-ID: <592911.c7160474236@nixpkgs.nixlore.dev>
-In-Reply-To: <592911@nixpkgs.nixlore.dev>
-References: <592911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.openswoole: 26.11.0 -> 26.11.1
+Date: Wed, 25 Nov 2026 11:01:02 +0000
+Message-ID: <592877.r6056359048@nixpkgs.nixlore.dev>
+In-Reply-To: <592877@nixpkgs.nixlore.dev>
+References: <592877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592911#issuecomment-7160474236
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592877#pullrequestreview-6056359048
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #592987
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
