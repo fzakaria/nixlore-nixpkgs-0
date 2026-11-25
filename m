@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dsniff through 2.5a2 Integer Underflow Out-of-Bounds Write via decode_sniffer()
-Date: Wed, 25 Nov 2026 07:47:00 +0000
-Message-ID: <592908.closed.1795592820@nixpkgs.nixlore.dev>
-In-Reply-To: <592908@nixpkgs.nixlore.dev>
-References: <592908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dsniff: mark as vulnerable
+Date: Wed, 25 Nov 2026 07:47:11 +0000
+Message-ID: <592910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592908
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.05`, triggered by a label in #592247.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592910
+base-commit: 7ff19fa1cadb366048b8df3dcc7c845a2fdb0c36
