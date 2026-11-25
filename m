@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorscan: Enable simde when avaliable, simplify option handling
-Date: Wed, 25 Nov 2026 00:50:39 +0000
-Message-ID: <589746.merged.1795567839@nixpkgs.nixlore.dev>
-In-Reply-To: <589746@nixpkgs.nixlore.dev>
-References: <589746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.pyorthanc: 1.23.0 -> 2.0.0
+Date: Wed, 25 Nov 2026 01:25:13 +0000
+Message-ID: <589737.merged.1795569913@nixpkgs.nixlore.dev>
+In-Reply-To: <589737@nixpkgs.nixlore.dev>
+References: <589737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589746
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589737
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 322a8f0b9ed92f8e904203218e566f4ee326dbf8.
+Merged into master as a7331f828844e45246485f65ef5773bf6971bc2d.
