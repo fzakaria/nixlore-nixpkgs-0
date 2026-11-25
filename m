@@ -1,15 +1,15 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_azure-cli-extensions.k8s-extension:_relax_kuber?= =?utf-8?q?netes_and_oras_depende=E2=80=A6?=
-Date: Wed, 25 Nov 2026 13:56:02 +0000
-Message-ID: <593051.merged.1795614962@nixpkgs.nixlore.dev>
-In-Reply-To: <593051@nixpkgs.nixlore.dev>
-References: <593051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.connectedk8s: relax dependencies
+Date: Wed, 25 Nov 2026 13:57:40 +0000
+Message-ID: <593053.merged.1795615060@nixpkgs.nixlore.dev>
+In-Reply-To: <593053@nixpkgs.nixlore.dev>
+References: <593053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593053
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1e6195c5ab4c2f9cddb90e858cd7088bbfebb44.
+Merged into master as 2ae4d83bde9ba007f7832a2ea598d6e1cc6a6822.
