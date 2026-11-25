@@ -1,43 +1,41 @@
 From: "Lemon Lam" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] warpgate: 0.30.4 -> 0.30.6
-Date: Wed, 25 Nov 2026 10:07:58 +0000
-Message-ID: <592968.patch.c8a20b292980@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] warpgate: enable `__structuredAttrs`
+Date: Wed, 25 Nov 2026 10:07:59 +0000
+Message-ID: <592968.patch.71c8597e42f7@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/c8a20b29298069294278eedfe31e27de8fa59052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/71c8597e42f782a8288290aee2283e0224c2cd6a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4917e5695801ca32700b079ff9ee4a839534b766)
+(cherry picked from commit 3159aa2b432c9166c326cd52991450377505c311)
 ---
- pkgs/by-name/wa/warpgate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/warpgate/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
-index 6b9e85b68a10..efa6872cd91b 100644
+index efa6872cd91b..f063b1deb73e 100644
 --- a/pkgs/by-name/wa/warpgate/package.nix
 +++ b/pkgs/by-name/wa/warpgate/package.nix
-@@ -39,16 +39,16 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "warpgate";
--    version = "0.30.4";
-+    version = "0.30.6";
+@@ -28,6 +28,8 @@ rustPlatform.buildRustPackage (
  
-     src = fetchFromGitHub {
-       owner = "warp-tech";
-       repo = "warpgate";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-pj2nGp/7QK7es45RKhJAFBdyUQFS/8C58Kag5n7wHNg=";
-+      hash = "sha256-XZr/Ikqhr7j27aJlIWp6J7PWxHb9MuIPM/KzoudI51g=";
-     };
+       nativeBuildInputs = [ openapi-generator-cli ];
  
--    cargoHash = "sha256-zq3HwcJZ6PiC716Qdc0aq+yu5XfV09dPXlt415v0xI8=";
-+    cargoHash = "sha256-ok5cIjoVlUEm0aMvFoiXaFFkegtlQfOusgQxyEv0R5E=";
++      __structuredAttrs = true;
++
+       preBuild = "rm node_modules/.bin/openapi-generator-cli";
  
-     patches = [
-       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
+       installPhase = ''
+@@ -69,6 +71,8 @@ rustPlatform.buildRustPackage (
+     ]
+     ++ lib.optional withRDPLegacyTLSBackend "rdp-openssl-tls";
+ 
++    __structuredAttrs = true;
++
+     preBuild = ''
+       rm -rf .cargo/
+       ln -rs "${webUi}" warpgate-web/dist
