@@ -1,48 +1,24 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] px0: 0.1.4 -> 0.1.21
-Date: Wed, 25 Nov 2026 18:31:50 +0000
-Message-ID: <593201.c7171032538@nixpkgs.nixlore.dev>
-In-Reply-To: <593201@nixpkgs.nixlore.dev>
-References: <593201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tuigreet: 0.11.1 -> 0.11.2
+Date: Wed, 25 Nov 2026 18:31:51 +0000
+Message-ID: <593216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593201#issuecomment-7171032538
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #593205.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593201`
-Commit: [`ea1845d063a49fedf6c3802491824248bbe557c6`](https://github.com/NixOS/nixpkgs/commit/ea1845d063a49fedf6c3802491824248bbe557c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea1845d063a49fedf6c3802491824248bbe557c6..pull/593201/head))
-Merge: [`c96c20287acf75d01dd98595c332c71adf273836`](https://github.com/NixOS/nixpkgs/commit/c96c20287acf75d01dd98595c332c71adf273836)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45674882717/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- px0
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- px0
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- px0
+GitHub: https://github.com/NixOS/nixpkgs/pull/593216
+base-commit: 3476822c30aa890f665f7a718f75590b76e86f37
