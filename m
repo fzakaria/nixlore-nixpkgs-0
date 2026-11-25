@@ -1,86 +1,111 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "Ruchuee" <Ruchuee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtas: 1.4.6 -> 1.4.8
-Date: Wed, 25 Nov 2026 17:46:08 +0000
-Message-ID: <593180.patch.f10ad022511b@nixpkgs.nixlore.dev>
-In-Reply-To: <593180@nixpkgs.nixlore.dev>
-References: <593180@nixpkgs.nixlore.dev>
+Subject: obs-studio: NVENC encoders missing in the default (cached) package
+Date: Wed, 25 Nov 2026 17:47:30 +0000
+Message-ID: <593181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593180/commits/f10ad022511b5d068d1fa32296d031503738b39d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593181
+X-GitHub-Login: Ruchuee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit f5c5e1b9d77b08d100f9919f1c124c0f2477ff4a)
----
- pkgs/by-name/li/libtas/package.nix | 28 ++++++++++++----------------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libtas/package.nix b/pkgs/by-name/li/libtas/package.nix
-index 90e7c80c16a6..90a32e5e3d38 100644
---- a/pkgs/by-name/li/libtas/package.nix
-+++ b/pkgs/by-name/li/libtas/package.nix
-@@ -2,8 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchurl,
--  fetchpatch2,
-   autoreconfHook,
-   pkg-config,
-   SDL2,
-@@ -11,6 +9,8 @@
-   ffmpeg,
-   lua5_4,
-   qt5,
-+  libxcb,
-+  libcap,
-   libxi,
-   file,
-   binutils,
-@@ -22,26 +22,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtas";
--  version = "1.4.6";
-+  version = "1.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "clementgallet";
-     repo = "libTAS";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/hyKJ8HGLN7hT+9If/lcp0C7GnhJMRpc7EKDgA1kQcI=";
-+    hash = "sha256-2b+Cqzk3VDhBV+Wke37z6VrVymavZq3xGiJDY9uQ5G4=";
-   };
--  patches = [
--    # Fixes `undefined symbol: SDL_Log` errors
--    (fetchurl {
--      url = "https://github.com/clementgallet/libTAS/commit/779ff0fb0f3accfc62949680d85ecf96b28d18ef.patch";
--      hash = "sha256-xAaTWIXt8FkMu6GE5mBWtLypROFZ1aEqmBTtG+6rTWk=";
--    })
--    # Fix build with gcc15
--    (fetchpatch2 {
--      url = "https://github.com/clementgallet/libTAS/commit/9699b158c522cf778bcdf626d0520fdd0a8b83aa.patch?full_index=1";
--      hash = "sha256-vM1f6rvKIFyzEGJ7k+b/Zp4gAv8u6mdDUD5evV+hCJU=";
--    })
--  ];
-+
-+  # The install hook would setcap the binary, which the build sandbox forbids
-+  postPatch = ''
-+    substituteInPlace src/program/Makefile.am \
-+      --replace-fail "command -v setcap" "false"
-+  '';
- 
-   nativeBuildInputs = [
-     autoreconfHook
-@@ -54,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ffmpeg
-     lua5_4
-     qt5.qtbase
-+    libxcb
-+    libcap
-   ];
- 
-   configureFlags = [
+- Unstable (27.05)
+
+### Describe the bug
+
+When using the default `obs-studio` package (from cache.nixos.org), OBS doesn't list any NVENC encoders on NVIDIA. I did not set `cudaSupport`. 
+
+When I was experimenting, I noticed that OBS runs what seems like a probe program (`bin/obs-nvenc-test`, which wraps `bin/.obs-nvenc-test-wrapped`), but the probe can't load `libnvidia-encode.so.1` because there is no `/run/opengl-driver/lib` in its `RUNPATH`
+
+It seems like the `postFixup` runs `addDriverRunpath` on `$out/lib/lib*.so` and `$out/lib/obs-plugins/*.so`, but it does not run it on the probe.  
+
+The `autoAddDriverRunpath` hook would cover the probe too, however this is only added when `cudaSupport` is set. So `obs-nvenc.so` gets the driver path, while the probe it launches does not. 
+
+This is the same symptom as #382666. That issue was closed by #383402, but that PR adds `autoAddDriverRunpath` only under `cudaSupport`, so the default package has had no NVENC since 31.0.1.
+
+
+### Steps to reproduce
+
+1. On NixOS with the NVIDIA driver, install `obs-studio` from nixpkgs - no overrides or flags.
+2. Start OBS and open Settings -> Output -> Video Encoder, you can see that only software encoders are listed.
+
+
+### Minimal reproducer
+
+```nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
+
+  outputs =
+    { nixpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      packages.${system}.default = pkgs.obs-studio;
+    };
+}
+```
+
+### Expected behaviour
+
+The default package detects NVENC like it did before 31.0.1. The probe that is run should get the same driver runpath that `obs-nvenc.so` gets.
+
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[NVENC] Test process failed: nvenc_lib
+```
+
+### Additional context
+
+Building with `cudaSupport` fixes it, since it adds `autoAddDriverRunpath` and the probe then reports `nvenc_supported=true` (on RTX 4080, driver 615.78.08), but it changes the derivation, so it isn't on cache.nixos.org. Every NVIDIA user who wants NVENC has to compile OBS locally. The flag itself adds no CUDA libraries, only adds the hook.
+
+When searching for already open issues I found earlier attempts at this: #551599, #556179 (both closed).
+
+Either add `addDriverRunpath $out/bin/.obs-nvenc-test-wrapped` to the Linux part of `postFixup`, or add `autoAddDriverRunpath` on Linux unconditionally instead of only under cudaSupport.
+
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 7.3.5, NixOS, 26.11 (Zokor), 26.11.20261121.2786a2a`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.35.6`
+- nixpkgs: `/nix/store/qbr8hmkwvspln5nbs1qch660cfba6a1z-source`
+
+### Notify maintainers
+
+@jb55 @materusPL @fpletz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/593181
