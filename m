@@ -1,82 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pkg-resources-backport: reduce test dependencies
-Date: Wed, 25 Nov 2026 03:26:31 +0000
-Message-ID: <592798.c7151917468@nixpkgs.nixlore.dev>
-In-Reply-To: <592798@nixpkgs.nixlore.dev>
-References: <592798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] simh: 3.11-1 -> 3.12-2
+Date: Wed, 25 Nov 2026 03:43:41 +0000
+Message-ID: <592803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592798#issuecomment-7151917468
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592803
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update simh from 3.11-1 to 3.12-2, and add myself as maintainer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- v3.12-2 is the newest release tag of classic simh (not open-simh).
+- Build fixes for 3.12: the makefile sets its own `LDFLAGS`, so `-lm -lpcap` move to `NIX_LDFLAGS`; the install loop skips directories (`BIN/buildtools` is now a directory).
+- `rec` -> `finalAttrs`, `rev` -> `tag`, `sha256` -> `hash`, no `with lib.*;` in meta.
+- No version check: the simulators have no `--version` option (`show version` in a script prints `PDP-11 simulator V3.12-2`).
 
-Command: `nixpkgs-review pr 592798`
-Commit: `088aab7f886dc80d5089c4305ab179297a8d26a5`
+  nixpkgs-review (x86_64-linux): 1 package built: simh
+`nixpkgs-review rev adopt-simh` on master ce9fc27f80ce
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 56 packages built:
-
-- dyndnsc
-- graphinder
-- kube-hunter
-- lice
-- mavproxy
-- pycflow2dot
-- python313Packages.aiohttp-apispec
-- python313Packages.apiflask
-- python313Packages.astropy-helpers
-- python313Packages.astroquery
-- python313Packages.capstone_4
-- python313Packages.dingz
-- python313Packages.editdistpy
-- python313Packages.graphql-subscription-manager
-- python313Packages.habitipy
-- python313Packages.isbnlib
-- python313Packages.liccheck
-- python313Packages.natasha
-- python313Packages.nats-python
-- python313Packages.pkg-resources-backport
-- python313Packages.pycflow2dot
-- python313Packages.pyipv8
-- python313Packages.pymorphy2
-- python313Packages.python-velbus
-- python313Packages.slack-bolt
-- python313Packages.ssdeep
-- python313Packages.stytra
-- python313Packages.symspellpy
-- python313Packages.vnoise
-- python313Packages.webargs
-- python313Packages.yargy
-- python314Packages.aiohttp-apispec
-- python314Packages.apiflask
-- python314Packages.astropy-helpers
-- python314Packages.astroquery
-- python314Packages.capstone_4
-- python314Packages.dingz
-- python314Packages.editdistpy
-- python314Packages.graphql-subscription-manager
-- python314Packages.habitipy
-- python314Packages.liccheck
-- python314Packages.natasha
-- python314Packages.nats-python
-- python314Packages.pkg-resources-backport
-- python314Packages.pycflow2dot
-- python314Packages.pyipv8
-- python314Packages.pymorphy2
-- python314Packages.python-velbus
-- python314Packages.slack-bolt
-- python314Packages.ssdeep
-- python314Packages.stytra
-- python314Packages.symspellpy
-- python314Packages.vnoise
-- python314Packages.webargs
-- python314Packages.yargy
-- unsilence
+GitHub: https://github.com/NixOS/nixpkgs/pull/592803
+base-commit: 0b418879356ae9e148c9f62b531b58d6232e1ee0
