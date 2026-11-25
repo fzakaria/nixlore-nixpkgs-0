@@ -1,54 +1,30 @@
-From: "weriomat" <engel@weriomat.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-exporter-borgmatic: allow to specify package
-Date: Wed, 25 Nov 2026 21:15:31 +0000
-Message-ID: <593284.patch.46223b4f1370@nixpkgs.nixlore.dev>
-In-Reply-To: <593284@nixpkgs.nixlore.dev>
-References: <593284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-build: 1.0.77 -> 1.0.92
+Date: Wed, 25 Nov 2026 21:15:43 +0000
+Message-ID: <593272.c7174832226@nixpkgs.nixlore.dev>
+In-Reply-To: <593272@nixpkgs.nixlore.dev>
+References: <593272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593284/commits/46223b4f137060c92d867d39ebd725d1755ef866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593272#issuecomment-7174832226
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 045128419c34b4b4e2b698b2d54a32e9c955322d)
----
- .../prometheus/exporters/borgmatic.nix          | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+@crertel wants to merge this PR.
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix b/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
-index b6b2c884a707..c765cf3952c4 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
-@@ -10,12 +10,15 @@ let
- in
- {
-   port = 9996;
--  extraOpts.configFile = lib.mkOption {
--    type = lib.types.path;
--    default = "/etc/borgmatic/config.yaml";
--    description = ''
--      The path to the borgmatic config file
--    '';
-+  extraOpts = {
-+    package = lib.mkPackageOption pkgs "prometheus-borgmatic-exporter" { };
-+    configFile = lib.mkOption {
-+      type = lib.types.path;
-+      default = "/etc/borgmatic/config.yaml";
-+      description = ''
-+        The path to the borgmatic config file
-+      '';
-+    };
-   };
- 
-   serviceOpts = {
-@@ -24,7 +27,7 @@ in
-       ProtectSystem = false;
-       ProtectHome = lib.mkForce false;
-       ExecStart = ''
--        ${pkgs.prometheus-borgmatic-exporter}/bin/borgmatic-exporter run \
-+        ${lib.getExe cfg.package} run \
-           --host ${cfg.listenAddress} \
-           --port ${toString cfg.port} \
-           --config ${toString cfg.configFile} \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: crertel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: crertel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
