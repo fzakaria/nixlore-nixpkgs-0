@@ -1,53 +1,66 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "Alexandru Nechita" <alexandru.italia32@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tidal-hifi: 8.1.3 -> 9.0.1, tidal-hifi: add aarch64-linux support
-Date: Wed, 25 Nov 2026 11:37:28 +0000
-Message-ID: <593010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tidal-hifi: 8.1.3 -> 9.0.1
+Date: Wed, 25 Nov 2026 11:37:29 +0000
+Message-ID: <593010.patch.ba4e0e12f96e@nixpkgs.nixlore.dev>
+In-Reply-To: <593010@nixpkgs.nixlore.dev>
+References: <593010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593010/commits/ba4e0e12f96ec59f5c76be1c890a7371db23de3e
 X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updates tidal-hifi and castlab-electron
-- adds linux support
-- adding myself as a co-maintainer
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593010
-base-commit: 5556d588303656d0a5db46c0e544bd8b9b6f86ac
+ pkgs/by-name/ti/tidal-hifi/electron.nix | 4 ++--
+ pkgs/by-name/ti/tidal-hifi/package.nix  | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tidal-hifi/electron.nix b/pkgs/by-name/ti/tidal-hifi/electron.nix
+index 281236f08474..b3ef53895815 100644
+--- a/pkgs/by-name/ti/tidal-hifi/electron.nix
++++ b/pkgs/by-name/ti/tidal-hifi/electron.nix
+@@ -8,11 +8,11 @@ let
+     https://github.com/Mastermindzh/tidal-hifi/blob/master/build/electron-builder.base.yml
+      for the expected version
+   */
+-  version = "43.0.0";
++  version = "44.5.1";
+ in
+ (fetchzip {
+   url = "https://github.com/castlabs/electron-releases/releases/download/v${version}+wvcus/electron-v${version}+wvcus-linux-x64.zip";
+-  hash = "sha256-cUhDsxW4V13H2oWgCSyrWicoo5yTD36XQZQ0TvCfexc=";
++  hash = "sha256-MkMxqKgTHW5VyrsHRHMHRhA3iO9JXW6+yQ6+cnRfHRQ=";
+   stripRoot = false;
+ 
+ }).overrideAttrs
+diff --git a/pkgs/by-name/ti/tidal-hifi/package.nix b/pkgs/by-name/ti/tidal-hifi/package.nix
+index 8236582fcd07..2b18130d6e83 100644
+--- a/pkgs/by-name/ti/tidal-hifi/package.nix
++++ b/pkgs/by-name/ti/tidal-hifi/package.nix
+@@ -92,13 +92,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "tidal-hifi";
+-  version = "8.1.3";
++  version = "9.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Mastermindzh";
+     repo = "tidal-hifi";
+     tag = finalAttrs.version;
+-    hash = "sha256-R30UR5Ikcp50ASOay7418Tdz1mHWv7HSiwdETcZzrPE=";
++    hash = "sha256-kJ6AHR/c8LQssydOQdQGA6dPrWVJenLldK8niJPwz4k=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -107,7 +107,7 @@ buildNpmPackage (finalAttrs: {
+     copyDesktopItems
+   ];
+ 
+-  npmDepsHash = "sha256-6qOeWKLBlGy32zY4p0Ar0scToQthbtrpCSi7MyS8igA=";
++  npmDepsHash = "sha256-/8e7ZjQYZQ3uoBTxiPUGSakXIl0bjziTUTLUUQJKLm0=";
+   forceGitDeps = true;
+   makeCacheWritable = true;
+ 
