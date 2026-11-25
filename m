@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiounifi: 99 -> 102
-Date: Wed, 25 Nov 2026 21:35:06 +0000
-Message-ID: <593127.merged.1795642506@nixpkgs.nixlore.dev>
-In-Reply-To: <593127@nixpkgs.nixlore.dev>
-References: <593127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macaulay2: 1.26.06 -> 1.26.11
+Date: Wed, 25 Nov 2026 21:37:29 +0000
+Message-ID: <593119.c7175325997@nixpkgs.nixlore.dev>
+In-Reply-To: <593119@nixpkgs.nixlore.dev>
+References: <593119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593127
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593119#issuecomment-7175325997
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a94da33f81441eacb61d326420c85de16618f7c8.
+Related: #593302, #593305
