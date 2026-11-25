@@ -1,34 +1,34 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ty: 0.0.100 -> 0.0.107
-Date: Wed, 25 Nov 2026 09:03:52 +0000
-Message-ID: <592943.patch.5ac381ec36ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ty: 0.0.107 -> 0.0.110
+Date: Wed, 25 Nov 2026 09:03:53 +0000
+Message-ID: <592943.patch.6911ce1f9c2f@nixpkgs.nixlore.dev>
 In-Reply-To: <592943@nixpkgs.nixlore.dev>
 References: <592943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592943/commits/5ac381ec36ad43c2cde332a5481e5341cac9f3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592943/commits/6911ce1f9c2f9a6a3ee05eb97a4bb72019c99f62
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ty/compare/0.0.100...0.0.107
+Diff: https://github.com/astral-sh/ty/compare/0.0.107...0.0.110
 
-Changelog: https://github.com/astral-sh/ty/blob/0.0.107/CHANGELOG.md
+Changelog: https://github.com/astral-sh/ty/blob/0.0.110/CHANGELOG.md
 ---
  pkgs/by-name/ty/ty/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 86baeae2878c..5b3f0ee92823 100644
+index 5b3f0ee92823..86c14e81d3a1 100644
 --- a/pkgs/by-name/ty/ty/package.nix
 +++ b/pkgs/by-name/ty/ty/package.nix
 @@ -20,7 +20,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "ty";
--  version = "0.0.100";
-+  version = "0.0.107";
+-  version = "0.0.107";
++  version = "0.0.110";
    __structuredAttrs = true;
  
    src = fetchFromGitHub {
@@ -36,8 +36,8 @@ index 86baeae2878c..5b3f0ee92823 100644
      repo = "ty";
      tag = finalAttrs.version;
      fetchSubmodules = true;
--    hash = "sha256-yluvKdY42utNPpF0is+t2CbR027i7DwiYc3uRnTzFF4=";
-+    hash = "sha256-mh1USHmGUnN08IK30lyrDizCX+rYtCm9yrg2+8rVmaQ=";
+-    hash = "sha256-mh1USHmGUnN08IK30lyrDizCX+rYtCm9yrg2+8rVmaQ=";
++    hash = "sha256-c/9FGrglGNHy4LbargEtiF1LtSFAxvHtxNmlIu1mMnY=";
    };
  
    # For Darwin platforms, remove the integration test for file notifications,
@@ -45,8 +45,8 @@ index 86baeae2878c..5b3f0ee92823 100644
  
    cargoBuildFlags = [ "--package=ty" ];
  
--  cargoHash = "sha256-BMu3CWvArrBryIJAUlGOnp17b3lBPhkEwiWQ43g4exU=";
-+  cargoHash = "sha256-lm/RKP0vi7H4aAAugUbc0toQ+2EIpzUj+tCJkavLDTs=";
+-  cargoHash = "sha256-lm/RKP0vi7H4aAAugUbc0toQ+2EIpzUj+tCJkavLDTs=";
++  cargoHash = "sha256-JkbKbhBcXH+39Z9vNJT6FWDLgZ/xFLEWXPMP9pWOmEo=";
  
    nativeBuildInputs = [
      installShellFiles
