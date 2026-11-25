@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibRaw 0.22.0 through 0.22.3 Out-of-Bounds Read via HuffTable::len
-Date: Wed, 25 Nov 2026 07:45:28 +0000
-Message-ID: <592899@nixpkgs.nixlore.dev>
+Subject: LibreCAD through 2.2.1.6 Improper Array Index Validation via PIC Import Plugin processFilePic()
+Date: Wed, 25 Nov 2026 07:45:31 +0000
+Message-ID: <592900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592900
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3627)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3628)
 
-## [CVE-2026-135167](https://tracker.security.nixos.org/suggestions/by-id/78075) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135167))
+## [CVE-2026-135296](https://tracker.security.nixos.org/suggestions/by-id/78076) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135296))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: 8bit
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -33,7 +33,7 @@ Content-Transfer-Encoding: 8bit
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,21 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**LibRaw 0.22.0 through 0.22.3 Out-of-Bounds Read via HuffTable::len**
-LibRaw 0.22.0 through 0.22.3 contains a heap out-of-bounds read vulnerability in HuffTable::len() because parse_dht() stores Huffman DC symbols without validating them as difference categories. Attackers can supply a crafted TIFF/ARW file with oversized Huffman symbols in a Sony YCbCr lossless JPEG stream to crash applications decoding it, causing denial of service.
+**LibreCAD through 2.2.1.6 Improper Array Index Validation via PIC Import Plugin processFilePic()**
+LibreCAD through 2.2.1.6 contains an out-of-bounds access vulnerability in picPunto::processFilePic() of the PIC import plugin that allows attackers to read past QStringList bounds via coordinate tokens lacking commas. Attackers can persuade a user to import a crafted PIC file with malformed line, circle, box or text records to crash the application and potentially modify memory.
 
 ### References
 
-- https://github.com/LibRaw/LibRaw/issues/892 (`exploit`, `issue-tracking`)
-- https://github.com/LibRaw/LibRaw/commit/d270dbf557ff1f68757e1b93a84b91c3c1a13ce7 (`patch`)
-- https://github.com/LibRaw/LibRaw/blob/0.22.3/internal/losslessjpeg.h#L189-L195 (`technical-description`)
-- [VulnCheck Advisory: LibRaw 0.22.0 through 0.22.3 Out-of-Bounds Read via HuffTable::len](https://www.vulncheck.com/advisories/libraw-0.22.0-through-0.22.3-out-of-bounds-read-via-hufftable-len) (`third-party-advisory`)
+- https://github.com/LibreCAD/LibreCAD/pull/3286 (`issue-tracking`, `patch`)
+- https://github.com/LibreCAD/LibreCAD/commit/281a8a4c83884ae1e8c9aa3436d87184c0b17ea7 (`patch`)
+- https://github.com/LibreCAD/LibreCAD/commit/40957132b87f3c429d96072280f2221b633044cd (`patch`)
+- https://github.com/LibreCAD/LibreCAD/blob/v2.2.1.6/plugins/picfile/picfile.cpp#L232-L297 (`technical-description`)
+- [VulnCheck Advisory: LibreCAD through 2.2.1.6 Improper Array Index Validation via PIC Import Plugin processFilePic()](https://www.vulncheck.com/advisories/librecad-through-2.2.1.6-improper-array-index-validation-via-pic-import-plugin-processfilepic) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libraw` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libraw+in%3Atitle))
-  - 0.22.3@master
-  - 0.22.1@release-26.05
+- `librecad` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librecad+in%3Atitle))
+  - 2.2.1.6@master
+  - 2.2.1.5@release-26.05
+
+## Affected package maintainers
+
+@sikmir
 
 # Next steps
 
@@ -71,4 +76,4 @@ LibRaw 0.22.0 through 0.22.3 contains a heap out-of-bounds read vulnerability in
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592899
+GitHub: https://github.com/NixOS/nixpkgs/issues/592900
