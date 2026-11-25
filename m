@@ -1,48 +1,25 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renovate: 44.247.1 -> 44.262.1
-Date: Wed, 25 Nov 2026 17:54:26 +0000
-Message-ID: <593135.c7170165122@nixpkgs.nixlore.dev>
-In-Reply-To: <593135@nixpkgs.nixlore.dev>
-References: <593135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qr-backup: use graphicsmagick-imagemagick-compat, drop reference to pkgs
+Date: Wed, 25 Nov 2026 18:25:51 +0000
+Message-ID: <593136.r6062853238@nixpkgs.nixlore.dev>
+In-Reply-To: <593136@nixpkgs.nixlore.dev>
+References: <593136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593135#issuecomment-7170165122
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593136#pullrequestreview-6062853238
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+I can reproduce the failure and verify the fix.
 
-Command: `nixpkgs-review pr 593135`
-Commit: [`c675734f381a68e5d6668859d21ad3711392064a`](https://github.com/NixOS/nixpkgs/commit/c675734f381a68e5d6668859d21ad3711392064a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c675734f381a68e5d6668859d21ad3711392064a..pull/593135/head))
-Merge: [`71b2e9bead46160e8cba8e2a0496fcb165d95b21`](https://github.com/NixOS/nixpkgs/commit/71b2e9bead46160e8cba8e2a0496fcb165d95b21)
+Interestingly, this PR also appears to reduce the build time for `pkgs.qr-backup` on my system from 20 minutes to just over 1 minute  (compared to 14991153ee0d), and the time it takes `qr-backup` to process a 1M random test file from 25 minutes to 9 minutes  (compared to 14991153ee0d).
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45666855380/attempts/1
+The absurdly slow processing appears to be preexisting and related to za3k/qr-backup#79.
 
----
-### `x86_64-linux`
+Everything else appears fully functional.
 
-  :white_check_mark: 1 package built:
-
-- renovate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- renovate
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- renovate
+Reviewed-by: acuteaangle <acuteaangle@users.noreply.github.com>
