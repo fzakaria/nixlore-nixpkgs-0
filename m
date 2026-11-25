@@ -1,37 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] vivliostyle: 11.5.0 -> 11.6.0
-Date: Wed, 25 Nov 2026 21:35:54 +0000
-Message-ID: <593295.c7175289370@nixpkgs.nixlore.dev>
-In-Reply-To: <593295@nixpkgs.nixlore.dev>
-References: <593295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] xprin: 0.6.0 -> 0.7.0
+Date: Wed, 25 Nov 2026 21:36:22 +0000
+Message-ID: <593304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593295#issuecomment-7175289370
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #592792.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593295`
-Commit: [`b8b80ad408fc15790894c569e39135e4a7cc767e`](https://github.com/NixOS/nixpkgs/commit/b8b80ad408fc15790894c569e39135e4a7cc767e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8b80ad408fc15790894c569e39135e4a7cc767e..pull/593295/head))
-Merge: [`8ab2710cc78f5f36ae6496e09eb793badf378a62`](https://github.com/NixOS/nixpkgs/commit/8ab2710cc78f5f36ae6496e09eb793badf378a62)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45704703665/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vivliostyle
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vivliostyle
+GitHub: https://github.com/NixOS/nixpkgs/pull/593304
+base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
