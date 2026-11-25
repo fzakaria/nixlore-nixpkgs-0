@@ -1,26 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/refind: remove module and package
-Date: Wed, 25 Nov 2026 16:37:24 +0000
-Message-ID: <593150.r6061302937@nixpkgs.nixlore.dev>
-In-Reply-To: <593150@nixpkgs.nixlore.dev>
-References: <593150@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pretix: starts but only shows Bad Request
+Date: Wed, 25 Nov 2026 16:40:00 +0000
+Message-ID: <593145.c7168344058@nixpkgs.nixlore.dev>
+In-Reply-To: <593145@nixpkgs.nixlore.dev>
+References: <593145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593150#pullrequestreview-6061302937
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593145#issuecomment-7168344058
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Can you try and bisect the recommended proxy settings? Overwrite `extraConfig` in the location block for `/` and add all of these
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+```
+    proxy_set_header        Host $host;
+    proxy_set_header        X-Real-IP $remote_addr;
+    proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header        X-Forwarded-Proto $scheme;
+    proxy_set_header        X-Forwarded-Host $host;
+    proxy_set_header        X-Forwarded-Server $hostname;
+```
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Then, if it makes it work again, remove one by one until you arrive at `Host`, `X-Forwarded-For` and `X-Forwarded-Proto`.
