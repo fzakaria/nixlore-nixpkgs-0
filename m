@@ -1,51 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upsun: 5.16.0 -> 5.18.0
-Date: Wed, 25 Nov 2026 11:17:38 +0000
-Message-ID: <592992.patch.c05f6ac00a99@nixpkgs.nixlore.dev>
-In-Reply-To: <592992@nixpkgs.nixlore.dev>
-References: <592992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbd: add compression libraries to executable RUNPATH on musl
+Date: Wed, 25 Nov 2026 11:18:49 +0000
+Message-ID: <592993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592992/commits/c05f6ac00a99ba3615616a384a32ad1894d77fe6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592993
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upsun/versions.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+In `kbd`, `libkbdfile.so` loads decompression libraries (`zlib`, `bzip2`, `xz`, `zstd`) at runtime via `dlopen()` with `.note.dlopen` annotations. While `autoPatchelfHook` patches `libkbdfile.so`'s own `DT_RUNPATH` with those library directories, musl's `dlopen()` does not search the calling shared library's `DT_RUNPATH`, it searches the executable's `DT_RUNPATH` instead. As a result, tools such as `setfont` and `loadkeys` fail to decompress `.gz`/`.bz2`/`.xz`/`.zst` files on musl.
 
-diff --git a/pkgs/by-name/up/upsun/versions.json b/pkgs/by-name/up/upsun/versions.json
-index af286a2e09e4..7ee11e323eed 100644
---- a/pkgs/by-name/up/upsun/versions.json
-+++ b/pkgs/by-name/up/upsun/versions.json
-@@ -1,19 +1,19 @@
- {
--  "version": "5.16.0",
-+  "version": "5.18.0",
-   "darwin-amd64": {
--    "hash": "sha256-7RemoMLCYhw5mkidGof34qkEstYON+ZUblJNNZhC6ec=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_darwin_all.tar.gz"
-+    "hash": "sha256-oURxeVxw9sqZvhpIgLtZwGV7mK6awlWnonlTjNA3zHc=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.18.0/upsun_5.18.0_darwin_all.tar.gz"
-   },
-   "darwin-arm64": {
--    "hash": "sha256-7RemoMLCYhw5mkidGof34qkEstYON+ZUblJNNZhC6ec=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_darwin_all.tar.gz"
-+    "hash": "sha256-oURxeVxw9sqZvhpIgLtZwGV7mK6awlWnonlTjNA3zHc=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.18.0/upsun_5.18.0_darwin_all.tar.gz"
-   },
-   "linux-amd64": {
--    "hash": "sha256-YOQ2Io0aNZbLmyiRsjxjwTKuLtlcs0RJHk2ZRihqzOc=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_linux_amd64.tar.gz"
-+    "hash": "sha256-P10lXl/JntbhWIER3Kc2BjdFQRUkftvLFONMWdYDVh8=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.18.0/upsun_5.18.0_linux_amd64.tar.gz"
-   },
-   "linux-arm64": {
--    "hash": "sha256-QQ1idK20WeOGdTz8cD1f8/elA3SN9UJJHnzwjw7Dpws=",
--    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_linux_arm64.tar.gz"
-+    "hash": "sha256-uCTIUSkAfwFWebmnGcywLgHpN26Zct90rX5lcQPSbTM=",
-+    "url": "https://github.com/upsun/cli/releases/download/v5.18.0/upsun_5.18.0_linux_arm64.tar.gz"
-   }
- }
+Set `runtimeDependencies` on `stdenv.hostPlatform.isMusl` so `autoPatchelfHook` adds the compression library paths to the executables' `RUNPATH`.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592993
+base-commit: fe6e7a918970cf2c89d301c59690b9d388448ebf
