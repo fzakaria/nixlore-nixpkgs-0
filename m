@@ -1,47 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 3.27.0 -> 3.28.1
-Date: Wed, 25 Nov 2026 07:32:58 +0000
-Message-ID: <592875.patch.ae86c8e65cf7@nixpkgs.nixlore.dev>
-In-Reply-To: <592875@nixpkgs.nixlore.dev>
-References: <592875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadabra2: 2.5.14-p1 -> 2.6.1
+Date: Wed, 25 Nov 2026 07:33:58 +0000
+Message-ID: <592870.c7156003526@nixpkgs.nixlore.dev>
+In-Reply-To: <592870@nixpkgs.nixlore.dev>
+References: <592870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592875/commits/ae86c8e65cf79ad5fb0c423f8c7f19bbc6e36dc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592870#issuecomment-7156003526
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vale/package.nix b/pkgs/by-name/va/vale/package.nix
-index 4a8657a713db..fea9a2e5edf7 100644
---- a/pkgs/by-name/va/vale/package.nix
-+++ b/pkgs/by-name/va/vale/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vale";
--  version = "3.27.0";
-+  version = "3.28.1";
- 
-   subPackages = [ "cmd/vale" ];
- 
-@@ -18,13 +18,13 @@ buildGoModule (finalAttrs: {
-     owner = "vale-cli";
-     repo = "vale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jV8Oe8DCWijjhHMBhnTn0NehG5EjEPdjC/JDTSkZSNc=";
-+    hash = "sha256-CpnGwDR60YQTwzRicQl9ZYwjR6vfbpShkPYr5bFbgSU=";
-   };
- 
-   # go mod vendor prunes go-tree-sitter/php/tree_sitter/ because it is
-   # headers-only. see https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-XDvUiBTTpO4K3bHdXNBoLOCxwx37wQJVY8VAEwzWglw=";
-+  vendorHash = "sha256-0saUjaPuUzMBBLbo4p4McH5YFYq5vvjuuCZRT0lvvMU=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592870`
+Commit: [`40f525040df8b943bb05ef9ec3eddd2d6b74ef85`](https://github.com/NixOS/nixpkgs/commit/40f525040df8b943bb05ef9ec3eddd2d6b74ef85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40f525040df8b943bb05ef9ec3eddd2d6b74ef85..pull/592870/head))
+Merge: [`9aa5ec49ff4e43d4280dfab9e5508adebc146a28`](https://github.com/NixOS/nixpkgs/commit/9aa5ec49ff4e43d4280dfab9e5508adebc146a28)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45567456019/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cadabra2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cadabra2
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
