@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egui-pinentry: add pinentry symlink
-Date: Thu, 19 Nov 2026 22:18:25 +0000
-Message-ID: <587064.merged.1795126705@nixpkgs.nixlore.dev>
-In-Reply-To: <587064@nixpkgs.nixlore.dev>
-References: <587064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super: 0.3.0 -> 0.5.0
+Date: Wed, 25 Nov 2026 17:27:21 +0000
+Message-ID: <587057.c7169527904@nixpkgs.nixlore.dev>
+In-Reply-To: <587057@nixpkgs.nixlore.dev>
+References: <587057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587064
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587057#issuecomment-7169527904
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f10ddd9506b86f024c770406098781645979906.
+26.11 has now branched off
