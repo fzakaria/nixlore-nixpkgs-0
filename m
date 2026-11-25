@@ -1,30 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: drop
-Date: Wed, 25 Nov 2026 18:48:09 +0000
-Message-ID: <593172.c7171420073@nixpkgs.nixlore.dev>
-In-Reply-To: <593172@nixpkgs.nixlore.dev>
-References: <593172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nest-cli: 12.0.12 -> 12.0.15
+Date: Wed, 25 Nov 2026 18:48:54 +0000
+Message-ID: <593225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593172#issuecomment-7171420073
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/ipfs/ipget README:
+Bot-based backport to `release-26.11`, triggered by a label in #592955.
 
-> [!IMPORTANT]
-> **This project is no longer maintained and the repository is archived.**
->
-> Use [`ipfs get`](https://docs.ipfs.tech/reference/kubo/cli/#ipfs-get) from
-> [Kubo](https://github.com/ipfs/kubo) instead. It serves this use case better:
-> same downloads, one less tool to keep up to date, and a node that stays warm
-> between fetches rather than starting from nothing each time.
->
-> The published binaries stay up and keep working, but there will be no further
-> releases, dependency updates, or security fixes.
->
-> The repository can be unarchived, but only for a named maintainer who commits
-> to keeping it up. If that is you, reach out to the
-> [IPFS Foundation](https://ipfsfoundation.org/about/).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593225
+base-commit: 764aa1bae243aff3d373131ded9e915a95faaa98
