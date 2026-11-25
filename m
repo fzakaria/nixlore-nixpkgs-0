@@ -1,34 +1,24 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pythonocc-core: fix build with swig 4.5
-Date: Wed, 25 Nov 2026 21:20:19 +0000
-Message-ID: <593288.patch.e6c28803ff0f@nixpkgs.nixlore.dev>
-In-Reply-To: <593288@nixpkgs.nixlore.dev>
-References: <593288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.nanomsg: rename from nanomsg-python
+Date: Wed, 25 Nov 2026 21:22:27 +0000
+Message-ID: <593289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593288/commits/e6c28803ff0f7a79112a13455bda472f49a4dd5a
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pythonocc-core/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #593203.
 
-diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
-index 7e2b087c44e0..953aa4bb2e30 100644
---- a/pkgs/development/python-modules/pythonocc-core/default.nix
-+++ b/pkgs/development/python-modules/pythonocc-core/default.nix
-@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-fni6crPs58e8MUr2SfVHVD5nPFIEQcOfuAMLXJlWg88=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'find_package(SWIG 4.2.1...4.4.1 REQUIRED)' 'find_package(SWIG 4.2.1...4.5.1 REQUIRED)'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     swig
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593289
+base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
