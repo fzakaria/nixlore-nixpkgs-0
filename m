@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libresidfp: 1.2.3 -> 1.3.0
-Date: Wed, 25 Nov 2026 14:56:21 +0000
-Message-ID: <593117.patch.b19c37079b01@nixpkgs.nixlore.dev>
-In-Reply-To: <593117@nixpkgs.nixlore.dev>
-References: <593117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] rocqPackages.simple-io: 1.11.0 -> 1.12.0
+Date: Wed, 25 Nov 2026 14:56:44 +0000
+Message-ID: <593118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593117/commits/b19c37079b017edb209c4ce8d9a4ae20a0698304
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libresidfp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592979.
 
-diff --git a/pkgs/by-name/li/libresidfp/package.nix b/pkgs/by-name/li/libresidfp/package.nix
-index 5ec3c05445a3..f217d3cab464 100644
---- a/pkgs/by-name/li/libresidfp/package.nix
-+++ b/pkgs/by-name/li/libresidfp/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libresidfp";
--  version = "1.2.3";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "libresidfp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F3EjOqEcv1JfoEPyA72NRK4FoAbb5Zbhg2FVZ3VRbkM=";
-+    hash = "sha256-MvPunmRmrjiEWE2434OzMPP7zkPHtoRWDzH6KknWtBA=";
-   };
- 
-   strictDeps = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593118
+base-commit: d052ebf67904d9e16531e69c92766d219ee6d639
