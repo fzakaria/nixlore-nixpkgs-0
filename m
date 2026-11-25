@@ -1,51 +1,44 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] swift-corelibs-libdispatch: fix set but not used error with Clang 23
-Date: Wed, 25 Nov 2026 17:58:21 +0000
-Message-ID: <593194.patch.7bdb1cd5d982@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] swiftPackages.stdlib: disable LTO when Nixpkgs Clang newer than LLD
+Date: Wed, 25 Nov 2026 17:58:22 +0000
+Message-ID: <593194.patch.08d6bf4c591b@nixpkgs.nixlore.dev>
 In-Reply-To: <593194@nixpkgs.nixlore.dev>
 References: <593194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593194/commits/7bdb1cd5d98277a90792d3b33e07929367307ec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593194/commits/08d6bf4c591b08925169fb155479feb260c8d1ef
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Using LLD from Nixpkgs with Swift crashes during LTO. Using the Swift
+LLVM fork’s LLD with Clang from Nixpgks fails due to invalid bitcode.
+Only use LTO (and LLD) when the Swift LLVM fork’s version is at least as
+new as the one in Nixpkgs, which should support upstream’s bitcode plus
+whatever changes have been made to support Swift.
 ---
- .../sw/swift-corelibs-libdispatch/patches/6.2/default.nix  | 5 +++++
- .../sw/swift-corelibs-libdispatch/patches/6.4/default.nix  | 7 ++++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ .../compilers/swift/by-name/st/stdlib/package.nix        | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix
-index 34087594b748..6ed4fb78d476 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix
-@@ -9,4 +9,9 @@
-     url = "https://github.com/swiftlang/swift-corelibs-libdispatch/commit/38872e2d44d66d2fb94186988509defc734888a5.patch?full_index=1";
-     hash = "sha256-BXTv79ej93CBrHtEzHDu+3WkIfzEctwyqBoPkNQQkAA=";
-   })
-+  # Fixes `error: variable '_dispatch_program_is_probably_callback_driven' set but not used` error with Clang 23.
-+  (fetchpatch2 {
-+    url = "https://github.com/swiftlang/swift-corelibs-libdispatch/commit/d545f73a398604cd4cd495ca5b1e74f24d0d72e5.patch?full_index=1";
-+    hash = "sha256-9drePQi6nILy7ti4CIxqPWmfLEJ8j4OS7DLxl/9DOy8=";
-+  })
- ]
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.4/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.4/default.nix
-index 9b6c1f1a3bab..c9c7af71020c 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.4/default.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.4/default.nix
-@@ -1,7 +1,12 @@
--{ }:
-+{ fetchpatch2 }:
+diff --git a/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix b/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
+index e510eb16bc04..5a95fc539a11 100644
+--- a/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
++++ b/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
+@@ -13,8 +13,15 @@ let
+   libraryExtension = stdenv.hostPlatform.extensions.library;
  
- [
-   ./0001-gnu-install-dirs.patch
-   # Nixpkgs includes `sys/cdefs.h` from Alpine, which breaks the build due to `-Werror`.
-   ../6.2/0002-Don-t-include-sys-cdefs-on-Musl.patch
-+  # Fixes `error: variable '_dispatch_program_is_probably_callback_driven' set but not used` error with Clang 23.
-+  (fetchpatch2 {
-+    url = "https://github.com/swiftlang/swift-corelibs-libdispatch/commit/d545f73a398604cd4cd495ca5b1e74f24d0d72e5.patch?full_index=1";
-+    hash = "sha256-9drePQi6nILy7ti4CIxqPWmfLEJ8j4OS7DLxl/9DOy8=";
-+  })
- ]
+   enableLTO =
++    let
++      swiftLlvmMajor = lib.versions.major llvmPackages.release_version;
++      upstreamLlvmMajor = lib.versions.major llvmPackages_upstream.release_version;
++    in
++    # LTO requires using LLD from the Swift LLVM fork, but the fork’s LLVM version needs to be at least as new as the
++    # default LLVM version in Nixpkgs. Otherwise, Clang may generate bitcode it does not understand.
++    lib.versionAtLeast swiftLlvmMajor upstreamLlvmMajor
+     # Swift 6.2 is used as a bootstrap compiler. Disable LTO for its stdlib to improve build time.
+-    lib.versions.majorMinor swift_release != "6.2"
++    && lib.versions.majorMinor swift_release != "6.2"
+     # Enabling LTO in the stdlib causes `swiftc` to crash in the `MandatoryAllocBoxToStack` pass on aarch64-linux
+     && !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+   toolLTO = lib.cmakeFeature "SWIFT_TOOLS_ENABLE_LTO" "thin";
