@@ -1,51 +1,61 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixpkgs-vet: multi-by-name tests
-Date: Wed, 25 Nov 2026 05:30:30 +0000
-Message-ID: <592831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixpkgs-vet: 0.3.5 -> 0.0.0+multi-by-name
+Date: Wed, 25 Nov 2026 05:30:31 +0000
+Message-ID: <592831.patch.4777ed571ce7@nixpkgs.nixlore.dev>
+In-Reply-To: <592831@nixpkgs.nixlore.dev>
+References: <592831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592831/commits/4777ed571ce7c09cbf36c10136a9947a78e73852
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for testing my nixpkgs-vet pr
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592831
-base-commit: 0f05b602eed046fed4621ad506b8ebb74b347c44
+ nixpkgs-vet.json                        |  8 ++++++++
+ pkgs/by-name/ni/nixpkgs-vet/package.nix | 10 +++++-----
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+ create mode 100644 nixpkgs-vet.json
+
+diff --git a/nixpkgs-vet.json b/nixpkgs-vet.json
+new file mode 100644
+index 000000000000..87fc8582af69
+--- /dev/null
++++ b/nixpkgs-vet.json
+@@ -0,0 +1,8 @@
++{
++  "package_sets": [
++    {
++      "by_name_subpath": "pkgs/by-name",
++      "attr_path": []
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+index bb662936aa73..99da027035c6 100644
+--- a/pkgs/by-name/ni/nixpkgs-vet/package.nix
++++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nixpkgs-vet";
+-  version = "0.3.5";
++  version = "0.0.0+multi-by-name";
+ 
+   src = fetchFromGitHub {
+-    owner = "NixOS";
++    owner = "quantenzitrone";
+     repo = "nixpkgs-vet";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-/nsrAxoZIVzpDFcg7m1frR6NrrmagHyxGfuQG7IunEw=";
++    rev = "bafbeff7510eb66dc5dc925afe82190d76dd8cfe";
++    hash = "sha256-TouxmNnE8kGldOq9tUJlwROW7SxKlWTZ/aG+GDynWSM=";
+   };
+ 
+-  cargoHash = "sha256-7B3xRkbHTLuz3SuhdCDeWyTAjmaNivTOKy/FwVUT1V8=";
++  cargoHash = "sha256-RVZ3HgTkDmu+lbrNxGw4oQIatJE3Td23bI71+Y8cUrw=";
+ 
+   doCheck = false;
+ 
