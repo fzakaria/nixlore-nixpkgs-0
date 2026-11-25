@@ -1,51 +1,31 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adbc-driver-flightsql: use finalAttrs.version in fetchPypi
-Date: Wed, 25 Nov 2026 15:57:41 +0000
-Message-ID: <593142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adbc-driver-flightsql: use finalAttrs.version in fetchPypi
+Date: Wed, 25 Nov 2026 15:57:42 +0000
+Message-ID: <593142.patch.d25d7a4c9e74@nixpkgs.nixlore.dev>
+In-Reply-To: <593142@nixpkgs.nixlore.dev>
+References: <593142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593142/commits/d25d7a4c9e749eb1a738ed0b100a87a46a7e7007
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs.version in fetchPypi
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593142
-base-commit: c589d36d2e568971ced3c50fd510f22e0d160e33
+ .../python-modules/adbc-driver-flightsql/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/adbc-driver-flightsql/default.nix b/pkgs/development/python-modules/adbc-driver-flightsql/default.nix
+index 09d95edbccbc..c87c66084915 100644
+--- a/pkgs/development/python-modules/adbc-driver-flightsql/default.nix
++++ b/pkgs/development/python-modules/adbc-driver-flightsql/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
+   # nixpkgs-update: no auto update
+   src = fetchPypi {
+     pname = "adbc_driver_flightsql";
+-    inherit (finalAttrs) version;
++    version = finalAttrs.version;
+     hash = "sha256-sGer82TlJTwDPOht0fgxnrR4DSZu3cmzZssaEUna+cE=";
+   };
+ 
