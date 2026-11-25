@@ -1,42 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubiswitch: 0.18 -> 0.19
-Date: Wed, 25 Nov 2026 18:27:17 +0000
-Message-ID: <592947.c7170929470@nixpkgs.nixlore.dev>
-In-Reply-To: <592947@nixpkgs.nixlore.dev>
-References: <592947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 12.0.12 -> 12.0.15
+Date: Wed, 25 Nov 2026 18:33:30 +0000
+Message-ID: <592955.r6062951467@nixpkgs.nixlore.dev>
+In-Reply-To: <592955@nixpkgs.nixlore.dev>
+References: <592955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592947#issuecomment-7170929470
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592955#pullrequestreview-6062951467
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 592947`
-Commit: [`ec380fd953933256f9bed0faf3244838f321576f`](https://github.com/NixOS/nixpkgs/commit/ec380fd953933256f9bed0faf3244838f321576f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec380fd953933256f9bed0faf3244838f321576f..pull/592947/head))
-Merge: [`e8840f464c72b91ddc2cbb5839c6de06dee3d1ec`](https://github.com/NixOS/nixpkgs/commit/e8840f464c72b91ddc2cbb5839c6de06dee3d1ec)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45674823388/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- yubiswitch
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
