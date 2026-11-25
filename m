@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-cli: 1.10.0 -> 1.10.1
-Date: Wed, 25 Nov 2026 19:18:23 +0000
-Message-ID: <593238.patch.37509312b71a@nixpkgs.nixlore.dev>
-In-Reply-To: <593238@nixpkgs.nixlore.dev>
-References: <593238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 19.5.8 -> 19.5.9
+Date: Wed, 25 Nov 2026 19:19:55 +0000
+Message-ID: <593199.c7172148021@nixpkgs.nixlore.dev>
+In-Reply-To: <593199@nixpkgs.nixlore.dev>
+References: <593199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593238/commits/37509312b71aeee5e5b983203990d02e006f6df0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593199#issuecomment-7172148021
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/temporal-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/temporal-cli/package.nix b/pkgs/by-name/te/temporal-cli/package.nix
-index aecb95aee404..474f32891271 100644
---- a/pkgs/by-name/te/temporal-cli/package.nix
-+++ b/pkgs/by-name/te/temporal-cli/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "temporal-cli";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o9sz85CZpAuKbXqp0IUG1t11eT9DSEWPKmPg7Rg4kAY=";
-+    hash = "sha256-Ob1F4H9m6uM4+j5TNKJ4a8rkiChtscCGePGuJYXnJ8s=";
-   };
- 
--  vendorHash = "sha256-yuPnRMuPSAzIQCaiStlz5aZRpymZCLowgcGbglhQ4JM=";
-+  vendorHash = "sha256-ceAy/fQ2v03SOwOtYEiey60NelpYXcBRxesPaMRzzUM=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593199 --additional-package nixosTests.gitlab.gitlab`
+Commit: `c5986b8fd298d6249ed8379bf7855820d7ff6bbe`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.gitlab.gitlab
+
+  ✅ 5 packages built:
+
+- gitaly
+- gitlab-pages
+- gitlab-workhorse
+- gitlab
+- gitlab-ee
