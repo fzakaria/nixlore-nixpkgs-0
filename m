@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.13.3 -> 0.13.4
-Date: Wed, 25 Nov 2026 01:00:23 +0000
-Message-ID: <591493.merged.1795568423@nixpkgs.nixlore.dev>
-In-Reply-To: <591493@nixpkgs.nixlore.dev>
-References: <591493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [26.05] gitea: 1.27.3 -> 28.4.0
+Date: Wed, 25 Nov 2026 07:28:03 +0000
+Message-ID: <591472.merged.1795591683@nixpkgs.nixlore.dev>
+In-Reply-To: <591472@nixpkgs.nixlore.dev>
+References: <591472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591472
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56700ee7b6b32dfc4a4da3bdda7696dae339d800.
+Merged into release-26.05 as 821d02d2c30168521fd01b84ac5825f102009fe5.
