@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raiderio-client: 6.0.4 -> 6.0.6
-Date: Wed, 25 Nov 2026 17:58:51 +0000
-Message-ID: <593196.patch.7499488b3bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <593196@nixpkgs.nixlore.dev>
-References: <593196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ics-query: relax deps and fix build
+Date: Wed, 25 Nov 2026 18:00:27 +0000
+Message-ID: <593192.c7170306719@nixpkgs.nixlore.dev>
+In-Reply-To: <593192@nixpkgs.nixlore.dev>
+References: <593192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593196/commits/7499488b3bf5d6ff7066d575cca6eb2fe5ed96ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593192#issuecomment-7170306719
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raiderio-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/raiderio-client/package.nix b/pkgs/by-name/ra/raiderio-client/package.nix
-index 82d8f2271bb4..4e3449aac9bd 100644
---- a/pkgs/by-name/ra/raiderio-client/package.nix
-+++ b/pkgs/by-name/ra/raiderio-client/package.nix
-@@ -8,12 +8,12 @@
- 
- let
-   pname = "raiderio-client";
--  version = "6.0.4";
-+  version = "6.0.6";
- 
-   sources = {
-     x86_64-linux = {
-       arch = "x86_64";
--      hash = "sha256-gWTkiuexMe79AwJ2aQSMzo5C89ONmhsstKEOVm2Z0o8=";
-+      hash = "sha256-v5fub2YNql3kiL7nNdhXyS3OuYftgUKIcIM8Q2voJ/s=";
-     };
-     aarch64-linux = {
-       arch = "arm64";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 593192`
+Commit: [`b0622960170bdc60904244ff001b3e84abeb8634`](https://github.com/NixOS/nixpkgs/commit/b0622960170bdc60904244ff001b3e84abeb8634) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0622960170bdc60904244ff001b3e84abeb8634..pull/593192/head))
+Merge: [`bedc6eb70c0847ca1912204b5179d23e6e58d94c`](https://github.com/NixOS/nixpkgs/commit/bedc6eb70c0847ca1912204b5179d23e6e58d94c)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45669742449/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ics-query
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ics-query
