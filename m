@@ -1,36 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.aksarc: 1.5.62 -> 1.5.117
-Date: Wed, 25 Nov 2026 12:27:48 +0000
-Message-ID: <593027.c7162406075@nixpkgs.nixlore.dev>
-In-Reply-To: <593027@nixpkgs.nixlore.dev>
-References: <593027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-components.philips-sonicare-ble: 0.35.0 -> 0.36.0
+Date: Wed, 25 Nov 2026 12:29:48 +0000
+Message-ID: <593030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593027#issuecomment-7162406075
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #592380.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593027`
-Commit: [`8dcc985ef326f8778f6d47190d8c165af8f038f8`](https://github.com/NixOS/nixpkgs/commit/8dcc985ef326f8778f6d47190d8c165af8f038f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8dcc985ef326f8778f6d47190d8c165af8f038f8..pull/593027/head))
-Merge: [`ce71f7bbd1989fda9872f32b3c56f6eadc3f32ab`](https://github.com/NixOS/nixpkgs/commit/ce71f7bbd1989fda9872f32b3c56f6eadc3f32ab)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45613671373/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- azure-cli-extensions.aksarc
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- azure-cli-extensions.aksarc
+GitHub: https://github.com/NixOS/nixpkgs/pull/593030
+base-commit: 69561c0b2c6cdc8eb4e709779f4e699998de4de8
