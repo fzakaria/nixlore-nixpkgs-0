@@ -1,34 +1,51 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.acrcssc: relax croniter and oras dependencies
-Date: Wed, 25 Nov 2026 12:02:48 +0000
-Message-ID: <593019.patch.9a40b27e3bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <593019@nixpkgs.nixlore.dev>
-References: <593019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] webeep-sync: support aarch64-linux
+Date: Wed, 25 Nov 2026 12:03:38 +0000
+Message-ID: <593020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593019/commits/9a40b27e3bb349acae7b476bd75b0a5179f92142
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593020
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Adds support for aarch64-linux on webeep-sync package and adds myself as co-maintainer
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index b0bc787999af..ecca6cc32ebc 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -24,6 +24,10 @@
-       croniter
-       oras
-     ];
-+    pythonRelaxDeps = [
-+      "croniter"
-+      "oras"
-+    ];
-     meta.maintainers = with lib.maintainers; [ techknowlogick ];
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593020
+base-commit: 5556d588303656d0a5db46c0e544bd8b9b6f86ac
