@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "shirok1" <shirok1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.32.0 -> 2.0.1
-Date: Tue, 24 Nov 2026 21:08:11 +0000
-Message-ID: <590323.merged.1795554491@nixpkgs.nixlore.dev>
-In-Reply-To: <590323@nixpkgs.nixlore.dev>
-References: <590323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.xiaomi-weather: init at 0.1.0
+Date: Wed, 25 Nov 2026 02:23:19 +0000
+Message-ID: <590280.c7150656751@nixpkgs.nixlore.dev>
+In-Reply-To: <590280@nixpkgs.nixlore.dev>
+References: <590280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590323
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590280#issuecomment-7150656751
+X-GitHub-Login: shirok1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1eb9f6dd3c82156f6d542c4cefe479df1ac0ff5.
+Close in favor of #592291
