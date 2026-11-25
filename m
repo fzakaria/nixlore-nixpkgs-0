@@ -1,53 +1,42 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli-extensions.attestation: 1.0.0 -> 1.0.2
-Date: Wed, 25 Nov 2026 12:34:16 +0000
-Message-ID: <593034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli-extensions.attestation: 1.0.0 -> 1.0.2
+Date: Wed, 25 Nov 2026 12:34:17 +0000
+Message-ID: <593034.patch.febc80bbd552@nixpkgs.nixlore.dev>
+In-Reply-To: <593034@nixpkgs.nixlore.dev>
+References: <593034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593034/commits/febc80bbd5526597bd1a3f489b86f54d657c9856
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352568721
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593034
-base-commit: bd06822f40dc3619006008e04fd5e8f019e336de
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index b0bc787999af..c4f3df30b0f0 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -115,13 +115,15 @@
+ 
+   attestation = mkAzExtension {
+     pname = "attestation";
+-    version = "1.0.0";
+-    url = "https://azcliprod.blob.core.windows.net/cli-extensions/attestation-1.0.0-py3-none-any.whl";
+-    hash = "sha256-5YJ3wpIhTjsKHmbeXFI0De3yX1x8NWRgsgJZ1frO70Y=";
++    version = "1.0.2";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/attestation-1.0.2-py3-none-any.whl";
++    hash = "sha256-NYSYItwXqlaMt34cyowVNnPOd9XB/eW6Evun5jROH5I=";
+     description = "Microsoft Azure Command-Line Tools AttestationManagementClient Extension";
+     propagatedBuildInputs = with python3Packages; [
+       pyjwt
+     ];
++    # pinned to pyjwt~=2.13.0, but works with newer pyjwt
++    pythonRelaxDeps = [ "pyjwt" ];
+     meta.maintainers = with lib.maintainers; [ techknowlogick ];
+   };
+ 
