@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pycoin: disable test requiring network
-Date: Wed, 25 Nov 2026 21:25:06 +0000
-Message-ID: <593293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycoin: disable test requiring network
+Date: Wed, 25 Nov 2026 21:25:07 +0000
+Message-ID: <593293.patch.688a1e519e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <593293@nixpkgs.nixlore.dev>
+References: <593293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593293/commits/688a1e519e0f304e28dacc307c1f05efc372b314
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591034.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit a4945655e9305eb2395051cbf28c418753e19a47)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593293
-base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
+ pkgs/development/python-modules/pycoin/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/pycoin/default.nix b/pkgs/development/python-modules/pycoin/default.nix
+index fc5fd66794e6..39c813ec3a6c 100644
+--- a/pkgs/development/python-modules/pycoin/default.nix
++++ b/pkgs/development/python-modules/pycoin/default.nix
+@@ -31,6 +31,7 @@ buildPythonPackage rec {
+     "ServicesTest"
+     "test_tx_pay_to_opcode_list_txt"
+     "test_tx_fetch_unspent"
++    "test_tx_ignored_locktime_txt"
+     "test_tx_with_gpg"
+   ];
+ 
