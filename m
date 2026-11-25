@@ -1,17 +1,28 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sxbar: init at 1.0
-Date: Wed, 25 Nov 2026 17:01:41 +0000
-Message-ID: <591188.r6061683868@nixpkgs.nixlore.dev>
-In-Reply-To: <591188@nixpkgs.nixlore.dev>
-References: <591188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tayga: introduce RFC42 settings option
+Date: Wed, 25 Nov 2026 17:16:49 +0000
+Message-ID: <591242.c7169270277@nixpkgs.nixlore.dev>
+In-Reply-To: <591242@nixpkgs.nixlore.dev>
+References: <591242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591188#pullrequestreview-6061683868
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591242#issuecomment-7169270277
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+The test is passing and the rename modules seem to be working:
+```
+evaluation warning: The option `services.tayga.wkpfStrict' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.wkpf-strict'.
+evaluation warning: The option `services.tayga.log' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.log'.
+evaluation warning: The option `services.tayga.mappings' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.map'.
+evaluation warning: The option `services.tayga.ipv6.address' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.ipv6-addr'.
+evaluation warning: The option `services.tayga.ipv4.address' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.ipv4-addr'.
+evaluation warning: The option `services.tayga.wkpfStrict' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.wkpf-strict'.
+evaluation warning: The option `services.tayga.log' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.log'.
+evaluation warning: The option `services.tayga.mappings' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.map'.
+evaluation warning: The option `services.tayga.ipv6.address' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.ipv6-addr'.
+evaluation warning: The option `services.tayga.ipv4.address' defined in `/nixos/tests/tayga.nix' has been renamed to `services.tayga.settings.ipv4-addr'.
+```
+I would just add a release note.
