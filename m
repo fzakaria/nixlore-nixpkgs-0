@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open Asset Import Library Assimp Collada Loader ColladaLoader.cpp CreateAnimation out-of-bounds write
-Date: Wed, 25 Nov 2026 07:45:40 +0000
-Message-ID: <592904@nixpkgs.nixlore.dev>
+Subject: Open Asset Import Library Assimp ColladaLoader.cpp CreateMesh out-of-bounds
+Date: Wed, 25 Nov 2026 07:45:42 +0000
+Message-ID: <592905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592905
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3632)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3633)
 
-## [CVE-2026-134779](https://tracker.security.nixos.org/suggestions/by-id/77919) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-134779))
+## [CVE-2026-134782](https://tracker.security.nixos.org/suggestions/by-id/77883) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-134782))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: 8bit
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -34,7 +34,7 @@ Content-Transfer-Encoding: 8bit
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,17 +49,17 @@ Content-Transfer-Encoding: 8bit
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
 
-**Open Asset Import Library Assimp Collada Loader ColladaLoader.cpp CreateAnimation out-of-bounds write**
-A weakness has been identified in Open Asset Import Library Assimp up to 6.0.6. The affected element is the function Assimp::ColladaLoader::CreateAnimation of the file code/AssetLib/Collada/ColladaLoader.cpp of the component Collada Loader. This manipulation of the argument mSize causes out-of-bounds write. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The pull request to fix this issue awaits acceptance.
+**Open Asset Import Library Assimp ColladaLoader.cpp CreateMesh out-of-bounds**
+A flaw has been found in Open Asset Import Library Assimp up to 6.0.6. This impacts the function Assimp::ColladaLoader::CreateMesh of the file code/AssetLib/Collada/ColladaLoader.cpp. Executing a manipulation can lead to out-of-bounds read. The attack can be launched remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.
 
 ### References
 
-- [VDB-442130 | Open Asset Import Library Assimp Collada Loader ColladaLoader.cpp CreateAnimation out-of-bounds write](https://vuldb.com/vuln/442130) (`vdb-entry`, `technical-description`)
-- [VDB-442130 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/442130/cti) (`signature`, `permissions-required`)
-- [CVE-2026-134779 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-134779) (`third-party-advisory`)
-- [Submit #1053803 | assimp <= 6.0.5 and master Out-of-bounds Write](https://vuldb.com/submit/1053803) (`third-party-advisory`)
-- https://github.com/PassMoon/CVE-application/tree/main/assimp-3-copy-move-oob-write (`exploit`)
-- https://github.com/assimp/assimp/pull/6961 (`patch`, `issue-tracking`)
+- [VDB-442133 | Open Asset Import Library Assimp ColladaLoader.cpp CreateMesh out-of-bounds](https://vuldb.com/vuln/442133) (`vdb-entry`, `technical-description`)
+- [VDB-442133 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/442133/cti) (`signature`, `permissions-required`)
+- [CVE-2026-134782 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-134782) (`third-party-advisory`)
+- [Submit #1053806 | assimp master and <=6.0.5 Out-of-bounds Write](https://vuldb.com/submit/1053806) (`third-party-advisory`)
+- https://github.com/PassMoon/CVE-application/tree/main/assimp-6-colladaloader-785 (`exploit`)
+- https://github.com/assimp/assimp/pull/6922 (`issue-tracking`, `patch`)
 
 ## Affected packages
 
@@ -73,4 +73,4 @@ A weakness has been identified in Open Asset Import Library Assimp up to 6.0.6. 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592904
+GitHub: https://github.com/NixOS/nixpkgs/issues/592905
