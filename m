@@ -1,15 +1,15 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-lancache-prefill: 3.6.1 -> 3.7.2
-Date: Wed, 25 Nov 2026 15:03:16 +0000
-Message-ID: <591226.merged.1795618996@nixpkgs.nixlore.dev>
-In-Reply-To: <591226@nixpkgs.nixlore.dev>
-References: <591226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pq-cli: 1.0.4 -> 1.1.0
+Date: Wed, 25 Nov 2026 15:12:14 +0000
+Message-ID: <591205.merged.1795619534@nixpkgs.nixlore.dev>
+In-Reply-To: <591205@nixpkgs.nixlore.dev>
+References: <591205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591205
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 157d6b0a8e3fcdb9884e0324a362434965974104.
+Merged into master as 6e58fd8b236d65825926fb80d080b323266b3c5c.
