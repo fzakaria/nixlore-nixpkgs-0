@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] buildGoModule: force common system libs
-Date: Wed, 25 Nov 2026 08:03:38 +0000
-Message-ID: <592823.c7156559216@nixpkgs.nixlore.dev>
-In-Reply-To: <592823@nixpkgs.nixlore.dev>
-References: <592823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] olivetin-3k: 3000.21.0 -> 3000.22.0
+Date: Wed, 25 Nov 2026 08:05:00 +0000
+Message-ID: <592873.merged.1795593900@nixpkgs.nixlore.dev>
+In-Reply-To: <592873@nixpkgs.nixlore.dev>
+References: <592873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592823#issuecomment-7156559216
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592873
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What i wonder is: Is there any half-way-decent way to find these automatically? Like, something similar to what we did for rust reading lock files / vendor tarballs, grepping for CGO directives, flagging include directives like `-lcrypto` and `-lssl` in there and then manually see what we need to do to make those happen? This is a good start, but i have trouble believing sqlite, duckdb and zstd are the only things we can/should devendor here.
+Merged into release-26.11 as db6ee59a86d4439a30fa9a7acf8d5774d8c0d208.
