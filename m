@@ -1,42 +1,57 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.580.2 -> 2.580.3
-Date: Wed, 25 Nov 2026 18:05:44 +0000
-Message-ID: <593200.patch.3a63040cf40b@nixpkgs.nixlore.dev>
-In-Reply-To: <593200@nixpkgs.nixlore.dev>
-References: <593200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] px0: 0.1.4 -> 0.1.21
+Date: Wed, 25 Nov 2026 18:06:21 +0000
+Message-ID: <593201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593200/commits/3a63040cf40bb477dd125b8331f3c69191657140
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593201
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.jenkins.io/changelog-stable/#v2.580.3
+Update px0 from 0.1.4 to 0.1.21.
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+- Changelog: https://github.com/px0-ai/px0/releases/tag/v0.1.21
+
+Upstream now generates `web/app.js` with `scripts/build-web.js`, which needs only Node. Run it in `preBuild`. The tests need `git` and, on Darwin, local networking, so set `__darwinAllowLocalNetworking`. Skip `TestStaticAssetServing`, because the source tag does not contain the bundled Mermaid script.
+
+`nixpkgs-review` passes for this commit on x86_64-linux, aarch64-linux and aarch64-darwin: https://github.com/NixOS/nixpkgs/pull/593201#issuecomment-7173048048
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/je/jenkins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
-index f4975210c591..d2344d6eab74 100644
---- a/pkgs/by-name/je/jenkins/package.nix
-+++ b/pkgs/by-name/je/jenkins/package.nix
-@@ -18,14 +18,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "jenkins";
--  version = "2.580.2";
-+  version = "2.580.3";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${finalAttrs.version}/jenkins.war";
--    hash = "sha256-2YAy0kAcVAo1YTqC7TWJIfzzFm1ebqqvYKeUGEW+MlE=";
-+    hash = "sha256-OfadvUHXiwUBg2hPgeLrWBvwMu0cUp5dj6iIS1/QYuI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/593201
+base-commit: 353fa5fbe70ffeb85e325d69a6911738f750b088
