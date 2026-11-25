@@ -1,50 +1,39 @@
-From: "Alex Ionescu" <github@ionescu.sh>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] owntracks-recorder: 1.0.1 -> 1.0.7
-Date: Wed, 25 Nov 2026 10:07:18 +0000
-Message-ID: <592968.patch.a1bb679e06e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] bzflag: 2.4.30 -> 2.4.32
+Date: Wed, 25 Nov 2026 10:07:19 +0000
+Message-ID: <592968.patch.6f6d790acf2c@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/a1bb679e06e964b06eface85fd8cfac7ea2d508c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/6f6d790acf2ce4ae450edcf50f9b3a0305a9b917
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04165a26294843f2bba3e015874b15e644b4f5d7)
+(cherry picked from commit fd5c6d4583c8fd9c8a791a0071ce78e7f828be2f)
 ---
- pkgs/by-name/ow/owntracks-recorder/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/bz/bzflag/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ow/owntracks-recorder/package.nix b/pkgs/by-name/ow/owntracks-recorder/package.nix
-index 39a92e35e288..4d8c57882a1d 100644
---- a/pkgs/by-name/ow/owntracks-recorder/package.nix
-+++ b/pkgs/by-name/ow/owntracks-recorder/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/by-name/bz/bzflag/package.nix b/pkgs/by-name/bz/bzflag/package.nix
+index ae167ba45cd2..179e8a470c68 100644
+--- a/pkgs/by-name/bz/bzflag/package.nix
++++ b/pkgs/by-name/bz/bzflag/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "owntracks-recorder";
--  version = "1.0.1";
-+  version = "1.0.7";
+   pname = "bzflag";
+-  version = "2.4.30";
++  version = "2.4.32";
  
    src = fetchFromGitHub {
-     owner = "owntracks";
-     repo = "recorder";
-     rev = finalAttrs.version;
--    hash = "sha256-/nLt8R8s3k6MQhtMXOLUDluuU7eNwZGYh5/km8tXtiE=";
-+    hash = "sha256-kob2hKz8sgMhJbZP7kE7Seo4n2+TAw0a8Pd2c73ptJs=";
+     owner = "BZFlag-Dev";
+     repo = "bzflag";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6lW3w1n1ZFs+Iw2wd0aJJpSSnymzkNmVLAgreW4l/6k=";
++    hash = "sha256-gy9nRAMk+XGEnCVzweUB8JPzgRyBWflPSAoNAcwrV5k=";
    };
  
    nativeBuildInputs = [
-@@ -42,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.getDev libsodium)
-   ];
- 
-+  # Upstream only links in `libm` when `WITH_LUA = no`, and otherwise expects lua's pkg-config to provide it.
-+  # The lua pkg-config in nixpkgs doesn't provide it, so we have to link it in explictily.
-+  makeFlags = [ "LIBLM=yes" ];
-+
-   configurePhase = ''
-     runHook preConfigure
- 
