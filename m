@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basalt: 0.13.0 -> 0.14.0
-Date: Wed, 25 Nov 2026 18:37:57 +0000
-Message-ID: <593219.patch.f6dd990f656a@nixpkgs.nixlore.dev>
-In-Reply-To: <593219@nixpkgs.nixlore.dev>
-References: <593219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-security: 0.1.31 -> 0.11.0
+Date: Wed, 25 Nov 2026 18:39:02 +0000
+Message-ID: <593210.c7171203597@nixpkgs.nixlore.dev>
+In-Reply-To: <593210@nixpkgs.nixlore.dev>
+References: <593210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593219/commits/f6dd990f656a3f2e798ec2ef6903141216fd2354
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593210#issuecomment-7171203597
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/basalt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/basalt/package.nix b/pkgs/by-name/ba/basalt/package.nix
-index 4191330691c8..0e13a26f6e30 100644
---- a/pkgs/by-name/ba/basalt/package.nix
-+++ b/pkgs/by-name/ba/basalt/package.nix
-@@ -7,7 +7,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "basalt";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "erikjuhani";
-     repo = "basalt";
-     tag = "basalt/v${finalAttrs.version}";
--    hash = "sha256-6iPM2Q5XwBxprEKAQhJC+QMYYzitIItRXI5hVAMbiy8=";
-+    hash = "sha256-befW+AvSuKyJb53iLqhpxEEb262O8E5epObFMWnx1GE=";
-   };
- 
--  cargoHash = "sha256-UpuPYM5WOSvLbJGAxlLdqFvNSHxo1puAzBpRT4yVy0A=";
-+  cargoHash = "sha256-l+5eMw79ZX2jca3YyQjsJzA1BYNUfFALgHbgXb63Ehk=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593210`
+Commit: [`29f7e2c0258ef9b8da729b949c85da51a5222f4f`](https://github.com/NixOS/nixpkgs/commit/29f7e2c0258ef9b8da729b949c85da51a5222f4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29f7e2c0258ef9b8da729b949c85da51a5222f4f..pull/593210/head))
+Merge: [`3c5194ddc91e9c003d73531dd1ec84fdef90185e`](https://github.com/NixOS/nixpkgs/commit/3c5194ddc91e9c003d73531dd1ec84fdef90185e)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45674907134/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- codex-security
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- codex-security
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- codex-security
