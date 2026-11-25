@@ -1,53 +1,46 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iio-oscilloscope: fix build with glibc 2.44
-Date: Wed, 25 Nov 2026 20:15:12 +0000
-Message-ID: <593261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iio-oscilloscope: fix build with glibc 2.44
+Date: Wed, 25 Nov 2026 20:15:13 +0000
+Message-ID: <593261.patch.4c29e88ed30b@nixpkgs.nixlore.dev>
+In-Reply-To: <593261@nixpkgs.nixlore.dev>
+References: <593261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593261/commits/4c29e88ed30b54e8d2dd746ca736b231ff8fa28c
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352606724
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593261
-base-commit: 0520529dae57d35f9e91d5da23fc76f8d0ecd05e
+ pkgs/by-name/ii/iio-oscilloscope/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ii/iio-oscilloscope/package.nix b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+index b7629281cdc8..4626dd58bdb2 100644
+--- a/pkgs/by-name/ii/iio-oscilloscope/package.nix
++++ b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   pkg-config,
+   wrapGAppsHook3,
+@@ -32,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-lAP8rI1YnBMmwWBDxfQOV5W8NYscQbb7lh/ZhG893p0=";
+   };
+ 
++  patches = [
++    # Fix -Wdiscarded-qualifiers errors with glibc 2.44's const-preserving strchr
++    (fetchpatch2 {
++      url = "https://github.com/analogdevicesinc/iio-oscilloscope/commit/1e2b49ac934c352d3698d874e00c1d35cf36a2a8.patch?full_index=1";
++      hash = "sha256-KzIPYNJXBIssdBQ4obD4QwfBSfgiQ2AcBc6GWhAOwIM=";
++    })
++  ];
++
+   postPatch = ''
+     # error: 'idx' may be used uninitialized
+     substituteInPlace plugins/lidar.c --replace-fail "int i, j, idx;" "int i, j, idx = 0;"
