@@ -1,49 +1,49 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] dataspell: 2026.1.3.1 -> 2026.1.3.2
-Date: Wed, 25 Nov 2026 13:20:59 +0000
-Message-ID: <593063.patch.05f448ac08d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] goland: 2026.2.4 -> 2026.3.0.1
+Date: Wed, 25 Nov 2026 13:21:00 +0000
+Message-ID: <593063.patch.aede268e5d44@nixpkgs.nixlore.dev>
 In-Reply-To: <593063@nixpkgs.nixlore.dev>
 References: <593063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/05f448ac08d29960018a1a6262d5cc8a92c69094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/aede268e5d440521eb75f5bad620de96fe072663
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/dataspell/version.json | 16 ++++++++--------
+ pkgs/by-name/go/goland/version.json | 16 ++++++++--------
  1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/da/dataspell/version.json b/pkgs/by-name/da/dataspell/version.json
-index 567e4477968c..66f8616a614c 100644
---- a/pkgs/by-name/da/dataspell/version.json
-+++ b/pkgs/by-name/da/dataspell/version.json
+diff --git a/pkgs/by-name/go/goland/version.json b/pkgs/by-name/go/goland/version.json
+index e7fc60eef0d9..fabf1cd2d0c8 100644
+--- a/pkgs/by-name/go/goland/version.json
++++ b/pkgs/by-name/go/goland/version.json
 @@ -1,18 +1,18 @@
  {
--  "version": "2026.1.3.1",
--  "buildNumber": "261.27258.145",
-+  "version": "2026.1.3.2",
-+  "buildNumber": "261.27258.166",
+-  "version": "2026.2.4",
+-  "buildNumber": "262.11879.101",
++  "version": "2026.3.0.1",
++  "buildNumber": "263.7307.354",
    "urls": {
      "x86_64-linux": {
--      "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.1.tar.gz",
--      "hash": "sha256-2YfeqW/fHD+SsZSZnBxqitRVq4oEovBr1GGKr3yyq6s="
-+      "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.2.tar.gz",
-+      "hash": "sha256-ZRqP9AysRObwPiV2KSWNTkhL8euljAwMgu250OOBJ2A="
+-      "url": "https://download.jetbrains.com/go/goland-2026.2.4.tar.gz",
+-      "hash": "sha256-LZ7ZZrYwxGQEYgnwVxctLI260PGIc4oNRlyWDa6rgU0="
++      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1.tar.gz",
++      "hash": "sha256-aaTDH8VwtQVOK4SBF8pP0nmoAUochVCloGWZarOWTjU="
      },
      "aarch64-linux": {
--      "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.1-aarch64.tar.gz",
--      "hash": "sha256-OKnwjskJn794zmwT8BDgn1CI1dhhh2OKSVCLL9I7FCs="
-+      "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.2-aarch64.tar.gz",
-+      "hash": "sha256-8m5ehP3zKgv5katLYxg8GixjEpQaA3PnXIHw6dEYygs="
+-      "url": "https://download.jetbrains.com/go/goland-2026.2.4-aarch64.tar.gz",
+-      "hash": "sha256-N0g/RqQa3TtfMZzBCStZEsT0A24/qJ2M/vO+kJoX/2Y="
++      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.tar.gz",
++      "hash": "sha256-u3XbIl69LJ5+AnFT01JM6HaY7GhzqhYty800Kz2xg/4="
      },
      "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.1-aarch64.dmg",
--      "hash": "sha256-qQ9gqK2I43xErsDMdwmU3FJxuaRnaWsp36HsMeQV/Zk="
-+      "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.2-aarch64.dmg",
-+      "hash": "sha256-+NyW4a1ANSGfoxlfLGM65rLDXMqGdTcfk8g2VeJvFZ4="
+-      "url": "https://download.jetbrains.com/go/goland-2026.2.4-aarch64.dmg",
+-      "hash": "sha256-ujfGHkY392etAdf4jsqfj4eBOOIBW00vF4ZAZRlkqzM="
++      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.dmg",
++      "hash": "sha256-QjU3/ZW3fDskQ8Jy7cI6znrkohV2pkJ6EhHfudoc0TI="
      }
    }
  }
