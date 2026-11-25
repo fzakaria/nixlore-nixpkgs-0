@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hindsight-cli: init at 1.2.1
-Date: Tue, 24 Nov 2026 05:12:34 +0000
-Message-ID: <587549.c7122728462@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 01:16:25 +0000
+Message-ID: <587549.merged.1795569385@nixpkgs.nixlore.dev>
 In-Reply-To: <587549@nixpkgs.nixlore.dev>
 References: <587549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587549#issuecomment-7122728462
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587549
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8049
+Merged into master as 76e4ac2df38c1a975efd3f485d34911d9c16dbd7.
