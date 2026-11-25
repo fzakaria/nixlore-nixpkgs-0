@@ -1,31 +1,32 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.macaulay2: 1.26.06 -> 1.26.11
-Date: Wed, 25 Nov 2026 21:32:21 +0000
-Message-ID: <593302.patch.82b2983736f6@nixpkgs.nixlore.dev>
-In-Reply-To: <593302@nixpkgs.nixlore.dev>
-References: <593302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonocc-core: enable swig 4.5 in cmake
+Date: Wed, 25 Nov 2026 21:33:43 +0000
+Message-ID: <593288.c7175240569@nixpkgs.nixlore.dev>
+In-Reply-To: <593288@nixpkgs.nixlore.dev>
+References: <593288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593302/commits/82b2983736f643cffcf3d5bb1fa65a68f6466289
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593288#issuecomment-7175240569
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/macaulay2/default.nix     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
-index f4efd27905f4..bd6ab2d9cf10 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
-@@ -6,7 +6,7 @@
-   macaulay2,
- }:
- let
--  version = "1.26.06";
-+  version = "1.26.11";
- 
-   # we don't need the whole (rather large) repo
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593288`
+Commit: `e6c28803ff0f7a79112a13455bda472f49a4dd5a`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.pythonocc-core
+- python313Packages.pythonocc-core
+- python313Packages.enamlx
+- python314Packages.enamlx
+- inkcut
+- inkscape-extensions.inkcut
