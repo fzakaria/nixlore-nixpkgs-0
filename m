@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Joibel" <Joibel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/iwd: iwd should load pkcs8_key_parser kernel module
-Date: Wed, 25 Nov 2026 16:40:27 +0000
-Message-ID: <564013.closed.1795624827@nixpkgs.nixlore.dev>
-In-Reply-To: <564013@nixpkgs.nixlore.dev>
-References: <564013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-workflows: 4.1.6 -> 4.1.7
+Date: Wed, 25 Nov 2026 16:42:17 +0000
+Message-ID: <563679.c7168402565@nixpkgs.nixlore.dev>
+In-Reply-To: <563679@nixpkgs.nixlore.dev>
+References: <563679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564013
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563679#issuecomment-7168402565
+X-GitHub-Login: Joibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ok, re-opened and drafted.
