@@ -1,36 +1,52 @@
-From: "Assil Ksiksi" <assil@ksiksi.net>
+From: "tehmatt" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sunshine: load uhid kernel module
-Date: Wed, 25 Nov 2026 22:25:22 +0000
-Message-ID: <593321.patch.e84754f829df@nixpkgs.nixlore.dev>
-In-Reply-To: <593321@nixpkgs.nixlore.dev>
-References: <593321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] functiontrace: configure nix-update-script
+Date: Wed, 25 Nov 2026 22:29:54 +0000
+Message-ID: <593322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593321/commits/e84754f829df56755c2f53a0dda52fbfbb29e14c
-X-GitHub-Login: aksiksi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593322
+X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without uhid loaded, Sunshine can't emulate non-Xbox gamepads (e.g.
-DualSense) and silently falls back to an Xbox controller, since /dev/uhid
-is root-only until the module loads. Load it explicitly, as the moonshine
-module already does.
----
- nixos/modules/services/networking/sunshine.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Configure `nix-update-script` for `functiontrace`. This package hasn't been updated since it switched to pyO3.
+Also bump to 0.6.3, which is the first version that has a Cargo.lock checked in so the automatic updating works.
 
-diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
-index 3dbb30863cc0..4cac73b80c3d 100644
---- a/nixos/modules/services/networking/sunshine.nix
-+++ b/nixos/modules/services/networking/sunshine.nix
-@@ -149,6 +149,9 @@ in
- 
-     hardware.uinput.enable = true;
- 
-+    # needed for emulating non-Xbox gamepads (e.g. DualSense) via /dev/uhid
-+    boot.kernelModules = [ "uhid" ];
-+
-     services.udev.packages = [ cfg.package ];
- 
-     services.avahi = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593322
+base-commit: b386563dad100f2939e92fc5e3730a7480fd817e
