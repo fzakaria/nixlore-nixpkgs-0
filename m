@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.lifx-async: 7.13.1 -> 8.1.2
-Date: Wed, 25 Nov 2026 12:43:05 +0000
-Message-ID: <593042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lifx-async: 7.13.1 -> 8.1.2
+Date: Wed, 25 Nov 2026 12:43:06 +0000
+Message-ID: <593042.patch.11c009e2a8ab@nixpkgs.nixlore.dev>
+In-Reply-To: <593042@nixpkgs.nixlore.dev>
+References: <593042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593042/commits/11c009e2a8ab502ac8db17296886f1a2b0e009d8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592802.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a01e75c32cc5d9086e909fed7e7ea946efda5c8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593042
-base-commit: b95f71bcbc4b46f65296c0886fa5f4efa058067a
+ pkgs/development/python-modules/lifx-async/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lifx-async/default.nix b/pkgs/development/python-modules/lifx-async/default.nix
+index 33079ff8b04c..213884a2c128 100644
+--- a/pkgs/development/python-modules/lifx-async/default.nix
++++ b/pkgs/development/python-modules/lifx-async/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "lifx-async";
+-  version = "7.13.1";
++  version = "8.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Djelibeybi";
+     repo = "lifx-async";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eK1raoy/LqmrzcejElnaCyv6Wf248oZ8/z+dDiPUYiQ=";
++    hash = "sha256-tkkKMVdTayIT5nUpVOC+H/LT9W1XSaAIT70JxHs7cVg=";
+   };
+ 
+   build-system = [ hatchling ];
