@@ -1,53 +1,42 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] routinator: 0.16.1 -> 0.16.2
-Date: Wed, 25 Nov 2026 19:08:45 +0000
-Message-ID: <593234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] routinator: 0.16.1 -> 0.16.2
+Date: Wed, 25 Nov 2026 19:08:46 +0000
+Message-ID: <593234.patch.67ac22df54f8@nixpkgs.nixlore.dev>
+In-Reply-To: <593234@nixpkgs.nixlore.dev>
+References: <593234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593234/commits/67ac22df54f879975b624b9e74aecae41d2c42a0
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to [0.16.2](https://github.com/NLnetLabs/routinator/releases/tag/v0.16.2) including [these changes](https://github.com/NLnetLabs/routinator/compare/v0.16.1...v0.16.2).
-
-Fixes [CVE-2026-119068](https://www.nlnetlabs.nl/downloads/routinator/CVE-2026-119068.txt) and [CVE-2026-119069](https://www.nlnetlabs.nl/downloads/routinator/CVE-2026-119069.txt).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593234
-base-commit: bba23a8b5c25d29260a5767fcdff63ecd85873ba
+ pkgs/by-name/ro/routinator/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ro/routinator/package.nix b/pkgs/by-name/ro/routinator/package.nix
+index eebff2cbbb5f..546b5b9038e1 100644
+--- a/pkgs/by-name/ro/routinator/package.nix
++++ b/pkgs/by-name/ro/routinator/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "routinator";
+-  version = "0.16.1";
++  version = "0.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "routinator";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-6X4hQDvFSxht2ehEk5h5n+gV5C+UqOyYFVccgmFwEro=";
++    hash = "sha256-ypdbZgIJDP+VX9iKPYUck4eJvw066N8X0GRjPrHjuX0=";
+   };
+ 
+-  cargoHash = "sha256-A4DbwsJrWBsHQqR3xteR974lui61c0OWBkj/d3I2ApI=";
++  cargoHash = "sha256-ljIe4O2D66wUDTR/hZO+8OFR7qeF5D/qVaZSlf3BZ1g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ aws-lc ];
