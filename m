@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.aws-neuronx: init at 2.31.7.0
-Date: Tue, 24 Nov 2026 23:22:38 +0000
-Message-ID: <586154.rc4687907731@nixpkgs.nixlore.dev>
-In-Reply-To: <586154.rc4671228075@nixpkgs.nixlore.dev>
-References: <586154@nixpkgs.nixlore.dev> <586154.rc4671228075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell: 0.116.1 -> 0.117.0
+Date: Wed, 25 Nov 2026 17:28:26 +0000
+Message-ID: <586153.c7169553787@nixpkgs.nixlore.dev>
+In-Reply-To: <586153@nixpkgs.nixlore.dev>
+References: <586153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586154#discussion_r4687907731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153#issuecomment-7169553787
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/aws-neuronx/default.nix b/pkgs/os-specific/linux/aws-neuronx/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Kernel driver supporting AWS Neuron SDK (Inferentia/Trainium)";
-> +    homepage = "https://github.com/aws-neuron/aws-neuron-driver";
-> +    license = lib.licenses.gpl2Only;
-> +    maintainers = with lib.maintainers; [
-> +      ethancedwards8
-> +    ];
-
-Yes, I would argue that this is out of our scope.
+26.11 has branched off, breaking changes can now be merged to master
