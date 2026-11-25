@@ -1,21 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.11] nixos/phpfpm: more aggressive hardening
-Date: Wed, 25 Nov 2026 11:24:42 +0000
-Message-ID: <592746.r6056737536@nixpkgs.nixlore.dev>
-In-Reply-To: <592746@nixpkgs.nixlore.dev>
-References: <592746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] basedpyright: 1.39.8 -> 1.40.2
+Date: Wed, 25 Nov 2026 11:25:28 +0000
+Message-ID: <592769.r6056748531@nixpkgs.nixlore.dev>
+In-Reply-To: <592769@nixpkgs.nixlore.dev>
+References: <592769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592746#pullrequestreview-6056737536
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592769#pullrequestreview-6056748531
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-\*release management hat on\*
+Approved.
 
-I'll discuss this with @Scrumplex to make a uniform decision.
-
-\*release management hat off\*
-
-In my opinion this is a good change, but it comes at a cost.  Personally, I strongly dislike squeezing this in just a few days prior to release. However, I do acknowledge the point that security should take precedence, given that PHP has been under constant fire these days.
+Reviewed-by: sachin-sankar <sachin-sankar@users.noreply.github.com>
