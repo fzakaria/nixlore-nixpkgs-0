@@ -1,49 +1,73 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fava: 1.30.16 -> 1.31
-Date: Wed, 25 Nov 2026 08:23:36 +0000
-Message-ID: <592925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fava: 1.30.16 -> 1.31
+Date: Wed, 25 Nov 2026 08:23:37 +0000
+Message-ID: <592925.patch.2f9b90d4ab31@nixpkgs.nixlore.dev>
+In-Reply-To: <592925@nixpkgs.nixlore.dev>
+References: <592925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592925/commits/2f9b90d4ab31f53e073c5e000e3b9b1124da611d
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592925
-base-commit: 929c2e36567a2a5cbc10e3e0a7946c94a656b7b2
+ pkgs/development/python-modules/fava/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
+index e706c0497df5..59ce51dd52c9 100644
+--- a/pkgs/development/python-modules/fava/default.nix
++++ b/pkgs/development/python-modules/fava/default.nix
+@@ -16,30 +16,29 @@
+   hatchling,
+   jinja2,
+   markdown-it-py,
++  msgspec,
+   nodejs,
+   npmHooks,
+-  ply,
+   pytestCheckHook,
+-  simplejson,
+   watchfiles,
+   werkzeug,
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "fava";
+-  version = "1.30.16";
++  version = "1.31";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "beancount";
+     repo = "fava";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TXsDfNZrqTfHZ1rH3JHPSS103ab6nxP3BOFrUQ8CQH4=";
++    hash = "sha256-3nBBDR34HlMdaPLagl90bwdPYlbHiF/hFtaQuwiuH3k=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-npm-deps-${finalAttrs.version}";
+     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
+-    hash = "sha256-WjdFEZqfD2rJpKs5ad7/YUlgBBrO92DGkiTp9v5PJhE=";
++    hash = "sha256-DbnwXA5v2JrE6IEaqn03rhFbzhJ5yGVaITem2nYynyY=";
+   };
+ 
+   npmRoot = "frontend";
+@@ -65,14 +64,11 @@ buildPythonPackage (finalAttrs: {
+     flask-babel
+     jinja2
+     markdown-it-py
+-    ply
+-    simplejson
++    msgspec
+     werkzeug
+     watchfiles
+   ];
+ 
+-  pythonRelaxDeps = [ "simplejson" ];
+-
+   nativeBuildInputs = [
+     nodejs
+     npmHooks.npmConfigHook
