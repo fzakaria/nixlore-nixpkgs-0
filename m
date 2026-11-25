@@ -1,13 +1,13 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Mon, 23 Nov 2026 16:11:57 +0000
-Message-ID: <566470.rc4668474370@nixpkgs.nixlore.dev>
-In-Reply-To: <566470.patch.b4f9d1f84b31@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev> <566470.patch.b4f9d1f84b31@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 21:18:13 +0000
+Message-ID: <566470.rc4700983555@nixpkgs.nixlore.dev>
+In-Reply-To: <566470.rc4668474370@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev> <566470.rc4668474370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4668474370
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4700983555
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      unitConfig.ConditionUser = cfg.user;
 > +      environment.T3CODE_TELEMETRY_ENABLED = lib.mkDefault "false";
 
-telemetry disabled differs from packaging, upstream and home-manager module. (upstream defaults to enabled, both package and hm module don't touch it afaict)
-
-maintainers probably should decide on what to default to?
+https://github.com/NixOS/nixpkgs/pull/592653
