@@ -1,120 +1,57 @@
 From: "Nikolaos Karaolidis" <nick@karaolidis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] gitea: expose frontend, add updateScript
-Date: Wed, 25 Nov 2026 10:08:10 +0000
-Message-ID: <592968.patch.7e100593b5dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] gitea: 28.3.0 -> 28.4.0
+Date: Wed, 25 Nov 2026 10:08:11 +0000
+Message-ID: <592968.patch.b2ca3bb62a14@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/7e100593b5dc8cf94bb9a299eeed53e6eb15bb72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/b2ca3bb62a14a3e443f3ce6725a5a9873a034296
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Nikolaos Karaolidis <nick@karaolidis.com>
-(cherry picked from commit 1c512fe7e0195c989c0cc15d290ad1f71b7259db)
+(cherry picked from commit 3cf6c9eab238a39ecb64878d8f81f975a0c280b4)
 ---
- pkgs/by-name/gi/gitea/package.nix | 71 +++++++++++++++++--------------
- 1 file changed, 38 insertions(+), 33 deletions(-)
+ pkgs/by-name/gi/gitea/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index 28e2b51ed3bf..c92c2013d2d2 100644
+index c92c2013d2d2..7e08df7267dd 100644
 --- a/pkgs/by-name/gi/gitea/package.nix
 +++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -17,40 +17,9 @@
-   stdenv,
-   sqliteSupport ? true,
-   nixosTests,
-+  nix-update-script,
- }:
+@@ -22,7 +22,7 @@
  
--let
--  pnpm = pnpm_11;
--
--  frontend = stdenv.mkDerivation (finalAttrs: {
--    pname = "gitea-frontend";
--    inherit (gitea) src version;
--
--    pnpmDeps = fetchPnpmDeps {
--      inherit (finalAttrs) pname version src;
--      inherit pnpm;
--      fetcherVersion = 4;
--      hash = "sha256-Q8PJfQ5RPKM1upeujKLd5msANQRj+Fjwz/Q+lqov0yI=";
--    };
--
--    nativeBuildInputs = [
--      nodejs
--      pnpmConfigHook
--      pnpm
--    ];
--
--    __darwinAllowLocalNetworking = true;
--
--    buildPhase = ''
--      make frontend
--    '';
--
--    installPhase = ''
--      mkdir -p $out
--      cp -R public $out/
--    '';
--  });
--in
  buildGo127Module (finalAttrs: {
    pname = "gitea";
-   version = "28.3.0";
-@@ -93,9 +62,38 @@ buildGo127Module (finalAttrs: {
-     "-X 'main.Tags=${lib.concatStringsSep " " finalAttrs.tags}'"
-   ];
+-  version = "28.3.0";
++  version = "28.4.0";
  
-+  frontend = stdenv.mkDerivation (finalFrontendAttrs: {
-+    pname = "${finalAttrs.pname}-frontend";
-+    inherit (finalAttrs) src version;
-+
-+    pnpmDeps = fetchPnpmDeps {
-+      inherit (finalFrontendAttrs) pname version src;
-+      pnpm = pnpm_11;
-+      fetcherVersion = 4;
-+      hash = "sha256-Q8PJfQ5RPKM1upeujKLd5msANQRj+Fjwz/Q+lqov0yI=";
-+    };
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpmConfigHook
-+      pnpm_11
-+    ];
-+
-+    __darwinAllowLocalNetworking = true;
-+
-+    buildPhase = ''
-+      make frontend
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      cp -R public $out/
-+    '';
-+  });
-+
-   postInstall = ''
-     mkdir $data
--    ln -s ${frontend}/public $data/public
-+    ln -s ${finalAttrs.frontend}/public $data/public
-     cp -R ./{templates,options} $data
-     mkdir -p $out
-     cp -R ./options/locale $out/locale
-@@ -119,6 +117,13 @@ buildGo127Module (finalAttrs: {
-         (compressDrvWeb gitea.data { });
- 
-     tests = nixosTests.gitea;
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+      ];
-+    };
+   outputs = [
+     "out"
+@@ -33,12 +33,12 @@ buildGo127Module (finalAttrs: {
+     owner = "go-gitea";
+     repo = "gitea";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y+sawjuhvZn9HBnrfzXtdBwH3i3oXQBYNoRhpsmdURY=";
++    hash = "sha256-YR9IrLGPRuxiuoIoBwd9MsX+S3r/pqw/D4H5qtRsrmg=";
    };
  
-   meta = {
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-H57+G/LeZobc6yzkeCdX4aPTc0mKdYUCTxOQFxzCeL4=";
++  vendorHash = "sha256-DHRcBNzoR3w9T0e20qiX6VD7STH30ql0pRBUbyNeKTU=";
+ 
+   postPatch = ''
+     substituteInPlace modules/setting/server.go \
+@@ -70,7 +70,7 @@ buildGo127Module (finalAttrs: {
+       inherit (finalFrontendAttrs) pname version src;
+       pnpm = pnpm_11;
+       fetcherVersion = 4;
+-      hash = "sha256-Q8PJfQ5RPKM1upeujKLd5msANQRj+Fjwz/Q+lqov0yI=";
++      hash = "sha256-ali72RBRH2tGUY7n2vQIxnIenxZZ7GdVtVcMAZZwa1w=";
+     };
+ 
+     nativeBuildInputs = [
