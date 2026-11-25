@@ -1,56 +1,68 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rsyslog: rsyslog: out-of-bounds read in weekday formatting
-Date: Wed, 25 Nov 2026 07:44:19 +0000
-Message-ID: <592883@nixpkgs.nixlore.dev>
+Subject: LibRaw 0.22.3 Heap Out-of-Bounds Write via xtrans_interpolate
+Date: Wed, 25 Nov 2026 07:44:23 +0000
+Message-ID: <592884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592884
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3611)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3612)
 
-## [CVE-2026-129837](https://tracker.security.nixos.org/suggestions/by-id/77760) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-129837))
+## [CVE-2026-135176](https://tracker.security.nixos.org/suggestions/by-id/77785) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135176))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+**5.8 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Rsyslog: rsyslog: out-of-bounds read in weekday formatting**
-A flaw was found in rsyslog. A remote, unauthenticated attacker can cause a Denial of Service (DoS) by sending a specially crafted log message with an unusual timestamp. When the service processes this message using weekday formatting templates, an out-of-bounds memory read occurs, causing the application to crash.
+**LibRaw 0.22.3 Heap Out-of-Bounds Write via xtrans_interpolate**
+LibRaw 0.22.3 contains a heap out-of-bounds write vulnerability in LibRaw::xtrans_interpolate() that allows attackers to corrupt heap memory via crafted X-Trans raw files. When wavelet denoising threshold or chromatic aberration correction is enabled, the destimage buffer is sized from halved iwidth/iheight but indexed at full width, causing writes of file-derived pixel values beyond the allocation and crashes.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-129837 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2579411](https://bugzilla.redhat.com/show_bug.cgi?id=2579411) (`issue-tracking`, `x_refsource_REDHAT`)
-- http://www.openwall.com/lists/oss-security/2026/11/17/13
-- http://www.openwall.com/lists/oss-security/2026/11/17/8
+- https://github.com/LibRaw/LibRaw/issues/894 (`exploit`, `issue-tracking`)
+- https://github.com/LibRaw/LibRaw/blob/0.22.3/src/demosaic/xtrans_demosaic.cpp#L176-L179 (`technical-description`)
+- [VulnCheck Advisory: LibRaw 0.22.3 Heap Out-of-Bounds Write via xtrans_interpolate](https://www.vulncheck.com/advisories/libraw-0.22.3-heap-out-of-bounds-write-via-xtrans-interpolate) (`third-party-advisory`)
 
 ## Affected packages
 
-- `rsyslog` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rsyslog+in%3Atitle))
-  - 8.2610.0@master
-  - 8.2610.0@release-26.05
-- `rsyslog-light` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rsyslog-light+in%3Atitle))
-  - 8.2610.0@master
-  - 8.2610.0@release-26.05
+- `libraw` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libraw+in%3Atitle))
+  - 0.22.3@master
+  - 0.22.1@release-26.05
 
 # Next steps
 
@@ -58,4 +70,4 @@ A flaw was found in rsyslog. A remote, unauthenticated attacker can cause a Deni
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592883
+GitHub: https://github.com/NixOS/nixpkgs/issues/592884
