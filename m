@@ -1,17 +1,19 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxker: fix the darwin help-panel test skips
-Date: Wed, 25 Nov 2026 07:58:13 +0000
-Message-ID: <588548.r6053784136@nixpkgs.nixlore.dev>
-In-Reply-To: <588548@nixpkgs.nixlore.dev>
-References: <588548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: 3.1.0 -> 3.2.0
+Date: Wed, 25 Nov 2026 08:43:46 +0000
+Message-ID: <588542.r6054323242@nixpkgs.nixlore.dev>
+In-Reply-To: <588542@nixpkgs.nixlore.dev>
+References: <588542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588548#pullrequestreview-6053784136
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588542#pullrequestreview-6054323242
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: siph <siph@users.noreply.github.com>
+Looks good to me :)
+
+Reviewed-by: TheArcaneBrony <TheArcaneBrony@users.noreply.github.com>
