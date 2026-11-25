@@ -1,51 +1,29 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu{-primehack}: add update regex to the variants
-Date: Wed, 25 Nov 2026 11:58:50 +0000
-Message-ID: <593017.patch.c351359d0d48@nixpkgs.nixlore.dev>
-In-Reply-To: <593017@nixpkgs.nixlore.dev>
-References: <593017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
+Date: Wed, 25 Nov 2026 11:59:49 +0000
+Message-ID: <593013.c7161780709@nixpkgs.nixlore.dev>
+In-Reply-To: <593013@nixpkgs.nixlore.dev>
+References: <593013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593017/commits/c351359d0d48272ec829b88ef00f1c30f0730ba9
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#issuecomment-7161780709
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolphin-emu/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index acff57856602..08cdf9742135 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -62,6 +62,10 @@ let
-     "normal" = finalAttrs: {
-       pname = "dolphin-emu";
-       version = "2609b"; # Please backport to stable for netplay compat
-+      updateScriptArgs = [
-+        "--version-regex"
-+        "^([0-9]{4}[a-z]*)$"
-+      ];
- 
-       src = fetchFromGitHub {
-         owner = "dolphin-emu";
-@@ -291,12 +295,11 @@ stdenv.mkDerivation (
-         };
- 
-       };
--      updateScript = nix-update-script {
--        extraArgs = [
--          "--version-regex"
--          "([0-9]+[a-z]*)"
--        ];
--      };
-+      updateScript = nix-update-script (
-+        lib.optionalAttrs (variantInfo ? updateScriptArgs) {
-+          extraArgs = variantInfo.updateScriptArgs;
-+        }
-+      );
-     };
-   }
- )
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593013 -p pkgsCross.musl64.grub2`
+Commit: [`854b39d9fcad2a65ebe9a6de17112aa1b191a4a7`](https://github.com/NixOS/nixpkgs/commit/854b39d9fcad2a65ebe9a6de17112aa1b191a4a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/854b39d9fcad2a65ebe9a6de17112aa1b191a4a7..pull/593013/head))
+Merge: [`bb246e9771dd8985997f7c3564f2b16a7f927031`](https://github.com/NixOS/nixpkgs/commit/bb246e9771dd8985997f7c3564f2b16a7f927031)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45607863531/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pkgsCross.musl64.grub2
