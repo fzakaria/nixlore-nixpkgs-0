@@ -1,99 +1,60 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python313Packages.gql-4.0.0: fails to build due to tests
-Date: Wed, 25 Nov 2026 23:39:37 +0000
-Message-ID: <593343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libc7zip: init at 1.10.0; butler: modernize, use `libc7zip`
+Date: Wed, 25 Nov 2026 23:39:54 +0000
+Message-ID: <593344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593343
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593344
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- Init [libc7zip](https://github.com/itchio/libc7zip), for butler to extract 7z files. Validated with a passthru.test.
+- Modernize `butler`, add tests, use `libc7zip`
 
-- Stable (26.05)
+This is preliminary work for the next major version of Heroic Games Launcher.
 
-### Describe the bug
+## LLM Disclosure
 
-python313.gql-4.0.0: fails to build due to tests
+I used Claude Code in the following ways:
+- Butler: Substitutions and fixing tests
+- libc7zip: Substitutions
 
-### Steps to reproduce
+## Things done
 
-Try to install python313.gql-4.0.0 for example as dependency of musicmanager
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Minimal reproducer
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```nix
-
-```
-
-### Expected behaviour
-
-It builds
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-print(node_tree(document, ignore_loc=False))
-    
-        try:
->           assert node_tree(document, ignore_loc=False) == node_tree_result
-E           AssertionError: assert 'DocumentNode...ocation 0:43>' == 'DocumentNode...ocation 0:43>'
-E             
-E             Skipping 53 identical leading characters in diff, use -v to show
-E               de
-E             +       description:
-E             +         None
-E                     directives:
-E                       empty tuple...
-E             
-E             ...Full output truncated (69 lines hidden), use '-vv' to show
-
-tests/starwars/test_dsl.py:1243: AssertionError
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.63, NixOS, 26.05 (Yarara), 26.05.20261113.f1e5c35`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixos-26.05"`
- - nixpkgs: `/nix/store/cjndb9il5365hpqnn5k8gxp4w02xybsw-source`
-
-
-### Notify maintainers
-
-@fabaff 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/593343
+GitHub: https://github.com/NixOS/nixpkgs/pull/593344
+base-commit: 8063ea5081aa1e93b1c8eee84d261d317a999027
