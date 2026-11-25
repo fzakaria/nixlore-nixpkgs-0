@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uv-build: 0.13.4 -> 0.13.9
-Date: Wed, 25 Nov 2026 19:06:37 +0000
-Message-ID: <591968.closed.1795633597@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 19:06:39 +0000
+Message-ID: <591968.reopened.1795633599@nixpkgs.nixlore.dev>
 In-Reply-To: <591968@nixpkgs.nixlore.dev>
 References: <591968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
