@@ -1,31 +1,29 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.i3ipc: disable test with timeout
-Date: Wed, 25 Nov 2026 01:24:04 +0000
-Message-ID: <592774.patch.ff3df8c44fec@nixpkgs.nixlore.dev>
-In-Reply-To: <592774@nixpkgs.nixlore.dev>
-References: <592774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/lubelogger: add listenAddress option
+Date: Wed, 25 Nov 2026 01:27:20 +0000
+Message-ID: <592773.c7149564684@nixpkgs.nixlore.dev>
+In-Reply-To: <592773@nixpkgs.nixlore.dev>
+References: <592773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592774/commits/ff3df8c44fec4caba7af790c0e8166369e858ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592773#issuecomment-7149564684
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit efbb555512708336e05ffdf099bb258016e00c01)
----
- pkgs/development/python-modules/i3ipc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@Lyndeno wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/i3ipc/default.nix b/pkgs/development/python-modules/i3ipc/default.nix
-index cde46e5c7bce..fab3e9406f7d 100644
---- a/pkgs/development/python-modules/i3ipc/default.nix
-+++ b/pkgs/development/python-modules/i3ipc/default.nix
-@@ -69,6 +69,7 @@ buildPythonPackage rec {
-     # Timeout
-     "test/test_shutdown_event.py::TestShutdownEvent::test_shutdown_event_reconnect"
-     "test/aio/test_shutdown_event.py::TestShutdownEvent::test_shutdown_event_reconnect"
-+    "test/aio/test_event_exceptions.py::TestEventExceptions::test_event_exceptions"
-     # Flaky
-     "test/test_window.py::TestWindow::test_detailed_window_event"
-     "test/aio/test_workspace.py::TestWorkspace::test_workspace"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Lyndeno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
