@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steamback: 0.3.6 -> 1.1.2-unstable-2025-11-12
-Date: Sun, 22 Nov 2026 19:48:32 +0000
-Message-ID: <446958.c7084692423@nixpkgs.nixlore.dev>
-In-Reply-To: <446958@nixpkgs.nixlore.dev>
-References: <446958@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 00:43:13 +0000
+Message-ID: <446958.rc4688615418@nixpkgs.nixlore.dev>
+In-Reply-To: <446958.patch.b10e6ec819ce@nixpkgs.nixlore.dev>
+References: <446958@nixpkgs.nixlore.dev> <446958.patch.b10e6ec819ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446958#issuecomment-7084692423
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446958#discussion_r4688615418
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/st/steamback/package.nix b/pkgs/by-name/st/steamback/package.nix
+> @@ -1,21 +1,23 @@
+> [...]
+> +    hash = "sha256-APn0KRPIVlhASQofaTtorJrdqiCw+CwzYkORhaRNQ6s=";
+>    };
+>  
+>    build-system = with python3Packages; [
+> -    setuptools
+> +    poetry-core
+>      setuptools-scm
+>      wheel
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3531
+```suggestion
+```
