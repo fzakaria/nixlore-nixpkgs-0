@@ -1,27 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rayburst: give the bundled Aria2 Next engine a CA bundle
-Date: Tue, 24 Nov 2026 23:48:14 +0000
-Message-ID: <591623.rc4688171999@nixpkgs.nixlore.dev>
-In-Reply-To: <591623.rc4687940756@nixpkgs.nixlore.dev>
-References: <591623@nixpkgs.nixlore.dev> <591623.rc4687940756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.flake8: 2026.6.0 -> 2026.8.0
+Date: Wed, 25 Nov 2026 16:35:24 +0000
+Message-ID: <591593.merged.1795624524@nixpkgs.nixlore.dev>
+In-Reply-To: <591593@nixpkgs.nixlore.dev>
+References: <591593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591623#discussion_r4688171999
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591593
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rayburst/package.nix b/pkgs/by-name/ra/rayburst/package.nix
-> @@ -119,6 +120,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    # which only looks for trust anchors under OPENSSLDIR (/etc/ssl): cert.pem
-> +    # plus a hashed certs/ directory. NixOS provides neither, so every HTTPS
-> +    # download aborts with "self-signed certificate in certificate chain (19)"
-> +    # or "unable to get local issuer certificate (20)". The app spawns this
-> +    # same binary as its sidecar, so wrapping it covers the GUI and direct CLI
-> +    # use alike.
-> +    wrapProgram $out/bin/aria2-next \
-> +      --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
-
-This aria2 is statically linked and modified. #548401 is trying to build it from source.
+Merged into master as 23062327ebf4987990847cbc5f1402aa80722211.
