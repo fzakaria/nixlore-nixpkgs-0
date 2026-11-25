@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] rust_1_100: init at 1.100.0
-Date: Wed, 25 Nov 2026 19:55:44 +0000
-Message-ID: <593230.c7172954289@nixpkgs.nixlore.dev>
-In-Reply-To: <593230@nixpkgs.nixlore.dev>
-References: <593230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 16.19 -> 16.20
+Date: Wed, 25 Nov 2026 19:56:37 +0000
+Message-ID: <593223.c7172972853@nixpkgs.nixlore.dev>
+In-Reply-To: <593223@nixpkgs.nixlore.dev>
+References: <593223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593230#issuecomment-7172954289
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593223#issuecomment-7172972853
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should probably pick this commit to `master`, too, now that I think of it...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593223`
+Commit: `1af51d170640eec4c19ca1fb26d7309a1c67bdec`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- gpxsee
