@@ -1,53 +1,59 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
-Date: Wed, 25 Nov 2026 11:46:57 +0000
-Message-ID: <593013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grub2: fix cross-musl build and avoid leaking build bash
+Date: Wed, 25 Nov 2026 11:46:58 +0000
+Message-ID: <593013.patch.03044d24a693@nixpkgs.nixlore.dev>
+In-Reply-To: <593013@nixpkgs.nixlore.dev>
+References: <593013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013/commits/03044d24a693a4eec7c5893dc4e5421622a279cf
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Read font data from `buildPackages.unifont` instead of host `unifont`, avoiding cross-compiling `unifont` (and its `perlPackages.GD`/`cairo`/`glib` graph).
-2. Pass `--disable-werror` on musl: gnulib's `getopt-cdefs.h` includes `<sys/cdefs.h>`, whose musl compatibility header emits a deprecation `#warning` that turns into a fatal `-Werror=cpp` failure.
-3. Rewrite the shebang of `$out/lib/grub/*/modinfo.sh` to `runtimeShell` when cross-compiling so build-platform `bash` (and glibc) does not leak into the host runtime closure.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593013
-base-commit: 05bf05bfd7f2e955030534c78e60e3f17e97d682
+ pkgs/by-name/gr/grub2/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+index b6843569ccfa..f57fd4acb254 100644
+--- a/pkgs/by-name/gr/grub2/package.nix
++++ b/pkgs/by-name/gr/grub2/package.nix
+@@ -259,7 +259,7 @@ stdenv.mkDerivation rec {
+ 
+     ./bootstrap --no-git --gnulib-srcdir=${gnulib}
+ 
+-    substituteInPlace ./configure --replace-fail '/usr/share/fonts' '${unifont}/share/fonts'
++    substituteInPlace ./configure --replace-fail '/usr/share/fonts' '${buildPackages.unifont}/share/fonts'
+   ''
+   # build-grub-mkfont is built & run during build, need to find freetype for buildPlatform
+   + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
+@@ -271,7 +271,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--enable-grub-mount" # dep of os-prober
+   ]
+-  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ++ lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
+     # grub doesn't do cross-compilation as usual and tries to use unprefixed
+     # tools to target the host. Provide toolchain information explicitly for
+     # cross builds.
+@@ -283,6 +283,8 @@ stdenv.mkDerivation rec {
+     "TARGET_RANLIB=${stdenv.cc.targetPrefix}ranlib"
+     "TARGET_STRIP=${stdenv.cc.targetPrefix}strip"
+   ]
++  # gnulib's getopt-cdefs.h includes <sys/cdefs.h>, whose musl compat header emits a #warning
++  ++ lib.optional stdenv.hostPlatform.isMusl "--disable-werror"
+   ++ lib.optional zfsSupport "--enable-libzfs"
+   ++ lib.optionals efiSupport [
+     "--with-platform=efi"
+@@ -326,6 +328,9 @@ stdenv.mkDerivation rec {
+ 
+     patchShebangs $out/lib/grub/*/modinfo.sh
+     sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
++  ''
++  + lib.optionalString (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
++    sed -i "1s|^#!.*|#!${runtimeShell}|" $out/lib/grub/*/modinfo.sh
+   '';
+ 
+   passthru.tests =
