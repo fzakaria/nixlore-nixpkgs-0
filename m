@@ -1,42 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.philips-sonicare-ble: 0.35.0 -> 0.36.0
-Date: Wed, 25 Nov 2026 12:29:49 +0000
-Message-ID: <593030.patch.906e210e5ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <593030@nixpkgs.nixlore.dev>
-References: <593030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-lovelace-modules.flower-card: 2026.11.3 -> 2026.11.4
+Date: Wed, 25 Nov 2026 12:29:50 +0000
+Message-ID: <593031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593030/commits/906e210e5ee7e4fb751b28eb0811aa54f2226be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593031
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.35.0...v0.36.0
+Bot-based backport to `release-26.11`, triggered by a label in #593014.
 
-Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.36.0
-(cherry picked from commit 490cabb8b2891d7f70a7406df934c7558e5a5d9b)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../custom-components/philips-sonicare-ble/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index 974ff426d3f1..9e2fccf0000b 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hzydPQ2qFGWRvCFBTrh+a+mappcxp8+QZHp4xQGkY6o=";
-+    hash = "sha256-l/O0e8EyfCwSwTGzl14v0GlMksDera0uiHTyJcrzMqs=";
-   };
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/593031
+base-commit: 69561c0b2c6cdc8eb4e709779f4e699998de4de8
