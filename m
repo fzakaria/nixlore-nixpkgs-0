@@ -1,50 +1,30 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 44.247.1 -> 44.262.1
-Date: Wed, 25 Nov 2026 15:34:49 +0000
-Message-ID: <593135.patch.c675734f381a@nixpkgs.nixlore.dev>
-In-Reply-To: <593135@nixpkgs.nixlore.dev>
-References: <593135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencommit: 3.3.11 -> 3.3.12
+Date: Wed, 25 Nov 2026 15:36:51 +0000
+Message-ID: <593126.c7167113452@nixpkgs.nixlore.dev>
+In-Reply-To: <593126@nixpkgs.nixlore.dev>
+References: <593126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593135/commits/c675734f381a68e5d6668859d21ad3711392064a
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593126#issuecomment-7167113452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/renovatebot/renovate/releases/tag/44.262.1
----
- pkgs/by-name/re/renovate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 674694dc4d5e..b4a2f5362f56 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -22,7 +22,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "44.247.1";
-+  version = "44.262.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-P0tlgSjt3OY6UymMoPobz1NAUmh5gLm2NqpL9JG91fM=";
-+    hash = "sha256-L3J3ATlm+kbVkX35aJjdGCzsUtZpYFCPanyu/eWpPH4=";
-   };
- 
-   postPatch = ''
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-KM5vpUTleTwzsIgmHp3qRNy4FBa0INURWXAlvDq33KI=";
-+    hash = "sha256-aXvcNgdIRB+0QudcJRJ6Tu9z7T8OAqupGHYxGBdpDgg=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
