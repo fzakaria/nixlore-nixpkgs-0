@@ -1,80 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pycryptodomex: use mkPythonMetaPackage
-Date: Wed, 25 Nov 2026 18:50:57 +0000
-Message-ID: <593227.patch.c7f81847a018@nixpkgs.nixlore.dev>
-In-Reply-To: <593227@nixpkgs.nixlore.dev>
-References: <593227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.11] python3Packages.pycryptodome: 3.24.1 -> 4.6.0
+Date: Wed, 25 Nov 2026 18:51:06 +0000
+Message-ID: <593228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593227/commits/c7f81847a018e8003920b4e483e062d1f0d64982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593228
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a78de6869cac81a1e8be34897f66acf588e0da27)
----
- .../python-modules/pycryptodome/default.nix     | 11 ++++++++++-
- .../python-modules/pycryptodomex/default.nix    | 17 ++++++++---------
- 2 files changed, 18 insertions(+), 10 deletions(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #588304.
 
-diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-index 2e2fe399325e..3d46401c0266 100644
---- a/pkgs/development/python-modules/pycryptodome/default.nix
-+++ b/pkgs/development/python-modules/pycryptodome/default.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  python,
-   setuptools,
- }:
- 
-@@ -21,6 +22,11 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
-+  postInstall = ''
-+    # also provide the namespace distributed by pycryptodomex
-+    ln -s Crypto "$out/${python.sitePackages}/Cryptodome"
-+  '';
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
-@@ -29,7 +35,10 @@ buildPythonPackage (finalAttrs: {
-     export PYTHONPATH="test_vectors:$PYTHONPATH"
-   '';
- 
--  pythonImportsCheck = [ "Crypto" ];
-+  pythonImportsCheck = [
-+    "Crypto"
-+    "Cryptodome"
-+  ];
- 
-   meta = {
-     description = "Self-contained cryptographic library";
-diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
-index 56b09bdda832..04aaa369d4dc 100644
---- a/pkgs/development/python-modules/pycryptodomex/default.nix
-+++ b/pkgs/development/python-modules/pycryptodomex/default.nix
-@@ -1,11 +1,10 @@
--{ pycryptodome }:
-+{
-+  mkPythonMetaPackage,
-+  pycryptodome,
-+}:
- 
--(pycryptodome.overrideAttrs (oldAttrs: {
-+mkPythonMetaPackage {
-   pname = "pycryptodomex";
--
--  postPatch = ''
--    touch .separate_namespace
--  '';
--
--  pythonImportsCheck = [ "Cryptodome" ];
--}))
-+  inherit (pycryptodome) version;
-+  dependencies = [ pycryptodome ];
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593228
+base-commit: 13c825e74249eb722eda1cee82ffeb54b0e71f85
