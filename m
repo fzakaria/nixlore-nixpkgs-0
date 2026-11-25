@@ -1,21 +1,24 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogg: init at 0.5.2
-Date: Wed, 25 Nov 2026 18:50:46 +0000
-Message-ID: <593162.r6063197157@nixpkgs.nixlore.dev>
-In-Reply-To: <593162@nixpkgs.nixlore.dev>
-References: <593162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.05] python3Packages.pycryptodome: 3.24.1 -> 4.6.0
+Date: Wed, 25 Nov 2026 18:50:54 +0000
+Message-ID: <593227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593162#pullrequestreview-6063197157
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-26.05`, triggered by a label in #588304.
 
-https://github.com/user-attachments/assets/460c8391-a697-4776-ab08-bf3e7556318c
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Looks good on darwin 👍
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593227
+base-commit: a4f336a42af7eb83ff71368df8a1ee3938fed657
