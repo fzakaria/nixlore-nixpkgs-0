@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-next-26.11] nodejs_24,nodejs_26: fix build with shared hdrhistogram_c
-Date: Wed, 25 Nov 2026 14:32:38 +0000
-Message-ID: <593098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_24,nodejs_26: fix build with shared hdrhistogram_c
+Date: Wed, 25 Nov 2026 14:32:39 +0000
+Message-ID: <593098.patch.57b6ae3ca6b2@nixpkgs.nixlore.dev>
+In-Reply-To: <593098@nixpkgs.nixlore.dev>
+References: <593098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593098/commits/57b6ae3ca6b225f6c64307db24a1eff910a3bfa1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-next-26.11`, triggered by a label in #593069.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e7506c35c4ec75ccfbb3927d702f0005c2aefb8c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593098
-base-commit: 8086adb3455464dc9c183363be9e388fcb136375
+ pkgs/development/web/nodejs/v24.nix | 7 +++++++
+ pkgs/development/web/nodejs/v26.nix | 7 +++++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 31b7342245fb..cf8df7d1fc2d 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -49,6 +49,13 @@ buildNodejs {
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
+       ./use-nix-codesign.patch
++
++      # TODO: remove once upstream has caught up with updated histogram support
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/9f57d91e42c7400cf0a5d22ea2aface1e9077531.patch?full_index=1";
++        hash = "sha256-9mDytOz3MLHr/yUMmGELN6lp4PWrq5KqpfjyYejYjBQ=";
++        excludes = [ "deps/*" ];
++      })
+     ]
+     ++ gypPatches
+     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
+diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
+index 28645f92e2c7..a4c03ee01448 100644
+--- a/pkgs/development/web/nodejs/v26.nix
++++ b/pkgs/development/web/nodejs/v26.nix
+@@ -49,6 +49,13 @@ buildNodejs {
+ 
+       # TODO: remove once https://github.com/nodejs/node/pull/66735 in included in a release
+       ./gtest-integration-fix.patch
++
++      # TODO: remove once upstream has caught up with updated histogram support
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/9f57d91e42c7400cf0a5d22ea2aface1e9077531.patch?full_index=1";
++        hash = "sha256-9mDytOz3MLHr/yUMmGELN6lp4PWrq5KqpfjyYejYjBQ=";
++        excludes = [ "deps/*" ];
++      })
+     ]
+     ++ gypPatches;
+ }
