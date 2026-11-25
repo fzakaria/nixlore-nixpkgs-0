@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadow: 4.20.3 -> 4.20.4
-Date: Wed, 25 Nov 2026 01:38:29 +0000
-Message-ID: <591862.c7149784375@nixpkgs.nixlore.dev>
-In-Reply-To: <591862@nixpkgs.nixlore.dev>
-References: <591862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xed: fix building by cleaning up mbuild
+Date: Wed, 25 Nov 2026 06:04:47 +0000
+Message-ID: <591913.merged.1795586687@nixpkgs.nixlore.dev>
+In-Reply-To: <591913@nixpkgs.nixlore.dev>
+References: <591913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591862#issuecomment-7149784375
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591913
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat #591949
+Merged into master as c05f571eb2a562dfff1f78dfb62544acba75dbd0.
