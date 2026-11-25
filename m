@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circup: 3.2.0 -> 3.2.1
-Date: Wed, 25 Nov 2026 11:24:34 +0000
-Message-ID: <592066.merged.1795605874@nixpkgs.nixlore.dev>
-In-Reply-To: <592066@nixpkgs.nixlore.dev>
-References: <592066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailcat: 0.7.0 -> 0.8.0
+Date: Wed, 25 Nov 2026 12:30:23 +0000
+Message-ID: <592059.merged.1795609823@nixpkgs.nixlore.dev>
+In-Reply-To: <592059@nixpkgs.nixlore.dev>
+References: <592059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592066
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592059
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8db92eb97d5c7b83f5d584ee99176662bafcd479.
+Merged into master as bbed1b188ab28c06758bc651a7a5fa69b4d22832.
