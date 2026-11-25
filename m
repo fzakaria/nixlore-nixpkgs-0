@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbedit: 16.1 -> 16.1.1
-Date: Wed, 25 Nov 2026 04:29:42 +0000
-Message-ID: <592814.c7152893366@nixpkgs.nixlore.dev>
-In-Reply-To: <592814@nixpkgs.nixlore.dev>
-References: <592814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 1.4.154 -> 1.5.37
+Date: Wed, 25 Nov 2026 04:32:09 +0000
+Message-ID: <592789.c7152931557@nixpkgs.nixlore.dev>
+In-Reply-To: <592789@nixpkgs.nixlore.dev>
+References: <592789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592814#issuecomment-7152893366
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592789#issuecomment-7152931557
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@jamesward wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jamesward is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 592814`
-Commit: [`6f0b2593cb9958eea8ca961fdf6d87663c1e1bda`](https://github.com/NixOS/nixpkgs/commit/6f0b2593cb9958eea8ca961fdf6d87663c1e1bda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f0b2593cb9958eea8ca961fdf6d87663c1e1bda..pull/592814/head))
-Merge: [`fbbe53f3fd66b79e8e520f0da5e811eaaa8563e2`](https://github.com/NixOS/nixpkgs/commit/fbbe53f3fd66b79e8e520f0da5e811eaaa8563e2)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45546393942/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- bbedit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
