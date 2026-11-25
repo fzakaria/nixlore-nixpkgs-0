@@ -1,40 +1,76 @@
-From: "edwin-hao-ai" <edwin-hao-ai@users.noreply.github.com>
+From: "Edwin Hao" <22416373@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remotecrab: init at 1.4.5
-Date: Wed, 25 Nov 2026 11:26:15 +0000
-Message-ID: <592997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remotecrab: init at 1.4.5
+Date: Wed, 25 Nov 2026 11:26:16 +0000
+Message-ID: <592997.patch.3de30bab2f17@nixpkgs.nixlore.dev>
+In-Reply-To: <592997@nixpkgs.nixlore.dev>
+References: <592997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592997/commits/3de30bab2f170788b69c31f8d8b59557153da692
 X-GitHub-Login: edwin-hao-ai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New package: **remotecrab 1.4.5**, a macOS app (closed source, DMG) that uses an iPhone or iPad as the Mac's camera, microphone, trackpad and keyboard over the local network, and can also serve the Mac to a browser tab.
-
-- `pkgs/by-name/re/remotecrab/package.nix`, modelled on `pkgs/by-name/ra/raycast/package.nix` (same `undmg` + `stdenvNoCC` shape for a closed-source DMG).
-- `license = lib.licenses.unfree`, `platforms = lib.platforms.darwin`, `sourceProvenance = [ lib.sourceTypes.binaryNativeCode ]`.
-- Versioned download URL `https://vgoapp.com/downloads/RemoteCrab-1.4.5.dmg`, hash taken from the published file: `sha256-lR0OH/164WJBUOt/phwVhEknGwaUfzkInh/JXAJO4Xc=`.
-- No `bin` symlink: the app is a menu bar application with no CLI.
-
-**Caveat I want to be explicit about:** there is no Nix on the machine I prepared this on, so I could not run `nix-build` myself. The derivation follows the Raycast pattern verbatim apart from the URL, hash, name and the missing `bin` symlink, and I am relying on ofBorg's darwin builder to be the check rather than claiming it builds.
-
-Upstream is mine; submitted by the author.
-
-## Things done
-
-- [x] Built on platform(s)
-  - [ ] x86_64-linux (n/a)
-  - [ ] aarch64-linux (n/a)
-  - [ ] x86_64-darwin (not run locally; CI)
-  - [ ] aarch64-darwin (not run locally; CI)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (n/a)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592997
-base-commit: 3b75514c8d917f504ae0f251c938e17f04037a4b
+ pkgs/by-name/re/remotecrab/package.nix | 51 ++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/re/remotecrab/package.nix
+
+diff --git a/pkgs/by-name/re/remotecrab/package.nix b/pkgs/by-name/re/remotecrab/package.nix
+new file mode 100644
+index 000000000000..a3c7a6552b98
+--- /dev/null
++++ b/pkgs/by-name/re/remotecrab/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  undmg,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "remotecrab";
++  version = "1.4.5";
++
++  src = fetchurl {
++    name = "RemoteCrab.dmg";
++    url = "https://vgoapp.com/downloads/RemoteCrab-${finalAttrs.version}.dmg";
++    hash = "sha256-lR0OH/164WJBUOt/phwVhEknGwaUfzkInh/JXAJO4Xc=";
++  };
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = "RemoteCrab.app";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications/RemoteCrab.app"
++    cp -R . "$out/Applications/RemoteCrab.app"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Use an iPhone or iPad as the camera, microphone, trackpad and keyboard of a Mac";
++    longDescription = ''
++      Turns an iPhone or iPad into the camera, microphone, trackpad and keyboard of a
++      Mac over the local network, with no account and no cloud round trip. The Mac can
++      also serve itself to any browser tab with a link and a six digit code, so the
++      other side installs nothing. Local network use is free; remote access from
++      outside the network is a subscription.
++    '';
++    homepage = "https://vgoapp.com/remotecrab/";
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = lib.platforms.darwin;
++    maintainers = [ ];
++  };
++})
