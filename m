@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scaleway: 2.12.0 -> 2.13.0
-Date: Wed, 25 Nov 2026 15:47:06 +0000
-Message-ID: <593140.patch.e38cd647ada3@nixpkgs.nixlore.dev>
-In-Reply-To: <593140@nixpkgs.nixlore.dev>
-References: <593140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-cli: 2.91.0 -> 2.93.0
+Date: Wed, 25 Nov 2026 15:50:57 +0000
+Message-ID: <593138.c7167366253@nixpkgs.nixlore.dev>
+In-Reply-To: <593138@nixpkgs.nixlore.dev>
+References: <593138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593140/commits/e38cd647ada379300dd390830e8822d29e2bdfee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593138#issuecomment-7167366253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scaleway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/scaleway/default.nix b/pkgs/development/python-modules/scaleway/default.nix
-index 19deb88dbdaa..53eb0e1129b0 100644
---- a/pkgs/development/python-modules/scaleway/default.nix
-+++ b/pkgs/development/python-modules/scaleway/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "scaleway";
--  version = "2.12.0";
-+  version = "2.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-JvlCCy0RrOUGuwWcWqQdvRfCVtooNvkjpIBxb6NPOSY=";
-+    hash = "sha256-M4M+y3GTHMXzOlwFxbJgEX3CDiQ3xQ2mLXkSxQLThK8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593138`
+Commit: `81702199d1ab9252ac4ad840f71b279112864742`
+
+---
+### `x86_64-linux`
+
+  ✅ 13 packages built:
+
+- python314Packages.azure-mgmt-cognitiveservices
+- python313Packages.azure-mgmt-containerservice
+- python314Packages.azure-mgmt-containerservice
+- python314Packages.azure-mgmt-storage
+- azurefox
+- python313Packages.azure-mgmt-cognitiveservices
+- scoutsuite
+- prowler
+- python313Packages.azure-mgmt-storage
+- azure-cli
+- azure-mcp
+- aks-mcp-server
+- vscode-extensions.ms-azuretools.vscode-bicep
