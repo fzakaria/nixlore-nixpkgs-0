@@ -1,53 +1,46 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli-extensions.aksarc: 1.5.62 -> 1.5.117
-Date: Wed, 25 Nov 2026 12:18:04 +0000
-Message-ID: <593027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli-extensions.aksarc: 1.5.62 -> 1.5.117
+Date: Wed, 25 Nov 2026 12:18:05 +0000
+Message-ID: <593027.patch.8dcc985ef326@nixpkgs.nixlore.dev>
+In-Reply-To: <593027@nixpkgs.nixlore.dev>
+References: <593027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593027/commits/8dcc985ef326f8778f6d47190d8c165af8f038f8
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352568693
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593027
-base-commit: 9fea66db52fd5f4396f6c5f3e8c48b1328468dd1
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index b0bc787999af..f0ef5a0eb53a 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -29,14 +29,18 @@
+ 
+   aksarc = mkAzExtension {
+     pname = "aksarc";
+-    version = "1.5.62";
+-    url = "https://hybridaksstorage.z13.web.core.windows.net/HybridAKS/CLI/aksarc-1.5.62-py3-none-any.whl";
+-    hash = "sha256-PCy4SUbB4Vlj+fIwhufGwMJrrRehQr/W+QxAphTPnEk=";
++    version = "1.5.117";
++    url = "https://hybridaksstorage.z13.web.core.windows.net/HybridAKS/CLI/aksarc-1.5.117-py3-none-any.whl";
++    hash = "sha256-vRydbOjvQW1wPgOWwsIa5lPOjOcHdR976edWZyjfEhY=";
+     description = "Microsoft Azure Command-Line Tools HybridContainerService Extension";
+     propagatedBuildInputs = with python3Packages; [
++      asyncssh
++      certifi
+       kubernetes
+-      paramiko
++      urllib3
+     ];
++    # pinned to asyncssh<2.24.0, but the APIs it uses are unchanged in 2.24
++    pythonRelaxDeps = [ "asyncssh" ];
+     meta.maintainers = with lib.maintainers; [ techknowlogick ];
+   };
+ 
