@@ -1,15 +1,15 @@
-From: "matsjfunke" <matsjfunke@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] langdock: init at 1.1.6
-Date: Wed, 25 Nov 2026 14:08:20 +0000
-Message-ID: <592957.c7164815868@nixpkgs.nixlore.dev>
-In-Reply-To: <592957@nixpkgs.nixlore.dev>
-References: <592957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graff: 0.302.74.65 -> 0.302.74.81
+Date: Wed, 25 Nov 2026 14:50:05 +0000
+Message-ID: <592920.c7165887583@nixpkgs.nixlore.dev>
+In-Reply-To: <592920@nixpkgs.nixlore.dev>
+References: <592920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592957#issuecomment-7164815868
-X-GitHub-Login: matsjfunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592920#issuecomment-7165887583
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would love to get an approval on this 😄
+@NixOS/nixpkgs-merge-bot merge
