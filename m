@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rook-ceph: 0.9.6 -> 0.10.0
-Date: Tue, 24 Nov 2026 04:12:29 +0000
-Message-ID: <589250.merged.1795493549@nixpkgs.nixlore.dev>
-In-Reply-To: <589250@nixpkgs.nixlore.dev>
-References: <589250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torlink: init at 1.11.1
+Date: Wed, 25 Nov 2026 00:54:56 +0000
+Message-ID: <589239.c7149019457@nixpkgs.nixlore.dev>
+In-Reply-To: <589239@nixpkgs.nixlore.dev>
+References: <589239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589250
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589239#issuecomment-7149019457
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 770fa38644c250960ae1ffe3a7ef0a238bb03f70.
+wouldn't the embedded nodedatachannel be better off split into a separate derivation and included using callPackage?
