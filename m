@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.elpaca: 0-unstable-2025-11-06 -> 0.2.0-unstable-2026-10-31
-Date: Wed, 25 Nov 2026 16:04:40 +0000
-Message-ID: <593144.patch.941d6ccc9fad@nixpkgs.nixlore.dev>
-In-Reply-To: <593144@nixpkgs.nixlore.dev>
-References: <593144@nixpkgs.nixlore.dev>
+Subject: nixos/pretix: starts but only shows Bad Request
+Date: Wed, 25 Nov 2026 16:08:12 +0000
+Message-ID: <593145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593144/commits/941d6ccc9fadfe55cfdbf9824b9121a2dfb381f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593145
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/manual-packages/elpaca/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
-index 30dbcff62663..046a3975b4f4 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
-@@ -8,13 +8,13 @@
- 
- melpaBuild {
-   pname = "elpaca";
--  version = "0-unstable-2025-11-06";
-+  version = "0.2.0-unstable-2026-10-31";
- 
-   src = fetchFromGitHub {
-     owner = "progfolio";
-     repo = "elpaca";
--    rev = "b5ef5f19ac1224853234c9acdac0ec9ea1c440a1";
--    hash = "sha256-EZ9emYTweRZzMKxZu9nbAaGgE2tInaL7KCKvJ5TaD0g=";
-+    rev = "c16559abef25f0210b36dc1c789d2632d1b39d7f";
-+    hash = "sha256-6IDhYtKGOnhHZ5D5hjxNFUXS5hcC/4Dhhygel+kniNs=";
-   };
- 
-   nativeBuildInputs = [ git ];
+- Unstable (27.05)
+
+### Describe the bug
+
+After https://github.com/NixOS/nixpkgs/pull/590072 the `nixos/pretix` module stopped working. The hosted instance now only shows "Bad Request - We were unable to parse your request."
+
+### Steps to reproduce
+
+Start a Pretix instance by using the NixOS module.
+
+### Expected behaviour
+
+The Pretix instance shows its default starting page when visiting the URL.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/fd63a76b-fb60-4af7-bb04-33e20b0e33de
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.18.65, NixOS, 26.11 (Zokor), 26.11pre1129347.52a93865f031`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+@mweinelt
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/593145
