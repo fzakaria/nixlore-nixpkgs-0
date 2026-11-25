@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclopts: 5.4.2 -> 5.5.3
-Date: Wed, 25 Nov 2026 12:27:45 +0000
-Message-ID: <593029.patch.c4cc4d36a413@nixpkgs.nixlore.dev>
-In-Reply-To: <593029@nixpkgs.nixlore.dev>
-References: <593029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.aksarc: 1.5.62 -> 1.5.117
+Date: Wed, 25 Nov 2026 12:27:48 +0000
+Message-ID: <593027.c7162406075@nixpkgs.nixlore.dev>
+In-Reply-To: <593027@nixpkgs.nixlore.dev>
+References: <593027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593029/commits/c4cc4d36a4130fc2e79daf2aab33809cdad67b35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593027#issuecomment-7162406075
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index ced1cb11501a..ef5183a18af1 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyclopts";
--  version = "5.4.2";
-+  version = "5.5.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cVgere0TZsRS0wl3YR3rz7APTx6mW/znjAJHeaPXeyU=";
-+    hash = "sha256-4/Qgnpb/s0pzkmhrW6TBesu0PH/2Ewrbfhx4+2dXNWs=";
-   };
- 
-   pythonRelaxDeps = [ "rich-rst" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593027`
+Commit: [`8dcc985ef326f8778f6d47190d8c165af8f038f8`](https://github.com/NixOS/nixpkgs/commit/8dcc985ef326f8778f6d47190d8c165af8f038f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8dcc985ef326f8778f6d47190d8c165af8f038f8..pull/593027/head))
+Merge: [`ce71f7bbd1989fda9872f32b3c56f6eadc3f32ab`](https://github.com/NixOS/nixpkgs/commit/ce71f7bbd1989fda9872f32b3c56f6eadc3f32ab)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45613671373/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- azure-cli-extensions.aksarc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- azure-cli-extensions.aksarc
