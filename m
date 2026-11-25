@@ -1,44 +1,45 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest-cli: 12.0.12 -> 12.0.15
-Date: Wed, 25 Nov 2026 12:04:21 +0000
-Message-ID: <592955.c7161881129@nixpkgs.nixlore.dev>
-In-Reply-To: <592955@nixpkgs.nixlore.dev>
-References: <592955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvx: 0-unstable-2026-10-04 -> 0.1.0-dev.3881452d3866-unstable-2026-11-25
+Date: Wed, 25 Nov 2026 12:22:48 +0000
+Message-ID: <592950.c7162293672@nixpkgs.nixlore.dev>
+In-Reply-To: <592950@nixpkgs.nixlore.dev>
+References: <592950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592955#issuecomment-7161881129
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592950#issuecomment-7162293672
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 592955`
-Commit: [`c9c5561cdf4950f21cb69b53249ecd06a6f0b8f4`](https://github.com/NixOS/nixpkgs/commit/c9c5561cdf4950f21cb69b53249ecd06a6f0b8f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9c5561cdf4950f21cb69b53249ecd06a6f0b8f4..pull/592955/head))
-Merge: [`7de9f1fd9f1f7134588962a04290f04957e05180`](https://github.com/NixOS/nixpkgs/commit/7de9f1fd9f1f7134588962a04290f04957e05180)
+Command: `nixpkgs-review pr 592950`
+Commit: [`de249793178979e7f2f8734710fb9e6adfad0f66`](https://github.com/NixOS/nixpkgs/commit/de249793178979e7f2f8734710fb9e6adfad0f66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de249793178979e7f2f8734710fb9e6adfad0f66..pull/592950/head))
+Merge: [`34cc3cf8b2b3096dbd3c746d4620d765142eb7ba`](https://github.com/NixOS/nixpkgs/commit/34cc3cf8b2b3096dbd3c746d4620d765142eb7ba)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/45608443717/attempts/1
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45612474605/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- nest-cli
+- nvx
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- nest-cli
+- nvx
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
-
-- nest-cli
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
