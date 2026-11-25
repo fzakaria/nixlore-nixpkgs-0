@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl5Packages.ModuleExtractUse: use checkInputs
-Date: Mon, 23 Nov 2026 12:54:04 +0000
-Message-ID: <579882.merged.1795438444@nixpkgs.nixlore.dev>
-In-Reply-To: <579882@nixpkgs.nixlore.dev>
-References: <579882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: drop, rustdesk-flutter: rename to rustdesk, libsciter: drop
+Date: Wed, 25 Nov 2026 17:33:49 +0000
+Message-ID: <579827.c7169682267@nixpkgs.nixlore.dev>
+In-Reply-To: <579827@nixpkgs.nixlore.dev>
+References: <579827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579882
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579827#issuecomment-7169682267
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6a2bf46b90ec9218fc247aa4a44de2fd4c2a24.
+26.11 has now branched off :)
