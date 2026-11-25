@@ -1,44 +1,46 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bintools-wrapper: Also define `DLLTOOL<suffix>`
-Date: Wed, 25 Nov 2026 16:45:41 +0000
-Message-ID: <593159.patch.6ceaad78672e@nixpkgs.nixlore.dev>
-In-Reply-To: <593159@nixpkgs.nixlore.dev>
-References: <593159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vita3k: 4403 -> 4437
+Date: Wed, 25 Nov 2026 16:47:49 +0000
+Message-ID: <593148.c7168545563@nixpkgs.nixlore.dev>
+In-Reply-To: <593148@nixpkgs.nixlore.dev>
+References: <593148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593159/commits/6ceaad78672e99899de7062f866472325a6f2749
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593148#issuecomment-7168545563
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've slowly been adding Windows/MinGW tools before, see
+## :white_check_mark: `nixpkgs-review` result
 
-- c23028bdadd3864e15bf25caa1785208db4ae773 did for `windres` and
-- f47cd80b293c90e22e7ef2f7a55742e74997b95b for `rc` / `RC<suffix>`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Here is another such case.
+Command: `nixpkgs-review pr 593148`
+Commit: [`8581003ccd5d25de2f36a4fcf7e82eff7a520f7d`](https://github.com/NixOS/nixpkgs/commit/8581003ccd5d25de2f36a4fcf7e82eff7a520f7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8581003ccd5d25de2f36a4fcf7e82eff7a520f7d..pull/593148/head))
+Merge: [`901d9d423bd975418a26897eee2a005fca062c12`](https://github.com/NixOS/nixpkgs/commit/901d9d423bd975418a26897eee2a005fca062c12)
 
-For extra context, I noticed it because Meson was saying
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45653853969/attempts/1
 
-    WARNING: ['lib', 'llvm-lib', 'dlltool'] do not work or were not found. Relinking will always happen on source changes.
-
-Now it will find it, and I won't get as much relinking when
-cross-compiling in my dev shell. Yay!
 ---
- pkgs/build-support/bintools-wrapper/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index 1d67e65baf20..a3d752d5d182 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -55,7 +55,7 @@ fi
- export NIX_BINTOOLS${role_post}=@out@
- 
- for cmd in \
--    ar as ld nm objcopy objdump readelf ranlib strip strings size windres rc
-+    ar as ld nm objcopy objdump readelf ranlib strip strings size windres rc dlltool
- do
-     if
-         PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
+- vita3k
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vita3k
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vita3k
