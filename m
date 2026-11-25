@@ -1,49 +1,30 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "Jade Wilk" <j.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intellij-idea: add jadewilk maintainer
-Date: Wed, 25 Nov 2026 11:03:03 +0000
-Message-ID: <592989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intellij-idea: add jadewilk maintainer
+Date: Wed, 25 Nov 2026 11:03:04 +0000
+Message-ID: <592989.patch.c7826a92e00a@nixpkgs.nixlore.dev>
+In-Reply-To: <592989@nixpkgs.nixlore.dev>
+References: <592989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592989/commits/c7826a92e00a56cd82c070914dcf9696d3630329
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592989
-base-commit: ebe603eb05c5a20ed9ebaf437c362634575c469a
+ pkgs/by-name/in/intellij-idea/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/in/intellij-idea/package.nix b/pkgs/by-name/in/intellij-idea/package.nix
+index 1aa174138f8c..945d640c8117 100644
+--- a/pkgs/by-name/in/intellij-idea/package.nix
++++ b/pkgs/by-name/in/intellij-idea/package.nix
+@@ -59,6 +59,7 @@ jetbrains.mkJetBrainsProduct {
+     maintainers = with lib.maintainers; [
+       gytis-ivaskevicius
+       tymscar
++      jadewilk
+     ];
+     teams = [ lib.teams.jetbrains ];
+     license = lib.licenses.unfree;
