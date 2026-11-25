@@ -1,75 +1,151 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib.systems, bintools-wrapper: fix dynamic linker paths on musl
-Date: Wed, 25 Nov 2026 16:10:03 +0000
-Message-ID: <593146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib.systems: add muslArch and return "lib" for libDir on musl
+Date: Wed, 25 Nov 2026 16:10:04 +0000
+Message-ID: <593146.patch.1c4520a405f1@nixpkgs.nixlore.dev>
+In-Reply-To: <593146@nixpkgs.nixlore.dev>
+References: <593146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593146/commits/1c4520a405f10ebe697deb8750f4aaccbc39230f
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix-time evaluation of dynamic linker paths is currently broken on musl (`nixos/ldso`, `stub-ld`, `programs.nix-ld`, `nix-ld`'s `ldpath`, and `nixos/tests/stub-ld`).
-
-Right now `stdenv.hostPlatform.libDir` returns `lib64` on x86_64/mips64/powerpc64 even though musl always uses `/lib`, and `bintools-wrapper` exposes `dynamicLinker` as an unexpanded shell glob (`.../lib/ld-musl-*`).
-
-Upstream musl always uses `/lib/ld-musl-$(ARCH)$(SUBARCH).so.1` across all architectures ([guidelines](https://wiki.musl-libc.org/guidelines-for-distributions.html), [configure](https://git.musl-libc.org/cgit/musl/tree/configure), [Makefile](https://git.musl-libc.org/cgit/musl/tree/Makefile)). Because musl's `configure` derives `SUBARCH` from compiler preprocessor probes rather than the target triple alone, `musl`'s `postInstall` now fails the build if the installed `ld-musl-*.so.1` does not match `hostPlatform.muslArch`.
-```
-➜ nix-build . --no-out-link --keep-going \
-  -A pkgsCross.aarch64-multiplatform-musl.musl \
-  -A pkgsCross.musl-power.musl \
-  -A pkgsCross.musl32.musl \
-  -A pkgsCross.musl64.musl \
-  -A pkgsCross.muslpi.musl \
-  -A pkgsCross.ppc64-musl.musl \
-  -A pkgsCross.riscv64-musl.musl  --extra-trusted-substituters "https://nix-cache.qaq.li/moraxyc"
-/nix/store/5d79sfa0l9i29iyakgxdbd0i19j8yx87-musl-aarch64-unknown-linux-musl-1.2.6
-/nix/store/agvjvb2ak715pq7gvzgv27klva8naprj-musl-powerpc64le-unknown-linux-musl-1.2.6
-/nix/store/h3fn6kni41ym7kbv0gx0kcd5mp1k8akf-musl-i686-unknown-linux-musl-1.2.6
-/nix/store/37rbl3pxggav29j9qvxnk8b26f4hi5jn-musl-x86_64-unknown-linux-musl-1.2.6
-/nix/store/m6z1k5sq51azsr56985y1cc57pp6im8g-musl-armv6l-unknown-linux-musleabihf-1.2.6
-/nix/store/bnd2765r26nq7kksn3qkfx69zbyaswjs-musl-powerpc64-unknown-linux-musl-1.2.6
-/nix/store/vzpxfirz2k0i1fcb8lk1q1z28c7l75c3-musl-riscv64-unknown-linux-musl-1.2.6
-```
-ldso problem will be fixed in #593419
-
-Feel free to suggest changes if this breaks any edge cases or platforms I may have missed!
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Opus 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593146
-base-commit: 07cc0af22ed96a090f8dfe041fa781490dca1097
+ lib/systems/default.nix | 57 ++++++++++++++++++++++++++++++++++++++++-
+ lib/tests/systems.nix   | 31 ++++++++++++++++++++++
+ 2 files changed, 87 insertions(+), 1 deletion(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index d83906ae8c99..352a1ea9583d 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -3,6 +3,7 @@
+ let
+   inherit (lib)
+     any
++    elem
+     foldl'
+     hasInfix
+     hasPrefix
+@@ -81,6 +82,53 @@ let
+   systemToAttrs =
+     systemOrArgs: if isAttrs systemOrArgs then systemOrArgs else { system = systemOrArgs; };
+ 
++  # Matches ARCH/SUBARCH in musl's configure script.
++  # https://git.musl-libc.org/cgit/musl/tree/configure
++  muslArchFor =
++    p:
++    let
++      float = p.gcc.float or p.gcc.float-abi or p.parsed.abi.float or null;
++      sf = optionalString (float == "soft") "-sf";
++      el = optionalString p.isLittleEndian "el";
++    in
++    if p.isx86_32 then
++      "i386"
++    else if p.isx86_64 then
++      "x86_64"
++    else if p.isAarch64 then
++      "aarch64${optionalString p.isBigEndian "_be"}"
++    else if p.isAarch32 then
++      "arm${optionalString p.isBigEndian "eb"}${optionalString (float == "hard") "hf"}"
++    else if p.isPower64 then
++      "powerpc64${optionalString p.isLittleEndian "le"}"
++    else if p.isPower then
++      "powerpc${sf}"
++    else if p.isMips then
++      let
++        base =
++          if p.isMips64n32 then
++            "mipsn32"
++          else if p.isMips64 then
++            "mips64"
++          else
++            "mips";
++        rev = optionalString (elem (p.gcc.arch or "") [
++          "mips32r6"
++          "mips64r6"
++        ]) "r6";
++      in
++      "${base}${rev}${el}${sf}"
++    else if p.isRiscV then
++      "riscv${if p.is64bit then "64" else "32"}${sf}"
++    else if p.isSh4 then
++      "sh${optionalString p.isBigEndian "eb"}"
++    else if p.isLoongArch64 || p.isM68k then
++      "${p.parsed.cpu.name}${sf}"
++    else if p.isMicroBlaze || p.isS390x || p.isOr1k then
++      p.parsed.cpu.name
++    else
++      null;
++
+   # Elaborate a `localSystem` or `crossSystem` so that it contains everything
+   # necessary.
+   #
+@@ -231,7 +279,12 @@ let
+         # for this platform normally assume.
+         libDir =
+           if final.isLinux then
+-            if final.isx86_64 || final.isMips64 || final.isPower64 then "lib64" else "lib"
++            if final.isMusl then
++              "lib"
++            else if final.isx86_64 || final.isMips64 || final.isPower64 then
++              "lib64"
++            else
++              "lib"
+           else
+             null;
+         extensions = {
+@@ -403,6 +456,8 @@ let
+ 
+         darwinArch = parse.darwinArch final.parsed.cpu;
+ 
++        muslArch = muslArchFor final;
++
+         darwinPlatform =
+           if final.isMacOS then
+             "macos"
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index 2e3a82890f47..ab89d4623ecf 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -185,6 +185,37 @@ lib.runTests (
+         );
+       expected = false;
+     };
++
++    test_musl_loader_path = {
++      expr = lib.genAttrs [
++        "x86_64-unknown-linux-musl"
++        "powerpc64le-unknown-linux-musl"
++        "mips64el-unknown-linux-muslabi64"
++      ] (config: with lib.systems.elaborate config; "/${libDir}/ld-musl-${muslArch}.so.1");
++      expected = {
++        "x86_64-unknown-linux-musl" = "/lib/ld-musl-x86_64.so.1";
++        "powerpc64le-unknown-linux-musl" = "/lib/ld-musl-powerpc64le.so.1";
++        "mips64el-unknown-linux-muslabi64" = "/lib/ld-musl-mips64el.so.1";
++      };
++    };
++
++    test_muslArch =
++      let
++        expected = {
++          "i686-unknown-linux-musl" = "i386";
++          "aarch64_be-unknown-linux-musl" = "aarch64_be";
++          "armv6l-unknown-linux-musleabihf" = "armhf";
++          "armv5tel-unknown-linux-musleabi" = "arm";
++          "powerpc64le-unknown-linux-musl" = "powerpc64le";
++          "mipsel-unknown-linux-musl" = "mipsel";
++          "mips64el-unknown-linux-muslabin32" = "mipsn32el";
++          "sh4-unknown-linux-musl" = "sh";
++        };
++      in
++      {
++        expr = lib.mapAttrs (config: _: (lib.systems.elaborate config).muslArch) expected;
++        inherit expected;
++      };
+   }
+   // {
+     # equals.functionNames must list exactly the function-valued attrs of an
