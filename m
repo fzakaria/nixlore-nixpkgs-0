@@ -1,46 +1,70 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.togglcli: rename from toggl-cli
-Date: Wed, 25 Nov 2026 17:32:13 +0000
-Message-ID: <593173.c7169644092@nixpkgs.nixlore.dev>
-In-Reply-To: <593173@nixpkgs.nixlore.dev>
-References: <593173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsm-client: 8.2.2.0 -> 8.2.3.0
+Date: Wed, 25 Nov 2026 17:32:21 +0000
+Message-ID: <593175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593173#issuecomment-7169644092
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593175
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+In my tests, this version successfully backups to the server, then terminates with exit status code 12.  I suspect this is either a bug, or a (non-serious) problem with my installation.  I decided to not touch `SuccessExitStatus`, so other users that also see this can decide themselves.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 593173`
-Commit: [`30d0eb3484e89a56b68b9bf67f44828e1a6d89d3`](https://github.com/NixOS/nixpkgs/commit/30d0eb3484e89a56b68b9bf67f44828e1a6d89d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30d0eb3484e89a56b68b9bf67f44828e1a6d89d3..pull/593173/head))
-Merge: [`099f0d48b9ebd427a97c8aa7a22724842f5515db`](https://github.com/NixOS/nixpkgs/commit/099f0d48b9ebd427a97c8aa7a22724842f5515db)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45665424112/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
 
 ---
 ### `x86_64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
 
-- python313Packages.toggl-cli
-- python314Packages.toggl-cli
-:white_check_mark: 2 packages built:
+  ⏩ 2 packages blacklisted:
 
-- python314Packages.togglcli
-- python313Packages.togglcli
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- tsm-client
+- tsm-client-withGui
 
 ---
-### `aarch64-linux`
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- python313Packages.toggl-cli
-- python314Packages.toggl-cli
-:white_check_mark: 2 packages built:
-
-- python314Packages.togglcli
-- python313Packages.togglcli
+GitHub: https://github.com/NixOS/nixpkgs/pull/593175
+base-commit: 7e2190e1ea8b278fd477806897279a33aff93026
