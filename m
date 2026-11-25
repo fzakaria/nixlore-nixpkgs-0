@@ -1,49 +1,51 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocqPackages.simple-io: 1.11.0 -> 1.12.0
-Date: Wed, 25 Nov 2026 10:47:25 +0000
-Message-ID: <592979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.rocq-core: enable opam-name to adapt on package version
+Date: Wed, 25 Nov 2026 10:47:26 +0000
+Message-ID: <592979.patch.b8eb76dab973@nixpkgs.nixlore.dev>
+In-Reply-To: <592979@nixpkgs.nixlore.dev>
+References: <592979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592979/commits/b8eb76dab97300499adfe981efd3b5a45d2c2ba7
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592979
-base-commit: 30b999e08e5c125d753db982808f24a7b3048da7
+ pkgs/build-support/rocq/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rocq/default.nix b/pkgs/build-support/rocq/default.nix
+index 9e0e4d956d87..085d6152f5d8 100644
+--- a/pkgs/build-support/rocq/default.nix
++++ b/pkgs/build-support/rocq/default.nix
+@@ -67,6 +67,7 @@ in
+   useDuneifVersion ? (x: false),
+   useDune ? false,
+   opam-name ? null,
++  opam-nameVersion ? (x: null),
+   useCoq ? false,
+   useCoqifVersion ? (x: false),
+   ...
+@@ -95,6 +96,7 @@ let
+       "useDuneifVersion"
+       "useDune"
+       "opam-name"
++      "opam-nameVersion"
+       "extraInstallFlags"
+       "setROCQBIN"
+       "mlPlugin"
+@@ -170,7 +172,11 @@ let
+     in
+     p + display-pkg n "" version + "-";
+   prefix-name = foldl append-version "" namePrefix;
+-  opam-name = args.opam-name or (concatStringsSep "-" (namePrefix ++ [ pname ]));
++  opam-name =
++    let
++      v = args.opam-name or (opam-nameVersion fetched.version);
++    in
++    if v != null then v else concatStringsSep "-" (namePrefix ++ [ pname ]);
+   rocq-core = if useCoq then coq // { rocq-version = coq.coq-version; } else args0.rocq-core;
+   rocqlib-flags = [
+     "COQLIBINSTALL=$(out)/lib/coq/${rocq-core.rocq-version}/user-contrib"
