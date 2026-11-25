@@ -1,34 +1,24 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ena: fix build with linux 6.1
-Date: Wed, 25 Nov 2026 21:24:29 +0000
-Message-ID: <593292.patch.834b5752523a@nixpkgs.nixlore.dev>
-In-Reply-To: <593292@nixpkgs.nixlore.dev>
-References: <593292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pycoin: disable test requiring network
+Date: Wed, 25 Nov 2026 21:25:06 +0000
+Message-ID: <593293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593292/commits/834b5752523a1b6a6d6368e3c7208410e844d0a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593293
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 1a5c11a90e0fe335825e1275b2c141cf64c9d165)
----
- pkgs/os-specific/linux/ena/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591034.
 
-diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
-index 51b06b1a1336..526ba5efefe7 100644
---- a/pkgs/os-specific/linux/ena/default.nix
-+++ b/pkgs/os-specific/linux/ena/default.nix
-@@ -32,7 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
-   env.KERNEL_BUILD_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
- 
-   postPatch = ''
--    substituteInPlace kernel/linux/ena/configure.sh --replace-fail '^HOSTCC' '^CC'
-+    # Detect the target CC instead of HOSTCC (for cross), but not the CC_FLAGS_* variables
-+    substituteInPlace kernel/linux/ena/configure.sh --replace-fail '^HOSTCC' '^CC ='
-   '';
- 
-   configurePhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593293
+base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
