@@ -1,36 +1,49 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shottr: 1.9.3b -> 1.10.0b
-Date: Wed, 25 Nov 2026 16:57:22 +0000
-Message-ID: <593163.patch.5f2b1109bdde@nixpkgs.nixlore.dev>
-In-Reply-To: <593163@nixpkgs.nixlore.dev>
-References: <593163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tclPackages.expect_5: backport patches to fix build with Clang 23
+Date: Wed, 25 Nov 2026 16:57:42 +0000
+Message-ID: <593164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593163/commits/5f2b1109bdde2975ed6c40eef9109883952dbdc2
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593164
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shottr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sh/shottr/package.nix b/pkgs/by-name/sh/shottr/package.nix
-index 30b6cff269b5..55e918a6022e 100644
---- a/pkgs/by-name/sh/shottr/package.nix
-+++ b/pkgs/by-name/sh/shottr/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "shottr";
--  version = "1.9.3b";
-+  version = "1.10.0b";
- 
-   src = fetchurl {
-     url = "https://shottr.cc/dl/Shottr-${finalAttrs.version}.dmg";
--    hash = "sha256-nevrubkanf4sST3B9d3HiirSWtXrus/KYLeYXcFYIN4=";
-+    hash = "sha256-IpS+k2koCW8yj64vglg8dlz1NSwotpQuq67Ry/YTabQ=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593164
+base-commit: a7d9cda44667742f4a535c9c1bc05fd7b18927f4
