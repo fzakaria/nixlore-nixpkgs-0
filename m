@@ -1,51 +1,53 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.actron-neo-api: use finalAttrs
-Date: Wed, 25 Nov 2026 14:58:16 +0000
-Message-ID: <593120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.actron-neo-api: use finalAttrs
+Date: Wed, 25 Nov 2026 14:58:17 +0000
+Message-ID: <593120.patch.8bd370978daf@nixpkgs.nixlore.dev>
+In-Reply-To: <593120@nixpkgs.nixlore.dev>
+References: <593120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593120/commits/8bd370978daf23e525c8b70442324ee4aa162531
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs in `python3Packages.actron-neo-api`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593120
-base-commit: dfe5019b54f34c3a7dfd9a7e868e7bfbe89cb6a9
+ .../development/python-modules/actron-neo-api/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/actron-neo-api/default.nix b/pkgs/development/python-modules/actron-neo-api/default.nix
+index fdf31d094f52..57782bdd2f7f 100644
+--- a/pkgs/development/python-modules/actron-neo-api/default.nix
++++ b/pkgs/development/python-modules/actron-neo-api/default.nix
+@@ -11,7 +11,7 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "actron-neo-api";
+   version = "0.5.17";
+   pyproject = true;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "kclif9";
+     repo = "actronneoapi";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-H4pT6gQXsjuM3fTQ1VUvg9HpZwlaAH+sTth2l2fE4yo=";
+   };
+ 
+@@ -42,10 +42,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/kclif9/actronneoapi/releases/tag/${src.tag}";
++    changelog = "https://github.com/kclif9/actronneoapi/releases/tag/${finalAttrs.src.tag}";
+     description = "Communicate with Actron Air systems via the Actron Neo API";
+     homepage = "https://github.com/kclif9/actronneoapi";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.dotlambda ];
+   };
+-}
++})
