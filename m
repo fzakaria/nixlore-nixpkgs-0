@@ -1,55 +1,35 @@
-From: "lemueldls" <lemueldls@users.noreply.github.com>
+From: "Lemuel" <noreply@git.lemueldls.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] typbase: init at 0.5.3
-Date: Wed, 25 Nov 2026 18:35:18 +0000
-Message-ID: <593218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add lemueldls
+Date: Wed, 25 Nov 2026 18:35:19 +0000
+Message-ID: <593218.patch.6dfb21c9605e@nixpkgs.nixlore.dev>
+In-Reply-To: <593218@nixpkgs.nixlore.dev>
+References: <593218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593218/commits/6dfb21c9605ebb97d333cfb836b75f464f9c36a9
 X-GitHub-Login: lemueldls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Typbase, a local-first knowledge base built on Typst and the AT Protocol.
-This builds the Tauri desktop application from source.
-
-https://github.com/lemueldls/typbase
-https://github.com/lemueldls/typbase/releases/tag/typbase-v0.5.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593218
-base-commit: 7b6cda9accfa6f574446164f1efa5ddbd918b140
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..bad734ff8194 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16727,6 +16727,12 @@
+     githubId = 31388299;
+     name = "Leonardo Eugênio";
+   };
++  lemueldls = {
++    name = "Lemuel";
++    email = "noreply@git.lemueldls.dev";
++    github = "lemueldls";
++    githubId = 26912197;
++  };
+   lenianiva = {
+     name = "Leni Aniva";
+     email = "aniva@stanford.edu";
