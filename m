@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsniff: mark as vulnerable
-Date: Wed, 25 Nov 2026 07:47:15 +0000
-Message-ID: <592247.c7156251835@nixpkgs.nixlore.dev>
-In-Reply-To: <592247@nixpkgs.nixlore.dev>
-References: <592247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoda-lib: init at 0.3.2
+Date: Wed, 25 Nov 2026 13:52:05 +0000
+Message-ID: <592248.merged.1795614725@nixpkgs.nixlore.dev>
+In-Reply-To: <592248@nixpkgs.nixlore.dev>
+References: <592248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592247#issuecomment-7156251835
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592248
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #592910
+Merged into master as e68ed6552fc4ae6cb27bf46f57ea1ebbf73f8001.
