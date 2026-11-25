@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epic-games-launcher: 0.121.0 -> 0.122.0
-Date: Wed, 25 Nov 2026 12:47:08 +0000
-Message-ID: <593047.patch.0ef8bc1d4f63@nixpkgs.nixlore.dev>
-In-Reply-To: <593047@nixpkgs.nixlore.dev>
-References: <593047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] gotenberg: 8.40.0 -> 9.9.2
+Date: Wed, 25 Nov 2026 12:50:40 +0000
+Message-ID: <593048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593047/commits/0ef8bc1d4f63fd5c0cf56e8951a8fd1cc598a12b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593048
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ep/epic-games-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #590562.
 
-diff --git a/pkgs/by-name/ep/epic-games-launcher/package.nix b/pkgs/by-name/ep/epic-games-launcher/package.nix
-index 7d68704c4848..4dee85ce7420 100644
---- a/pkgs/by-name/ep/epic-games-launcher/package.nix
-+++ b/pkgs/by-name/ep/epic-games-launcher/package.nix
-@@ -27,13 +27,13 @@
- 
- let
-   pname = "epic-games-launcher";
--  version = "0.121.0";
-+  version = "0.122.0";
-   # Build identifier that upstream appends to the version in the download path
--  build = "g81137b1";
-+  build = "g2109121";
- 
-   src = fetchurl {
-     url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${version}%2B${build}/Linux/EpicGamesLauncher-x86_64.deb";
--    hash = "sha256-3qWM3eoBiEL47qbJVJ/qnJt3i89Fh13gBfaN7Bdekok=";
-+    hash = "sha256-EVmUJ1njL9zMUloqTJmPjMTnzXYgrM5QGt4kLVCO+RU=";
-   };
- 
-   # The EOS SDK can't be packaged separately, as it's only downloadable behind a login.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593048
+base-commit: 85b288c4a4095579b3c0cd5cc680cf53ac505966
