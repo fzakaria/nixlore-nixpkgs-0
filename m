@@ -1,42 +1,73 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-lovelace-modules.flower-card: 2026.11.3 -> 2026.11.4
-Date: Wed, 25 Nov 2026 12:36:21 +0000
-Message-ID: <593031.c7162604671@nixpkgs.nixlore.dev>
-In-Reply-To: <593031@nixpkgs.nixlore.dev>
-References: <593031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoback: init at 0.4.0
+Date: Wed, 25 Nov 2026 12:36:31 +0000
+Message-ID: <593035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593031#issuecomment-7162604671
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593035
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Add `protoback`, which gives back the `.proto` sources a protobuf
+descriptor set was compiled from: from `FileDescriptorSet` files, or the
+`FileDescriptorProto` records `protoscan` (already in nixpkgs) extracts
+from a binary, it writes messages, enums, services, options and comments
+where the descriptors keep them, can make the output compile with protoc,
+and reports what the descriptors don't let it rebuild exactly.
+Changelog: https://github.com/douzebis/prototools/blob/v0.4.0/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+It is the Rust successor of `reproto`, which nixpkgs ships from the same
+repository; reproto remains packaged for now. The recipe has the shape of
+the other prototools packages (`prototext`, `protoscan`, `protolens`),
+and upstream builds and tests this exact recipe (staged in the
+repository's `nixpkgs/` directory) in its CI on x86_64-linux,
+aarch64-linux and aarch64-darwin.
 
-Command: `nixpkgs-review pr 593031`
-Commit: [`5e43d3b7751e2cc013c1e29222d486e48befbbf2`](https://github.com/NixOS/nixpkgs/commit/5e43d3b7751e2cc013c1e29222d486e48befbbf2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e43d3b7751e2cc013c1e29222d486e48befbbf2..pull/593031/head))
-Merge: [`575a0f4a69109145cf788803cbce6d13e5170281`](https://github.com/NixOS/nixpkgs/commit/575a0f4a69109145cf788803cbce6d13e5170281)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/45614873556/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+  - (aarch64-linux and aarch64-darwin: built and tested by upstream CI with
+    this recipe.)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+## AI disclosure
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/r1wxaqr9q8rzwhrypxyw7sbw26l9dn6n-flower-card-2026.11.4
-```
+This package was prepared with Claude Code (Claude Opus 5.5): the recipe,
+the commit message and this description were drafted with it and reviewed
+by me, the maintainer, who is responsible for them. The commit carries an
+`Assisted-by:` trailer.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.flower-card
+GitHub: https://github.com/NixOS/nixpkgs/pull/593035
+base-commit: a0b73f36102302db35a757ff47d7d9cdc0bc1570
