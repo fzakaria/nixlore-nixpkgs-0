@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.i3ipc: disable test with timeout
-Date: Wed, 25 Nov 2026 01:23:33 +0000
-Message-ID: <592085.merged.1795569813@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 01:24:07 +0000
+Message-ID: <592085.c7149506669@nixpkgs.nixlore.dev>
 In-Reply-To: <592085@nixpkgs.nixlore.dev>
 References: <592085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592085
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592085#issuecomment-7149506669
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab81668a399b10d067e141d6d58f2ac7f97c2bec.
+Successfully created backport PR for `release-26.11`:
+- #592774
