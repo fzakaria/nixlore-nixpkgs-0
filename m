@@ -1,52 +1,51 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "aoli-al" <aoli.al@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-26.05] jetbrains.jdk: 25.0.3-b508.4 -> 25.0.5.1-b635.102 #592673
-Date: Wed, 25 Nov 2026 13:10:26 +0000
-Message-ID: <593057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] jetbrains-jdk: reuse version+build
+Date: Wed, 25 Nov 2026 13:10:27 +0000
+Message-ID: <593057.patch.f3661eade49c@nixpkgs.nixlore.dev>
+In-Reply-To: <593057@nixpkgs.nixlore.dev>
+References: <593057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593057/commits/f3661eade49c702caf90e8c7fcfcc25c84d9b148
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #574181 to fix CVE-2026-114938. The easiest solution for this was to backport everything.
-None of the changes should actually be breaking.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 529db3b43075b8649a3b28776094260c0013e747)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593057
-base-commit: e49b95784634858c450402d5d9bbb3ea469666d1
+ .../compilers/jetbrains-jdk/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index 58b655bdf220..de8cc7002efb 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -21,19 +21,20 @@ let
+       url = "https://raw.githubusercontent.com/GNOME/gtk/${rev}/gdk/wayland/protocol/gtk-shell.xml";
+       hash = hash;
+     };
++  # To get the new tag:
++  # git clone https://github.com/jetbrains/jetbrainsruntime
++  # cd jetbrainsruntime
++  # git tag --points-at [revision]
++  # Look for the line that starts with jbr-
++  javaVersion = "25.0.2";
++  build = "329.72";
+ in
+ callPackage ./common.nix
+   {
+     inherit jdk debugBuild withJcef;
+   }
+   {
+-    # To get the new tag:
+-    # git clone https://github.com/jetbrains/jetbrainsruntime
+-    # cd jetbrainsruntime
+-    # git tag --points-at [revision]
+-    # Look for the line that starts with jbr-
+-    javaVersion = "25.0.2";
+-    build = "329.72";
++    inherit javaVersion build;
+     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
+     sourceDateEpoch = 1769205294;
+     srcHash = "sha256-K4Izbij+1YO4UERHS0mwGKZX/VtIaxyNPZD068Vf99Q=";
