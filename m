@@ -1,53 +1,48 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kas: 5.4 -> 5.5
-Date: Wed, 25 Nov 2026 20:14:05 +0000
-Message-ID: <593260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kas: 5.4 -> 5.5
+Date: Wed, 25 Nov 2026 20:14:06 +0000
+Message-ID: <593260.patch.401423cff949@nixpkgs.nixlore.dev>
+In-Reply-To: <593260@nixpkgs.nixlore.dev>
+References: <593260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593260/commits/401423cff94919681086c4dbe77786bcf0d08ac3
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version
-
 https://github.com/siemens/kas/releases/tag/5.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593260
-base-commit: 0520529dae57d35f9e91d5da23fc76f8d0ecd05e
+ pkgs/by-name/ka/kas/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kas/package.nix b/pkgs/by-name/ka/kas/package.nix
+index 49fd9e9a81ff..9ce322bd0b9a 100644
+--- a/pkgs/by-name/ka/kas/package.nix
++++ b/pkgs/by-name/ka/kas/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "kas";
+-  version = "5.4";
++  version = "5.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "siemens";
+     repo = "kas";
+     tag = finalAttrs.version;
+-    hash = "sha256-wETe3VgG5ZEQjWXgcC/u42ZzzPIMqrBEcZmaDcK5yRY=";
++    hash = "sha256-4yaOCu42pDoqAnx1TSAMPf5c/zaHTHuul2GMcC+WvVY=";
+   };
+ 
+   patches = [ ./pass-terminfo-env.patch ];
+@@ -27,6 +27,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   dependencies = with python3.pkgs; [
+     setuptools # pkg_resources is imported during runtime
+     kconfiglib
++    colorlog
+     jsonschema
+     distro
+     pyyaml
