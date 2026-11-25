@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ca-certs-nss: 3.131.1 -> 3.134
-Date: Wed, 25 Nov 2026 19:51:56 +0000
-Message-ID: <593253.patch.123f108011d3@nixpkgs.nixlore.dev>
-In-Reply-To: <593253@nixpkgs.nixlore.dev>
-References: <593253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.53.2 -> 1.53.3
+Date: Wed, 25 Nov 2026 19:52:35 +0000
+Message-ID: <593215.c7172882941@nixpkgs.nixlore.dev>
+In-Reply-To: <593215@nixpkgs.nixlore.dev>
+References: <593215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593253/commits/123f108011d39f913e09c12ed7fec11fe4fe93fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593215#issuecomment-7172882941
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ca-certs-nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#593215](https://github.com/NixOS/nixpkgs/pull/593215)
 
-diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-index 16ad34e2abe7..546e7f20c264 100644
---- a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-+++ b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-@@ -14,13 +14,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "ca-certs-nss";
--  version = "3.131.1";
-+  version = "3.134";
- 
-   minimalOCamlVersion = "4.13";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ca-certs-nss/releases/download/v${finalAttrs.version}/ca-certs-nss-${finalAttrs.version}.tbz";
--    hash = "sha256-hqUGz/mNxj6+xLDuQPYDR/KCnzevVq4k9Jsby4PDoCA=";
-+    hash = "sha256-lzb/HUvw8LRinwerrDer6pYKbbjZFtR9OIsBHeo3eQY=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 593215`
+Commit: [`bb91cb99f6dfbe7679532831a8ae29858aa00c74`](https://github.com/NixOS/nixpkgs/commit/bb91cb99f6dfbe7679532831a8ae29858aa00c74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb91cb99f6dfbe7679532831a8ae29858aa00c74..pull/593215/head))
+Merge: [`3473adb3d1c555bb48015da12a721d19bb61a600`](https://github.com/NixOS/nixpkgs/commit/3473adb3d1c555bb48015da12a721d19bb61a600)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/45677230036/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-compass
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-compass
