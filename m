@@ -1,63 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/strichliste: move cache clear to dedicated service
-Date: Wed, 25 Nov 2026 00:12:25 +0000
-Message-ID: <592746.patch.c7f18fed1f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/limesurvey: install secrets in limesurvey-init service
+Date: Wed, 25 Nov 2026 00:12:26 +0000
+Message-ID: <592746.patch.6a30014e8f2a@nixpkgs.nixlore.dev>
 In-Reply-To: <592746@nixpkgs.nixlore.dev>
 References: <592746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592746/commits/c7f18fed1f8f37568326192489d58c3f58b485ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592746/commits/6a30014e8f2a59bfd42586fd6e52d7c1309d482c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously this abused extended permissions of the php-fpm systemd unit
-which now broke through proper hardening.
+This runs as the correct user by default and doesn't abuse extended
+permissions previously available in the phpfpm service.
 
-(cherry picked from commit 6e913859b85657dc8b7bc3c09ba282db46eb4267)
+(cherry picked from commit 6d4fa4411bfed52ea831f525b726ad37f94f3858)
 ---
- .../modules/services/web-apps/strichliste.nix | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ .../modules/services/web-apps/limesurvey.nix  | 31 +++++--------------
+ 1 file changed, 8 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/strichliste.nix b/nixos/modules/services/web-apps/strichliste.nix
-index 8aa78f62bcd0..6ea430f3b2aa 100644
---- a/nixos/modules/services/web-apps/strichliste.nix
-+++ b/nixos/modules/services/web-apps/strichliste.nix
-@@ -487,6 +487,24 @@ in
-             "doctrine:migrations:migrate"
-             "--allow-no-migration"
-             "--no-interaction"
+diff --git a/nixos/modules/services/web-apps/limesurvey.nix b/nixos/modules/services/web-apps/limesurvey.nix
+index 926c44894b17..247eb92463cd 100644
+--- a/nixos/modules/services/web-apps/limesurvey.nix
++++ b/nixos/modules/services/web-apps/limesurvey.nix
+@@ -331,6 +331,14 @@ in
+         environment.DBENGINE = "${cfg.database.dbEngine}";
+         environment.LIMESURVEY_CONFIG = limesurveyConfig;
+         script = ''
++          install -o ${user} -g ${group} -m 0600 \
++            "$CREDENTIALS_DIRECTORY/encryption_key" \
++            "${stateDir}/credentials/encryption_key"
 +
-+          ];
-+        };
-+      };
++          install -o ${user} -g ${group} -m 0600 \
++            "$CREDENTIALS_DIRECTORY/encryption_nonce" \
++            "${stateDir}/credentials/encryption_nonce"
 +
-+      systemd.services.strichliste-cache-clear = {
-+        wantedBy = [ "phpfpm-strichliste.service" ];
-+        before = [ "phpfpm-strichliste.service" ];
-+        restartTriggers = [ settingsFile ];
-+        inherit (cfg) environment;
-+        serviceConfig = {
-+          Type = "oneshot";
-+          User = "strichliste";
-+          Group = "strichliste";
-+          EnvironmentFile = cfg.environmentFiles;
-+          ExecStart = toString [
-+            (lib.getExe cfg.packages.backend)
-+            "cache:clear"
-           ];
+           # update or install the database as required
+           ${lib.getExe php} ${cfg.package}/share/limesurvey/application/commands/console.php updatedb || \
+           ${lib.getExe php} ${cfg.package}/share/limesurvey/application/commands/console.php install admin password admin admin@example.com verbose
+@@ -390,29 +398,6 @@ in
          };
        };
-@@ -494,11 +512,6 @@ in
-       systemd.services.phpfpm-strichliste = {
-         inherit (cfg) environment;
-         serviceConfig.EnvironmentFile = cfg.environmentFiles;
--        restartTriggers = [ settingsFile ];
--        preStart = toString [
--          (lib.getExe cfg.packages.backend)
--          "cache:clear"
--        ];
-       };
  
-       services.phpfpm.pools.strichliste = {
+-      systemd.services.phpfpm-limesurvey.serviceConfig = {
+-        ExecStartPre = pkgs.writeShellScript "limesurvey-phpfpm-exec-pre" ''
+-          cp -f "''${CREDENTIALS_DIRECTORY}"/encryption_key "${stateDir}/credentials/encryption_key"
+-          chown ${user}:${group} "${stateDir}/credentials/encryption_key"
+-          cp -f "''${CREDENTIALS_DIRECTORY}"/encryption_nonce "${stateDir}/credentials/encryption_nonce"
+-          chown ${user}:${group} "${stateDir}/credentials/encryption_nonce"
+-        '';
+-        LoadCredential = [
+-          "encryption_key:${
+-            if cfg.encryptionKeyFile != null then
+-              cfg.encryptionKeyFile
+-            else
+-              pkgs.writeText "key" cfg.encryptionKey
+-          }"
+-          "encryption_nonce:${
+-            if cfg.encryptionNonceFile != null then
+-              cfg.encryptionNonceFile
+-            else
+-              pkgs.writeText "nonce" cfg.encryptionKey
+-          }"
+-        ];
+-      };
+-
+       services.phpfpm.pools.limesurvey = {
+         inherit user group;
+         phpPackage = php;
