@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.{sqlsrv,pdo_sqlsrv}: 5.13.3 -> 5.14.0
-Date: Wed, 25 Nov 2026 12:36:31 +0000
-Message-ID: <592991.merged.1795610191@nixpkgs.nixlore.dev>
-In-Reply-To: <592991@nixpkgs.nixlore.dev>
-References: <592991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.acrcssc: relax croniter and oras dependencies
+Date: Wed, 25 Nov 2026 12:38:21 +0000
+Message-ID: <593019.merged.1795610301@nixpkgs.nixlore.dev>
+In-Reply-To: <593019@nixpkgs.nixlore.dev>
+References: <593019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592991
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593019
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b73f36102302db35a757ff47d7d9cdc0bc1570.
+Merged into master as 9b59fe1793bca2fcd3318adbcd68839267653d42.
