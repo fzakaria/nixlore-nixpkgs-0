@@ -1,41 +1,30 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmdbinspect: 2.0.0 -> 2.1.0
-Date: Wed, 25 Nov 2026 07:16:27 +0000
-Message-ID: <592865.c7155679317@nixpkgs.nixlore.dev>
-In-Reply-To: <592865@nixpkgs.nixlore.dev>
-References: <592865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] arf: 0.7.1 -> 0.7.2
+Date: Wed, 25 Nov 2026 07:16:42 +0000
+Message-ID: <592866.c7155683621@nixpkgs.nixlore.dev>
+In-Reply-To: <592866@nixpkgs.nixlore.dev>
+References: <592866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592865#issuecomment-7155679317
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592866#issuecomment-7155683621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@chvp wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chvp is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 592865`
-Commit: [`d349b56c74d8ffe9cb48efd6e3a62fa1b8c71d16`](https://github.com/NixOS/nixpkgs/commit/d349b56c74d8ffe9cb48efd6e3a62fa1b8c71d16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d349b56c74d8ffe9cb48efd6e3a62fa1b8c71d16..pull/592865/head))
-Merge: [`beb6724b18eae94b1a4fa00665caaad7e28cb46a`](https://github.com/NixOS/nixpkgs/commit/beb6724b18eae94b1a4fa00665caaad7e28cb46a)
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45566045319/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mmdbinspect
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mmdbinspect
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mmdbinspect
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
