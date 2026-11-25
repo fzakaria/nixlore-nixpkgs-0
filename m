@@ -1,42 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Alexandru Nechita" <alexandru.italia32@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowler: 5.51.0 -> 5.52.0
-Date: Wed, 25 Nov 2026 11:37:31 +0000
-Message-ID: <593011.patch.bcfe1b2de1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <593011@nixpkgs.nixlore.dev>
-References: <593011@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tidal-hifi: add alexandru0-dev as maintainer
+Date: Wed, 25 Nov 2026 11:37:32 +0000
+Message-ID: <593010.patch.9d9b9977ad3f@nixpkgs.nixlore.dev>
+In-Reply-To: <593010@nixpkgs.nixlore.dev>
+References: <593010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593011/commits/bcfe1b2de1bdec4c763919115d75b14debc281d6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593010/commits/9d9b9977ad3f747f28bee85ae7b33f53ec59ccc9
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prowler-cloud/prowler/compare/5.51.0...5.52.0
-
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.52.0
 ---
- pkgs/by-name/pr/prowler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ti/tidal-hifi/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index c949d62651a2..d0c94cd02e89 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "prowler";
--  version = "5.51.0";
-+  version = "5.52.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "prowler-cloud";
-     repo = "prowler";
-     tag = finalAttrs.version;
--    hash = "sha256-NLhsL5DuO/pHxfWlp7phNP5XHQ80O7OyiwLA6GpWcj8=";
-+    hash = "sha256-nL4qnSgrlf238F4ZwycGkVMvH79TKX3MfJ3Sh3W6wuI=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/by-name/ti/tidal-hifi/package.nix b/pkgs/by-name/ti/tidal-hifi/package.nix
+index 14ee26ca61f0..5df453263136 100644
+--- a/pkgs/by-name/ti/tidal-hifi/package.nix
++++ b/pkgs/by-name/ti/tidal-hifi/package.nix
+@@ -234,6 +234,7 @@ buildNpmPackage (finalAttrs: {
+     homepage = "https://github.com/Mastermindzh/tidal-hifi";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
++      alexandru0-dev
+       gerg-l
+       spikespaz
+     ];
