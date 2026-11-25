@@ -1,53 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graff: 0.302.74.65 -> 0.302.74.81
-Date: Wed, 25 Nov 2026 08:12:53 +0000
-Message-ID: <592920.patch.7a764c0fc1a9@nixpkgs.nixlore.dev>
-In-Reply-To: <592920@nixpkgs.nixlore.dev>
-References: <592920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.pot: 0.9.6.post1 -> 0.9.7.post1
+Date: Wed, 25 Nov 2026 08:16:09 +0000
+Message-ID: <592921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592920/commits/7a764c0fc1a93e7afe4a858958a06681395cc80b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592921
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graff/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+[Changelog](https://github.com/PythonOT/POT/blob/master/RELEASES.md), [diff](https://github.com/PythonOT/POT/compare/0.9.6.post1...0.9.7.post1). Tests take ~8 minutes to run on Python 3.14 and ~15 minutes on Python 3.13.
 
-diff --git a/pkgs/by-name/gr/graff/manifest.json b/pkgs/by-name/gr/graff/manifest.json
-index c04c585c64fe..51658c3cb5e4 100644
---- a/pkgs/by-name/gr/graff/manifest.json
-+++ b/pkgs/by-name/gr/graff/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "0.302.74.65",
-+  "version": "0.302.74.81",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.65/graff-x86_64-linux.tar.gz",
--      "hash": "sha256-EjV1b3RAQrLwHjSUt7sOd/BlN6/B0wTso6ckOt75Z1A="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.81/graff-x86_64-linux.tar.gz",
-+      "hash": "sha256-E/W500ZGWHiXUzNPhrhbNb6aSZ7/9VbOHO/LESJhWXo="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.65/graff-aarch64-linux.tar.gz",
--      "hash": "sha256-zPGyro6yjNEFMwo14N2mYnfSFICx9ogCIzo+3bBwrTk="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.81/graff-aarch64-linux.tar.gz",
-+      "hash": "sha256-U18b9i/iyiHpV3uvGPiLlIZo176CsgQ+MNzzKIR3uso="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.65/graff-aarch64-macos.tar.gz",
--      "hash": "sha256-5ty1PfBzJKCSaqT0fN7pwCa5Cbr2BzO5E64TwkjO+wo="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.81/graff-aarch64-macos.tar.gz",
-+      "hash": "sha256-5Tdj97Vg1TXfCprw2cwtl+qZGHddaUgIGCqvoKZwPoo="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.65/graff-x86_64-macos.tar.gz",
--      "hash": "sha256-ZIAwZO88spmO2dN6c4JTIRXfTAbIyxRJcyBVlEbCCUU="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.81/graff-x86_64-macos.tar.gz",
-+      "hash": "sha256-cdjgcKQLU4OFSCdIk9JvxvZfTLNEvxKSgZs2UvArxFM="
-     }
-   }
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592921
+base-commit: 929c2e36567a2a5cbc10e3e0a7946c94a656b7b2
