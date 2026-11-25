@@ -1,37 +1,24 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typeshare: fix build
-Date: Wed, 25 Nov 2026 17:47:33 +0000
-Message-ID: <593182.patch.26f6143bfc64@nixpkgs.nixlore.dev>
-In-Reply-To: <593182@nixpkgs.nixlore.dev>
-References: <593182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] azure-cli-extensions.acrcssc: relax croniter and oras dependencies
+Date: Wed, 25 Nov 2026 17:48:07 +0000
+Message-ID: <593183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593182/commits/26f6143bfc6463806789db341669ce3523e7b79d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593183
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 4b77dc16bfe15947d89b4f466ba701e7464496c6)
----
- pkgs/by-name/ty/typeshare/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #593019.
 
-diff --git a/pkgs/by-name/ty/typeshare/package.nix b/pkgs/by-name/ty/typeshare/package.nix
-index 2bcb52038126..693db1dd1044 100644
---- a/pkgs/by-name/ty/typeshare/package.nix
-+++ b/pkgs/by-name/ty/typeshare/package.nix
-@@ -25,6 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildFeatures = [ "go" ];
- 
-+  # Doctests with dangling doc comments fail since rust 1.99
-+  preCheck = ''
-+    substituteInPlace core/src/language/mod.rs \
-+      --replace-fail '/// ```rust' '/// ```ignore'
-+  '';
-+
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd typeshare \
-       --bash <($out/bin/typeshare completions bash) \
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593183
+base-commit: 5daa110a7464ee803c8782b2c109e48b96bc2f27
