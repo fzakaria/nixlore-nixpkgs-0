@@ -1,15 +1,16 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.331 -> 2.1.332
-Date: Wed, 25 Nov 2026 13:48:56 +0000
-Message-ID: <592860.merged.1795614536@nixpkgs.nixlore.dev>
-In-Reply-To: <592860@nixpkgs.nixlore.dev>
-References: <592860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cascade:_1.1.0_=E2=86=92_1.2.1?=
+Date: Wed, 25 Nov 2026 13:50:40 +0000
+Message-ID: <592852.c7164372081@nixpkgs.nixlore.dev>
+In-Reply-To: <592852@nixpkgs.nixlore.dev>
+References: <592852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592860
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592852#issuecomment-7164372081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a434373dd5f1e0a9988b8e1c5972a9a0d8b7413c.
+Successfully created backport PR for `release-26.11`:
+- #593074
