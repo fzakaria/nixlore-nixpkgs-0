@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taproot-assets: 0.8.8 -> 0.8.9
-Date: Wed, 25 Nov 2026 13:31:48 +0000
-Message-ID: <593068.patch.42cbb468877a@nixpkgs.nixlore.dev>
-In-Reply-To: <593068@nixpkgs.nixlore.dev>
-References: <593068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_24,nodejs_26: fix build with shared hdrhistogram_c
+Date: Wed, 25 Nov 2026 13:32:53 +0000
+Message-ID: <593069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593068/commits/42cbb468877adba0319e83399ef570d7cc3dcdbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593069
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taproot-assets/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I haven't finished building locally, should address https://github.com/NixOS/nixpkgs/pull/592855#issuecomment-7160559567
 
-diff --git a/pkgs/by-name/ta/taproot-assets/package.nix b/pkgs/by-name/ta/taproot-assets/package.nix
-index f1a0d1455a21..911546bcf472 100644
---- a/pkgs/by-name/ta/taproot-assets/package.nix
-+++ b/pkgs/by-name/ta/taproot-assets/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "taproot-assets";
--  version = "0.8.8";
-+  version = "0.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "taproot-assets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xJzqltBXkNe8D9Y0e3caTeoUXim00CUib+a7gavC7oc=";
-+    hash = "sha256-QvB8Rgtw65LpqXPemATaBWFVG7SVSKohLWFCwa3kOss=";
-   };
- 
-   vendorHash = "sha256-9J17oPH0K1tmhYVDE3dUBje0A5/lz9vDwawW8WrLQK8=";
+`nodejs_22` is not affected because it does not support building with shared histogram; `nodejs_27` will be updated on `master` instead
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593069
+base-commit: 1f89fdd22c08e8a6d7a502739a9968151d4e1aef
