@@ -1,41 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-public-proxy: 4.1.2 -> 4.2.0
-Date: Wed, 25 Nov 2026 20:29:47 +0000
-Message-ID: <593266.patch.4c8674ef8540@nixpkgs.nixlore.dev>
-In-Reply-To: <593266@nixpkgs.nixlore.dev>
-References: <593266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazytrivy: fix build with Go 1.26
+Date: Wed, 25 Nov 2026 20:31:34 +0000
+Message-ID: <593267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593266/commits/4c8674ef854039e4d6cdc80fbe11db2b1b0f7914
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593267
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-public-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/im/immich-public-proxy/package.nix b/pkgs/by-name/im/immich-public-proxy/package.nix
-index b62d87e61b83..f2fc898d783e 100644
---- a/pkgs/by-name/im/immich-public-proxy/package.nix
-+++ b/pkgs/by-name/im/immich-public-proxy/package.nix
-@@ -9,15 +9,15 @@
- }:
- buildNpmPackage rec {
-   pname = "immich-public-proxy";
--  version = "4.1.2";
-+  version = "4.2.0";
-   src = fetchFromGitHub {
-     owner = "alangrainger";
-     repo = "immich-public-proxy";
-     tag = "v${version}";
--    hash = "sha256-MJ5VoBHXM5Mxch4nVaFk0B8/SNjkXf8oXQgnRwscc4E=";
-+    hash = "sha256-T146Sco4D82bWOM+xt+HRMUbjZVWpMWWupHzoj+tLiQ=";
-   };
- 
--  npmDepsHash = "sha256-oKS034t7X0kJhVSRSUNyJRo3NDjjqP/LUm7rHl+6oSo=";
-+  npmDepsHash = "sha256-P9md3D8Lyya1U+YR8OulguzxGt5+wr9fIpNKnZTeXQA=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Fix build https://hydra.nixos.org/build/352611063
+
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593267
+base-commit: ede7a10003f872beee3ec4f5a4fe3c1f85766d9c
