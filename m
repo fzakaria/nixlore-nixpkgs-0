@@ -1,55 +1,49 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261119 -> 11.0-20261124
-Date: Wed, 25 Nov 2026 18:44:47 +0000
-Message-ID: <593222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] proton-wineland-bin: 11.0-20261119 -> 11.0-20261124
+Date: Wed, 25 Nov 2026 18:44:48 +0000
+Message-ID: <593222.patch.893ce5d9914a@nixpkgs.nixlore.dev>
+In-Reply-To: <593222@nixpkgs.nixlore.dev>
+References: <593222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593222/commits/893ce5d9914a36e579fd6766be73cf0e60148ddc
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **proton-wineland-bin: 11.0-20261119 -> 11.0-20261124**
-- **proton-wineland-v3-bin: 11.0-20261119 -> 11.0-20261124**
-- **proton-wineland-wow64-bin: 11.0-20261119 -> 11.0-20261124**
-
-Hit anonymous limits running the script, so adding `GITHUB_TOKEN` auth creds.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593222
-base-commit: 170b20f592331412ecd4c69bd77aba33e343f434
+ pkgs/by-name/pr/proton-wineland-bin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-wineland-bin/package.nix b/pkgs/by-name/pr/proton-wineland-bin/package.nix
+index d50fa007c615..6f4b9af50663 100644
+--- a/pkgs/by-name/pr/proton-wineland-bin/package.nix
++++ b/pkgs/by-name/pr/proton-wineland-bin/package.nix
+@@ -7,7 +7,7 @@
+ 
+ mkProtonBinDerivation (finalAttrs: {
+   pname = "proton-wineland-bin";
+-  version = "11.0-20261119";
++  version = "11.0-20261124";
+ 
+   steamDisplayName = "Proton-Wineland";
+ 
+@@ -15,7 +15,7 @@ mkProtonBinDerivation (finalAttrs: {
+     x86_64-linux = {
+       src = fetchzip {
+         url = "https://github.com/nanomatters/proton-salkim/releases/download/wineland-${finalAttrs.version}/proton-wineland-${finalAttrs.version}-x86_64.tar.xz";
+-        hash = "sha256-Mt1wrZR8K6SvZulk3Axw9SPRiCCbiDYvEweCI5fDkPw=";
++        hash = "sha256-NnHowCPZCd32++LyBNuQJuw/82+AQQAyurNt4bl3t9o=";
+       };
+ 
+       toolName = "proton-wineland-${finalAttrs.version}-x86_64";
+@@ -24,7 +24,7 @@ mkProtonBinDerivation (finalAttrs: {
+ 
+   passthru.updateScript = proton-bin-update-script {
+     latestVersionCommand = ''
+-      curl -fsSL "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
++      curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
+         | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
+     '';
+   };
