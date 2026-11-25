@@ -1,19 +1,17 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radar: 1.20.2 -> 1.21.0
-Date: Wed, 25 Nov 2026 06:33:40 +0000
-Message-ID: <590639.r6052897973@nixpkgs.nixlore.dev>
-In-Reply-To: <590639@nixpkgs.nixlore.dev>
-References: <590639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snort: fix build with gcc 16
+Date: Wed, 25 Nov 2026 08:07:09 +0000
+Message-ID: <590628.r6053886274@nixpkgs.nixlore.dev>
+In-Reply-To: <590628@nixpkgs.nixlore.dev>
+References: <590628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590639#pullrequestreview-6052897973
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590628#pullrequestreview-6053886274
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Minor: the PR description links the v1.20.3 changelog; this update is to v1.21.0 (`meta.changelog` is correct).
-
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+Reviewed-by: brianmcgillion <brianmcgillion@users.noreply.github.com>
