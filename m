@@ -1,51 +1,31 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/README: quote the name of the removed package in the alias throw
-Date: Wed, 25 Nov 2026 22:14:45 +0000
-Message-ID: <593318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/README: quote the name of the removed package in the alias throw
+Date: Wed, 25 Nov 2026 22:14:46 +0000
+Message-ID: <593318.patch.927ea08535b4@nixpkgs.nixlore.dev>
+In-Reply-To: <593318@nixpkgs.nixlore.dev>
+References: <593318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593318/commits/927ea08535b476685d9d1fda1816600b610c7367
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-In the example of an alias for a removed package, adds quotes around the package name as it's already done in: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L266
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593318
-base-commit: 4527b3c932172b7d355d3b6e399664cf82839697
+ pkgs/README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 7b98737bac68..d3df20135db7 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -706,7 +706,7 @@ We use jbidwatcher as an example for a discontinued project here.
+ 
+     ```nix
+     {
+-      jbidwatcher = throw "jbidwatcher was discontinued in march 2021"; # added 2021-03-15
++      jbidwatcher = throw "'jbidwatcher' was discontinued in march 2021"; # added 2021-03-15
+     }
+     ```
+ 
