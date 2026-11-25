@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongosh: 2.14.2 -> 2.14.3
-Date: Wed, 25 Nov 2026 08:09:33 +0000
-Message-ID: <592918.patch.d3a3253067e2@nixpkgs.nixlore.dev>
-In-Reply-To: <592918@nixpkgs.nixlore.dev>
-References: <592918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codediff-watcher: 0.28.1 -> 0.37.0
+Date: Wed, 25 Nov 2026 08:14:48 +0000
+Message-ID: <592868.c7156790526@nixpkgs.nixlore.dev>
+In-Reply-To: <592868@nixpkgs.nixlore.dev>
+References: <592868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592918/commits/d3a3253067e2299d107c26db87961fcb27dd43d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592868#issuecomment-7156790526
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongosh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mongosh/package.nix b/pkgs/by-name/mo/mongosh/package.nix
-index 6c40829fa740..07e351401e3c 100644
---- a/pkgs/by-name/mo/mongosh/package.nix
-+++ b/pkgs/by-name/mo/mongosh/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mongosh";
--  version = "2.14.2";
-+  version = "2.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb-js";
-     repo = "mongosh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GQNdXGuavDWxUkm6/Xh/jBTF8ZR4PT/eJ6G5UtZQstY=";
-+    hash = "sha256-R0Sg/eTvGerplP13+O4vc81ShYBHk9/4EZNW37HtIPk=";
-   };
- 
--  npmDepsHash = "sha256-MRUetL7rpO7nGzdp1yVTkUo20R5D6fMxv+WvdCaslok=";
-+  npmDepsHash = "sha256-+qiUNZLPu34/4wDTA6DEMtNOYxWCN3k+DMcitu+XdT0=";
- 
-   postPatch = ''
-     # Disable telemetry by default; users can still opt in via enableTelemetry().
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592868`
+Commit: [`9e7fd62f798751442ae33472ffe7d07e6de57e3f`](https://github.com/NixOS/nixpkgs/commit/9e7fd62f798751442ae33472ffe7d07e6de57e3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e7fd62f798751442ae33472ffe7d07e6de57e3f..pull/592868/head))
+Merge: [`8a8ebd1ea4082ca46d2fad0e5d7a62389cb296d5`](https://github.com/NixOS/nixpkgs/commit/8a8ebd1ea4082ca46d2fad0e5d7a62389cb296d5)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45573035006/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- codediff-watcher
+- vimPlugins.codediff-nvim
