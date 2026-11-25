@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cython: 3.3.1 -> 3.3.2
-Date: Wed, 25 Nov 2026 19:24:50 +0000
-Message-ID: <593178.merged.1795634690@nixpkgs.nixlore.dev>
-In-Reply-To: <593178@nixpkgs.nixlore.dev>
-References: <593178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.308 -> 4.3.352
+Date: Wed, 25 Nov 2026 19:26:37 +0000
+Message-ID: <593232.r6063695477@nixpkgs.nixlore.dev>
+In-Reply-To: <593232@nixpkgs.nixlore.dev>
+References: <593232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593178
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593232#pullrequestreview-6063695477
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 32c5d291c942d2d4c1bafa87dc6bda0e1f172b06.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
