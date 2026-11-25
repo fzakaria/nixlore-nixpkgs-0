@@ -1,29 +1,53 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: fix cross-musl build and avoid leaking build bash
-Date: Wed, 25 Nov 2026 11:59:49 +0000
-Message-ID: <593013.c7161780709@nixpkgs.nixlore.dev>
-In-Reply-To: <593013@nixpkgs.nixlore.dev>
-References: <593013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handy: 0.10.0 -> 0.10.2
+Date: Wed, 25 Nov 2026 12:01:26 +0000
+Message-ID: <593018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013#issuecomment-7161780709
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593018
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Release notes:
+- [v0.10.1](https://github.com/cjpais/Handy/releases/tag/v0.10.1)
+- [v0.10.2](https://github.com/cjpais/Handy/releases/tag/v0.10.2)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 593013 -p pkgsCross.musl64.grub2`
-Commit: [`854b39d9fcad2a65ebe9a6de17112aa1b191a4a7`](https://github.com/NixOS/nixpkgs/commit/854b39d9fcad2a65ebe9a6de17112aa1b191a4a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/854b39d9fcad2a65ebe9a6de17112aa1b191a4a7..pull/593013/head))
-Merge: [`bb246e9771dd8985997f7c3564f2b16a7f927031`](https://github.com/NixOS/nixpkgs/commit/bb246e9771dd8985997f7c3564f2b16a7f927031)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45607863531/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pkgsCross.musl64.grub2
+GitHub: https://github.com/NixOS/nixpkgs/pull/593018
+base-commit: 5556d588303656d0a5db46c0e544bd8b9b6f86ac
