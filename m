@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.openswoole: 26.11.0 -> 26.11.1
-Date: Wed, 25 Nov 2026 11:31:35 +0000
-Message-ID: <592877.c7161160379@nixpkgs.nixlore.dev>
-In-Reply-To: <592877@nixpkgs.nixlore.dev>
-References: <592877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 2.20.0 -> 2.20.2
+Date: Wed, 25 Nov 2026 12:15:22 +0000
+Message-ID: <592822.c7162126362@nixpkgs.nixlore.dev>
+In-Reply-To: <592822@nixpkgs.nixlore.dev>
+References: <592822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592877#issuecomment-7161160379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592822#issuecomment-7162126362
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Successfully created backport PR for `release-26.11`:
-- #593001
+- #593025
