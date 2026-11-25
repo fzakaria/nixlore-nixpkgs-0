@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.pip: unvendor dependencies
-Date: Wed, 25 Nov 2026 16:53:34 +0000
-Message-ID: <580509.rc4698046809@nixpkgs.nixlore.dev>
-In-Reply-To: <580509.patch.9db53d1df765@nixpkgs.nixlore.dev>
-References: <580509@nixpkgs.nixlore.dev> <580509.patch.9db53d1df765@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 17:00:00 +0000
+Message-ID: <580509.rc4698130194@nixpkgs.nixlore.dev>
+In-Reply-To: <580509.rc4698046809@nixpkgs.nixlore.dev>
+References: <580509@nixpkgs.nixlore.dev> <580509.rc4698046809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580509#discussion_r4698046809
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580509#discussion_r4698130194
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fails due to dprecation warnings that are different when pip modules are devendored
 > +    "test_no_warnings"
 
-This should be in a separate commit.
+Done
