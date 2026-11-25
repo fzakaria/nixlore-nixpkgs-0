@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc_cli: 1.85.2 -> 1.86.0
-Date: Wed, 25 Nov 2026 01:18:35 +0000
-Message-ID: <592772.patch.ece3ff15e409@nixpkgs.nixlore.dev>
-In-Reply-To: <592772@nixpkgs.nixlore.dev>
-References: <592772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/lubelogger: add listenAddress option
+Date: Wed, 25 Nov 2026 01:19:48 +0000
+Message-ID: <592773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592772/commits/ece3ff15e409aac7703eef84b2380ea9160fc20a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc_cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #532599.
 
-diff --git a/pkgs/by-name/gr/grpc_cli/package.nix b/pkgs/by-name/gr/grpc_cli/package.nix
-index b0932d94f0f5..d285e7a93138 100644
---- a/pkgs/by-name/gr/grpc_cli/package.nix
-+++ b/pkgs/by-name/gr/grpc_cli/package.nix
-@@ -11,12 +11,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "grpc_cli";
--  version = "1.85.2";
-+  version = "1.86.0";
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+/MeLfX8OKnh+qG+zI98aC8M59icyZ9uMDvQkyvrBBw=";
-+    hash = "sha256-DnixenFk88oFm5l8BfReP6tJh+2d1TRG2Hb8T6kILQU=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592773
+base-commit: 6da7babba259bdb58a929b528bab337431ce81a1
