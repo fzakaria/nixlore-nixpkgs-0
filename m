@@ -1,117 +1,76 @@
-From: "Frederic Ruget" <fred@atlant.is>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoback: init at 0.4.0
-Date: Wed, 25 Nov 2026 12:36:32 +0000
-Message-ID: <593035.patch.4c6a1e6fbf3a@nixpkgs.nixlore.dev>
-In-Reply-To: <593035@nixpkgs.nixlore.dev>
-References: <593035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-seriate: init at 0.4.0
+Date: Wed, 25 Nov 2026 12:36:35 +0000
+Message-ID: <593036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593035/commits/4c6a1e6fbf3a6c6d921fb9274228be97a81a74f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593036
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Rust successor of reproto, from the same repository. Its plugin
-tests run their plugins with python3, and it links the system jemalloc
-(rust-jemalloc-sys).
+Add `git-seriate`, which stores snapshots of a set of files taken at
+unknown or uncertain times (extracted from binaries, collected from
+systems) as git branches, and orders them into one linear history whose
+commits change as little as possible from one to the next. The package
+also installs `git-seriate-fdp`, git-seriate specialized for protobuf
+schemas. Its `extract` command scans executables and other files for the
+`FileDescriptorProto` records they embed, and adds each file's as a
+snapshot, so that a collection of binaries becomes a history of their
+schemas; its `advise` command reports what that history can't merge into
+one schema database. Both programs run as git subcommands
+(`git seriate`, `git seriate-fdp`).
+Changelog: https://github.com/douzebis/prototools/blob/v0.4.0/CHANGELOG.md
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+The recipe has the shape of the other prototools packages (`prototext`,
+`protoscan`, `protolens`), and upstream builds and tests this exact recipe
+(staged in the repository's `nixpkgs/` directory) in its CI on
+x86_64-linux, aarch64-linux and aarch64-darwin.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+  - (aarch64-linux and aarch64-darwin: built and tested by upstream CI with
+    this recipe.)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## AI disclosure
+
+This package was prepared with Claude Code (Claude Opus 5.5): the recipe,
+the commit message and this description were drafted with it and reviewed
+by me, the maintainer, who is responsible for them. The commit carries an
+`Assisted-by:` trailer.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ---
- pkgs/by-name/pr/protoback/package.nix | 87 +++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 pkgs/by-name/pr/protoback/package.nix
-
-diff --git a/pkgs/by-name/pr/protoback/package.nix b/pkgs/by-name/pr/protoback/package.nix
-new file mode 100644
-index 000000000000..3196fc87b3ff
---- /dev/null
-+++ b/pkgs/by-name/pr/protoback/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  protobuf,
-+  python3,
-+  rust-jemalloc-sys,
-+  versionCheckHook,
-+
-+  # passthru
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "protoback";
-+  version = "0.4.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "douzebis";
-+    repo = "prototools";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zE8jDoPISjJg56cRjs0LJDDBQv9dWYAryg29RpZLsZU=";
-+  };
-+
-+  cargoHash = "sha256-0r9goxXjNTPSdktSC7moIg39okYVFwEpoKwmSfQV23U=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "protoback"
-+  ];
-+  cargoTestFlags = [
-+    "-p"
-+    "protoback"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  # protoback's allocator: the system jemalloc, as the Rust hooks require.
-+  buildInputs = [ rust-jemalloc-sys ];
-+
-+  # Some tests compile what protoback writes with protoc, and skip without it;
-+  # the plugin tests run their plugins with python3.
-+  nativeCheckInputs = [
-+    protobuf
-+    python3
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd protoback \
-+      --bash <(PROTOBACK_COMPLETE=bash $out/bin/protoback) \
-+      --zsh <(PROTOBACK_COMPLETE=zsh $out/bin/protoback) \
-+      --fish <(PROTOBACK_COMPLETE=fish $out/bin/protoback)
-+    PROTOBACK_GEN_MAN=$out/share/man/man1 $out/bin/protoback
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  # Only v-prefixed release tags
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^v(\\d+\\.\\d+\\.\\d+)$"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Give back the .proto sources a protobuf descriptor set was compiled from";
-+    longDescription = ''
-+      protoback reads protobuf descriptors (FileDescriptorSet files, or the
-+      FileDescriptorProto records protoscan extracts from a binary) and
-+      writes back the .proto sources they were compiled from: messages,
-+      enums, services, options and comments where the descriptors keep
-+      them. Its output can be made to compile with protoc, and it reports
-+      what the descriptors don't let it rebuild exactly.
-+    '';
-+    homepage = "https://github.com/douzebis/prototools";
-+    changelog = "https://github.com/douzebis/prototools/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ douzebis ];
-+    mainProgram = "protoback";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/593036
+base-commit: a0b73f36102302db35a757ff47d7d9cdc0bc1570
