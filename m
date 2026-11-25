@@ -1,58 +1,39 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] fosrl-pangolin: 1.24.0 -> 1.27.1
-Date: Wed, 25 Nov 2026 10:07:56 +0000
-Message-ID: <592968.patch.8652e7dfe415@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] _3proxy: 1.0.3 -> 1.0.4
+Date: Wed, 25 Nov 2026 10:07:57 +0000
+Message-ID: <592968.patch.08cc2a3fafcf@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/8652e7dfe415668a6e7fd96daef3f0f0a513d4b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/08cc2a3fafcf8b81594fe4fbf82d009932549560
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 477f54854ebbfb38a853d308309f18755acf54e7)
+(cherry picked from commit ff67b694d4f4ad24f434752771cac6d4739e61c5)
 ---
- pkgs/by-name/fo/fosrl-pangolin/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/_3/_3proxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-index ae1fdcc9569c..719ab20411b4 100644
---- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
-+++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-@@ -9,7 +9,7 @@
-   edition ? "oss",
-   environmentVariables ? { },
-   nixosTests,
--  nodejs_22,
-+  nodejs_24,
-   nix-update-script,
- }:
+diff --git a/pkgs/by-name/_3/_3proxy/package.nix b/pkgs/by-name/_3/_3proxy/package.nix
+index a7c469c0002d..f7bf2bc5776e 100644
+--- a/pkgs/by-name/_3/_3proxy/package.nix
++++ b/pkgs/by-name/_3/_3proxy/package.nix
+@@ -12,13 +12,13 @@
  
-@@ -37,8 +37,7 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "3proxy";
+-  version = "1.0.3";
++  version = "1.0.4";
  
- buildNpmPackage (finalAttrs: {
-   pname = "pangolin";
--  version = "1.24.0";
--
-+  version = "1.27.1";
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
- 
-@@ -46,12 +45,12 @@ buildNpmPackage (finalAttrs: {
-     owner = "fosrl";
-     repo = "pangolin";
+   src = fetchFromGitHub {
+     owner = "3proxy";
+     repo = "3proxy";
      tag = finalAttrs.version;
--    hash = "sha256-EYyqT7yDz1KpkCyb1niOZcSNxkRMJ6LXjuAcXPhemgM=";
-+    hash = "sha256-2D9f2sb93c4eTPIH5k/7h6a5uewnha/8N2i2cH7vDiQ=";
+-    sha256 = "sha256-Q10/2arGQTBmjyGv7w4g38eKeM2LRtX4VOk5frO+1fE=";
++    sha256 = "sha256-E6tKBr1eOLuKJhcuC2V4ymePXQc0qrO1RHF91JYkNUE=";
    };
  
--  nodejs = nodejs_22;
-+  nodejs = nodejs_24;
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-nWlIy+1m6IJuGaXV3U1ampTL9Xvxj7jONuJ0ecGAU3g=";
-+  npmDepsHash = "sha256-seCi8vqvY/uYD3iVQx5FNxd9AsN6rLNl4ROZ3rbdT0U=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   nativeBuildInputs = [
+   buildInputs = [
