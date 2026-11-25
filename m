@@ -1,66 +1,40 @@
-From: "Moraxyc" <i@qaq.li>
+From: "edwin-hao-ai" <edwin-hao-ai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlite: fix cross-musl testrunner
-Date: Wed, 25 Nov 2026 11:25:55 +0000
-Message-ID: <592996.patch.be8fec8149f2@nixpkgs.nixlore.dev>
-In-Reply-To: <592996@nixpkgs.nixlore.dev>
-References: <592996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] remotecrab: init at 1.4.5
+Date: Wed, 25 Nov 2026 11:26:15 +0000
+Message-ID: <592997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996/commits/be8fec8149f200e1afcdbdc8618b50f5ef97896e
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592997
+X-GitHub-Login: edwin-hao-ai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Gemini 4 Neon
----
- pkgs/development/libraries/sqlite/default.nix | 22 +++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index c92f93d34e06..4fe324c72a2e 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -110,7 +110,19 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail \
-         'if {[clang_sanitize_address]==0} {' \
-         'if {0 && [clang_sanitize_address]==0} {'
--  '';
-+  ''
-+  +
-+    lib.optionalString
-+      (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform && !stdenv.hostPlatform.isStatic)
-+      ''
-+        substituteInPlace test/testrunner_data.tcl \
-+          --replace-fail \
-+            'set tcldir [::tcl::pkgconfig get libdir,install]' \
-+            'set tcldir "${lib.getLib tcl}/lib"' \
-+          --replace-fail \
-+            '\$SRCDIR/configure --with-tcl=\$TCLDIR $configOpts' \
-+            '\$SRCDIR/configure --host=${stdenv.hostPlatform.config} --with-tcl=\$TCLDIR --with-tclsh=${lib.getExe' buildPackages.tcl "tclsh"} $configOpts'
-+      '';
- 
-   buildInputs = [
-     zlib
-@@ -183,6 +195,10 @@ stdenv.mkDerivation (finalAttrs: {
-     echo ""
-     echo "NIX_CFLAGS_COMPILE = $NIX_CFLAGS_COMPILE"
-     echo ""
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    # musl's default 128 KiB thread stack overflows in multi-threaded debug tests (e.g. notify2.test)
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -z stack-size=2097152"
-   '';
- 
-   postInstall = ''
-@@ -198,7 +214,9 @@ stdenv.mkDerivation (finalAttrs: {
-   checkTarget = lib.optionalString stdenv.hostPlatform.isStatic "fuzztest sourcetest";
-   # Neither GCC's libsanitizer nor compiler-rt's sanitizers are built for
-   # musl, so the fuzzcheck-asan and fuzzcheck-ubsan programs cannot be linked.
--  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [ "TSTRNNR_OPTS=~fuzzcheck-%san" ];
-+  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [
-+    "TSTRNNR_OPTS=~fuzzcheck-%san"
-+  ];
- 
-   passthru = {
-     tests = {
+New package: **remotecrab 1.4.5**, a macOS app (closed source, DMG) that uses an iPhone or iPad as the Mac's camera, microphone, trackpad and keyboard over the local network, and can also serve the Mac to a browser tab.
+
+- `pkgs/by-name/re/remotecrab/package.nix`, modelled on `pkgs/by-name/ra/raycast/package.nix` (same `undmg` + `stdenvNoCC` shape for a closed-source DMG).
+- `license = lib.licenses.unfree`, `platforms = lib.platforms.darwin`, `sourceProvenance = [ lib.sourceTypes.binaryNativeCode ]`.
+- Versioned download URL `https://vgoapp.com/downloads/RemoteCrab-1.4.5.dmg`, hash taken from the published file: `sha256-lR0OH/164WJBUOt/phwVhEknGwaUfzkInh/JXAJO4Xc=`.
+- No `bin` symlink: the app is a menu bar application with no CLI.
+
+**Caveat I want to be explicit about:** there is no Nix on the machine I prepared this on, so I could not run `nix-build` myself. The derivation follows the Raycast pattern verbatim apart from the URL, hash, name and the missing `bin` symlink, and I am relying on ofBorg's darwin builder to be the check rather than claiming it builds.
+
+Upstream is mine; submitted by the author.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [ ] x86_64-linux (n/a)
+  - [ ] aarch64-linux (n/a)
+  - [ ] x86_64-darwin (not run locally; CI)
+  - [ ] aarch64-darwin (not run locally; CI)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (n/a)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592997
+base-commit: 3b75514c8d917f504ae0f251c938e17f04037a4b
