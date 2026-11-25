@@ -1,15 +1,26 @@
-From: "alvr" <alvr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grimmory: init at 3.3.0, nixos/grimmory: init module, nixos/tests/grimmory: init tests
-Date: Sun, 04 Oct 2026 20:04:32 +0000
-Message-ID: <540077.closed.1791144272@nixpkgs.nixlore.dev>
-In-Reply-To: <540077@nixpkgs.nixlore.dev>
-References: <540077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] freqtrade: init at 2026.10, init module
+Date: Wed, 25 Nov 2026 20:27:03 +0000
+Message-ID: <540082.r6064480518@nixpkgs.nixlore.dev>
+In-Reply-To: <540082@nixpkgs.nixlore.dev>
+References: <540082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540077
-X-GitHub-Login: alvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082#pullrequestreview-6064480518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
