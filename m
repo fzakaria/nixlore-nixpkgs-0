@@ -1,32 +1,27 @@
-From: "Edwin Hao" <22416373@qq.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remotecrab: set __structuredAttrs and strictDeps (nixpkgs-vet)
-Date: Wed, 25 Nov 2026 11:26:17 +0000
-Message-ID: <592997.patch.9377467d343c@nixpkgs.nixlore.dev>
-In-Reply-To: <592997@nixpkgs.nixlore.dev>
-References: <592997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kache: 2.3.0 -> 2.3.1
+Date: Wed, 25 Nov 2026 11:26:59 +0000
+Message-ID: <592994.c7161061676@nixpkgs.nixlore.dev>
+In-Reply-To: <592994@nixpkgs.nixlore.dev>
+References: <592994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592997/commits/9377467d343c1f0c02b558c7545cce13e692c317
-X-GitHub-Login: edwin-hao-ai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592994#issuecomment-7161061676
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remotecrab/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/remotecrab/package.nix b/pkgs/by-name/re/remotecrab/package.nix
-index a3c7a6552b98..b875d5e3b1d3 100644
---- a/pkgs/by-name/re/remotecrab/package.nix
-+++ b/pkgs/by-name/re/remotecrab/package.nix
-@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "remotecrab";
-   version = "1.4.5";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchurl {
-     name = "RemoteCrab.dmg";
-     url = "https://vgoapp.com/downloads/RemoteCrab-${finalAttrs.version}.dmg";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592994`
+Commit: `afd993bc8396ec1deb25007dfa3fb508f79da998`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kache
