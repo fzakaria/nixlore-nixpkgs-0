@@ -1,51 +1,66 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqlite: apply fix for racy hang in notify2.test
-Date: Wed, 25 Nov 2026 11:25:54 +0000
-Message-ID: <592996.patch.27effe4578bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sqlite: fix cross-musl testrunner
+Date: Wed, 25 Nov 2026 11:25:55 +0000
+Message-ID: <592996.patch.be8fec8149f2@nixpkgs.nixlore.dev>
 In-Reply-To: <592996@nixpkgs.nixlore.dev>
 References: <592996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996/commits/27effe4578bdbf1d358ff6a47f192b455d662e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996/commits/be8fec8149f200e1afcdbdc8618b50f5ef97896e
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 3.54's notify2 test is broken and is fixed upstream by c3e0734.
-
-This primarily affects multi-threaded scenarios so the test is flaky.
-The failure case has not shown up on Hydra yet, though.
+Assisted-by: Gemini 4 Neon
 ---
- pkgs/development/libraries/sqlite/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/libraries/sqlite/default.nix | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 2f26968708c8..c92f93d34e06 100644
+index c92f93d34e06..4fe324c72a2e 100644
 --- a/pkgs/development/libraries/sqlite/default.nix
 +++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   unzip,
-   tcl,
-   zlib,
-@@ -89,6 +90,16 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch?rev=180";
-       hash = "sha256-mzTIhEfZY0U1UPcw+1We4mfxBhwOUoMEd33tr9Q5ZLE=";
-     })
-+    # Fix concurrency-related hang in notify2.test
-+    (fetchpatch {
-+      name = "sqlite-test1-hash-mutex.patch";
-+      url = "https://github.com/sqlite/sqlite/commit/c3e073420ff9e35ea80c783e3664e32449b5b703.patch";
-+      includes = [
-+        "src/test1.c"
-+        "test/notify2.test"
-+      ];
-+      hash = "sha256-oHXttbYDq510kaYZEvoxG2zdBRN0lxeO0RvyYwwfhcE=";
-+    })
-   ];
+@@ -110,7 +110,19 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail \
+         'if {[clang_sanitize_address]==0} {' \
+         'if {0 && [clang_sanitize_address]==0} {'
+-  '';
++  ''
++  +
++    lib.optionalString
++      (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform && !stdenv.hostPlatform.isStatic)
++      ''
++        substituteInPlace test/testrunner_data.tcl \
++          --replace-fail \
++            'set tcldir [::tcl::pkgconfig get libdir,install]' \
++            'set tcldir "${lib.getLib tcl}/lib"' \
++          --replace-fail \
++            '\$SRCDIR/configure --with-tcl=\$TCLDIR $configOpts' \
++            '\$SRCDIR/configure --host=${stdenv.hostPlatform.config} --with-tcl=\$TCLDIR --with-tclsh=${lib.getExe' buildPackages.tcl "tclsh"} $configOpts'
++      '';
  
-   # capi3c.test is a copy of capi3.test, but upstream only disabled the
+   buildInputs = [
+     zlib
+@@ -183,6 +195,10 @@ stdenv.mkDerivation (finalAttrs: {
+     echo ""
+     echo "NIX_CFLAGS_COMPILE = $NIX_CFLAGS_COMPILE"
+     echo ""
++  ''
++  + lib.optionalString stdenv.hostPlatform.isMusl ''
++    # musl's default 128 KiB thread stack overflows in multi-threaded debug tests (e.g. notify2.test)
++    export NIX_LDFLAGS="$NIX_LDFLAGS -z stack-size=2097152"
+   '';
+ 
+   postInstall = ''
+@@ -198,7 +214,9 @@ stdenv.mkDerivation (finalAttrs: {
+   checkTarget = lib.optionalString stdenv.hostPlatform.isStatic "fuzztest sourcetest";
+   # Neither GCC's libsanitizer nor compiler-rt's sanitizers are built for
+   # musl, so the fuzzcheck-asan and fuzzcheck-ubsan programs cannot be linked.
+-  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [ "TSTRNNR_OPTS=~fuzzcheck-%san" ];
++  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [
++    "TSTRNNR_OPTS=~fuzzcheck-%san"
++  ];
+ 
+   passthru = {
+     tests = {
