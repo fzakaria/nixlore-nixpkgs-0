@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rogitproxy: init at 0-unstable-2026-11-21
-Date: Tue, 24 Nov 2026 14:57:59 +0000
-Message-ID: <563144.merged.1795532279@nixpkgs.nixlore.dev>
-In-Reply-To: <563144@nixpkgs.nixlore.dev>
-References: <563144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
+Date: Wed, 25 Nov 2026 06:39:36 +0000
+Message-ID: <563157.c7155024365@nixpkgs.nixlore.dev>
+In-Reply-To: <563157@nixpkgs.nixlore.dev>
+References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563144
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7155024365
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d8123a61846dbbac331710372f85c76b35dfc3c.
+No surprises in the 10.2 package set for building. Torch build on 10.2 appears fine with an application of https://github.com/ROCm/rocm-systems/pull/7789. 
+
+@clhodapp you may be interested in this. Out of curiosity what non-rocm packages are you building?
