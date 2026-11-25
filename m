@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.azure-mgmt-containerservice: 41.5.0 -> 41.9.0
-Date: Wed, 25 Nov 2026 15:41:13 +0000
-Message-ID: <593138.patch.c085702c00cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.azure-mgmt-storage: 24.0.1 -> 25.3.0
+Date: Wed, 25 Nov 2026 15:41:14 +0000
+Message-ID: <593138.patch.9eca7bba5d00@nixpkgs.nixlore.dev>
 In-Reply-To: <593138@nixpkgs.nixlore.dev>
 References: <593138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593138/commits/c085702c00cd47b403596c6cb0f4391faa639cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593138/commits/9eca7bba5d004e8a95b22799dcf1b44c75f3d9d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerservice_41.9.0/sdk/containerservice/azure-mgmt-containerservice/CHANGELOG.md
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-storage_25.3.0/sdk/storage/azure-mgmt-storage/CHANGELOG.md
 ---
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
+ .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index 5e660f5bcdbd..5ec652ca636b 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
+index a161addaab24..3dcbe3c2218c 100644
+--- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
 @@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "41.5.0";
-+  version = "41.9.0";
+   pname = "azure-mgmt-storage";
+-  version = "24.0.1";
++  version = "25.3.0";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "azure_mgmt_containerservice";
+     pname = "azure_mgmt_storage";
      inherit version;
--    hash = "sha256-bBob9j7gsg7WFDjWOoEx3kh7x/v/DUyeB0szwvhiPwM=";
-+    hash = "sha256-0l5DK4xAsTjt03ROGCQZsL3+rM/pR2xKunNz8aIvgpI=";
+-    hash = "sha256-p/cGgWOzCOXx9xhUGsgBT3/5IZ2gRjv3NG7inZw0mTg=";
++    hash = "sha256-vE/h6ib4xYv5yms2UJXP0ybWXO+hNd1fKeCTU8tjE+w=";
    };
  
    build-system = [ setuptools ];
