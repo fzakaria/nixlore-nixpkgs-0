@@ -1,55 +1,54 @@
-From: "deviantintegral" <deviantintegral@users.noreply.github.com>
+From: "Andrew Berry" <andrew@furrypawsca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] sqlite: add patches for CVE-2026-119586
-Date: Wed, 25 Nov 2026 02:51:13 +0000
-Message-ID: <592796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: add patches for CVE-2026-119586
+Date: Wed, 25 Nov 2026 02:51:14 +0000
+Message-ID: <592796.patch.9fb19f22212c@nixpkgs.nixlore.dev>
+In-Reply-To: <592796@nixpkgs.nixlore.dev>
+References: <592796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592796/commits/9fb19f22212cf2253550e8b97d4de7c94ee3e54e
 X-GitHub-Login: deviantintegral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #591125 to staging-26.05. See the bot's failed cherry-pick at https://github.com/NixOS/nixpkgs/pull/591125#issuecomment-7140634327.
-
-The first patch (recover-strip-trailing-sql) uses `fetchpatch` with `excludes = [ "test/shellB.test" ]`. Its only hunk there fails on 26.05's sqlite 3.53.3 because the context line differs (`do_clitest intck01.sql` without `--unsafe-testing`). The fix to ext/recover/sqlite3recover.c applies in full; as a result the new test/recover01.sql is added but not run by shellB.test. The other three patches are unchanged.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
+(cherry picked from commit 3f3a74f250ade5aec1999a19f35e48670b5f2fcd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592796
-base-commit: a4f336a42af7eb83ff71368df8a1ee3938fed657
+ pkgs/development/libraries/sqlite/default.nix | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 93afef7c99d7..30995443b450 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -78,6 +78,29 @@ stdenv.mkDerivation rec {
+       url = "https://src.fedoraproject.org/rpms/sqlite/raw/faea37529752d0134154f3678443e2822a105834/f/sqlite-3.53.3-fix-fts3corrupt4-test.patch";
+       hash = "sha256-cfwBOomIjm8szInOqKZfg2lmRM9K663ujKR3wVmAtrE=";
+     })
++
++    # CVE-2026-119586, backported by openSUSE
++    # https://sqlite.org/src/info/d684ccc9ec4e41d8
++    (fetchpatch {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-recover-strip-trailing-sql.patch?rev=180";
++      excludes = [ "test/shellB.test" ];
++      hash = "sha256-GQW79CPLqL8JzoUgx44rr2nrze4505hFnAoUvd2DlKU=";
++    })
++    # https://sqlite.org/src/info/f2be7c2a98f2dc65
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-recover-safe-mode.patch?rev=180";
++      hash = "sha256-WH3oOdvDqr379IjP9c7+eW5rKvo9YuJ8cMEIbQVHQlY=";
++    })
++    # https://sqlite.org/src/info/d486e997908bbd1b
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-safe-mode-hardening.patch?rev=180";
++      hash = "sha256-4tk8k1JWVY8v0lQ2Vj/zPiScShvob+6NmgP3jn0JqQQ=";
++    })
++    # https://sqlite.org/src/info/8981033053d69c0a
++    (fetchurl {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch?rev=180";
++      hash = "sha256-mzTIhEfZY0U1UPcw+1We4mfxBhwOUoMEd33tr9Q5ZLE=";
++    })
+   ]
+   ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     # Add a missing `-DBUILD_sqlite` to one place in the makefile
