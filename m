@@ -1,19 +1,27 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyoxigraph: merge definitions with oxigraph package
-Date: Tue, 24 Nov 2026 08:15:16 +0000
-Message-ID: <529198.r6035762241@nixpkgs.nixlore.dev>
-In-Reply-To: <529198@nixpkgs.nixlore.dev>
-References: <529198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cypress: 15.19.0 -> 16.2.1
+Date: Wed, 25 Nov 2026 01:31:06 +0000
+Message-ID: <562252.c7149636685@nixpkgs.nixlore.dev>
+In-Reply-To: <562252@nixpkgs.nixlore.dev>
+References: <562252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#pullrequestreview-6035762241
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562252#issuecomment-7149636685
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me, thanks. Could you resolve the conflict, might help
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Videl <Videl@users.noreply.github.com>
+Command: `nixpkgs-review pr 562252 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+Commit: `974108f2bff955ae35dd213b5f6ffecd7217f22d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cypress
