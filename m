@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ketch: 0.21.0 -> 0.22.0
-Date: Wed, 25 Nov 2026 17:32:11 +0000
-Message-ID: <593174.patch.87504f8fc354@nixpkgs.nixlore.dev>
-In-Reply-To: <593174@nixpkgs.nixlore.dev>
-References: <593174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.togglcli: rename from toggl-cli
+Date: Wed, 25 Nov 2026 17:32:13 +0000
+Message-ID: <593173.c7169644092@nixpkgs.nixlore.dev>
+In-Reply-To: <593173@nixpkgs.nixlore.dev>
+References: <593173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593174/commits/87504f8fc354780deaca5918b9f47a2d34e3543e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593173#issuecomment-7169644092
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/ketch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/ketch/package.nix b/pkgs/by-name/ke/ketch/package.nix
-index 2bdec16ec62e..e3274efea44f 100644
---- a/pkgs/by-name/ke/ketch/package.nix
-+++ b/pkgs/by-name/ke/ketch/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "ketch";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
-     owner = "1broseidon";
-     repo = "ketch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+jPPb9/BKhWm8ABecOOdF8k1Y6JC6LbYvRkHSn5tzWg=";
-+    hash = "sha256-zHjqaatsaItIkgtwh6sqlEJ7oAWbLQrbgJetL8M+h1k=";
-   };
- 
-   vendorHash = "sha256-ixmodeSZIWoJXLP2XvyktYpGgVEpeWLnSd4/kT+s+iw=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593173`
+Commit: [`30d0eb3484e89a56b68b9bf67f44828e1a6d89d3`](https://github.com/NixOS/nixpkgs/commit/30d0eb3484e89a56b68b9bf67f44828e1a6d89d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30d0eb3484e89a56b68b9bf67f44828e1a6d89d3..pull/593173/head))
+Merge: [`099f0d48b9ebd427a97c8aa7a22724842f5515db`](https://github.com/NixOS/nixpkgs/commit/099f0d48b9ebd427a97c8aa7a22724842f5515db)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45665424112/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python313Packages.toggl-cli
+- python314Packages.toggl-cli
+:white_check_mark: 2 packages built:
+
+- python314Packages.togglcli
+- python313Packages.togglcli
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python313Packages.toggl-cli
+- python314Packages.toggl-cli
+:white_check_mark: 2 packages built:
+
+- python314Packages.togglcli
+- python313Packages.togglcli
