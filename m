@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livebook: 0.19.10 -> 0.19.11
-Date: Wed, 25 Nov 2026 12:18:03 +0000
-Message-ID: <593026.patch.242ff0c68aea@nixpkgs.nixlore.dev>
-In-Reply-To: <593026@nixpkgs.nixlore.dev>
-References: <593026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: backport musl build fix
+Date: Wed, 25 Nov 2026 12:22:12 +0000
+Message-ID: <592985.c7162280103@nixpkgs.nixlore.dev>
+In-Reply-To: <592985@nixpkgs.nixlore.dev>
+References: <592985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593026/commits/242ff0c68aea5dbacc829d3f1ab0d90701884a8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592985#issuecomment-7162280103
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/livebook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Sorry about the noise,I should have checked upstream `main` more carefully before adding a local patch!
 
-diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
-index a30ca12ecd2a..858c4b3f7077 100644
---- a/pkgs/development/beam-modules/livebook/default.nix
-+++ b/pkgs/development/beam-modules/livebook/default.nix
-@@ -15,7 +15,7 @@
- 
- beamPackages.mixRelease (finalAttrs: {
-   pname = "livebook";
--  version = "0.19.10";
-+  version = "0.19.11";
- 
-   buildInputs = [ beamPackages.erlang ];
- 
-@@ -29,7 +29,7 @@ beamPackages.mixRelease (finalAttrs: {
-     owner = "livebook-dev";
-     repo = "livebook";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-05h6LgVDXdWlxuJdLiKSYiY345qWyj4cLN0apU7Vbh0=";
-+    hash = "sha256-oaaOQ5IWakcgEMPP2VxoO2Ni5XAWvix5aatAiOKnmcM=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
-@@ -69,7 +69,7 @@ beamPackages.mixRelease (finalAttrs: {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-EQ4Yzs82wJEaDHoC/LExqTe36VQ4OjtdleKe6WM1aFw=";
-+    outputHash = "sha256-GZHyd33GDaWSLLlNSf0zyOyrP4HNyWn5oYiOz0jdqCY=";
-   };
- 
-   postPatch = ''
+I just noticed this was already fixed and merged upstream in https://github.com/bus1/dbus-broker/commit/bde3440958114694a20dae6a2e95f1f99e917c2e (for https://github.com/bus1/dbus-broker/issues/428), which isn't in a tagged release after v37 yet. I've updated the PR to backport that commit via `fetchpatch` instead.
