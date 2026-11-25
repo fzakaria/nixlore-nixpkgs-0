@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.53.2 -> 1.53.3
-Date: Wed, 25 Nov 2026 18:31:38 +0000
-Message-ID: <593215.patch.bb91cb99f6df@nixpkgs.nixlore.dev>
-In-Reply-To: <593215@nixpkgs.nixlore.dev>
-References: <593215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] px0: 0.1.4 -> 0.1.21
+Date: Wed, 25 Nov 2026 18:31:50 +0000
+Message-ID: <593201.c7171032538@nixpkgs.nixlore.dev>
+In-Reply-To: <593201@nixpkgs.nixlore.dev>
+References: <593201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593215/commits/bb91cb99f6dfbe7679532831a8ae29858aa00c74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593201#issuecomment-7171032538
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-compass/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
-index 7573000f451b..83686d5cfe0b 100644
---- a/pkgs/by-name/mo/mongodb-compass/package.nix
-+++ b/pkgs/by-name/mo/mongodb-compass/package.nix
-@@ -52,7 +52,7 @@
- 
- let
-   pname = "mongodb-compass";
--  version = "1.53.2";
-+  version = "1.53.3";
- 
-   selectSystem =
-     attrs:
-@@ -66,8 +66,8 @@ let
-       }
-     }";
-     hash = selectSystem {
--      x86_64-linux = "sha256-uy1akUXl773hyWRQdVpTz6a/w40zIwQ5cotkSa0JZ/U=";
--      aarch64-darwin = "sha256-PYiojAvEGbOo3+gtx2uq5s3VNyRTmE+pQJPVgkZU/eQ=";
-+      x86_64-linux = "sha256-ABzsZr/ftwju8mRUJ4btDu/BPlGzYnC5PMXnH5h7o/4=";
-+      aarch64-darwin = "sha256-FPQztd2J/dpTZY6qr3/pb3pmXKBpUgQtYgMapsZiG8A=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593201`
+Commit: [`ea1845d063a49fedf6c3802491824248bbe557c6`](https://github.com/NixOS/nixpkgs/commit/ea1845d063a49fedf6c3802491824248bbe557c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea1845d063a49fedf6c3802491824248bbe557c6..pull/593201/head))
+Merge: [`c96c20287acf75d01dd98595c332c71adf273836`](https://github.com/NixOS/nixpkgs/commit/c96c20287acf75d01dd98595c332c71adf273836)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45674882717/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- px0
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- px0
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- px0
