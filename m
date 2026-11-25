@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-health-probe: 0.4.62 -> 0.4.63
-Date: Wed, 25 Nov 2026 10:40:37 +0000
-Message-ID: <592976.patch.7638f06d41c1@nixpkgs.nixlore.dev>
-In-Reply-To: <592976@nixpkgs.nixlore.dev>
-References: <592976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-commander-rs: 0.11.0 -> 0.13.0
+Date: Wed, 25 Nov 2026 10:41:57 +0000
+Message-ID: <592958.c7160053119@nixpkgs.nixlore.dev>
+In-Reply-To: <592958@nixpkgs.nixlore.dev>
+References: <592958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592976/commits/7638f06d41c1537f77d20f4a848525754791df65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592958#issuecomment-7160053119
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-health-probe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
-index a9c376d5d6b0..135f289716a5 100644
---- a/pkgs/by-name/gr/grpc-health-probe/package.nix
-+++ b/pkgs/by-name/gr/grpc-health-probe/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grpc-health-probe";
--  version = "0.4.62";
-+  version = "0.4.63";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-health-probe";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Kd7NAW3OVOTBRsVyldCyGZ/1Pgul6Fq59FhrBL68R+U=";
-+    hash = "sha256-FEcNSgSqNCe0icHP3CMbSZs97h8QP8rCXD9YY08VHjk=";
-   };
- 
-   tags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592958`
+Commit: `1df4055c91e307c3501330421ddb3a2fb5fdb4a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-commander-rs
