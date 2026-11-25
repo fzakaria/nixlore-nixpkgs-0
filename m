@@ -1,42 +1,35 @@
-From: "yswtrue" <yswtrue@users.noreply.github.com>
+From: "yswtrue" <a365039311@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rakazo: init at 0.16.0
-Date: Wed, 25 Nov 2026 08:10:47 +0000
-Message-ID: <592919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yswtrue
+Date: Wed, 25 Nov 2026 08:10:48 +0000
+Message-ID: <592919.patch.8000594bd19a@nixpkgs.nixlore.dev>
+In-Reply-To: <592919@nixpkgs.nixlore.dev>
+References: <592919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592919/commits/8000594bd19ac9c36cefe1ca5a111ba9ea9c3a8c
 X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [Rakazo](https://rakazo.com), a desktop client for a self-hosted Rakazo AI-teammate server. Upstream ships Linux only as an AppImage (`x86_64`), so the package wraps it with `appimageTools.wrapType2`.
-
-- Wraps the official `Rakazo-0.16.0.AppImage`; the hash matches the release's `SHA256SUMS`.
-- Installs the 1024×1024 icon bundled in the AppImage and generates a launcher entry, because `wrapType2` installs neither and the AppImage's own `.desktop` file is not usable as-is.
-- `extraPkgs`: `libnotify`, `libva`, `xdg-utils`. The AppImage/Steam base already provides gtk3, nss, libgbm, libxkbcommon, alsa-lib, at-spi2-core and libsecret.
-- Disables the bundled updater with the upstream-supported `RAKAZO_DISABLE_AUTO_UPDATE=1`, exported from the FHS profile.
-- Adds a maintainer entry for `@yswtrue` in a separate commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable:
-  - launched the wrapped Electron app in a Wayland session;
-  - connected it to a self-hosted server over HTTPS through a Cloudflare Tunnel;
-  - `desktop-file-validate` passes on the generated entry;
-  - verified `/etc/profile` in the FHS root contains the auto-update switch.
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. (no dependents)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [Reviewing contributions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#reviewing-contributions).
-
-## Note
-
-With the updater disabled, version bumps come from Nix rather than in-place self-updates.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592919
-base-commit: 5556d588303656d0a5db46c0e544bd8b9b6f86ac
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..8dc0c8ff0b7a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -33074,6 +33074,12 @@
+     githubId = 85800291;
+     email = "yes@ysnt.live";
+   };
++  yswtrue = {
++    email = "a365039311@gmail.com";
++    github = "yswtrue";
++    githubId = 1270490;
++    name = "roy";
++  };
+   ytausch = {
+     name = "Yannik Tausch";
+     email = "dev@ytausch.de";
