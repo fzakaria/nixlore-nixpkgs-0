@@ -1,15 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhythia: init at 0.2.0
-Date: Tue, 24 Nov 2026 20:41:40 +0000
-Message-ID: <562711.c7143930586@nixpkgs.nixlore.dev>
-In-Reply-To: <562711@nixpkgs.nixlore.dev>
-References: <562711@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Wed, 25 Nov 2026 06:10:41 +0000
+Message-ID: <562905.c7154521664@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562711#issuecomment-7143930586
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-7154521664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased once again and minor fixes
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/45558547244).
