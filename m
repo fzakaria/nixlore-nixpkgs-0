@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/phpfpm: more aggressive hardening
-Date: Tue, 24 Nov 2026 23:44:43 +0000
-Message-ID: <591856.r6049248590@nixpkgs.nixlore.dev>
-In-Reply-To: <591856@nixpkgs.nixlore.dev>
-References: <591856@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 00:00:16 +0000
+Message-ID: <591856.rc4688293940@nixpkgs.nixlore.dev>
+In-Reply-To: <591856.patch.99f2499c0372@nixpkgs.nixlore.dev>
+References: <591856@nixpkgs.nixlore.dev> <591856.patch.99f2499c0372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591856#pullrequestreview-6049248590
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591856#discussion_r4688293940
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I don't think this should be backported to 26.11.
