@@ -1,30 +1,36 @@
-From: "sebastienrousseau" <sebastienrousseau@users.noreply.github.com>
+From: "Sebastien Rousseau" <sebastienrousseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] standards-sync: init at 0.0.15
-Date: Wed, 25 Nov 2026 20:32:22 +0000
-Message-ID: <593268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sebastienrousseau
+Date: Wed, 25 Nov 2026 20:32:23 +0000
+Message-ID: <593268.patch.92c09f64d7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <593268@nixpkgs.nixlore.dev>
+References: <593268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593268/commits/92c09f64d7f2da7ecd8c3f20c5435bbcf55985bd
 X-GitHub-Login: sebastienrousseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds standards-sync, a command that keeps a set of coding-standards files (AGENTS.md and its siblings) identical across a workspace and dotfiles copies without overwriting a copy edited in place, and reports drift with diffs. Upstream: https://github.com/sebastienrousseau/standards (Apache-2.0 OR MIT). Built from the PyPI sdist (trusted publishing, PEP 740 attestations); the manpage and bash/zsh completions are generated from the argument parser in the build, and fish completions where shtab supports them.
-
-- Built on platform:
-  - [x] x86_64-linux (nix-build against nixos-26.05, in the upstream repository's CI, on every pull request)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable: the upstream sync tests run in the build (pytestCheckHook), and pythonImportsCheck
-- [ ] Ran nixpkgs-review on this PR (no Nix on my machine; happy to address anything it finds)
-- [x] Tested basic functionality of all binary files: standards-sync --help, the manpage
-- [x] Formatted with nixfmt (checked in the upstream CI)
-- [x] Fits CONTRIBUTING.md and pkgs/README.md (pkgs/by-name, maintainer added in its own commit)
-
+Signed-off-by: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593268
-base-commit: ede7a10003f872beee3ec4f5a4fe3c1f85766d9c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..dbca6572c6bc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26950,6 +26950,12 @@
+     github = "sebastianblunt";
+     githubId = 47431204;
+   };
++  sebastienrousseau = {
++    name = "Sebastien Rousseau";
++    email = "sebastian.rousseau@gmail.com";
++    github = "sebastienrousseau";
++    githubId = 1394998;
++  };
+   sebbadk = {
+     email = "sebastian@sebba.dk";
+     github = "SEbbaDK";
