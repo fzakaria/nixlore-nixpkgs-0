@@ -1,30 +1,27 @@
-From: "Moraxyc" <i@qaq.li>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grub2: add moraxyc to maintainers
-Date: Wed, 25 Nov 2026 11:46:59 +0000
-Message-ID: <593013.patch.48db7dc8d1e8@nixpkgs.nixlore.dev>
-In-Reply-To: <593013@nixpkgs.nixlore.dev>
-References: <593013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowler: 5.51.0 -> 5.52.0
+Date: Wed, 25 Nov 2026 11:47:12 +0000
+Message-ID: <593011.c7161497539@nixpkgs.nixlore.dev>
+In-Reply-To: <593011@nixpkgs.nixlore.dev>
+References: <593011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593013/commits/48db7dc8d1e899dfbe9f8371e4340c797d2492cf
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593011#issuecomment-7161497539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grub2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-index f57fd4acb254..bfaa1739b619 100644
---- a/pkgs/by-name/gr/grub2/package.nix
-+++ b/pkgs/by-name/gr/grub2/package.nix
-@@ -376,6 +376,6 @@ stdenv.mkDerivation rec {
-       else
-         lib.platforms.gnu ++ lib.platforms.linux;
- 
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ moraxyc ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593011`
+Commit: `bcfe1b2de1bdec4c763919115d75b14debc281d6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- prowler
