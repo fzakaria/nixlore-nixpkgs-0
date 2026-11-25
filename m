@@ -1,51 +1,38 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nhost-cli: 1.52.0 -> 1.53.0
-Date: Wed, 25 Nov 2026 07:25:23 +0000
-Message-ID: <592871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nhost-cli: 1.52.0 -> 1.53.0
+Date: Wed, 25 Nov 2026 07:25:24 +0000
+Message-ID: <592871.patch.f4564902de5f@nixpkgs.nixlore.dev>
+In-Reply-To: <592871@nixpkgs.nixlore.dev>
+References: <592871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592871/commits/f4564902de5fc4e0e51ea9dc9272e09d6458ac6e
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2026-34200
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592871
-base-commit: 49328b0642d8fc8305e92bd911dc324e6ea5e1b9
+ pkgs/by-name/nh/nhost-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nh/nhost-cli/package.nix b/pkgs/by-name/nh/nhost-cli/package.nix
+index 8dd2ccfd9055..4f3b76965519 100644
+--- a/pkgs/by-name/nh/nhost-cli/package.nix
++++ b/pkgs/by-name/nh/nhost-cli/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "nhost-cli";
+-  version = "1.52.0";
++  version = "1.53.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nhost";
+     repo = "nhost";
+     tag = "cli@${finalAttrs.version}";
+-    hash = "sha256-QcUvPtByLlMbxoR6HqxsEmyETXnlyiAg7ukyya4IdAA=";
++    hash = "sha256-S0TtbtnpmAYo6GmJFP1Ox6e926W0/D3a5XYk6NJvLmY=";
+   };
+ 
+   subPackages = [ "cli" ];
