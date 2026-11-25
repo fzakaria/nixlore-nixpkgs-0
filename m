@@ -1,30 +1,26 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/ccache: adopt
-Date: Wed, 25 Nov 2026 05:03:57 +0000
-Message-ID: <592824.patch.667b96069625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ccache: love and attention
+Date: Wed, 25 Nov 2026 05:04:40 +0000
+Message-ID: <592824.r6052121551@nixpkgs.nixlore.dev>
 In-Reply-To: <592824@nixpkgs.nixlore.dev>
 References: <592824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824/commits/667b960696252657a17574a99d6db311be0eb55e
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824#pullrequestreview-6052121551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/ccache.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/tests/ccache.nix b/nixos/tests/ccache.nix
-index 6e552effbdd1..3036ba10ce3c 100644
---- a/nixos/tests/ccache.nix
-+++ b/nixos/tests/ccache.nix
-@@ -1,6 +1,7 @@
- { lib, ... }:
- {
-   name = "ccache";
-+  meta.maintainers = with lib.maintainers; [ rhendric ];
-   node.pkgsReadOnly = false;
- 
-   nodes.machine =
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
