@@ -1,48 +1,42 @@
-From: "Alexandru Nechita" <alexandru.italia32@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tidal-hifi: update updateScript for multi-platform castlabs-electron
+Subject: [PATCH 1/1] prowler: 5.51.0 -> 5.52.0
 Date: Wed, 25 Nov 2026 11:37:31 +0000
-Message-ID: <593010.patch.cb2b7bc82f86@nixpkgs.nixlore.dev>
-In-Reply-To: <593010@nixpkgs.nixlore.dev>
-References: <593010@nixpkgs.nixlore.dev>
+Message-ID: <593011.patch.bcfe1b2de1bd@nixpkgs.nixlore.dev>
+In-Reply-To: <593011@nixpkgs.nixlore.dev>
+References: <593011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593010/commits/cb2b7bc82f86e67e7c0f329752cfee96ee3f87cb
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593011/commits/bcfe1b2de1bdec4c763919115d75b14debc281d6
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tidal-hifi/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Diff: https://github.com/prowler-cloud/prowler/compare/5.51.0...5.52.0
 
-diff --git a/pkgs/by-name/ti/tidal-hifi/package.nix b/pkgs/by-name/ti/tidal-hifi/package.nix
-index 112436ca2604..14ee26ca61f0 100644
---- a/pkgs/by-name/ti/tidal-hifi/package.nix
-+++ b/pkgs/by-name/ti/tidal-hifi/package.nix
-@@ -209,13 +209,22 @@ buildNpmPackage (finalAttrs: {
-           common-updater-scripts
-         ]
-       }:$PATH"
-+      export NIXPKGS_ALLOW_UNFREE=1
+Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.52.0
+---
+ pkgs/by-name/pr/prowler/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
+index c949d62651a2..d0c94cd02e89 100644
+--- a/pkgs/by-name/pr/prowler/package.nix
++++ b/pkgs/by-name/pr/prowler/package.nix
+@@ -8,14 +8,14 @@
  
-       nix-update 'tidal-hifi'
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "prowler";
+-  version = "5.51.0";
++  version = "5.52.0";
+   pyproject = true;
  
-       TIDAL_VERSION="$(nix-instantiate --eval --raw -A 'tidal-hifi.version')"
--      NEW_VERSION="$(curl --silent "https://raw.githubusercontent.com/Mastermindzh/tidal-hifi/refs/tags/$TIDAL_VERSION/build/electron-builder.base.yml" | yq -r '.electronVersion')"
--
--      NIXPKGS_ALLOW_UNFREE=1 update-source-version tidal-hifi.castlabs-electron "$NEW_VERSION"
-+      OLD_ELECTRON_VERSION="$(nix-instantiate --eval --raw -A 'tidal-hifi.castlabs-electron.version')"
-+      NEW_ELECTRON_VERSION="$(curl --silent --fail "https://raw.githubusercontent.com/Mastermindzh/tidal-hifi/refs/tags/$TIDAL_VERSION/build/electron-builder.base.yml" | yq -r '.electronVersion')"
-+
-+      if [[ "$NEW_ELECTRON_VERSION" != "$OLD_ELECTRON_VERSION" ]]; then
-+        for system in ${lib.concatStringsSep " " (builtins.attrNames castlabs-electron.sources)}; do
-+          update-source-version \
-+            tidal-hifi.castlabs-electron "$NEW_ELECTRON_VERSION" \
-+            --source-key="sources.$system" \
-+            --ignore-same-version
-+        done
-+      fi
-     '';
+   src = fetchFromGitHub {
+     owner = "prowler-cloud";
+     repo = "prowler";
+     tag = finalAttrs.version;
+-    hash = "sha256-NLhsL5DuO/pHxfWlp7phNP5XHQ80O7OyiwLA6GpWcj8=";
++    hash = "sha256-nL4qnSgrlf238F4ZwycGkVMvH79TKX3MfJ3Sh3W6wuI=";
    };
  
+   postPatch = ''
