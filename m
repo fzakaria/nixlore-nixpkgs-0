@@ -1,25 +1,29 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qr-backup: use graphicsmagick-imagemagick-compat, drop reference to pkgs
-Date: Wed, 25 Nov 2026 18:25:51 +0000
-Message-ID: <593136.r6062853238@nixpkgs.nixlore.dev>
-In-Reply-To: <593136@nixpkgs.nixlore.dev>
-References: <593136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pango: fix errors building with Clang 23
+Date: Wed, 25 Nov 2026 18:48:57 +0000
+Message-ID: <593134.rc4699403012@nixpkgs.nixlore.dev>
+In-Reply-To: <593134.patch.0f5b950f199a@nixpkgs.nixlore.dev>
+References: <593134@nixpkgs.nixlore.dev> <593134.patch.0f5b950f199a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593136#pullrequestreview-6062853238
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593134#discussion_r4699403012
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
+> @@ -43,6 +44,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    # Fix incompatible pointer type error with Clang 22 when building CoreText support.
+> +    # Upstream MR: https://gitlab.gnome.org/GNOME/pango/-/merge_requests/947
+> +    ./coretext-fix-incompatible-pointer-type-error-with-clang.patch
+> +    # Fix build failure with Clang 23.
+> +    (fetchpatch2 {
 
-I can reproduce the failure and verify the fix.
+Shouldn't we use either `fetchpatch` or `.diff` ([TIL](https://github.com/NixOS/nixpkgs/issues/257446#issuecomment-2240976194), thanks 👀) here?
 
-Interestingly, this PR also appears to reduce the build time for `pkgs.qr-backup` on my system from 20 minutes to just over 1 minute  (compared to 14991153ee0d), and the time it takes `qr-backup` to process a 1M random test file from 25 minutes to 9 minutes  (compared to 14991153ee0d).
-
-The absurdly slow processing appears to be preexisting and related to za3k/qr-backup#79.
-
-Everything else appears fully functional.
-
-Reviewed-by: acuteaangle <acuteaangle@users.noreply.github.com>
+See also the warning in [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/e614a50dee6674833f3f6b0842be7672d595d0c6/pkgs/README.md#fetching-patches).
