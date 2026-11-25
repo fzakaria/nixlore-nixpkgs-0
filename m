@@ -1,54 +1,85 @@
-From: "jalr" <jalr@users.noreply.github.com>
+From: "Jakob Lechner" <mail@jalr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mycli: 2.20.0 -> 2.32.0
-Date: Wed, 25 Nov 2026 14:04:56 +0000
-Message-ID: <593085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mycli: 2.20.0 -> 2.32.0
+Date: Wed, 25 Nov 2026 14:04:57 +0000
+Message-ID: <593085.patch.8b52d581dad8@nixpkgs.nixlore.dev>
+In-Reply-To: <593085@nixpkgs.nixlore.dev>
+References: <593085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593085/commits/8b52d581dad8be05b4e19346729b7370043eb912
 X-GitHub-Login: jalr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the broken `mycli` build on master (`pythonRuntimeDepsCheck`: `pycryptodomex~=3.23.0` not satisfied by 3.24.1).
+Fixes the build on master, which failed in pythonRuntimeDepsCheck:
+pycryptodomex~=3.23.0 not satisfied by version 3.24.1.
 
-- mycli: 2.20.0 -> 2.32.0. Adds `altair` and `polars`, and re-enables the polars tests.
-- python3Packages.pymysql: 1.2.0 -> 1.2.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+- add altair and polars to dependencies
+- drop disabledTestPaths for the polars tests, as polars is now packaged
+- drop the completion test deselects that are no longer needed
+- update the bash completion deselect path (test/ -> mycli_test/)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593085
-base-commit: 140478ab35027d84f51c8bc7d87e2bc430b630df
+ pkgs/by-name/my/mycli/package.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/my/mycli/package.nix b/pkgs/by-name/my/mycli/package.nix
+index bbe91377222d..9163450c529f 100644
+--- a/pkgs/by-name/my/mycli/package.nix
++++ b/pkgs/by-name/my/mycli/package.nix
+@@ -7,7 +7,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mycli";
+-  version = "2.20.0";
++  version = "2.32.0";
+   pyproject = true;
+ 
+   # test_ssh_tunnel.py binds to localhost to find a free port; the darwin
+@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "dbcli";
+     repo = "mycli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jbEbyY5N6IY344sLiY9cjhPbwzHtNUJK4+SXkXU2lqM=";
++    hash = "sha256-3Di1YoLR2x87Fjswi2h4trewYgi2gCsSx5fdu1eThYc=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -42,6 +42,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   dependencies =
+     with python3Packages;
+     [
++      altair
+       cli-helpers
+       click
+       clickdc
+@@ -50,6 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       jinja2
+       keyring
+       llm
++      polars
+       prompt-toolkit
+       pycryptodomex
+       pygments
+@@ -72,20 +74,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pytest-random-order
+   ]);
+ 
+-  disabledTestPaths = [
+-    # require optional polars dependency (not packaged)
+-    "test/pytests/test_polars_transform.py"
+-    "test/pytests/test_polars_completion.py"
+-  ];
+-
+   pytestFlags = [
+-    # environment-specific completion keyword differences
+-    "--deselect=test/pytests/test_smart_completion_public_schema_only.py::test_backticked_column_completion_three_character"
+-    "--deselect=test/pytests/test_smart_completion_public_schema_only.py::test_backticked_column_completion_two_character"
+-    "--deselect=test/pytests/test_naive_completion.py::test_function_name_completion"
+     # bash completion harness is sensitive to the system bash version and
+     # exercises only the static completion script, not the packaged code
+-    "--deselect=test/pytests/test_bash_completion.py::test_bash_completion_matches_mycli_completion_behavior"
++    "--deselect=mycli_test/pytests/test_bash_completion.py::test_bash_completion_matches_mycli_completion_behavior"
+   ];
+ 
+   meta = {
