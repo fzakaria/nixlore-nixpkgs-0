@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] dsniff: mark as vulnerable
-Date: Wed, 25 Nov 2026 07:47:11 +0000
-Message-ID: <592910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsniff: mark as vulnerable
+Date: Wed, 25 Nov 2026 07:47:12 +0000
+Message-ID: <592910.patch.956a89b944d2@nixpkgs.nixlore.dev>
+In-Reply-To: <592910@nixpkgs.nixlore.dev>
+References: <592910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592910/commits/956a89b944d292605ca4c38e979a025e021cd94e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #592247.
+It's probably best to remove it after the release.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit be477794d91b7d507696a4d240f33e415ee0acd8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592910
-base-commit: 7ff19fa1cadb366048b8df3dcc7c845a2fdb0c36
+ pkgs/by-name/ds/dsniff/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ds/dsniff/package.nix b/pkgs/by-name/ds/dsniff/package.nix
+index 09e9e286b03b..1caefa39f664 100644
+--- a/pkgs/by-name/ds/dsniff/package.nix
++++ b/pkgs/by-name/ds/dsniff/package.nix
+@@ -140,5 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ lib.maintainers.symphorien ];
+     # bsd and solaris should work as well
+     platforms = lib.platforms.linux;
++
++    knownVulnerabilities = [ "CVE-2026-134753: Out of bound write" ];
+   };
+ })
