@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.pip: unvendor dependencies
-Date: Wed, 25 Nov 2026 03:33:38 +0000
-Message-ID: <580509.c7152027798@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 07:21:16 +0000
+Message-ID: <580509.c7155766493@nixpkgs.nixlore.dev>
 In-Reply-To: <580509@nixpkgs.nixlore.dev>
 References: <580509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580509#issuecomment-7152027798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580509#issuecomment-7155766493
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 580509 --package lief.tests --package lief --package python3Packages.pip.tests --package mercurial --package python3Packages.pep517 --package python3Packages.pip --package mercurial.tests`
+Command: `nixpkgs-review pr 580509 --package lief --package mercurial.tests --package python3Packages.pip --package python3Packages.pip.tests --package lief.tests --package python3Packages.pep517 --package mercurial`
 Commit: `67ba675ab28877c6959da37033c01f58bdfb76c2`
 
 ---
