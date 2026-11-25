@@ -1,117 +1,63 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/phpfpm: more aggressive hardening
-Date: Wed, 25 Nov 2026 00:12:24 +0000
-Message-ID: <592746.patch.a2ca11bb7f01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/strichliste: move cache clear to dedicated service
+Date: Wed, 25 Nov 2026 00:12:25 +0000
+Message-ID: <592746.patch.c7f18fed1f8f@nixpkgs.nixlore.dev>
 In-Reply-To: <592746@nixpkgs.nixlore.dev>
 References: <592746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592746/commits/a2ca11bb7f016b1291167bfd8293bf99e306cab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592746/commits/c7f18fed1f8f37568326192489d58c3f58b485ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PHP had two releases with a bunch of security vulns and that's also
-pretty exposed software.
+Previously this abused extended permissions of the php-fpm systemd unit
+which now broke through proper hardening.
 
-For now it's still `root` that the service runs at[1], so this greatly
-reduces the surface already. I'm trying to get things done here that
-apply to 99% of all software and thus qualify as default without chasing
-regressions.
-
-Two noteworthy things:
-
-* MemoryDenyWriteExecute=yes doesn't seem doable due to PCRE2 use
-  (pcre.jit=on) and I could trivially trigger test failures in multiple
-  applications because of this. Needs more work if feasible at all.
-
-* SystemCallFilter=@system-service seems a sensible default.
-  `~@privileged` broke at least the Nextcloud's mail test:
-
-        nextcloud # [74375.719442] nextcloud phpfpm-nextcloud-pre-start[398]: chown: changing ownership of '/run/phpfpm-nextcloud/credentials/mail_smtppassword': Operation not permitted
-        nextcloud # [74375.719686] nextcloud phpfpm-nextcloud-pre-start[398]: chown: changing ownership of '/run/phpfpm-nextcloud/credentials/': Operation not permitted
-        nextcloud # [74378.658793] nextcloud systemd[1]: phpfpm-nextcloud.service: Control process exited, code=exited, status=1/FAILURE
-
-[1] Follow-up would be to also look into changing this.
-
-(cherry picked from commit 0c0b4858e136ca6292e1c5ad2ae650abbfe244cd)
+(cherry picked from commit 6e913859b85657dc8b7bc3c09ba282db46eb4267)
 ---
- nixos/modules/services/web-apps/nextcloud.nix |  8 +++++
- .../services/web-servers/phpfpm/default.nix   | 31 +++++++++++++++++++
- nixos/tests/php/fpm.nix                       |  2 ++
- 3 files changed, 41 insertions(+)
+ .../modules/services/web-apps/strichliste.nix | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index b334dc3e4fab..7b062969b05d 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1557,6 +1557,14 @@ in
-             #        user by copying them somewhere else and overriding CREDENTIALS_DIRECTORY
-             #        for php. This is currently necessary as the unit runs as root.
-             serviceConfig.RuntimeDirectory = lib.mkForce "phpfpm phpfpm-nextcloud";
+diff --git a/nixos/modules/services/web-apps/strichliste.nix b/nixos/modules/services/web-apps/strichliste.nix
+index 8aa78f62bcd0..6ea430f3b2aa 100644
+--- a/nixos/modules/services/web-apps/strichliste.nix
++++ b/nixos/modules/services/web-apps/strichliste.nix
+@@ -487,6 +487,24 @@ in
+             "doctrine:migrations:migrate"
+             "--allow-no-migration"
+             "--no-interaction"
 +
-+            # Needed for the preStart script below.
-+            # It's being run as root and phpfpm doesn't have capabilities on its own to override
-+            # these checks.
-+            # Running this as nextcloud isn't an option either since we need root permissions to
-+            # create & chown the 'credentials' dir inside $RUNTIME_DIRECTORY.
-+            # Proper fix would be to actually run rootless phpfpm.
-+            serviceConfig.CapabilityBoundingSet = [ "CAP_DAC_OVERRIDE" ];
-             preStart = ''
-               umask 0077
++          ];
++        };
++      };
++
++      systemd.services.strichliste-cache-clear = {
++        wantedBy = [ "phpfpm-strichliste.service" ];
++        before = [ "phpfpm-strichliste.service" ];
++        restartTriggers = [ settingsFile ];
++        inherit (cfg) environment;
++        serviceConfig = {
++          Type = "oneshot";
++          User = "strichliste";
++          Group = "strichliste";
++          EnvironmentFile = cfg.environmentFiles;
++          ExecStart = toString [
++            (lib.getExe cfg.packages.backend)
++            "cache:clear"
+           ];
+         };
+       };
+@@ -494,11 +512,6 @@ in
+       systemd.services.phpfpm-strichliste = {
+         inherit (cfg) environment;
+         serviceConfig.EnvironmentFile = cfg.environmentFiles;
+-        restartTriggers = [ settingsFile ];
+-        preStart = toString [
+-          (lib.getExe cfg.packages.backend)
+-          "cache:clear"
+-        ];
+       };
  
-diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-index 978859985271..600e91b09b35 100644
---- a/nixos/modules/services/web-servers/phpfpm/default.nix
-+++ b/nixos/modules/services/web-servers/phpfpm/default.nix
-@@ -395,6 +395,37 @@ in
-             RuntimeDirectoryPreserve = true; # Relevant when multiple processes are running
-             Restart = "always";
-             WatchdogSec = 15;
-+            NoNewPrivileges = true;
-+            ProcSubset = "pid";
-+            ProtectProc = "invisible";
-+            PrivateBPF = true;
-+            ProtectHostname = true;
-+            ProtectClock = true;
-+            ProtectKernelTunables = true;
-+            ProtectKernelModules = true;
-+            ProtectKernelLogs = true;
-+            ProtectControlGroups = true;
-+            RestrictNamespaces = true;
-+            LockPersonality = true;
-+            RestrictRealtime = true;
-+            RestrictSUIDSGID = true;
-+            PrivateMounts = true;
-+            RemoveIPC = true;
-+            SystemCallFilter = [ "@system-service" ];
-+            SystemCallArchitectures = "native";
-+            SystemCallErrorNumber = "EPERM";
-+            UMask = "0007";
-+            MemoryDenyWriteExecute = false; # for pcre2 jit
-+            CapabilityBoundingSet = [
-+              "CAP_CHOWN"
-+              "CAP_KILL"
-+              "CAP_SETUID"
-+              "CAP_SETGID"
-+              "CAP_SETPCAP"
-+            ]
-+            ++ lib.optionals (poolOpts.settings ? chroot) [
-+              "CAP_SYS_CHROOT"
-+            ];
-           };
-       }
-     ) cfg.pools;
-diff --git a/nixos/tests/php/fpm.nix b/nixos/tests/php/fpm.nix
-index 16377ec19c24..30fe6d763fc8 100644
---- a/nixos/tests/php/fpm.nix
-+++ b/nixos/tests/php/fpm.nix
-@@ -76,5 +76,7 @@
-       for ext in ["json", "opcache", "pdo_mysql", "pdo_pgsql", "pdo_sqlite", "apcu"]:
-           assert ext in response, f"Missing {ext} extension"
-           machine.succeed(f'test -n "$(php -m | grep -i {ext})"')
-+
-+      machine.log(machine.execute("systemd-analyze security phpfpm-foobar.service | grep -v ✓")[1])
-     '';
- }
+       services.phpfpm.pools.strichliste = {
