@@ -1,29 +1,24 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite: fix cross-musl testrunner
-Date: Wed, 25 Nov 2026 12:15:19 +0000
-Message-ID: <592996.c7162125266@nixpkgs.nixlore.dev>
-In-Reply-To: <592996@nixpkgs.nixlore.dev>
-References: <592996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mdcat: 2.20.0 -> 2.20.2
+Date: Wed, 25 Nov 2026 12:15:20 +0000
+Message-ID: <593025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996#issuecomment-7162125266
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #592822.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 592996 -p pkgsCross.musl64.sqlite`
-Commit: [`cfe369de1f31c9e9508390d25ccadcda2e0980b7`](https://github.com/NixOS/nixpkgs/commit/cfe369de1f31c9e9508390d25ccadcda2e0980b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cfe369de1f31c9e9508390d25ccadcda2e0980b7..pull/592996/head))
-Merge: [`600869fc725ea04eb55981db26fcbca8535ab8dc`](https://github.com/NixOS/nixpkgs/commit/600869fc725ea04eb55981db26fcbca8535ab8dc)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45610351941/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pkgsCross.musl64.sqlite
+GitHub: https://github.com/NixOS/nixpkgs/pull/593025
+base-commit: 69561c0b2c6cdc8eb4e709779f4e699998de4de8
