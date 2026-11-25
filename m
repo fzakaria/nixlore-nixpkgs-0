@@ -1,32 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261119 -> 11.0-20261124
-Date: Wed, 25 Nov 2026 18:52:19 +0000
-Message-ID: <593222.c7171516590@nixpkgs.nixlore.dev>
-In-Reply-To: <593222@nixpkgs.nixlore.dev>
-References: <593222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tuigreet: 0.11.1 -> 0.11.2
+Date: Wed, 25 Nov 2026 18:54:24 +0000
+Message-ID: <593216.c7171562956@nixpkgs.nixlore.dev>
+In-Reply-To: <593216@nixpkgs.nixlore.dev>
+References: <593216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593222#issuecomment-7171516590
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593216#issuecomment-7171562956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@NotAShelf wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: NotAShelf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: NotAShelf is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 593222`
-Commit: [`4f6193ce568f79593ddbf2720b6c2b65a4c410b7`](https://github.com/NixOS/nixpkgs/commit/4f6193ce568f79593ddbf2720b6c2b65a4c410b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f6193ce568f79593ddbf2720b6c2b65a4c410b7..pull/593222/head))
-Merge: [`715e7a4e56e92aa8b78aec547edb450dec790b62`](https://github.com/NixOS/nixpkgs/commit/715e7a4e56e92aa8b78aec547edb450dec790b62)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45679150245/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- proton-wineland-bin
-- proton-wineland-v3-bin
-- proton-wineland-wow64-bin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
