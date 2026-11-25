@@ -1,76 +1,24 @@
-From: "Oleksandr Usov" <a.s.usov@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hddtemp: allow to use shell wildcards & eval when building a list of drives to monitor
-Date: Wed, 25 Nov 2026 16:41:51 +0000
-Message-ID: <593156.patch.42523debcf97@nixpkgs.nixlore.dev>
-In-Reply-To: <593156@nixpkgs.nixlore.dev>
-References: <593156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] brave: 1.100.58 -> 1.100.59
+Date: Wed, 25 Nov 2026 16:42:49 +0000
+Message-ID: <593157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593156/commits/42523debcf97f3429d12f42900b2a60effb132e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593157
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7babf5f6197ff5d2c5561d691cfd4c1c6ea99a81)
----
- nixos/modules/hardware/sensor/hddtemp.nix         | 11 ++++++++---
- nixos/modules/services/hardware/hddfancontrol.nix |  2 +-
- nixos/tests/hddtemp.nix                           |  2 +-
- 3 files changed, 10 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #592775.
 
-diff --git a/nixos/modules/hardware/sensor/hddtemp.nix b/nixos/modules/hardware/sensor/hddtemp.nix
-index 803e3570bc02..f90d4012e7fe 100644
---- a/nixos/modules/hardware/sensor/hddtemp.nix
-+++ b/nixos/modules/hardware/sensor/hddtemp.nix
-@@ -14,8 +14,9 @@ let
- 
-     file=/var/lib/hddtemp/hddtemp.db
- 
--    declare -a raw_drives
--    raw_drives=( ${lib.escapeShellArgs cfg.drives} )
-+    # Intentionally unquoted to allow shell expansion and evaluation.
-+    # shellcheck disable=SC2207
-+    raw_drives=( ${lib.concatStringsSep " " cfg.drives} )
-     declare -a drives
-     for i in "''${raw_drives[@]}"; do
-       drives+=( "$(realpath "$i")" )
-@@ -51,7 +52,11 @@ in
-       };
- 
-       drives = mkOption {
--        description = "List of drives to monitor. If you pass /dev/disk/by-path/* entries the symlinks will be resolved as hddtemp doesn't like names with colons.";
-+        description = ''
-+          List of drives or shell expressions that expand to drives to monitor.
-+          Expressions are evaluated when the service starts, so shell wildcards
-+          and command substitutions can be used.
-+        '';
-         type = types.listOf types.str;
-       };
- 
-diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
-index e6f80950b91b..16d2646fcefa 100644
---- a/nixos/modules/services/hardware/hddfancontrol.nix
-+++ b/nixos/modules/services/hardware/hddfancontrol.nix
-@@ -62,7 +62,7 @@ in
-                   '';
-                   example = [
-                     "/dev/sda"
--                    "`find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \"`"
-+                    "$(find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \")"
-                   ];
-                 };
- 
-diff --git a/nixos/tests/hddtemp.nix b/nixos/tests/hddtemp.nix
-index dad1ca522621..a6808ba438bb 100644
---- a/nixos/tests/hddtemp.nix
-+++ b/nixos/tests/hddtemp.nix
-@@ -16,7 +16,7 @@
-       hardware.sensor.hddtemp = {
-         enable = true;
-         drives = [
--          "/dev/sda"
-+          ''$(find /dev -maxdepth 1 -name "sd*" -printf "%p ")''
-         ];
-         extraArgs = [ "--listen=127.0.0.1" ];
-         dbEntries = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593157
+base-commit: d1455842edee97b936ee286b36c9b7d01e19c099
