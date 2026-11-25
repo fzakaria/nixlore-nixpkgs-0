@@ -1,41 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FredrikNoren ungit API Server server.js writeUserConfig missing authentication
-Date: Wed, 25 Nov 2026 07:45:19 +0000
-Message-ID: <592896@nixpkgs.nixlore.dev>
+Subject: Healthchecks before 4.4 Email Verification Bypass via Unbound Token
+Date: Wed, 25 Nov 2026 07:45:23 +0000
+Message-ID: <592897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592897
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3624)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3625)
 
-## [CVE-2026-135127](https://tracker.security.nixos.org/suggestions/by-id/78007) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135127))
+## [CVE-2026-135207](https://tracker.security.nixos.org/suggestions/by-id/78047) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135207))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -48,24 +47,31 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**FredrikNoren ungit API Server server.js writeUserConfig missing authentication**
-A security vulnerability has been detected in FredrikNoren ungit 1.5.30. This affects the function writeUserConfig of the file source/server.js of the component API Server. The manipulation of the argument launchCommand leads to missing authentication. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.
+**Healthchecks before 4.4 Email Verification Bypass via Unbound Token**
+Healthchecks before 4.4 contains a verification bypass vulnerability that allows project users to mark arbitrary email addresses as verified because Channel.make_token() omits the email address. Attackers can verify an address they control, change the integration to a victim address, then reuse the original link to send unsolicited alert emails.
 
 ### References
 
-- [VDB-442302 | FredrikNoren ungit API Server server.js writeUserConfig missing authentication](https://vuldb.com/vuln/442302) (`vdb-entry`, `technical-description`)
-- [VDB-442302 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/442302/cti) (`signature`, `permissions-required`)
-- [CVE-2026-135127 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-135127) (`third-party-advisory`)
-- [Submit #1055360 | FredrikNoren ungit 1.5.30 Missing Authentication for Critical Function](https://vuldb.com/submit/1055360) (`third-party-advisory`)
-- https://github.com/FredrikNoren/ungit/issues/1689 (`exploit`, `issue-tracking`)
-- https://github.com/FredrikNoren/ungit/ (`product`)
+- https://github.com/healthchecks/healthchecks/commit/6b634df13367bea9502a451514f57a1038f7db6b (`patch`)
+- [healthchecks v4.4 Release Notes](https://github.com/healthchecks/healthchecks/releases/tag/v4.4) (`release-notes`)
+- https://github.com/healthchecks/healthchecks/blob/v4.3/hc/api/models.py#L1073-L1076 (`technical-description`)
+- [VulnCheck Advisory: Healthchecks before 4.4 Email Verification Bypass via Unbound Token](https://www.vulncheck.com/advisories/healthchecks-before-4.4-email-verification-bypass-via-unbound-token) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `ungit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ungit+in%3Atitle))
-  - 1.5.30@master
-  - 1.5.30@release-26.05
+- `healthchecks` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+healthchecks+in%3Atitle))
+  - 5.0.3@master
+  - 4.1.1@release-26.05
+
+## Affected package maintainers
+
+@debtquity
 
 # Next steps
 
@@ -73,4 +79,4 @@ A security vulnerability has been detected in FredrikNoren ungit 1.5.30. This af
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592896
+GitHub: https://github.com/NixOS/nixpkgs/issues/592897
