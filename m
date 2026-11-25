@@ -1,21 +1,40 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pango: fix errors building with Clang 23
-Date: Wed, 25 Nov 2026 21:41:32 +0000
-Message-ID: <593134.c7175415019@nixpkgs.nixlore.dev>
-In-Reply-To: <593134@nixpkgs.nixlore.dev>
-References: <593134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: clean up outputs, simplify
+Date: Wed, 25 Nov 2026 21:50:22 +0000
+Message-ID: <593076.rc4701278683@nixpkgs.nixlore.dev>
+In-Reply-To: <593076.patch.aa374ce629a1@nixpkgs.nixlore.dev>
+References: <593076@nixpkgs.nixlore.dev> <593076.patch.aa374ce629a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593134#issuecomment-7175415019
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593076#discussion_r4701278683
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it’s tzdata that’s failing, you need #582577 if building directly on #562683.
+> diff --git a/pkgs/by-name/zs/zstd/package.nix b/pkgs/by-name/zs/zstd/package.nix
+> @@ -66,25 +58,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "ZSTD_BUILD_CONTRIB" buildContrib)
+> +    (lib.cmakeBool "ZSTD_BUILD_SHARED" (!static))
+> +    (lib.cmakeBool "ZSTD_BUILD_STATIC" enableStatic)
+> +    (lib.cmakeBool "ZSTD_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+> +    (lib.cmakeBool "ZSTD_PROGRAMS_LINK_SHARED" (!static))
+> +    (lib.cmakeBool "ZSTD_LEGACY_SUPPORT" legacySupport)
+> +  ];
 
-Thanks, yes, it was tzdata at first.
+```suggestion
+  cmakeFlags = map ({ name, value }: lib.cmakeBool name value) (
+    lib.attrsToList {
+      "ZSTD_BUILD_CONTRIB" = buildContrib;
+      "ZSTD_BUILD_SHARED" = (!static);
+      "ZSTD_BUILD_STATIC" = enableStatic;
+      "ZSTD_BUILD_TESTS" = finalAttrs.finalPackage.doCheck;
+      "ZSTD_PROGRAMS_LINK_SHARED" = (!static);
+      "ZSTD_LEGACY_SUPPORT" = legacySupport;
+    }
+  );
+```
 
-I gave up on building for now, but apart from my `fetchpatch` comment, your diff looks good.
-
-Feel free to let me know when everything works on your end, then I'll have another look :)
+Personally, I am a fan of avoiding copy and paste constructs if possible. This is purely a syntactical preference though, feel free to ignore.
