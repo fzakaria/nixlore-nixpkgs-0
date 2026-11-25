@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tree-sitter-c-sharp: 0.23.5 -> 0.24.0
-Date: Wed, 25 Nov 2026 01:32:53 +0000
-Message-ID: <592777.patch.887d0f04b236@nixpkgs.nixlore.dev>
-In-Reply-To: <592777@nixpkgs.nixlore.dev>
-References: <592777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: fix build
+Date: Wed, 25 Nov 2026 01:37:46 +0000
+Message-ID: <592763.c7149770023@nixpkgs.nixlore.dev>
+In-Reply-To: <592763@nixpkgs.nixlore.dev>
+References: <592763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592777/commits/887d0f04b236a5abc0c76e5361b727b6c2d4fd66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592763#issuecomment-7149770023
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tree-sitter-c-sharp/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix b/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix
-index dbb7d60eef0c..99c83b21edd2 100644
---- a/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-c-sharp/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage rec {
-   pname = "tree-sitter-c-sharp";
--  version = "0.23.5";
-+  version = "0.24.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
-     repo = "tree-sitter-c-sharp";
-     tag = "v${version}";
--    hash = "sha256-N5AAlwQFGGi47cj0m7Te08bA486gwY6NBOx4Qcy4lpo=";
-+    hash = "sha256-O1gIlpFNJOao/JsKgYkXxwkxLro0y5pPFIlEZhxfQyg=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-fPjCguwWE+beoOiLR2EyMtogiv1JRXI8NP4vCuvGHss=";
-+    hash = "sha256-lV5uG7l+VFDtOL+xLpKaNuIXhB/H72d7gmZ+AuclWLU=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 592763 --tests`
+Commit: [`92b03f1f2bd69ea794a14b39268b1ed865da4275`](https://github.com/NixOS/nixpkgs/commit/92b03f1f2bd69ea794a14b39268b1ed865da4275) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92b03f1f2bd69ea794a14b39268b1ed865da4275..pull/592763/head))
+Merge: [`b01d92e053ab6f558462f7213fb1fe0ac6dabb84`](https://github.com/NixOS/nixpkgs/commit/b01d92e053ab6f558462f7213fb1fe0ac6dabb84)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/45526093106/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- sing-box.tests.sing-box
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sing-box
+:grey_question: 1 package not supported on this runner:
+
+- sing-box.tests.sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- sing-box.tests.sing-box
+:white_check_mark: 1 package built:
+
+- sing-box
