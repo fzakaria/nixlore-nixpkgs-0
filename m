@@ -1,54 +1,30 @@
-From: "Vladislav Grechannik" <vgrechannik@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: 4.156.0 -> 4.168.0
-Date: Wed, 25 Nov 2026 14:30:17 +0000
-Message-ID: <593097.patch.7f242d203890@nixpkgs.nixlore.dev>
-In-Reply-To: <593097@nixpkgs.nixlore.dev>
-References: <593097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] upsun: 5.16.0 -> 5.18.0
+Date: Wed, 25 Nov 2026 14:31:23 +0000
+Message-ID: <593095.c7165407339@nixpkgs.nixlore.dev>
+In-Reply-To: <593095@nixpkgs.nixlore.dev>
+References: <593095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593097/commits/7f242d203890768cc05e4ea7313a9a13b7861525
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593095#issuecomment-7165407339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrangler/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+@spk wants to merge this PR.
 
-diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-index e583c6ac2445..42de1b8db122 100644
---- a/pkgs/by-name/wr/wrangler/package.nix
-+++ b/pkgs/by-name/wr/wrangler/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wrangler";
--  version = "4.156.0";
-+  version = "4.168.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "workers-sdk";
-     rev = "wrangler@${finalAttrs.version}";
--    hash = "sha256-3OtDhmqUQi2JZmhI9vYPrfUJyNRCBr09JHX4XDjD6p4=";
-+    hash = "sha256-h3HJ28PebJda8L1iYyfB4y32HT5Wjq+9gWOD2Low95g=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -38,11 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-AjBctwxvV00aCKXU5B7nEPkQjI+J3lWTXKbDA//Tx1U=";
-+    hash = "sha256-y9vVWvFR/K0LUnpDb4V3sip1LKZC7oroTeclJYAODLE=";
-   };
-   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
-   postPatch = ''
-     jq 'del(.packageManager)' package.json | sponge package.json
-+    # Wrangler doesn't use kerberos
-+    substituteInPlace pnpm-workspace.yaml \
-+      --replace-fail "kerberos: true" "kerberos: false"
-   '';
- 
-   passthru.updateScript = nix-update-script {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: spk is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
