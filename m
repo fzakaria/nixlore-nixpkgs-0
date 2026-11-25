@@ -1,28 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FontForge through 20251009 Heap Out-of-Bounds Write via PCF Encodings Table
-Date: Wed, 25 Nov 2026 07:45:00 +0000
-Message-ID: <592892@nixpkgs.nixlore.dev>
+Subject: OpenCV through 4.14.0 and 5.0.0 through 5.1.0 Infinite Loop via YAMLParser::parse
+Date: Wed, 25 Nov 2026 07:45:02 +0000
+Message-ID: <592893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592893
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3620)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3621)
 
-## [CVE-2026-135295](https://tracker.security.nixos.org/suggestions/by-id/77934) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135295))
+## [CVE-2026-135290](https://tracker.security.nixos.org/suggestions/by-id/77933) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135290))
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -32,8 +32,8 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,31 +49,66 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**FontForge through 20251009 Heap Out-of-Bounds Write via PCF Encodings Table**
-FontForge through 20251009 contains a heap out-of-bounds write vulnerability in PcfReadEncodingsNames() that allows attackers to corrupt memory via negative glyph indices from truncated PCF encodings tables. Attackers can supply a crafted .pcf file imported through the GUI or scripting Import() command to write before the encs array, causing crashes or potential code execution.
+**OpenCV through 4.14.0 and 5.0.0 through 5.1.0 Infinite Loop via YAMLParser::parse**
+OpenCV through 4.14.0 and 5.0.0 through 5.1.0 contains an infinite loop vulnerability in YAMLParser::parse that allows attackers to cause denial of service via crafted YAML dash lines. Attackers can supply YAML files with a non-separator '-' line after the first document, opened through cv::FileStorage, to hang the thread at full CPU.
 
 ### References
 
-- https://github.com/fontforge/fontforge/pull/5957 (`issue-tracking`, `patch`)
-- https://github.com/fontforge/fontforge/commit/65e80b5dfb6691a1c8a532cfbb8ec905949e0c9a (`patch`)
-- https://github.com/fontforge/fontforge/blob/20251009/fontforge/fvimportbdf.c#L1719-L1755 (`technical-description`)
-- [VulnCheck Advisory: FontForge through 20251009 Heap Out-of-Bounds Write via PCF Encodings Table](https://www.vulncheck.com/advisories/fontforge-through-20251009-heap-out-of-bounds-write-via-pcf-encodings-table) (`third-party-advisory`)
+- https://github.com/opencv/opencv/pull/31041 (`patch`, `issue-tracking`)
+- https://github.com/opencv/opencv/commit/ede3313ae7157662b6c038adf758ad409cfedf40 (`patch`)
+- https://issues.oss-fuzz.com/issues/492921270 (`issue-tracking`)
+- https://github.com/opencv/opencv/blob/4.14.0/modules/core/src/persistence_yml.cpp#L797-L825 (`technical-description`)
+- https://github.com/opencv/opencv/blob/5.1.0/modules/core/src/persistence_yml.cpp#L820-L851 (`technical-description`)
+- [VulnCheck Advisory: OpenCV through 4.14.0 and 5.0.0 through 5.1.0 Infinite Loop via YAMLParser::parse](https://www.vulncheck.com/advisories/opencv-through-4.14.0-and-5.0.0-through-5.1.0-infinite-loop-via-yamlparser-parse) (`third-party-advisory`)
 
 ## Affected packages
 
-- `fontforge` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fontforge+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-- `fontforge-gtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fontforge-gtk+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-- `fontforge-fonttools` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fontforge-fonttools+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
+- `opencv` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opencv+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `opencv4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opencv4+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `opencv4WithoutCuda` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opencv4WithoutCuda+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python313Packages.opencv4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv4+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python314Packages.opencv4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv4+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python313Packages.opencv4Full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv4Full+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python314Packages.opencv4Full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv4Full+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python313Packages.opencv-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv-python+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python314Packages.opencv-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv-python+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `pkgsRocm.python3Packages.opencv4Full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.opencv4Full+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python313Packages.opencv-contrib-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv-contrib-python+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python314Packages.opencv-contrib-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv-contrib-python+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python313Packages.opencv-python-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.opencv-python-headless+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
+- `python314Packages.opencv-python-headless` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.opencv-python-headless+in%3Atitle))
+  - 4.13.0@master
+  - 4.13.0@release-26.05
 
 ## Affected package maintainers
 
-@philiptaron, @UlyssesZh
+@basvandijk
 
 # Next steps
 
@@ -81,4 +116,4 @@ FontForge through 20251009 contains a heap out-of-bounds write vulnerability in 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592892
+GitHub: https://github.com/NixOS/nixpkgs/issues/592893
