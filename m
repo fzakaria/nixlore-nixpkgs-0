@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpxtool: 0.40.0 -> 0.40.3
-Date: Wed, 25 Nov 2026 16:33:22 +0000
-Message-ID: <592845.merged.1795624402@nixpkgs.nixlore.dev>
-In-Reply-To: <592845@nixpkgs.nixlore.dev>
-References: <592845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.7.0 -> 4.8.0
+Date: Wed, 25 Nov 2026 16:40:23 +0000
+Message-ID: <592842.merged.1795624823@nixpkgs.nixlore.dev>
+In-Reply-To: <592842@nixpkgs.nixlore.dev>
+References: <592842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592845
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d1851a4bbd0f5e9b0549b092d7f47d861a7f0cb.
+Merged into master as 6364cc12c0b7d89d08e564434507aff2605b3a67.
