@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.24.5 -> 5.24.6
-Date: Wed, 25 Nov 2026 19:34:23 +0000
-Message-ID: <593246.patch.98c39de2823a@nixpkgs.nixlore.dev>
-In-Reply-To: <593246@nixpkgs.nixlore.dev>
-References: <593246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unimap: 0.7.0 -> 0.8.0
+Date: Wed, 25 Nov 2026 19:36:18 +0000
+Message-ID: <593207.c7172525830@nixpkgs.nixlore.dev>
+In-Reply-To: <593207@nixpkgs.nixlore.dev>
+References: <593207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593246/commits/98c39de2823a829b2231a59aa271df2c2aa25287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593207#issuecomment-7172525830
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/pluto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/pluto/package.nix b/pkgs/by-name/pl/pluto/package.nix
-index 4fff775b8615..0aee7059460e 100644
---- a/pkgs/by-name/pl/pluto/package.nix
-+++ b/pkgs/by-name/pl/pluto/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pluto";
--  version = "5.24.5";
-+  version = "5.24.6";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mxZxzFonMqdBAkWgZoHIhIGeVrTW2UJiBKKif5tWOGw=";
-+    hash = "sha256-YDcyKxFS9j1xJ2Oo8XUKb4NPNIaUHDa1I/DXqQgssaY=";
-   };
- 
--  vendorHash = "sha256-GHgRHYLHTKePzvdsi55RrkUhuifoCmd4QkpQcxMmmNU=";
-+  vendorHash = "sha256-CZSvHxvemaMdfU5DigEYJZxp2CPBz8NwJUMLapaFs70=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593207`
+Commit: [`6b85a36aa7a699ea8aeef2a50d1dc67274bcd1ce`](https://github.com/NixOS/nixpkgs/commit/6b85a36aa7a699ea8aeef2a50d1dc67274bcd1ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b85a36aa7a699ea8aeef2a50d1dc67274bcd1ce..pull/593207/head))
+Merge: [`4820e6ecb73ebb85cd6e1b6b223c75465270bf3f`](https://github.com/NixOS/nixpkgs/commit/4820e6ecb73ebb85cd6e1b6b223c75465270bf3f)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/45685500224/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unimap
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unimap
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- unimap
