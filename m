@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_5: 3.5.35 -> 3.5.36
-Date: Wed, 25 Nov 2026 21:24:18 +0000
-Message-ID: <593291.patch.911f68f035dd@nixpkgs.nixlore.dev>
-In-Reply-To: <593291@nixpkgs.nixlore.dev>
-References: <593291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] linuxPackages.ena: fix build with linux 6.1
+Date: Wed, 25 Nov 2026 21:24:28 +0000
+Message-ID: <593292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593291/commits/911f68f035dd1a8950751bdbdd0f0cfa28624c60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593292
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etcd_3_5/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592963.
 
-diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
-index ca94b0f80a48..c48ca69bb47b 100644
---- a/pkgs/by-name/et/etcd_3_5/package.nix
-+++ b/pkgs/by-name/et/etcd_3_5/package.nix
-@@ -8,11 +8,11 @@
- }:
- 
- let
--  version = "3.5.35";
--  etcdSrcHash = "sha256-WdRm0djQFxrv83BwtoT53PSniLUqT58HzqJLoPEy5ko=";
--  etcdServerVendorHash = "sha256-+yQ9ylwh15mGHnPomMOUwFAfPO9EKrFBrCp6f95d3u0=";
--  etcdUtlVendorHash = "sha256-6PN9PrmMEN1xltZEVJcajkRCweKPoxMRUodCgwiN5hU=";
--  etcdCtlVendorHash = "sha256-DNvFzc0YRQyu4yZVEQRQq6rINGWlRwhp880K289+0bY=";
-+  version = "3.5.36";
-+  etcdSrcHash = "sha256-N23S8s5q01UqbljYHotooEUyh/U15coB6cdl7fX+PHA=";
-+  etcdServerVendorHash = "sha256-2ldY7t0mtaabGBThJTpm7kaOlLKyZEhpqgEMEbOm2jA=";
-+  etcdUtlVendorHash = "sha256-UHTzwQfql9AEj24X1EuwFN6srH8wZxF5sXrFev6Y1VE=";
-+  etcdCtlVendorHash = "sha256-eGvoL124b8827S8lSfwWBqDoHp7FdI8zNoGDaWOK2Es=";
- 
-   src = fetchFromGitHub {
-     owner = "etcd-io";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593292
+base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
