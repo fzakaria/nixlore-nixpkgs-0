@@ -1,35 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] gitea: 28.0.0 -> 28.1.0
-Date: Wed, 25 Nov 2026 10:08:07 +0000
-Message-ID: <592968.patch.363ea862c187@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] gitea: 28.1.0 -> 28.2.0
+Date: Wed, 25 Nov 2026 10:08:08 +0000
+Message-ID: <592968.patch.899e21629808@nixpkgs.nixlore.dev>
 In-Reply-To: <592968@nixpkgs.nixlore.dev>
 References: <592968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/363ea862c187cb0b4c50a369cdff9e77bee648b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592968/commits/899e21629808609f2e2700feb96f8d78d168296a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/go-gitea/gitea/compare/v28.0.0...v28.1.0-dev
-
-Changelog: https://github.com/go-gitea/gitea/releases/tag/v28.1.0-dev
-(cherry picked from commit a23ec9da13422ca7c1b5aee92c2fb28739dd17c1)
+(cherry picked from commit b4464f5e431394f24be4d458bb94a3fbe0842747)
 ---
  pkgs/by-name/gi/gitea/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index fcab5836fbfe..62eb310b4afc 100644
+index 62eb310b4afc..ad8f6e15a6db 100644
 --- a/pkgs/by-name/gi/gitea/package.nix
 +++ b/pkgs/by-name/gi/gitea/package.nix
 @@ -53,7 +53,7 @@ let
  in
  buildGo127Module (finalAttrs: {
    pname = "gitea";
--  version = "28.0.0";
-+  version = "28.1.0";
+-  version = "28.1.0";
++  version = "28.2.0";
  
    outputs = [
      "out"
@@ -37,14 +34,14 @@ index fcab5836fbfe..62eb310b4afc 100644
      owner = "go-gitea";
      repo = "gitea";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-JJ6AZQWveVmYOnK/wrvcgbFvkKu4Y/0G9llMLZUOkyM=";
-+    hash = "sha256-5lJ1ZpQViTOkw8XGwnCjMsKFFcsbnPhR0HyRZjTRQPU=";
+-    hash = "sha256-5lJ1ZpQViTOkw8XGwnCjMsKFFcsbnPhR0HyRZjTRQPU=";
++    hash = "sha256-gCS27gw/zNYVlcbwBiAtqM5JGVOTzbk3LoTd+p+EzKM=";
    };
  
    proxyVendor = true;
  
--  vendorHash = "sha256-m2lkBKsJeJ+SRP7mKDu+uVfaM3yEOpJIyW6xqfaII7A=";
-+  vendorHash = "sha256-Khz02FbO01nKwhFfEgAwCRw5YsGS4hW9vl1JJGDS7fs=";
+-  vendorHash = "sha256-Khz02FbO01nKwhFfEgAwCRw5YsGS4hW9vl1JJGDS7fs=";
++  vendorHash = "sha256-AXEzpW4nPXu0D5exmUwBYoe5Fb1PHFWSSvnwz7VSQos=";
  
    postPatch = ''
      substituteInPlace modules/setting/server.go \
