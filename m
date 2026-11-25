@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmage: 1.4.60-dev_2026-06-28_13-19 -> 1.4.62-dev_2026-10-03_20-47
-Date: Tue, 10 Nov 2026 13:35:13 +0000
-Message-ID: <580326.merged.1794317713@nixpkgs.nixlore.dev>
-In-Reply-To: <580326@nixpkgs.nixlore.dev>
-References: <580326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-26.05] deno: 2.8.3 -> 2.9.8
+Date: Wed, 25 Nov 2026 07:24:47 +0000
+Message-ID: <580339.merged.1795591487@nixpkgs.nixlore.dev>
+In-Reply-To: <580339@nixpkgs.nixlore.dev>
+References: <580339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580339
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08bd6f8216069067f5680031e939c59e22059956.
+Merged into release-26.05 as fe0369e5b4332619302a592e32625ccdebe039cd.
