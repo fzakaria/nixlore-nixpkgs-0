@@ -1,53 +1,41 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli-extensions.arcdata: fix build
-Date: Wed, 25 Nov 2026 12:42:43 +0000
-Message-ID: <593041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli-extensions.arcdata: fix build
+Date: Wed, 25 Nov 2026 12:42:44 +0000
+Message-ID: <593041.patch.f4928c371ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <593041@nixpkgs.nixlore.dev>
+References: <593041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593041/commits/f4928c371ec53b7b944d17dbe00e1d4c226e2ba3
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352568709
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593041
-base-commit: b8bf2d2c0a30d109cbba9db870f331eb58aae31a
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index b0bc787999af..f64728c23c49 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -100,6 +100,7 @@
+     hash = "sha256-/ejgjd/O37GtS6/+gzsscImoLllaDYCl2LS8m+pulTw=";
+     description = "Tools for managing ArcData";
+     propagatedBuildInputs = with python3Packages; [
++      colorama
+       jinja2
+       jsonpatch
+       jsonpath-ng
+@@ -110,6 +111,9 @@
+       pydash
+       regex
+     ];
++    # The wheel pins every dependency exactly and lists msrestazure, which it never imports.
++    pythonRelaxDeps = true;
++    pythonRemoveDeps = [ "msrestazure" ];
+     meta.maintainers = with lib.maintainers; [ techknowlogick ];
+   };
+ 
