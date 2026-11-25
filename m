@@ -1,54 +1,59 @@
-From: "xqtc" <tila@heroin.trade>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ziglint: 0.8.3 -> 0.9.0
-Date: Wed, 25 Nov 2026 14:00:49 +0000
-Message-ID: <593082.patch.0743a637235c@nixpkgs.nixlore.dev>
-In-Reply-To: <593082@nixpkgs.nixlore.dev>
-References: <593082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/{systemd,nscd,resolved,i18n}: gate glibc-only features on platform support
+Date: Wed, 25 Nov 2026 14:03:06 +0000
+Message-ID: <593083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593082/commits/0743a637235c1a7cb52a60886b7ac5067d446e9d
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593083
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the ziglint repo changed owners since the last
-release so this points to the new repo from
-baskingspot
----
- pkgs/by-name/zi/ziglint/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- **nixos/{systemd,nscd,resolved}: gate NSS, nscd, and utmp on platform support**
+- **nixos/{i18n,systemd}: guard LOCALE_ARCHIVE on glibcLocales**
 
-diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
-index da2427768b69..62ec19c7fe37 100644
---- a/pkgs/by-name/zi/ziglint/package.nix
-+++ b/pkgs/by-name/zi/ziglint/package.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ziglint";
--  version = "0.8.3";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
--    owner = "rockorager";
-+    owner = "baskingspot";
-     repo = "ziglint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kU3PLO1389E+OYvTYJZbsB2QuU84axAlegFldfU/6qU=";
-+    hash = "sha256-urHoWp+Nn1CBTlnfMGKMm9LAGYpmpUB3tIhB7qF9sdw=";
-   };
- 
-   postPatch = ''
-@@ -37,9 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   meta = {
--    homepage = "https://github.com/rockorager/ziglint";
-+    homepage = "https://github.com/baskingspot/ziglint";
-     description = "Linter for Zig source code";
--    changelog = "https://github.com/rockorager/ziglint/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/baskingspot/ziglint/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ xqtc161 ];
-     mainProgram = "ziglint";
+Continuation of #514825 to allow evaluating and booting NixOS configurations on non-glibc platforms such as `x86_64-unknown-linux-musl`:
+
+1. Expose `withNss` in `systemd`'s `passthru` , and gate `system.nssModules` / `system.nssDatabases` in `nixos/modules/system/boot/{systemd,resolved}.nix` on `withNss`.
+2. Gate `systemd.services.systemd-update-utmp` on `cfg.package.withUtmp`.
+3. Default `services.nscd.enable` to `pkgs.stdenv.hostPlatform.libc == "glibc"`.
+4. Guard `LOCALE_ARCHIVE` in `environment.sessionVariables` and `systemd.managerEnvironment` on `config.i18n.glibcLocales != null`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593083
+base-commit: 2ae4d83bde9ba007f7832a2ea598d6e1cc6a6822
