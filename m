@@ -1,53 +1,61 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: fix Qt IM module handling in Linux wrapper
-Date: Wed, 25 Nov 2026 09:27:41 +0000
-Message-ID: <592954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: fix Qt IM module handling in Linux wrapper
+Date: Wed, 25 Nov 2026 09:27:42 +0000
+Message-ID: <592954.patch.1e8e36db8200@nixpkgs.nixlore.dev>
+In-Reply-To: <592954@nixpkgs.nixlore.dev>
+References: <592954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592954/commits/1e8e36db8200b9e6e075719fbc9323d4c7823a59
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, `QT_IM_MODULE`, `GTK_IM_MODULE`, and `IBUS_USE_PORTAL` configuration was nested inside `if [ -z "${QT_QPA_PLATFORM:-}" ]`. As a result, setting `QT_QPA_PLATFORM` explicitly (e.g. `QT_QPA_PLATFORM=wayland` or `QT_QPA_PLATFORM=xcb`) skipped all input method defaults, notably leaving `QT_IM_MODULE` unset on Wayland so bundled Qt 5 fell back to `text-input-v2` instead of `text-input-unstable-v3`.
-
-cc @definfo
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-Authored-by: definfo <comonad@a-stable.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592954
-base-commit: a0978614fa3df46d16c6fb1f20f1c4f982871185
+ pkgs/by-name/we/wechat/linux.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/we/wechat/linux.nix b/pkgs/by-name/we/wechat/linux.nix
+index c7f0bebb172a..0cd55930e051 100644
+--- a/pkgs/by-name/we/wechat/linux.nix
++++ b/pkgs/by-name/we/wechat/linux.nix
+@@ -189,23 +189,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         if [ -z "''${QT_QPA_PLATFORM:-}" ]; then
+           if [ -n "''${WAYLAND_DISPLAY:-}" ] || [ "''${XDG_SESSION_TYPE:-}" = wayland ]; then
+             export QT_QPA_PLATFORM=wayland
+-            export QT_IM_MODULE=text-input-unstable-v3
+           else
+             export QT_QPA_PLATFORM=xcb
++          fi
++        fi
+ 
++        case "''${QT_QPA_PLATFORM}" in
++          wayland*)
++            export QT_IM_MODULE="''${QT_IM_MODULE:-text-input-unstable-v3}"
++            ;;
++          xcb*)
+             case "''${XMODIFIERS:-}" in
+               *@im=fcitx*)
+-                export QT_IM_MODULE=fcitx
+-                export GTK_IM_MODULE=fcitx
++                export QT_IM_MODULE="''${QT_IM_MODULE:-fcitx}"
++                export GTK_IM_MODULE="''${GTK_IM_MODULE:-fcitx}"
+                 ;;
+               *@im=ibus*)
+-                export QT_IM_MODULE=ibus
+-                export GTK_IM_MODULE=ibus
+-                export IBUS_USE_PORTAL=1
++                export QT_IM_MODULE="''${QT_IM_MODULE:-ibus}"
++                export GTK_IM_MODULE="''${GTK_IM_MODULE:-ibus}"
++                export IBUS_USE_PORTAL="''${IBUS_USE_PORTAL:-1}"
+                 ;;
+             esac
+-          fi
+-        fi
++            ;;
++        esac
+       '
+   '';
+ 
