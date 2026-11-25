@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.11] linux/common-config: enable SECURITY_NETWORK_XFRM
-Date: Wed, 25 Nov 2026 06:30:08 +0000
-Message-ID: <592856@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_[Backport_staging-26.11]_python3Packages.dnspyt?= =?utf-8?q?hon:_2.9.1_->_2.9.2_(#=E2=80=A6?=
+Date: Wed, 25 Nov 2026 06:30:09 +0000
+Message-ID: <592855.patch.6640ffedbacd@nixpkgs.nixlore.dev>
+In-Reply-To: <592855@nixpkgs.nixlore.dev>
+References: <592855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592855/commits/6640ffedbacdaa3d8689b5918a60589ba731fdbc
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.11`, triggered by a label in #592829.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/592856
-base-commit: 85c21485003fe8d25e3ffa2f9707726b4ad7d50c
+[nixlore: commit 6640ffedbacdaa3d8689b5918a60589ba731fdbc is a merge and has no patch of its own.]
