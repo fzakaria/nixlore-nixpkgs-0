@@ -1,57 +1,48 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.27.0 -> 1.28.0
-Date: Wed, 25 Nov 2026 23:49:09 +0000
-Message-ID: <593346.patch.6fcf50ebce8e@nixpkgs.nixlore.dev>
-In-Reply-To: <593346@nixpkgs.nixlore.dev>
-References: <593346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libc7zip: init at 1.10.0; butler: modernize, use `libc7zip`
+Date: Wed, 25 Nov 2026 23:49:41 +0000
+Message-ID: <593344.c7178107854@nixpkgs.nixlore.dev>
+In-Reply-To: <593344@nixpkgs.nixlore.dev>
+References: <593344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593346/commits/6fcf50ebce8e455b3aa9660322f50dc072ca464b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593344#issuecomment-7178107854
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.27.0...v1.28.0
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.28.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593344`
+Commit: [`993f825b6920ebc7779d2153324f4977f15c47f1`](https://github.com/NixOS/nixpkgs/commit/993f825b6920ebc7779d2153324f4977f15c47f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/993f825b6920ebc7779d2153324f4977f15c47f1..pull/593344/head))
+Merge: [`5b57d847ddf4def50d6b9fec6d7c023223761a7c`](https://github.com/NixOS/nixpkgs/commit/5b57d847ddf4def50d6b9fec6d7c023223761a7c)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45723146767/attempts/1
+
 ---
- pkgs/by-name/ca/cargo-binstall/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index 41a0a978780b..99dbad774bf2 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  rustPlatform,
-+  rustPackages_1_100,
-   fetchFromGitHub,
-   pkg-config,
-   aws-lc,
-@@ -12,18 +12,18 @@
-   versionCheckHook,
- }:
- 
--rustPlatform.buildRustPackage (finalAttrs: {
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-binstall";
--  version = "1.27.0";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UeYTqLo5v/qAsPRVkRo3Ty662fFwZt2/0zuoOGEpfCY=";
-+    hash = "sha256-zbWrRPtdPB2NUo5XQV2+9TFXTqZWwvJPRmHUmltUy3Y=";
-   };
- 
--  cargoHash = "sha256-FRkwWKhb+S8wngBz6YjbdoxYOqU+WlKPQBXplkurkB0=";
-+  cargoHash = "sha256-QRckKN7k31rF7apr9fCuhwWLhDSjcAj7Xx+qWJEU5v8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+- libc7zip
+- butler
+- itch
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- libc7zip
+- butler
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- butler
+:white_check_mark: 1 package built:
+
+- libc7zip
