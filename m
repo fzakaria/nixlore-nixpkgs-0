@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] braa: 0.82 -> 0.90.1
-Date: Wed, 25 Nov 2026 15:22:44 +0000
-Message-ID: <591431.merged.1795620164@nixpkgs.nixlore.dev>
-In-Reply-To: <591431@nixpkgs.nixlore.dev>
-References: <591431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral_213: init at 2.13.0
+Date: Wed, 25 Nov 2026 17:23:13 +0000
+Message-ID: <591428.c7169428039@nixpkgs.nixlore.dev>
+In-Reply-To: <591428@nixpkgs.nixlore.dev>
+References: <591428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591431
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591428#issuecomment-7169428039
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5502bbb78c8bea0ce44b63c4fabc7eeedcafeec1.
+@booxter auto-merge will not work if you don't dismiss [nixpkgs-commit-check[bot]](https://github.com/apps/nixpkgs-commit-check) review.
