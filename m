@@ -1,49 +1,49 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] phpstorm: 2026.3 -> 2026.3.0.1
-Date: Wed, 25 Nov 2026 13:21:04 +0000
-Message-ID: <593063.patch.bcdca5c5e39b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] pycharm: 2026.3 -> 2026.3.0.1
+Date: Wed, 25 Nov 2026 13:21:05 +0000
+Message-ID: <593063.patch.8261e8d7f168@nixpkgs.nixlore.dev>
 In-Reply-To: <593063@nixpkgs.nixlore.dev>
 References: <593063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/bcdca5c5e39b833c459d477908d438ab89c0ce4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593063/commits/8261e8d7f16866a59d2649e9b6aa64e81bbbd409
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phpstorm/version.json | 16 ++++++++--------
+ pkgs/by-name/py/pycharm/version.json | 16 ++++++++--------
  1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phpstorm/version.json b/pkgs/by-name/ph/phpstorm/version.json
-index 9f43d25344fa..5fba08622f46 100644
---- a/pkgs/by-name/ph/phpstorm/version.json
-+++ b/pkgs/by-name/ph/phpstorm/version.json
+diff --git a/pkgs/by-name/py/pycharm/version.json b/pkgs/by-name/py/pycharm/version.json
+index 2ffde58bc484..9d12c89383cf 100644
+--- a/pkgs/by-name/py/pycharm/version.json
++++ b/pkgs/by-name/py/pycharm/version.json
 @@ -1,18 +1,18 @@
  {
--  "version": "2026.3",
--  "buildNumber": "263.7307.215",
-+  "version": "2026.3.0.1",
-+  "buildNumber": "263.7307.352",
+-  "version": "2026.3.0.1",
+-  "buildNumber": "263.7307.329",
++  "version": "2026.3.0.2",
++  "buildNumber": "263.7307.351",
    "urls": {
      "x86_64-linux": {
--      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.tar.gz",
--      "hash": "sha256-lYqIFieuxES9cq66zlLB8alP1NC93YQDjJjwR2fvDg8="
-+      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.0.1.tar.gz",
-+      "hash": "sha256-BSLsZ1h8KJFCwIxRMK9AQazmUkzD7YHDEz/4QBBxBUc="
+-      "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.1.tar.gz",
+-      "hash": "sha256-J3t/EZdJX6ndTI4jN3g8dBcYiio4EP1bl5uf78vUkIQ="
++      "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.2.tar.gz",
++      "hash": "sha256-g/ZCMawwMqRSaoEK6tGX6Hl24JVYRxv5yUChuKa6tLw="
      },
      "aarch64-linux": {
--      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3-aarch64.tar.gz",
--      "hash": "sha256-lt7C16ofqf4ZtnrTZtlSyKi4ld4Qs+rfR1F49cbcsfQ="
-+      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.0.1-aarch64.tar.gz",
-+      "hash": "sha256-bseP8K9e4FNQjjsq9Uc7+zl9Cf8BxKYA9hTZQiXMsU0="
+-      "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.1-aarch64.tar.gz",
+-      "hash": "sha256-bdcITwo8zCG3EbKYn2RxsFllZbBeTLCNkKSYcPpsIJE="
++      "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.2-aarch64.tar.gz",
++      "hash": "sha256-McqmhS3Zgb7+nUTjhxUISVeOh2GD1GrD65JXbUtarJg="
      },
      "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3-aarch64.dmg",
--      "hash": "sha256-WWgUAW2feaX+wJbc2GPWmfE0rboWU0AEBQXINfjH/tI="
-+      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.0.1-aarch64.dmg",
-+      "hash": "sha256-q8jnkCgXSMCOX9iRm9zt0Mwndx2GJ0cFG4G8Ch5tsnk="
+-      "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.1-aarch64.dmg",
+-      "hash": "sha256-SCR/Yn3Ptg5K0Jyktke5q0m/fNL2sl4+71uWiwRuzGw="
++      "url": "https://download.jetbrains.com/python/pycharm-2026.3.0.2-aarch64.dmg",
++      "hash": "sha256-DH8xAhTByWKTwVUwYgnbgDQfaMzjz+Y4EoqgSIeD59A="
      }
    }
  }
