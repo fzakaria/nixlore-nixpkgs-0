@@ -1,40 +1,60 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: enable SECURITY_NETWORK_XFRM
-Date: Wed, 25 Nov 2026 06:30:09 +0000
-Message-ID: <592856.patch.43fb7a9a6c86@nixpkgs.nixlore.dev>
-In-Reply-To: <592856@nixpkgs.nixlore.dev>
-References: <592856@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] linux-pam: 1.7.2 -> 1.7.3
+Date: Wed, 25 Nov 2026 06:30:10 +0000
+Message-ID: <592855.patch.2f49c56b9ed9@nixpkgs.nixlore.dev>
+In-Reply-To: <592855@nixpkgs.nixlore.dev>
+References: <592855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592856/commits/43fb7a9a6c86cd5e0ce85def03fc585ab1e41d5c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592855/commits/2f49c56b9ed99138c8b01d2ba6b5f300b002a91d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stock NixOS kernels already enable SELinux, SECURITY_NETWORK, and XFRM,
-so this is the only missing piece for SELinux labeled IPsec. Since it's
-a bool option it can't be built as a module, so using labeled IPsec
-currently requires a custom kernel build.
-
-Debian, Ubuntu, Fedora, and Arch all enable it by default.
-
-(cherry picked from commit 4f8535c66401a0ce94f70163fe9b9fdbf82ae33e)
+(cherry picked from commit da11e2726a0b7a7b9b3514b4771a0078d22b007e)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/linux-pam/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 3d7e5a2159e6..3ef913b68ebb 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -814,6 +814,9 @@ let
-       # This does not have any effect if a program does not support it
-       SECURITY_LANDLOCK = yes;
+diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
+index f8500bfac010..071331b1d20e 100644
+--- a/pkgs/by-name/li/linux-pam/package.nix
++++ b/pkgs/by-name/li/linux-pam/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPackages,
+   fetchFromGitHub,
+-  fetchpatch,
+   flex,
+   db4,
+   gettext,
+@@ -36,25 +35,18 @@
  
-+      # XFRM (IPsec) security hooks for SELinux labeled IPsec
-+      SECURITY_NETWORK_XFRM = yes;
-+
-       # IPE (Integrity Policy Enforcement) - LSM that can enforce file integrity based on
-       # fs-verity measurements or dm-verity. Useful for verified boot and immutable /nix/store.
-       SECURITY_IPE = whenAtLeast "6.12" yes;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linux-pam";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-pam";
+     repo = "linux-pam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=";
++    hash = "sha256-K/LgnUNQSInQRNOxkw46yOOXhjd7zIV2T6GB1KrYZso=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "secure-opendir-fix-error-handling.patch";
+-      url = "https://github.com/linux-pam/linux-pam/commit/dd62bac17221911106de165607c6925ea54b18d1.patch?full_index=1";
+-      hash = "sha256-ddgDYdVfdXfTaMFV1hO3RJX9w1NHmE7yi3PxsHOdpvY=";
+-    })
+-  ]
+-  ++ lib.optionals withSelinux [
++  patches = lib.optionals withSelinux [
+     ./selinux-lockdir.patch
+   ];
+ 
