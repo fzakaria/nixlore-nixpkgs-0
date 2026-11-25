@@ -1,12 +1,12 @@
 From: "nixpkgs-commit-check" <nixpkgs-commit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-26.05] python3Packages.pycryptodome: 3.24.1 -> 4.6.0
-Date: Wed, 25 Nov 2026 18:51:46 +0000
-Message-ID: <593227.r6063209838@nixpkgs.nixlore.dev>
-In-Reply-To: <593227@nixpkgs.nixlore.dev>
-References: <593227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-26.11] python3Packages.pycryptodome: 3.24.1 -> 4.6.0
+Date: Wed, 25 Nov 2026 18:52:02 +0000
+Message-ID: <593228.r6063213296@nixpkgs.nixlore.dev>
+In-Reply-To: <593228@nixpkgs.nixlore.dev>
+References: <593228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593227#pullrequestreview-6063209838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593228#pullrequestreview-6063213296
 X-GitHub-Login: nixpkgs-commit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,15 +22,15 @@ If you need to merge this PR despite the warnings, please [dismiss](https://docs
 <blockquote>
 
 [!CAUTION]
-4f60e202ca9bb99376ff70ce064753fa78621e5b given in 07689d43a524eb26bbf7ca1cdeaab36bc10b8777 not found in any pickable branch.
+4f60e202ca9bb99376ff70ce064753fa78621e5b given in dc114cad5b499fa2e740daf7681bc2278f8ced04 not found in any pickable branch.
 </blockquote><blockquote>
 
 [!CAUTION]
-f9478c8b0e943044b5970d9bbb27e0ec0873459c given in 67c74fd00b3b3e9d802651e45ed55cbc19fe22eb not found in any pickable branch.
+f9478c8b0e943044b5970d9bbb27e0ec0873459c given in daee27ea1ce3cd6dcb865ff4e71aa519ba20918d not found in any pickable branch.
 </blockquote><blockquote>
 
 [!CAUTION]
-a78de6869cac81a1e8be34897f66acf588e0da27 given in c7f81847a018e8003920b4e483e062d1f0d64982 not found in any pickable branch.
+a78de6869cac81a1e8be34897f66acf588e0da27 given in eed440bdac5a897d0d190813d5813bbb7ca9d965 not found in any pickable branch.
 </blockquote>
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/45679296321/job/139435440824?pr=593227) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/45679331116/job/139435542460?pr=593228) with slightly better highlighting._
