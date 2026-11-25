@@ -1,30 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anubis: remove defelo from maintainers
-Date: Wed, 25 Nov 2026 09:11:57 +0000
-Message-ID: <592952.patch.d78a45d6a04f@nixpkgs.nixlore.dev>
-In-Reply-To: <592952@nixpkgs.nixlore.dev>
-References: <592952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.21.1 -> 2.22.0
+Date: Wed, 25 Nov 2026 09:12:32 +0000
+Message-ID: <592924.c7158020173@nixpkgs.nixlore.dev>
+In-Reply-To: <592924@nixpkgs.nixlore.dev>
+References: <592924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592952/commits/d78a45d6a04f619daa45e313d3697eec078ff7f6
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592924#issuecomment-7158020173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anubis/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index 4ba25b51980b..b2e54d5baab3 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -111,7 +111,6 @@ buildGo127Module (finalAttrs: {
-       knightpp
-       soopyc
-       ryand56
--      defelo
-     ];
-     mainProgram = "anubis";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592924 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `fb386225fe413ca829a9d3d153f485b330bed886`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cudaPackages.nccl-tests
