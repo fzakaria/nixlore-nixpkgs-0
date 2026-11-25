@@ -1,17 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-aggregator: 4.1 -> 4.2
-Date: Wed, 25 Nov 2026 21:21:59 +0000
-Message-ID: <592959.r6065157270@nixpkgs.nixlore.dev>
-In-Reply-To: <592959@nixpkgs.nixlore.dev>
-References: <592959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.45.6 -> 0.45.14
+Date: Wed, 25 Nov 2026 21:22:31 +0000
+Message-ID: <592927.merged.1795641751@nixpkgs.nixlore.dev>
+In-Reply-To: <592927@nixpkgs.nixlore.dev>
+References: <592927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592959#pullrequestreview-6065157270
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Merged into master as 8d19a82ebdbc7cef3906319bab72553b4bdba4c9.
