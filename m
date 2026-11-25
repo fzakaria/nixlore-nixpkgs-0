@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] [Backport staging-26.11] ruby_3_4: 3.4.12 -> 3.4.13 (#590276)
-Date: Wed, 25 Nov 2026 06:29:26 +0000
-Message-ID: <592855.patch.83a49f1767d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] aws-lc: 5.14.0 -> 5.15.0
+Date: Wed, 25 Nov 2026 06:29:27 +0000
+Message-ID: <592855.patch.03a2c839d590@nixpkgs.nixlore.dev>
 In-Reply-To: <592855@nixpkgs.nixlore.dev>
 References: <592855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592855/commits/83a49f1767d8f13cc930f2a159e013d46d091655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592855/commits/03a2c839d59078922975e8a1263624ca2e88690a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 83a49f1767d8f13cc930f2a159e013d46d091655 is a merge and has no patch of its own.]
+changelog: https://github.com/aws/aws-lc/releases/tag/v5.15.0
+diff: https://github.com/aws/aws-lc/compare/v5.14.0...v5.15.0
+(cherry picked from commit 4b12715596e2156bf32095d7e3d9fde80e98d610)
+---
+ pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index bf39785d9367..68308ab2af9b 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -49,7 +49,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-lc";
+-  version = "5.14.0";
++  version = "5.15.0";
+ 
+   patches = [
+     ./fix-dynamic-loading-test.patch
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "aws";
+     repo = "aws-lc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MJuQJv9iRuktxUQaIB6GfFeKbV6tWx0DhbmjR47TnK0=";
++    hash = "sha256-cniDQSJJ+koznu57kQwgOD7ATCg65umNf56T8PinZIM=";
+   };
+ 
+   outputs = [
