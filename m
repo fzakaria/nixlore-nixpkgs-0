@@ -1,33 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "nixos/tests/paperless: fix nginx defaulting to the name of the upstream for the Host header"
-Date: Wed, 25 Nov 2026 01:03:10 +0000
-Message-ID: <592761.patch.ee68bf94d50a@nixpkgs.nixlore.dev>
-In-Reply-To: <592761@nixpkgs.nixlore.dev>
-References: <592761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] postgresql19Packages.vectorchord: fix build; cargo-pgrx_0_19_4: init at 0.19.4
+Date: Wed, 25 Nov 2026 01:03:13 +0000
+Message-ID: <592762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592761/commits/ee68bf94d50a11471d65a168af486883e89ec77b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592762
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ca97e63dd0962cee3426270975a431fb89ae8ab6.
+Bot-based backport to `release-26.11`, triggered by a label in #591118.
 
-(cherry picked from commit e6036eb1a08cdac5723f1b23f494c1c73821cce3)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/services/misc/paperless.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 42c171b4f839..8ff9cafcbeb4 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -496,7 +496,6 @@ in
- 
-         services.nginx = lib.mkIf cfg.configureNginx {
-           enable = true;
--          recommendedProxySettings = true;
-           upstreams.paperless.servers."${cfg.address}:${toString cfg.port}" = { };
-           virtualHosts.${cfg.domain} = {
-             forceSSL = lib.mkDefault true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/592762
+base-commit: 6da7babba259bdb58a929b528bab337431ce81a1
