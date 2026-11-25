@@ -1,49 +1,48 @@
-From: "Liam-Weitzel" <Liam-Weitzel@users.noreply.github.com>
+From: "Liam-Weitzel" <liam.weitzel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maplestory-cursor: 1.0.0 -> 1.0.1
-Date: Wed, 25 Nov 2026 11:09:15 +0000
-Message-ID: <592990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maplestory-cursor: 1.0.0 -> 1.0.0-unstable-2026-11-25
+Date: Wed, 25 Nov 2026 11:09:16 +0000
+Message-ID: <592990.patch.86ccb98a27e5@nixpkgs.nixlore.dev>
+In-Reply-To: <592990@nixpkgs.nixlore.dev>
+References: <592990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592990/commits/86ccb98a27e55700c8a4ed1e88e1c0579b016d81
 X-GitHub-Login: Liam-Weitzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592990
-base-commit: 3ca3a16855274a35f1bd630502905c70641f2416
+ pkgs/by-name/ma/maplestory-cursor/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ma/maplestory-cursor/package.nix b/pkgs/by-name/ma/maplestory-cursor/package.nix
+index 256946615833..9e2d5471bdc4 100644
+--- a/pkgs/by-name/ma/maplestory-cursor/package.nix
++++ b/pkgs/by-name/ma/maplestory-cursor/package.nix
+@@ -8,15 +8,15 @@
+   python3Packages,
+ }:
+ 
+-stdenvNoCC.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation {
+   pname = "maplestory-cursor";
+-  version = "1.0.0";
++  version = "1.0.0-unstable-2026-11-25";
+ 
+   src = fetchFromGitHub {
+     owner = "Liam-Weitzel";
+     repo = "maplestory-cursor";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-doUnd0XyA7Nk078eDEIrRltj3zBODHpGn8Rqx2rl5/o=";
++    rev = "86bddac3b1dcd18fd2ad67609b6c6192aab5fea8";
++    hash = "sha256-NFkEwaeyD+vlp3sGz3Hq2R9adYZnv0huV4lyOOTEHuA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,4 +48,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ liam-w ];
+     platforms = lib.platforms.linux;
+   };
+-})
++}
