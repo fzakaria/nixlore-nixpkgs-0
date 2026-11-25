@@ -1,55 +1,140 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gogg: init at 0.5.2
-Date: Wed, 25 Nov 2026 16:54:55 +0000
-Message-ID: <593162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gogg: init at 0.5.2
+Date: Wed, 25 Nov 2026 16:54:56 +0000
+Message-ID: <593162.patch.cc3a05c394d4@nixpkgs.nixlore.dev>
+In-Reply-To: <593162@nixpkgs.nixlore.dev>
+References: <593162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593162/commits/cc3a05c394d4481394bc1d4239b696459c7c674c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Init [gogg](https://github.com/habedi/gogg)
-
-https://github.com/user-attachments/assets/f924a48c-e128-498e-b22f-fb009e3c1108
-
-Darwin untested. Just guessing what it probably will need.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593162
-base-commit: 26d70dd653ee680c3be544a3fead85a83bdeb1fb
+ pkgs/by-name/go/gogg/package.nix | 115 +++++++++++++++++++++++++++++++
+ 1 file changed, 115 insertions(+)
+ create mode 100644 pkgs/by-name/go/gogg/package.nix
+
+diff --git a/pkgs/by-name/go/gogg/package.nix b/pkgs/by-name/go/gogg/package.nix
+new file mode 100644
+index 000000000000..caa389aa5867
+--- /dev/null
++++ b/pkgs/by-name/go/gogg/package.nix
+@@ -0,0 +1,115 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  alsa-lib,
++  buildGoModule,
++  copyDesktopItems,
++  desktopToDarwinBundle,
++  installShellFiles,
++  libGL,
++  libx11,
++  libxcursor,
++  libxi,
++  libxinerama,
++  libxrandr,
++  libxxf86vm,
++  makeDesktopItem,
++  nix-update-script,
++  pkg-config,
++  sqlite,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "gogg";
++  version = "0.5.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "habedi";
++    repo = "gogg";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1XTTYU/8hwY5drvZ34d88tsJpfj3M5ybBVB/ZSYiXts=";
++    fetchLFS = true; # JetBrains font
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    installShellFiles
++    pkg-config
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
++
++  buildInputs = [
++    sqlite
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    libGL
++    libx11
++    libxcursor
++    libxi
++    libxinerama
++    libxrandr
++    libxxf86vm
++  ];
++
++  vendorHash = "sha256-ikrEMyl8uQshhSHMkyXEhp0AXKaboNTQ0wESWG4LN7g=";
++
++  checkFlags = [ "-tags=libsqlite3,integration" ];
++
++  postInstall = ''
++    install -Dm644 gui/assets/game-card-svgrepo-com.svg $out/share/icons/hicolor/scalable/apps/gogg.svg
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd gogg \
++      --bash <($out/bin/gogg completion bash) \
++      --fish <($out/bin/gogg completion fish) \
++      --zsh <($out/bin/gogg completion zsh)
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  __darwinAllowLocalNetworking = true;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "gogg";
++      categories = [
++        "Network"
++        "FileTransfer"
++      ];
++      comment = finalAttrs.meta.description;
++      desktopName = "Gogg";
++      exec = "gogg gui";
++      icon = "gogg";
++    })
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  tags = [ "libsqlite3" ];
++
++  versionCheckKeepEnvironment = [ "HOME" ];
++  versionCheckProgramArg = "version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Game file downloader for GOG";
++    homepage = "https://github.com/habedi/gogg";
++    changelog = "https://github.com/habedi/gogg/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    mainProgram = "gogg";
++  };
++})
