@@ -1,27 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.antspyx: init at 0.6.3
-Date: Wed, 25 Nov 2026 01:08:13 +0000
-Message-ID: <573660.rc4688804433@nixpkgs.nixlore.dev>
-In-Reply-To: <573660.rc4688704598@nixpkgs.nixlore.dev>
-References: <573660@nixpkgs.nixlore.dev> <573660.rc4688704598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
+Date: Wed, 25 Nov 2026 09:14:31 +0000
+Message-ID: <573809.c7158065114@nixpkgs.nixlore.dev>
+In-Reply-To: <573809@nixpkgs.nixlore.dev>
+References: <573809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573660#discussion_r4688804433
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-7158065114
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/antspyx/default.nix b/pkgs/development/python-modules/antspyx/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-DH/yPd644aExLPTR6QttwkGsEZuWstGfYdEK2ablwAg=";
-> +  };
-> +
-> +  # tries to clone and build its own ITK and ANTs, so unvendor
-> +  # note (Oct. 13, 2026): the pinned ANTs version in configure_ANTS.sh is
-> +  # currently slightly ahead of `ants.src`; specifically, unvendoring removes
-> +  # new antspy support for transforming vector-valued images (resolved by next ants release).
-
-Done.
+@cakeforcat guess this needs a treefmt run now.
