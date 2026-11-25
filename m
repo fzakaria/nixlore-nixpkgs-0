@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_aws: 6.69.1 -> 6.74.0
-Date: Wed, 25 Nov 2026 09:18:10 +0000
-Message-ID: <592936.merged.1795598290@nixpkgs.nixlore.dev>
-In-Reply-To: <592936@nixpkgs.nixlore.dev>
-References: <592936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.21.1 -> 2.22.0
+Date: Wed, 25 Nov 2026 09:20:29 +0000
+Message-ID: <592924.merged.1795598429@nixpkgs.nixlore.dev>
+In-Reply-To: <592924@nixpkgs.nixlore.dev>
+References: <592924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592936
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877c29320a52da1bfe4cda8af7559e3153f82280.
+Merged into master as 26a6321facb215ea4ce294a6f4d0475d3d3e5923.
