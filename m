@@ -1,50 +1,51 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apify-cli: 1.12.0 -> 1.14.0
-Date: Wed, 25 Nov 2026 21:27:53 +0000
-Message-ID: <593297.patch.d5e64fd85771@nixpkgs.nixlore.dev>
-In-Reply-To: <593297@nixpkgs.nixlore.dev>
-References: <593297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft-edge: 158.0.4370.33 -> 158.0.4370.45
+Date: Wed, 25 Nov 2026 21:28:57 +0000
+Message-ID: <593298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593297/commits/d5e64fd857719783a62c855d684b00015843e182
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593298
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c305bef713eb8a56c16f24f312c5b6ed84d194da)
----
- pkgs/by-name/ap/apify-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
 
-diff --git a/pkgs/by-name/ap/apify-cli/package.nix b/pkgs/by-name/ap/apify-cli/package.nix
-index b42cefc32d13..9b992b5c65ee 100644
---- a/pkgs/by-name/ap/apify-cli/package.nix
-+++ b/pkgs/by-name/ap/apify-cli/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "apify-cli";
--  version = "1.12.0";
-+  version = "1.14.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "apify";
-     repo = "apify-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T58AfsEd+YnWUpTeKMaFTRgGmQ72uI/hyyfjDZadgZM=";
-+    hash = "sha256-XnOIcfN/vytf8i2m+OkbrIbqauC7gGpsRxEZk6F5Bn0=";
-   };
- 
-   # The workspace also has the docs website, which the CLI does not need.
-@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
--    hash = "sha256-VhmLbNrtkdiCZev/TWFTG21s0jxIMkW12YGmgVrPE2k=";
-+    hash = "sha256-w/yRCeRdqkNkmGAEe8O8naNCq95oSgJWtkceKZ8bHzU=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593298
+base-commit: 76ea2b2558e6e85cf433103165cb1e91ba88dd76
