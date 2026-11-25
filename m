@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patrick Hobusch" <patrick@hobusch.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] valhalla: fix missing libsodium in RUNPATH
-Date: Wed, 25 Nov 2026 21:17:28 +0000
-Message-ID: <593286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valhalla: fix missing libsodium in RUNPATH
+Date: Wed, 25 Nov 2026 21:17:29 +0000
+Message-ID: <593286.patch.46c1c0947f1c@nixpkgs.nixlore.dev>
+In-Reply-To: <593286@nixpkgs.nixlore.dev>
+References: <593286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593286/commits/46c1c0947f1c99227768530fb6287ab4e1b9f4b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #589535.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Fable 5.2)
+(cherry picked from commit bfebfb5937dd583644afa0cf8a3ed8930d2b4fc1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593286
-base-commit: 3544d17d53cfb17c505de15237a5fcde0bf13aec
+ pkgs/by-name/va/valhalla/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/va/valhalla/package.nix b/pkgs/by-name/va/valhalla/package.nix
+index f5e05ed9a1f5..559dc1e6725f 100644
+--- a/pkgs/by-name/va/valhalla/package.nix
++++ b/pkgs/by-name/va/valhalla/package.nix
+@@ -10,6 +10,7 @@
+   expat,
+   geos,
+   libgeotiff,
++  libsodium,
+   libspatialite,
+   libtiff,
+   luajit,
+@@ -67,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cxxopts
+     expat
+     libgeotiff
++    libsodium
+     libtiff
+     lz4
+     openssl
+@@ -89,6 +91,10 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++      version = testers.testVersion {
++        package = finalAttrs.finalPackage;
++        command = "valhalla_service --version";
++      };
+     };
+     updateScript = nix-update-script { };
+   };
