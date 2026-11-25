@@ -1,70 +1,89 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsm-client: 8.2.2.0 -> 8.2.3.0
-Date: Wed, 25 Nov 2026 17:32:21 +0000
-Message-ID: <593175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsm-client: 8.2.2.0 -> 8.2.3.0
+Date: Wed, 25 Nov 2026 17:32:22 +0000
+Message-ID: <593175.patch.a6a844edae70@nixpkgs.nixlore.dev>
+In-Reply-To: <593175@nixpkgs.nixlore.dev>
+References: <593175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593175/commits/a6a844edae70f2e87add018d752768f05c231cae
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my tests, this version successfully backups to the server, then terminates with exit status code 12.  I suspect this is either a bug, or a (non-serious) problem with my installation.  I decided to not touch `SuccessExitStatus`, so other users that also see this can decide themselves.
+No release notes or similar are published
+at the time of this writing.
+Documentation links are also only available for the old version,
+so this commit won't bump them to the new version
+(but update links that are even older than the old version).
 
-## Things done
+Note:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+During testing, it showed that the new `dsmc` quits
+with exit status code 12 after a successful backup.
+The documentation of the old version
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+https://www.ibm.com/docs/en/storage-protect/8.2.2?topic=clients-client-return-codes
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+explains that this exit status means
 
-## `nixpkgs-review` result
+> operation completed with at least one error message [...]
+> severe enough to prevent
+> the successful completion of the operation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+(There is no published documentation for
+the new version at the time of this writing.)
 
-Command: `nixpkgs-review`
+The log file "dsmerror.log" showed
 
+> ANS1579E GSKit function GSKKM_OpenKeyDb failed with 101: GSKKM_ERR_KEYDB_NOT_EXIST
+
+As the backup itself completed successfully,
+I don't consider this error a real problem.
+With the old version, that error does not occur
+(on my installation).
+
+It might be an installation problem on my machine;
+it might even be a problem on my server,
+but it might as well be a plain bug in the new version.
+Due to this, I decided to *not* include this exit code
+in systemd's list of successful exit codes,
+so other users are at least alerted when that happens,
+and can look into the error log themselves
+and possibly ignore the error or somehow act upon it.
 ---
-### `x86_64-linux`
+ nixos/modules/services/backup/tsm.nix  | 2 +-
+ pkgs/by-name/ts/tsm-client/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 2 packages built:
-
-- tsm-client
-- tsm-client-withGui
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/593175
-base-commit: 7e2190e1ea8b278fd477806897279a33aff93026
+diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
+index d2c9afd55f84..bd553b16ad90 100644
+--- a/nixos/modules/services/backup/tsm.nix
++++ b/nixos/modules/services/backup/tsm.nix
+@@ -89,7 +89,7 @@ in
+       environment.HOME = "/var/lib/tsm-backup";
+       serviceConfig = {
+         # for exit status description see
+-        # https://www.ibm.com/docs/en/storage-protect/8.2.1?topic=clients-client-return-codes
++        # https://www.ibm.com/docs/en/storage-protect/8.2.2?topic=clients-client-return-codes
+         SuccessExitStatus = "4 8";
+         # The `-se` option must come after the command.
+         # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
+diff --git a/pkgs/by-name/ts/tsm-client/package.nix b/pkgs/by-name/ts/tsm-client/package.nix
+index 044c04614c15..b79bfa55a63c 100644
+--- a/pkgs/by-name/ts/tsm-client/package.nix
++++ b/pkgs/by-name/ts/tsm-client/package.nix
+@@ -93,10 +93,10 @@ let
+ 
+   unwrapped = stdenv.mkDerivation (finalAttrs: {
+     pname = "tsm-client-unwrapped";
+-    version = "8.2.2.0";
++    version = "8.2.3.0";
+     src = fetchurl {
+       url = mkSrcUrl finalAttrs.version;
+-      hash = "sha512-nxfwYyQ3jlwZxgfiXN5APb2lr+UlJgYX5IFUZxExuZbS518qQHMWFR+4BJEgMmsdIIg2Ic9QVXA+p89z4dJspA==";
++      hash = "sha512-rNAW+rEB1zcbPLhSH/chtBgtuWOlaZFn+fdSlHwErq79Csu2FHTkSfITmqooBDicyLbttAY6enrNeIz7h6OoEw==";
+     };
+     inherit meta passthru;
+ 
