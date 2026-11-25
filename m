@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jaraco-path: unbreak on darwin
-Date: Wed, 25 Nov 2026 22:59:46 +0000
-Message-ID: <585954.closed.1795647586@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 22:59:48 +0000
+Message-ID: <585954.reopened.1795647588@nixpkgs.nixlore.dev>
 In-Reply-To: <585954@nixpkgs.nixlore.dev>
 References: <585954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
