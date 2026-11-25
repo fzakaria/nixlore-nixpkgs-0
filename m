@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp_cloudamqp: 1.52.0 -> 1.53.0
+Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-gateway-oss: 0.0.30 -> 0.0.31
 Date: Wed, 25 Nov 2026 21:29:09 +0000
-Message-ID: <593084.merged.1795642149@nixpkgs.nixlore.dev>
-In-Reply-To: <593084@nixpkgs.nixlore.dev>
-References: <593084@nixpkgs.nixlore.dev>
+Message-ID: <593130.merged.1795642149@nixpkgs.nixlore.dev>
+In-Reply-To: <593130@nixpkgs.nixlore.dev>
+References: <593130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593084
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593130
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69de8452428f2524868edb748d29c96b0bacc020.
+Merged into master as 72d73abeba1c0607e01d9f895b46fda2f29fbc8c.
