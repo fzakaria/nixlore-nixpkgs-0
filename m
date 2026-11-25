@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.curio: 1.6-unstable-2024-04-11 -> 1.6-unstable-2025-12-21
-Date: Wed, 25 Nov 2026 17:51:09 +0000
-Message-ID: <593185.patch.2a99ddc23b89@nixpkgs.nixlore.dev>
-In-Reply-To: <593185@nixpkgs.nixlore.dev>
-References: <593185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] azure-cli-extensions.aksarc: 1.5.62 -> 1.5.117
+Date: Wed, 25 Nov 2026 17:51:41 +0000
+Message-ID: <593186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593185/commits/2a99ddc23b895c143660924fa8c8d848bd59fe92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/curio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593027.
 
-diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
-index b4549e50e766..5508bef1ab6b 100644
---- a/pkgs/development/python-modules/curio/default.nix
-+++ b/pkgs/development/python-modules/curio/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "curio";
--  version = "1.6-unstable-2024-04-11";
-+  version = "1.6-unstable-2025-12-21";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dabeaz";
-     repo = "curio";
--    rev = "148454621f9bd8dd843f591e87715415431f6979";
--    hash = "sha256-WLu7XF5wiVzBRQH1KRdAbhluTvGE7VvnRQUS0c3SUDk=";
-+    rev = "c29701fbb8d0a7b8f28ea60639b36b75f5550366";
-+    hash = "sha256-jnVyVPIczQs0Ec29HaB8cqL3EILfN5NF5+IkVMspFyo=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593186
+base-commit: 5daa110a7464ee803c8782b2c109e48b96bc2f27
