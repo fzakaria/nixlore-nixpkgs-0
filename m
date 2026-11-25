@@ -1,51 +1,45 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocqPackages.rocq-core: enable opam-name to adapt on package version
-Date: Wed, 25 Nov 2026 10:47:26 +0000
-Message-ID: <592979.patch.b8eb76dab973@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocqPackages.simple-io: 1.11.0 -> 1.12.0
+Date: Wed, 25 Nov 2026 10:47:27 +0000
+Message-ID: <592979.patch.0f718d15ed24@nixpkgs.nixlore.dev>
 In-Reply-To: <592979@nixpkgs.nixlore.dev>
 References: <592979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592979/commits/b8eb76dab97300499adfe981efd3b5a45d2c2ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592979/commits/0f718d15ed24136d76eb1034658409cac2a09059
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rocq/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/rocq-modules/simple-io/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/build-support/rocq/default.nix b/pkgs/build-support/rocq/default.nix
-index 9e0e4d956d87..085d6152f5d8 100644
---- a/pkgs/build-support/rocq/default.nix
-+++ b/pkgs/build-support/rocq/default.nix
-@@ -67,6 +67,7 @@ in
-   useDuneifVersion ? (x: false),
-   useDune ? false,
-   opam-name ? null,
-+  opam-nameVersion ? (x: null),
-   useCoq ? false,
-   useCoqifVersion ? (x: false),
-   ...
-@@ -95,6 +96,7 @@ let
-       "useDuneifVersion"
-       "useDune"
-       "opam-name"
-+      "opam-nameVersion"
-       "extraInstallFlags"
-       "setROCQBIN"
-       "mlPlugin"
-@@ -170,7 +172,11 @@ let
-     in
-     p + display-pkg n "" version + "-";
-   prefix-name = foldl append-version "" namePrefix;
--  opam-name = args.opam-name or (concatStringsSep "-" (namePrefix ++ [ pname ]));
-+  opam-name =
-+    let
-+      v = args.opam-name or (opam-nameVersion fetched.version);
-+    in
-+    if v != null then v else concatStringsSep "-" (namePrefix ++ [ pname ]);
-   rocq-core = if useCoq then coq // { rocq-version = coq.coq-version; } else args0.rocq-core;
-   rocqlib-flags = [
-     "COQLIBINSTALL=$(out)/lib/coq/${rocq-core.rocq-version}/user-contrib"
+diff --git a/pkgs/development/rocq-modules/simple-io/default.nix b/pkgs/development/rocq-modules/simple-io/default.nix
+index 4a92feef93c1..ce28fd57fbc6 100644
+--- a/pkgs/development/rocq-modules/simple-io/default.nix
++++ b/pkgs/development/rocq-modules/simple-io/default.nix
+@@ -23,10 +23,12 @@
+       in
+       with lib.versions;
+       lib.switch coq.coq-version [
++        (case (range "9.2" "9.2") "1.12.0")
+         (case (range "8.20" "9.1") "1.11.0")
+         (case (range "8.11" "8.16") "1.8.0")
+         (case (range "8.10" "8.13") "1.3.0")
+       ] null;
++    release."1.12.0".hash = "sha256-x+xtC7JZ23fF+gQRY60D7MLoAqnvDPs/BKmdGSvBHOE=";
+     release."1.11.0".hash = "sha256-sgbH7eI4TPHOQ5qBvM6x7G3j8B40HSEMEzFaN1G9VEw=";
+     release."1.10.0".hash = "sha256-67cBhLvRMWLWBL7NXK1zZTQC4PtSKu9qtesU4SqKkOw=";
+     release."1.8.0".hash = "sha256-3ADNeXrBIpYRlfUW+LkLHUWV1w1HFrVc/TZISMuwvRY=";
+@@ -48,6 +50,9 @@
+ 
+     useDuneifVersion = v: (lib.versionAtLeast v "1.10.0" || v == "dev");
+ 
++    opam-nameVersion =
++      v: if lib.versionAtLeast v "1.12.0" || v == "dev" then "rocq-simple-io" else "coq-simple-io";
++
+     passthru.tests.HelloWorld = callPackage ./test.nix { };
+ 
+     meta = {
