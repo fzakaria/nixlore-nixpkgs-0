@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scipp: 26.9.0 -> 26.11.0
-Date: Wed, 25 Nov 2026 01:41:38 +0000
-Message-ID: <592092.merged.1795570898@nixpkgs.nixlore.dev>
-In-Reply-To: <592092@nixpkgs.nixlore.dev>
-References: <592092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig-mo: 6.26.0-mo5 -> 6.27.0-mo1
+Date: Wed, 25 Nov 2026 04:08:55 +0000
+Message-ID: <592103.r6051729876@nixpkgs.nixlore.dev>
+In-Reply-To: <592103@nixpkgs.nixlore.dev>
+References: <592103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592092
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592103#pullrequestreview-6051729876
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7f0f6b76148137f491e5bd80b16b19737b65786.
+Approved.
+
+Reviewed-by: Redhawk18 <Redhawk18@users.noreply.github.com>
