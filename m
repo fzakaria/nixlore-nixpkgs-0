@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.11]_azure-cli-extensions.k8s-e?= =?utf-8?q?xtension:_relax_kubernetes_and_oras_depende=E2=80=A6?=
-Date: Wed, 25 Nov 2026 17:53:22 +0000
-Message-ID: <593190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli-extensions.k8s-extension: relax kubernetes and oras dependencies
+Date: Wed, 25 Nov 2026 17:53:23 +0000
+Message-ID: <593190.patch.b725c6017eb2@nixpkgs.nixlore.dev>
+In-Reply-To: <593190@nixpkgs.nixlore.dev>
+References: <593190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593190/commits/b725c6017eb2e818b21d1ac1a3451726832550f5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593051.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 9d3c80c73169bc6752df69a4eaa567da828aaa0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593190
-base-commit: 5daa110a7464ee803c8782b2c109e48b96bc2f27
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index b0bc787999af..6983f74cba5a 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -237,6 +237,10 @@
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/k8s_extension-${version}-py3-none-any.whl";
+     hash = "sha256-gyQxHfsXd+V6w2jMBNiYpE1MrqFeHei9RlsVhXgOjW8=";
+     description = "Microsoft Azure Command-Line Tools K8s-extension Extension";
++    pythonRelaxDeps = [
++      "kubernetes"
++      "oras"
++    ];
+     propagatedBuildInputs = with python3Packages; [
+       kubernetes
+       oras
