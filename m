@@ -1,31 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: reference finalAttrs.version directly
-Date: Wed, 25 Nov 2026 15:53:34 +0000
-Message-ID: <593141.patch.31c6bfe19841@nixpkgs.nixlore.dev>
-In-Reply-To: <593141@nixpkgs.nixlore.dev>
-References: <593141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adbc-driver-flightsql: use finalAttrs.version in fetchPypi
+Date: Wed, 25 Nov 2026 15:57:41 +0000
+Message-ID: <593142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593141/commits/31c6bfe19841f08f8460489fadbe5e993fe0532b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593142
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+use finalAttrs.version in fetchPypi
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 37e647de92f5..015aa1be0b7a 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage (finalAttrs: {
- 
-   src = fetchPypi {
-     pname = "adafruit_platformdetect";
--    inherit (finalAttrs) version;
-+    version = finalAttrs.version;
-     hash = "sha256-ycOmVj0cxkwzwqT7JksQyHUqgHPGUdVG19rtDqBA3+U=";
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593142
+base-commit: c589d36d2e568971ced3c50fd510f22e0d160e33
