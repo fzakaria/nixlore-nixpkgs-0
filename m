@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] qt6Packages: Cross fixes
-Date: Mon, 23 Nov 2026 20:46:55 +0000
-Message-ID: <581017.closed.1795466815@nixpkgs.nixlore.dev>
-In-Reply-To: <581017@nixpkgs.nixlore.dev>
-References: <581017@nixpkgs.nixlore.dev>
+Subject: Re: nginx-sso: upstream package is unmaintained
+Date: Wed, 25 Nov 2026 14:52:09 +0000
+Message-ID: <581054.closed.1795618329@nixpkgs.nixlore.dev>
+In-Reply-To: <581054@nixpkgs.nixlore.dev>
+References: <581054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581017
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581054
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
