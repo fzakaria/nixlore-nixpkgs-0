@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibreCAD through 2.2.1.6 Improper Array Index Validation via PIC Import Plugin processFilePic()
-Date: Wed, 25 Nov 2026 07:45:31 +0000
-Message-ID: <592900@nixpkgs.nixlore.dev>
+Subject: Snes9x Save-State Screenshot Restoration snapshot.cpp S9xUnfreezeFromStream out-of-bounds
+Date: Wed, 25 Nov 2026 07:45:35 +0000
+Message-ID: <592901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/592901
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3628)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3629)
 
-## [CVE-2026-135296](https://tracker.security.nixos.org/suggestions/by-id/78076) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135296))
+## [CVE-2026-134856](https://tracker.security.nixos.org/suggestions/by-id/78077) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-134856))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,28 +48,31 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**LibreCAD through 2.2.1.6 Improper Array Index Validation via PIC Import Plugin processFilePic()**
-LibreCAD through 2.2.1.6 contains an out-of-bounds access vulnerability in picPunto::processFilePic() of the PIC import plugin that allows attackers to read past QStringList bounds via coordinate tokens lacking commas. Attackers can persuade a user to import a crafted PIC file with malformed line, circle, box or text records to crash the application and potentially modify memory.
+**Snes9x Save-State Screenshot Restoration snapshot.cpp S9xUnfreezeFromStream out-of-bounds**
+A vulnerability was identified in Snes9x up to 1.63. The impacted element is the function S9xUnfreezeFromStream of the file snapshot.cpp of the component Save-State Screenshot Restoration. The manipulation leads to out-of-bounds read. The attack must be carried out locally. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ### References
 
-- https://github.com/LibreCAD/LibreCAD/pull/3286 (`issue-tracking`, `patch`)
-- https://github.com/LibreCAD/LibreCAD/commit/281a8a4c83884ae1e8c9aa3436d87184c0b17ea7 (`patch`)
-- https://github.com/LibreCAD/LibreCAD/commit/40957132b87f3c429d96072280f2221b633044cd (`patch`)
-- https://github.com/LibreCAD/LibreCAD/blob/v2.2.1.6/plugins/picfile/picfile.cpp#L232-L297 (`technical-description`)
-- [VulnCheck Advisory: LibreCAD through 2.2.1.6 Improper Array Index Validation via PIC Import Plugin processFilePic()](https://www.vulncheck.com/advisories/librecad-through-2.2.1.6-improper-array-index-validation-via-pic-import-plugin-processfilepic) (`third-party-advisory`)
+- [VDB-442164 | Snes9x Save-State Screenshot Restoration snapshot.cpp S9xUnfreezeFromStream out-of-bounds](https://vuldb.com/vuln/442164) (`vdb-entry`, `technical-description`)
+- [VDB-442164 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/442164/cti) (`signature`, `permissions-required`)
+- [CVE-2026-134856 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-134856) (`third-party-advisory`)
+- [Submit #1054757 | snes9x 1.63 / 1bcc369 Out-of-Bounds Read](https://vuldb.com/submit/1054757) (`third-party-advisory`)
+- https://github.com/snes9xgit/snes9x/issues/1106 (`issue-tracking`)
+- https://github.com/user-attachments/files/33880302/snes9x_snapshot_oob.zip (`exploit`)
 
 ## Affected packages
 
-- `librecad` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librecad+in%3Atitle))
-  - 2.2.1.6@master
-  - 2.2.1.5@release-26.05
+- `snes9x` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+snes9x+in%3Atitle))
+  - 1.63@master
+  - 1.63@release-26.05
+- `snes9x-gtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+snes9x-gtk+in%3Atitle))
+  - 1.63@master
+  - 1.63@release-26.05
 
 ## Affected package maintainers
 
-@sikmir
+@thiagokokada, @qknight, @sugar700
 
 # Next steps
 
@@ -76,4 +80,4 @@ LibreCAD through 2.2.1.6 contains an out-of-bounds access vulnerability in picPu
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/592900
+GitHub: https://github.com/NixOS/nixpkgs/issues/592901
