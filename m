@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.{sqlsrv,pdo_sqlsrv}: 5.13.3 -> 5.14.0
-Date: Wed, 25 Nov 2026 11:40:25 +0000
-Message-ID: <592991.c7161350180@nixpkgs.nixlore.dev>
-In-Reply-To: <592991@nixpkgs.nixlore.dev>
-References: <592991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] draupnir: 3.1.0 -> 3.2.0
+Date: Wed, 25 Nov 2026 11:41:18 +0000
+Message-ID: <593000.c7161369356@nixpkgs.nixlore.dev>
+In-Reply-To: <593000@nixpkgs.nixlore.dev>
+References: <593000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592991#issuecomment-7161350180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593000#issuecomment-7161369356
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,60 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-Command: `nixpkgs-review pr 592991`
-Commit: [`d7831095aca1f98e734a617551b3114f93a743d7`](https://github.com/NixOS/nixpkgs/commit/d7831095aca1f98e734a617551b3114f93a743d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7831095aca1f98e734a617551b3114f93a743d7..pull/592991/head))
-Merge: [`fb5617520734a96765a48334a55e8f457ac2f4d5`](https://github.com/NixOS/nixpkgs/commit/fb5617520734a96765a48334a55e8f457ac2f4d5)
+Command: `nixpkgs-review pr 593000 --tests`
+Commit: [`53b34b512a4742af96848e485f7331e3c9a479c6`](https://github.com/NixOS/nixpkgs/commit/53b34b512a4742af96848e485f7331e3c9a479c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53b34b512a4742af96848e485f7331e3c9a479c6..pull/593000/head))
+Merge: [`fb436b038fecf3c6897a52a41d0d1ae8859a063b`](https://github.com/NixOS/nixpkgs/commit/fb436b038fecf3c6897a52a41d0d1ae8859a063b)
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/45603934686/attempts/1
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/45605203877/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/4l4n9h2l5x4vfmjcrih8f8rpkxib4256-vm-test-run-draupnir \
+  /nix/store/nfpj0la197phizbzsjf8pvf78gz9z30b-draupnir-3.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/jw3d8ai99pqwy65xisqbz7jnmdlgpb0h-draupnir-3.2.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/hafc30xxm08hjzza5m87q73pv6ii0939-draupnir-3.2.0
+```
 ---
 ### `x86_64-linux`
-:fast_forward: 2 packages marked as broken and skipped:
+:white_check_mark: 1 test built:
 
-- php83Extensions.pdo_sqlsrv
-- php83Extensions.sqlsrv
-:white_check_mark: 6 packages built:
+- draupnir.tests.draupnir
+:white_check_mark: 1 package built:
 
-- php84Extensions.pdo_sqlsrv
-- phpExtensions.pdo_sqlsrv (php85Extensions.pdo_sqlsrv)
-- php86Extensions.pdo_sqlsrv
-- php86Extensions.sqlsrv
-- php84Extensions.sqlsrv
-- phpExtensions.sqlsrv (php85Extensions.sqlsrv)
+- draupnir
 
 ---
 ### `aarch64-linux`
-:fast_forward: 2 packages marked as broken and skipped:
+:white_check_mark: 1 package built:
 
-- php83Extensions.pdo_sqlsrv
-- php83Extensions.sqlsrv
-:white_check_mark: 6 packages built:
+- draupnir
+:grey_question: 1 package not supported on this runner:
 
-- php84Extensions.sqlsrv
-- phpExtensions.pdo_sqlsrv (php85Extensions.pdo_sqlsrv)
-- php86Extensions.pdo_sqlsrv
-- php86Extensions.sqlsrv
-- php84Extensions.pdo_sqlsrv
-- phpExtensions.sqlsrv (php85Extensions.sqlsrv)
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- draupnir.tests.draupnir
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 2 packages marked as broken and skipped:
+:white_check_mark: 1 package built:
 
-- php83Extensions.pdo_sqlsrv
-- php83Extensions.sqlsrv
-:white_check_mark: 6 packages built:
+- draupnir
+:grey_question: 1 package not supported on this runner:
 
-- php84Extensions.pdo_sqlsrv
-- php84Extensions.sqlsrv
-- phpExtensions.pdo_sqlsrv (php85Extensions.pdo_sqlsrv)
-- phpExtensions.sqlsrv (php85Extensions.sqlsrv)
-- php86Extensions.pdo_sqlsrv
-- php86Extensions.sqlsrv
+- draupnir.tests.draupnir
