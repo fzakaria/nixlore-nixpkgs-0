@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nitrokey: 0.5.1 -> 0.5.2
-Date: Wed, 25 Nov 2026 01:34:40 +0000
-Message-ID: <591751.merged.1795570480@nixpkgs.nixlore.dev>
-In-Reply-To: <591751@nixpkgs.nixlore.dev>
-References: <591751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] obs-studio: 32.2.2 -> 33.0.3, update & fix plugins with OBS 33
+Date: Wed, 25 Nov 2026 04:38:39 +0000
+Message-ID: <591735.r6051935575@nixpkgs.nixlore.dev>
+In-Reply-To: <591735@nixpkgs.nixlore.dev>
+References: <591735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591751
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591735#pullrequestreview-6051935575
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d402eb17d4ad3c73d5e269f07b3ca5f8208abdd.
+Approved.
+
+Can confirm everything wrks with nvidia :)
+
+Reviewed-by: Mistyttm <Mistyttm@users.noreply.github.com>
