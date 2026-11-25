@@ -1,30 +1,24 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-firestore: update based on releases, not tags
-Date: Wed, 25 Nov 2026 23:01:03 +0000
-Message-ID: <593330.patch.5ce2b2b58d7d@nixpkgs.nixlore.dev>
-In-Reply-To: <593330@nixpkgs.nixlore.dev>
-References: <593330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.nitrokey: 0.5.1 -> 0.5.2
+Date: Wed, 25 Nov 2026 23:01:17 +0000
+Message-ID: <593331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593330/commits/5ce2b2b58d7d276b90a82c39b70f9a8325e3a95a
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-firestore/default.nix            | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.11`, triggered by a label in #591751.
 
-diff --git a/pkgs/development/python-modules/google-cloud-firestore/default.nix b/pkgs/development/python-modules/google-cloud-firestore/default.nix
-index 6a2d9ba0f33f..77967e52b7c6 100644
---- a/pkgs/development/python-modules/google-cloud-firestore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-firestore/default.nix
-@@ -98,6 +98,7 @@ buildPythonPackage (finalAttrs: {
-       extraArgs = [
-         "--version-regex"
-         "google-cloud-firestore-v(.*)"
-+        "--use-github-releases"
-       ];
-     };
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593331
+base-commit: b77c3628ba223d5b8bdbbc9267b11504c2f049e6
