@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dos2unix: move to the new website
-Date: Tue, 24 Nov 2026 04:00:53 +0000
-Message-ID: <587189.merged.1795492853@nixpkgs.nixlore.dev>
-In-Reply-To: <587189@nixpkgs.nixlore.dev>
-References: <587189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailcap: add mirrors
+Date: Wed, 25 Nov 2026 01:03:22 +0000
+Message-ID: <587156.c7149160075@nixpkgs.nixlore.dev>
+In-Reply-To: <587156@nixpkgs.nixlore.dev>
+References: <587156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587189
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587156#issuecomment-7149160075
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91b53a39a7301a788977d835382ed094174f0aa4.
+Why should we keep the source that is 404?
