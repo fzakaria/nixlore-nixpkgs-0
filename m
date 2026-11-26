@@ -1,40 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/93] ovhcloud-cli: 0.17.1 -> 0.17.2
-Date: Thu, 26 Nov 2026 10:37:16 +0000
-Message-ID: <593545.patch.8d27c17768d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/93] npq: 3.19.6 -> 3.27.5
+Date: Thu, 26 Nov 2026 10:37:17 +0000
+Message-ID: <593545.patch.f74c85379685@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/8d27c17768d21dc03396324ed274c914a20c3486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/f74c85379685f2756c090dc5cfe1aaf5ad0dd6cc
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ov/ovhcloud-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/np/npq/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ov/ovhcloud-cli/package.nix b/pkgs/by-name/ov/ovhcloud-cli/package.nix
-index 36011eab40b4..25c4c41d3fbe 100644
---- a/pkgs/by-name/ov/ovhcloud-cli/package.nix
-+++ b/pkgs/by-name/ov/ovhcloud-cli/package.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
+index 4b61bbdba078..f98937e86c9e 100644
+--- a/pkgs/by-name/np/npq/package.nix
++++ b/pkgs/by-name/np/npq/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "npq";
+-  version = "3.19.6";
++  version = "3.27.5";
  
- buildGo127Module (finalAttrs: {
-   pname = "ovhcloud-cli";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   __structuredAttrs = true;
- 
-@@ -17,7 +17,7 @@ buildGo127Module (finalAttrs: {
-     owner = "ovh";
-     repo = "ovhcloud-cli";
+   src = fetchFromGitHub {
+     owner = "lirantal";
+     repo = "npq";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-YTJDq+iaw1JY1OtLZ0qOPf6R4qm/EnPnaxEIo3TxUGc=";
-+    hash = "sha256-fIO5Wtyt6jG4ttD/EUHEbutWGzvPRku5YlExNhhHxW4=";
+-    hash = "sha256-UCxo43RAJNH/60gDX99BPSCchvTb2wAJNcMXbQkROII=";
++    hash = "sha256-BAjPRkjKYy8PIZ+wNnlbLMMNUL1hb9ucQfhgandrfro=";
    };
  
-   vendorHash = "sha256-a3RnOhYC2oKV6y3sidHf1KfGAyk1l4Q5grhXzY+JSFc=";
+   topPackagesFile = fetchurl {
+@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   stdenv = stdenvNoCC;
+ 
+-  npmDepsHash = "sha256-vSj1aGxFL9l14eiJN1j8RvkMOpb+6KflhAX0BZ1znuw=";
++  npmDepsHash = "sha256-kmSfsBoULFrqiscamBk30UhNWVWtSXJM6kcGfxEVwNY=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
