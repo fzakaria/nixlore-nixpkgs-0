@@ -1,15 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] apps2samsung: 3.2.1 -> 3.3.1
-Date: Thu, 26 Nov 2026 21:31:48 +0000
-Message-ID: <593846.merged.1795728708@nixpkgs.nixlore.dev>
-In-Reply-To: <593846@nixpkgs.nixlore.dev>
-References: <593846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] openstackclient: use default python3
+Date: Thu, 26 Nov 2026 21:32:11 +0000
+Message-ID: <593855.c7203819513@nixpkgs.nixlore.dev>
+In-Reply-To: <593855@nixpkgs.nixlore.dev>
+References: <593855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593855#issuecomment-7203819513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0ff2b23c5a0e5d67145016c1982d731b26e0815c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593855`
+Commit: `fd361124cc2547ef2ff1929c6ae904b625a8c829`
+
+---
+### `x86_64-linux`
+
+  ✅ 14 packages built:
+
+- ironicclient
+- barbicanclient
+- manilaclient
+- glanceclient
+- mistralclient
+- openstackclient
+- magnumclient
+- swiftclient
+- troveclient
+- watcherclient
+- zunclient
+- openstackclient-full
+- neutronclient
+- heatclient
