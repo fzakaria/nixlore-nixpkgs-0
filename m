@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] python3Packages.python.withPackages: respect package set overrides
-Date: Thu, 26 Nov 2026 08:57:11 +0000
-Message-ID: <593501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.python.withPackages: respect package set overrides
+Date: Thu, 26 Nov 2026 08:57:12 +0000
+Message-ID: <593501.patch.3f41745253d4@nixpkgs.nixlore.dev>
+In-Reply-To: <593501@nixpkgs.nixlore.dev>
+References: <593501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593501/commits/3f41745253d4c07f745d92d667eb5bc7f5920d95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #556255.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c7bf11f8a9374c0c71b28a7a24a45873d56b112f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593501
-base-commit: bbdeb4394f656c309271e21feadd75e2b3dffc43
+ .../interpreters/python/python-packages-base.nix          | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index aeb5582e4c8b..7e002f7954a8 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -207,7 +207,13 @@ in
+   inherit toPythonModule toPythonApplication;
+   inherit mkPythonMetaPackage mkPythonEditablePackage;
+ 
+-  python = toPythonModule python;
++  python = toPythonModule python // {
++    pkgs = self;
++    withPackages = import ./with-packages.nix {
++      inherit (python) buildEnv;
++      pythonPackages = self;
++    };
++  };
+ 
+   # Don't take pythonPackages from "global" pkgs scope to avoid mixing python versions.
+   pythonPackages = self;
