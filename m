@@ -1,31 +1,41 @@
-From: "psmedianator" <psmedianator@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_123: init at 12.3.4
-Date: Mon, 23 Nov 2026 20:57:15 +0000
-Message-ID: <534850.c7113793343@nixpkgs.nixlore.dev>
-In-Reply-To: <534850@nixpkgs.nixlore.dev>
-References: <534850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icann-rdap: init at 1.0.1
+Date: Thu, 26 Nov 2026 07:23:18 +0000
+Message-ID: <535048.c7185401089@nixpkgs.nixlore.dev>
+In-Reply-To: <535048@nixpkgs.nixlore.dev>
+References: <535048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534850#issuecomment-7113793343
-X-GitHub-Login: psmedianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535048#issuecomment-7185401089
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 534850 --package mariadb_123.client.tests`
-Commit: `8530adf7d1bcb9920a49cc187a4608b332d9f144`
+Command: `nixpkgs-review pr 535048`
+Commit: [`396d22113bcfdd0bdc19b1e9e4feec15238cd369`](https://github.com/NixOS/nixpkgs/commit/396d22113bcfdd0bdc19b1e9e4feec15238cd369) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/396d22113bcfdd0bdc19b1e9e4feec15238cd369..pull/535048/head))
+Merge: [`eea49adcef9559f30e47ed49929c90ed952c6831`](https://github.com/NixOS/nixpkgs/commit/eea49adcef9559f30e47ed49929c90ed952c6831)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45772424719/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 5 tests built:
+- icann-rdap
 
-- mariadb_123.client.tests.mysql-backup
-- mariadb_123.client.tests.mysql-autobackup
-- mariadb_123.client.tests.mysql
-- mariadb_123.client.tests.mysql-replication
-- mariadb_123.client.tests.mariadb-galera-rsync
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- icann-rdap
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- icann-rdap
