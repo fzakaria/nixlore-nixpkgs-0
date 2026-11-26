@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiomisc: 18.0.40 -> 18.0.47
-Date: Thu, 26 Nov 2026 08:33:17 +0000
-Message-ID: <593492.patch.08e5e063d38d@nixpkgs.nixlore.dev>
-In-Reply-To: <593492@nixpkgs.nixlore.dev>
-References: <593492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atmos: 1.234.1 -> 1.235.0
+Date: Thu, 26 Nov 2026 08:36:59 +0000
+Message-ID: <593493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593492/commits/08e5e063d38d06b213875f6bd7155857d4a31b55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593493
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update __atmos__ from 1.234.1 to 1.235.0.
 
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index 26ebe40a854f..43d8bdbda0a6 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -22,12 +22,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiomisc";
--  version = "18.0.40";
-+  version = "18.0.47";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-zl8yIP30LuVUoczax9ZaTKm/kH5TmJSYWNwSNkVV47A=";
-+    hash = "sha256-LTStCQeXxaO+yr6KgGj8/FiI7VPckONJN7ysEDhIaVk=";
-   };
- 
-   build-system = [
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Built locally with `nix-build -A atmos`.
+  - [x] Verified binary with `./result/bin/atmos version`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593493
+base-commit: 1adc8e9e33d0080f8e6b7211137443f100aada08
