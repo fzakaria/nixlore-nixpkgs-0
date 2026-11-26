@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.davidanson.vscode-markdownlint: 0.62.1 -> 0.63.1
-Date: Thu, 26 Nov 2026 04:50:12 +0000
-Message-ID: <593438.patch.4bd8c3579848@nixpkgs.nixlore.dev>
-In-Reply-To: <593438@nixpkgs.nixlore.dev>
-References: <593438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraw: add patch for CVE-2026-135167
+Date: Thu, 26 Nov 2026 04:54:25 +0000
+Message-ID: <593437.r6068738495@nixpkgs.nixlore.dev>
+In-Reply-To: <593437@nixpkgs.nixlore.dev>
+References: <593437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593438/commits/4bd8c35798484be66c0282acb6a50bc95c507d5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437#pullrequestreview-6068738495
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b5c00ed6955e..7537bb1b8433 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1246,8 +1246,8 @@ let
-         mktplcRef = {
-           name = "vscode-markdownlint";
-           publisher = "DavidAnson";
--          version = "0.62.1";
--          hash = "sha256-zR0pWpxWTTxeAEfX49vlhaTPc2YZxcJCv62abriPtRg=";
-+          version = "0.63.1";
-+          hash = "sha256-VdfmWiEGmVbRsXQixj5BRYKB+Q2CnAldKsx0FEJieX0=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DavidAnson.vscode-markdownlint/changelog";
+The PR's base branch is set to `master`, but this PR causes 1032 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
