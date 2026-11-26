@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pubnub: 10.8.1 -> 10.9.1
-Date: Thu, 26 Nov 2026 02:39:34 +0000
-Message-ID: <593090.c7181004053@nixpkgs.nixlore.dev>
-In-Reply-To: <593090@nixpkgs.nixlore.dev>
-References: <593090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-mock: 5.2.0.20260518 -> 5.2.0.20261122
+Date: Thu, 26 Nov 2026 02:45:14 +0000
+Message-ID: <593080.c7181087916@nixpkgs.nixlore.dev>
+In-Reply-To: <593080@nixpkgs.nixlore.dev>
+References: <593080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593090#issuecomment-7181004053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593080#issuecomment-7181087916
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593090`
-Commit: [`2b1fdd12d34d61dc0a5034db285ed9af74ce97eb`](https://github.com/NixOS/nixpkgs/commit/2b1fdd12d34d61dc0a5034db285ed9af74ce97eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b1fdd12d34d61dc0a5034db285ed9af74ce97eb..pull/593090/head))
-Merge: [`bedfd3ced8eb80b4ac8a113108c4b83a447a25c2`](https://github.com/NixOS/nixpkgs/commit/bedfd3ced8eb80b4ac8a113108c4b83a447a25c2)
+Command: `nixpkgs-review pr 593080`
+Commit: [`b4b5093ce0f6ccd4a1d660f7605d6ac7daac87d4`](https://github.com/NixOS/nixpkgs/commit/b4b5093ce0f6ccd4a1d660f7605d6ac7daac87d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4b5093ce0f6ccd4a1d660f7605d6ac7daac87d4..pull/593080/head))
+Merge: [`04cf0bc6907540b9efb3147958031a8907b0914a`](https://github.com/NixOS/nixpkgs/commit/04cf0bc6907540b9efb3147958031a8907b0914a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45742882913/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45743195779/attempts/1
 
 Download packages from cache:
 
@@ -32,14 +32,14 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/phrj210xyarlm6hfj0sbrpj8m9j4k1qr-python3.13-pubnub-10.9.1-dist \
-  /nix/store/pq9qhryxn7gnqy8qghxjgsclw17y7k2i-python3.13-pubnubsub-handler-1.0.9-dist \
-  /nix/store/9gpgwkc4h2ja41izs3l12mn9zwf2vg4g-python3.13-pubnub-10.9.1 \
-  /nix/store/kspzjf4pkfzc7lh9jb4bpiwzkgg9gaa4-python3.14-pubnub-10.9.1 \
-  /nix/store/nsvp4jsw6i84czbqqgkvs9zhi86z8jy6-python3.13-pubnubsub-handler-1.0.9 \
-  /nix/store/x4k359ngjprwy3p5w05w7msmghgjsm17-python3.14-pubnubsub-handler-1.0.9-dist \
-  /nix/store/bh7xdravv9mmixxdwyhd711pnxns9gv7-python3.14-pubnubsub-handler-1.0.9 \
-  /nix/store/phys442q7jwz7654h8zg1kjfsbcpc5i4-python3.14-pubnub-10.9.1-dist
+  /nix/store/ividrg5j7d2gk9bjar2n63x2sl400iia-python3.14-tabcmd-2.0.20 \
+  /nix/store/9d8f0hjf0z5agnxg4l7ciq1ixr4hv01c-python3.14-types-mock-5.2.0.20261122 \
+  /nix/store/n6x7dlzif4h9jxbz0iv3abwzi1kmwcxy-python3.13-tabcmd-2.0.20 \
+  /nix/store/i566hfnyqgh1f8gv0ah632k4ms7idyzf-python3.14-types-mock-5.2.0.20261122-dist \
+  /nix/store/z990310cfafxig32i1hb67ygdrz15nsk-python3.13-types-mock-5.2.0.20261122 \
+  /nix/store/67pkr1wxdc6vbxbwfdsjc5zblcbfksg6-python3.13-types-mock-5.2.0.20261122-dist \
+  /nix/store/qqd4wj21sd6dzbf7qlr9qizaara6wkf0-python3.14-tabcmd-2.0.20-dist \
+  /nix/store/ldkis00wncxqyqb3pm9g23213gf8y1q9-python3.13-tabcmd-2.0.20-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -49,14 +49,14 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zxpg9jasv2ph93209dfwgar7mvrsghg5-python3.14-pubnub-10.9.1-dist \
-  /nix/store/jrsf9ixrjayn5rhvk7ynbywwdmcwm3j2-python3.14-pubnubsub-handler-1.0.9-dist \
-  /nix/store/bggd6l3pns3i9f7lzv5mlnh4xdi5c841-python3.13-pubnubsub-handler-1.0.9-dist \
-  /nix/store/0ryghz2zncb1hw9bf387r534x2v47yv8-python3.13-pubnubsub-handler-1.0.9 \
-  /nix/store/1nn3w69d3gziagv6j3bvylby4fgvka6m-python3.13-pubnub-10.9.1 \
-  /nix/store/g36jvzppy94nyv8gy360b98rxdvy0k2b-python3.14-pubnubsub-handler-1.0.9 \
-  /nix/store/v73561dml1ypaw9nxzri269pqbkvz2z5-python3.14-pubnub-10.9.1 \
-  /nix/store/m9zj3kf1j9kmcnwrkq4c63qnnvhak5yj-python3.13-pubnub-10.9.1-dist
+  /nix/store/944fjs4anzzx6fpln67wxdixbrhq01q2-python3.13-types-mock-5.2.0.20261122 \
+  /nix/store/cl1ab9spynqs47yb9wf0wfgq4hsfqxx9-python3.14-tabcmd-2.0.20 \
+  /nix/store/ab83d1zz703n6d98h5w1inlpsagyvcxk-python3.14-types-mock-5.2.0.20261122 \
+  /nix/store/ypkqlkhdxi42zn18f1qvcxxcfhli9yl2-python3.13-tabcmd-2.0.20 \
+  /nix/store/zhbyng1wqp1wvw44s2lypjvlci19wcxk-python3.13-tabcmd-2.0.20-dist \
+  /nix/store/myvhm0c5y5d3sqnmh0qfhyj94k78fp6k-python3.14-tabcmd-2.0.20-dist \
+  /nix/store/ckyyqfzrav7gqbbm5771zym60p7w93z8-python3.13-types-mock-5.2.0.20261122-dist \
+  /nix/store/jfsk1wyllsg0v3vb8vgvzkradqxr3wzr-python3.14-types-mock-5.2.0.20261122-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -66,40 +66,41 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6p6d7lbwv2rnhfj1j658kc4b8as5kkcp-python3.13-pubnubsub-handler-1.0.9-dist \
-  /nix/store/n94sqd6h8fsn20y7n4j61l2j9rv2qfsk-python3.13-pubnub-10.9.1 \
-  /nix/store/7gs2wi7arwnqq3fymv27g7yvzf7pqdsy-python3.13-pubnub-10.9.1-dist \
-  /nix/store/51pgrs75xlwldrvgq4p1bwigrkmb8sg6-python3.13-pubnubsub-handler-1.0.9
+  /nix/store/pkngnvqs2d0ddrm882as7dha9rv6qr19-python3.13-tabcmd-2.0.20 \
+  /nix/store/7nb1ahs8a7w3qh333f0qclmqf2k6qim4-python3.14-tabcmd-2.0.20 \
+  /nix/store/6xzx1syk9lpxji99395j44ck6hrlfmpv-python3.14-types-mock-5.2.0.20261122 \
+  /nix/store/xndpxcxhywzzmf9lrr5s951016j43s24-python3.14-types-mock-5.2.0.20261122-dist \
+  /nix/store/jypkfmvrqh1scpisx3lb8w4mj9k32qq7-python3.13-types-mock-5.2.0.20261122-dist \
+  /nix/store/bbwcqdj3azjp84xqp8yknjih7qvwa22w-python3.13-types-mock-5.2.0.20261122 \
+  /nix/store/imq6k4af5246jvb3l9b1bs0dvr1gdxcl-python3.14-tabcmd-2.0.20-dist \
+  /nix/store/ds9cff27819pp6lff4lbwfk2s2vldz1x-python3.13-tabcmd-2.0.20-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.pubnub
-- python313Packages.pubnubsub-handler
-- python314Packages.pubnub
-- python314Packages.pubnubsub-handler
+- python313Packages.types-mock
+- python314Packages.types-mock
+- python314Packages.tabcmd
+- python313Packages.tabcmd
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.pubnub
-- python313Packages.pubnubsub-handler
-- python314Packages.pubnub
-- python314Packages.pubnubsub-handler
+- python313Packages.types-mock
+- python314Packages.types-mock
+- python314Packages.tabcmd
+- python313Packages.tabcmd
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 4 packages built:
 
-- python314Packages.pubnub
-- python314Packages.pubnubsub-handler
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pubnub
-- python313Packages.pubnubsub-handler
+- python313Packages.tabcmd
+- python313Packages.types-mock
+- python314Packages.tabcmd
+- python314Packages.types-mock
