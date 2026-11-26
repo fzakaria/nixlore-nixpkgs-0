@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/build-helpers: correct makeDesktopItem inputs
-Date: Thu, 26 Nov 2026 19:56:15 +0000
-Message-ID: <593799.r6079849638@nixpkgs.nixlore.dev>
-In-Reply-To: <593799@nixpkgs.nixlore.dev>
-References: <593799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/fetchers: list nix-prefetch-fossil
+Date: Thu, 26 Nov 2026 19:56:16 +0000
+Message-ID: <593800.r6079849823@nixpkgs.nixlore.dev>
+In-Reply-To: <593800@nixpkgs.nixlore.dev>
+References: <593800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593799#pullrequestreview-6079849638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593800#pullrequestreview-6079849823
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
