@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] zapzap: backport updates to nixos-26.05
-Date: Thu, 26 Nov 2026 11:21:50 +0000
-Message-ID: <593578.r6073275891@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 11:22:45 +0000
+Message-ID: <593578.closed.1795692165@nixpkgs.nixlore.dev>
 In-Reply-To: <593578@nixpkgs.nixlore.dev>
 References: <593578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593578#pullrequestreview-6073275891
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-26.05` or `master`) instead.
+Closed without merging.
