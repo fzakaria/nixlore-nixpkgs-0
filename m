@@ -1,33 +1,41 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vscodium-from-source: set __structuredAttrs
-Date: Thu, 26 Nov 2026 19:56:17 +0000
-Message-ID: <593801.patch.29a8e8befd50@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vscodium-from-source: patch web shebangs
+Date: Thu, 26 Nov 2026 19:56:18 +0000
+Message-ID: <593801.patch.7b56790f4bf7@nixpkgs.nixlore.dev>
 In-Reply-To: <593801@nixpkgs.nixlore.dev>
 References: <593801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593801/commits/29a8e8befd506b23c9028254fa5e4f43e78e3978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593801/commits/7b56790f4bf7a0d5b9737bdee1d3dd5bc7f550cc
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126195617.QiKq0VqMxLPn9lAUcvZ4JYWweWbRK_xNiaoDjJWjOa0@z>
 
 ---
- pkgs/by-name/vs/vscodium-from-source/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/vs/vscodium-from-source/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vs/vscodium-from-source/package.nix b/pkgs/by-name/vs/vscodium-from-source/package.nix
-index d338e87280ac..ace32fbff91b 100644
+index ace32fbff91b..ebcd2b63e7c3 100644
 --- a/pkgs/by-name/vs/vscodium-from-source/package.nix
 +++ b/pkgs/by-name/vs/vscodium-from-source/package.nix
-@@ -96,6 +96,9 @@ stdenv.mkDerivation (
-     pname = "vscodium";
-     version = "1.143.17232";
- 
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-     src = fetchFromGitHub {
-       owner = "VSCodium";
-       repo = "vscodium";
+@@ -507,7 +507,7 @@ stdenv.mkDerivation (
+       cp -R -T "VSCode-linux-${vsBuildArch}/resources" "$out/share/vscodium/resources"
+       mkdir -p "$out/bin"
+       cat > "$out/bin/codium" <<'VSCODIUM_EOF'
+-      #!/bin/sh
++      #!${stdenv.shell}
+     ''
+     # ELECTRON_RUN_AS_NODE runs Electron as plain node, so the CLI (out/cli.js)
+     # can parse the arguments and then re-exec Electron for the GUI (cli.ts
+@@ -517,8 +517,8 @@ stdenv.mkDerivation (
+       exec ${electron}/bin/electron "${placeholder "out"}/share/vscodium/resources/app/out/cli.js" "$@"
+       VSCODIUM_EOF
+       chmod +x "$out/bin/codium"
+-      patchShebangs "$out/bin"
+       mkdir -p "$web"
++      patchShebangs "vscode-reh-web-linux-${vsBuildArch}/bin"
+       cp -R -T "vscode-reh-web-linux-${vsBuildArch}" "$web"
+       ln -sf "${nodejs}/bin/node" "$web/node"
+       runHook postInstall
