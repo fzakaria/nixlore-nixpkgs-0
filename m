@@ -1,51 +1,15 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clion,rider: can no longer be updated due to dependencies on unmaintained components
-Date: Wed, 25 Nov 2026 23:54:44 +0000
-Message-ID: <590447.c7178195148@nixpkgs.nixlore.dev>
-In-Reply-To: <590447@nixpkgs.nixlore.dev>
-References: <590447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.{matrix,mosaic,toffee}:_0.2.0_?= =?utf-8?q?=E2=86=92_0.3.0?=
+Date: Thu, 26 Nov 2026 03:05:44 +0000
+Message-ID: <590396.c7181390314@nixpkgs.nixlore.dev>
+In-Reply-To: <590396@nixpkgs.nixlore.dev>
+References: <590396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590447#issuecomment-7178195148
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590396#issuecomment-7181390314
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the only callers of these code:
-
-
- `Microsoft.Artifacts.Authentication.dll`
-
- ```csharp
-   if (!enableBroker || !RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-       return builder;
-
-   return builder.WithBroker(new BrokerOptions(BrokerOptions.OperatingSystems.Windows))
-       .WithParentActivityOrWindow(() => GetConsoleOrTerminalWindow());
- ```
-
- `Rider.Backend.dll`
-
- ```csharp
-   if (!enableBroker)
-       return builder;
-
-   if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-   {
-       builder.WithBroker(new BrokerOptions(BrokerOptions.OperatingSystems.Windows))
-           .WithParentActivityOrWindow(() => parentWindowHandle);
-       return builder;
-   }
-
-   throw new NotSupportedException(
-       "Broker authentication is available only on Windows at the moment");
- ```
-
-So a correct solution here is just:
-
-```
-   rm -f \
-     "$backend/linux-x64/libmsalruntime.so" \
-     "$backend/runtimes/linux-x64/native/libmsalruntime.so"
-```
+Rebasing with the matrix update
