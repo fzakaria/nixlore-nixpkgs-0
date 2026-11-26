@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-storage-azcopy: 10.34.0 -> 10.34.2
-Date: Thu, 26 Nov 2026 07:46:41 +0000
-Message-ID: <593479.patch.1b91e40342ef@nixpkgs.nixlore.dev>
-In-Reply-To: <593479@nixpkgs.nixlore.dev>
-References: <593479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] peacock: 8.10.1 -> 8.10.2
+Date: Thu, 26 Nov 2026 07:49:04 +0000
+Message-ID: <593474.merged.1795679344@nixpkgs.nixlore.dev>
+In-Reply-To: <593474@nixpkgs.nixlore.dev>
+References: <593474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593479/commits/1b91e40342ef4c12a9daffdc1c436450570a135d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593474
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-storage-azcopy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/az/azure-storage-azcopy/package.nix b/pkgs/by-name/az/azure-storage-azcopy/package.nix
-index bd9dfb59d7f7..a53d6ea62574 100644
---- a/pkgs/by-name/az/azure-storage-azcopy/package.nix
-+++ b/pkgs/by-name/az/azure-storage-azcopy/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "azure-storage-azcopy";
--  version = "10.34.0";
-+  version = "10.34.2";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-storage-azcopy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QlG00/cdnO3reST3iNE/x36Sl/z8nI/Vz3Zm9Z5KvWw=";
-+    hash = "sha256-2XGMLtUWWWEFgPhpcwXn2guXYxS4UUZAidx/j1yiCb0=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-AdE4SP/Phajd2vVsyOmyAjdrTotCxA91xc51g4xEohI=";
-+  vendorHash = "sha256-lq2BRjlWJSpCqhUuImuJPxj4/u7H89V8/SyZliYsXAA=";
- 
-   doCheck = false;
- 
+Merged into release-26.11 as 191f8786ed61c9ca6e856257be0a412ff185dd0f.
