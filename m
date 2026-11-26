@@ -1,17 +1,17 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
-Date: Thu, 26 Nov 2026 16:58:08 +0000
-Message-ID: <563053.c7198322781@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 16:59:52 +0000
+Message-ID: <563053.r6077968599@nixpkgs.nixlore.dev>
 In-Reply-To: <563053@nixpkgs.nixlore.dev>
 References: <563053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#issuecomment-7198322781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#pullrequestreview-6077968599
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are all the failures on `aarch64-darwin` normal or did my PR cause those?
+Approved.
 
-Those are all pre-existing from what I can tell.  I'm not sure about the manual one.  It's a test and not the manual itself, so it's also presumably okay?
+Reviewed-by: corngood <corngood@users.noreply.github.com>
