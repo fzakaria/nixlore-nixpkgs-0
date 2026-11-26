@@ -1,19 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libc7zip: init at 1.10.0; butler: modernize, use `libc7zip`
-Date: Thu, 26 Nov 2026 10:43:12 +0000
-Message-ID: <593344.r6072517101@nixpkgs.nixlore.dev>
-In-Reply-To: <593344@nixpkgs.nixlore.dev>
-References: <593344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cryptomator: 1.19.6 -> 1.19.7
+Date: Thu, 26 Nov 2026 10:49:06 +0000
+Message-ID: <593352.r6072779517@nixpkgs.nixlore.dev>
+In-Reply-To: <593352@nixpkgs.nixlore.dev>
+References: <593352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593344#pullrequestreview-6072517101
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593352#pullrequestreview-6072779517
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Good to go; added a couple of nits.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
