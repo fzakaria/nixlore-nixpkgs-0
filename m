@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] bigquery-emulator: fix build with Go 1.27
-Date: Thu, 26 Nov 2026 10:41:29 +0000
-Message-ID: <593548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bigquery-emulator: fix build with Go 1.27
+Date: Thu, 26 Nov 2026 10:41:30 +0000
+Message-ID: <593548.patch.ff6d85c062ea@nixpkgs.nixlore.dev>
+In-Reply-To: <593548@nixpkgs.nixlore.dev>
+References: <593548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593548/commits/ff6d85c062eabe4fc485573ca860f098fd05fd76
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591193.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit b8d1da885b0f615b637fb6509ddebbe25ed10aa0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593548
-base-commit: 09e2956516b3f3ca742b1b8d308efaa133089351
+ pkgs/by-name/bi/bigquery-emulator/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/bi/bigquery-emulator/package.nix b/pkgs/by-name/bi/bigquery-emulator/package.nix
+index 8922c9217508..12513d38fddc 100644
+--- a/pkgs/by-name/bi/bigquery-emulator/package.nix
++++ b/pkgs/by-name/bi/bigquery-emulator/package.nix
+@@ -27,6 +27,14 @@ buildGoModule.override
+       rm -r internal/cmd/generator
+     '';
+ 
++    tags = [
++      # grpc uses http2.TrailerPrefix, which x/net only defines on Go 1.27 with http2legacy
++      # https://github.com/golang/net/commit/49810da71b9026da9e0d028a6ad8c7730c52d9c4
++      # https://github.com/grpc/grpc-go/issues/9206
++      # Drop once upstream bumps x/net: https://github.com/goccy/bigquery-emulator/pull/497
++      "http2legacy"
++    ];
++
+     ldflags = [ "-s -w -X main.version=${finalAttrs.version} -X main.revision=v${finalAttrs.version}" ];
+ 
+     doCheck = false;
