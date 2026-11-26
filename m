@@ -1,73 +1,53 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-call: 0.28.2 -> 0.29.0
-Date: Thu, 26 Nov 2026 19:45:36 +0000
-Message-ID: <593788.patch.81d31df8cdc3@nixpkgs.nixlore.dev>
-In-Reply-To: <593788@nixpkgs.nixlore.dev>
-References: <593788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.meteoalarmapi: init at 0.5.0
+Date: Thu, 26 Nov 2026 19:45:53 +0000
+Message-ID: <593789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593788/commits/81d31df8cdc3b2a5b2c0774e234bd4e1743b749d
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593789
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.29.0
-Diff: https://github.com/element-hq/element-call/compare/v0.28.2...v0.29.0
----
- pkgs/by-name/el/element-call/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+- https://pypi.org/project/meteoalarmapi/0.5.0/
+- https://github.com/mastermc0/meteoalarmapi
+- https://www.home-assistant.io/integrations/meteoalarm/
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index caca435d56da..31a1ed0bbc37 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -16,20 +16,20 @@ let
-   # Keep this in sync with upstream locked version (likely a stable release, but not always latest)
-   matrix-js-sdk = stdenv.mkDerivation (finalAttrs: {
-     pname = "matrix-js-sdk";
--    version = "44.0.0-unstable-2026-10-14";
-+    version = "45.2.0";
- 
-     src = fetchFromGitHub {
-       owner = "matrix-org";
-       repo = "matrix-js-sdk";
--      rev = "3f05dc4d104a3dfc753c5e3549a18c74fab4b076";
--      hash = "sha256-r2NcIeG+/6mQUXWWiMBZya6XiBfzu5RaXvkCy8mh/8U=";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-xnUMEgnm+8Z5/bBCR/jXJ5J7sTbqJhm+OMCohN17+sk=";
-     };
- 
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
-       inherit pnpm;
-       fetcherVersion = 5;
--      hash = "sha256-1KyZI4Eif4fLtkMkf67dj/qavMIUMRXMz3GACn99I3g=";
-+      hash = "sha256-pYdxVbNemr+hiNhvCwxagFUjnJnddrO9R4p0fCMBvEM=";
-     };
- 
-     nativeBuildInputs = [
-@@ -58,20 +58,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
--  version = "0.28.2";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jK2THcjZa+9sKD1PNruUO5pCyn72LkwSLnrFOHqbEMg=";
-+    hash = "sha256-KSc9N36Jm50ac0sRyjBa2fg31dutSV7AnG4YobyBeZc=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-AGsaLrtGxr23fLsRwKIPf90R5oZDx6Y0EiJOo02R8Ls=";
-+    hash = "sha256-nPv/cxhAyRRNlkxvDQn1w/LmSzWTBjhGZUcD2A2K64g=";
-   };
- 
-   inherit matrix-js-sdk;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593789
+base-commit: d720775605bb25de01f70d878f6979abc315578c
