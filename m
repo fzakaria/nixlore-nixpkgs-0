@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-typify: 0.8.0 -> 0.10.2
-Date: Thu, 26 Nov 2026 04:43:56 +0000
-Message-ID: <593435.patch.c1a2271068c6@nixpkgs.nixlore.dev>
-In-Reply-To: <593435@nixpkgs.nixlore.dev>
-References: <593435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docfx: dotnet 8 -> 10
+Date: Thu, 26 Nov 2026 04:45:57 +0000
+Message-ID: <593433.c7182883033@nixpkgs.nixlore.dev>
+In-Reply-To: <593433@nixpkgs.nixlore.dev>
+References: <593433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593435/commits/c1a2271068c6c86d23268378afcc7f600eb04802
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593433#issuecomment-7182883033
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-typify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-typify/package.nix b/pkgs/by-name/ca/cargo-typify/package.nix
-index f6bf24a97447..e46ddfabd2c7 100644
---- a/pkgs/by-name/ca/cargo-typify/package.nix
-+++ b/pkgs/by-name/ca/cargo-typify/package.nix
-@@ -11,16 +11,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "cargo-typify";
--  version = "0.8.0";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "oxidecomputer";
-     repo = "typify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FqTl2eTp2IgL+ADiHvn9SYEVksvSQ6xO4tHzvfDrNWY=";
-+    hash = "sha256-9acXyFXlTktL1BfrpqKvtw3DbwFjCh62HdniWff+ssU=";
-   };
- 
--  cargoHash = "sha256-PWi8o+hgE/TKAsVqwbhurfsFdc2BOWD8C4VcjKeCCZY=";
-+  cargoHash = "sha256-fIF3bbw7TOUAroTzhA/3qH4hfgiiPdW9Mk1Bucm/M3o=";
- 
-   nativeBuildInputs = [
-     rustfmt
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593433`
+Commit: [`6cc3dfa041a13f724c163352a050975446c7a180`](https://github.com/NixOS/nixpkgs/commit/6cc3dfa041a13f724c163352a050975446c7a180) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6cc3dfa041a13f724c163352a050975446c7a180..pull/593433/head))
+Merge: [`2d5c4ca834669d3a58b49209ee6e3ad2204eb111`](https://github.com/NixOS/nixpkgs/commit/2d5c4ca834669d3a58b49209ee6e3ad2204eb111)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45756761506/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- docfx
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- docfx
