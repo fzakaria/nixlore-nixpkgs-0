@@ -1,51 +1,24 @@
-From: "Nicholas Gigliotti" <ndgigliotti@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.shopify-spy: 0.4.1 -> 0.5.0
-Date: Thu, 26 Nov 2026 02:15:13 +0000
-Message-ID: <593397.patch.0db5a34a05d4@nixpkgs.nixlore.dev>
-In-Reply-To: <593397@nixpkgs.nixlore.dev>
-References: <593397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.26.2 -> 1.27.0
+Date: Thu, 26 Nov 2026 02:21:17 +0000
+Message-ID: <593398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593397/commits/0db5a34a05d4a5e4ea4d0d52ec0de8fd368cf9c4
-X-GitHub-Login: ndgigliotti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ndgigliotti/shopify-spy/blob/v0.5.0/CHANGELOG.md
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/development/python-modules/shopify-spy/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #588712.
 
-diff --git a/pkgs/development/python-modules/shopify-spy/default.nix b/pkgs/development/python-modules/shopify-spy/default.nix
-index 9cfbf8132dd8..df237365b6db 100644
---- a/pkgs/development/python-modules/shopify-spy/default.nix
-+++ b/pkgs/development/python-modules/shopify-spy/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "shopify-spy";
--  version = "0.4.1";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ndgigliotti";
-     repo = "shopify-spy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oPcL7zni9vi9cPJgBvlT6I9Ve0KmlUJdCuHsdskmR5c=";
-+    hash = "sha256-SKdaibFihgTkUmdO7p3i+m3eqZpBbPwcL3yvnljdhJQ=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -50,7 +50,8 @@ buildPythonPackage (finalAttrs: {
-     pyyaml
-     rich
-     typer
--  ];
-+  ]
-+  ++ httpx.optional-dependencies.socks;
- 
-   optional-dependencies = {
-     excel = [ xlsxwriter ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593398
+base-commit: 7e19a2c88d340f0fcfeba3972a028e91b8528da2
