@@ -1,45 +1,51 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauon: install AppStream metainfo file
-Date: Thu, 26 Nov 2026 17:25:28 +0000
-Message-ID: <593731.patch.5e7ffd4e8c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <593731@nixpkgs.nixlore.dev>
-References: <593731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] speexdsp: enable strictDeps, enable structuredAttrs, modernize
+Date: Thu, 26 Nov 2026 17:27:29 +0000
+Message-ID: <593732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593731/commits/5e7ffd4e8c0dfc045d6459e8f90437d423e8d646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593732
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per #574149.
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-(cherry picked from commit 6cc121d056ff154eb60ba6947736397f1ecc747c)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ta/tauon/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index 380dc53fa6ad..55248b5696d8 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -169,10 +169,19 @@ python3Packages.buildPythonApplication {
- 
-   postInstall = ''
-     mv $out/bin/tauonmb $out/bin/tauon
-+
-     mkdir -p $out/share/applications
-     install -Dm755 extra/tauonmb.desktop $out/share/applications/tauonmb.desktop
-+
-+    mkdir -p $out/share/metainfo
-+    install -Dm644 extra/com.github.taiko2k.tauonmb.metainfo.xml -t $out/share/metainfo
-+    # desktop-id launchable tag must match the desktop file path in share/applications.
-+    # https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html#tag-launchable
-+    substituteInPlace $out/share/metainfo/com.github.taiko2k.tauonmb.metainfo.xml --replace-fail com.github.taiko2k.tauonmb.desktop tauonmb.desktop
-+
-     mkdir -p $out/share/icons/hicolor/scalable/apps
-     install -Dm644 extra/tauonmb{,-symbolic}.svg $out/share/icons/hicolor/scalable/apps
-+
-     ln -s ${lib.getExe lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/593732
+base-commit: 8811567c7742a36fc113f70c2eb61ee1fa150971
