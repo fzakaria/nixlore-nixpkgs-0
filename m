@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trino: rename from trino-python-client
-Date: Wed, 25 Nov 2026 23:54:22 +0000
-Message-ID: <593171.c7178189051@nixpkgs.nixlore.dev>
-In-Reply-To: <593171@nixpkgs.nixlore.dev>
-References: <593171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rust_1_100: init at 1.100.0
+Date: Thu, 26 Nov 2026 00:13:03 +0000
+Message-ID: <593229.merged.1795651983@nixpkgs.nixlore.dev>
+In-Reply-To: <593229@nixpkgs.nixlore.dev>
+References: <593229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593171#issuecomment-7178189051
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593229
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LorenzBischof please make sure to add the backport label to other ZHF PRs too, so the fixes actually end up in the stable release.
+Merged into release-26.05 as 3f6f38b93e07c068142c819ca2e5ce938ca2d32b.
