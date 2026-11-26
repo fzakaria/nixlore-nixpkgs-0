@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: mark dotnet 8/9 insecure
-Date: Thu, 26 Nov 2026 04:05:09 +0000
-Message-ID: <591395.c7182280617@nixpkgs.nixlore.dev>
-In-Reply-To: <591395@nixpkgs.nixlore.dev>
-References: <591395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli, goose-desktop: 1.55.0 -> 1.60.2
+Date: Thu, 26 Nov 2026 10:57:19 +0000
+Message-ID: <591349.c7190062003@nixpkgs.nixlore.dev>
+In-Reply-To: <591349@nixpkgs.nixlore.dev>
+References: <591349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591395#issuecomment-7182280617
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591349#issuecomment-7190062003
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created #593430 to track the .NET 8 & 9 EOL
+I'm using this daily on Linux too
