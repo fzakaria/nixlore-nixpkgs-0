@@ -1,15 +1,15 @@
-From: "benedikt-weyer" <benedikt-weyer@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
-Date: Wed, 25 Nov 2026 23:07:17 +0000
-Message-ID: <573809.c7177170233@nixpkgs.nixlore.dev>
-In-Reply-To: <573809@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: make shared directory writeback caching opt-in
+Date: Thu, 26 Nov 2026 15:01:47 +0000
+Message-ID: <573600.c7195677930@nixpkgs.nixlore.dev>
+In-Reply-To: <573600@nixpkgs.nixlore.dev>
+References: <573600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-7177170233
-X-GitHub-Login: benedikt-weyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573600#issuecomment-7195677930
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I ask what is currently blocking the merge?
+@ma27 Thanks for the review, please check again and I'll squash if it's alright that way.
