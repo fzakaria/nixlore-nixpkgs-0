@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.mcp-server-git: mark as insecure
-Date: Thu, 26 Nov 2026 03:33:02 +0000
-Message-ID: <593415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mcp-server-git: mark as insecure
+Date: Thu, 26 Nov 2026 03:33:03 +0000
+Message-ID: <593415.patch.24f6b43420d9@nixpkgs.nixlore.dev>
+In-Reply-To: <593415@nixpkgs.nixlore.dev>
+References: <593415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593415/commits/24f6b43420d97cc894c536e6ad9f3ae28176b164
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592983.
+Related security issues: CVE-2026-134465, GHSA-w766-5x43-whvw
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fix: https://github.com/NixOS/nixpkgs/issues/592891
+(cherry picked from commit 98197b37ca2f014ea666fc09e5dca777d28a8dff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593415
-base-commit: f4ff2476c00dc1d8ac6c52ddf0bbc717994344eb
+ pkgs/by-name/mc/mcp-server-git/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
+index 7032615bbc60..de1ca3729d8c 100644
+--- a/pkgs/by-name/mc/mcp-server-git/package.nix
++++ b/pkgs/by-name/mc/mcp-server-git/package.nix
+@@ -54,6 +54,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     changelog = "https://github.com/modelcontextprotocol/servers/releases/tag/${finalAttrs.version}";
+     description = "Model Context Protocol server providing tools to read, search, and manipulate Git repositories programmatically via LLMs";
+     homepage = "https://github.com/modelcontextprotocol/servers";
++    knownVulnerabilities = [
++      "CVE-2026-134465"
++    ];
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ drupol ];
+     mainProgram = "mcp-server-git";
