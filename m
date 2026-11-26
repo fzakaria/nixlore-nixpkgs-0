@@ -1,15 +1,15 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "kevinastone" <kevinastone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: allow configuration of bitness of loaded extest
-Date: Fri, 13 Nov 2026 16:24:28 +0000
-Message-ID: <520162.c6858706649@nixpkgs.nixlore.dev>
-In-Reply-To: <520162@nixpkgs.nixlore.dev>
-References: <520162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nut-exporter: 3.2.5 -> 3.3.0
+Date: Thu, 26 Nov 2026 07:45:43 +0000
+Message-ID: <520439.c7185806079@nixpkgs.nixlore.dev>
+In-Reply-To: <520439@nixpkgs.nixlore.dev>
+References: <520439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520162#issuecomment-6858706649
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520439#issuecomment-7185806079
+X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #587752
+@booxter can you approve this?
