@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurelia: init at 0.5.7
-Date: Thu, 26 Nov 2026 03:10:10 +0000
-Message-ID: <593374.c7181457305@nixpkgs.nixlore.dev>
-In-Reply-To: <593374@nixpkgs.nixlore.dev>
-References: <593374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_12: 1.12.1 -> 1.12.2
+Date: Thu, 26 Nov 2026 03:11:02 +0000
+Message-ID: <593376.merged.1795662662@nixpkgs.nixlore.dev>
+In-Reply-To: <593376@nixpkgs.nixlore.dev>
+References: <593376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593374#issuecomment-7181457305
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593376
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested basic functionality on x86_64-linux, aarch64-linux and aarch64-darwin.
-
-Everything seems good on linux, but darwin is a work in progress upstream so it still needs backporting commits, so I'd just wait for a release with proper support to enable darwin.
-
-Thank you for this!
+Merged into master as 37872d55c8221d61a047e1712b225c1dfd00173a.
