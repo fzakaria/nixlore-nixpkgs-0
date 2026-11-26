@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2026-09-02 -> 0-unstable-2026-11-22
-Date: Thu, 26 Nov 2026 00:51:23 +0000
-Message-ID: <593349.c7179181219@nixpkgs.nixlore.dev>
-In-Reply-To: <593349@nixpkgs.nixlore.dev>
-References: <593349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkslides: 2.0.23 -> 2.0.24
+Date: Thu, 26 Nov 2026 00:55:05 +0000
+Message-ID: <593306.c7179243997@nixpkgs.nixlore.dev>
+In-Reply-To: <593306@nixpkgs.nixlore.dev>
+References: <593306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593349#issuecomment-7179181219
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593306#issuecomment-7179243997
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@MartenBE wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MartenBE is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MartenBE is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 593349`
-Commit: [`5b50600ac7334089cc33653a4c765de03925ae22`](https://github.com/NixOS/nixpkgs/commit/5b50600ac7334089cc33653a4c765de03925ae22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b50600ac7334089cc33653a4c765de03925ae22..pull/593349/head))
-Merge: [`eeb52b686569f144489ea629bc8e7e86b12512f0`](https://github.com/NixOS/nixpkgs/commit/eeb52b686569f144489ea629bc8e7e86b12512f0)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45725766260/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- libretro.mame2010
-- retroarch-full
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- libretro.mame2010
-- retroarch-full
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
