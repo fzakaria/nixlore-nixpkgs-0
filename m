@@ -1,17 +1,15 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: clarify correct location of versionCheckHook
-Date: Thu, 26 Nov 2026 22:02:23 +0000
-Message-ID: <592654.r6080952879@nixpkgs.nixlore.dev>
-In-Reply-To: <592654@nixpkgs.nixlore.dev>
-References: <592654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knixl: init at 1.11.3
+Date: Thu, 26 Nov 2026 22:24:14 +0000
+Message-ID: <592656.c7204646129@nixpkgs.nixlore.dev>
+In-Reply-To: <592656@nixpkgs.nixlore.dev>
+References: <592656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592654#pullrequestreview-6080952879
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592656#issuecomment-7204646129
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trespaul <trespaul@users.noreply.github.com>
+LGTM
