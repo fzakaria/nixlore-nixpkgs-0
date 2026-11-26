@@ -1,15 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.m2: 1.26.6 -> 1.26.11
-Date: Thu, 26 Nov 2026 02:04:13 +0000
-Message-ID: <593305.merged.1795658653@nixpkgs.nixlore.dev>
-In-Reply-To: <593305@nixpkgs.nixlore.dev>
-References: <593305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4: build web UI from source
+Date: Thu, 26 Nov 2026 02:11:35 +0000
+Message-ID: <593345.rc4703127635@nixpkgs.nixlore.dev>
+In-Reply-To: <593345.rc4702337469@nixpkgs.nixlore.dev>
+References: <593345@nixpkgs.nixlore.dev> <593345.rc4702337469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593305
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593345#discussion_r4703127635
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e683e53cd5caea32d1cb90ceb552c6e2abeee9a0.
+> diff --git a/pkgs/by-name/tr/transmission_4/package.nix b/pkgs/by-name/tr/transmission_4/package.nix
+> @@ -214,6 +236,13 @@ stdenv.mkDerivation (finalAttrs: {
+>        makeWrapper $out/Applications/Transmission.app/Contents/MacOS/Transmission $out/bin/transmission-mac
+>      '';
+>  
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
+> +      "--subpackage"
+
+Ah no, then it's ok probably.
