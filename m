@@ -1,39 +1,46 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23.libllvm: disable dsymutil codesign test
-Date: Thu, 26 Nov 2026 21:46:37 +0000
-Message-ID: <593869.patch.a84e5090aa3a@nixpkgs.nixlore.dev>
-In-Reply-To: <593869@nixpkgs.nixlore.dev>
-References: <593869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfpool: 1.7.0 -> 1.8.0
+Date: Thu, 26 Nov 2026 21:47:53 +0000
+Message-ID: <593851.c7204069093@nixpkgs.nixlore.dev>
+In-Reply-To: <593851@nixpkgs.nixlore.dev>
+References: <593851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593869/commits/a84e5090aa3a47eb2afa6723f6d054f47a32ef57
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593851#issuecomment-7204069093
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test depends on being able to sign a bundle, which sigtool is not
-able to do. Once we have a compatible wrapper for rcodesign, which can
-sign bundles, it should be possible to enable it again.
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit cda744e6097d2c75c6ebc5659d141cb995eaa327)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593851`
+Commit: [`8a7e96ac8d4f0858ddd89d37c2a127af8867997d`](https://github.com/NixOS/nixpkgs/commit/8a7e96ac8d4f0858ddd89d37c2a127af8867997d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a7e96ac8d4f0858ddd89d37c2a127af8867997d..pull/593851/head))
+Merge: [`6dc7869fc4bcb1dc8225be197d6c35559c2ec38a`](https://github.com/NixOS/nixpkgs/commit/6dc7869fc4bcb1dc8225be197d6c35559c2ec38a)
+
+Triggered by @0xgsvs (161702876)
+Logs: https://github.com/0xgsvs/nixpkgs-review-gha/actions/runs/45897972536/attempts/1
+
 ---
- pkgs/development/compilers/llvm/common/llvm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index b82840833426..4649a2f59598 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -310,6 +310,11 @@ stdenv.mkDerivation (
-           lib.optionalString (stdenv.hostPlatform.isx86 && lib.versionOlder release_version "19") ''
-             rm test/tools/dsymutil/ARM/obfuscated.test
-           ''
-+        +
-+          # Requires a version of `codesign` that supports signing bundles, which sigtool does not support.
-+          lib.optionalString (lib.versionAtLeast release_version "23") ''
-+            rm test/tools/dsymutil/codesign.test
-+          ''
-       )
- 
-       +
+- surfpool
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- surfpool
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- surfpool
