@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-typify: 0.8.0 -> 0.10.2
-Date: Thu, 26 Nov 2026 05:17:13 +0000
-Message-ID: <593435.c7183349846@nixpkgs.nixlore.dev>
-In-Reply-To: <593435@nixpkgs.nixlore.dev>
-References: <593435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.3036 -> 0.25.39
+Date: Thu, 26 Nov 2026 05:20:18 +0000
+Message-ID: <593445.c7183396093@nixpkgs.nixlore.dev>
+In-Reply-To: <593445@nixpkgs.nixlore.dev>
+References: <593445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593435#issuecomment-7183349846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593445#issuecomment-7183396093
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 593445`
+Commit: [`b15f4a7ec88c4109ea2bdca375cbb9c826f7434c`](https://github.com/NixOS/nixpkgs/commit/b15f4a7ec88c4109ea2bdca375cbb9c826f7434c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b15f4a7ec88c4109ea2bdca375cbb9c826f7434c..pull/593445/head))
+Merge: [`6c50f72f7c410c251e25589ec30a908e2e6eecd0`](https://github.com/NixOS/nixpkgs/commit/6c50f72f7c410c251e25589ec30a908e2e6eecd0)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45760085667/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jackett
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jackett
