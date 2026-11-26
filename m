@@ -1,37 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 13.0.7 -> 13.0.8
-Date: Thu, 26 Nov 2026 13:27:42 +0000
-Message-ID: <593396.c7193382991@nixpkgs.nixlore.dev>
-In-Reply-To: <593396@nixpkgs.nixlore.dev>
-References: <593396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.majutsu: 0.6.0-unstable-2026-10-29 -> 0.7.0-unstable-2026-11-17
+Date: Thu, 26 Nov 2026 13:37:24 +0000
+Message-ID: <593369.c7193607155@nixpkgs.nixlore.dev>
+In-Reply-To: <593369@nixpkgs.nixlore.dev>
+References: <593369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593396#issuecomment-7193382991
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593369#issuecomment-7193607155
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 593396`
-Commit: [`e17bef1656dc73e43a5e12308c7761d4253d1bf7`](https://github.com/NixOS/nixpkgs/commit/e17bef1656dc73e43a5e12308c7761d4253d1bf7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e17bef1656dc73e43a5e12308c7761d4253d1bf7..pull/593396/head))
-Merge: [`9f201e505873e09947695ed68472e5b717a9dd1e`](https://github.com/NixOS/nixpkgs/commit/9f201e505873e09947695ed68472e5b717a9dd1e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/45828895689/attempts/1
+Command: `nixpkgs-review pr 593369 --additional-package emacs.pkgs.majutsu`
+Commit: `805f822d3f2ee118e89e4980fccb992277d49c4c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- prosody
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prosody
+- emacs.pkgs.majutsu
