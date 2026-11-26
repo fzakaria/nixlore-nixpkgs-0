@@ -1,43 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/incus/virtual-machine: add qemuImage dummy option
-Date: Thu, 26 Nov 2026 04:00:31 +0000
-Message-ID: <593429.patch.2170a0c4488b@nixpkgs.nixlore.dev>
-In-Reply-To: <593429@nixpkgs.nixlore.dev>
-References: <593429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rasdaemon: 0.8.4 -> 0.8.5
+Date: Thu, 26 Nov 2026 04:02:05 +0000
+Message-ID: <593421.merged.1795665725@nixpkgs.nixlore.dev>
+In-Reply-To: <593421@nixpkgs.nixlore.dev>
+References: <593421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593429/commits/2170a0c4488b978dd05f3a9a9052ce27fddf16c8
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593421
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise existing incus VMs can't upgrade.
-
-The problem was introduced in deb8212f8458caeef6fc51753c78e2b6b66ef263.
----
- nixos/modules/virtualisation/incus-virtual-machine.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/incus-virtual-machine.nix b/nixos/modules/virtualisation/incus-virtual-machine.nix
-index 248297d7e107..19a5cef45b87 100644
---- a/nixos/modules/virtualisation/incus-virtual-machine.nix
-+++ b/nixos/modules/virtualisation/incus-virtual-machine.nix
-@@ -20,12 +20,13 @@ in
-     ./lxc-instance-common.nix
- 
-     ../profiles/qemu-guest.nix
--
--    (lib.mkRemovedOptionModule [ "system" "build" "qemuImage" ] ''
--      Use `system.build.repartImage` instead.
--    '') # Added 2026-11-24
-   ];
- 
-+  options.system.build.qemuImage = lib.mkOption {
-+    default = null;
-+    description = "dummy option for backwards compatibilty. Use `system.build.repartImage` instead.";
-+  }; # Added 2026-11-26
-+
-   config = {
-     system.build.repartImage = config.image.repart.image.overrideAttrs (previousAttrs: {
-       nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [ pkgs.qemu-utils ];
+Merged into release-26.05 as 93bba26a3f8777a7dbacda4b82145e8b8cf81339.
