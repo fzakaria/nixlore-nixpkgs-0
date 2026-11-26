@@ -1,45 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctest: add cmakeConfigModules/hasCmakeConfigModules
-Date: Thu, 26 Nov 2026 13:43:14 +0000
-Message-ID: <593640.patch.52d00143d864@nixpkgs.nixlore.dev>
-In-Reply-To: <593640@nixpkgs.nixlore.dev>
-References: <593640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mullvad-vpn: 2026.5 -> 2026.6
+Date: Thu, 26 Nov 2026 13:43:29 +0000
+Message-ID: <593628.c7193748175@nixpkgs.nixlore.dev>
+In-Reply-To: <593628@nixpkgs.nixlore.dev>
+References: <593628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593640/commits/52d00143d864e591072975a36c55babd9331e854
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593628#issuecomment-7193748175
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doctest/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
-index 1cf07c4340e4..bace2eaced8d 100644
---- a/pkgs/by-name/do/doctest/package.nix
-+++ b/pkgs/by-name/do/doctest/package.nix
-@@ -31,7 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
- 
-   meta = {
-     changelog = "https://github.com/doctest/doctest/releases/tag/${finalAttrs.src.tag}";
-@@ -41,5 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.nim65s ];
-     pkgConfigModules = [ "doctest" ];
-+    cmakeConfigModules = [ "doctest" ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+
+Command: `nixpkgs-review pr 593628`
+Commit: [`81564980fe83d154a0214a67b1186b3c7bf45a68`](https://github.com/NixOS/nixpkgs/commit/81564980fe83d154a0214a67b1186b3c7bf45a68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81564980fe83d154a0214a67b1186b3c7bf45a68..pull/593628/head))
+Merge: [`2ad305b3cb0e3a6e2498af3e8735434604b7dd72`](https://github.com/NixOS/nixpkgs/commit/2ad305b3cb0e3a6e2498af3e8735434604b7dd72)
+
+Triggered by @jackrosenberg (56937175)
+Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/45829170799/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- mullvad-vpn
+:white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- mullvad-vpn
+:white_check_mark: 1 package built:
+
+- mullvad
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mullvad
