@@ -1,17 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.itk: fix build with swig >= 4.5.0
-Date: Thu, 26 Nov 2026 19:00:57 +0000
-Message-ID: <593451.r6079272282@nixpkgs.nixlore.dev>
-In-Reply-To: <593451@nixpkgs.nixlore.dev>
-References: <593451@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi: when uaing a VPN vivaldi appears to require a build dependency on a font served by a site that blocks or limits VPNs
+Date: Thu, 26 Nov 2026 19:09:08 +0000
+Message-ID: <593420.c7201250269@nixpkgs.nixlore.dev>
+In-Reply-To: <593420@nixpkgs.nixlore.dev>
+References: <593420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593451#pullrequestreview-6079272282
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593420#issuecomment-7201250269
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yep, that did it. I'll update the details to reflect this. Still, it kinda sucks I can only upgrade my computer and my work broswer when off of a VPN.
+> 
+> Is there any chance we can package and serve those fonts from a different source?
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Yeah, I'm pretty sure #593521 is going to get merged. Its a downgrade but i think its still for the better considering the weird unfree license these fonts use. Also, IMO, pulling source files from internetarchive just feels wrong.
