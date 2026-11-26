@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.multidict: 6.7.1 -> 7.2.1
-Date: Wed, 25 Nov 2026 18:53:17 +0000
-Message-ID: <580101.merged.1795632797@nixpkgs.nixlore.dev>
-In-Reply-To: <580101@nixpkgs.nixlore.dev>
-References: <580101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] md-viewer: init at 0.3.22
+Date: Thu, 26 Nov 2026 15:49:03 +0000
+Message-ID: <580081.r6077029964@nixpkgs.nixlore.dev>
+In-Reply-To: <580081@nixpkgs.nixlore.dev>
+References: <580081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580101
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580081#pullrequestreview-6077029964
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 69c5a8532cb53b7433a6782a0301aa9aca9ddc13.
+Changes requested.
+
+Before reviewing any further, this PR has been given an "llm-assisted" tag but the PR description has removed the explicit acknowledgement of the Automation/AI policy that was included in the PR template.
+
+Can you please confirm how you have complied with the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)?
