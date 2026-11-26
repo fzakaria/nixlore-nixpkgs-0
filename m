@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftPackages.swift-asn1: 1.7.4 -> 1.7.5
+Subject: [PATCH 1/1] swiftPackages.swift-certificates: 1.21.1 -> 1.21.2
 Date: Thu, 26 Nov 2026 11:00:46 +0000
-Message-ID: <593563.patch.999464c8ee01@nixpkgs.nixlore.dev>
-In-Reply-To: <593563@nixpkgs.nixlore.dev>
-References: <593563@nixpkgs.nixlore.dev>
+Message-ID: <593564.patch.c7682aa68257@nixpkgs.nixlore.dev>
+In-Reply-To: <593564@nixpkgs.nixlore.dev>
+References: <593564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593563/commits/999464c8ee0185f713256fa44bbadf00fd1a7adf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593564/commits/c7682aa68257c65c37a8bf4e88aa8a6b294146ad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift/by-name/sw/swift-asn1/package.nix         | 4 ++--
+ .../compilers/swift/by-name/sw/swift-certificates/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
-index 39b4d5aa5d0f..8888d02645b4 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
-@@ -18,7 +18,7 @@ in
- # Swift-ASN1 is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix
+index e3ff48bb7c67..7f956597d68d 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix
+@@ -19,7 +19,7 @@ in
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "swift-asn1";
--  version = "1.7.4";
-+  version = "1.7.5";
+   pname = "swift-certificates";
+-  version = "1.21.1";
++  version = "1.21.2";
  
    outputs = [
      "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "apple";
-     repo = "swift-asn1";
+     repo = "swift-certificates";
      tag = finalAttrs.version;
--    hash = "sha256-oCy/c6UXUgM/dLf054kvkOtVtUXMCdFDRJwWIfhdlGc=";
-+    hash = "sha256-zSCZMP7uJq4M1IuM+lzUmyXHtBQms2UoaeWIUgnbVLA=";
+-    hash = "sha256-kDZ0YWvQHT0WaEvcGhPj7dXUgxgWHGu5d5vOGZ89Psg=";
++    hash = "sha256-hMJhooe5sEd6i3Uw3DsM9c5oDTkj+JitzKdOYjR590Y=";
    };
  
    postPatch = ''
