@@ -1,12 +1,12 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/93] alt-tab-macos: set meta.mainDarwinApp
-Date: Thu, 26 Nov 2026 10:36:31 +0000
-Message-ID: <593545.patch.517d711fb642@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/93] alt-tab-macos: adopt by eclairevoyant
+Date: Thu, 26 Nov 2026 10:36:32 +0000
+Message-ID: <593545.patch.e2c0ebc35c49@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/517d711fb64234d619b8241998d8d54d1fb2306b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/e2c0ebc35c49587fcf2839f783c78117a1dd84a4
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index 080e1b12f4b7..140d60fd1387 100644
+index 140d60fd1387..75d741e46825 100644
 --- a/pkgs/by-name/al/alt-tab-macos/package.nix
 +++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -380,6 +380,7 @@ stdenv.mkDerivation (finalAttrs: {
-       gpl3Plus
-       cc-by-40 # ShortcutRecorder
-     ];
-+    mainDarwinApp = "AltTab.app";
+@@ -384,6 +384,7 @@ stdenv.mkDerivation (finalAttrs: {
      mainProgram = "alt-tab";
      maintainers = with lib.maintainers; [
        _4evy
++      eclairevoyant
+       emilytrau
+       Br1ght0ne
+     ];
