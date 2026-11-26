@@ -1,71 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode: 1.149.0 -> 1.150.0
-Date: Wed, 09 Dec 2026 23:42:28 +0000
-Message-ID: <599805.c7569601399@nixpkgs.nixlore.dev>
-In-Reply-To: <599805@nixpkgs.nixlore.dev>
-References: <599805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: 4.10.4 -> 4.10.5
+Date: Thu, 26 Nov 2026 21:59:44 +0000
+Message-ID: <593877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599805#issuecomment-7569601399
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593877
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://github.com/weechat/weechat/releases/tag/v4.10.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 599805 --tests`
-Commit: `8aff1e5b2455484d8441ab7dc887d6bf7c16f3c9`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ⏩ 1 package marked as broken and skipped:
-
-- vscode.tests.vscode-remote-ssh
-
-  ✅ 3 packages built:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- vscode-with-extensions
-
-  ✅ 1 package built:
-
-- vscode
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-vscode-with-extensions
-<pre>https://cache.nixos.org/ib8akjd4a4crblhyzwwd8nmglk0nhvqh.narinfo
-https://nix-community.cachix.org/ib8akjd4a4crblhyzwwd8nmglk0nhvqh.narinfo
-https://temp-cache.nix-community.org/ib8akjd4a4crblhyzwwd8nmglk0nhvqh.narinfo
-
-Builder called die: Cannot wrap &#x27;/nix/store/k485gdysqlyadyjy5j5zhppirhmxp6jg-vscode-1.150.0/Applications/Visual Studio Code.app/Contents/MacOS/Electron&#x27; because it is not an executable file
-Backtrace:
-7 assertExecutable /nix/store/czn3qp9rdq26n7sr3dy79dfwgz4fz2xk-make-shell-wrapper-hook/nix-support/setup-hook
-46 makeShellWrapper /nix/store/czn3qp9rdq26n7sr3dy79dfwgz4fz2xk-make-shell-wrapper-hook/nix-support/setup-hook
-39 makeWrapper /nix/store/czn3qp9rdq26n7sr3dy79dfwgz4fz2xk-make-shell-wrapper-hook/nix-support/setup-hook
-10 source /nix/var/nix/builds/nix-24378-1271689298/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90
-1813 genericBuild /nix/store/r4w56qc4ha9jf0yi5gfdiwb51fzfyx45-stdenv-darwin/setup
-1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
-3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
-</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/593877
+base-commit: 3d9a5521626791ea4f53fdc56f0219338f1a76b6
