@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hgvs: 1.5.7 -> 2.0.0a0
-Date: Thu, 26 Nov 2026 10:07:00 +0000
-Message-ID: <593532.patch.c6520954c261@nixpkgs.nixlore.dev>
-In-Reply-To: <593532@nixpkgs.nixlore.dev>
-References: <593532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.fetchgit.dumb-http-signed-tag: restore dumb protocol testing
+Date: Thu, 26 Nov 2026 10:07:10 +0000
+Message-ID: <593518.c7188932562@nixpkgs.nixlore.dev>
+In-Reply-To: <593518@nixpkgs.nixlore.dev>
+References: <593518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593532/commits/c6520954c2610a42804499eb94817dad1728fb9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593518#issuecomment-7188932562
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hgvs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · deae753219bf6a516797aa7e8b8af7029019f1d6 → 44319ba924be9fc1b0f128457866c6eef48e9e4a
+```sh
+npb -s x86_64-linux --base deae753219bf6a516797aa7e8b8af7029019f1d6 --head 2074cc672349f14240fb7ea90d509e0b643e9dd4 --patch 2074cc672349f14240fb7ea90d509e0b643e9dd4...44319ba924be9fc1b0f128457866c6eef48e9e4a
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/development/python-modules/hgvs/default.nix b/pkgs/development/python-modules/hgvs/default.nix
-index ca164ea04370..38c8a5a23118 100644
---- a/pkgs/development/python-modules/hgvs/default.nix
-+++ b/pkgs/development/python-modules/hgvs/default.nix
-@@ -16,14 +16,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "hgvs";
--  version = "1.5.7";
-+  version = "2.0.0a0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "biocommons";
-     repo = "hgvs";
-     tag = finalAttrs.version;
--    hash = "sha256-vW/gsLDq2wbvqa3535WLPy/qbSEIhXS/3tBU2CHy4P8=";
-+    hash = "sha256-WM/023sNzcn+mwaL3POdfSJ/pkscXNDwZ9NyU0doTd0=";
-   };
- 
-   build-system = [
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `tests.fetchgit.dumb-http-signed-tag`
