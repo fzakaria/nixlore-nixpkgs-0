@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octo-sts: 0.12.0 -> 0.14.4
-Date: Thu, 26 Nov 2026 18:39:50 +0000
-Message-ID: <593757.patch.2e0501da88c4@nixpkgs.nixlore.dev>
-In-Reply-To: <593757@nixpkgs.nixlore.dev>
-References: <593757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: allow multiple ech configurations
+Date: Thu, 26 Nov 2026 18:40:13 +0000
+Message-ID: <593758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593757/commits/2e0501da88c40dc875b5f129725a7bf572a6712e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593758
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a23ed0a39d3771539a0a7295a843daeeff875b6)
----
- pkgs/by-name/oc/octo-sts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Possible per https://community.nginx.org/t/clarify-ssl-ech-file-ordering-first-file-affects-ech-retry-configs/9087
 
-diff --git a/pkgs/by-name/oc/octo-sts/package.nix b/pkgs/by-name/oc/octo-sts/package.nix
-index 44a546462366..c6a071d31e65 100644
---- a/pkgs/by-name/oc/octo-sts/package.nix
-+++ b/pkgs/by-name/oc/octo-sts/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "octo-sts";
--  version = "0.12.0";
-+  version = "0.14.4";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ buildGo127Module (finalAttrs: {
-     owner = "octo-sts";
-     repo = "app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qYLOxZ6hwsI59Brhfajhb2UOpzv4AG9v+gDxLRDrxNA=";
-+    hash = "sha256-B3hd/mP8fxOSyltrh4ySn16rEkiUjJ2ZpTDxETMjrjY=";
-   };
- 
--  vendorHash = "sha256-RQe4gC77C3pZvV9/YeiXIVYAq9SFbLay6mwqK6BudzM=";
-+  vendorHash = "sha256-eHGQwnshnC8YGcGtpLMwyTBlM/t/YD82mE/Bmp2oB/g=";
- 
-   # Upstream publishes container images for these two components.
-   subPackages = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593758
+base-commit: 5d1455bfdfd49af623abba73011fd0c47063c6f9
