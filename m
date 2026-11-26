@@ -1,47 +1,60 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydeako-community: init at 0.7.1
-Date: Thu, 26 Nov 2026 20:14:40 +0000
-Message-ID: <593811.c7202452302@nixpkgs.nixlore.dev>
-In-Reply-To: <593811@nixpkgs.nixlore.dev>
-References: <593811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tkmm: 2.0.0-beta3 -> 2.2.2, modernize, use .NET 10
+Date: Thu, 26 Nov 2026 20:16:24 +0000
+Message-ID: <593813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593811#issuecomment-7202452302
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593813
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+https://github.com/NixOS/nixpkgs/issues/593430
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Changelog: https://github.com/TKMM-Team/Tkmm/releases/tag/v2.2.2 (too lazy to link them all)
+Diff: https://github.com/TKMM-Team/Tkmm/compare/v2.0.0-beta3...v2.2.2
 
-Command: `nixpkgs-review pr 593811`
-Commit: [`cc5428119614ea0b3a181782802d73078a04cca7`](https://github.com/NixOS/nixpkgs/commit/cc5428119614ea0b3a181782802d73078a04cca7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc5428119614ea0b3a181782802d73078a04cca7..pull/593811/head))
-Merge: [`80538070b4fae5031fb8b2205b1a96db62c49af8`](https://github.com/NixOS/nixpkgs/commit/80538070b4fae5031fb8b2205b1a96db62c49af8)
+- Bumped to latest
+- Modernized
+- Dropped patch. Builds and works fine without it
+- X11 libs are already provided in Avalonia.X11, so drop them here
+- Addresses update failures: https://nixpkgs-update-logs.nixos.org/tkmm/2026-11-17.log
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45888758376/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.pydeako-community
-- python313Packages.pydeako-community
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.pydeako-community
-- python313Packages.pydeako-community
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- python314Packages.pydeako-community
-:white_check_mark: 1 package built:
-
-- python313Packages.pydeako-community
+GitHub: https://github.com/NixOS/nixpkgs/pull/593813
+base-commit: 8ba932c3f6b1582e672fc7795d7ca2f3616b836d
