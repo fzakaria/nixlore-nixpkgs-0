@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/incus/virtual-machine: add qemuImage dummy option
-Date: Thu, 26 Nov 2026 10:56:15 +0000
-Message-ID: <593429.c7190037782@nixpkgs.nixlore.dev>
-In-Reply-To: <593429@nixpkgs.nixlore.dev>
-References: <593429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.5.11 -> 6.5.12
+Date: Thu, 26 Nov 2026 10:59:49 +0000
+Message-ID: <593455.r6072944721@nixpkgs.nixlore.dev>
+In-Reply-To: <593455@nixpkgs.nixlore.dev>
+References: <593455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593429#issuecomment-7190037782
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593455#pullrequestreview-6072944721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593558
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
