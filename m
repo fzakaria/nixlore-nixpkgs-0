@@ -1,38 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pythonMetadataCheckHook: don't run when `pyproject = false`
-Date: Thu, 26 Nov 2026 17:42:09 +0000
-Message-ID: <593737.patch.444fdc84ba57@nixpkgs.nixlore.dev>
-In-Reply-To: <593737@nixpkgs.nixlore.dev>
-References: <593737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] adno: 1.0.9 -> 1.1.2
+Date: Thu, 26 Nov 2026 17:42:18 +0000
+Message-ID: <593738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593737/commits/444fdc84ba574011ff426714d1547ed13ef98bf1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/mk-python-derivation.nix         | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593039.
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 20ff511200ca..5d7f847c6528 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -349,9 +349,12 @@ lib.extendMkDerivation {
-         # This is a test, however, it should be ran independent of the checkPhase and checkInputs
-         pythonImportsCheckHook
-       ]
--      ++ optionals (finalAttrs ? "pname" && finalAttrs ? "version" && !isBootstrapPackage) [
--        pythonMetadataCheckHook
--      ]
-+      ++
-+        optionals
-+          (finalAttrs ? "pname" && finalAttrs ? "version" && !isBootstrapPackage && pyproject != false)
-+          [
-+            pythonMetadataCheckHook
-+          ]
-       ++ optionals (python.pythonAtLeast "3.3") [
-         # Optionally enforce PEP420 for python3
-         pythonNamespacesHook
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593738
+base-commit: 2a9e104c9939b20cf7b50aef6fc79354ead0104b
