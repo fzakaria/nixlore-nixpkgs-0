@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cloup: 3.1.0 -> 4.0.0
-Date: Thu, 26 Nov 2026 00:58:53 +0000
-Message-ID: <592082.rc4702696060@nixpkgs.nixlore.dev>
-In-Reply-To: <592082.patch.ae599316ee48@nixpkgs.nixlore.dev>
-References: <592082@nixpkgs.nixlore.dev> <592082.patch.ae599316ee48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome: add sh to wrapper path
+Date: Thu, 26 Nov 2026 02:00:01 +0000
+Message-ID: <592099.r6067553830@nixpkgs.nixlore.dev>
+In-Reply-To: <592099@nixpkgs.nixlore.dev>
+References: <592099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592082#discussion_r4702696060
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592099#pullrequestreview-6067553830
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
-> @@ -2,31 +2,37 @@
-> [...]
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "cloup";
-> -  version = "3.1.0";
-> +  version = "4.0.0";
->    pyproject = true;
->  
->    src = fetchPypi {
+Approved.
 
-Mind switching to fetchFromGitHub, which is preferred over fetchPypi?
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
