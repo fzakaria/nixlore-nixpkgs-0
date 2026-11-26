@@ -1,49 +1,67 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.axisregistry: 0.4.20 -> 0.6.0
-Date: Thu, 26 Nov 2026 17:58:24 +0000
-Message-ID: <593745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.axisregistry: 0.4.20 -> 0.6.0
+Date: Thu, 26 Nov 2026 17:58:25 +0000
+Message-ID: <593745.patch.02b6639c4540@nixpkgs.nixlore.dev>
+In-Reply-To: <593745@nixpkgs.nixlore.dev>
+References: <593745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593745/commits/02b6639c45406c3a96edfe9b627aeb6b89a3f9f9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593745
-base-commit: e3073563f346a5c82effc4242aac5ef219a9191e
+ .../python-modules/axisregistry/default.nix    | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
+index 823d92eded58..f1d099b397e2 100644
+--- a/pkgs/development/python-modules/axisregistry/default.nix
++++ b/pkgs/development/python-modules/axisregistry/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   fonttools,
+   protobuf,
+   gfmetadata,
+@@ -9,14 +9,16 @@
+   setuptools-scm,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "axisregistry";
+-  version = "0.4.20";
++  version = "0.6.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-y+x/EUp+LPVkviXKok3pg/mPxpzSiuYimIL27Xm4G28=";
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "axisregistry";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EE5EzHBzah8shB95D5SeNFXgH0CLXG++y9jMzORLc2U=";
+   };
+ 
+   # Relax the dependency on protobuf 3. Other packages in the Google Fonts
+@@ -42,11 +44,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Google Fonts registry of OpenType variation axis tags";
+     homepage = "https://github.com/googlefonts/axisregistry";
+-    changelog = "https://github.com/googlefonts/axisregistry/releases/tag/v${version}";
++    changelog = "https://github.com/googlefonts/axisregistry/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       danc86
+       jopejoe1
+     ];
+   };
+-}
++})
