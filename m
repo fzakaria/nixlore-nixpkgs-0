@@ -1,31 +1,35 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] wootility: add debtquity as maintainer
-Date: Thu, 26 Nov 2026 23:43:59 +0000
-Message-ID: <593907.patch.1ff0a0afaead@nixpkgs.nixlore.dev>
-In-Reply-To: <593907@nixpkgs.nixlore.dev>
-References: <593907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pairdrop: 1.11.2 -> 1.11.3
+Date: Thu, 26 Nov 2026 23:44:48 +0000
+Message-ID: <593882.r6081618783@nixpkgs.nixlore.dev>
+In-Reply-To: <593882@nixpkgs.nixlore.dev>
+References: <593882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593907/commits/1ff0a0afaeadc98947ded36af5d8e23a9aed098d
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593882#pullrequestreview-6081618783
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add self to maintainers list to test/maintain darwin compatibility
----
- pkgs/by-name/wo/wootility/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/wo/wootility/package.nix b/pkgs/by-name/wo/wootility/package.nix
-index 3e356c3f2c80..045b2a00eeb3 100644
---- a/pkgs/by-name/wo/wootility/package.nix
-+++ b/pkgs/by-name/wo/wootility/package.nix
-@@ -40,6 +40,7 @@ let
-       sodiboo
-       returntoreality
-       FlorianFranzen
-+      debtquity
-     ];
-     mainProgram = "wootility";
-   };
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593882 --tests`
+Commit: `f93bc07a4f5884cd48432395ccc475feb677d7c3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- pairdrop.tests.pairdrop
+
+  ✅ 1 package built:
+
+- pairdrop
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
