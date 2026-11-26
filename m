@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 8.3.3 -> 8.3.4
-Date: Thu, 26 Nov 2026 01:25:54 +0000
-Message-ID: <593336.c7179765742@nixpkgs.nixlore.dev>
-In-Reply-To: <593336@nixpkgs.nixlore.dev>
-References: <593336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyxnat: 1.6.4 -> 1.6.5
+Date: Thu, 26 Nov 2026 01:29:28 +0000
+Message-ID: <593320.c7179823152@nixpkgs.nixlore.dev>
+In-Reply-To: <593320@nixpkgs.nixlore.dev>
+References: <593320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593336#issuecomment-7179765742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593320#issuecomment-7179823152
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593336`
-Commit: [`b92c745bbe10c6ac7ec51a5adce347deb00bca60`](https://github.com/NixOS/nixpkgs/commit/b92c745bbe10c6ac7ec51a5adce347deb00bca60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b92c745bbe10c6ac7ec51a5adce347deb00bca60..pull/593336/head))
-Merge: [`868ea2ed444d27f15ac901bac473c8b1b759416d`](https://github.com/NixOS/nixpkgs/commit/868ea2ed444d27f15ac901bac473c8b1b759416d)
+Command: `nixpkgs-review pr 593320`
+Commit: [`f95fd12643be23d08192a04d733c00b2456e9d88`](https://github.com/NixOS/nixpkgs/commit/f95fd12643be23d08192a04d733c00b2456e9d88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f95fd12643be23d08192a04d733c00b2456e9d88..pull/593320/head))
+Merge: [`f335f4a392f8aa517fdab3eba743206d6f97741d`](https://github.com/NixOS/nixpkgs/commit/f335f4a392f8aa517fdab3eba743206d6f97741d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45734615055/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45735490095/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/swp6hqabwk63aafprwh3kp355mjc17dm-fly-8.3.4
+  /nix/store/c5x0kh5pbn30pk35c4s35gy3jlj4kv8q-python3.13-pyxnat-1.6.5-dist \
+  /nix/store/78d2nwjf1j8pqdys4h4x03b46fdsbrr5-python3.14-pyxnat-1.6.5 \
+  /nix/store/wd2fvs17xicwqckfxhwaykxs6fs6r7bz-python3.13-pyxnat-1.6.5 \
+  /nix/store/hfn85wf0q69n1h0dn0bnx1s5543zgc9x-python3.14-pyxnat-1.6.5-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mna4a2iccx35xp3p9bp4bz51xl3ajifh-fly-8.3.4
+  /nix/store/dq29wxrrrx6361ql1b5fvj770xhf1cll-python3.13-pyxnat-1.6.5 \
+  /nix/store/2nyb4fv2py1zmsmy0nr9cxhmajc5flv0-python3.13-pyxnat-1.6.5-dist \
+  /nix/store/0qygwjkkv5vfrhar58826bw677ksp4zl-python3.14-pyxnat-1.6.5 \
+  /nix/store/sy3cbzf02lm54lh0afy93d87sbxpv064-python3.14-pyxnat-1.6.5-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1q635d5rlyhs1w1x7zz3l41mknz5jfws-fly-8.3.4
+  /nix/store/hxv6amys46j2q7zss2yjrfwx03ya82am-python3.14-pyxnat-1.6.5 \
+  /nix/store/dp2dcp4wb5abrfvcp8i9r52jdr0vbz6n-python3.13-pyxnat-1.6.5 \
+  /nix/store/izlv9wamb60z3q257gcpn5wjj1sllqrp-python3.13-pyxnat-1.6.5-dist \
+  /nix/store/n9606fwdlmrkr53crr9hfh5lin2ka7bw-python3.14-pyxnat-1.6.5-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- fly
+- python314Packages.pyxnat
+- python313Packages.pyxnat
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- fly
+- python314Packages.pyxnat
+- python313Packages.pyxnat
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- fly
+- python313Packages.pyxnat
+- python314Packages.pyxnat
