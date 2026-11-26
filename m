@@ -1,15 +1,17 @@
-From: "TheKK" <TheKK@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.itk: fix build with swig >= 4.5.0
-Date: Thu, 26 Nov 2026 18:58:44 +0000
-Message-ID: <593451.c7201062281@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 19:00:57 +0000
+Message-ID: <593451.r6079272282@nixpkgs.nixlore.dev>
 In-Reply-To: <593451@nixpkgs.nixlore.dev>
 References: <593451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593451#issuecomment-7201062281
-X-GitHub-Login: TheKK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593451#pullrequestreview-6079272282
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Title updated
+Approved.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
