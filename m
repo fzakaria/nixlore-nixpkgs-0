@@ -1,51 +1,52 @@
-From: "cktiel" <cktiel@users.noreply.github.com>
+From: "Max Hille" <mh@lambdasoup.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/93] python3Packages.{graphql-core: 3.2.13 -> 3.3.2, gql: 4.0.0 -> 4.4.0}
-Date: Thu, 26 Nov 2026 10:36:27 +0000
-Message-ID: <593545@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/93] nixos/qt: link share/color-schemes into profiles
+Date: Thu, 26 Nov 2026 10:36:28 +0000
+Message-ID: <593545.patch.7649ce85883c@nixpkgs.nixlore.dev>
+In-Reply-To: <593545@nixpkgs.nixlore.dev>
+References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/7649ce85883c5a047a50a941399b826063611d57
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updated gql and graphql-core
-Resolves #593343
+Qt applications using the KDE platform theme resolve the color scheme
+named in `kdeglobals` via `QStandardPaths::locate(GenericDataLocation,
+"color-schemes/<name>.colors")`. Since the default `environment.pathsToLink`
+does not include `/share/color-schemes`, the `*.colors` files shipped by
+e.g. `kdePackages.breeze` are not linked into the per-user and system
+profiles, and plasma-integration falls back to BreezeLight:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+    Could not find color scheme "BreezeDark" falling back to BreezeLight
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+KColorSchemeModel, which lists available color schemes in KDE
+applications, uses the same lookup and finds none.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Link the directory when `qt.enable` is set.
 
+Assisted-by: pi coding agent (Mistral API, zai-glm-5-3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593545
-base-commit: 0fc7af4bf70ae1abb86e8f7fe00e2fafbe06dc23
+ nixos/modules/config/qt.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/config/qt.nix b/nixos/modules/config/qt.nix
+index 04aec113e2bb..512bd6c5e70a 100644
+--- a/nixos/modules/config/qt.nix
++++ b/nixos/modules/config/qt.nix
+@@ -199,6 +199,14 @@ in
+       QT_STYLE_OVERRIDE = lib.mkIf (cfg.style != null) cfg.style;
+     };
+ 
++    # Link color scheme files into the profiles so they are locatable via
++    # `QStandardPaths::locate(GenericDataLocation, "color-schemes")`.
++    # Used by e.g. plasma-integration (the platform theme set by
++    # `platformTheme = "kde"`) to resolve the scheme named in `kdeglobals`
++    # — falling back to BreezeLight with a warning otherwise — and by
++    # KColorSchemeModel to list available schemes in KDE applications.
++    environment.pathsToLink = [ "/share/color-schemes" ];
++
+     environment.profileRelativeSessionVariables =
+       let
+         qtVersions = with pkgs; [
