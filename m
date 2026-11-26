@@ -1,56 +1,24 @@
-From: "cktiel" <tiel@tuta.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 93/93] python3Packages.gql: 4.0.0 -> 4.4.0
-Date: Thu, 26 Nov 2026 10:38:00 +0000
-Message-ID: <593545.patch.7400b264fdf9@nixpkgs.nixlore.dev>
-In-Reply-To: <593545@nixpkgs.nixlore.dev>
-References: <593545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] bigquery-emulator: fix build with Go 1.27
+Date: Thu, 26 Nov 2026 10:41:29 +0000
+Message-ID: <593548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/7400b264fdf93872a18939316080f55d84b63dd3
-X-GitHub-Login: cktiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gql/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591193.
 
-diff --git a/pkgs/development/python-modules/gql/default.nix b/pkgs/development/python-modules/gql/default.nix
-index 2ece9094ad0f..89e4adf1fecd 100644
---- a/pkgs/development/python-modules/gql/default.nix
-+++ b/pkgs/development/python-modules/gql/default.nix
-@@ -3,7 +3,7 @@
-   aiofiles,
-   aiohttp,
-   anyio,
--  backoff,
-+  tenacity,
-   botocore,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -23,21 +23,21 @@
- 
- buildPythonPackage rec {
-   pname = "gql";
--  version = "4.0.0";
-+  version = "4.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "graphql-python";
-     repo = "gql";
-     tag = "v${version}";
--    hash = "sha256-bPdlFN6MRT6G9Mw2g2BBfsOGpQmT7pbRatpqa7CImSs=";
-+    hash = "sha256-JsW+bbMWa7lQcebbAczbfKS4uzmI8Q9uU/tvq6aoevE=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     anyio
--    backoff
-+    tenacity
-     graphql-core
-     yarl
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593548
+base-commit: 09e2956516b3f3ca742b1b8d308efaa133089351
