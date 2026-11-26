@@ -1,15 +1,59 @@
-From: "cktiel" <cktiel@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 84/93] unrar-free: 0.4.0 -> 0.7.0 (#593446)
-Date: Thu, 26 Nov 2026 10:37:51 +0000
-Message-ID: <593545.patch.b23987819326@nixpkgs.nixlore.dev>
+Subject: [PATCH 85/93] hailo1x-firmware: ship eula, clarify license
+Date: Thu, 26 Nov 2026 10:37:52 +0000
+Message-ID: <593545.patch.07ba4c057ede@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/b23987819326db6bcc18c1d76c34b783c1b2d456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/07ba4c057ede4722d56515c91b6fe92ad3444011
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b23987819326db6bcc18c1d76c34b783c1b2d456 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/ha/hailo1x-firmware/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hailo1x-firmware/package.nix b/pkgs/by-name/ha/hailo1x-firmware/package.nix
+index 33b33590e1e1..64b367ec92f7 100644
+--- a/pkgs/by-name/ha/hailo1x-firmware/package.nix
++++ b/pkgs/by-name/ha/hailo1x-firmware/package.nix
+@@ -15,6 +15,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-QZRSLHXEp9ziwa6+YcXYr/LzVLPd4HxGYRMIc5RTP8o=";
+   };
+ 
++  firmwareEula = fetchurl {
++    name = "hailo-firmware-eula-${finalAttrs.version}";
++    url = "https://raw.githubusercontent.com/hailo-ai/hailort/v${finalAttrs.version}/hailort/hailo_firmware_eula";
++    hash = "sha256-uaHLTHRuj7Eu1A3qQifuh5PCECrVNr5VqEE51JhMirg=";
++  };
++
+   dontUnpack = true; # flat directory structure
+   dontBuild = true;
+   dontFixup = true;
+@@ -26,6 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     mkdir -p $out/lib/firmware/hailo/hailo10h
+     tar -xzf $src -C $out/lib/firmware/hailo/hailo10h
++    install -Dm644 ${finalAttrs.firmwareEula} $out/share/licenses/$pname/LICENSE
+ 
+     runHook postInstall
+   '';
+@@ -35,8 +42,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Hailo 8 AI Accelerator firmware";
+     downloadPage = "https://github.com/hailo-ai/hailort-drivers/blob/hailo8/download_firmware.sh";
+-    # https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula
+-    license = lib.licenses.unfreeRedistributable;
++    license = lib.licenses.mkLicense {
++      shortName = "hailoEula";
++      fullName = "Hailo Firmware EULA";
++      url = "https://github.com/hailo-ai/hailort/blob/v${finalAttrs.version}/hailort/hailo_firmware_eula";
++      free = false;
++      redistributable = true;
++    };
+     inherit (linuxPackages.hailo1x.meta) maintainers;
+   };
+ })
