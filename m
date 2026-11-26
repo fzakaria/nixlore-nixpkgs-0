@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Thu, 26 Nov 2026 00:15:00 +0000
-Message-ID: <562905.c7178557520@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
+Date: Thu, 26 Nov 2026 14:24:17 +0000
+Message-ID: <563053.rc4709699445@nixpkgs.nixlore.dev>
+In-Reply-To: <563053.patch.fb7ba009b9db@nixpkgs.nixlore.dev>
+References: <563053@nixpkgs.nixlore.dev> <563053.patch.fb7ba009b9db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-7178557520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#discussion_r4709699445
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/45727250108).
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+> @@ -595,7 +596,7 @@ let
+>                sdl3
+>              ]
+>            )
+> -          ++ lib.optionals (editor && withMono) dotnet-sdk.packages
+> +          ++ lib.optionals (!useDotnetFromEnv && editor && withMono) dotnet-sdk.packages
+
+This appears to be the only change to the unwrapped package.  I don't understand how it works.  Are the packages not currently needed for the build?
