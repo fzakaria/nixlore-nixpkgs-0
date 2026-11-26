@@ -1,43 +1,55 @@
-From: "Mica White" <botahamec@tuta.io>
+From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/airsonic: fix user setting
-Date: Thu, 26 Nov 2026 02:33:19 +0000
-Message-ID: <593401.patch.a0efac77c2b7@nixpkgs.nixlore.dev>
-In-Reply-To: <593401@nixpkgs.nixlore.dev>
-References: <593401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-js: 2.5.317 -> 3.6.1
+Date: Thu, 26 Nov 2026 02:35:32 +0000
+Message-ID: <593402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593401/commits/a0efac77c2b70d51d81149cebe23a52cea4149ca
-X-GitHub-Login: botahamec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593402
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/airsonic.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Wiki.js v3 is a complete rewrite of Wiki.js v2
+https://js.wiki/blog/2026-wiki-js-3-release/
 
-diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
-index ce705146bc1f..22c0d527ebab 100644
---- a/nixos/modules/services/misc/airsonic.nix
-+++ b/nixos/modules/services/misc/airsonic.nix
-@@ -153,7 +153,7 @@ in
-           -jar ${cfg.war}
-         '';
-         Restart = "always";
--        User = "airsonic";
-+        User = cfg.user;
-         UMask = "0022";
-       };
-     };
-@@ -166,10 +166,9 @@ in
-       };
-     };
- 
--    users.users.airsonic = {
-+    users.users.${cfg.user} = {
-       description = "Airsonic service user";
-       group = "airsonic";
--      name = cfg.user;
-       home = cfg.home;
-       createHome = true;
-       isSystemUser = true;
+It's incompatible with Wiki.js v2 and upgrading requires fresh installation and migration of existing data
+Also the package is now built from source
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593402
+base-commit: 874504bc48cade0e3cc48e6e2c88a7c5f3dd8dbc
