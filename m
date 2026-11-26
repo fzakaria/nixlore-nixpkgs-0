@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pythonocc-core: enable swig 4.5 in cmake
-Date: Thu, 26 Nov 2026 20:28:38 +0000
-Message-ID: <593823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pythonocc-core: fix build with swig 4.5
+Date: Thu, 26 Nov 2026 20:28:39 +0000
+Message-ID: <593823.patch.554f71b60316@nixpkgs.nixlore.dev>
+In-Reply-To: <593823@nixpkgs.nixlore.dev>
+References: <593823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593823/commits/554f71b60316a6daca302ae630d336795b8f41da
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593288.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e6c28803ff0f7a79112a13455bda472f49a4dd5a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593823
-base-commit: 72838ff2a4b30b87b0685875dbcce13ce966f27b
+ pkgs/development/python-modules/pythonocc-core/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
+index 7e2b087c44e0..953aa4bb2e30 100644
+--- a/pkgs/development/python-modules/pythonocc-core/default.nix
++++ b/pkgs/development/python-modules/pythonocc-core/default.nix
+@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-fni6crPs58e8MUr2SfVHVD5nPFIEQcOfuAMLXJlWg88=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'find_package(SWIG 4.2.1...4.4.1 REQUIRED)' 'find_package(SWIG 4.2.1...4.5.1 REQUIRED)'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     swig
