@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 2.2.1 -> 3.0.0
+Subject: [PATCH 06/13] magnumclient: use default python3
 Date: Thu, 26 Nov 2026 21:21:58 +0000
-Message-ID: <593854.r6080587210@nixpkgs.nixlore.dev>
-In-Reply-To: <593854@nixpkgs.nixlore.dev>
-References: <593854@nixpkgs.nixlore.dev>
+Message-ID: <593855.patch.172bae411b8f@nixpkgs.nixlore.dev>
+In-Reply-To: <593855@nixpkgs.nixlore.dev>
+References: <593855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593854#pullrequestreview-6080587210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593855/commits/172bae411b8f578e0f517033d0931fb736df43cc
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8738d0ba8de..ecddeccebd6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5846,7 +5846,7 @@ with pkgs;
+   glanceclient = with python3Packages; toPythonApplication python-glanceclient;
+   heatclient = with python3Packages; toPythonApplication python-heatclient;
+   ironicclient = with python3Packages; toPythonApplication python-ironicclient;
+-  magnumclient = with python313Packages; toPythonApplication python-magnumclient;
++  magnumclient = with python3Packages; toPythonApplication python-magnumclient;
+   manilaclient = with python313Packages; toPythonApplication python-manilaclient;
+   mistralclient = with python313Packages; toPythonApplication python-mistralclient;
+   neutronclient = with python313Packages; toPythonApplication python-neutronclient;
