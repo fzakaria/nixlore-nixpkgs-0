@@ -1,50 +1,34 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission_4-qt: skip gui tests on darwin
-Date: Thu, 26 Nov 2026 02:24:40 +0000
-Message-ID: <593399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission_4-qt: skip gui tests on darwin
+Date: Thu, 26 Nov 2026 02:24:41 +0000
+Message-ID: <593399.patch.5f96e243b95b@nixpkgs.nixlore.dev>
+In-Reply-To: <593399@nixpkgs.nixlore.dev>
+References: <593399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593399/commits/5f96e243b95bcca9f48e804433e4e0dd0f4ab564
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593399
-base-commit: fbf1d5496dc7d14ad1caff5f4fb424ee70b759a5
+ pkgs/by-name/tr/transmission_4/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/tr/transmission_4/package.nix b/pkgs/by-name/tr/transmission_4/package.nix
+index 100ab7a2688b..705db8db3067 100644
+--- a/pkgs/by-name/tr/transmission_4/package.nix
++++ b/pkgs/by-name/tr/transmission_4/package.nix
+@@ -101,6 +101,11 @@ stdenv.mkDerivation (
+     __structuredAttrs = true;
+     doCheck = true;
+ 
++    # These tests fail in darwin sandbox.
++    checkFlags = optionals (stdenv.hostPlatform.isDarwin && enableQt) [
++      "ARGS=-E '^QT[.](add-data|main-window|dbus-interop)$$'"
++    ];
++
+     patches = [
+       ./0001-Skip-bundle-fixup.patch
+     ];
