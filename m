@@ -1,15 +1,24 @@
-From: "decipheredsystems" <decipheredsystems@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Thu, 26 Nov 2026 16:44:44 +0000
-Message-ID: <593714.patch.e1c85ba7dde1@nixpkgs.nixlore.dev>
-In-Reply-To: <593714@nixpkgs.nixlore.dev>
-References: <593714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ziglint: 0.8.3 -> 0.9.0
+Date: Thu, 26 Nov 2026 16:46:34 +0000
+Message-ID: <593715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593714/commits/e1c85ba7dde11a878019b778c82fea932d9a28b9
-X-GitHub-Login: decipheredsystems
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e1c85ba7dde11a878019b778c82fea932d9a28b9 is a merge and has no patch of its own.]
+Bot-based backport to `release-26.11`, triggered by a label in #593082.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593715
+base-commit: be1573fb9fbccc323cc4081d08ac5f60cec872ff
