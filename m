@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-bird-exporter: 1.7.1 -> 1.7.2
-Date: Thu, 26 Nov 2026 21:46:31 +0000
-Message-ID: <593868.patch.806d4b584b63@nixpkgs.nixlore.dev>
-In-Reply-To: <593868@nixpkgs.nixlore.dev>
-References: <593868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] llvmPackages_23.libllvm: disable dsymutil codesign test
+Date: Thu, 26 Nov 2026 21:46:36 +0000
+Message-ID: <593869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593868/commits/806d4b584b639c11166d6c27fc3488c3786aa959
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-bird-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #552246.
 
-diff --git a/pkgs/by-name/pr/prometheus-bird-exporter/package.nix b/pkgs/by-name/pr/prometheus-bird-exporter/package.nix
-index 37aac2bf4e1f..c34069f89a61 100644
---- a/pkgs/by-name/pr/prometheus-bird-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-bird-exporter/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bird-exporter";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "czerwonk";
-     repo = "bird_exporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7JAQogb5L5DaNrz4oHbPRlPiostSbNZZP12YpyvMJ3A=";
-+    hash = "sha256-JwzC+XVHT91qRHSSk8ARwKhlz8wK88MB1SpJ0+Bb7cc=";
-   };
- 
--  vendorHash = "sha256-7LvXpLHaa1lXqULn4lDcPwg58Ue2RGFp7BM7ytQZPd8=";
-+  vendorHash = "sha256-u5dNhZal7YwRYBaR4+1P5MloDzeIDVMRQhcm7Q+Lkeo=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) bird; };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593869
+base-commit: 65a254931dad3198577698c6bf74275948e2b13c
