@@ -1,48 +1,24 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mailhog: use binary wrapper for sendmail
+Subject: [PATCH 0/1] [Backport release-26.11] lightningcss: fix darwin build with system jemalloc
 Date: Thu, 26 Nov 2026 20:46:22 +0000
-Message-ID: <593833.patch.256db6c2dc6c@nixpkgs.nixlore.dev>
-In-Reply-To: <593833@nixpkgs.nixlore.dev>
-References: <593833@nixpkgs.nixlore.dev>
+Message-ID: <593834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593833/commits/256db6c2dc6ccc650c0e3c7d9ab3f573f815a5fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593834
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After #570085 the build for this module fails because mailhog-sendmail
-is a shell script. This commit changes this to makeBinaryWrapper which
-turns into an executable instead.
+Bot-based backport to `release-26.11`, triggered by a label in #589902.
 
-(cherry picked from commit a610c059aa4f9c95713705b5bb70005ced8d3957)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/services/mail/mailhog.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/mail/mailhog.nix b/nixos/modules/services/mail/mailhog.nix
-index 038f5f0bbf2f..89e3e8b2e15e 100644
---- a/nixos/modules/services/mail/mailhog.nix
-+++ b/nixos/modules/services/mail/mailhog.nix
-@@ -18,9 +18,17 @@ let
-     ++ cfg.extraArgs
-   );
- 
--  mhsendmail = pkgs.writeShellScriptBin "mailhog-sendmail" ''
--    exec ${lib.getExe pkgs.mailhog} sendmail $@
--  '';
-+  mhsendmail =
-+    pkgs.runCommand "mailhog-sendmail"
-+      {
-+        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-+        meta.mainProgram = "mailhog-sendmail";
-+      }
-+      ''
-+        mkdir -p $out/bin
-+        makeBinaryWrapper ${lib.getExe pkgs.mailhog} $out/bin/mailhog-sendmail \
-+          --add-flags sendmail
-+      '';
- in
- {
-   ###### interface
+GitHub: https://github.com/NixOS/nixpkgs/pull/593834
+base-commit: 5cd93c039378237d2b85f4c972bb9f1854e5cb7e
