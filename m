@@ -1,47 +1,44 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.cuda: fix build with cuda 13
-Date: Thu, 26 Nov 2026 21:22:37 +0000
-Message-ID: <593857.patch.77b2007adb3a@nixpkgs.nixlore.dev>
-In-Reply-To: <593857@nixpkgs.nixlore.dev>
-References: <593857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrb-338: init at 2026.1204.1105
+Date: Thu, 26 Nov 2026 21:24:01 +0000
+Message-ID: <593842.c7203689045@nixpkgs.nixlore.dev>
+In-Reply-To: <593842@nixpkgs.nixlore.dev>
+References: <593842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593857/commits/77b2007adb3a9504cb94942a8a805a926df68df6
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593842#issuecomment-7203689045
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .../haskell-modules/configuration-nix.nix       | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ba807521addf..d66f66171d91 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -236,12 +236,17 @@ builtins.intersectAttrs super {
-   # CUDA needs help finding the SDK headers and libraries.
-   cuda = overrideCabal (drv: {
-     extraLibraries = (drv.extraLibraries or [ ]) ++ [ pkgs.linuxPackages.nvidia_x11 ];
--    configureFlags = (drv.configureFlags or [ ]) ++ [
--      "--extra-lib-dirs=${pkgs.cudaPackages.cuda_cudart}/lib/stubs"
--      "--extra-include-dirs=${pkgs.cudaPackages.cuda_cudart}/include"
--      "--extra-include-dirs=${pkgs.cudaPackages.cuda_nvcc}/include"
--      "--extra-include-dirs=${pkgs.cudaPackages.cuda_profiler_api.include}/include"
--    ];
-+    configureFlags =
-+      (drv.configureFlags or [ ])
-+      ++ [
-+        "--extra-lib-dirs=${pkgs.cudaPackages.cuda_cudart}/lib/stubs"
-+        "--extra-include-dirs=${pkgs.cudaPackages.cuda_cudart}/include"
-+        "--extra-include-dirs=${pkgs.cudaPackages.cuda_nvcc}/include"
-+        "--extra-include-dirs=${pkgs.cudaPackages.cuda_profiler_api.include}/include"
-+      ]
-+      ++ lib.optionals (pkgs.cudaPackages.cudaAtLeast "13.0") [
-+        "--extra-include-dirs=${pkgs.cudaPackages.cuda_crt}/include"
-+      ];
-     preConfigure = ''
-       export CUDA_PATH=${pkgs.cudaPackages.cuda_cudart}
-     '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 593842`
+Commit: [`e651019f2b2d1242e84b4d9b7ce803128b98975c`](https://github.com/NixOS/nixpkgs/commit/e651019f2b2d1242e84b4d9b7ce803128b98975c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e651019f2b2d1242e84b4d9b7ce803128b98975c..pull/593842/head))
+Merge: [`3e148d33a1dd2d0d8c5b6b7d2fd8b76d16f67069`](https://github.com/NixOS/nixpkgs/commit/3e148d33a1dd2d0d8c5b6b7d2fd8b76d16f67069)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/45894876733/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- openrb-338
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- openrb-338
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
