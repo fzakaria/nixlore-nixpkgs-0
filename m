@@ -1,29 +1,24 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: make applications a folder (#592785)
-Date: Thu, 26 Nov 2026 13:57:30 +0000
-Message-ID: <592791.rc4709369856@nixpkgs.nixlore.dev>
-In-Reply-To: <592791.patch.cdd5eb06755e@nixpkgs.nixlore.dev>
-References: <592791@nixpkgs.nixlore.dev> <592791.patch.cdd5eb06755e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcdr: 2.4.0 -> 2.5.0
+Date: Thu, 26 Nov 2026 14:23:09 +0000
+Message-ID: <592776.c7194744653@nixpkgs.nixlore.dev>
+In-Reply-To: <592776@nixpkgs.nixlore.dev>
+References: <592776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592791#discussion_r4709369856
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592776#issuecomment-7194744653
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
-> @@ -255,7 +255,8 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      ln -s $out/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
->  
-> -    ln -s "$desktopItem/share/applications" $out/share/
-> +    mkdir -p "$out/share/applications"
-
-`symlinkJoin` with Spotify still drops `discord.desktop` because the FHS wrapper symlinks all of `share`. Both launchers show up with this change in `package.nix`:
-
-```diff
--      ln -s ${finalUnwrapped}/share $out/share
-+      mkdir -p "$out/share"
-+      cp -rs "${finalUnwrapped}/share/." "$out/share/"
+```
+┃ error: Cannot build '/nix/store/4i6bhnz55pihkwarw1r00f60fq4gil4m-fastcdr-2.5.0.drv'.
+┃        Reason: 1 dependency failed.
+┃        Output paths:
+┃          /nix/store/86d4pgikmsz3w187lspgb78axh446qvm-fastcdr-2.5.0
+┃          /nix/store/mq8lyh52jg7vd8y3l352mbw4ja0jbhkv-fastcdr-2.5.0-doc
+┃ error: hash mismatch in fixed-output derivation '/nix/store/vh7yd28m0sjgavqhams18pysdddxzs79-source.drv':
+┃          specified: sha256-N0p98WJ2vz7svhR30LLLsGPtouXmgLd8B6nJrIDcSGs=
+┃             got:    sha256-pIDXeZNllda010T9/arRgvtM3ar9/pAYvhcN7YbD30g=
 ```
