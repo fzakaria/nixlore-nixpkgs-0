@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.75 -> 8.1.4
-Date: Thu, 26 Nov 2026 03:25:08 +0000
-Message-ID: <591454.merged.1795663508@nixpkgs.nixlore.dev>
-In-Reply-To: <591454@nixpkgs.nixlore.dev>
-References: <591454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedink: fix update script
+Date: Thu, 26 Nov 2026 18:27:44 +0000
+Message-ID: <591456.merged.1795717664@nixpkgs.nixlore.dev>
+In-Reply-To: <591456@nixpkgs.nixlore.dev>
+References: <591456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591454
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591456
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1614f9685c9d88e45c694629106acdd3f34c609.
+Merged into master as 782deeab1dc53426bedd4942183ab701404f3644.
