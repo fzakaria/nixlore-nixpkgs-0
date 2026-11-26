@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg.directories: enable by default on stateVersion >= 27.05
-Date: Wed, 25 Nov 2026 20:48:41 +0000
-Message-ID: <584936.reopened.1795639721@nixpkgs.nixlore.dev>
-In-Reply-To: <584936@nixpkgs.nixlore.dev>
-References: <584936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: 2.70.0 -> 2.74.0
+Date: Thu, 26 Nov 2026 16:30:11 +0000
+Message-ID: <584928.c7197729632@nixpkgs.nixlore.dev>
+In-Reply-To: <584928@nixpkgs.nixlore.dev>
+References: <584928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584928#issuecomment-7197729632
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+already in python-updates
