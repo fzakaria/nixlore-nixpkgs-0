@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: fix permission issues
-Date: Thu, 19 Nov 2026 17:33:31 +0000
-Message-ID: <548313.merged.1795109611@nixpkgs.nixlore.dev>
-In-Reply-To: <548313@nixpkgs.nixlore.dev>
-References: <548313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xtool: init at 1.24.0
+Date: Thu, 26 Nov 2026 20:16:04 +0000
+Message-ID: <548520.c7202476753@nixpkgs.nixlore.dev>
+In-Reply-To: <548520@nixpkgs.nixlore.dev>
+References: <548520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#issuecomment-7202476753
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4f335c64d8a5097f9b146f38d65f22aee669c9f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2026-11-25-documentation-team-meeting-notes/81426/1
