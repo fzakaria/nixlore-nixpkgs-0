@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ty: 0.0.110 -> 0.0.115
-Date: Thu, 26 Nov 2026 20:57:44 +0000
-Message-ID: <593841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ty: 0.0.110 -> 0.0.115
+Date: Thu, 26 Nov 2026 20:57:45 +0000
+Message-ID: <593841.patch.b8d038f212db@nixpkgs.nixlore.dev>
+In-Reply-To: <593841@nixpkgs.nixlore.dev>
+References: <593841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593841/commits/b8d038f212db41e4f16da4f2073418a6972b48fb
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,40 +20,38 @@ Changelog:
 - https://github.com/astral-sh/ty/releases/tag/0.0.115
 
 Diff: https://github.com/astral-sh/ty/compare/0.0.110...0.0.115
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593841
-base-commit: 210ff1bcc6d476bac9e72640fd5351fbbf743e7b
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 86c14e81d3a1..9704e8d6575e 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -20,7 +20,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.110";
++  version = "0.0.115";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-c/9FGrglGNHy4LbargEtiF1LtSFAxvHtxNmlIu1mMnY=";
++    hash = "sha256-j7gPCNWEhfZ2XS/CJ/WKuoePbEhXx1w40hIH4e+J2kQ=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-JkbKbhBcXH+39Z9vNJT6FWDLgZ/xFLEWXPMP9pWOmEo=";
++  cargoHash = "sha256-wNzsB+XV2GZ5jeoCerDsA2Aa4zcxnPsiu6cFRJ45pyE=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
