@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad-vpn: 2026.5 -> 2026.6
-Date: Thu, 26 Nov 2026 13:23:16 +0000
-Message-ID: <588603.c7193279632@nixpkgs.nixlore.dev>
-In-Reply-To: <588603@nixpkgs.nixlore.dev>
-References: <588603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humility: drop
+Date: Thu, 26 Nov 2026 13:24:04 +0000
+Message-ID: <588602.r6074891474@nixpkgs.nixlore.dev>
+In-Reply-To: <588602@nixpkgs.nixlore.dev>
+References: <588602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603#issuecomment-7193279632
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588602#pullrequestreview-6074891474
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593628 — 1 commit skipped (target already contains changes)
+Approved.
+
+- Checked that it is indeed empty for more than a year.
+- Diff LGTM
+
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
