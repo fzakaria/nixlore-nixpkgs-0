@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rekor-cli: 1.6.1 -> 1.6.5
-Date: Thu, 26 Nov 2026 10:45:35 +0000
-Message-ID: <593551.patch.30756e6ca5c7@nixpkgs.nixlore.dev>
-In-Reply-To: <593551@nixpkgs.nixlore.dev>
-References: <593551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] bigquery-emulator: fix build with Go 1.27
+Date: Thu, 26 Nov 2026 10:48:20 +0000
+Message-ID: <593548.r6072767057@nixpkgs.nixlore.dev>
+In-Reply-To: <593548@nixpkgs.nixlore.dev>
+References: <593548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593551/commits/30756e6ca5c75c51596dc34cac4c9179353a6afb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593548#pullrequestreview-6072767057
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rekor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index 2ed71fd0c5aa..c86dd48ee080 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -15,13 +15,13 @@ let
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "1.6.1";
-+      version = "1.6.5";
- 
-       src = fetchFromGitHub {
-         owner = "sigstore";
-         repo = "rekor";
-         rev = "v${version}";
--        hash = "sha256-mQzd4tlOsb535wqzrwOQDNnkqn9MuvwXz3PnSmSl17s=";
-+        hash = "sha256-yoS0lLT/Fy0Qwy8kDRZemrSNqUteEuraBKkB0rUCeNM=";
-         # populate values that require us to use git. By doing this in postFetch we
-         # can delete .git afterwards and maintain better reproducibility of the src.
-         leaveDotGit = true;
-@@ -34,7 +34,7 @@ let
-         '';
-       };
- 
--      vendorHash = "sha256-T0ZFLhI57uQvkN0+UjKTxO/uLyWRgBW2f9KcxA/zZDY=";
-+      vendorHash = "sha256-ZOHOk9kccsvhGXWaH4FEt8y0MpbxI/aqGXSdyai+qzw=";
- 
-       nativeBuildInputs = [ installShellFiles ];
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593548 --tests`
+Commit: `ff6d85c062eabe4fc485573ca860f098fd05fd76`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bigquery-emulator
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
