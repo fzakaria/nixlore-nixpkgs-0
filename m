@@ -1,19 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vectorscan: execute popcnt instruction on machine not supporting it.
-Date: Thu, 26 Nov 2026 07:09:46 +0000
-Message-ID: <590951.c7185161174@nixpkgs.nixlore.dev>
-In-Reply-To: <590951@nixpkgs.nixlore.dev>
-References: <590951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.28.10 -> 0.28.11
+Date: Thu, 26 Nov 2026 11:48:43 +0000
+Message-ID: <590936.merged.1795693723@nixpkgs.nixlore.dev>
+In-Reply-To: <590936@nixpkgs.nixlore.dev>
+References: <590936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590951#issuecomment-7185161174
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590936
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/opnsense/ports/issues/323
-
-Of note that they seems to have a parch, thought I'm sure it could be made better by just removing the -sse4.2 flag and calling the remaining intrinsics call via SIMDe.
-
-(untested)
+Merged into master as 03b2862e40f53fe61736bb1e7df9099102354e66.
