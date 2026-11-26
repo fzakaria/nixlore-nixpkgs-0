@@ -1,19 +1,21 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] headscale: 0.29.7 -> 0.29.8
-Date: Thu, 26 Nov 2026 23:52:54 +0000
-Message-ID: <593884.r6081713247@nixpkgs.nixlore.dev>
-In-Reply-To: <593884@nixpkgs.nixlore.dev>
-References: <593884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-updater/update-source-version: split an error case
+Date: Thu, 26 Nov 2026 23:54:04 +0000
+Message-ID: <593910.r6081726814@nixpkgs.nixlore.dev>
+In-Reply-To: <593910@nixpkgs.nixlore.dev>
+References: <593910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593884#pullrequestreview-6081713247
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593910#pullrequestreview-6081726814
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Didn't test but diff looks good.
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Should we compare `oldHashEscaped` instead? But it may be equivalent since escaping the temp hash does not change it?
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
