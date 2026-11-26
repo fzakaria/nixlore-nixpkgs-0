@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 6.0.0 -> 6.2.0
-Date: Thu, 26 Nov 2026 01:44:33 +0000
-Message-ID: <593271.c7180078553@nixpkgs.nixlore.dev>
-In-Reply-To: <593271@nixpkgs.nixlore.dev>
-References: <593271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.35 -> 3.5.36
+Date: Thu, 26 Nov 2026 01:45:46 +0000
+Message-ID: <593291.c7180101678@nixpkgs.nixlore.dev>
+In-Reply-To: <593291@nixpkgs.nixlore.dev>
+References: <593291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593271#issuecomment-7180078553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593291#issuecomment-7180101678
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593271`
-Commit: [`9ef85b1791c5e282bb9d6aeacc18262105c67da2`](https://github.com/NixOS/nixpkgs/commit/9ef85b1791c5e282bb9d6aeacc18262105c67da2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ef85b1791c5e282bb9d6aeacc18262105c67da2..pull/593271/head))
-Merge: [`08f0f33251652508b3c9c8646663aedd9df9264e`](https://github.com/NixOS/nixpkgs/commit/08f0f33251652508b3c9c8646663aedd9df9264e)
+Command: `nixpkgs-review pr 593291`
+Commit: [`911f68f035dd1a8950751bdbdd0f0cfa28624c60`](https://github.com/NixOS/nixpkgs/commit/911f68f035dd1a8950751bdbdd0f0cfa28624c60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/911f68f035dd1a8950751bdbdd0f0cfa28624c60..pull/593291/head))
+Merge: [`0c852002b0d3e56489c44c1c95c02237ac473719`](https://github.com/NixOS/nixpkgs/commit/0c852002b0d3e56489c44c1c95c02237ac473719)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45737033149/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45736231698/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/g0073cc2a0l8i59nj5ly1gaqcyk00jc8-gitea-actions-runner-6.0.1
+  /nix/store/dp50hq7n6r6gly6rnsmjlydsnddh2klr-etcd-3.5.36
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y01fq7fnq6slnfc8zf8zr2n31prlpwr2-gitea-actions-runner-6.0.1
+  /nix/store/274s1qljahl23bqc5b38my6bb7cnhax9-etcd-3.5.36
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8l073h000xkjiq8q6f54vx3v4wy1nghn-gitea-actions-runner-6.0.1
+  /nix/store/bmxsrz07160glzn38mxiwl8vbbyzzvk7-etcd-3.5.36
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gitea-actions-runner
+- etcd_3_5
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- gitea-actions-runner
+- etcd_3_5
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- gitea-actions-runner
+- etcd_3_5
