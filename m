@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "soto" <soto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collabora-online: security issues < 25.04.11
-Date: Mon, 23 Nov 2026 10:56:32 +0000
-Message-ID: <581352.closed.1795431392@nixpkgs.nixlore.dev>
-In-Reply-To: <581352@nixpkgs.nixlore.dev>
-References: <581352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] topf: init at 0.6.2
+Date: Thu, 26 Nov 2026 13:04:59 +0000
+Message-ID: <559285.r6074617297@nixpkgs.nixlore.dev>
+In-Reply-To: <559285@nixpkgs.nixlore.dev>
+References: <559285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581352
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285#pullrequestreview-6074617297
+X-GitHub-Login: soto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: soto <soto@users.noreply.github.com>
