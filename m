@@ -1,15 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] zapzap: backport updates to nixos-26.05
-Date: Thu, 26 Nov 2026 12:44:03 +0000
-Message-ID: <593578.merged.1795697043@nixpkgs.nixlore.dev>
-In-Reply-To: <593578@nixpkgs.nixlore.dev>
-References: <593578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] python3Packages.django-filer: 3.4.4 -> 3.6.0
+Date: Thu, 26 Nov 2026 12:46:05 +0000
+Message-ID: <593593.c7192434048@nixpkgs.nixlore.dev>
+In-Reply-To: <593593@nixpkgs.nixlore.dev>
+References: <593593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593578
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593593#issuecomment-7192434048
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 08fdbd6b94c2ac64e42a381f9757c29bdd8b1533.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593593 --package nixosTests.froide-govplan`
+Commit: `3f0d4af5dbf600930b7f9b962058d87011830c95`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.froide-govplan
