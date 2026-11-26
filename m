@@ -1,16 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
-Date: Wed, 25 Nov 2026 23:32:22 +0000
-Message-ID: <576266.c7177702035@nixpkgs.nixlore.dev>
-In-Reply-To: <576266@nixpkgs.nixlore.dev>
-References: <576266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ski-lint: init at 0.3.2
+Date: Thu, 26 Nov 2026 00:47:16 +0000
+Message-ID: <576311.c7179112855@nixpkgs.nixlore.dev>
+In-Reply-To: <576311@nixpkgs.nixlore.dev>
+References: <576311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-7177702035
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576311#issuecomment-7179112855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for 26.05 (https://github.com/NixOS/nixpkgs/pull/583561) requires someone to approve and merge. 🙏 
-Similarly, the fix for the overheating issue for 26.05 (https://github.com/NixOS/nixpkgs/pull/583557) is also waiting for a review. 🙏
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8066
