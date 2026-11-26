@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pythonRelaxBuildSystemHook: init
-Date: Thu, 26 Nov 2026 00:03:36 +0000
-Message-ID: <590048.rc4702347056@nixpkgs.nixlore.dev>
-In-Reply-To: <590048.rc4662048829@nixpkgs.nixlore.dev>
-References: <590048@nixpkgs.nixlore.dev> <590048.rc4662048829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: remove build dependencies from runtime closure
+Date: Thu, 26 Nov 2026 20:13:23 +0000
+Message-ID: <590053.c7202430430@nixpkgs.nixlore.dev>
+In-Reply-To: <590053@nixpkgs.nixlore.dev>
+References: <590053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590048#discussion_r4702347056
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590053#issuecomment-7202430430
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onvif-python/default.nix b/pkgs/development/python-modules/onvif-python/default.nix
-> @@ -22,10 +22,7 @@ buildPythonPackage (finalAttrs: {
->      hash = "sha256-srLi8RzEqbV2Qre78d2QvGXXaqzuirhBOAT0wJkPzZE=";
->    };
-> 
-> -  postPatch = ''
-> -    substituteInPlace pyproject.toml \
-> -      --replace-fail "wheel>=0.48.0,<1.0.0" "wheel"
-> -  '';
-> +  pythonRelaxBuildSystem = true;
+## `nixpkgs-review` result
 
-Yes, makes more sense.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590053`
+Commit: `706ed1e83352b5685d39f0363bb945b3759d4025`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rcp
