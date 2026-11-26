@@ -1,51 +1,32 @@
-From: "elisaado" <elisaado@users.noreply.github.com>
+From: "Eli Saado" <eli5saado@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stalwart: Use lib.types.path instead of string for credentials
-Date: Thu, 26 Nov 2026 20:57:26 +0000
-Message-ID: <593840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stalwart: Use lib.types.path instead of string for credentials
+Date: Thu, 26 Nov 2026 20:57:27 +0000
+Message-ID: <593840.patch.445490479b81@nixpkgs.nixlore.dev>
+In-Reply-To: <593840@nixpkgs.nixlore.dev>
+References: <593840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593840/commits/445490479b8150f77fcb75abfece74c6d0384571
 X-GitHub-Login: elisaado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I changed the credential option from lib.types.str into lib.types.path to align with other NixOS modules in nixpkgs
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593840
-base-commit: e5b3bf8bb8544f9d4714eb3c393c6b519023795f
+ nixos/modules/services/mail/stalwart.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
+index d4b3bf801042..f8696e8fc3eb 100644
+--- a/nixos/modules/services/mail/stalwart.nix
++++ b/nixos/modules/services/mail/stalwart.nix
+@@ -97,7 +97,7 @@ in
+         the macros such as
+         `%{file:/run/credentials/stalwart.service/VAR_NAME}%`.
+       '';
+-      type = lib.types.attrsOf lib.types.str;
++      type = lib.types.attrsOf lib.types.path;
+       default = { };
+       example = {
+         user_admin_password = "/run/keys/stalwart_admin_password";
