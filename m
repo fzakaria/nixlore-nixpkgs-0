@@ -1,47 +1,24 @@
-From: "Flaviu Tamas" <me@flaviutamas.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clion,rider: add flaviut as maintainer
-Date: Thu, 26 Nov 2026 00:11:07 +0000
-Message-ID: <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
-In-Reply-To: <593357@nixpkgs.nixlore.dev>
-References: <593357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.11] python3Packages.pytest-check: 3.0.3 -> 3.1.0, adopt
+Date: Thu, 26 Nov 2026 00:12:35 +0000
+Message-ID: <593358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357/commits/7de8d3249c11c224c6518875405e953b209926ef
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clion/package.nix | 1 +
- pkgs/by-name/ri/rider/package.nix | 5 ++++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593273.
 
-diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
-index 6b53bff1190d..95df94a790fd 100644
---- a/pkgs/by-name/cl/clion/package.nix
-+++ b/pkgs/by-name/cl/clion/package.nix
-@@ -70,6 +70,7 @@ jetbrains.mkJetBrainsProduct {
-     description = "C/C++ IDE from JetBrains";
-     longDescription = "Enhancing productivity for every C and C++ developer on Linux, macOS and Windows.";
-     maintainers = with lib.maintainers; [
-+      flaviut
-       mic92
-       tymscar
-     ];
-diff --git a/pkgs/by-name/ri/rider/package.nix b/pkgs/by-name/ri/rider/package.nix
-index 8e95601a3461..262bd9ee557a 100644
---- a/pkgs/by-name/ri/rider/package.nix
-+++ b/pkgs/by-name/ri/rider/package.nix
-@@ -90,7 +90,10 @@ jetbrains.mkJetBrainsProduct {
-       Rider supports .NET Core, .NET Framework and Mono based projects.
-       This lets you develop a wide array of applications including .NET desktop apps, services and libraries, Unity games, ASP.NET and ASP.NET Core web applications.
-     '';
--    maintainers = with lib.maintainers; [ raphaelr ];
-+    maintainers = with lib.maintainers; [
-+      flaviut
-+      raphaelr
-+    ];
-     teams = [ lib.teams.jetbrains ];
-     license = lib.licenses.unfree;
-     sourceProvenance =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593358
+base-commit: 823a281b8fec58291825dfdab54b1a34fb48dc5b
