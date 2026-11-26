@@ -1,31 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxmu: enable structuredAttrs
-Date: Thu, 26 Nov 2026 20:38:36 +0000
-Message-ID: <593826.patch.ea4703ca381a@nixpkgs.nixlore.dev>
-In-Reply-To: <593826@nixpkgs.nixlore.dev>
-References: <593826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tkmm: 2.0.0-beta3 -> 2.2.2, modernize, use .NET 10
+Date: Thu, 26 Nov 2026 20:41:57 +0000
+Message-ID: <593813.c7202982902@nixpkgs.nixlore.dev>
+In-Reply-To: <593813@nixpkgs.nixlore.dev>
+References: <593813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593826/commits/ea4703ca381a7959e1cd30900b074fe32d0e385a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593813#issuecomment-7202982902
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxmu/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libxmu/package.nix b/pkgs/by-name/li/libxmu/package.nix
-index ca531f255210..fff446e61538 100644
---- a/pkgs/by-name/li/libxmu/package.nix
-+++ b/pkgs/by-name/li/libxmu/package.nix
-@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "X miscellaneous utility routines library";
-     homepage = "https://gitlab.freedesktop.org/xorg/lib/libxmu";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593813`
+Commit: [`0b8a8b59f77552ff9e24742f6b8087a203b03fc9`](https://github.com/NixOS/nixpkgs/commit/0b8a8b59f77552ff9e24742f6b8087a203b03fc9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b8a8b59f77552ff9e24742f6b8087a203b03fc9..pull/593813/head))
+Merge: [`fa24d55c042d10dfe2775f6fb00a15e2132e843d`](https://github.com/NixOS/nixpkgs/commit/fa24d55c042d10dfe2775f6fb00a15e2132e843d)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45891986626/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tkmm
