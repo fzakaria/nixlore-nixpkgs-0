@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli: 1.6.1 -> 1.6.5
-Date: Thu, 26 Nov 2026 16:40:48 +0000
-Message-ID: <593551.c7197958071@nixpkgs.nixlore.dev>
-In-Reply-To: <593551@nixpkgs.nixlore.dev>
-References: <593551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtheora: enable structuredAttrs
+Date: Thu, 26 Nov 2026 19:19:09 +0000
+Message-ID: <593552.merged.1795720749@nixpkgs.nixlore.dev>
+In-Reply-To: <593552@nixpkgs.nixlore.dev>
+References: <593552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593551#issuecomment-7197958071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593552
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593712
+Merged into staging as 5db4a10d6c64a2cdac99103b40fef206bab4e823.
