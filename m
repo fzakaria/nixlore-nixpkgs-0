@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdvdcss: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig"
-Date: Thu, 26 Nov 2026 23:36:55 +0000
-Message-ID: <593876.merged.1795736215@nixpkgs.nixlore.dev>
-In-Reply-To: <593876@nixpkgs.nixlore.dev>
-References: <593876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.10.13 -> 0.10.14
+Date: Thu, 26 Nov 2026 23:49:50 +0000
+Message-ID: <593864.merged.1795736990@nixpkgs.nixlore.dev>
+In-Reply-To: <593864@nixpkgs.nixlore.dev>
+References: <593864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593876
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593864
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cb9fc14a67df78d1c352811f6f32905ba3c7e560.
+Merged into master as 4af5ea36a3778c7cc50f2b61f7d9761e12407e8f.
