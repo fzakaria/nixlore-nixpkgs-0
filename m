@@ -1,17 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pyobjc-core: 11.1 -> 13.1
-Date: Thu, 26 Nov 2026 10:14:31 +0000
-Message-ID: <571501.r6072212943@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 10:26:40 +0000
+Message-ID: <571501.merged.1795688800@nixpkgs.nixlore.dev>
 In-Reply-To: <571501@nixpkgs.nixlore.dev>
 References: <571501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501#pullrequestreview-6072212943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Merged into master as 50b453c1ed6273f4e2a641710b9d657b1a928787.
