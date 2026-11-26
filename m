@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyobjc-core: 11.1 -> 13.1
-Date: Thu, 26 Nov 2026 10:26:40 +0000
-Message-ID: <571501.merged.1795688800@nixpkgs.nixlore.dev>
-In-Reply-To: <571501@nixpkgs.nixlore.dev>
-References: <571501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimapnotify: set version at build time
+Date: Thu, 26 Nov 2026 18:34:27 +0000
+Message-ID: <571267.merged.1795718067@nixpkgs.nixlore.dev>
+In-Reply-To: <571267@nixpkgs.nixlore.dev>
+References: <571267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571267
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50b453c1ed6273f4e2a641710b9d657b1a928787.
+Merged into master as 613b07f9cfd7a9899874754ac0e8b2cad09a39fc.
