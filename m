@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plus42: 1.5.3 -> 1.5.4
-Date: Thu, 26 Nov 2026 14:57:29 +0000
-Message-ID: <593575.c7195576193@nixpkgs.nixlore.dev>
-In-Reply-To: <593575@nixpkgs.nixlore.dev>
-References: <593575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/3proxy: use systemd LoadCredential with DynamicUser for usersFile
+Date: Thu, 26 Nov 2026 15:25:46 +0000
+Message-ID: <593613.c7196253679@nixpkgs.nixlore.dev>
+In-Reply-To: <593613@nixpkgs.nixlore.dev>
+References: <593613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593575#issuecomment-7195576193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593613#issuecomment-7196253679
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593674
+Thanks for the review.
