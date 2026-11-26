@@ -1,15 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] recomplauncher{,-unwrapped}: init at 0.90.0-beta.68
-Date: Thu, 26 Nov 2026 11:22:09 +0000
-Message-ID: <591924.c7190636540@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 14:53:25 +0000
+Message-ID: <591924.r6076227252@nixpkgs.nixlore.dev>
 In-Reply-To: <591924@nixpkgs.nixlore.dev>
 References: <591924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591924#issuecomment-7190636540
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591924#pullrequestreview-6076227252
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw the fix the other day and forgot to actually hit approve, mbmb
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
