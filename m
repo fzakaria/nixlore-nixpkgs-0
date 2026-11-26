@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/hister: rename to nixos/nogon
-Date: Thu, 26 Nov 2026 13:22:52 +0000
-Message-ID: <593627.patch.e00841629aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixosTests.hister: rename to nixosTests.nogon
+Date: Thu, 26 Nov 2026 13:22:53 +0000
+Message-ID: <593627.patch.3e4919947c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <593627@nixpkgs.nixlore.dev>
 References: <593627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593627/commits/e00841629aebdf9e0b54c9d8f8245dfc3c2cb642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593627/commits/3e4919947c6d1ab3ea8797912f13b2ae3b5d2ef4
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,500 +14,334 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- nixos/modules/module-list.nix              |   2 +-
- nixos/modules/services/web-apps/hister.nix | 224 --------------------
- nixos/modules/services/web-apps/nogon.nix  | 234 +++++++++++++++++++++
- 3 files changed, 235 insertions(+), 225 deletions(-)
- delete mode 100644 nixos/modules/services/web-apps/hister.nix
- create mode 100644 nixos/modules/services/web-apps/nogon.nix
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/hister.nix    | 146 --------------------------------------
+ nixos/tests/nogon.nix     | 146 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 147 insertions(+), 147 deletions(-)
+ delete mode 100644 nixos/tests/hister.nix
+ create mode 100644 nixos/tests/nogon.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ab191f2b0d6..3ab8b8a6b60f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1770,7 +1770,6 @@
-   ./services/web-apps/haven.nix
-   ./services/web-apps/healthchecks.nix
-   ./services/web-apps/hedgedoc.nix
--  ./services/web-apps/hister.nix
-   ./services/web-apps/hledger-web.nix
-   ./services/web-apps/homebox.nix
-   ./services/web-apps/homer.nix
-@@ -1832,6 +1831,7 @@
-   ./services/web-apps/nifi.nix
-   ./services/web-apps/nipap.nix
-   ./services/web-apps/node-red.nix
-+  ./services/web-apps/nogon.nix
-   ./services/web-apps/nostr-rs-relay.nix
-   ./services/web-apps/ocis.nix
-   ./services/web-apps/olivetin.nix
-diff --git a/nixos/modules/services/web-apps/hister.nix b/nixos/modules/services/web-apps/hister.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1a5790fe9cd5..3d7e7634f896 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -863,7 +863,6 @@ in
+   # This test happens to work on x86_64-linux but not on other platforms.
+   hibernate = handleTestOn [ "x86_64-linux" ] ./hibernate.nix { };
+   hickory-dns = runTest ./hickory-dns.nix;
+-  hister = runTest ./hister.nix;
+   hitch = runTest ./hitch;
+   hledger-web = runTest ./hledger-web.nix;
+   hockeypuck = runTest ./hockeypuck.nix;
+@@ -1307,6 +1306,7 @@ in
+   nixseparatedebuginfod2 = runTest ./nixseparatedebuginfod2.nix;
+   nmtrust = runTest ./nmtrust.nix;
+   node-red = runTest ./node-red.nix;
++  nogon = runTest ./nogon.nix;
+   nohang = runTest ./nohang.nix;
+   nomad = runTest ./nomad.nix;
+   nominatim = runTest ./nominatim.nix;
+diff --git a/nixos/tests/hister.nix b/nixos/tests/hister.nix
 deleted file mode 100644
-index 8b0ecab66a94..000000000000
---- a/nixos/modules/services/web-apps/hister.nix
+index 9958581f180a..000000000000
+--- a/nixos/tests/hister.nix
 +++ /dev/null
-@@ -1,224 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
+@@ -1,146 +0,0 @@
+-{ lib, pkgs, ... }:
 -let
--  cfg = config.services.hister;
--
--  yamlFormat = pkgs.formats.yaml { };
--
--  dataDir = if cfg.dataDir != null then cfg.dataDir else "/var/lib/hister";
--  generatedConfig = yamlFormat.generate "hister-config.yml" cfg.settings;
--  hasConfig = cfg.configPath != null || cfg.settings != { };
--  runtimeConfigSource = if cfg.settings != { } then generatedConfig else cfg.configPath;
--  runtimeConfig = "/run/hister/config.yml";
--
--  histerEnv =
--    lib.optionalAttrs (cfg.port != null) {
--      HISTER_PORT = toString cfg.port;
--    }
--    // lib.optionalAttrs hasConfig {
--      HISTER_CONFIG = runtimeConfig;
--    }
--    // {
--      HISTER_DATA_DIR = dataDir;
--    };
--
--  privilegedPort = cfg.port != null && cfg.port < 1024;
+-  configPathConfig = pkgs.writeText "hister-config.yml" ''
+-    app:
+-      title: NixOS Hister Config Path
+-      search_url: https://config.example.invalid/?q={query}
+-    hotkeys:
+-      web:
+-        alt+c: open_query_in_search_engine
+-  '';
 -in
 -{
--  meta.maintainers = with lib.maintainers; [ _4evy ];
+-  name = "hister";
 -
--  options.services.hister = {
--    enable = lib.mkEnableOption "Hister, a web history service with content-based search";
+-  meta = {
+-    maintainers = with lib.maintainers; [ _4evy ];
+-  };
 -
--    package = lib.mkPackageOption pkgs "hister" { };
+-  nodes.machine = {
+-    environment.systemPackages = [ pkgs.jq ];
 -
--    user = lib.mkOption {
--      type = lib.types.str;
--      default = "hister";
--      description = "User account under which Hister runs.";
+-    systemd.tmpfiles.settings."10-hister-env"."/run/hister.env"."f" = {
+-      mode = "0600";
+-      user = "root";
+-      group = "root";
+-      argument = "HISTER__APP__ACCESS_TOKEN=test-token";
 -    };
 -
--    group = lib.mkOption {
--      type = lib.types.str;
--      default = "hister";
--      description = "Group under which Hister runs.";
--    };
--
--    dataDir = lib.mkOption {
--      type = lib.types.nullOr lib.types.path;
--      default = null;
--      example = "/var/lib/hister";
--      description = ''
--        Directory where Hister stores its data. When `null` (the default), the
--        service is isolated under `/var/lib/hister` via systemd's
--        `StateDirectory=`. When set to an explicit path, that path is created
--        with `systemd-tmpfiles` and granted via `ReadWritePaths=` instead.
--      '';
--    };
--
--    port = lib.mkOption {
--      type = lib.types.nullOr lib.types.port;
--      default = null;
--      example = 4433;
--      description = ''
--        Port on which Hister listens. When set, this overrides the port in
--        `server.address` from the configuration file via the `HISTER_PORT`
--        environment variable.
--      '';
--    };
--
--    openFirewall = lib.mkOption {
--      type = lib.types.bool;
--      default = false;
--      description = ''
--        Whether to open {option}`services.hister.port` in the firewall. Has no
--        effect if `port` is `null`.
--      '';
--    };
--
--    configPath = lib.mkOption {
--      type = lib.types.nullOr lib.types.path;
--      default = null;
--      example = "/etc/hister/config.yml";
--      description = ''
--        Path to an existing Hister configuration file mounted read-only into
--        the service runtime directory and passed via `HISTER_CONFIG`. Mutually
--        exclusive with {option}`services.hister.settings`.
--      '';
--    };
--
--    environmentFile = lib.mkOption {
--      type = lib.types.nullOr lib.types.path;
--      default = null;
--      example = "/run/secrets/hister.env";
--      description = ''
--        Path to an environment file (read at service start) used to inject
--        secrets such as `HISTER__APP__ACCESS_TOKEN` without placing them in the
--        world-readable Nix store.
--      '';
--    };
--
--    settings = lib.mkOption {
--      type = yamlFormat.type;
--      default = { };
--      description = ''
--        Hister configuration rendered to YAML and passed via `HISTER_CONFIG`.
--        Accepts any structure the server accepts: see the `app`, `server`,
--        `indexer`, `crawler`, `hotkeys`, `extractors`, `semantic_search`, and
--        `sensitive_content_patterns` blocks documented upstream.
--      '';
--      example = lib.literalExpression ''
--        {
+-    specialisation = {
+-      inline_settings.configuration.services.hister = {
+-        enable = true;
+-        port = 4433;
+-        environmentFile = "/run/hister.env";
+-        settings = {
 -          app = {
--            search_url = "https://google.com/search?q={query}";
--            log_level = "info";
+-            log_level = "debug";
+-            title = "NixOS Hister";
+-            search_url = "https://search.example.invalid/?q={query}";
+-            open_results_on_new_tab = true;
 -          };
--          server = {
--            address = "127.0.0.1:4433";
--            database = "db.sqlite3";
--          };
--          hotkeys.web = {
--            "/" = "focus_search_input";
--            "enter" = "open_result";
--          };
--        }
--      '';
+-          hotkeys.web."alt+n" = "open_query_in_search_engine";
+-        };
+-      };
+-
+-      config_file.configuration.services.hister = {
+-        enable = true;
+-        port = 4434;
+-        configPath = configPathConfig;
+-      };
+-
+-      custom_data_dir.configuration.services.hister = {
+-        enable = true;
+-        port = 4435;
+-        dataDir = "/srv/hister-data";
+-        settings.app.title = "NixOS Hister Custom Data";
+-      };
 -    };
 -  };
 -
--  config = lib.mkIf cfg.enable {
--    assertions = [
--      {
--        assertion = !(cfg.configPath != null && cfg.settings != { });
--        message = "Only one of services.hister.configPath and services.hister.settings can be set";
--      }
--    ];
+-  testScript =
+-    { nodes, ... }:
+-    let
+-      switchTo =
+-        name:
+-        "${nodes.machine.system.build.toplevel}/specialisation/${name}/bin/switch-to-configuration test";
+-    in
+-    ''
+-      start_all()
 -
--    environment.systemPackages = [ cfg.package ];
+-      with subtest("inline settings"):
+-        machine.succeed("${switchTo "inline_settings"}")
+-        machine.systemctl("restart hister.service")
+-        machine.wait_for_unit("hister.service")
+-        machine.wait_for_open_port(4433)
+-        machine.succeed("curl -fsS http://localhost:4433/ | grep -F '<title>Hister</title>'")
+-        machine.succeed("test $(stat -c %a /var/lib/hister) = 750")
+-        machine.succeed("test $(stat -c %a /run/hister) = 750")
+-        machine.succeed("test -s /run/hister/tui.yaml")
+-        machine.succeed("test -s /var/lib/hister/db.sqlite3")
+-        machine.succeed("test -s /var/lib/hister/.secret_key")
+-        machine.succeed("test -s /var/lib/hister/rules.json")
+-        machine.succeed(
+-            "curl -fsS http://localhost:4433/api/config"
+-            + " | jq -e "
+-            + "'"
+-            + '.baseUrl == "http://127.0.0.1:4433"'
+-            + ' and .title == "NixOS Hister"'
+-            + ' and .searchUrl == "https://search.example.invalid/?q={query}"'
+-            + ' and .openResultsOnNewTab == true'
+-            + ' and .hotkeys."alt+n" == "open_query_in_search_engine"'
+-            + ' and .authMode == "token"'
+-            + "'"
+-        )
+-        machine.fail("journalctl -u hister.service | grep -F 'Failed to create tui.yaml'")
 -
--    users.users = lib.mkIf (cfg.user == "hister") {
--      hister = {
--        description = "Hister web history service";
--        group = cfg.group;
--        isSystemUser = true;
--      };
--    };
+-      with subtest("configPath"):
+-        machine.succeed("${switchTo "config_file"}")
+-        machine.systemctl("restart hister.service")
+-        machine.wait_for_unit("hister.service")
+-        machine.wait_for_open_port(4434)
+-        machine.succeed("curl -fsS http://localhost:4434/ >/dev/null")
+-        machine.succeed("test $(stat -c %a /run/hister) = 750")
+-        machine.succeed("test -s /run/hister/tui.yaml")
+-        machine.succeed("test -s /var/lib/hister/db.sqlite3")
+-        machine.succeed("test -s /var/lib/hister/.secret_key")
+-        machine.succeed("test -s /var/lib/hister/rules.json")
+-        machine.succeed(
+-            "curl -fsS http://localhost:4434/api/config"
+-            + " | jq -e "
+-            + "'"
+-            + '.baseUrl == "http://127.0.0.1:4434"'
+-            + ' and .title == "NixOS Hister Config Path"'
+-            + ' and .searchUrl == "https://config.example.invalid/?q={query}"'
+-            + ' and .hotkeys."alt+c" == "open_query_in_search_engine"'
+-            + ' and .authMode == "none"'
+-            + "'"
+-        )
+-        machine.fail("journalctl -u hister.service | grep -F 'Failed to create tui.yaml'")
 -
--    users.groups = lib.mkIf (cfg.group == "hister") {
--      hister = { };
--    };
--
--    systemd.tmpfiles.settings."10-hister"."${dataDir}".d = lib.mkIf (cfg.dataDir != null) {
--      user = cfg.user;
--      group = cfg.group;
--      mode = "0750";
--    };
--
--    systemd.services.hister = {
--      description = "Hister web history service";
--      after = [
--        "network.target"
--        "systemd-tmpfiles-setup.service"
--        "systemd-tmpfiles-resetup.service"
--      ];
--      wantedBy = [ "multi-user.target" ];
--
--      environment = histerEnv;
--
--      serviceConfig = {
--        ExecStart = "${lib.getExe cfg.package} listen";
--        Restart = "on-failure";
--        User = cfg.user;
--        Group = cfg.group;
--        RuntimeDirectory = lib.mkIf hasConfig "hister";
--        RuntimeDirectoryMode = lib.mkIf hasConfig "0750";
--        BindReadOnlyPaths = lib.mkIf hasConfig [ "${runtimeConfigSource}:${runtimeConfig}" ];
--        StateDirectory = lib.mkIf (cfg.dataDir == null) "hister";
--        StateDirectoryMode = lib.mkIf (cfg.dataDir == null) "0750";
--        ReadWritePaths = lib.mkIf (cfg.dataDir != null) [ cfg.dataDir ];
--        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
--
--        AmbientCapabilities = lib.mkIf privilegedPort [ "CAP_NET_BIND_SERVICE" ];
--        CapabilityBoundingSet = if privilegedPort then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
--
--        NoNewPrivileges = true;
--        ProtectSystem = "strict";
--        ProtectHome = true;
--        PrivateTmp = true;
--        PrivateDevices = true;
--        ProtectKernelTunables = true;
--        ProtectKernelModules = true;
--        ProtectKernelLogs = true;
--        ProtectControlGroups = true;
--        ProtectClock = true;
--        ProtectHostname = true;
--        ProtectProc = "invisible";
--        ProcSubset = "pid";
--        LockPersonality = true;
--        RestrictNamespaces = true;
--        RestrictRealtime = true;
--        RestrictSUIDSGID = true;
--        RemoveIPC = true;
--        RestrictAddressFamilies = [
--          "AF_INET"
--          "AF_INET6"
--          "AF_UNIX"
--        ];
--        SystemCallArchitectures = "native";
--        SystemCallFilter = [
--          "@system-service"
--          "~@privileged"
--        ];
--        MemoryDenyWriteExecute = true;
--        UMask = "0077";
--      };
--    };
--
--    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall && cfg.port != null) [ cfg.port ];
--  };
+-      with subtest("custom dataDir"):
+-        machine.systemctl("stop hister.service")
+-        machine.succeed("rm -rf /var/lib/hister")
+-        machine.succeed("${switchTo "custom_data_dir"}")
+-        machine.systemctl("restart hister.service")
+-        machine.wait_for_unit("hister.service")
+-        machine.wait_for_open_port(4435)
+-        machine.succeed("curl -fsS http://localhost:4435/ >/dev/null")
+-        machine.succeed("test $(stat -c %U:%G:%a /srv/hister-data) = hister:hister:750")
+-        machine.succeed("test $(stat -c %a /run/hister) = 750")
+-        machine.succeed("test -s /run/hister/tui.yaml")
+-        machine.succeed("test -s /srv/hister-data/db.sqlite3")
+-        machine.succeed("test -s /srv/hister-data/.secret_key")
+-        machine.succeed("test -s /srv/hister-data/rules.json")
+-        machine.succeed("test ! -e /var/lib/hister")
+-        machine.succeed(
+-            "curl -fsS http://localhost:4435/api/config"
+-            + " | jq -e "
+-            + "'"
+-            + '.baseUrl == "http://127.0.0.1:4435"'
+-            + ' and .title == "NixOS Hister Custom Data"'
+-            + ' and .authMode == "none"'
+-            + "'"
+-        )
+-        machine.fail("journalctl -u hister.service | grep -F 'Failed to create tui.yaml'")
+-    '';
 -}
-diff --git a/nixos/modules/services/web-apps/nogon.nix b/nixos/modules/services/web-apps/nogon.nix
+diff --git a/nixos/tests/nogon.nix b/nixos/tests/nogon.nix
 new file mode 100644
-index 000000000000..12a333afd478
+index 000000000000..c846602ce801
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/nogon.nix
-@@ -0,0 +1,234 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
++++ b/nixos/tests/nogon.nix
+@@ -0,0 +1,146 @@
++{ lib, pkgs, ... }:
 +let
-+  cfg = config.services.nogon;
-+
-+  useLegacyDefault = lib.versionOlder config.system.stateVersion "27.11";
-+  defaultName = if useLegacyDefault then "hister" else "nogon";
-+
-+  yamlFormat = pkgs.formats.yaml { };
-+
-+  dataDir = if cfg.dataDir != null then cfg.dataDir else "/var/lib/${defaultName}";
-+  generatedConfig = yamlFormat.generate "nogon-config.yml" cfg.settings;
-+  hasConfig = cfg.configPath != null || cfg.settings != { };
-+  runtimeConfigSource = if cfg.settings != { } then generatedConfig else cfg.configPath;
-+  runtimeConfig = "/run/nogon/config.yml";
-+
-+  nogonEnv =
-+    lib.optionalAttrs (cfg.port != null) {
-+      NOGON_PORT = toString cfg.port;
-+    }
-+    // lib.optionalAttrs hasConfig {
-+      NOGON_CONFIG = runtimeConfig;
-+    }
-+    // {
-+      NOGON_DATA_DIR = dataDir;
-+    };
-+
-+  privilegedPort = cfg.port != null && cfg.port < 1024;
++  configPathConfig = pkgs.writeText "nogon-config.yml" ''
++    app:
++      title: NixOS Nogon Config Path
++      search_url: https://config.example.invalid/?q={query}
++    hotkeys:
++      web:
++        alt+c: open_query_in_search_engine
++  '';
 +in
 +{
-+  imports = [
-+    (lib.mkRenamedOptionModule [ "services" "hister" ] [ "services" "nogon" ])
-+  ];
++  name = "nogon";
 +
-+  meta.maintainers = with lib.maintainers; [ _4evy ];
++  meta = {
++    maintainers = with lib.maintainers; [ _4evy ];
++  };
 +
-+  options.services.nogon = {
-+    enable = lib.mkEnableOption "Nogon, a web history service with content-based search";
++  nodes.machine = {
++    environment.systemPackages = [ pkgs.jq ];
 +
-+    package = lib.mkPackageOption pkgs "nogon" { };
-+
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = defaultName;
-+      defaultText = lib.literalMD ''`"hister"` if `config.system.stateVersion` < "27.11", otherwise `"nogon"`'';
-+      description = "User account under which Nogon runs.";
++    systemd.tmpfiles.settings."10-nogon-env"."/run/nogon.env"."f" = {
++      mode = "0600";
++      user = "root";
++      group = "root";
++      argument = "NOGON__APP__ACCESS_TOKEN=test-token";
 +    };
 +
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = defaultName;
-+      defaultText = lib.literalMD ''`"hister"` if `config.system.stateVersion` < "27.11", otherwise `"nogon"`'';
-+      description = "Group under which Nogon runs.";
-+    };
-+
-+    dataDir = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/var/lib/nogon";
-+      description = ''
-+        Directory where Nogon stores its data. When `null` (the default), the
-+        service is isolated under `/var/lib/nogon` (or `/var/lib/hister` if `stateVersion` < "27.11")
-+        via systemd's `StateDirectory=`. When set to an explicit path, that path is created
-+        with `systemd-tmpfiles` and granted via `ReadWritePaths=` instead.
-+      '';
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.nullOr lib.types.port;
-+      default = null;
-+      example = 4433;
-+      description = ''
-+        Port on which Nogon listens. When set, this overrides the port in
-+        `server.address` from the configuration file via the `NOGON_PORT`
-+        environment variable.
-+      '';
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Whether to open {option}`services.nogon.port` in the firewall. Has no
-+        effect if `port` is `null`.
-+      '';
-+    };
-+
-+    configPath = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/etc/nogon/config.yml";
-+      description = ''
-+        Path to an existing Nogon configuration file mounted read-only into
-+        the service runtime directory and passed via `NOGON_CONFIG`. Mutually
-+        exclusive with {option}`services.nogon.settings`.
-+      '';
-+    };
-+
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/run/secrets/nogon.env";
-+      description = ''
-+        Path to an environment file (read at service start) used to inject
-+        secrets such as `NOGON__APP__ACCESS_TOKEN` without placing them in the
-+        world-readable Nix store.
-+      '';
-+    };
-+
-+    settings = lib.mkOption {
-+      type = yamlFormat.type;
-+      default = { };
-+      description = ''
-+        Nogon configuration rendered to YAML and passed via `NOGON_CONFIG`.
-+        Accepts any structure the server accepts: see the `app`, `server`,
-+        `indexer`, `crawler`, `hotkeys`, `extractors`, `semantic_search`, and
-+        `sensitive_content_patterns` blocks documented upstream.
-+      '';
-+      example = lib.literalExpression ''
-+        {
++    specialisation = {
++      inline_settings.configuration.services.nogon = {
++        enable = true;
++        port = 4433;
++        environmentFile = "/run/nogon.env";
++        settings = {
 +          app = {
-+            search_url = "https://google.com/search?q={query}";
-+            log_level = "info";
++            log_level = "debug";
++            title = "NixOS Nogon";
++            search_url = "https://search.example.invalid/?q={query}";
++            open_results_on_new_tab = true;
 +          };
-+          server = {
-+            address = "127.0.0.1:4433";
-+            database = "db.sqlite3";
-+          };
-+          hotkeys.web = {
-+            "/" = "focus_search_input";
-+            "enter" = "open_result";
-+          };
-+        }
-+      '';
++          hotkeys.web."alt+n" = "open_query_in_search_engine";
++        };
++      };
++
++      config_file.configuration.services.nogon = {
++        enable = true;
++        port = 4434;
++        configPath = configPathConfig;
++      };
++
++      custom_data_dir.configuration.services.nogon = {
++        enable = true;
++        port = 4435;
++        dataDir = "/srv/nogon-data";
++        settings.app.title = "NixOS Nogon Custom Data";
++      };
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = !(cfg.configPath != null && cfg.settings != { });
-+        message = "Only one of services.nogon.configPath and services.nogon.settings can be set";
-+      }
-+    ];
++  testScript =
++    { nodes, ... }:
++    let
++      switchTo =
++        name:
++        "${nodes.machine.system.build.toplevel}/specialisation/${name}/bin/switch-to-configuration test";
++    in
++    ''
++      start_all()
 +
-+    environment.systemPackages = [ cfg.package ];
++      with subtest("inline settings"):
++        machine.succeed("${switchTo "inline_settings"}")
++        machine.systemctl("restart nogon.service")
++        machine.wait_for_unit("nogon.service")
++        machine.wait_for_open_port(4433)
++        machine.succeed("curl -fsS http://localhost:4433/ | grep -F '<title>Nogon</title>'")
++        machine.succeed("test $(stat -c %a /var/lib/nogon) = 750")
++        machine.succeed("test $(stat -c %a /run/nogon) = 750")
++        machine.succeed("test -s /run/nogon/tui.yaml")
++        machine.succeed("test -s /var/lib/nogon/db.sqlite3")
++        machine.succeed("test -s /var/lib/nogon/.secret_key")
++        machine.succeed("test -s /var/lib/nogon/rules.json")
++        machine.succeed(
++            "curl -fsS http://localhost:4433/api/config"
++            + " | jq -e "
++            + "'"
++            + '.baseUrl == "http://127.0.0.1:4433"'
++            + ' and .title == "NixOS Nogon"'
++            + ' and .searchUrl == "https://search.example.invalid/?q={query}"'
++            + ' and .openResultsOnNewTab == true'
++            + ' and .hotkeys."alt+n" == "open_query_in_search_engine"'
++            + ' and .authMode == "token"'
++            + "'"
++        )
++        machine.fail("journalctl -u nogon.service | grep -F 'Failed to create tui.yaml'")
 +
-+    users.users = lib.mkIf (cfg.user == defaultName) {
-+      ${cfg.user} = {
-+        description = "Nogon web history service";
-+        group = cfg.group;
-+        isSystemUser = true;
-+      };
-+    };
++      with subtest("configPath"):
++        machine.succeed("${switchTo "config_file"}")
++        machine.systemctl("restart nogon.service")
++        machine.wait_for_unit("nogon.service")
++        machine.wait_for_open_port(4434)
++        machine.succeed("curl -fsS http://localhost:4434/ >/dev/null")
++        machine.succeed("test $(stat -c %a /run/nogon) = 750")
++        machine.succeed("test -s /run/nogon/tui.yaml")
++        machine.succeed("test -s /var/lib/nogon/db.sqlite3")
++        machine.succeed("test -s /var/lib/nogon/.secret_key")
++        machine.succeed("test -s /var/lib/nogon/rules.json")
++        machine.succeed(
++            "curl -fsS http://localhost:4434/api/config"
++            + " | jq -e "
++            + "'"
++            + '.baseUrl == "http://127.0.0.1:4434"'
++            + ' and .title == "NixOS Nogon Config Path"'
++            + ' and .searchUrl == "https://config.example.invalid/?q={query}"'
++            + ' and .hotkeys."alt+c" == "open_query_in_search_engine"'
++            + ' and .authMode == "none"'
++            + "'"
++        )
++        machine.fail("journalctl -u nogon.service | grep -F 'Failed to create tui.yaml'")
 +
-+    users.groups = lib.mkIf (cfg.group == defaultName) {
-+      ${cfg.group} = { };
-+    };
-+
-+    systemd.tmpfiles.settings."10-nogon"."${dataDir}".d = lib.mkIf (cfg.dataDir != null) {
-+      user = cfg.user;
-+      group = cfg.group;
-+      mode = "0750";
-+    };
-+
-+    systemd.services.nogon = {
-+      description = "Nogon web history service";
-+      aliases = [ "hister.service" ];
-+      after = [
-+        "network.target"
-+        "systemd-tmpfiles-setup.service"
-+        "systemd-tmpfiles-resetup.service"
-+      ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = nogonEnv;
-+
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe cfg.package} listen";
-+        Restart = "on-failure";
-+        User = cfg.user;
-+        Group = cfg.group;
-+        RuntimeDirectory = lib.mkIf hasConfig "nogon";
-+        RuntimeDirectoryMode = lib.mkIf hasConfig "0750";
-+        BindReadOnlyPaths = lib.mkIf hasConfig [ "${runtimeConfigSource}:${runtimeConfig}" ];
-+        StateDirectory = lib.mkIf (cfg.dataDir == null) defaultName;
-+        StateDirectoryMode = lib.mkIf (cfg.dataDir == null) "0750";
-+        ReadWritePaths = lib.mkIf (cfg.dataDir != null) [ cfg.dataDir ];
-+        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-+
-+        AmbientCapabilities = lib.mkIf privilegedPort [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = if privilegedPort then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
-+
-+        NoNewPrivileges = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        ProtectClock = true;
-+        ProtectHostname = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        LockPersonality = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        MemoryDenyWriteExecute = true;
-+        UMask = "0077";
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall && cfg.port != null) [ cfg.port ];
-+  };
++      with subtest("custom dataDir"):
++        machine.systemctl("stop nogon.service")
++        machine.succeed("rm -rf /var/lib/nogon")
++        machine.succeed("${switchTo "custom_data_dir"}")
++        machine.systemctl("restart nogon.service")
++        machine.wait_for_unit("nogon.service")
++        machine.wait_for_open_port(4435)
++        machine.succeed("curl -fsS http://localhost:4435/ >/dev/null")
++        machine.succeed("test $(stat -c %U:%G:%a /srv/nogon-data) = nogon:nogon:750")
++        machine.succeed("test $(stat -c %a /run/nogon) = 750")
++        machine.succeed("test -s /run/nogon/tui.yaml")
++        machine.succeed("test -s /srv/nogon-data/db.sqlite3")
++        machine.succeed("test -s /srv/nogon-data/.secret_key")
++        machine.succeed("test -s /srv/nogon-data/rules.json")
++        machine.succeed("test ! -e /var/lib/nogon")
++        machine.succeed(
++            "curl -fsS http://localhost:4435/api/config"
++            + " | jq -e "
++            + "'"
++            + '.baseUrl == "http://127.0.0.1:4435"'
++            + ' and .title == "NixOS Nogon Custom Data"'
++            + ' and .authMode == "none"'
++            + "'"
++        )
++        machine.fail("journalctl -u nogon.service | grep -F 'Failed to create tui.yaml'")
++    '';
 +}
