@@ -1,28 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-resiliency-ext: 0.7.0 -> 0.7.1
-Date: Thu, 26 Nov 2026 10:10:45 +0000
-Message-ID: <593509.c7189013731@nixpkgs.nixlore.dev>
-In-Reply-To: <593509@nixpkgs.nixlore.dev>
-References: <593509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] snort: fix build with gcc 16
+Date: Thu, 26 Nov 2026 10:11:13 +0000
+Message-ID: <593535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593509#issuecomment-7189013731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #590628.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593509 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `05ff95797c8fa33303ca6659dd48d3b081c23055`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.nvidia-resiliency-ext
-- python313Packages.nvidia-resiliency-ext
+GitHub: https://github.com/NixOS/nixpkgs/pull/593535
+base-commit: 473c6a7e593cd5f1ebf3d91d2bb16f31e883e091
