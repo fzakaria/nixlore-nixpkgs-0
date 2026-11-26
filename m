@@ -1,32 +1,30 @@
 From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/93] hailo8-firmware: fix install path
-Date: Thu, 26 Nov 2026 10:36:39 +0000
-Message-ID: <593545.patch.abafc17d66f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/93] hailo8-firmware: drop ellipsis
+Date: Thu, 26 Nov 2026 10:36:40 +0000
+Message-ID: <593545.patch.5ae386fe9502@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/abafc17d66f9c28d47752396b9c9a89b58e7a0de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/5ae386fe950295251894f5924627b5f9ba0351f5
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/hailo8-firmware/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ha/hailo8-firmware/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
-index ef12f345d5a7..a5bf99ec5273 100644
+index a5bf99ec5273..5dd283acbf46 100644
 --- a/pkgs/by-name/ha/hailo8-firmware/package.nix
 +++ b/pkgs/by-name/ha/hailo8-firmware/package.nix
-@@ -24,8 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
+@@ -3,7 +3,6 @@
+   stdenvNoCC,
+   fetchurl,
+   linuxPackages,
+-  ...
+ }:
  
--    mkdir -p $out/lib/firmware
--    cp -a $src $out/lib/firmware/hailo8_fw.bin
-+    install -Dm644 "$src" "$out/lib/firmware/hailo/hailo8_fw.bin"
- 
-     runHook postInstall
-   '';
+ stdenvNoCC.mkDerivation (finalAttrs: {
