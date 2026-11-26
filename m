@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sane-backends: avoid LD_LIBRARY_PATH fuckery
-Date: Tue, 24 Nov 2026 19:05:53 +0000
-Message-ID: <582714.merged.1795547153@nixpkgs.nixlore.dev>
-In-Reply-To: <582714@nixpkgs.nixlore.dev>
-References: <582714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr3_5: make code generation reproducible
+Date: Thu, 26 Nov 2026 18:57:29 +0000
+Message-ID: <582738.c7201037397@nixpkgs.nixlore.dev>
+In-Reply-To: <582738@nixpkgs.nixlore.dev>
+References: <582738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582714
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#issuecomment-7201037397
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f5eabb1c04c0061baed9e4818886072fcd5e0f9.
+Hey @kaayzouee apologies, I no longer having any context on `antlr`. I'll remove myself from the maintainer list.
