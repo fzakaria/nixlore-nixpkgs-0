@@ -1,20 +1,33 @@
-From: "asosnovsky" <asosnovsky@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Tue, 24 Nov 2026 17:55:23 +0000
-Message-ID: <565378.c7139898447@nixpkgs.nixlore.dev>
-In-Reply-To: <565378@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai-{core,cli}: 1.15.23 -> 1.15.45
+Date: Thu, 26 Nov 2026 10:48:48 +0000
+Message-ID: <565450.c7189870456@nixpkgs.nixlore.dev>
+In-Reply-To: <565450@nixpkgs.nixlore.dev>
+References: <565450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#issuecomment-7139898447
-X-GitHub-Login: asosnovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565450#issuecomment-7189870456
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000
-sorry took so long, vacation, work too much in life, addressed your comments, just going to get the CI green and it's yours to review again :)
+## `nixpkgs-review` result
 
-Thank you for original review!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Will respond more promptly, the new year is going to be light for me :)
+Command: `nixpkgs-review pr 565450`
+Commit: `93e2b945bb04ab0ee90c48fb3618a5d5da5eb2b8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- crewai
+- python313Packages.crewai
+- python313Packages.crewai-cli
+- python313Packages.crewai-core
+- python314Packages.crewai
+- python314Packages.crewai-cli
+- python314Packages.crewai-core
