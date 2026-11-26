@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polysh: 1.0.8 -> 1.1.0
-Date: Thu, 26 Nov 2026 17:20:37 +0000
-Message-ID: <593727.patch.6985f834c280@nixpkgs.nixlore.dev>
-In-Reply-To: <593727@nixpkgs.nixlore.dev>
-References: <593727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] macaulay2: 1.26.06 -> 1.26.11
+Date: Thu, 26 Nov 2026 17:24:55 +0000
+Message-ID: <593684.c7198976740@nixpkgs.nixlore.dev>
+In-Reply-To: <593684@nixpkgs.nixlore.dev>
+References: <593684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593727/commits/6985f834c2804d5736953131038978e599c354c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593684#issuecomment-7198976740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polysh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@coolcuber wants to merge this PR.
 
-diff --git a/pkgs/by-name/po/polysh/package.nix b/pkgs/by-name/po/polysh/package.nix
-index 0af5cf0d5551..78e79c8c4051 100644
---- a/pkgs/by-name/po/polysh/package.nix
-+++ b/pkgs/by-name/po/polysh/package.nix
-@@ -5,14 +5,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "polysh";
--  version = "1.0.8";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "innogames";
-     repo = "polysh";
-     tag = "polysh-${finalAttrs.version}";
--    hash = "sha256-NmTjiE1sxqxkgw46GxXlB6tiSX6a9PvQ0WQve3CkJlg=";
-+    hash = "sha256-lxi5JOeZbG9aDGI3HTDRajfhsvodRGYC0ApiWSs6sH8=";
-   };
- 
-   build-system = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: coolcuber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: coolcuber is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
