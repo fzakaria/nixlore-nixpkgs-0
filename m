@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] fladder: 0.11.1 -> 0.12.1
-Date: Thu, 26 Nov 2026 13:41:26 +0000
-Message-ID: <592765.c7193701756@nixpkgs.nixlore.dev>
-In-Reply-To: <592765@nixpkgs.nixlore.dev>
-References: <592765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: make applications a folder (#592785)
+Date: Thu, 26 Nov 2026 13:57:30 +0000
+Message-ID: <592791.rc4709369856@nixpkgs.nixlore.dev>
+In-Reply-To: <592791.patch.cdd5eb06755e@nixpkgs.nixlore.dev>
+References: <592791@nixpkgs.nixlore.dev> <592791.patch.cdd5eb06755e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592765#issuecomment-7193701756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592791#discussion_r4709369856
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RatCornu wants to merge this PR.
+> diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
+> @@ -255,7 +255,8 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      ln -s $out/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
+>  
+> -    ln -s "$desktopItem/share/applications" $out/share/
+> +    mkdir -p "$out/share/applications"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: RatCornu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+`symlinkJoin` with Spotify still drops `discord.desktop` because the FHS wrapper symlinks all of `share`. Both launchers show up with this change in `package.nix`:
 
-:x: Pull Request could not be merged (#305350)
+```diff
+-      ln -s ${finalUnwrapped}/share $out/share
++      mkdir -p "$out/share"
++      cp -rs "${finalUnwrapped}/share/." "$out/share/"
+```
