@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheKK" <TheKK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixbit: 1.4.1 -> 1.6.3
-Date: Thu, 26 Nov 2026 06:09:36 +0000
-Message-ID: <593452.patch.0912141445ee@nixpkgs.nixlore.dev>
-In-Reply-To: <593452@nixpkgs.nixlore.dev>
-References: <593452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.itk: fix build with swig >= 4.5.0
+Date: Thu, 26 Nov 2026 06:12:48 +0000
+Message-ID: <593451.c7184203426@nixpkgs.nixlore.dev>
+In-Reply-To: <593451@nixpkgs.nixlore.dev>
+References: <593451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593452/commits/0912141445ee0d9ea635259d880fa32bea87c35c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593451#issuecomment-7184203426
+X-GitHub-Login: TheKK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixbit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixbit/package.nix b/pkgs/by-name/ni/nixbit/package.nix
-index 3523d51a98db..e2775be40cc9 100644
---- a/pkgs/by-name/ni/nixbit/package.nix
-+++ b/pkgs/by-name/ni/nixbit/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixbit";
--  version = "1.4.1";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "pbek";
-     repo = "nixbit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5yMvFwHrmKI3XAylBb2RbBcK67HNlNeJOZ6U6bGppqA=";
-+    hash = "sha256-aoxRsQdkLjUMmvl3x5I2sMWCMnO6uURDOAtBjz/0qIo=";
-   };
- 
-   nativeBuildInputs = [
+Update code format
