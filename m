@@ -1,89 +1,53 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydeako-community: init at 0.7.1
-Date: Thu, 26 Nov 2026 20:07:45 +0000
-Message-ID: <593811.patch.cc5428119614@nixpkgs.nixlore.dev>
-In-Reply-To: <593811@nixpkgs.nixlore.dev>
-References: <593811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tile-ble: init at 0.1.0
+Date: Thu, 26 Nov 2026 20:09:01 +0000
+Message-ID: <593812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593811/commits/cc5428119614ea0b3a181782802d73078a04cca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593812
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pydeako-community/default.nix             | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydeako-community/default.nix
+- https://pypi.org/project/tile-ble/0.1.0/
+- https://github.com/joostlek/python-tile-ble
+- https://rc.home-assistant.io/integrations/tile_ble/
 
-diff --git a/pkgs/development/python-modules/pydeako-community/default.nix b/pkgs/development/python-modules/pydeako-community/default.nix
-new file mode 100644
-index 000000000000..f76286345e06
---- /dev/null
-+++ b/pkgs/development/python-modules/pydeako-community/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hypothesis,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  setuptools,
-+  zeroconf,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydeako-community";
-+  version = "0.7.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pydeako-community";
-+    repo = "pydeako";
-+    tag = finalAttrs.version;
-+    hash = "sha256-BXB66Pt5rL0Xa9tZRsIqDTkQxmaN04iytF0jlwgzHIM=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools==84.2.1" "setuptools"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ zeroconf ];
-+
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  pythonImportsCheck = [ "pydeako" ];
-+
-+  meta = {
-+    description = "Discover and control Deako smart switches on the local network";
-+    homepage = "https://github.com/pydeako-community/pydeako";
-+    changelog = "https://github.com/pydeako-community/pydeako/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7121237a7df..2ad9db956cf4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15070,6 +15070,8 @@ self: super: with self; {
- 
-   pydeako = callPackage ../development/python-modules/pydeako { };
- 
-+  pydeako-community = callPackage ../development/python-modules/pydeako-community { };
-+
-   pydeck = callPackage ../development/python-modules/pydeck { };
- 
-   pydeconz = callPackage ../development/python-modules/pydeconz { };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593812
+base-commit: 2885a2f2302fc6c4a38a3424133872daf94137ce
