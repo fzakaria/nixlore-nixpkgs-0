@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] llvmPackages_23.libllvm: disable dsymutil codesign test
-Date: Thu, 26 Nov 2026 21:46:36 +0000
-Message-ID: <593869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_23.libllvm: disable dsymutil codesign test
+Date: Thu, 26 Nov 2026 21:46:37 +0000
+Message-ID: <593869.patch.a84e5090aa3a@nixpkgs.nixlore.dev>
+In-Reply-To: <593869@nixpkgs.nixlore.dev>
+References: <593869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593869/commits/a84e5090aa3a47eb2afa6723f6d054f47a32ef57
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552246.
+This test depends on being able to sign a bundle, which sigtool is not
+able to do. Once we have a compatible wrapper for rcodesign, which can
+sign bundles, it should be possible to enable it again.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cda744e6097d2c75c6ebc5659d141cb995eaa327)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593869
-base-commit: 65a254931dad3198577698c6bf74275948e2b13c
+ pkgs/development/compilers/llvm/common/llvm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index b82840833426..4649a2f59598 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -310,6 +310,11 @@ stdenv.mkDerivation (
+           lib.optionalString (stdenv.hostPlatform.isx86 && lib.versionOlder release_version "19") ''
+             rm test/tools/dsymutil/ARM/obfuscated.test
+           ''
++        +
++          # Requires a version of `codesign` that supports signing bundles, which sigtool does not support.
++          lib.optionalString (lib.versionAtLeast release_version "23") ''
++            rm test/tools/dsymutil/codesign.test
++          ''
+       )
+ 
+       +
