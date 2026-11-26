@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheKK" <TheKK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octo-sts: 0.12.0 -> 0.14.4
-Date: Thu, 26 Nov 2026 18:33:05 +0000
-Message-ID: <593442.c7200589556@nixpkgs.nixlore.dev>
-In-Reply-To: <593442@nixpkgs.nixlore.dev>
-References: <593442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.itk: fix build with swig >= 4.5.0
+Date: Thu, 26 Nov 2026 18:35:31 +0000
+Message-ID: <593451.rc4712275052@nixpkgs.nixlore.dev>
+In-Reply-To: <593451.rc4710687757@nixpkgs.nixlore.dev>
+References: <593451@nixpkgs.nixlore.dev> <593451.rc4710687757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593442#issuecomment-7200589556
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593451#discussion_r4712275052
+X-GitHub-Login: TheKK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ytausch wants to merge this PR.
+> diff --git a/pkgs/development/libraries/itk/generic.nix b/pkgs/development/libraries/itk/generic.nix
+> @@ -106,6 +106,13 @@ stdenv.mkDerivation {
+>          '#include "itkSingletonMacro.h"' \
+>          '#include "itkSingletonMacro.h"
+>          #include <cstdint>'
+> +  ''
+> +  + lib.optionalString enablePython ''
+> +    # change python 2 API macro since swig removes them in v4.5.0.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ytausch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ytausch is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+got it, fixed
