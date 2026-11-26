@@ -1,26 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] substitute: enable strictDeps, structuredAttrs, remove deprecated code
+Subject: [PATCH 1/1] libretro.prboom: 0-unstable-2026-10-18 -> 0-unstable-2026-11-22
 Date: Thu, 26 Nov 2026 20:22:15 +0000
-Message-ID: <593818.r6080092537@nixpkgs.nixlore.dev>
-In-Reply-To: <593818@nixpkgs.nixlore.dev>
-References: <593818@nixpkgs.nixlore.dev>
+Message-ID: <593820.patch.a487a6d5b261@nixpkgs.nixlore.dev>
+In-Reply-To: <593820@nixpkgs.nixlore.dev>
+References: <593820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#pullrequestreview-6080092537
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593820/commits/a487a6d5b261d2667a11b456076a530d075ad1a3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+---
+ pkgs/by-name/li/libretroPackages/cores/prboom.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/by-name/li/libretroPackages/cores/prboom.nix b/pkgs/by-name/li/libretroPackages/cores/prboom.nix
+index caebb20bcb62..c555cd9510b7 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/prboom.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/prboom.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "prboom";
+-  version = "0-unstable-2026-10-18";
++  version = "0-unstable-2026-11-22";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "libretro-prboom";
+-    rev = "4849268e7342494193f2bbf2d0128a751cf58da7";
+-    hash = "sha256-1U3GBLISNCeRJkM5fQQ6dRhfw3vzK6ZIFf3S/fxdPZc=";
++    rev = "ab781e69a8bdb1e8b086df960b09a786f69850f1";
++    hash = "sha256-z4q/NUj05sTkq/YePL3kPhuFovkouVRDx/D+RAKmJf8=";
+   };
+ 
+   makefile = "Makefile";
