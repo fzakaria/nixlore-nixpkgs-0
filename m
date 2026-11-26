@@ -1,100 +1,54 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] heroic-unwrapped: disable update check
-Date: Thu, 26 Nov 2026 01:45:02 +0000
-Message-ID: <593389.patch.8f3b9cdc8297@nixpkgs.nixlore.dev>
-In-Reply-To: <593389@nixpkgs.nixlore.dev>
-References: <593389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] garage_3: init at v3.0.0-beta1
+Date: Thu, 26 Nov 2026 01:45:06 +0000
+Message-ID: <593390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389/commits/8f3b9cdc829767fc47c2b991c4a104f821bfb5ab
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593390
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../disable-update-check.patch                | 42 +++++++++++++++++++
- pkgs/by-name/he/heroic-unwrapped/package.nix  |  7 ++--
- 2 files changed, 45 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/he/heroic-unwrapped/disable-update-check.patch
+Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v3.0.0-beta1
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/disable-update-check.patch b/pkgs/by-name/he/heroic-unwrapped/disable-update-check.patch
-new file mode 100644
-index 000000000000..a6775df39084
---- /dev/null
-+++ b/pkgs/by-name/he/heroic-unwrapped/disable-update-check.patch
-@@ -0,0 +1,42 @@
-+diff --git a/src/backend/config.ts b/src/backend/config.ts
-+--- a/src/backend/config.ts
-++++ b/src/backend/config.ts
-+@@ -387,7 +387,7 @@ class GlobalConfigV0 extends GlobalConfig {
-+       autoInstallDxvkNvapi: isLinux,
-+       addSteamShortcuts: false,
-+       preferSystemLibs: false,
-+-      checkForUpdatesOnStartup: !isFlatpak,
-++      checkForUpdatesOnStartup: false,
-+       autoUpdateGames: false,
-+       backupSaves: true,
-+       maxSaveBackupSize: 1,
-+diff --git a/src/backend/main.ts b/src/backend/main.ts
-+--- a/src/backend/main.ts
-++++ b/src/backend/main.ts
-+@@ -275,7 +275,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
-+       join(publicDir, 'index.html'),
-+       startHash ? { hash: startHash } : undefined
-+     )
-+-    if (globalConf.checkForUpdatesOnStartup) {
-++    if (false) {
-+       autoUpdater.checkForUpdates()
-+     }
-+   }
-+@@ -745,15 +745,10 @@ addHandler('getGameSdl', async (event, appName) =>
-+   libraryManagerMap['legendary'].getGameSdl(appName)
-+ )
-+ 
-+-addHandler('showUpdateSetting', () => !isFlatpak)
-++addHandler('showUpdateSetting', () => false)
-+ 
-+ addHandler('getLatestReleases', async () => {
-+-  const { checkForUpdatesOnStartup } = GlobalConfig.get().getSettings()
-+-  if (checkForUpdatesOnStartup) {
-+-    return getLatestReleases()
-+-  } else {
-+-    return []
-+-  }
-++  return []
-+ })
-+ 
-+ addHandler('getCurrentChangelog', async () => {
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index a181fb5ffc5d..7bd14608aebe 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Make Heroic create Steam shortcuts (to non-steam games) with the correct path to heroic.
-     ./fix-non-steam-shortcuts.patch
-     ./fix-notification-name.patch
-+    ./disable-update-check.patch
-   ];
- 
-   nativeBuildInputs = [
-@@ -154,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -t ${helpersDir}/x64/win32 \
-       ${comet-gog.dummy-service}/GalaxyCommunication.exe \
-       ${epic-integration}/EpicGamesLauncher.exe
-+
-+    makeWrapper ${lib.getExe electron} $out/bin/heroic "''${makeWrapperArgs[@]}"
-   '';
- 
-   makeWrapperArgs = [
-@@ -174,10 +177,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.makeBinPath [ umu-launcher ])
-   ];
- 
--  postFixup = ''
--    makeWrapper ${lib.getExe electron} $out/bin/heroic "''${makeWrapperArgs[@]}"
--  '';
--
-   passthru = {
-     inherit epic-integration;
-     updateScript = nix-update-script { };
+I'm not sure whether this should be backported to 26.11 and would ask anyone considering that to talk to me first.
+Reason for my hesitation is that i wouldn't want to have any breaking changes during beta phase that would have to be backported to stable.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Bu^ilt on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593390
+base-commit: 8218de9172e426761ad780e2ca9213ce7990125d
