@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdvd: 0-unstable-2026-09-19 -> 0-unstable-2026-11-17
-Date: Thu, 26 Nov 2026 20:01:45 +0000
-Message-ID: <593809.patch.22d7f43f47e2@nixpkgs.nixlore.dev>
-In-Reply-To: <593809@nixpkgs.nixlore.dev>
-References: <593809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-nanotts: init at 0.1.2
+Date: Thu, 26 Nov 2026 20:06:18 +0000
+Message-ID: <593806.c7202301389@nixpkgs.nixlore.dev>
+In-Reply-To: <593806@nixpkgs.nixlore.dev>
+References: <593806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593809/commits/22d7f43f47e29ea5385dd80554052e467e5cff22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593806#issuecomment-7202301389
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdvd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cd/cdvd/package.nix b/pkgs/by-name/cd/cdvd/package.nix
-index 9d5a34fccaf4..a8691d83c50c 100644
---- a/pkgs/by-name/cd/cdvd/package.nix
-+++ b/pkgs/by-name/cd/cdvd/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation {
-   pname = "cdvd";
--  version = "0-unstable-2026-09-19";
-+  version = "0-unstable-2026-11-17";
- 
-   src = fetchFromGitHub {
-     owner = "Szmelc-INC";
-     repo = "cdvd";
--    rev = "5a6ff849a58e0923a86045bfd90067f8cb7f8d67";
--    hash = "sha256-X3dRhW3/rvHOPD6SYT+7S3zLPC0GjYiru53gJUSq1BY=";
-+    rev = "5e4d9e1267cfb63c90d803b09eeaf4483a9eb1a5";
-+    hash = "sha256-p0K1sUtS31kohW5v1uRwQkr5ZPFp66U6SaN+erybBFU=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593806`
+Commit: [`dd7dceff4152090698600199fc10b6a575bd6b93`](https://github.com/NixOS/nixpkgs/commit/dd7dceff4152090698600199fc10b6a575bd6b93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd7dceff4152090698600199fc10b6a575bd6b93..pull/593806/head))
+Merge: [`b5e2997a5c3ebb0ddf4c35fa5d29820f1b5b365d`](https://github.com/NixOS/nixpkgs/commit/b5e2997a5c3ebb0ddf4c35fa5d29820f1b5b365d)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45887770153/attempts/1
+
+---
+### `x86_64-linux`
+:x: 2 packages failed to build:
+
+- python313Packages.py-nanotts
+- python314Packages.py-nanotts
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- python313Packages.py-nanotts
+- python314Packages.py-nanotts
