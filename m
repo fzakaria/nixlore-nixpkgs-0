@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rubberband: enable strictDeps
-Date: Thu, 26 Nov 2026 12:54:46 +0000
-Message-ID: <593605.patch.2068e9f487ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rubberband: enable structuredAttrs
+Date: Thu, 26 Nov 2026 12:54:47 +0000
+Message-ID: <593605.patch.6020c89abf35@nixpkgs.nixlore.dev>
 In-Reply-To: <593605@nixpkgs.nixlore.dev>
 References: <593605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593605/commits/2068e9f487ef811b1d7c6a72c2ddd5c2c8b07da0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593605/commits/6020c89abf351f98a015c7cc0b0d8e1a39b067f6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ru/rubberband/package.nix b/pkgs/by-name/ru/rubberband/package.nix
-index 9291a450d5f3..1e0af7211ce8 100644
+index 1e0af7211ce8..4dc3f70367d2 100644
 --- a/pkgs/by-name/ru/rubberband/package.nix
 +++ b/pkgs/by-name/ru/rubberband/package.nix
-@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-   ];
+@@ -74,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  strictDeps = true;
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
++  __structuredAttrs = true;
 +
-   mesonFlags = [
-     (lib.mesonEnable "jni" enableJri)
-     (lib.mesonEnable "ladspa" true)
+   meta = {
+     description = "High quality software library for audio time-stretching and pitch-shifting";
+     homepage = "https://breakfastquay.com/rubberband/";
