@@ -1,15 +1,15 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.panel: 1.9.4 -> 1.10.0
-Date: Wed, 18 Nov 2026 20:29:47 +0000
-Message-ID: <582341.closed.1795033787@nixpkgs.nixlore.dev>
-In-Reply-To: <582341@nixpkgs.nixlore.dev>
-References: <582341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] t3code: use nixpkgs Chromium for browser previews
+Date: Thu, 26 Nov 2026 12:30:47 +0000
+Message-ID: <582335.c7192097445@nixpkgs.nixlore.dev>
+In-Reply-To: <582335@nixpkgs.nixlore.dev>
+References: <582335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582341
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#issuecomment-7192097445
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe we can also use `playwright-driver.components.chromium-headless-shell`?
