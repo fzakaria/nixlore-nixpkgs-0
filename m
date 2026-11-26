@@ -1,19 +1,50 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi: when uaing a VPN vivaldi appears to require a build dependency on a font served by a site that blocks or limits VPNs
-Date: Thu, 26 Nov 2026 11:58:05 +0000
-Message-ID: <593420.c7191395174@nixpkgs.nixlore.dev>
-In-Reply-To: <593420@nixpkgs.nixlore.dev>
-References: <593420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.majutsu: 0.6.0-unstable-2026-10-29 -> 0.7.0-unstable-2026-11-17
+Date: Thu, 26 Nov 2026 12:19:50 +0000
+Message-ID: <593369.r6074016113@nixpkgs.nixlore.dev>
+In-Reply-To: <593369@nixpkgs.nixlore.dev>
+References: <593369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593420#issuecomment-7191395174
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593369#pullrequestreview-6074016113
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is happening because the developer of UFAS fonts changed their licensing to require payment for any use of their fonts.
+Approved.
 
-I don't think this is true. The URL we're downloading the font from is an archive.org copy from 2021, and the 429 error indicates the problem is simply archive.org rejecting the requests because it's either overloaded or it thinks the system that was attempting to download the fonts was making too many requests in quick succession.
+Tested like this:
 
-I've just been able to download https://web.archive.org/web/20221006174450/https://dn-works.com/wp-content/uploads/2020/UFAS-Fonts/Symbola.zip without issue.
+```bash
+gh pr co 593369 --worktree pr-593369
+nix shell --impure --expr '
+    let
+      pkgs = import ./. {};
+    in
+      (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages
+        (epkgs: [ epkgs.majutsu ])
+'
+emacs --eval '(use-package majutsu)'
+```
+
+Then running `M-x majutsu` and selecting a previously initialized `jj` repo.
+
+I see some warnings:
+
+```
+⛔ Warning (emacs): consult-customize: consult--source-bookmark is neither a command nor a source
+⛔ Warning (emacs): consult-customize: consult--source-file-register is neither a command nor a source
+⛔ Warning (emacs): consult-customize: consult--source-recent-file is neither a command nor a source
+⛔ Warning (emacs): consult-customize: consult--source-project-recent-file is neither a command nor a source
+```
+
+But those warnings show as well when repeating the steps on the current `nixos-unstable` worktree.
+
+
+Tested basic functionality, works as expected.
+
+EDIT: Ooopsie, wrong PR number. Retesting…
+EDIT 2: Updated with the correct PR number. Test results still valid.
+
+Reviewed-by: panchoh <panchoh@users.noreply.github.com>
