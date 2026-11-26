@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opytimark: 1.0.8 -> 3.0.2, unbreak
-Date: Tue, 24 Nov 2026 23:28:51 +0000
-Message-ID: <573255.merged.1795562931@nixpkgs.nixlore.dev>
-In-Reply-To: <573255@nixpkgs.nixlore.dev>
-References: <573255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] somewm, nixos/somewm: init
+Date: Thu, 26 Nov 2026 07:56:17 +0000
+Message-ID: <573086.closed.1795679777@nixpkgs.nixlore.dev>
+In-Reply-To: <573086@nixpkgs.nixlore.dev>
+References: <573086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573255
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573086
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 700c3fdf8f22c4d2b5073f126c9e423fae0a29d4.
+Closed without merging.
