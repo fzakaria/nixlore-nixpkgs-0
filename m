@@ -1,17 +1,19 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] lutris-unwrapped: 0.5.22 -> 0.5.23
-Date: Thu, 26 Nov 2026 17:15:14 +0000
-Message-ID: <593707.r6078185597@nixpkgs.nixlore.dev>
-In-Reply-To: <593707@nixpkgs.nixlore.dev>
-References: <593707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] macaulay2: 1.26.06 -> 1.26.11
+Date: Thu, 26 Nov 2026 17:15:48 +0000
+Message-ID: <593684.r6078193961@nixpkgs.nixlore.dev>
+In-Reply-To: <593684@nixpkgs.nixlore.dev>
+References: <593684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593707#pullrequestreview-6078185597
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593684#pullrequestreview-6078193961
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: VlaDexa <VlaDexa@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
