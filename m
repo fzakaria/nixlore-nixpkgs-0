@@ -1,17 +1,16 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: fix build
-Date: Thu, 26 Nov 2026 07:57:23 +0000
-Message-ID: <593285.r6070342291@nixpkgs.nixlore.dev>
-In-Reply-To: <593285@nixpkgs.nixlore.dev>
-References: <593285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.29.3 -> 1.30.2
+Date: Thu, 26 Nov 2026 07:58:10 +0000
+Message-ID: <593257.c7186035372@nixpkgs.nixlore.dev>
+In-Reply-To: <593257@nixpkgs.nixlore.dev>
+References: <593257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593285#pullrequestreview-6070342291
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593257#issuecomment-7186035372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Successfully created backport PR for `release-26.11`:
+- #593480
