@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ohme: 1.9.2 -> 1.9.3
-Date: Thu, 26 Nov 2026 02:33:25 +0000
-Message-ID: <593094.c7180911938@nixpkgs.nixlore.dev>
-In-Reply-To: <593094@nixpkgs.nixlore.dev>
-References: <593094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pubnub: 10.8.1 -> 10.9.1
+Date: Thu, 26 Nov 2026 02:39:34 +0000
+Message-ID: <593090.c7181004053@nixpkgs.nixlore.dev>
+In-Reply-To: <593090@nixpkgs.nixlore.dev>
+References: <593090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593094#issuecomment-7180911938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593090#issuecomment-7181004053
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593094`
-Commit: [`ec70f3823fb535ee3837d88d5d6f483a4bad789b`](https://github.com/NixOS/nixpkgs/commit/ec70f3823fb535ee3837d88d5d6f483a4bad789b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec70f3823fb535ee3837d88d5d6f483a4bad789b..pull/593094/head))
-Merge: [`e8548557e7860ec57c50698c172b6d319612c85f`](https://github.com/NixOS/nixpkgs/commit/e8548557e7860ec57c50698c172b6d319612c85f)
+Command: `nixpkgs-review pr 593090`
+Commit: [`2b1fdd12d34d61dc0a5034db285ed9af74ce97eb`](https://github.com/NixOS/nixpkgs/commit/2b1fdd12d34d61dc0a5034db285ed9af74ce97eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b1fdd12d34d61dc0a5034db285ed9af74ce97eb..pull/593090/head))
+Merge: [`bedfd3ced8eb80b4ac8a113108c4b83a447a25c2`](https://github.com/NixOS/nixpkgs/commit/bedfd3ced8eb80b4ac8a113108c4b83a447a25c2)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45742497388/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45742882913/attempts/1
 
 Download packages from cache:
 
@@ -32,11 +32,14 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0v8z39sf5s3iyw7lzgjlhkyqimvylk6i-python3.14-ohme-1.9.3 \
-  /nix/store/cg7gjvw1x3l3jgqggpbbr8l6jgy2s7sr-python3.13-ohme-1.9.3 \
-  /nix/store/jzh10bfs3cb7fxsdhb3manhfzy7gy13b-homeassistant-test-ohme-2026.11.3 \
-  /nix/store/a5y0l9ihs43mdxiiva87l3c5py13c22l-python3.14-ohme-1.9.3-dist \
-  /nix/store/8197ir2pbv6lff48y640adzgc184r8ka-python3.13-ohme-1.9.3-dist
+  /nix/store/phrj210xyarlm6hfj0sbrpj8m9j4k1qr-python3.13-pubnub-10.9.1-dist \
+  /nix/store/pq9qhryxn7gnqy8qghxjgsclw17y7k2i-python3.13-pubnubsub-handler-1.0.9-dist \
+  /nix/store/9gpgwkc4h2ja41izs3l12mn9zwf2vg4g-python3.13-pubnub-10.9.1 \
+  /nix/store/kspzjf4pkfzc7lh9jb4bpiwzkgg9gaa4-python3.14-pubnub-10.9.1 \
+  /nix/store/nsvp4jsw6i84czbqqgkvs9zhi86z8jy6-python3.13-pubnubsub-handler-1.0.9 \
+  /nix/store/x4k359ngjprwy3p5w05w7msmghgjsm17-python3.14-pubnubsub-handler-1.0.9-dist \
+  /nix/store/bh7xdravv9mmixxdwyhd711pnxns9gv7-python3.14-pubnubsub-handler-1.0.9 \
+  /nix/store/phys442q7jwz7654h8zg1kjfsbcpc5i4-python3.14-pubnub-10.9.1-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -46,11 +49,14 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/71hyizginf2hazh6zrmd2wbnjyc53j0c-python3.13-ohme-1.9.3-dist \
-  /nix/store/bahl58w8gdq9fhypyj3zk4zhm3fk37pz-python3.14-ohme-1.9.3 \
-  /nix/store/alrfr4q6pma92csf20pzpv44325f26cg-python3.13-ohme-1.9.3 \
-  /nix/store/xbnc8llfzy93b5xa89i8szz79xl7jhan-homeassistant-test-ohme-2026.11.3 \
-  /nix/store/mhibv771dn5svjic6gjhjqqy01fffsxf-python3.14-ohme-1.9.3-dist
+  /nix/store/zxpg9jasv2ph93209dfwgar7mvrsghg5-python3.14-pubnub-10.9.1-dist \
+  /nix/store/jrsf9ixrjayn5rhvk7ynbywwdmcwm3j2-python3.14-pubnubsub-handler-1.0.9-dist \
+  /nix/store/bggd6l3pns3i9f7lzv5mlnh4xdi5c841-python3.13-pubnubsub-handler-1.0.9-dist \
+  /nix/store/0ryghz2zncb1hw9bf387r534x2v47yv8-python3.13-pubnubsub-handler-1.0.9 \
+  /nix/store/1nn3w69d3gziagv6j3bvylby4fgvka6m-python3.13-pubnub-10.9.1 \
+  /nix/store/g36jvzppy94nyv8gy360b98rxdvy0k2b-python3.14-pubnubsub-handler-1.0.9 \
+  /nix/store/v73561dml1ypaw9nxzri269pqbkvz2z5-python3.14-pubnub-10.9.1 \
+  /nix/store/m9zj3kf1j9kmcnwrkq4c63qnnvhak5yj-python3.13-pubnub-10.9.1-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -60,33 +66,40 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6kgbrcvsdp7xnv8h96khls61r5947ng7-python3.14-ohme-1.9.3 \
-  /nix/store/x5jai3yqilih326gall2pfin70wpgdhi-python3.14-ohme-1.9.3-dist \
-  /nix/store/jid4zi182j84ipvhn58gb8mfldh1jzx1-python3.13-ohme-1.9.3-dist \
-  /nix/store/aiisy84q05db24awkk5c8ypmsbxhwhs7-python3.13-ohme-1.9.3
+  /nix/store/6p6d7lbwv2rnhfj1j658kc4b8as5kkcp-python3.13-pubnubsub-handler-1.0.9-dist \
+  /nix/store/n94sqd6h8fsn20y7n4j61l2j9rv2qfsk-python3.13-pubnub-10.9.1 \
+  /nix/store/7gs2wi7arwnqq3fymv27g7yvzf7pqdsy-python3.13-pubnub-10.9.1-dist \
+  /nix/store/51pgrs75xlwldrvgq4p1bwigrkmb8sg6-python3.13-pubnubsub-handler-1.0.9
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.ohme
-- python314Packages.ohme
-- tests.home-assistant-components.ohme
+- python313Packages.pubnub
+- python313Packages.pubnubsub-handler
+- python314Packages.pubnub
+- python314Packages.pubnubsub-handler
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.ohme
-- python314Packages.ohme
-- tests.home-assistant-components.ohme
+- python313Packages.pubnub
+- python313Packages.pubnubsub-handler
+- python314Packages.pubnub
+- python314Packages.pubnubsub-handler
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
+  :x: 2 packages failed to build:
+
+- python314Packages.pubnub
+- python314Packages.pubnubsub-handler
+
   :white_check_mark: 2 packages built:
 
-- python313Packages.ohme
-- python314Packages.ohme
+- python313Packages.pubnub
+- python313Packages.pubnubsub-handler
