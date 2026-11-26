@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkov: 3.4.5 -> 3.4.11
-Date: Thu, 26 Nov 2026 01:02:54 +0000
-Message-ID: <593370.c7179377191@nixpkgs.nixlore.dev>
-In-Reply-To: <593370@nixpkgs.nixlore.dev>
-References: <593370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-check: disable racy test
+Date: Thu, 26 Nov 2026 01:03:21 +0000
+Message-ID: <593368.c7179385886@nixpkgs.nixlore.dev>
+In-Reply-To: <593368@nixpkgs.nixlore.dev>
+References: <593368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593370#issuecomment-7179377191
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593368#issuecomment-7179385886
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 593370`
-Commit: `192acb5aae9f1cefc3694414f0dcc51ee40ffa97`
+Command: `nixpkgs-review pr 593368`
+Commit: `9b517d2f770502c01124d24f6a5486e85f2dba39`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 18 packages built:
 
-- python314Packages.bc-detect-secrets
-- python313Packages.bc-detect-secrets
-- checkov
+- python313Packages.pytest-check
+- python313Packages.staticjinja
+- python314Packages.flask-limiter
+- python314Packages.pytest-check
+- python314Packages.staticjinja
+- staticjinja
+- calibre-web
+- python313Packages.flask-limiter
+- netgen (python314Packages.netgen-mesher)
+- python314Packages.hebg
+- octoprint
+- python313Packages.netgen-mesher
+- python313Packages.hebg
+- minuspod
+- fittrackee
+- libretranslate
+- python314Packages.libretranslate
+- python313Packages.libretranslate
