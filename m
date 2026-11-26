@@ -1,61 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-12 -> GE-Proton11-14
-Date: Thu, 26 Nov 2026 01:32:07 +0000
-Message-ID: <593147.c7179868222@nixpkgs.nixlore.dev>
-In-Reply-To: <593147@nixpkgs.nixlore.dev>
-References: <593147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunsetr: 0.12.6 -> 0.12.7
+Date: Thu, 26 Nov 2026 01:41:13 +0000
+Message-ID: <593249.c7180023828@nixpkgs.nixlore.dev>
+In-Reply-To: <593249@nixpkgs.nixlore.dev>
+References: <593249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593147#issuecomment-7179868222
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593249#issuecomment-7180023828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@DoctorDalek1963 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DoctorDalek1963 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DoctorDalek1963 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 593147`
-Commit: [`780f28337054a04ce88e2486efe87dd1abbd4aad`](https://github.com/NixOS/nixpkgs/commit/780f28337054a04ce88e2486efe87dd1abbd4aad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/780f28337054a04ce88e2486efe87dd1abbd4aad..pull/593147/head))
-Merge: [`ea7a5e9b202e800eddd5f6350e382153fe1cdd5d`](https://github.com/NixOS/nixpkgs/commit/ea7a5e9b202e800eddd5f6350e382153fe1cdd5d)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45736093443/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/chf53rzdvxhkyqwzrmlck7mildm6dhyr-proton-ge-bin-GE-Proton11-14-steamcompattool \
-  /nix/store/1zvspiayq6s5s5mqz23v6d0wj431c114-proton-ge-bin-GE-Proton11-14
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/bjsc528nzvgr86c1rykjyx4plkfd2y75-proton-ge-bin-GE-Proton11-14 \
-  /nix/store/6rhf1dzlyl54pvnh85q9100vi99j3lgc-proton-ge-bin-GE-Proton11-14-steamcompattool
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-ge-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-ge-bin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
