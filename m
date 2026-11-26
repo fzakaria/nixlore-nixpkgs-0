@@ -1,21 +1,29 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.6.23 -> 2.7.10
-Date: Thu, 26 Nov 2026 16:42:35 +0000
-Message-ID: <586561.r6077724171@nixpkgs.nixlore.dev>
-In-Reply-To: <586561@nixpkgs.nixlore.dev>
-References: <586561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-builder: build the user manual
+Date: Thu, 26 Nov 2026 18:18:47 +0000
+Message-ID: <586619.c7200310241@nixpkgs.nixlore.dev>
+In-Reply-To: <586619@nixpkgs.nixlore.dev>
+References: <586619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586561#pullrequestreview-6077724171
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586619#issuecomment-7200310241
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Given this is a breaking change, it should get a changelog entry.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm slightly surprised that the PR description notes a test failed, but AFAICS doesn't provide any indication about what test failed or why. That also warrants some investigation before this can be merged.
+Command: `nixpkgs-review pr 586619`
+Commit: `93125be653d544cf6a6e2bb260beebabf194f55f`
 
-I've not performed any testing, but subject to the above two comments, I expect this is entirely fine to merge.
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- gnome-builder
+- vala-language-server
+- vscode-extensions.prince781.vala
