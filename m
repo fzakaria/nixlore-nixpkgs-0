@@ -1,32 +1,24 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/nogon: fix manual build by renaming 26.11 release note
-Date: Thu, 26 Nov 2026 13:22:56 +0000
-Message-ID: <593627.patch.0fe9f86cf13e@nixpkgs.nixlore.dev>
-In-Reply-To: <593627@nixpkgs.nixlore.dev>
-References: <593627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mullvad-vpn: 2026.5 -> 2026.6
+Date: Thu, 26 Nov 2026 13:23:14 +0000
+Message-ID: <593628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593627/commits/0fe9f86cf13e2c87e46dc8cb8f02d901a12eb545
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #588603.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 38d756c20f7d..01912c261b16 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -823,7 +823,7 @@ The above example can be migrated via the following structured code block:
- 
- - `nix` build logs older than a given age can now be automatically deleted by setting the [`nix.buildLogRetention`](#opt-nix.buildLogRetention) option to a systemd time span (as described by {manpage}`systemd.time(7)`).
- 
--- [Hister](https://github.com/asciimoo/hister), a web history service offering blazing fast, content-based search across visited websites. Available as [services.hister](#opt-services.hister.enable).
-+- [Nogon](https://github.com/asciimoo/nogon), (Previously known as Hister) a web history service offering blazing fast, content-based search across visited websites. Available as [services.nogon](#opt-services.nogon.enable).
- 
- - The default of [`networking.firewall.checkReversePath`](#opt-networking.firewall.checkReversePath) changed to `"loose"` to align with upstream systemd.
-   If your environment requires strict reverse path filtering, you must now explicitly configure it with `networking.firewall.checkReversePath = "strict";`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593628
+base-commit: 578230df4221626598fd7aa40aa79666e1268316
