@@ -1,38 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.electrolux-group-developer-sdk: init at 0.7.0
-Date: Thu, 26 Nov 2026 19:37:51 +0000
-Message-ID: <593781.c7201796303@nixpkgs.nixlore.dev>
-In-Reply-To: <593781@nixpkgs.nixlore.dev>
-References: <593781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] iio-oscilloscope: fix build with glibc 2.44
+Date: Thu, 26 Nov 2026 19:39:21 +0000
+Message-ID: <593785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593781#issuecomment-7201796303
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593785
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #593261.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593781`
-Commit: [`0957c9541c84081aa73fad5f5b988de9731c3363`](https://github.com/NixOS/nixpkgs/commit/0957c9541c84081aa73fad5f5b988de9731c3363) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0957c9541c84081aa73fad5f5b988de9731c3363..pull/593781/head))
-Merge: [`207d10e9e372f06b317dc6a6801e0143b52377c6`](https://github.com/NixOS/nixpkgs/commit/207d10e9e372f06b317dc6a6801e0143b52377c6)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45884113195/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.electrolux-group-developer-sdk
-- python314Packages.electrolux-group-developer-sdk
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.electrolux-group-developer-sdk
-- python313Packages.electrolux-group-developer-sdk
+GitHub: https://github.com/NixOS/nixpkgs/pull/593785
+base-commit: 91bbf5076e7c43ce694b137671c57e3ab439f428
