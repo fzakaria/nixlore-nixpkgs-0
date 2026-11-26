@@ -1,55 +1,125 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.humanbound: init at 2.15.0, python3Packages.humanbound-firewall: init at 0.3.4
-Date: Thu, 26 Nov 2026 10:50:03 +0000
-Message-ID: <593554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.humanbound-firewall: init at 0.3.4
+Date: Thu, 26 Nov 2026 10:50:04 +0000
+Message-ID: <593554.patch.0cd6268b7c81@nixpkgs.nixlore.dev>
+In-Reply-To: <593554@nixpkgs.nixlore.dev>
+References: <593554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593554/commits/0cd6268b7c81e06944fdb8d32a1168af22db4f2f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open-source adversarial testing engine
+Multi-tier firewall for AI agents
 
-https://github.com/humanbound/humanbound
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/humanbound/humanbound-firewall
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593554
-base-commit: ec365315271625126f33b2aae892c4c01bb4ba20
+ .../humanbound-firewall/default.nix           | 83 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/humanbound-firewall/default.nix
+
+diff --git a/pkgs/development/python-modules/humanbound-firewall/default.nix b/pkgs/development/python-modules/humanbound-firewall/default.nix
+new file mode 100644
+index 000000000000..2f3842ac16d0
+--- /dev/null
++++ b/pkgs/development/python-modules/humanbound-firewall/default.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  anthropic,
++  buildPythonPackage,
++  fetchFromGitHub,
++  google-generativeai,
++  langchain,
++  nix-update-script,
++  numpy,
++  openai,
++  protobuf,
++  pydantic,
++  pytest-cov-stub,
++  pytest-timeout,
++  pytestCheckHook,
++  pyyaml,
++  requests,
++  sentencepiece,
++  setuptools,
++  torch,
++  transformers,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "humanbound-firewall";
++  version = "0.3.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "humanbound";
++    repo = "humanbound-firewall";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jSqHJA0zxygFNrKqd69DiWWsVMKrvWWT2hmUr0GXbtE=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    pydantic
++    pyyaml
++    requests
++  ];
++
++  optional-dependencies = {
++    all = [
++      anthropic
++      google-generativeai
++      openai
++      protobuf
++      sentencepiece
++      torch
++      transformers
++    ];
++    anthropic = [ anthropic ];
++    gemini = [ google-generativeai ];
++    openai = [ openai ];
++    tier1 = [
++      protobuf
++      sentencepiece
++      torch
++      transformers
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-timeout
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  pythonImportsCheck = [ "humanbound_firewall" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Multi-tier firewall for AI agents";
++    homepage = "https://github.com/humanbound/humanbound-firewall";
++    changelog = "https://github.com/humanbound/humanbound-firewall/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0700e08fcf22..7b4e1f971f79 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8231,6 +8231,8 @@ self: super: with self; {
+ 
+   human-readable = callPackage ../development/python-modules/human-readable { };
+ 
++  humanbound-firewall = callPackage ../development/python-modules/humanbound-firewall { };
++
+   humanfriendly = callPackage ../development/python-modules/humanfriendly { };
+ 
+   humanize = callPackage ../development/python-modules/humanize { };
