@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/esphome: Fails to build device image due to missing `sh` binary
-Date: Thu, 26 Nov 2026 02:11:06 +0000
-Message-ID: <586902.closed.1795659066@nixpkgs.nixlore.dev>
-In-Reply-To: <586902@nixpkgs.nixlore.dev>
-References: <586902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appcleaner: remove __MACOSX from output, fix updateScript
+Date: Thu, 26 Nov 2026 11:34:32 +0000
+Message-ID: <586894.merged.1795692872@nixpkgs.nixlore.dev>
+In-Reply-To: <586894@nixpkgs.nixlore.dev>
+References: <586894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586902
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586894
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c2cb7697a2f906bf6b79453917426338985201b4.
