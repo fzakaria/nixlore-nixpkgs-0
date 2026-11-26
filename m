@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.108 -> 1.0.114
-Date: Wed, 25 Nov 2026 19:01:20 +0000
-Message-ID: <591523.merged.1795633280@nixpkgs.nixlore.dev>
-In-Reply-To: <591523@nixpkgs.nixlore.dev>
-References: <591523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alt-tab-macos: bump, adopt
+Date: Thu, 26 Nov 2026 07:21:59 +0000
+Message-ID: <591551.r6069982428@nixpkgs.nixlore.dev>
+In-Reply-To: <591551@nixpkgs.nixlore.dev>
+References: <591551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591523
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591551#pullrequestreview-6069982428
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1490e4870908a7297741ac8bcce4cf9398aa57be.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
