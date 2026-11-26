@@ -1,51 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libcbor: add pkgConfigModules/cmakeConfigModules and tests
-Date: Thu, 26 Nov 2026 14:33:47 +0000
-Message-ID: <593658.patch.6c1df650f171@nixpkgs.nixlore.dev>
-In-Reply-To: <593658@nixpkgs.nixlore.dev>
-References: <593658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] prosody: 13.0.7 -> 13.0.8
+Date: Thu, 26 Nov 2026 14:35:00 +0000
+Message-ID: <593659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593658/commits/6c1df650f171a7d235af5c5d404b2f921c3ad4ee
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcbor/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #593396.
 
-diff --git a/pkgs/by-name/li/libcbor/package.nix b/pkgs/by-name/li/libcbor/package.nix
-index 1ab656477689..1b2135c91254 100644
---- a/pkgs/by-name/li/libcbor/package.nix
-+++ b/pkgs/by-name/li/libcbor/package.nix
-@@ -10,6 +10,7 @@
-   mysql84,
-   openssh,
-   systemd,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -58,6 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
-         withCryptsetup = true;
-       }
-     );
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-   };
- 
-   __structuredAttrs = true;
-@@ -68,5 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/PJK/libcbor";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-+    pkgConfigModules = [ "libcbor" ];
-+    cmakeConfigModules = [ "libcbor" ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593659
+base-commit: 692716090380b63a90ad51a56d8bfda67f1344e4
