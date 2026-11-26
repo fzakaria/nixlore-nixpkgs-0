@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{graphql-core: 3.2.13 -> 3.3.2, gql: 4.0.0 -> 4.4.0}
-Date: Thu, 26 Nov 2026 10:54:04 +0000
-Message-ID: <593555.reopened.1795690444@nixpkgs.nixlore.dev>
-In-Reply-To: <593555@nixpkgs.nixlore.dev>
-References: <593555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] bigquery-emulator: fix build with Go 1.27
+Date: Thu, 26 Nov 2026 10:55:53 +0000
+Message-ID: <593548.merged.1795690553@nixpkgs.nixlore.dev>
+In-Reply-To: <593548@nixpkgs.nixlore.dev>
+References: <593548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593555
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593548
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-26.11 as 2b161e0498f07fa1bd6a7334c8b8f100fc95ffa8.
