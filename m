@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ohme: 1.9.2 -> 1.9.3
-Date: Thu, 26 Nov 2026 11:12:47 +0000
-Message-ID: <593094.r6073139239@nixpkgs.nixlore.dev>
-In-Reply-To: <593094@nixpkgs.nixlore.dev>
-References: <593094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pubnub: 10.8.1 -> 10.9.1
+Date: Thu, 26 Nov 2026 11:14:09 +0000
+Message-ID: <593090.r6073160656@nixpkgs.nixlore.dev>
+In-Reply-To: <593090@nixpkgs.nixlore.dev>
+References: <593090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593094#pullrequestreview-6073139239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593090#pullrequestreview-6073160656
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
