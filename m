@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/43] dingtalk-workspace-cli: 1.0.68 -> 1.0.69
-Date: Thu, 26 Nov 2026 08:15:00 +0000
-Message-ID: <593487.patch.7213ac78585b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/43] tgrep: 1.2.7 -> 1.2.9
+Date: Thu, 26 Nov 2026 08:15:01 +0000
+Message-ID: <593487.patch.99fba3d270b8@nixpkgs.nixlore.dev>
 In-Reply-To: <593487@nixpkgs.nixlore.dev>
 References: <593487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593487/commits/7213ac78585b913901ffcd46270865992f483b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593487/commits/99fba3d270b83cc50d1519147dec6ff4bb4be1b0
 X-GitHub-Login: MashyBasker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/dingtalk-workspace-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tg/tgrep/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/di/dingtalk-workspace-cli/package.nix b/pkgs/by-name/di/dingtalk-workspace-cli/package.nix
-index ee30ab14cd74..c7d4928f7df6 100644
---- a/pkgs/by-name/di/dingtalk-workspace-cli/package.nix
-+++ b/pkgs/by-name/di/dingtalk-workspace-cli/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
+index 66905edbfed8..b1279d9d449c 100644
+--- a/pkgs/by-name/tg/tgrep/package.nix
++++ b/pkgs/by-name/tg/tgrep/package.nix
+@@ -12,7 +12,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "dingtalk-workspace-cli";
--  version = "1.0.68";
-+  version = "1.0.69";
- 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tgrep";
+-  version = "1.2.7";
++  version = "1.2.9";
    __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
  
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "DingTalk-Real-AI";
-     repo = "dingtalk-workspace-cli";
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "microsoft";
+     repo = "tgrep";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-2YlA7MeVLuY7u+Ir7execolxwAVKHOtZKLlcrPe1/oM=";
-+    hash = "sha256-XMGTibJwwAbKYfLADaQIq33gdbLnSIJWX3vJftf0fsM=";
+-    hash = "sha256-Ux5oA86H+MR3uJszdVpkn4hJ0eBZgdwenNhVFvpngYg=";
++    hash = "sha256-beAyi8/3kozordVSynT0DI+hWQgtod4BbLaNQszYm5Y=";
    };
  
-   proxyVendor = true;
+-  cargoHash = "sha256-a4evdc/1RRoe1BPPLDKTekSUwfYcNjrlQU7Jf67/Wys=";
++  cargoHash = "sha256-ffkii2n7+s3B8HOdJFOeZd2WhEzaT+50zUeq+yA9dBI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
