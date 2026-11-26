@@ -1,33 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.gitlab.gitlab-workflow: 7.3.5 -> 7.10.5
-Date: Thu, 26 Nov 2026 20:17:28 +0000
-Message-ID: <593814.patch.35841625089d@nixpkgs.nixlore.dev>
-In-Reply-To: <593814@nixpkgs.nixlore.dev>
-References: <593814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-nanotts: init at 0.1.2
+Date: Thu, 26 Nov 2026 20:19:04 +0000
+Message-ID: <593806.c7202528239@nixpkgs.nixlore.dev>
+In-Reply-To: <593806@nixpkgs.nixlore.dev>
+References: <593806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593814/commits/35841625089d5d3d39235c1f9f3e0a546332296f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593806#issuecomment-7202528239
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 222f41ea64a1..7a95e7ad7923 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2034,8 +2034,8 @@ let
-         mktplcRef = {
-           name = "gitlab-workflow";
-           publisher = "gitlab";
--          version = "7.3.5";
--          hash = "sha256-bNrGfkwbVhZAnxODW/ePnXQXcl2vHiCRAynYP5eyjrE=";
-+          version = "7.10.5";
-+          hash = "sha256-a5g6g5lGnIDgLO+XzGOELDovRVaYUnra596CgdB5hvQ=";
-         };
-         meta = {
-           description = "GitLab extension for Visual Studio Code";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593806`
+Commit: [`9f1688c39c5843f7480dce482d84cb0176403bd5`](https://github.com/NixOS/nixpkgs/commit/9f1688c39c5843f7480dce482d84cb0176403bd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f1688c39c5843f7480dce482d84cb0176403bd5..pull/593806/head))
+Merge: [`4169d428819030c76771fa4e4b70c4ef779db35b`](https://github.com/NixOS/nixpkgs/commit/4169d428819030c76771fa4e4b70c4ef779db35b)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45889305181/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.py-nanotts
+- python314Packages.py-nanotts
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.py-nanotts
+- python314Packages.py-nanotts
