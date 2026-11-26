@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.7.0 -> 0.7.1
-Date: Thu, 26 Nov 2026 19:49:30 +0000
-Message-ID: <593405.merged.1795722570@nixpkgs.nixlore.dev>
-In-Reply-To: <593405@nixpkgs.nixlore.dev>
-References: <593405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage-webadmin: init at v0.2.3
+Date: Thu, 26 Nov 2026 19:51:40 +0000
+Message-ID: <593395.c7202036762@nixpkgs.nixlore.dev>
+In-Reply-To: <593395@nixpkgs.nixlore.dev>
+References: <593395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593395#issuecomment-7202036762
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9722d586e2367b2da156c3a1c54f8fb243d60c01.
+I've now made `npmBuildScript` an argument which is only set within garage_2 to `build:integrated`.
+
+That way the garage-webadmin package is a bit more useful on it's own.
+
+Not 100% sure that's the right call though.
