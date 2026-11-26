@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustywind: 0.28.0 -> 0.29.0
-Date: Thu, 26 Nov 2026 01:54:10 +0000
-Message-ID: <593245.c7180260966@nixpkgs.nixlore.dev>
-In-Reply-To: <593245@nixpkgs.nixlore.dev>
-References: <593245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nova: 3.12.3 -> 3.12.4
+Date: Thu, 26 Nov 2026 01:54:33 +0000
+Message-ID: <593254.c7180268049@nixpkgs.nixlore.dev>
+In-Reply-To: <593254@nixpkgs.nixlore.dev>
+References: <593254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593245#issuecomment-7180260966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593254#issuecomment-7180268049
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593245`
-Commit: [`a61346a816ce7cbb15f534a81d0c487014892efa`](https://github.com/NixOS/nixpkgs/commit/a61346a816ce7cbb15f534a81d0c487014892efa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a61346a816ce7cbb15f534a81d0c487014892efa..pull/593245/head))
-Merge: [`2d4b5edc0c3048de780505e469f79c47e3f1f28b`](https://github.com/NixOS/nixpkgs/commit/2d4b5edc0c3048de780505e469f79c47e3f1f28b)
+Command: `nixpkgs-review pr 593254`
+Commit: [`8ac4b4988195b413cfa864ecab1771c9b8af0301`](https://github.com/NixOS/nixpkgs/commit/8ac4b4988195b413cfa864ecab1771c9b8af0301) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ac4b4988195b413cfa864ecab1771c9b8af0301..pull/593254/head))
+Merge: [`99b10af4a12c5e6bd6b14ac159fad3c4a9f3a02d`](https://github.com/NixOS/nixpkgs/commit/99b10af4a12c5e6bd6b14ac159fad3c4a9f3a02d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45738126089/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45737893073/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9apfgcy91rfj8z9pnm9h6c6n5nlq6a2z-rustywind-0.29.0
+  /nix/store/2lj9zas2115d7vqmm8rlmcj9l3nz9gma-nova-3.12.4
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/45h4zwp1ly5hrbjw0fidmxbgxrjjg82k-rustywind-0.29.0
+  /nix/store/vx0wimv5r35ai6gsblsvz78vyhj8n5i6-nova-3.12.4
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/msi0yn8i7faldd1wa2grqxfp25x9q1jv-rustywind-0.29.0
+  /nix/store/ai692j3nhyj3860n88v31ag17zzg1p6h-nova-3.12.4
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rustywind
+- nova
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- rustywind
+- nova
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- rustywind
+- nova
