@@ -1,31 +1,46 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lame: enable structuredAttrs
-Date: Thu, 26 Nov 2026 13:10:49 +0000
-Message-ID: <593617.patch.d5aa02c1225a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lame: add pkgConfigModules/testMetaPkgConfig
+Date: Thu, 26 Nov 2026 13:10:50 +0000
+Message-ID: <593617.patch.e03c7cef7162@nixpkgs.nixlore.dev>
 In-Reply-To: <593617@nixpkgs.nixlore.dev>
 References: <593617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593617/commits/d5aa02c1225adc0b7dc6f11c43e16571e2907893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593617/commits/e03c7cef716248a9c4e5a327a402e4bc395a2a8a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lame/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/la/lame/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/la/lame/package.nix b/pkgs/by-name/la/lame/package.nix
-index 803e74467b77..5f1d73272943 100644
+index 5f1d73272943..f12b4efe279e 100644
 --- a/pkgs/by-name/la/lame/package.nix
 +++ b/pkgs/by-name/la/lame/package.nix
-@@ -68,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   pkg-config,
++  testers,
+   nasmSupport ? true,
+   nasm, # Assembly optimizations
+   cpmlSupport ? true, # Compaq's fast math library
+@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
      (lib.optionalString debugSupport "--enable-debug=alot")
    ];
  
-+  __structuredAttrs = true;
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
+   __structuredAttrs = true;
+ 
    meta = {
-     description = "High quality MPEG Audio Layer III (MP3) encoder";
-     homepage = "https://lame.sourceforge.io";
+@@ -77,5 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+     mainProgram = "lame";
++    pkgConfigModules = [ "lame" ];
+   };
+ })
