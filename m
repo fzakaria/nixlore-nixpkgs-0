@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "devmaxde" <devmaxde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libretro-mame
-Date: Tue, 17 Nov 2026 07:03:40 +0000
-Message-ID: <528815.closed.1794899020@nixpkgs.nixlore.dev>
-In-Reply-To: <528815@nixpkgs.nixlore.dev>
-References: <528815@nixpkgs.nixlore.dev>
+Subject: Re: python-matter-server: OTA update fails due to `chip-ota-provider-app` dependency missing from path
+Date: Thu, 26 Nov 2026 17:03:27 +0000
+Message-ID: <528763.c7198433515@nixpkgs.nixlore.dev>
+In-Reply-To: <528763@nixpkgs.nixlore.dev>
+References: <528763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528815
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528763#issuecomment-7198433515
+X-GitHub-Login: devmaxde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The matter-python server is deprecated. so migrate to [matter-js](https://github.com/matter-js/matterjs-server) as the official replacement?
