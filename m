@@ -1,34 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/93] azure-cli-extensions.cloud-service: relax azure-mgmt-compute
-Date: Thu, 26 Nov 2026 10:37:13 +0000
-Message-ID: <593545.patch.ba534d835414@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/93] tgrep: 1.2.7 -> 1.2.9
+Date: Thu, 26 Nov 2026 10:37:14 +0000
+Message-ID: <593545.patch.99fba3d270b8@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/ba534d835414bed86c665a08a45440e724845588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/99fba3d270b83cc50d1519147dec6ff4bb4be1b0
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/tg/tgrep/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index b0bc787999af..d258bb7c123c 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -168,9 +168,8 @@
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/cloud_service-1.0.1-py3-none-any.whl";
-     hash = "sha256-9rLYCn6rO6vTGFdBtGfgHQwceKbtf/t48DG4dQBzc+Q=";
-     description = "Microsoft Azure Command-Line Tools ComputeManagementClient Extension";
--    propagatedBuildInputs = with python3Packages; [
--      azure-mgmt-compute
--    ];
-+    pythonRelaxDeps = [ "azure-mgmt-compute" ];
-+    propagatedBuildInputs = with python3Packages; [ azure-mgmt-compute ];
-     meta.maintainers = with lib.maintainers; [ techknowlogick ];
+diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
+index 66905edbfed8..b1279d9d449c 100644
+--- a/pkgs/by-name/tg/tgrep/package.nix
++++ b/pkgs/by-name/tg/tgrep/package.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tgrep";
+-  version = "1.2.7";
++  version = "1.2.9";
+   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
+ 
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "microsoft";
+     repo = "tgrep";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ux5oA86H+MR3uJszdVpkn4hJ0eBZgdwenNhVFvpngYg=";
++    hash = "sha256-beAyi8/3kozordVSynT0DI+hWQgtod4BbLaNQszYm5Y=";
    };
+ 
+-  cargoHash = "sha256-a4evdc/1RRoe1BPPLDKTekSUwfYcNjrlQU7Jf67/Wys=";
++  cargoHash = "sha256-ffkii2n7+s3B8HOdJFOeZd2WhEzaT+50zUeq+yA9dBI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
  
