@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/93] obs-studio-plugins.obs-composite-blur: 1.5.2 -> 1.6.1
-Date: Thu, 26 Nov 2026 10:36:51 +0000
-Message-ID: <593545.patch.83a5fa2dd4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/93] obs-studio-plugins.obs-stroke-glow-shadow: v1.5.2 -> v1.6.1
+Date: Thu, 26 Nov 2026 10:36:52 +0000
+Message-ID: <593545.patch.5f3b42240617@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/83a5fa2dd4b518f837e8b09e969dbeaaaa710bfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/5f3b42240617a68c63d1dbbb3c2485d0d7c8335c
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../obs-studio/plugins/obs-composite-blur.nix | 22 ++-----------------
- 1 file changed, 2 insertions(+), 20 deletions(-)
+ .../video/obs-studio/plugins/obs-stroke-glow-shadow.nix  | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
-index 92589a567ae8..7811feaba857 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
-@@ -2,14 +2,13 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   obs-studio,
-   cmake,
- }:
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow.nix b/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow.nix
+index 911767f180df..83df36750ead 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow.nix
+@@ -8,23 +8,18 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-composite-blur";
--  version = "1.5.2";
-+  version = "1.6.1";
+ stdenv.mkDerivation rec {
+   pname = "obs-stroke-glow-shadow";
+-  version = "v1.5.2";
++  version = "v1.6.1";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,19 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "FiniteSingularity";
-     repo = "obs-composite-blur";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wT49bCxik8mrg+YleNelOPQQzqcYQR7ZSnzvPXA5D3g=";
-+    hash = "sha256-HV3oEVpEwQqbx7xyExJEY14hgqnWjwQvg4Zy11RNFF0=";
+     repo = "obs-stroke-glow-shadow";
+     rev = version;
+-    hash = "sha256-+2hb4u+6UG7IV9pAvPjp4wvDYhYnxe98U5QQjUcdD/k=";
++    hash = "sha256-h0AYCN0BhOi2jtmFXAMdarl/D55I4sR/mlVip9NgeJ4=";
    };
  
--  patches = [
--    # Fix build with glibc >= 2.43 (C23 const-preserving strrchr):
--    # https://github.com/FiniteSingularity/obs-composite-blur/pull/138
--    (fetchpatch {
--      name = "fix-strrchr-discarded-qualifiers.patch";
--      url = "https://github.com/FiniteSingularity/obs-composite-blur/commit/4773875d2ac1335f752b31ca4fb16229bff1a4aa.patch";
--      hash = "sha256-V9Mt48a4dALX3t4nXz45tNtKrlEgznjdyPeXYPMpGno=";
--    })
--  ];
--
-   buildInputs = [
-     obs-studio
-   ];
-@@ -39,13 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ obs-studio ];
  
--  postInstall = ''
--    rm -rf "$out/share"
--    mkdir -p "$out/share/obs"
--    mv "$out/data/obs-plugins" "$out/share/obs"
--    rm -rf "$out/obs-plugins" "$out/data"
+-  postFixup = ''
+-    rm -rf $out/obs-plugins
+-    rm -rf $out/data
 -  '';
 -
    meta = {
-     description = "Comprehensive blur plugin for OBS that provides several different blur algorithms, and proper compositing";
-     homepage = "https://github.com/FiniteSingularity/obs-composite-blur";
+     description = "OBS plugin to provide efficient Stroke, Glow, and Shadow effects on masked sources";
+     homepage = "https://github.com/FiniteSingularity/obs-stroke-glow-shadow";
