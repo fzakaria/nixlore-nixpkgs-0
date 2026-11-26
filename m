@@ -1,15 +1,19 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pretix: starts but only shows Bad Request
-Date: Thu, 26 Nov 2026 10:52:10 +0000
-Message-ID: <593145.c7189945657@nixpkgs.nixlore.dev>
-In-Reply-To: <593145@nixpkgs.nixlore.dev>
-References: <593145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scaleway: 2.12.0 -> 2.13.0
+Date: Thu, 26 Nov 2026 11:13:17 +0000
+Message-ID: <593140.r6073147020@nixpkgs.nixlore.dev>
+In-Reply-To: <593140@nixpkgs.nixlore.dev>
+References: <593140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593145#issuecomment-7189945657
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593140#pullrequestreview-6073147020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was it! Thank you!!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
