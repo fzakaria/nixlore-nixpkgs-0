@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty-theme: 0-unstable-2026-10-29 -> 0-unstable-2026-11-24
-Date: Thu, 26 Nov 2026 22:00:07 +0000
-Message-ID: <593878.patch.f8e9a74a7c5c@nixpkgs.nixlore.dev>
-In-Reply-To: <593878@nixpkgs.nixlore.dev>
-References: <593878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] folo: 1.14.0 -> 1.18.0
+Date: Thu, 26 Nov 2026 22:02:09 +0000
+Message-ID: <593879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593878/commits/f8e9a74a7c5c1b4c0f4d4cdf13bd5df222c2c8c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alacritty-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591521.
 
-diff --git a/pkgs/by-name/al/alacritty-theme/package.nix b/pkgs/by-name/al/alacritty-theme/package.nix
-index 3cc8b1a2eb16..7f2a336bf520 100644
---- a/pkgs/by-name/al/alacritty-theme/package.nix
-+++ b/pkgs/by-name/al/alacritty-theme/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alacritty-theme";
--  version = "0-unstable-2026-10-29";
-+  version = "0-unstable-2026-11-24";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "95615789c5eddee1c5407a520cd9959a86fa4716";
--    hash = "sha256-2csu0UVt5o8lVp6YO4A7Va35QV4ZqkMd3JZSNBus1hk=";
-+    rev = "52d05307d64d988e16678f98f876b54592c2777f";
-+    hash = "sha256-WNdnDzBte/FNN1y9eiY4ZBdfWaAdc0xX1VnVPPGWpGM=";
-     sparseCheckout = [ "themes" ];
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593879
+base-commit: d450831464da418eedaafef83b2babed0b35ea2c
