@@ -1,49 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolibarr: 24.0.3 -> 24.0.4
-Date: Thu, 26 Nov 2026 17:56:46 +0000
-Message-ID: <593422.c7199875553@nixpkgs.nixlore.dev>
-In-Reply-To: <593422@nixpkgs.nixlore.dev>
-References: <593422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage_3: init at v3.0.0-beta1
+Date: Thu, 26 Nov 2026 18:05:52 +0000
+Message-ID: <593390.c7200049510@nixpkgs.nixlore.dev>
+In-Reply-To: <593390@nixpkgs.nixlore.dev>
+References: <593390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593422#issuecomment-7199875553
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593390#issuecomment-7200049510
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+You should set `__structuredAttrs = true`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 593422 --tests`
-Commit: `f5775cb58fc5e58896cc2f684cdb2e0faedaa41e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- dolibarr.tests.dolibarr
-
-  ✅ 1 package built:
-
-- dolibarr
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- dolibarr.tests.dolibarr
-
-  ✅ 1 package built:
-
-- dolibarr
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- dolibarr
+I am really excited for v3 (no need to fake anonymous access)!
