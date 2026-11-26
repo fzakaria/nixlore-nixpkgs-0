@@ -1,54 +1,69 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dux-greeter: fix shellcheck errors in greetd preStart
-Date: Thu, 26 Nov 2026 15:48:34 +0000
-Message-ID: <593698.patch.532774a20afa@nixpkgs.nixlore.dev>
-In-Reply-To: <593698@nixpkgs.nixlore.dev>
-References: <593698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.11] nixos/zammad: various refactorings
+Date: Thu, 26 Nov 2026 15:50:28 +0000
+Message-ID: <593683.c7196822356@nixpkgs.nixlore.dev>
+In-Reply-To: <593683@nixpkgs.nixlore.dev>
+References: <593683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593698/commits/532774a20afa9fd7063c26e29dea3f70f0caa688
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593683#issuecomment-7196822356
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 4 Hydrogen Medium)
----
- .../modules/services/display-managers/dux-greeter.nix  | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/display-managers/dux-greeter.nix b/nixos/modules/services/display-managers/dux-greeter.nix
-index 82013ca12ec1..bf0d4dc2fb16 100644
---- a/nixos/modules/services/display-managers/dux-greeter.nix
-+++ b/nixos/modules/services/display-managers/dux-greeter.nix
-@@ -325,7 +325,8 @@ in
- 
-         if [ -f session.json ]; then
-             copy_wallpaper() {
--                local path=$(${jq} -r ".$1 // empty" session.json)
-+                local path
-+                path=$(${jq} -r ".$1 // empty" session.json)
-                 if [ -f "$path" ]; then
-                     cp "$path" "$2"
-                     ${jq} ".$1 = \"${cacheDir}/$2\"" session.json > session.tmp
-@@ -334,8 +335,9 @@ in
-             }
- 
-             copy_monitor_wallpapers() {
--                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read monitor path; do
--                    local dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
-+                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read -r monitor path; do
-+                    local dest
-+                    dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
-                     if [ -f "$path" ]; then
-                         cp "$path" "$dest"
-                         ${jq} --arg m "$monitor" --arg p "${cacheDir}/$dest" ".$1[\$m] = \$p" session.json > session.tmp
-@@ -362,7 +364,7 @@ in
-         fi
- 
-         mv dms-colors.json colors.json || :
--        chown dms-greeter:dms-greeter * || :
-+        chown dms-greeter:dms-greeter ./* || :
-       '';
- 
-     services.displayManager.dux-greeter.configFiles = lib.mkIf (
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 593683`
+Commit: [`7b20843197fc1b77808f73fa351664bdc753c764`](https://github.com/NixOS/nixpkgs/commit/7b20843197fc1b77808f73fa351664bdc753c764) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b20843197fc1b77808f73fa351664bdc753c764..pull/593683/head))
+Merge: [`a824e5c6e25ff823ccdc38dcf2ae02b8bc10a32e`](https://github.com/NixOS/nixpkgs/commit/a824e5c6e25ff823ccdc38dcf2ae02b8bc10a32e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/45852303929/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/4z6iaqgkb59l4kyqrrhmjamjn6c49pxv-zammad-7.2.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/m8i4irvyq9lvps6vaw2k41pmcjw612y0-zammad-7.2.3
+```
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- zammad
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- zammad
