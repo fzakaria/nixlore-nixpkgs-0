@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] apify-cli: 1.12.0 -> 1.14.0
-Date: Thu, 26 Nov 2026 09:09:16 +0000
-Message-ID: <593297.merged.1795684156@nixpkgs.nixlore.dev>
-In-Reply-To: <593297@nixpkgs.nixlore.dev>
-References: <593297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tether: 0.2.37 -> 0.3.6
+Date: Thu, 26 Nov 2026 09:16:05 +0000
+Message-ID: <593258.r6071355023@nixpkgs.nixlore.dev>
+In-Reply-To: <593258@nixpkgs.nixlore.dev>
+References: <593258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593258#pullrequestreview-6071355023
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as bbf42c062297cab75e1abdf175bde786f4c09041.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
