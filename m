@@ -1,55 +1,63 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stable-diffusion-cpp: master-1104-5dcfa79 -> 1141-e637c7b, make updater drop master- prefix in tag
-Date: Thu, 26 Nov 2026 22:51:11 +0000
-Message-ID: <593893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stable-diffusion-cpp: master-1104-5dcfa79 -> 1141-e637c7b, make updater drop master- prefix in tag
+Date: Thu, 26 Nov 2026 22:51:12 +0000
+Message-ID: <593893.patch.2603541005ff@nixpkgs.nixlore.dev>
+In-Reply-To: <593893@nixpkgs.nixlore.dev>
+References: <593893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593893/commits/2603541005ff9140b4f74c72cc205c81ca8c0f57
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `standard-diffusion-cpp` and `standard-diffusion-vulkan` 
-
-Ran a basic test with `sd-cli` on Vulkan. 
-
-Closes: #593711
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593893
-base-commit: c469b1143f4cb3921ca74ab5ac77ea9ac0c7ca9f
+ pkgs/by-name/st/stable-diffusion-cpp/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
+index 4973e95ea7f0..d0b56016e99d 100644
+--- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
++++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
+@@ -28,6 +28,8 @@
+   metalSupport ? stdenv.hostPlatform.isDarwin,
+   darwin,
+   apple-sdk,
++
++  gitUpdater,
+ }:
+ 
+ let
+@@ -41,7 +43,7 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "stable-diffusion-cpp";
+-  version = "master-1104-5dcfa79";
++  version = "1141-e637c7b";
+ 
+   outputs = [
+     "out"
+@@ -51,8 +53,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "leejet";
+     repo = "stable-diffusion.cpp";
+-    tag = finalAttrs.version;
+-    hash = "sha256-8kHsl8tL+2VVApOC2Gs/zMVpInYUbAnnXhq/C+jSAWo=";
++    tag = "master-${finalAttrs.version}";
++    hash = "sha256-sOX5MOl7XvVL+PYuSM97azKtfZkthPJNuYQdt5nm72o=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -114,6 +116,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (cmakeFeature "CMAKE_HIP_ARCHITECTURES" (builtins.concatStringsSep ";" rocmGpuTargets))
+   ];
+ 
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "master-";
++    ignoredVersions = "^[0-9a-f]+$";
++  };
++
+   meta = {
+     description = "Stable Diffusion inference in pure C/C++";
+     homepage = "https://github.com/leejet/stable-diffusion.cpp";
