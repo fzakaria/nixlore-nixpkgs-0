@@ -1,34 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kompose: 1.38.0 -> 1.39.0
-Date: Thu, 26 Nov 2026 10:26:40 +0000
-Message-ID: <592757.c7189373637@nixpkgs.nixlore.dev>
-In-Reply-To: <592757@nixpkgs.nixlore.dev>
-References: <592757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] latte-integrale: fix build with stdc++17
+Date: Thu, 26 Nov 2026 11:03:43 +0000
+Message-ID: <592764.c7190211090@nixpkgs.nixlore.dev>
+In-Reply-To: <592764@nixpkgs.nixlore.dev>
+References: <592764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592757#issuecomment-7189373637
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592764#issuecomment-7190211090
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
 
-:x: Pull Request could not be merged: CI has failed (#305350).
+Command: `nixpkgs-review pr 592764`
+Commit: [`d52e660c85d29058baa141726433950af7581891`](https://github.com/NixOS/nixpkgs/commit/d52e660c85d29058baa141726433950af7581891) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d52e660c85d29058baa141726433950af7581891..pull/592764/head))
+Merge: [`8c8eb585aa18496028a6554e03398c608d3a19d4`](https://github.com/NixOS/nixpkgs/commit/8c8eb585aa18496028a6554e03398c608d3a19d4)
 
-> [!TIP]
-> PRs cannot be merged while CI is failing.
-> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
+Triggered by @jackrosenberg (56937175)
+Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/45806305344/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- latte-integrale
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- latte-integrale
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- latte-integrale
