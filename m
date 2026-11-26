@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.intesis-gw-modbus: remove disabled
-Date: Thu, 26 Nov 2026 19:35:36 +0000
-Message-ID: <593783.patch.2b6a5088095b@nixpkgs.nixlore.dev>
-In-Reply-To: <593783@nixpkgs.nixlore.dev>
-References: <593783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] ipget: drop
+Date: Thu, 26 Nov 2026 19:37:36 +0000
+Message-ID: <593784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593783/commits/2b6a5088095b1d18f04a510fa91056056a392d4b
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed pythonOlder dependency and its usage.
----
- pkgs/development/python-modules/intesis-gw-modbus/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593172.
 
-diff --git a/pkgs/development/python-modules/intesis-gw-modbus/default.nix b/pkgs/development/python-modules/intesis-gw-modbus/default.nix
-index 818bb0491291..a6b9167a5495 100644
---- a/pkgs/development/python-modules/intesis-gw-modbus/default.nix
-+++ b/pkgs/development/python-modules/intesis-gw-modbus/default.nix
-@@ -6,7 +6,6 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
-   setuptools-scm,
- }:
-@@ -16,8 +15,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.3.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
--
-   src = fetchFromGitHub {
-     owner = "TimoPtr";
-     repo = "intesis-gw-modbus";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593784
+base-commit: 91bbf5076e7c43ce694b137671c57e3ab439f428
