@@ -1,46 +1,24 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mobilizon: 5.2.4 -> 5.3.0
-Date: Thu, 26 Nov 2026 15:20:04 +0000
-Message-ID: <593669.c7196117890@nixpkgs.nixlore.dev>
-In-Reply-To: <593669@nixpkgs.nixlore.dev>
-References: <593669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.11] nixos/zammad: various refactorings
+Date: Thu, 26 Nov 2026 15:20:48 +0000
+Message-ID: <593683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593669#issuecomment-7196117890
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #583972.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593669 --tests`
-Commit: `b2daa146f3d5c2789ef48fa8ea47fddbf9fc661c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-
-  ⏩ 8 packages blacklisted:
-
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- tests.nixos-functions.nixos-test
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-
-  ✅ 1 test built:
-
-- mobilizon.tests.mobilizon
-
-  ✅ 1 package built:
-
-- mobilizon
+GitHub: https://github.com/NixOS/nixpkgs/pull/593683
+base-commit: c7b3183d254ec927e5b3845dfcb5dd6fc1970819
