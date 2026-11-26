@@ -1,57 +1,69 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.fetchgit.dumb-http-signed-tag: restore dumb protocol testing
-Date: Thu, 26 Nov 2026 09:44:00 +0000
-Message-ID: <593518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.fetchgit.dumb-http-signed-tag: restore dumb protocol testing
+Date: Thu, 26 Nov 2026 09:44:01 +0000
+Message-ID: <593518.patch.44319ba924be@nixpkgs.nixlore.dev>
+In-Reply-To: <593518@nixpkgs.nixlore.dev>
+References: <593518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593518/commits/44319ba924be9fc1b0f128457866c6eef48e9e4a
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The remote repository used for testing fetchgit using Git's "dumb" HTTP protocol supports the "smart" protocol.  Git's default behaviour is to use the "smart" protocol where available, which means this test isn't testing the behaviour it purports to test.
+The remote repository used for testing fetchgit using Git's "dumb" HTTP
+protocol supports the "smart" protocol.  Git's default behaviour is to
+use the "smart" protocol where available, which means this test isn't
+testing the behaviour it purports to test.
 
-Add a preFetch hook to set the `GIT_SMART_HTTP` environment variable.  This prevents using the "smart" protocol, so this test once again checks that fetchgit works with the "dumb" protocol.
+Add a preFetch hook to set the `GIT_SMART_HTTP` environment variable.
+This prevents using the "smart" protocol, so this test once again checks
+that fetchgit works with the "dumb" protocol.
 
-Also add a detailed comment explaining (a) why we can't use GitHub for this test, and (b) what would be necessary to test automatic fallback to the "dumb" protocol.
+Also add a detailed comment explaining (a) why we can't use GitHub for
+this test, and (b) what would be necessary to test automatic fallback to
+the "dumb" protocol.
 
 Closes #426056.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593518
-base-commit: deae753219bf6a516797aa7e8b8af7029019f1d6
+ pkgs/build-support/fetchgit/tests.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
+index 25bb55ed53bf..3079b7e2d671 100644
+--- a/pkgs/build-support/fetchgit/tests.nix
++++ b/pkgs/build-support/fetchgit/tests.nix
+@@ -129,10 +129,32 @@
+     fetchSubmodules = true;
+   };
+ 
++  # 26 November 2026: GitHub only supports the "smart" Git HTTP protocol, so
++  # isn't a suitable target for this test[0].  Further, I (@me-and) haven't
++  # been able to find any server that *only* supports the "dumb" protocol,
++  # which means testing the "dumb" protocol still works requires setting
++  # environment variables to prevent the "smart" protocol being used.  That
++  # means we're still testing that the "dumb" protocol works, but we're not
++  # testing automatic fallback to the "dumb" protocol for servers that don't
++  # support the "smart" protocol.
++  #
++  # [0]: https://github.blog/news-insights/the-library/git-dumb-http-transport-to-be-turned-off-in-90-days/
++  #
++  # To test automatic fallback, I believe we'd need to do one of the following:
++  #
++  # - Find a server that's both sufficiently reliable to be used for Nixpkgs
++  #   tests, and that doesn't support the "smart" protocol at all.  In this
++  #   circumstance, I expect we'd also want to add a check that the server
++  #   doesn't get updated to add "smart" support in future, so we make sure the
++  #   test doesn't silently switch to using the "smart" protocol after all.
++  # - Swap this test for one that spins up a pair of VMs or containers.  One
++  #   would run a Git server that is configured to only support the "dumb"
++  #   protocol, and the other would perform the fetchgit operation.
+   dumb-http-signed-tag = testers.invalidateFetcherByDrvHash fetchgit {
+     name = "dumb-http-signed-tag-source";
+     url = "https://git.scottworley.com/pub/git/pinch";
+     rev = "v3.0.14";
++    preFetch = "export GIT_SMART_HTTP=0";
+     sha256 = "sha256-bd0Lx75Gd1pcBJtwz5WGki7XoYSpqhinCT3a77wpY2c=";
+   };
+ 
