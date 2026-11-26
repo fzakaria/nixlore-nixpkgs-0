@@ -1,32 +1,46 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdvdcss: enable strictDeps, structuredAttrs
-Date: Thu, 26 Nov 2026 21:58:12 +0000
-Message-ID: <593876.patch.ac795748a1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libdvdcss: add pkgConfigModules/testMetaPkgConfig
+Date: Thu, 26 Nov 2026 21:58:13 +0000
+Message-ID: <593876.patch.bfa3f77335c3@nixpkgs.nixlore.dev>
 In-Reply-To: <593876@nixpkgs.nixlore.dev>
 References: <593876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593876/commits/ac795748a1dc57ffbc25a48def49a2df5b36630a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593876/commits/bfa3f77335c3509f9e7aeed6d73089a8a41499dc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdvdcss/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/libdvdcss/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/li/libdvdcss/package.nix b/pkgs/by-name/li/libdvdcss/package.nix
-index dac50c6c439d..20acb9c24814 100644
+index 20acb9c24814..99ca597cf859 100644
 --- a/pkgs/by-name/li/libdvdcss/package.nix
 +++ b/pkgs/by-name/li/libdvdcss/package.nix
-@@ -23,6 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -4,6 +4,7 @@
+   fetchFromGitLab,
+   meson,
+   ninja,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
      ninja
    ];
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
-   meta = {
-     homepage = "http://www.videolan.org/developers/libdvdcss.html";
-     changelog = "https://code.videolan.org/videolan/libdvdcss/blob/${finalAttrs.src.tag}/NEWS";
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+@@ -32,5 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Library for decrypting DVDs";
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "libdvdcss" ];
+   };
+ })
