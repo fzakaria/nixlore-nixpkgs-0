@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaookctl: 0-unstable-2026-10-08 -> 0-unstable-2026-11-26
-Date: Thu, 26 Nov 2026 19:47:44 +0000
-Message-ID: <593791.patch.d69e355d28f3@nixpkgs.nixlore.dev>
-In-Reply-To: <593791@nixpkgs.nixlore.dev>
-References: <593791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meteoalarmapi: init at 0.5.0
+Date: Thu, 26 Nov 2026 19:52:13 +0000
+Message-ID: <593789.c7202046123@nixpkgs.nixlore.dev>
+In-Reply-To: <593789@nixpkgs.nixlore.dev>
+References: <593789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593791/commits/d69e355d28f3f82b43f7d73ec19dfd37cd2cebdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593789#issuecomment-7202046123
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaookctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
-index 5da8369677ea..9cf080716f2a 100644
---- a/pkgs/by-name/ya/yaookctl/package.nix
-+++ b/pkgs/by-name/ya/yaookctl/package.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication {
-   pname = "yaookctl";
--  version = "0-unstable-2026-10-08";
-+  version = "0-unstable-2026-11-26";
- 
-   src = fetchFromGitLab {
-     owner = "yaook";
-     repo = "yaookctl";
--    rev = "e859efaeb2168edd10b3ebf4895b47c475cd09f5";
--    hash = "sha256-417m1kW9vSmEiFAl4R0aXdTktpIgm+iA85na9r3uZtE=";
-+    rev = "2f80e460ec2f456c17edff05260bc1984b21dd7d";
-+    hash = "sha256-YxZP6wpEp9YH2cWdZBHl2fudd9Ij6Frr8B7Cw4WpIwc=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593789`
+Commit: [`c4f7dcb3f9231b2d4a7eb3479d6defe33c34c562`](https://github.com/NixOS/nixpkgs/commit/c4f7dcb3f9231b2d4a7eb3479d6defe33c34c562) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4f7dcb3f9231b2d4a7eb3479d6defe33c34c562..pull/593789/head))
+Merge: [`11477fe06dbeafeb03edf70a413936b2b5ed62cf`](https://github.com/NixOS/nixpkgs/commit/11477fe06dbeafeb03edf70a413936b2b5ed62cf)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/45886092226/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.meteoalarmapi
+- python314Packages.meteoalarmapi
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.meteoalarmapi
+- python313Packages.meteoalarmapi
