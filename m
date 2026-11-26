@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isa-l: 2.32.1 -> 2.32.1-post.1
-Date: Tue, 24 Nov 2026 22:14:21 +0000
-Message-ID: <584375.closed.1795558461@nixpkgs.nixlore.dev>
-In-Reply-To: <584375@nixpkgs.nixlore.dev>
-References: <584375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harfbuzz: 14.5.1 -> 15.2.0
+Date: Thu, 26 Nov 2026 18:03:17 +0000
+Message-ID: <584393.c7199999866@nixpkgs.nixlore.dev>
+In-Reply-To: <584393@nixpkgs.nixlore.dev>
+References: <584393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584375
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584393#issuecomment-7199999866
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Passed local testing
