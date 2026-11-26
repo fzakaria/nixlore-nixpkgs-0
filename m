@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pocket-id: 2.19.1 -> 2.19.3
-Date: Thu, 26 Nov 2026 10:52:57 +0000
-Message-ID: <592739.merged.1795690377@nixpkgs.nixlore.dev>
-In-Reply-To: <592739@nixpkgs.nixlore.dev>
-References: <592739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.14.6 -> 1.14.7
+Date: Thu, 26 Nov 2026 12:12:36 +0000
+Message-ID: <592691.r6073925697@nixpkgs.nixlore.dev>
+In-Reply-To: <592691@nixpkgs.nixlore.dev>
+References: <592691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592739
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592691#pullrequestreview-6073925697
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6c65f4e7800b2d6f76798d78e834be51da9c250c.
+Approved.
+
+Reviewed-by: johanot <johanot@users.noreply.github.com>
