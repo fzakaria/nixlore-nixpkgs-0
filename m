@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peacock: 8.10.1 -> 8.10.2
-Date: Thu, 26 Nov 2026 07:36:21 +0000
-Message-ID: <592523.c7185636582@nixpkgs.nixlore.dev>
-In-Reply-To: <592523@nixpkgs.nixlore.dev>
-References: <592523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ant: build from source
+Date: Thu, 26 Nov 2026 09:01:30 +0000
+Message-ID: <592514.c7187316566@nixpkgs.nixlore.dev>
+In-Reply-To: <592514@nixpkgs.nixlore.dev>
+References: <592514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592523#issuecomment-7185636582
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592514#issuecomment-7187316566
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593474
+Sorry about that! Fix: https://github.com/NixOS/nixpkgs/pull/593503
