@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-powerlevel10k: 1.20.15 -> 1.21.0
-Date: Thu, 26 Nov 2026 17:33:46 +0000
-Message-ID: <592805.c7199232791@nixpkgs.nixlore.dev>
-In-Reply-To: <592805@nixpkgs.nixlore.dev>
-References: <592805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zpaqfranz: 64.4 -> 65.22
+Date: Thu, 26 Nov 2026 17:33:55 +0000
+Message-ID: <592804.c7199237296@nixpkgs.nixlore.dev>
+In-Reply-To: <592804@nixpkgs.nixlore.dev>
+References: <592804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592805#issuecomment-7199232791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592804#issuecomment-7199237296
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 592805`
-Commit: `068fc5b618db6ee95cb89f6f86ccaf1159093c70`
+Command: `nixpkgs-review pr 592804`
+Commit: `9e7002bdd73a20780494cb245e4ec1f47a513c92`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- zsh-powerlevel10k
+- zpaqfranz
