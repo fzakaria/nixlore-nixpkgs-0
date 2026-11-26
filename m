@@ -1,61 +1,71 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "suorcd" <suorcd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libbluray: use finalAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 26 Nov 2026 22:04:08 +0000
-Message-ID: <593880.patch.892166b2c0ba@nixpkgs.nixlore.dev>
-In-Reply-To: <593880@nixpkgs.nixlore.dev>
-References: <593880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] angie: 1.12.5 -> 1.12.6
+Date: Thu, 26 Nov 2026 22:04:11 +0000
+Message-ID: <593881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593880/commits/892166b2c0baa915155eb4c5121d8f81cc4ad21e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593881
+X-GitHub-Login: suorcd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libbluray/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bump angie from 1.12.5 to 1.12.6. Two lines change in `pkgs/servers/http/angie/default.nix`, the `version` and the source `hash`. Nothing else moves.
 
-diff --git a/pkgs/by-name/li/libbluray/package.nix b/pkgs/by-name/li/libbluray/package.nix
-index cc3e1da48ca4..07abce872d2c 100644
---- a/pkgs/by-name/li/libbluray/package.nix
-+++ b/pkgs/by-name/li/libbluray/package.nix
-@@ -20,6 +20,7 @@
-   withFonts ? true,
-   freetype,
-   libbluray-full, # Used for tests
-+  testers,
- }:
- 
- let
-@@ -34,12 +35,12 @@ let
-     jdk = jdk21;
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libbluray";
-   version = "1.4.1";
- 
-   src = fetchurl {
--    url = "https://get.videolan.org/libbluray/${version}/libbluray-${version}.tar.xz";
-+    url = "https://get.videolan.org/libbluray/${finalAttrs.version}/libbluray-${finalAttrs.version}.tar.xz";
-     hash = "sha256-drXcQAl/KNyk67AJyY7VEyGyknRT91zHLPdKzQm59Ek=";
-   };
- 
-@@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
-     tests = {
-       # Verify the "full" package when verifying changes to this package
-       inherit libbluray-full;
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     };
-   };
- 
-@@ -98,5 +100,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.lgpl21;
-     maintainers = [ lib.maintainers.amarshall ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "libbluray" ];
-   };
--}
-+})
+Upstream release notes are at https://en.angie.software/news/releases/angie-1-12-6/
+
+The security fix, quoted from the upstream changelog.
+
+> Security: when the "ssl_early_data" directive was used in the HTTP module, a client might cause excessive CPU usage (CVE-2026-132779); the fix was ported from nginx 1.31.10.
+
+The other nine entries are bugfixes, five of them in HTTP/3 proxying, with the rest covering an SSL proxy CPU spin, the cache loader, spurious kernel TLS alerts and two missing Prometheus metrics.
+
+###### Test results
+
+The build succeeded on x86_64-linux and all three `passthru.tests` passed, 42 `must succeed` and 3 `must fail` steps with 0 failures.
+
+- `angie.passthru.tests.angie.basic`
+- `angie.passthru.tests.angie.http3`
+- `angie.passthru.tests.angie-api`, including the load-bearing check that `.angie.version` reports 1.12.6
+
+Both patches inherited from `pkgs/servers/http/nginx/generic.nix` still apply, at the same offsets as 1.12.5. A backport to release-26.05 is wanted, since this carries a security fix and the rest are bugfixes. PR #558139 inserts a line directly above `version`, so whichever of the two merges second needs a one-line rebase.
+
+Assisted-by: Hermes Agent (deepseek-v4.1-flash)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593881
+base-commit: 6f4ef493fc52705c9d6ddaf737c1f69c11383907
