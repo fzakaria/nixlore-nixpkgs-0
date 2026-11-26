@@ -1,72 +1,48 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qr-backup: drop reference to pkgs
+Subject: [PATCH 1/1] nixos/mailhog: use binary wrapper for sendmail
 Date: Thu, 26 Nov 2026 20:46:22 +0000
-Message-ID: <593832.patch.2a24d3400f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <593832@nixpkgs.nixlore.dev>
-References: <593832@nixpkgs.nixlore.dev>
+Message-ID: <593833.patch.256db6c2dc6c@nixpkgs.nixlore.dev>
+In-Reply-To: <593833@nixpkgs.nixlore.dev>
+References: <593833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593832/commits/2a24d3400f7d0b97ec697f7472546539f0ce6298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593833/commits/256db6c2dc6ccc650c0e3c7d9ab3f573f815a5fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e26b5e540bafd80c30a11223e58400fa64077122)
----
- pkgs/by-name/qr/qr-backup/package.nix | 28 ++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+After #570085 the build for this module fails because mailhog-sendmail
+is a shell script. This commit changes this to makeBinaryWrapper which
+turns into an executable instead.
 
-diff --git a/pkgs/by-name/qr/qr-backup/package.nix b/pkgs/by-name/qr/qr-backup/package.nix
-index 6bd6488f8769..54aa01cd315a 100644
---- a/pkgs/by-name/qr/qr-backup/package.nix
-+++ b/pkgs/by-name/qr/qr-backup/package.nix
-@@ -2,7 +2,10 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
--  pkgs,
-+  which,
-+  zbar,
-+  graphicsmagick-imagemagick-compat,
-+  gnupg,
-   installShellFiles,
-   nix-update-script,
-   versionCheckHook,
-@@ -26,15 +29,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     installShellFiles
-   ];
+(cherry picked from commit a610c059aa4f9c95713705b5bb70005ced8d3957)
+---
+ nixos/modules/services/mail/mailhog.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/mail/mailhog.nix b/nixos/modules/services/mail/mailhog.nix
+index 038f5f0bbf2f..89e3e8b2e15e 100644
+--- a/nixos/modules/services/mail/mailhog.nix
++++ b/nixos/modules/services/mail/mailhog.nix
+@@ -18,9 +18,17 @@ let
+     ++ cfg.extraArgs
+   );
  
--  dependencies = with pkgs; [
--    python3Packages.pillow
--    python3Packages.qrcode
--    python3Packages.reedsolo
--    which
--    zbar
--    graphicsmagick-imagemagick-compat
--    gnupg
--  ];
-+  dependencies =
-+    (with python3Packages; [
-+      pillow
-+      qrcode
-+      reedsolo
-+    ])
-+    ++ [
-+      which
-+      zbar
-+      graphicsmagick-imagemagick-compat
-+      gnupg
-+    ];
- 
-   patches = [
-     # Backported from the upstream master branch so we can `doCheck` on
-@@ -70,7 +76,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   doCheck = true;
-   doInstallCheck = true;
--  nativeCheckInputs = with pkgs; [
-+  nativeCheckInputs = [
-     versionCheckHook
-     which
-     zbar
+-  mhsendmail = pkgs.writeShellScriptBin "mailhog-sendmail" ''
+-    exec ${lib.getExe pkgs.mailhog} sendmail $@
+-  '';
++  mhsendmail =
++    pkgs.runCommand "mailhog-sendmail"
++      {
++        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
++        meta.mainProgram = "mailhog-sendmail";
++      }
++      ''
++        mkdir -p $out/bin
++        makeBinaryWrapper ${lib.getExe pkgs.mailhog} $out/bin/mailhog-sendmail \
++          --add-flags sendmail
++      '';
+ in
+ {
+   ###### interface
