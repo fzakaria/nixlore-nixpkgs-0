@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.22 -> 0.5.23
-Date: Thu, 26 Nov 2026 15:12:26 +0000
-Message-ID: <593409.r6076539663@nixpkgs.nixlore.dev>
-In-Reply-To: <593409@nixpkgs.nixlore.dev>
-References: <593409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
+Date: Thu, 26 Nov 2026 15:13:13 +0000
+Message-ID: <593357.c7195955259@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593409#pullrequestreview-6076539663
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7195955259
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please remove `fetchpatch` and `protobuf` from inputs.
+Thank you for all the feedback! It's been addressed.
