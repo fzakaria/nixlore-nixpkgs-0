@@ -1,92 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.automate-home: 0.9.1 -> 0.9.1-unstable-2026-11-15
-Date: Thu, 26 Nov 2026 01:34:59 +0000
-Message-ID: <593384.patch.0d1d7d2da02f@nixpkgs.nixlore.dev>
-In-Reply-To: <593384@nixpkgs.nixlore.dev>
-References: <593384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iran-v2ray-rules: init at 202611251453
+Date: Thu, 26 Nov 2026 01:35:15 +0000
+Message-ID: <593385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593384/commits/0d1d7d2da02f478a5b507792c5903c1d6ca9f9e5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593385
+X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/automate-home/default.nix  | 35 +++++++------------
- 1 file changed, 13 insertions(+), 22 deletions(-)
+## Things done
+Add iran-v2ray-rules, a package providing Iran-specific GeoIP and GeoSite databases for V2Ray.
 
-diff --git a/pkgs/development/python-modules/automate-home/default.nix b/pkgs/development/python-modules/automate-home/default.nix
-index 5c612efc7144..0db186c9caa3 100644
---- a/pkgs/development/python-modules/automate-home/default.nix
-+++ b/pkgs/development/python-modules/automate-home/default.nix
-@@ -1,47 +1,38 @@
- {
-   lib,
--  aioredis,
-   apscheduler,
-   buildPythonPackage,
-   ephem,
--  fetchPypi,
-+  fetchFromGitHub,
-   hiredis,
-   pytestCheckHook,
--  pythonAtLeast,
-   pytz,
-   pyyaml,
-+  redis,
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "automate-home";
--  version = "0.9.1";
-+  version = "0.9.1-unstable-2026-11-15";
-   pyproject = true;
- 
--  # Typing issue
--  disabled = pythonAtLeast "3.12";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-41qd+KPSrOrczkovwXht3irbcYlYehBZ1HZ44yZe4cM=";
-+  src = fetchFromGitHub {
-+    owner = "majamassarini";
-+    repo = "automate-home";
-+    rev = "79f5212df30924812c91dc40d709dd60ae6c4467";
-+    hash = "sha256-6TsUHTZ2iZEe9ULCRbHjbDQIquPULOCAVZ0t9d8+z9I=";
-   };
- 
--  postPatch = ''
--    # Rename pyephem, https://github.com/majamassarini/automate-home/pull/3
--    substituteInPlace setup.py \
--      --replace-fail "pyephem" "ephem" \
--      --replace-fail "aioredis==1.3.1" "aioredis"
--  '';
--
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     apscheduler
--    hiredis
--    aioredis
-     ephem
-+    hiredis
-     pytz
-     pyyaml
-+    redis
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
-@@ -51,8 +42,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module to automate (home) devices";
-     homepage = "https://github.com/majamassarini/automate-home";
--    changelog = "https://github.com/majamassarini/automate-home/releases/tag/${version}";
-+    changelog = "https://github.com/majamassarini/automate-home/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+The package fetches the upstream geoip.dat and geosite.dat files from the [Chocolate4U/Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) project and installs them under share/v2ray/.
+
+These files can be used by v2rayA and other V2Ray-compatible clients for domain- and IP-based routing.
+
+The package tracks upstream releases through its version attribute.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593385
+base-commit: e72a0b1659b1262e4170b6143e6d433baee18d57
