@@ -1,13 +1,13 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lutris: drop obsolete Dolphin FHS dependencies
-Date: Thu, 26 Nov 2026 19:48:45 +0000
-Message-ID: <592469.rc4712815217@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 19:50:31 +0000
+Message-ID: <592469.rc4712827480@nixpkgs.nixlore.dev>
 In-Reply-To: <592469.rc4707707156@nixpkgs.nixlore.dev>
 References: <592469@nixpkgs.nixlore.dev> <592469.rc4707707156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592469#discussion_r4712815217
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592469#discussion_r4712827480
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      nettle
 > -      gmp
 
-Regarding the gmp issue, I've fixed it in this commit not to introduce any regressions. Thanks!
+Agreed, snes9x is already broken and I doubt it is the only one. ffmpeg_6 is a safe removal.
