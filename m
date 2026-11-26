@@ -1,58 +1,55 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pulseaudio: add pkgConfigModules, cmakeConfigModules, testers
-Date: Thu, 26 Nov 2026 11:41:31 +0000
-Message-ID: <593585.patch.c390b45979a6@nixpkgs.nixlore.dev>
-In-Reply-To: <593585@nixpkgs.nixlore.dev>
-References: <593585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.2.46 -> 2.2.49
+Date: Thu, 26 Nov 2026 11:43:43 +0000
+Message-ID: <593583.c7191091394@nixpkgs.nixlore.dev>
+In-Reply-To: <593583@nixpkgs.nixlore.dev>
+References: <593583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593585/commits/c390b45979a61b18af0120da75da44b499f58c2e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593583#issuecomment-7191091394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulseaudio/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pu/pulseaudio/package.nix b/pkgs/by-name/pu/pulseaudio/package.nix
-index 54e430bf5900..4832b6bbd8de 100644
---- a/pkgs/by-name/pu/pulseaudio/package.nix
-+++ b/pkgs/by-name/pu/pulseaudio/package.nix
-@@ -41,6 +41,7 @@
-   wrapGAppsHook3,
-   fetchpatch2,
-   nixosTests,
-+  testers,
- 
-   x11Support ? false,
- 
-@@ -285,6 +286,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests = {
-     inherit (nixosTests) pulseaudio pulseaudio-tcp;
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-   };
- 
-   __structuredAttrs = true;
-@@ -298,6 +305,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/1089
-     badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
-+    pkgConfigModules = [
-+      "libpulse"
-+      "libpulse-simple"
-+      "libpulse-mainloop-glib"
-+    ];
-+    cmakeConfigModules = [
-+      "PulseAudio"
-+    ];
- 
-     longDescription = ''
-       PulseAudio is a sound server for POSIX and Win32 systems.  A
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593583`
+Commit: `9dcdcf427c5b3ac7e1eb4b2500ab880409a48120`
+
+---
+### `x86_64-linux`
+
+  ✅ 29 packages built:
+
+- python313Packages.fastcore
+- python313Packages.fastgit
+- python314Packages.apswutils
+- python313Packages.apswutils
+- python314Packages.fastcore
+- python313Packages.execnb
+- python314Packages.fastgit
+- python313Packages.fasttransform
+- python314Packages.fastlite
+- python313Packages.fasttransport
+- python313Packages.fastspec
+- python313Packages.ghapi
+- python314Packages.fastspec
+- python314Packages.fasttransport
+- ghdorker
+- python313Packages.fastlite
+- python314Packages.ghapi
+- python314Packages.execnb
+- python314Packages.python-fasthtml
+- python314Packages.fastprogress
+- python313Packages.nbdev
+- python314Packages.nbdev
+- python313Packages.python-fasthtml
+- python313Packages.fastprogress
+- python313Packages.fastdownload
+- python314Packages.fasttransform
+- python314Packages.fastdownload
+- python314Packages.fastai
+- python313Packages.fastai
