@@ -1,32 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] x264: enable strictDeps, enable structuredAttrs
-Date: Thu, 26 Nov 2026 21:28:16 +0000
-Message-ID: <593858.patch.f5c4e9b27ca0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] x264: add pkgConfigModules/testMetaPkgConfig
+Date: Thu, 26 Nov 2026 21:28:17 +0000
+Message-ID: <593858.patch.1cf74b59fd6c@nixpkgs.nixlore.dev>
 In-Reply-To: <593858@nixpkgs.nixlore.dev>
 References: <593858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593858/commits/f5c4e9b27ca08ef5fe0ca223b04134d604b3b8ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593858/commits/1cf74b59fd6c115bc782b65c40a9717bd4facff2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/x2/x264/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/x2/x264/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/x2/x264/package.nix b/pkgs/by-name/x2/x264/package.nix
-index 0ebdba5a0c83..fd674e232841 100644
+index fd674e232841..1fd528eefd16 100644
 --- a/pkgs/by-name/x2/x264/package.nix
 +++ b/pkgs/by-name/x2/x264/package.nix
-@@ -60,6 +60,9 @@ stdenv.mkDerivation {
+@@ -3,10 +3,11 @@
+   lib,
+   fetchFromGitLab,
+   nasm,
++  testers,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "x264";
+   version = "0-unstable-2025-09-10";
+ 
+@@ -60,6 +61,8 @@ stdenv.mkDerivation {
  
    nativeBuildInputs = lib.optional stdenv.hostPlatform.isx86 nasm;
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
-   meta = {
-     description = "Library for encoding H264/AVC video streams";
-     mainProgram = "x264";
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+@@ -70,5 +73,6 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+     maintainers = [ ];
++    pkgConfigModules = [ "x264" ];
+   };
+-}
++})
