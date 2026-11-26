@@ -1,54 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.looptime: disable failing time-based tests on all platforms
-Date: Thu, 26 Nov 2026 22:39:34 +0000
-Message-ID: <593891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.looptime: disable failing time-based tests on all platforms
+Date: Thu, 26 Nov 2026 22:39:35 +0000
+Message-ID: <593891.patch.47ef79ec9ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <593891@nixpkgs.nixlore.dev>
+References: <593891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593891/commits/47ef79ec9ab634fea8e1df7c7f836e086d609e5d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* should fix https://hydra.nixos.org/build/355494258
-* follow up to https://github.com/NixOS/nixpkgs/pull/502823
-
-ZHF #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+should fix https://hydra.nixos.org/build/355494258
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593891
-base-commit: bba23a8b5c25d29260a5767fcdff63ecd85873ba
+ pkgs/development/python-modules/looptime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/looptime/default.nix b/pkgs/development/python-modules/looptime/default.nix
+index 11b56f1b7229..e36eed323ab4 100644
+--- a/pkgs/development/python-modules/looptime/default.nix
++++ b/pkgs/development/python-modules/looptime/default.nix
+@@ -35,8 +35,8 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Time-based tests that fail pretty predictably on darwin but pass on linux
++  disabledTestPaths = [
++    # Time-based tests that fail pretty predictably on darwin, but often pass on linux
+     "tests/test_chronometers.py::test_duration_resets_on_reuse"
+     "tests/test_chronometers.py::test_conversion_to_float"
+     "tests/test_chronometers.py::test_sync_context_manager"
