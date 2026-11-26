@@ -1,15 +1,44 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: add patch for CVE-2026-135167
-Date: Thu, 26 Nov 2026 05:07:03 +0000
-Message-ID: <593437.c7183194966@nixpkgs.nixlore.dev>
-In-Reply-To: <593437@nixpkgs.nixlore.dev>
-References: <593437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.27.0 -> 1.28.0
+Date: Thu, 26 Nov 2026 05:07:36 +0000
+Message-ID: <593413.c7183203532@nixpkgs.nixlore.dev>
+In-Reply-To: <593413@nixpkgs.nixlore.dev>
+References: <593413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437#issuecomment-7183194966
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593413#issuecomment-7183203532
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong base branch and forgot to rebase, but it should be okay now.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1ddd5dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/1ddd5dd011c4e70d5a16e53d7237e39b1ca3491a))
+
+Command: `nixpkgs-review pr 593413 --tests`
+Commit: [`2051b5eff4816dbe9265192dde3a89e1af96c1da`](https://github.com/NixOS/nixpkgs/commit/2051b5eff4816dbe9265192dde3a89e1af96c1da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2051b5eff4816dbe9265192dde3a89e1af96c1da..pull/593413/head))
+Merge: [`938ddaba4dc62250a503121b08ef3623b38a2251`](https://github.com/NixOS/nixpkgs/commit/938ddaba4dc62250a503121b08ef3623b38a2251)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/45747670439/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- cargo-binstall
