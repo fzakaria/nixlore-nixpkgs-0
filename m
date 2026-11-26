@@ -1,40 +1,15 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libvirt: remove unneeded inputs + cleanup
-Date: Thu, 26 Nov 2026 12:48:42 +0000
-Message-ID: <563882.c7192491982@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 12:52:23 +0000
+Message-ID: <563882.c7192572130@nixpkgs.nixlore.dev>
 In-Reply-To: <563882@nixpkgs.nixlore.dev>
 References: <563882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563882#issuecomment-7192491982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563882#issuecomment-7192572130
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563882`
-Commit: `8e8bcd23ca61f92ccfb3825f8058b093f6e9c736`
-
----
-### `aarch64-darwin`
-
-  ✅ 14 packages built:
-
-- libvirt
-- libvirt-glib
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- podman-bootc
-- prometheus-libvirt-exporter
-- python313Packages.libvirt-python
-- python314Packages.libvirt-python
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_4_0.ruby-libvirt
-- appvm
-- virt-viewer
-- virt-manager
-- virtnbdbackup
+I was about to comment that libvirt-python is still failing on Darwin. But this is a flaky build issue. The python3.13 version was failing with the exact same message as previously, but after another attempt it worked. Before merging this could you please review the AI/automation policy and check the boxes in the PR description.
