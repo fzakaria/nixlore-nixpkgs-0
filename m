@@ -1,46 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdvdcss: add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 26 Nov 2026 21:58:13 +0000
-Message-ID: <593876.patch.bfa3f77335c3@nixpkgs.nixlore.dev>
-In-Reply-To: <593876@nixpkgs.nixlore.dev>
-References: <593876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.prboom: 0-unstable-2026-10-18 -> 0-unstable-2026-11-22
+Date: Thu, 26 Nov 2026 22:03:47 +0000
+Message-ID: <593820.c7204321199@nixpkgs.nixlore.dev>
+In-Reply-To: <593820@nixpkgs.nixlore.dev>
+References: <593820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593876/commits/bfa3f77335c3509f9e7aeed6d73089a8a41499dc
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593820#issuecomment-7204321199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdvdcss/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libdvdcss/package.nix b/pkgs/by-name/li/libdvdcss/package.nix
-index 20acb9c24814..99ca597cf859 100644
---- a/pkgs/by-name/li/libdvdcss/package.nix
-+++ b/pkgs/by-name/li/libdvdcss/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitLab,
-   meson,
-   ninja,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ];
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -32,5 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Library for decrypting DVDs";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "libdvdcss" ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
