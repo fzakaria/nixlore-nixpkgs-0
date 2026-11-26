@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ostermayer" <ostermayer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/nginx: signal nginx through systemd after log rotation
-Date: Thu, 26 Nov 2026 16:36:25 +0000
-Message-ID: <593708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: signal nginx through systemd after log rotation
+Date: Thu, 26 Nov 2026 16:36:26 +0000
+Message-ID: <593708.patch.69f2d0d0a00f@nixpkgs.nixlore.dev>
+In-Reply-To: <593708@nixpkgs.nixlore.dev>
+References: <593708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593708/commits/69f2d0d0a00fb852268d09dcb649448509a2ee05
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592147.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 2f26329e01f9af326eaf8e117766931f05f84531)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593708
-base-commit: be1573fb9fbccc323cc4081d08ac5f60cec872ff
+ nixos/modules/services/web-servers/nginx/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 9bef1b87b5bb..0df9b6b3f433 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -1846,7 +1846,13 @@ in
+       delaycompress = true;
+       # Run postrotate script only once after rotation of all log files:
+       sharedscripts = true;
+-      postrotate = "[ ! -f /var/run/nginx/nginx.pid ] || kill -USR1 `cat /var/run/nginx/nginx.pid`";
++      # systemd picks the process to signal. nginx writes its PID once it handles signals,
++      # so a non-empty PID file only shows that nginx is ready (nginx -t leaves it empty).
++      postrotate = ''
++        if ${config.systemd.package}/bin/systemctl --quiet is-active nginx.service && [ -s /run/nginx/nginx.pid ]; then
++          ${config.systemd.package}/bin/systemctl kill --kill-whom=main --signal=USR1 nginx.service
++        fi
++      '';
+     };
+   };
+   meta.maintainers = [
