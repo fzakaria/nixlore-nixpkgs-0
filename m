@@ -1,36 +1,24 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qr-backup: use graphicsmagick-imagemagick-compat
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/mailhog: use binary wrapper for sendmail
 Date: Thu, 26 Nov 2026 20:46:21 +0000
-Message-ID: <593832.patch.e2ee74db32dc@nixpkgs.nixlore.dev>
-In-Reply-To: <593832@nixpkgs.nixlore.dev>
-References: <593832@nixpkgs.nixlore.dev>
+Message-ID: <593833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593832/commits/e2ee74db32dc5b793c7e0a3a0f2e2218e521bbfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593833
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imagemagick 7.1.2-36 incorrectly converts multipage PDF files (https://github.com/ImageMagick/ImageMagick/issues/9124),
-which breaks qr-backup.  The issue in this package can be avoided by temporarily switching to
-graphicsmagick-imagemagick-compat.
+Bot-based backport to `release-26.11`, triggered by a label in #592681.
 
-(cherry picked from commit e5a41e391edc578cc89ee05b37dcba2e2c763856)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/qr/qr-backup/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/qr/qr-backup/package.nix b/pkgs/by-name/qr/qr-backup/package.nix
-index 85536fd4b497..6bd6488f8769 100644
---- a/pkgs/by-name/qr/qr-backup/package.nix
-+++ b/pkgs/by-name/qr/qr-backup/package.nix
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     python3Packages.reedsolo
-     which
-     zbar
--    imagemagickBig
-+    graphicsmagick-imagemagick-compat
-     gnupg
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/593833
+base-commit: 5cd93c039378237d2b85f4c972bb9f1854e5cb7e
