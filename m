@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jagex-launcher: init at 0.1.8
-Date: Sun, 22 Nov 2026 19:48:42 +0000
-Message-ID: <547255.rc4659701978@nixpkgs.nixlore.dev>
-In-Reply-To: <547255.patch.d3961a35fa90@nixpkgs.nixlore.dev>
-References: <547255@nixpkgs.nixlore.dev> <547255.patch.d3961a35fa90@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 07:50:28 +0000
+Message-ID: <547255.c7185892667@nixpkgs.nixlore.dev>
+In-Reply-To: <547255@nixpkgs.nixlore.dev>
+References: <547255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547255#discussion_r4659701978
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547255#issuecomment-7185892667
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jagex-launcher/package.nix b/pkgs/by-name/ja/jagex-launcher/package.nix
+I ran this today. The web login didn't work (I did not try to refresh the mime database), app login did.
 
-I didn't need these to run [jagex-launcher 0.1.8](https://gitlab.com/engmark/root/-/commit/af700ab9205e7668b4979dab0d7a701e21ad3208) on GNOME+Wayland. Are they actually needed?
+Everything else worked great, played some runescape.
