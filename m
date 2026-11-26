@@ -1,45 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onetbb: add cmakeConfigModules/hasCmakeConfigModules
-Date: Thu, 26 Nov 2026 13:34:04 +0000
-Message-ID: <593634.patch.cd16338b40c9@nixpkgs.nixlore.dev>
-In-Reply-To: <593634@nixpkgs.nixlore.dev>
-References: <593634@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-26.11] jetbrains.*: update all IDEs (CVE-2026-114938)
+Date: Thu, 26 Nov 2026 13:34:24 +0000
+Message-ID: <593635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593634/commits/cd16338b40c925809ec5209e23775753e1830c7e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onetbb/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593063.
 
-diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
-index 12b2d7a04859..198f7f944b71 100644
---- a/pkgs/by-name/on/onetbb/package.nix
-+++ b/pkgs/by-name/on/onetbb/package.nix
-@@ -105,7 +105,14 @@ stdenv.mkDerivation (finalAttrs: {
-     HWLOC_SYNTHETIC = "node:1 core:1 pu:1";
-   };
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
- 
-   __structuredAttrs = true;
- 
-@@ -130,5 +137,6 @@ stdenv.mkDerivation (finalAttrs: {
-       AAAAAASomeThingsFailToEvaluate
-     ];
-     pkgConfigModules = [ "tbb" ];
-+    cmakeConfigModules = [ "TBB" ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593635
+base-commit: 578230df4221626598fd7aa40aa79666e1268316
