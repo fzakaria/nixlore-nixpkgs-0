@@ -1,19 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: skip statically linked PIE executables
-Date: Thu, 26 Nov 2026 03:00:50 +0000
-Message-ID: <593406.r6067970038@nixpkgs.nixlore.dev>
-In-Reply-To: <593406@nixpkgs.nixlore.dev>
-References: <593406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: 13.0.7 -> 13.0.8
+Date: Thu, 26 Nov 2026 03:01:23 +0000
+Message-ID: <593396.r6067974583@nixpkgs.nixlore.dev>
+In-Reply-To: <593396@nixpkgs.nixlore.dev>
+References: <593396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593406#pullrequestreview-6067970038
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593396#pullrequestreview-6067974583
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 52303 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+basic version bump looks good… maybe should be backported 25.05 since it’s security?
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
