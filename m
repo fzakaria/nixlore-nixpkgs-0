@@ -1,51 +1,33 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "Uriel" <imurx@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-exporters/exportarr: add sabnzbd
-Date: Thu, 26 Nov 2026 02:57:40 +0000
-Message-ID: <593407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-exporters/exportarr: add sabnzbd
+Date: Thu, 26 Nov 2026 02:57:41 +0000
+Message-ID: <593407.patch.3be7dabfb15e@nixpkgs.nixlore.dev>
+In-Reply-To: <593407@nixpkgs.nixlore.dev>
+References: <593407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593407/commits/3be7dabfb15e60ffb0bcdf5eb9cfe9adb0dbdbf2
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unsure how to test this aside from just replacing my nixpkgs, this just adds the ability to enable sabnzbd support in exportarr.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593407
-base-commit: 4b8b793b970930a0b92c3b23159051f29fedfe79
+ nixos/modules/services/monitoring/prometheus/exporters.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index b52686d0916d..b489871aedc8 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -193,6 +193,10 @@ let
+           name = "exportarr";
+           type = "sonarr";
+         };
++        exportarr-sabnzbd = {
++          name = "exportarr";
++          type = "sabnzbd";
++        };
+       }
+     );
+ 
