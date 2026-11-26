@@ -1,70 +1,41 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/93] perlPackages.libwwwperl: drop
-Date: Thu, 26 Nov 2026 10:36:35 +0000
-Message-ID: <593545.patch.1d036449ace7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/93] peacock: 8.10.1 -> 8.10.2
+Date: Thu, 26 Nov 2026 10:36:36 +0000
+Message-ID: <593545.patch.e10356e16936@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/1d036449ace77c9ae567de760ace490b4bfc41a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/e10356e169362a535f8e51da7f5b0356d3d5f0e4
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/biber-ms/package.nix | 1 -
- pkgs/top-level/perl-packages.nix     | 7 +++----
- 2 files changed, 3 insertions(+), 5 deletions(-)
+Diff: https://github.com/thepeacockproject/Peacock/compare/v8.10.1...v8.10.2
 
-diff --git a/pkgs/by-name/bi/biber-ms/package.nix b/pkgs/by-name/bi/biber-ms/package.nix
-index b04a1493945a..9e7313e61e2b 100644
---- a/pkgs/by-name/bi/biber-ms/package.nix
-+++ b/pkgs/by-name/bi/biber-ms/package.nix
-@@ -53,7 +53,6 @@ perlPackages.buildPerlModule {
-     IPCRun3
-     LWPProtocolHttps
-     LWP # LWPUserAgent
--    libwwwperl
-     LinguaTranslit
-     ListAllUtils
-     ListMoreUtils
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 21d070d87632..36fc092cf520 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14655,7 +14655,7 @@ with self;
-       TryTiny
-       WebScraper
-       XMLLibXML
--      libwwwperl
-+      LWP
-     ];
-     meta = {
-       homepage = "https://finance-quote.sourceforge.net/";
-@@ -19052,8 +19052,6 @@ with self;
-     };
-   };
+Changelog: https://github.com/thepeacockproject/Peacock/releases/tag/v8.10.2
+---
+ pkgs/by-name/pe/peacock/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pe/peacock/package.nix b/pkgs/by-name/pe/peacock/package.nix
+index c089313cd3c7..4a06a6e312a6 100644
+--- a/pkgs/by-name/pe/peacock/package.nix
++++ b/pkgs/by-name/pe/peacock/package.nix
+@@ -14,13 +14,13 @@ in
  
--  libwwwperl = LWP;
--
-   libxml_perl = buildPerlPackage {
-     pname = "libxml-perl";
-     version = "0.08";
-@@ -39793,7 +39791,7 @@ with self;
-       URI
-       XMLXPathEngine
-       YAML
--      libwwwperl
-+      LWP
-     ];
-     meta = {
-       homepage = "https://github.com/miyagawa/web-scraper";
-@@ -40049,6 +40047,7 @@ with self;
-   IOstringy = self.IOStringy;
-   libintl_perl = self.libintl-perl;
-   libintlperl = self.libintl-perl;
-+  libwwwperl = self.LWP; # Accidental duplicate of the identical package was introduced under a different name
-   LWPProtocolconnect = self.LWPProtocolConnect;
-   LWPProtocolhttps = self.LWPProtocolHttps;
-   LWPUserAgent = self.LWP;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "peacock";
+-  version = "8.10.1";
++  version = "8.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "thepeacockproject";
+     repo = "Peacock";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FKYZHyIU1M6P4oktO7U59JSJHkf/Hzs8PttmfdWE/UU=";
++    hash = "sha256-yEJLVAUeSRUwPjg6gMz/EHZmR2uNvsG7TnKE+3YTVSI=";
+ 
+     # Remove after upstream updates to Yarn 4.15
+     # https://github.com/thepeacockproject/Peacock/blob/master/package.json#L107
