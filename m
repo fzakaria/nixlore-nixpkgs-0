@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novelwriter: 26.2.2 -> 26.2.3
-Date: Thu, 26 Nov 2026 01:43:10 +0000
-Message-ID: <592858.c7180055458@nixpkgs.nixlore.dev>
-In-Reply-To: <592858@nixpkgs.nixlore.dev>
-References: <592858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing-small: 10.0-2026-11-20 -> 10.0-2026-11-21
+Date: Thu, 26 Nov 2026 03:07:12 +0000
+Message-ID: <592833.c7181412192@nixpkgs.nixlore.dev>
+In-Reply-To: <592833@nixpkgs.nixlore.dev>
+References: <592833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592858#issuecomment-7180055458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592833#issuecomment-7181412192
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592858`
-Commit: [`6ec8df99b0ee643b0d66542e8eceadc2226e0044`](https://github.com/NixOS/nixpkgs/commit/6ec8df99b0ee643b0d66542e8eceadc2226e0044) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ec8df99b0ee643b0d66542e8eceadc2226e0044..pull/592858/head))
-Merge: [`f6884a21a7ed198adf3fdf0014ed88785ca28548`](https://github.com/NixOS/nixpkgs/commit/f6884a21a7ed198adf3fdf0014ed88785ca28548)
+Command: `nixpkgs-review pr 592833`
+Commit: [`a1b11acc48d49895d29df6d6cfdbffb3a532d0c3`](https://github.com/NixOS/nixpkgs/commit/a1b11acc48d49895d29df6d6cfdbffb3a532d0c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1b11acc48d49895d29df6d6cfdbffb3a532d0c3..pull/592833/head))
+Merge: [`b31a8e7c2169a6da4630129ff089f8c7fc509ce4`](https://github.com/NixOS/nixpkgs/commit/b31a8e7c2169a6da4630129ff089f8c7fc509ce4)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45737364774/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45737677407/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ii1vyvxmz0abqzwc91qga59cz0adj0im-novelwriter-26.2.3-dist \
-  /nix/store/ypij4mfgp92dk56msgbqlji6sj2q9n47-novelwriter-26.2.3
+  /nix/store/qnah8v3ny3lj69i8s0wmkki7r8pb47y8-kicad-testing-10.0-2026-11-21 \
+  /nix/store/55kkz65ami3m9lmpzlwk1cpj6py9hy5i-kicad-testing-small-10.0-2026-11-21
 ```
 - `aarch64-linux`
 ```shell
@@ -43,19 +43,21 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nc3yc2dxan2hp1vrcfw5kajwzism3v4l-novelwriter-26.2.3 \
-  /nix/store/ac0lfscp8bfv6zfsiay33wc438kv6j4p-novelwriter-26.2.3-dist
+  /nix/store/58j04gzpzfbvcpl0giyswkmh0d8y6qdh-kicad-testing-small-10.0-2026-11-21 \
+  /nix/store/7rq1xjria25y42j571jf5mc7xgnjrqs4-kicad-testing-10.0-2026-11-21
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- novelwriter
+- kicad-testing-small
+- kicad-testing
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- novelwriter
+- kicad-testing-small
+- kicad-testing
