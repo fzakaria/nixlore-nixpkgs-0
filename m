@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.peakrdl-cheader: 1.1.0 -> 1.2.0
-Date: Thu, 26 Nov 2026 15:05:45 +0000
-Message-ID: <593677.patch.dab4d0b7c639@nixpkgs.nixlore.dev>
-In-Reply-To: <593677@nixpkgs.nixlore.dev>
-References: <593677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashmarks: init at 0-unstable-2026-10-06
+Date: Thu, 26 Nov 2026 15:06:21 +0000
+Message-ID: <593678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593677/commits/dab4d0b7c639780f6807d401016193590c613962
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593678
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peakrdl-cheader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add [bashmarks](https://github.com/huyng/bashmarks), a shell script for saving directories under short names and jumping back to them (`s`, `g`, `p`, `d`, `l`).
+## Things done
 
-diff --git a/pkgs/development/python-modules/peakrdl-cheader/default.nix b/pkgs/development/python-modules/peakrdl-cheader/default.nix
-index c7e605089f63..1257efdfeea9 100644
---- a/pkgs/development/python-modules/peakrdl-cheader/default.nix
-+++ b/pkgs/development/python-modules/peakrdl-cheader/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "peakrdl-cheader";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   pyproject = true;
- 
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "SystemRDL";
-     repo = "PeakRDL-cheader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IPGNauPA9y1HNEbk3eEOog17++/gSJt+185i+DFb54U=";
-+    hash = "sha256-rqSR9/SdMUfp8jXrTlXPiZxOtQ/ZIVEX+asRJnmKNBA=";
-   };
- 
-   build-system = [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593678
+base-commit: 0f83dd8e3fe7c80210e6ae98de8fd893ee039d2f
