@@ -1,15 +1,15 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcp: 0.27.4 -> 0.27.5
-Date: Thu, 26 Nov 2026 20:10:38 +0000
-Message-ID: <593687.c7202382676@nixpkgs.nixlore.dev>
-In-Reply-To: <593687@nixpkgs.nixlore.dev>
-References: <593687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reqif: 0.1.0 -> 0.1.1
+Date: Thu, 26 Nov 2026 20:11:04 +0000
+Message-ID: <593650.merged.1795723864@nixpkgs.nixlore.dev>
+In-Reply-To: <593650@nixpkgs.nixlore.dev>
+References: <593650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593687#issuecomment-7202382676
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5661da11b01b0e82c025c497e91df1b596a877ef.
