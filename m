@@ -1,15 +1,23 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "b0inbot" <b0inbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homer: 26.11.2 -> 26.11.4
-Date: Thu, 26 Nov 2026 19:36:41 +0000
-Message-ID: <592808.merged.1795721801@nixpkgs.nixlore.dev>
-In-Reply-To: <592808@nixpkgs.nixlore.dev>
-References: <592808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: make applications a folder (#592785)
+Date: Thu, 26 Nov 2026 23:43:18 +0000
+Message-ID: <592791.rc4714254220@nixpkgs.nixlore.dev>
+In-Reply-To: <592791.rc4709369856@nixpkgs.nixlore.dev>
+References: <592791@nixpkgs.nixlore.dev> <592791.rc4709369856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592808
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592791#discussion_r4714254220
+X-GitHub-Login: b0inbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8b030036c1e9c057bd5381119b8d15f549b76e9.
+> diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
+> @@ -255,7 +255,8 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      ln -s $out/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
+>  
+> -    ln -s "$desktopItem/share/applications" $out/share/
+> +    mkdir -p "$out/share/applications"
+
+neat! Will change, thank you.
