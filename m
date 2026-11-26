@@ -1,30 +1,55 @@
-From: "samir" <samirbgno@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pynest2d: adopt
-Date: Thu, 26 Nov 2026 20:21:14 +0000
-Message-ID: <593817.patch.53506a951d68@nixpkgs.nixlore.dev>
-In-Reply-To: <593817@nixpkgs.nixlore.dev>
-References: <593817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] substitute: enable strictDeps, structuredAttrs, remove deprecated code
+Date: Thu, 26 Nov 2026 20:21:31 +0000
+Message-ID: <593818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593817/commits/53506a951d68ebda98044c94432041df20b410d6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dcac0a34eb8e281394e65a1f4871883fb0189ab6)
----
- pkgs/development/python-modules/pynest2d/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+~Unfortunately this rebuilds the world, but it's used in a limited number of places in `nixpkgs` and it Looks Safe (TM) (via `git grep -A10 "substitute {"`), and the function did get simplified by removing the old code.~
 
-diff --git a/pkgs/development/python-modules/pynest2d/default.nix b/pkgs/development/python-modules/pynest2d/default.nix
-index 67b977a17073..94a2bc9bd041 100644
---- a/pkgs/development/python-modules/pynest2d/default.nix
-+++ b/pkgs/development/python-modules/pynest2d/default.nix
-@@ -66,5 +66,6 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/Ultimaker/pynest2d";
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ samirbgno ];
-   };
- })
+~All calls from `nixpkgs` are just three arguments in a list; I don't see any weird stuff.~
+
+~This needs https://github.com/NixOS/nixpkgs/pull/595864 to hit staging first to reduce build count to almost zero.~ It needs to target staging because we definitely need https://github.com/NixOS/nixpkgs/pull/595702 / https://github.com/NixOS/nixpkgs/pull/595872 which had to go into staging.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593818
+base-commit: 79c438cf0f47dc8cfe4349b53c3b5f14bc83e1c7
