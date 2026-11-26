@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 5.0.3 -> 6.1.0
-Date: Wed, 25 Nov 2026 17:34:23 +0000
-Message-ID: <579157.c7169695881@nixpkgs.nixlore.dev>
-In-Reply-To: <579157@nixpkgs.nixlore.dev>
-References: <579157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libparse-python: fix pythonMetadataCheckPhase failure
+Date: Thu, 26 Nov 2026 20:55:50 +0000
+Message-ID: <579195.c7203215943@nixpkgs.nixlore.dev>
+In-Reply-To: <579195@nixpkgs.nixlore.dev>
+References: <579195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579157#issuecomment-7169695881
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579195#issuecomment-7203215943
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-26.11 has now branched off, and breaking changes can now be merged to master
+Obsolete since the rename to `lln-libparse` in #581689, which fixed the metadata mismatch.
