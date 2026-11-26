@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neonmodem: 1.1.0 -> 2.1.0
-Date: Tue, 24 Nov 2026 01:45:34 +0000
-Message-ID: <572880.merged.1795484734@nixpkgs.nixlore.dev>
-In-Reply-To: <572880@nixpkgs.nixlore.dev>
-References: <572880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jimtcl: fix pkg-config detection when cross-compiling
+Date: Thu, 26 Nov 2026 00:16:45 +0000
+Message-ID: <572641.c7178589117@nixpkgs.nixlore.dev>
+In-Reply-To: <572641@nixpkgs.nixlore.dev>
+References: <572641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572880
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572641#issuecomment-7178589117
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 811aa9f569a90d089dd30891933858f468a66bbf.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8065
