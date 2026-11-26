@@ -1,21 +1,27 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: 1.10.9 -> 1.10.10
-Date: Wed, 25 Nov 2026 15:21:45 +0000
-Message-ID: <578210.c7166722357@nixpkgs.nixlore.dev>
-In-Reply-To: <578210@nixpkgs.nixlore.dev>
-References: <578210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: prune deps before install
+Date: Thu, 26 Nov 2026 17:09:18 +0000
+Message-ID: <578159.c7198576172@nixpkgs.nixlore.dev>
+In-Reply-To: <578159@nixpkgs.nixlore.dev>
+References: <578159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578210#issuecomment-7166722357
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578159#issuecomment-7198576172
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you are best qualified to adapt my changes to your package.
+## `nixpkgs-review` result
 
-The crux of the issue is that the sandbox/container doesn't allow access to the Nix store, so the bundled Tor binary can't access the couple of libraries it needs from the underlying distro.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-My solution was to copy those libraries into the bundle.
+Command: `nixpkgs-review pr 578159`
+Commit: `4c7b2f693e6d8f4104a8de9ae6b12c38297e4978`
 
-An alternative would be to continue replacing the bundled Tor, but also add in its dependencies to the bundle.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- devcontainer
