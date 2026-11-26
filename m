@@ -1,69 +1,70 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/93] perlPackages.{LWP,libwwwperl}: unify
-Date: Thu, 26 Nov 2026 10:36:34 +0000
-Message-ID: <593545.patch.a72791b0e11e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/93] perlPackages.libwwwperl: drop
+Date: Thu, 26 Nov 2026 10:36:35 +0000
+Message-ID: <593545.patch.1d036449ace7@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/a72791b0e11e55764d3e8433420f7586ab933d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/1d036449ace77c9ae567de760ace490b4bfc41a8
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LWP and libwwwperl are actually the same package with a slightly different build recipe.
-Unify these by pointing one to the other and removing the less polished build recipe.
 ---
- pkgs/top-level/perl-packages.nix | 38 +-------------------------------
- 1 file changed, 1 insertion(+), 37 deletions(-)
+ pkgs/by-name/bi/biber-ms/package.nix | 1 -
+ pkgs/top-level/perl-packages.nix     | 7 +++----
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/by-name/bi/biber-ms/package.nix b/pkgs/by-name/bi/biber-ms/package.nix
+index b04a1493945a..9e7313e61e2b 100644
+--- a/pkgs/by-name/bi/biber-ms/package.nix
++++ b/pkgs/by-name/bi/biber-ms/package.nix
+@@ -53,7 +53,6 @@ perlPackages.buildPerlModule {
+     IPCRun3
+     LWPProtocolHttps
+     LWP # LWPUserAgent
+-    libwwwperl
+     LinguaTranslit
+     ListAllUtils
+     ListMoreUtils
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 945e4a345b5e..21d070d87632 100644
+index 21d070d87632..36fc092cf520 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19052,43 +19052,7 @@ with self;
+@@ -14655,7 +14655,7 @@ with self;
+       TryTiny
+       WebScraper
+       XMLLibXML
+-      libwwwperl
++      LWP
+     ];
+     meta = {
+       homepage = "https://finance-quote.sourceforge.net/";
+@@ -19052,8 +19052,6 @@ with self;
      };
    };
  
--  libwwwperl = buildPerlPackage {
--    pname = "libwww-perl";
--    version = "6.83";
--    src = fetchurl {
--      url = "mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.83.tar.gz";
--      hash = "sha256-518PqdPG8Nr1pacvqfixycDSPjqEqFIsy0+DUjK5VQU=";
--    };
--    buildInputs = [
--      HTTPDaemon
--      TestFatal
--      TestNeeds
--      TestRequiresInternet
--    ];
--    propagatedBuildInputs = [
--      EncodeLocale
--      FileListing
--      HTMLParser
--      HTTPCookieJar
--      HTTPCookies
--      HTTPDate
--      HTTPMessage
--      HTTPNegotiate
--      LWPMediaTypes
--      NetHTTP
--      TryTiny
--      URI
--      WWWRobotRules
--    ];
--    meta = {
--      homepage = "https://github.com/libwww-perl/libwww-perl";
--      description = "World-Wide Web library for Perl";
--      license = with lib.licenses; [
--        artistic1
--        gpl1Plus
--      ];
--    };
--  };
-+  libwwwperl = LWP;
- 
+-  libwwwperl = LWP;
+-
    libxml_perl = buildPerlPackage {
      pname = "libxml-perl";
+     version = "0.08";
+@@ -39793,7 +39791,7 @@ with self;
+       URI
+       XMLXPathEngine
+       YAML
+-      libwwwperl
++      LWP
+     ];
+     meta = {
+       homepage = "https://github.com/miyagawa/web-scraper";
+@@ -40049,6 +40047,7 @@ with self;
+   IOstringy = self.IOStringy;
+   libintl_perl = self.libintl-perl;
+   libintlperl = self.libintl-perl;
++  libwwwperl = self.LWP; # Accidental duplicate of the identical package was introduced under a different name
+   LWPProtocolconnect = self.LWPProtocolConnect;
+   LWPProtocolhttps = self.LWPProtocolHttps;
+   LWPUserAgent = self.LWP;
