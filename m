@@ -1,48 +1,53 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plymouth: resolve DocBook DTD offline and check version substitution
-Date: Thu, 26 Nov 2026 12:47:34 +0000
-Message-ID: <593601.patch.b6a50a93ef93@nixpkgs.nixlore.dev>
-In-Reply-To: <593601@nixpkgs.nixlore.dev>
-References: <593601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 0-unstable-2026-11-17 -> 0-unstable-2026-11-24
+Date: Thu, 26 Nov 2026 12:47:51 +0000
+Message-ID: <593602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593601/commits/b6a50a93ef931287788f28300536a4813097d9a2
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593602
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/pl/plymouth/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/NixOS/hydra/compare/c7eee7d7635df188c4e6640b38036ce127457109...e181b587af32365897c215c443b0389657bfdc23
 
-diff --git a/pkgs/by-name/pl/plymouth/package.nix b/pkgs/by-name/pl/plymouth/package.nix
-index 03386071bf0c..bff0450a07bc 100644
---- a/pkgs/by-name/pl/plymouth/package.nix
-+++ b/pkgs/by-name/pl/plymouth/package.nix
-@@ -9,6 +9,7 @@
-   pkg-config,
-   ninja,
-   docbook-xsl-nons,
-+  docbook_xml_dtd_42,
-   gettext,
-   libxslt,
-   gtk3,
-@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     ninja
-     docbook-xsl-nons
-+    docbook_xml_dtd_42
-     gettext
-     libxslt
-   ];
-@@ -104,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace meson.build \
--      --replace "run_command(['scripts/generate-version.sh'], check: true).stdout().strip()" "'${finalAttrs.version}'"
-+      --replace-fail "run_command(['scripts/generate-version.sh'], check: true).stdout().strip()" "'${finalAttrs.version}'"
- 
-     # prevent installing unused non-$out dirs to DESTDIR
-     sed -i '/^install_emptydir/d' src/meson.build
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593602
+base-commit: 3066a992538b48ef9eea64cd4d160cf7e1af09ff
