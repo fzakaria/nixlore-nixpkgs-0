@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/93] obs-studio-plugins.obs-advanced-masks: 1.1.0 -> 1.6.1
-Date: Thu, 26 Nov 2026 10:36:50 +0000
-Message-ID: <593545.patch.2fb995cc687c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/93] obs-studio-plugins.obs-composite-blur: 1.5.2 -> 1.6.1
+Date: Thu, 26 Nov 2026 10:36:51 +0000
+Message-ID: <593545.patch.83a5fa2dd4b5@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/2fb995cc687cd800db22fe04f341f1fb94bb2e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/83a5fa2dd4b518f837e8b09e969dbeaaaa710bfd
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../obs-studio/plugins/obs-advanced-masks.nix | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ .../obs-studio/plugins/obs-composite-blur.nix | 22 ++-----------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-advanced-masks.nix b/pkgs/applications/video/obs-studio/plugins/obs-advanced-masks.nix
-index d0f0947c22ca..15dc5983726f 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-advanced-masks.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-advanced-masks.nix
-@@ -4,33 +4,41 @@
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
+index 92589a567ae8..7811feaba857 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
+@@ -2,14 +2,13 @@
+   lib,
+   stdenv,
    fetchFromGitHub,
+-  fetchpatch,
    obs-studio,
    cmake,
-+  curl,
-+  nlohmann_json,
-+  qt6,
  }:
  
- stdenv.mkDerivation rec {
-   pname = "obs-advanced-masks";
--  version = "1.1.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-composite-blur";
+-  version = "1.5.2";
 +  version = "1.6.1";
  
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -18,19 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "FiniteSingularity";
-     repo = "obs-advanced-masks";
-     tag = "v${version}";
--    hash = "sha256-NtmOWKk3eZeRa3TvclZpg4sj8lbOoY8hUhxs1z6kEW4=";
-+    hash = "sha256-WlFLlVXrxCYVE4SxvwemjgMZXI8NGshl/sX7034qYK8=";
+     repo = "obs-composite-blur";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wT49bCxik8mrg+YleNelOPQQzqcYQR7ZSnzvPXA5D3g=";
++    hash = "sha256-HV3oEVpEwQqbx7xyExJEY14hgqnWjwQvg4Zy11RNFF0=";
    };
  
+-  patches = [
+-    # Fix build with glibc >= 2.43 (C23 const-preserving strrchr):
+-    # https://github.com/FiniteSingularity/obs-composite-blur/pull/138
+-    (fetchpatch {
+-      name = "fix-strrchr-discarded-qualifiers.patch";
+-      url = "https://github.com/FiniteSingularity/obs-composite-blur/commit/4773875d2ac1335f752b31ca4fb16229bff1a4aa.patch";
+-      hash = "sha256-V9Mt48a4dALX3t4nXz45tNtKrlEgznjdyPeXYPMpGno=";
+-    })
+-  ];
+-
    buildInputs = [
-+    curl
      obs-studio
-+    qt6.qtbase
-+    qt6.qtsvg
    ];
- 
-   nativeBuildInputs = [
+@@ -39,13 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
      cmake
    ];
  
@@ -60,14 +68,7 @@ index d0f0947c22ca..15dc5983726f 100644
 -    mv "$out/data/obs-plugins" "$out/share/obs"
 -    rm -rf "$out/obs-plugins" "$out/data"
 -  '';
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_FRONTEND_API" true)
-+    (lib.cmakeBool "ENABLE_QT" true)
-+    # Use our nlohmann_json instead of downloading it at configure time
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
-+  ];
-+
-+  dontWrapQtApps = true;
- 
+-
    meta = {
-     description = "Advanced Masking Plugin for OBS";
+     description = "Comprehensive blur plugin for OBS that provides several different blur algorithms, and proper compositing";
+     homepage = "https://github.com/FiniteSingularity/obs-composite-blur";
