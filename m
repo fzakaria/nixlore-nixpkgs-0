@@ -1,46 +1,45 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] x265: add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 26 Nov 2026 21:20:40 +0000
-Message-ID: <593853.patch.4f0f85480375@nixpkgs.nixlore.dev>
-In-Reply-To: <593853@nixpkgs.nixlore.dev>
-References: <593853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] himalaya: 2.2.1 -> 3.0.0
+Date: Thu, 26 Nov 2026 21:21:13 +0000
+Message-ID: <593854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593853/commits/4f0f85480375b36d38c41bde0c70a5654b27547a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593854
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x2/x265/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+https://github.com/pimalaya/himalaya/releases/tag/v3.0.0
 
-diff --git a/pkgs/by-name/x2/x265/package.nix b/pkgs/by-name/x2/x265/package.nix
-index 1f63a25afb86..4e0f9c739c7d 100644
---- a/pkgs/by-name/x2/x265/package.nix
-+++ b/pkgs/by-name/x2/x265/package.nix
-@@ -6,6 +6,7 @@
-   fetchpatch2,
-   cmake,
-   nasm,
-+  testers,
- 
-   # NUMA support enabled by default on NUMA platforms:
-   numaSupport ? (
-@@ -186,6 +187,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s $out/bin/*.dll $out/lib
-   '';
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -198,5 +201,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "x265" ];
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593854
+base-commit: 013da27ec1c136218f2dd22ed0cd481cabb223ed
