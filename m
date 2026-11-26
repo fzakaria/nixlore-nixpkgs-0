@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigquery-emulator: fix build with Go 1.27
-Date: Thu, 26 Nov 2026 10:41:33 +0000
-Message-ID: <591193.c7189704617@nixpkgs.nixlore.dev>
-In-Reply-To: <591193@nixpkgs.nixlore.dev>
-References: <591193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strfry: 1.0.4 -> 1.1.3
+Date: Thu, 26 Nov 2026 10:46:38 +0000
+Message-ID: <591213.r6072741421@nixpkgs.nixlore.dev>
+In-Reply-To: <591213@nixpkgs.nixlore.dev>
+References: <591213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591193#issuecomment-7189704617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591213#pullrequestreview-6072741421
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593548
+Approved.
+
+I don't see any obvious breaking changes in the changelog, so going to backport too.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591213 --tests`
+Commit: `70d1a14b103e87f85d3814efe0faf7080d05b9cd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- strfry
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
