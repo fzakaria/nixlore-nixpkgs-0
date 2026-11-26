@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jjui: 0.10.13 -> 0.10.14
-Date: Thu, 26 Nov 2026 21:43:08 +0000
-Message-ID: <593864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jjui: 0.10.13 -> 0.10.14
+Date: Thu, 26 Nov 2026 21:43:09 +0000
+Message-ID: <593864.patch.2aa29e68c74b@nixpkgs.nixlore.dev>
+In-Reply-To: <593864@nixpkgs.nixlore.dev>
+References: <593864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593864/commits/2aa29e68c74bba5d0972d72b10187c9db7cc9db9
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/idursun/jjui/releases/tag/v0.10.14
 Diff: https://github.com/idursun/jjui/compare/v0.10.13...v0.10.14
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593864
-base-commit: 013da27ec1c136218f2dd22ed0cd481cabb223ed
+ pkgs/by-name/jj/jjui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
+index 668a7b964ebe..896c5f721f21 100644
+--- a/pkgs/by-name/jj/jjui/package.nix
++++ b/pkgs/by-name/jj/jjui/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "jjui";
+-  version = "0.10.13";
++  version = "0.10.14";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
+     owner = "idursun";
+     repo = "jjui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PWVdG6pWe01yqIS+jQXGhdt5IVbp2QwTJ1Xx29M2s8E=";
++    hash = "sha256-/uj5cySCLq1Est2syr55zvYXiTSl52NNYykIqlMtxv8=";
+   };
+ 
+   vendorHash = "sha256-HsS83QvwtKzQigmw3o04fYczvQdLSHXZ2TWsKYTsAoc=";
