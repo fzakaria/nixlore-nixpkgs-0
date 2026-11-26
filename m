@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh: 2.105.0 -> 2.106.0
-Date: Thu, 26 Nov 2026 03:38:26 +0000
-Message-ID: <593417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh: 2.105.0 -> 2.106.0
+Date: Thu, 26 Nov 2026 03:38:27 +0000
+Message-ID: <593417.patch.7475619c23ef@nixpkgs.nixlore.dev>
+In-Reply-To: <593417@nixpkgs.nixlore.dev>
+References: <593417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593417/commits/7475619c23ef67c469c0422dead765d9c5156196
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/cli/cli/compare/v2.105.0...v2.106.0
 
 Changelog: https://github.com/cli/cli/releases/tag/v2.106.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593417
-base-commit: a6cfe38aaacf05ff64c89dded715c56ea469c5ab
+ pkgs/by-name/gh/gh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
+index 9fc5408a4478..afec7c86b7ff 100644
+--- a/pkgs/by-name/gh/gh/package.nix
++++ b/pkgs/by-name/gh/gh/package.nix
+@@ -14,7 +14,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gh";
+-  version = "2.105.0";
++  version = "2.106.0";
+ 
+   __structuredAttrs = true;
+   separateDebugInfo = true;
+@@ -23,14 +23,14 @@ buildGoModule (finalAttrs: {
+     owner = "cli";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Jg6Vo2KjHus46atQPcAKqUzah+HQOpzIgq6Q8uRvfps=";
++    hash = "sha256-TFOPR2dz0rpDWStrnq7GZZC0QoVeMHmVsqkonwi3934=";
+ 
+     postCheckout = ''
+       git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
+     '';
+   };
+ 
+-  vendorHash = "sha256-uCWXmiLubzBmBmhU1m8/t5kJbKHpseTNlPq7JE6HUvU=";
++  vendorHash = "sha256-n2SJaKih74D/hos0aHrNokWopuF04uoGYlHCxQ/2IGw=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
