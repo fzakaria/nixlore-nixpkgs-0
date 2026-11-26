@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sogo: 5.12.13 -> 5.12.14
-Date: Thu, 26 Nov 2026 13:57:29 +0000
-Message-ID: <592622.merged.1795701449@nixpkgs.nixlore.dev>
-In-Reply-To: <592622@nixpkgs.nixlore.dev>
-References: <592622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlojet: Fix outdated source and homepage URL
+Date: Thu, 26 Nov 2026 14:33:38 +0000
+Message-ID: <592620.rc4709806238@nixpkgs.nixlore.dev>
+In-Reply-To: <592620.patch.1dc36069287e@nixpkgs.nixlore.dev>
+References: <592620@nixpkgs.nixlore.dev> <592620.patch.1dc36069287e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592622
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592620#discussion_r4709806238
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 701d7abb751dfff4b13c4d108c414998e2939324.
+> diff --git a/pkgs/by-name/nl/nlojet/package.nix b/pkgs/by-name/nl/nlojet/package.nix
+> @@ -1,29 +1,28 @@
+> [...]
+> +    repo = "nlojetxx";
+> +    rev = version;
+> +    domain = "gitlab.desy.de";
+> +    hash = "sha256-tVWjCX+O1ZtefxtyzKU7hfBodIeFDBRyqAcwLama9YE=";
+>    };
+>  
+> -  patches = [
+> -    ./nlojet_clang_fix.patch
+
+Remove the file from git tree, please.
