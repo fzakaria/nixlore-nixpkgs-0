@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pubnub: 10.8.1 -> 10.9.1
-Date: Thu, 26 Nov 2026 11:14:09 +0000
-Message-ID: <593090.r6073160656@nixpkgs.nixlore.dev>
-In-Reply-To: <593090@nixpkgs.nixlore.dev>
-References: <593090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-llms-ollama: 0.11.0 -> 0.12.0
+Date: Thu, 26 Nov 2026 11:15:18 +0000
+Message-ID: <593062.r6073179607@nixpkgs.nixlore.dev>
+In-Reply-To: <593062@nixpkgs.nixlore.dev>
+References: <593062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593090#pullrequestreview-6073160656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593062#pullrequestreview-6073179607
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
