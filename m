@@ -1,45 +1,15 @@
-From: "faukah" <fau@faukah.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tack: 1.0.1 -> 2.0.0
-Date: Thu, 26 Nov 2026 22:28:56 +0000
-Message-ID: <593888.patch.67d54b221294@nixpkgs.nixlore.dev>
-In-Reply-To: <593888@nixpkgs.nixlore.dev>
-References: <593888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl.buildEnv: expand paths on bash side
+Date: Thu, 26 Nov 2026 22:29:13 +0000
+Message-ID: <593883.c7204721056@nixpkgs.nixlore.dev>
+In-Reply-To: <593883@nixpkgs.nixlore.dev>
+References: <593883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593888/commits/67d54b2212941c0d5b42baba0fb125c2d5bec44e
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593883#issuecomment-7204721056
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I60e8f0d66caa2d703a6b07555928ca7b6a6a6964
----
- pkgs/by-name/ta/tack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tack/package.nix b/pkgs/by-name/ta/tack/package.nix
-index 3e6f387e3db9..6f96e199e388 100644
---- a/pkgs/by-name/ta/tack/package.nix
-+++ b/pkgs/by-name/ta/tack/package.nix
-@@ -8,17 +8,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tack";
--  version = "1.0.1";
-+  version = "2.0.0";
-   src = fetchFromGitHub {
-     owner = "manic-systems";
-     repo = "tack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2wwH6pzL2vzffXKuMQwVMbUhfRubDwjPbrqdcbcJZqA=";
-+    hash = "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=";
-   };
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-xTSLcORGg6nUzi+1Th74+/egs/zKT4qmnemLUosCtXQ=";
-+  cargoHash = "sha256-J0U1vSjiqMMFhSJTJlOmV/9BY8Bzc/ijG2HRcgSqm+w=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ zstd ];
+Nevermind, this doesn't work at all.
