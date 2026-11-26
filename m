@@ -1,38 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disnake: fix build with pytest-asyncio 1.4
-Date: Wed, 25 Nov 2026 22:03:27 +0000
-Message-ID: <591214.c7175880207@nixpkgs.nixlore.dev>
-In-Reply-To: <591214@nixpkgs.nixlore.dev>
-References: <591214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable EROFS per-CPU workers and page cache share
+Date: Thu, 26 Nov 2026 04:19:59 +0000
+Message-ID: <591151.rc4703847252@nixpkgs.nixlore.dev>
+In-Reply-To: <591151.patch.68cfd34d87d4@nixpkgs.nixlore.dev>
+References: <591151@nixpkgs.nixlore.dev> <591151.patch.68cfd34d87d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591214#issuecomment-7175880207
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591151#discussion_r4703847252
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -769,6 +769,8 @@ let
+>  
+>        EROFS_FS_ZIP_DEFLATE = whenAtLeast "6.6" yes;
+>        EROFS_FS_ZIP_ZSTD = whenAtLeast "6.10" yes;
+> +      EROFS_FS_PCPU_KTHREAD = whenAtLeast "6.3" yes;
+> +      EROFS_FS_PAGE_CACHE_SHARE = whenAtLeast "7.0" yes;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 591214`
-Commit: [`d874fa00a148f01aa6664284bb6586eeedd98ef9`](https://github.com/NixOS/nixpkgs/commit/d874fa00a148f01aa6664284bb6586eeedd98ef9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d874fa00a148f01aa6664284bb6586eeedd98ef9..pull/591214/head))
-Merge: [`971a7c8fb007e06ccd1070938b4f7cd705db4fc0`](https://github.com/NixOS/nixpkgs/commit/971a7c8fb007e06ccd1070938b4f7cd705db4fc0)
-
-Triggered by @LorenzBischof (1837725)
-Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/45709567385/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.disnake
-- python313Packages.disnake
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.disnake
-- python313Packages.disnake
+Looks like EROFS_FS_PAGE_CACHE_SHARE is marked as experimental?
