@@ -1,17 +1,15 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] purple-ssh: init at 3.34.2
-Date: Wed, 25 Nov 2026 06:33:42 +0000
-Message-ID: <587566.r6052898335@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {linux,kmod}: patches for buidling with `CONFIG_MODULES` disabled
+Date: Thu, 26 Nov 2026 08:32:23 +0000
+Message-ID: <587564.c7186716337@nixpkgs.nixlore.dev>
+In-Reply-To: <587564@nixpkgs.nixlore.dev>
+References: <587564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#pullrequestreview-6052898335
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#issuecomment-7186716337
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+Gentle ping
