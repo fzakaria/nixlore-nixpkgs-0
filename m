@@ -1,59 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hailo1x-firmware: ship eula, clarify license
-Date: Thu, 26 Nov 2026 09:01:13 +0000
-Message-ID: <593504.patch.07ba4c057ede@nixpkgs.nixlore.dev>
-In-Reply-To: <593504@nixpkgs.nixlore.dev>
-References: <593504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests.fetchFromGitHub.dumb-http-signed-tag: remove test
+Date: Thu, 26 Nov 2026 09:05:51 +0000
+Message-ID: <593505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593504/commits/07ba4c057ede4722d56515c91b6fe92ad3444011
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593505
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hailo1x-firmware/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+This test seems to have been copied from the fetchgit tests, but doesn't test any behaviour as GitHub doesn't support the "dumb HTTP" Git protocol.
 
-diff --git a/pkgs/by-name/ha/hailo1x-firmware/package.nix b/pkgs/by-name/ha/hailo1x-firmware/package.nix
-index 33b33590e1e1..64b367ec92f7 100644
---- a/pkgs/by-name/ha/hailo1x-firmware/package.nix
-+++ b/pkgs/by-name/ha/hailo1x-firmware/package.nix
-@@ -15,6 +15,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-QZRSLHXEp9ziwa6+YcXYr/LzVLPd4HxGYRMIc5RTP8o=";
-   };
- 
-+  firmwareEula = fetchurl {
-+    name = "hailo-firmware-eula-${finalAttrs.version}";
-+    url = "https://raw.githubusercontent.com/hailo-ai/hailort/v${finalAttrs.version}/hailort/hailo_firmware_eula";
-+    hash = "sha256-uaHLTHRuj7Eu1A3qQifuh5PCECrVNr5VqEE51JhMirg=";
-+  };
-+
-   dontUnpack = true; # flat directory structure
-   dontBuild = true;
-   dontFixup = true;
-@@ -26,6 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     mkdir -p $out/lib/firmware/hailo/hailo10h
-     tar -xzf $src -C $out/lib/firmware/hailo/hailo10h
-+    install -Dm644 ${finalAttrs.firmwareEula} $out/share/licenses/$pname/LICENSE
- 
-     runHook postInstall
-   '';
-@@ -35,8 +42,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Hailo 8 AI Accelerator firmware";
-     downloadPage = "https://github.com/hailo-ai/hailort-drivers/blob/hailo8/download_firmware.sh";
--    # https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula
--    license = lib.licenses.unfreeRedistributable;
-+    license = lib.licenses.mkLicense {
-+      shortName = "hailoEula";
-+      fullName = "Hailo Firmware EULA";
-+      url = "https://github.com/hailo-ai/hailort/blob/v${finalAttrs.version}/hailort/hailo_firmware_eula";
-+      free = false;
-+      redistributable = true;
-+    };
-     inherit (linuxPackages.hailo1x.meta) maintainers;
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593505
+base-commit: b23987819326db6bcc18c1d76c34b783c1b2d456
