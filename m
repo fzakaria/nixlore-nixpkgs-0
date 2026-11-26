@@ -1,115 +1,43 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] garage-webadmin: init at v0.2.2
-Date: Thu, 26 Nov 2026 02:07:52 +0000
-Message-ID: <593395.patch.5f63715c7e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/garage: test web admin UI
+Date: Thu, 26 Nov 2026 02:07:53 +0000
+Message-ID: <593395.patch.56a80b880fba@nixpkgs.nixlore.dev>
 In-Reply-To: <593395@nixpkgs.nixlore.dev>
 References: <593395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593395/commits/5f63715c7e25f53594aa4bb8d1a44f8fd58c39fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593395/commits/56a80b880fbae1d60b88b3ecccae4982ed5e3ee1
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anish Pallati <i@anish.land>
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/ga/garage-webadmin/package.nix | 53 +++++++++++++++++++++
- pkgs/by-name/ga/garage_2/package.nix        | 10 +++-
- 2 files changed, 62 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ga/garage-webadmin/package.nix
+ nixos/tests/garage/basic.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ga/garage-webadmin/package.nix b/pkgs/by-name/ga/garage-webadmin/package.nix
-new file mode 100644
-index 000000000000..bb420d2696a6
---- /dev/null
-+++ b/pkgs/by-name/ga/garage-webadmin/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitea,
-+  nix-update-script,
-+  npmBuildScript ? "build",
-+}:
-+buildNpmPackage (finalAttrs: {
-+  pname = "garage-webadmin";
-+  version = "0.2.3";
+diff --git a/nixos/tests/garage/basic.nix b/nixos/tests/garage/basic.nix
+index 67b52c9a8c4a..2142afb76571 100644
+--- a/nixos/tests/garage/basic.nix
++++ b/nixos/tests/garage/basic.nix
+@@ -15,6 +15,7 @@
+           {
+             replication_factor = 1;
+             consistency_mode = "consistent";
++            admin.api_bind_addr = "[::1]:3903";
+           }
+         else
+           {
+@@ -36,5 +37,11 @@
+         # Now Garage is operational.
+         test_bucket_writes(single_node)
+         test_bucket_over_http(single_node)
 +
-+  src = fetchFromGitea {
-+    domain = "git.deuxfleurs.fr";
-+    owner = "Deuxfleurs";
-+    repo = "garage-webadmin";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hTqlI70P/zAvhbfPYvQYNzXXGrSiRKcIqJlV4WrFI5g=";
-+  };
-+
-+  npmDepsHash = "sha256-0Prl8WwuP6sntxc2luN96Bpfmgk9RYodNMcpCtzCqr0=";
-+
-+  npmBuildScript = npmBuildScript;
-+
-+  # https://github.com/cyyynthia/vite-plugin-magical-svg/pull/35
-+  preBuild = ''
-+    substituteInPlace node_modules/vite-plugin-magical-svg/dist/index.js \
-+      --replace-fail \
-+        'await transformRefs(asset.xml.svg, async (ref, isFile) => {' \
-+        'if (asset.xml.svg["#sprite"]) asset.xml.svg.$$.sort((a, b) => a.$.id.localeCompare(b.$.id)); await transformRefs(asset.xml.svg, async (ref, isFile) => {'
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    cp -r dist $out
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Web admin UI for Garage";
-+    changelog = "https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      herbetom
-+      anish
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/by-name/ga/garage_2/package.nix b/pkgs/by-name/ga/garage_2/package.nix
-index 93b26ac0b11e..b0bda8147cb7 100644
---- a/pkgs/by-name/ga/garage_2/package.nix
-+++ b/pkgs/by-name/ga/garage_2/package.nix
-@@ -12,6 +12,8 @@
-   nix-update-script,
-   nixosTests,
-   stdenv,
-+  garage-webadmin,
-+  withWebAdmin ? true,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "garage";
-@@ -49,6 +51,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     SODIUM_USE_PKG_CONFIG = true;
-     LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-     ZSTD_SYS_USE_PKG_CONFIG = true;
-+  }
-+  // lib.optionalAttrs withWebAdmin {
-+    GARAGE_WEBADMIN_DIST = garage-webadmin.override {
-+      npmBuildScript = "build:integrated";
-+    };
-   };
- 
-   # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.4.1/nix/compile.nix#L71-L78
-@@ -66,7 +73,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "sqlite"
-     "syslog"
-     "telemetry-otlp"
--  ];
-+  ]
-+  ++ lib.optional withWebAdmin "webadmin";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd garage \
++      ${lib.optionalString (lib.versionAtLeast package.version "2.6") ''
++        with subtest("Garage serves the web admin UI"):
++          single_node.wait_for_open_port(3903, "::1")
++          assert "<title>Garage Web Admin</title>" in single_node.succeed("curl -fsSL http://[::1]:3903/")
++      ''}
+     '';
+ }
