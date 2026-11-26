@@ -1,36 +1,36 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmbootstrap: install envkernel.sh into $out/bin
-Date: Thu, 26 Nov 2026 18:50:14 +0000
-Message-ID: <593765.patch.bf0a9643e2d6@nixpkgs.nixlore.dev>
-In-Reply-To: <593765@nixpkgs.nixlore.dev>
-References: <593765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ps2patchelf: build with .NET 10, rename, modernize
+Date: Thu, 26 Nov 2026 18:50:36 +0000
+Message-ID: <593761.c7200912725@nixpkgs.nixlore.dev>
+In-Reply-To: <593761@nixpkgs.nixlore.dev>
+References: <593761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593765/commits/bf0a9643e2d62feba6c96a8d7cb006d1b31877c5
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593761#issuecomment-7200912725
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pm/pmbootstrap/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
-index 17ff8029947b..dab663436b36 100644
---- a/pkgs/by-name/pm/pmbootstrap/package.nix
-+++ b/pkgs/by-name/pm/pmbootstrap/package.nix
-@@ -46,6 +46,13 @@ python3Packages.buildPythonApplication rec {
-     versionCheckHook
-   ];
- 
-+  # envkernel.sh can be used to locally compile a kernel for Nura, which is
-+  # helpful for quick iteration and testing during kernel development.
-+  # Docs: https://wiki.nura.eco/wiki/Compiling_kernels_with_envkernel.sh
-+  postInstall = ''
-+    install -Dm755 helpers/envkernel.sh "$out/bin/pmb-envkernel.sh"
-+  '';
-+
-   # Add test dependency in PATH
-   preCheck = ''
-     export PYTHONPATH=$PYTHONPATH:${pmb_test}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593761`
+Commit: [`d5357fb262e2a7715a6dbec8cd94e11564f4eac4`](https://github.com/NixOS/nixpkgs/commit/d5357fb262e2a7715a6dbec8cd94e11564f4eac4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5357fb262e2a7715a6dbec8cd94e11564f4eac4..pull/593761/head))
+Merge: [`95a886d2592089b3f43fbd7c76f9fc627e13cfd8`](https://github.com/NixOS/nixpkgs/commit/95a886d2592089b3f43fbd7c76f9fc627e13cfd8)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45878384469/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ps2patchelf
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ps2patchelf
