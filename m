@@ -1,19 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iio-oscilloscope: fix build with glibc 2.44
-Date: Thu, 26 Nov 2026 02:37:56 +0000
-Message-ID: <593261.r6067819886@nixpkgs.nixlore.dev>
-In-Reply-To: <593261@nixpkgs.nixlore.dev>
-References: <593261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_1: update buildFeatures to match upstream
+Date: Thu, 26 Nov 2026 02:51:29 +0000
+Message-ID: <593342.merged.1795661489@nixpkgs.nixlore.dev>
+In-Reply-To: <593342@nixpkgs.nixlore.dev>
+References: <593342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593261#pullrequestreview-6067819886
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593342
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixed the build on my machine, nice fix!
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Merged into master as b490b441b676aa37437e84a07fd0db4fea4285c3.
