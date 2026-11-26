@@ -1,27 +1,45 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] gpac: add patches for CVE-2026-103227, CVE-2026-108538, CVE-2026-124030, CVE-2026-124031, CVE-2026-128239 and CVE-2026-128240
-Date: Thu, 26 Nov 2026 13:17:32 +0000
-Message-ID: <593623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gpac: use cacert bundle instead of vendored CA bundle
+Date: Thu, 26 Nov 2026 13:17:33 +0000
+Message-ID: <593623.patch.45258aee1f8e@nixpkgs.nixlore.dev>
+In-Reply-To: <593623@nixpkgs.nixlore.dev>
+References: <593623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593623/commits/45258aee1f8e5902c9562a8f99a9d8d1e9a74d28
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #590836 to `release-26.05`, since the automatic backport failed.
-
-The cherry-pick conflicted because `release-26.05` does not have #577803 ("gpac: use cacert bundle instead of vendored CA bundle"), so that commit is backported first.
-
-`gpac-unstable` on `release-26.05` is at 26.07.0-unstable-2026-08-04, which predates all six fixes, so the two version bumps from master (#518151, #590225) are backported as well. 26.07.0-unstable-2026-11-18 contains all fixes.
-
-With this, `pkgs/by-name/gp/gpac/package.nix` is identical to master.
-
-Tested: `nix-build -A gpac -A gpac-unstable` on x86_64-linux (`release-26.05`), `MP4Box -version`.
-
-This PR was prepared with AI assistance (Claude Code); I reviewed the changes.
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 13307d8861cdf3f4db441c3afffeb3080e84b1ef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593623
-base-commit: 08fdbd6b94c2ac64e42a381f9757c29bdd8b1533
+ pkgs/by-name/gp/gpac/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/gp/gpac/package.nix b/pkgs/by-name/gp/gpac/package.nix
+index 54b9e0b45eb9..f4ca21c8cd54 100644
+--- a/pkgs/by-name/gp/gpac/package.nix
++++ b/pkgs/by-name/gp/gpac/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  cacert,
+   gitUpdater,
+   unstableGitUpdater,
+   cctools,
+@@ -112,6 +113,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    rm $out/share/gpac/res/ca-bundle.crt
++    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/gpac/res/ca-bundle.crt
++  '';
++
+   passthru.updateScript = channelToUse.updateScript;
+ 
+   meta = {
