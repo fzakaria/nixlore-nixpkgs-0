@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula-de-esser: 3.3.0 -> 3.4.0
-Date: Thu, 26 Nov 2026 19:41:01 +0000
-Message-ID: <593709.merged.1795722061@nixpkgs.nixlore.dev>
-In-Reply-To: <593709@nixpkgs.nixlore.dev>
-References: <593709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] magic-wormhole: 0.24.0 -> 0.25.0
+Date: Thu, 26 Nov 2026 19:46:35 +0000
+Message-ID: <593724.c7201948547@nixpkgs.nixlore.dev>
+In-Reply-To: <593724@nixpkgs.nixlore.dev>
+References: <593724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593709
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593724#issuecomment-7201948547
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d720775605bb25de01f70d878f6979abc315578c.
+see #593787
