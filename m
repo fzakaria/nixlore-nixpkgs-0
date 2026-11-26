@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] x264: use --replace-fail
-Date: Thu, 26 Nov 2026 21:28:18 +0000
-Message-ID: <593858.patch.70acfe9a1e78@nixpkgs.nixlore.dev>
-In-Reply-To: <593858@nixpkgs.nixlore.dev>
-References: <593858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] apps2samsung: 3.2.1 -> 3.3.1
+Date: Thu, 26 Nov 2026 21:31:48 +0000
+Message-ID: <593846.merged.1795728708@nixpkgs.nixlore.dev>
+In-Reply-To: <593846@nixpkgs.nixlore.dev>
+References: <593846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593858/commits/70acfe9a1e78e061243c2e48a17c40ccc57dfeff
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593846
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x2/x264/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/x2/x264/package.nix b/pkgs/by-name/x2/x264/package.nix
-index 1fd528eefd16..09962f501ad9 100644
---- a/pkgs/by-name/x2/x264/package.nix
-+++ b/pkgs/by-name/x2/x264/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace Makefile --replace '$(if $(STRIP), $(STRIP) -x $@)' '$(if $(STRIP), $(STRIP) -S $@)'
-+    substituteInPlace Makefile --replace-fail '$(if $(STRIP), $(STRIP) -x $@)' '$(if $(STRIP), $(STRIP) -S $@)'
-   '';
- 
-   enableParallelBuilding = true;
+Merged into release-26.11 as 0ff2b23c5a0e5d67145016c1982d731b26e0815c.
