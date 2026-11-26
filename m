@@ -1,104 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] oxidized-exporter: init at 1.1.0
-Date: Thu, 26 Nov 2026 15:01:24 +0000
-Message-ID: <593676.patch.4184f1672fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/prometheus/exporters/oxidized: init
+Date: Thu, 26 Nov 2026 15:01:25 +0000
+Message-ID: <593676.patch.f7a277d4a047@nixpkgs.nixlore.dev>
 In-Reply-To: <593676@nixpkgs.nixlore.dev>
 References: <593676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593676/commits/4184f1672fe323e0b4ace95970b277413dd24938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593676/commits/f7a277d4a04769bb9a9e9fe3bac8652bc0ffed6e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ox/oxidized-exporter/listen-flag.patch    | 34 +++++++++++++++++
- pkgs/by-name/ox/oxidized-exporter/package.nix | 37 +++++++++++++++++++
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/ox/oxidized-exporter/listen-flag.patch
- create mode 100644 pkgs/by-name/ox/oxidized-exporter/package.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/oxidized.nix         | 46 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/oxidized.nix
 
-diff --git a/pkgs/by-name/ox/oxidized-exporter/listen-flag.patch b/pkgs/by-name/ox/oxidized-exporter/listen-flag.patch
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index b52686d0916d..78100616734b 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -102,6 +102,7 @@ let
+         "nut"
+         "nvidia-gpu"
+         "opnsense"
++        "oxidized"
+         "pgbouncer"
+         "php-fpm"
+         "pihole"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/oxidized.nix b/nixos/modules/services/monitoring/prometheus/exporters/oxidized.nix
 new file mode 100644
-index 000000000000..2a3030441bd1
+index 000000000000..3fc1e35ecd25
 --- /dev/null
-+++ b/pkgs/by-name/ox/oxidized-exporter/listen-flag.patch
-@@ -0,0 +1,34 @@
-+diff --git a/cmd/root.go b/cmd/root.go
-+index 7498671..8ebdae2 100644
-+--- a/cmd/root.go
-++++ b/cmd/root.go
-+@@ -4,7 +4,6 @@ import (
-+ 	"log/slog"
-+ 	"net/http"
-+ 	"os"
-+-	"strconv"
-+ 
-+ 	"github.com/akquinet/oxidized-exporter/oxidized"
-+ 	"github.com/prometheus/client_golang/prometheus"
-+@@ -35,9 +34,9 @@ var rootCmd = &cobra.Command{
-+ 		collector := oxidized.NewOxidizedCollector(oxidizedClient)
-+ 		prometheus.MustRegister(collector)
-+ 
-+-		slog.Info("Listening", "port", strconv.Itoa(viper.GetInt("port")), "path", viper.GetString("path"))
-++		slog.Info("Listening", "address", viper.GetString("listen"), "path", viper.GetString("path"))
-+ 		http.Handle(viper.GetString("path"), promhttp.Handler())
-+-		if err := http.ListenAndServe(":"+strconv.Itoa(viper.GetInt("port")), nil); err != nil {
-++		if err := http.ListenAndServe(viper.GetString("listen"), nil); err != nil {
-+ 			slog.Warn("Prometheus webserver ended not normally", "error", err)
-+ 		}
-+ 
-+@@ -55,8 +54,8 @@ func Execute() {
-+ }
-+ 
-+ func init() {
-++	rootCmd.Flags().String("listen", ":8080", "TCP address and port to listen on")
-+ 	rootCmd.Flags().String("path", "/metrics", "Path to expose metrics on")
-+-	rootCmd.Flags().Int("port", 8080, "Port to listen on")
-+ 	rootCmd.Flags().StringP("url", "U", "http://localhost:8888", "URL of oxidized API")
-+ 	rootCmd.Flags().StringP("user", "u", "", "Username for oxidized API")
-+ 	rootCmd.Flags().StringP("pass", "p", "", "Password for oxidized API")
-diff --git a/pkgs/by-name/ox/oxidized-exporter/package.nix b/pkgs/by-name/ox/oxidized-exporter/package.nix
-new file mode 100644
-index 000000000000..fc5052836f11
---- /dev/null
-+++ b/pkgs/by-name/ox/oxidized-exporter/package.nix
-@@ -0,0 +1,37 @@
++++ b/nixos/modules/services/monitoring/prometheus/exporters/oxidized.nix
+@@ -0,0 +1,46 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
++  pkgs,
++  utils,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "oxidized-exporter";
-+  version = "1.1.0";
++let
++  inherit (lib)
++    getExe
++    mkOption
++    types
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "akquinet";
-+    repo = "oxidized-exporter";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZtmPr9WrOWBtcO+D4zC28J7zeLByYMsIL+4MnqRHFXU=";
++  inherit (utils) escapeSystemdExecArgs;
++
++  cfg = config.services.prometheus.exporters.oxidized;
++in
++{
++  port = 10112;
++  extraOpts = with types; {
++    url = mkOption {
++      type = str;
++      default = "http://localhost:8888";
++      example = "https://oxidized.example.com";
++      description = ''
++        URL to the Oxidized application.
++      '';
++    };
 +  };
-+
-+  vendorHash = "sha256-cjWVpyrHbCgMc0k8sDy1+Scy12ZZnI4v0kRqTbl+xXo=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [ "-s" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Oxidized prometheus exporter to expose device backup metrics";
-+    homepage = "https://github.com/akquinet/oxidized-exporter";
-+    changelog = "https://github.com/akquinet/oxidized-exporter/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ hexa ];
-+    mainProgram = "oxidized-exporter";
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = escapeSystemdExecArgs (
++        [
++          (getExe pkgs.oxidized-exporter)
++          "--listen"
++          "${cfg.listenAddress}:${toString cfg.port}"
++          "--url"
++          cfg.url
++        ]
++        ++ cfg.extraFlags
++      );
++    };
 +  };
-+})
++}
