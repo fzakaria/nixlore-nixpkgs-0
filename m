@@ -1,27 +1,15 @@
-From: "Elias-Graf" <Elias-Graf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
-Date: Thu, 26 Nov 2026 11:04:34 +0000
-Message-ID: <593357.rc4707442119@nixpkgs.nixlore.dev>
-In-Reply-To: <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
-References: <593357@nixpkgs.nixlore.dev> <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.5.11 -> 6.5.12
+Date: Thu, 26 Nov 2026 11:06:42 +0000
+Message-ID: <593455.merged.1795691202@nixpkgs.nixlore.dev>
+In-Reply-To: <593455@nixpkgs.nixlore.dev>
+References: <593455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#discussion_r4707442119
-X-GitHub-Login: Elias-Graf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
-> @@ -71,17 +74,18 @@ in
-> [...]
->  }).overrideAttrs
->    (attrs: {
->      postInstall =
->        (attrs.postInstall or "")
->        + lib.optionalString stdenv.hostPlatform.isLinux ''
-> -        for dir in $out/clion/plugins/clion-radler/DotFiles/linux-*; do
-> +        backend="$out/clion/plugins/clion-radler/DotFiles"
-> +        # Azure Artifacts authentication only enables the MSAL broker on Windows.
-
-Perhaps expand the comment to explain why this is removed in the first place.
+Merged into master as 7cf0f7ab12699465d9ab42765f8475807431bff2.
