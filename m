@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pairdrop: 1.11.2 -> 1.11.3
-Date: Thu, 26 Nov 2026 23:52:05 +0000
-Message-ID: <593911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pairdrop: 1.11.2 -> 1.11.3
+Date: Thu, 26 Nov 2026 23:52:06 +0000
+Message-ID: <593911.patch.99fd0ccdf9e7@nixpkgs.nixlore.dev>
+In-Reply-To: <593911@nixpkgs.nixlore.dev>
+References: <593911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593911/commits/99fd0ccdf9e73769447606f57113302a94a55970
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593882.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f93bc07a4f5884cd48432395ccc475feb677d7c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593911
-base-commit: e10af1b8e1369dfc31a4dd41e7f1d513de289f2d
+ pkgs/by-name/pa/pairdrop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pairdrop/package.nix b/pkgs/by-name/pa/pairdrop/package.nix
+index 2a5e0150cfb0..ff976b7b1504 100644
+--- a/pkgs/by-name/pa/pairdrop/package.nix
++++ b/pkgs/by-name/pa/pairdrop/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "pairdrop";
+-  version = "1.11.2";
++  version = "1.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "schlagmichdoch";
+     repo = "PairDrop";
+     rev = "v${version}";
+-    hash = "sha256-LvrBIdBjb4M2LidEJVCdK2uYydsJY+Cr5eXdfbS46dk=";
++    hash = "sha256-U8Bc1rTw7sBZvnvfUhDr60ZmfdBiDQhhzrTTZo6XLqU=";
+   };
+ 
+-  npmDepsHash = "sha256-Ovi5RzWPCVk6LkZ33Anb8abkyu+IrEaCXE/etBgsHYU=";
++  npmDepsHash = "sha256-3tjTU0MqxC0wMHoavbOckoF432LSvMhQI92oXszfu0Y=";
+ 
+   dontNpmBuild = true;
+ 
