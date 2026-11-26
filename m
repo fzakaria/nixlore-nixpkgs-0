@@ -1,50 +1,45 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libraw: add patch for CVE-2026-135167
-Date: Thu, 26 Nov 2026 04:48:25 +0000
-Message-ID: <593437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraw: add patch for CVE-2026-135167
+Date: Thu, 26 Nov 2026 04:48:26 +0000
+Message-ID: <593437.patch.585dfeded17d@nixpkgs.nixlore.dev>
+In-Reply-To: <593437@nixpkgs.nixlore.dev>
+References: <593437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437/commits/585dfeded17d0b615cd6a51205f2bcfb46d1d219
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never done a security fix before, but saw #592899 and wanted to give it a try.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593437
-base-commit: f714b48f19c4afb6af775b6d5f6694aeefdb9c8a
+ pkgs/by-name/li/libraw/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
+index f9253189c323..25fddf0342de 100644
+--- a/pkgs/by-name/li/libraw/package.nix
++++ b/pkgs/by-name/li/libraw/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   testers,
+   fetchFromGitHub,
++  fetchpatch2,
+   autoreconfHook,
+   lcms2,
+   pkg-config,
+@@ -42,6 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "CVE-2026-135167";
++      url = "https://github.com/LibRaw/LibRaw/commit/d270dbf557ff1f68757e1b93a84b91c3c1a13ce7.patch?full_index=1";
++      hash = "sha256-1bkUNgeZzDVMHEzX/R5Cg4EDpG2+5MkZpZLFUh9VO5A=";
++    })
++  ];
++
+   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+     substituteInPlace libraw*.pc.in --replace-fail -lstdc++ ""
+   '';
