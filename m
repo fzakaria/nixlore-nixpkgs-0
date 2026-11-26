@@ -1,55 +1,36 @@
-From: "zjywill" <zjywill@users.noreply.github.com>
+From: "zjywill" <5440748+zjywill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dimcode: init at 0.1.0-alpha.29
-Date: Thu, 26 Nov 2026 06:33:57 +0000
-Message-ID: <593456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add zjywill
+Date: Thu, 26 Nov 2026 06:33:58 +0000
+Message-ID: <593456.patch.4f2f029406c1@nixpkgs.nixlore.dev>
+In-Reply-To: <593456@nixpkgs.nixlore.dev>
+References: <593456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593456/commits/4f2f029406c19177fbd7e658f3bc1d4eecf6175b
 X-GitHub-Login: zjywill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/arcships/dim
-
-Refs: https://github.com/arcships/dim/issues/2222
-
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2166b-8ea7-76e2-8a78-bae74bc63acb
 Assisted-by: Amp (GPT-6.2 Sol)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593456
-base-commit: 2783e0ff25fff6647d740eb5fcdde9c411c49330
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..9c81f8a7cdd1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -33535,6 +33535,11 @@
+     email = "brianmlyles@gmail.com";
+     githubId = 1123282;
+   };
++  zjywill = {
++    github = "zjywill";
++    githubId = 5440748;
++    name = "Junyi";
++  };
+   zlepper = {
+     name = "Rasmus Hansen";
+     github = "zlepper";
