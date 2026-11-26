@@ -1,15 +1,15 @@
-From: "philippswoboda" <philippswoboda@users.noreply.github.com>
+From: "iimog" <iimog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Stable_version:_zapzap_6.5.2.1_=E2=86=92_7.5.1?=
-Date: Thu, 26 Nov 2026 14:14:39 +0000
-Message-ID: <591260.c7194485088@nixpkgs.nixlore.dev>
-In-Reply-To: <591260@nixpkgs.nixlore.dev>
-References: <591260@nixpkgs.nixlore.dev>
+Subject: Re: dcmtk: security issues =< 3.7.1
+Date: Thu, 26 Nov 2026 20:22:08 +0000
+Message-ID: <591287.c7202592703@nixpkgs.nixlore.dev>
+In-Reply-To: <591287@nixpkgs.nixlore.dev>
+References: <591287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591260#issuecomment-7194485088
-X-GitHub-Login: philippswoboda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591287#issuecomment-7202592703
+X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @hatch01 🙏 😊
+After the first step was merged. I created another PR #593816 that updates dcmtk to 3.7.1 while applying the patch for the second CVE.
