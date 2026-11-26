@@ -1,38 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Eric Wardner" <ewardner22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/93] ocamlPackages.ca-certs-nss: 3.131.1 -> 3.134
-Date: Thu, 26 Nov 2026 10:37:02 +0000
-Message-ID: <593545.patch.123f108011d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/93] tether: 0.2.37 -> 0.3.6
+Date: Thu, 26 Nov 2026 10:37:03 +0000
+Message-ID: <593545.patch.9a706547d303@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/123f108011d39f913e09c12ed7fec11fe4fe93fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/9a706547d3039b5293b9ea7a76d0ee3135a4f25a
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/zackb/tether/releases/tag/v0.3.6
+Diff: https://github.com/zackb/tether/compare/v0.2.37...v0.3.6
+Assisted-by: Claude Code (Claude Fable 5.2)
 ---
- pkgs/development/ocaml-modules/ca-certs-nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/tether/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-index 16ad34e2abe7..546e7f20c264 100644
---- a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-+++ b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/te/tether/package.nix b/pkgs/by-name/te/tether/package.nix
+index 2097f0931e3c..3ed55ec00d39 100644
+--- a/pkgs/by-name/te/tether/package.nix
++++ b/pkgs/by-name/te/tether/package.nix
+@@ -7,6 +7,7 @@
+   pkg-config,
+   wrapGAppsHook3,
+   avahi,
++  ffmpeg,
+   gettext,
+   glib,
+   gtest,
+@@ -14,15 +15,17 @@
+   gtk3,
+   libnotify,
+   libsecret,
++  ncurses,
+   nlohmann_json,
+   openssl,
++  pipewire,
+   procps,
+   wayland,
+ }:
  
- buildDunePackage (finalAttrs: {
-   pname = "ca-certs-nss";
--  version = "3.131.1";
-+  version = "3.134";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tether";
+-  version = "0.2.37";
++  version = "0.3.6";
  
-   minimalOCamlVersion = "4.13";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ca-certs-nss/releases/download/v${finalAttrs.version}/ca-certs-nss-${finalAttrs.version}.tbz";
--    hash = "sha256-hqUGz/mNxj6+xLDuQPYDR/KCnzevVq4k9Jsby4PDoCA=";
-+    hash = "sha256-lzb/HUvw8LRinwerrDer6pYKbbjZFtR9OIsBHeo3eQY=";
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -31,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "zackb";
+     repo = "tether";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kJ2yOyL9NPrYW8gxEBDgoPMhyt2z3sNj6Hj32QLKZW8=";
++    hash = "sha256-vdAjOi9e4L7M5RfYDuyl5ipbiEK+NU0MR30khCOucLo=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
+@@ -48,18 +51,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     avahi
++    ffmpeg
+     glib
+     gtk-layer-shell
+     gtk3
+     libnotify
+     libsecret
++    ncurses
+     openssl
++    pipewire
+     wayland
+   ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
+-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON" "${nlohmann_json.src}")
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
+     (lib.cmakeFeature "TETHER_VERSION" finalAttrs.version)
+     (lib.cmakeFeature "CHROME_MESSAGING_DIR" "etc/chromium/native-messaging-hosts")
