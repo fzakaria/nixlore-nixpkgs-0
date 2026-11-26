@@ -1,192 +1,1026 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
-Date: Wed, 25 Nov 2026 21:42:53 +0000
-Message-ID: <514753.c7175443980@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 03:07:52 +0000
+Message-ID: <514753.c7181422464@nixpkgs.nixlore.dev>
 In-Reply-To: <514753@nixpkgs.nixlore.dev>
 References: <514753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753#issuecomment-7175443980
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753#issuecomment-7181422464
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflicts resolved in https://github.com/NixOS/nixpkgs/compare/e539f24006540dc9a6eda94af4f8c6356fcd6a43...38bd500eeaae18dc5c27b5f7d1f537c34dec0983
-- `chrischinchilla.vscode-pandoc` was migrated to find executable from `$PATH` in #549024 as part of #548951
-- `valentjn.vscode-ltex` was dropped in 004877f56699cdff624b1be495b3a3f00201862d of #580126
-```sh
-$ git range-diff cfbadd1fda93028a0e94112be0d3efc46732f739^..e539f24006540dc9a6eda94af4f8c6356fcd6a43 f93c2d66b9dc54c66aedf92e653f9df7f0c44c7c^..38bd500eeaae18dc5c27b5f7d1f537c34dec0983
-1:  cfbadd1fda93 = 1:  f93c2d66b9dc vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `executableConfig` to change the default value of extension config to package's `meta.mainProgram`
-2:  c61ec55a5b48 ! 2:  313815920810 vscode-extensions.*: replace using `jq | sponge` to change the default value of extension config with package binary to drv arg `executableConfig` of `vscode-utils.buildVscodeMarketplaceExtension`
-    @@ pkgs/applications/editors/vscode/extensions/biomejs.biome/default.nix
-      }:
-      
-     @@ pkgs/applications/editors/vscode/extensions/biomejs.biome/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     hash = "sha256-6FRrVKDY+E9wuqgeNKArgGn4PDp5ViJsdCPjjwBGbGI=";
-    +     hash = "sha256-qd9/E1YkImondMzmRpjpO1uMvMAl30YFfi3rachDExs=";
-        };
-      
-     -  postInstall = ''
-    @@ pkgs/applications/editors/vscode/extensions/biomejs.biome/default.nix: vscode-ut
-        passthru.updateScript = vscode-extension-update-script {
-          extraArgs = [ "--pre-release" ];
-     
-    - ## pkgs/applications/editors/vscode/extensions/chrischinchilla.vscode-pandoc/default.nix ##
-    -@@
-    - {
-    -   lib,
-    -   vscode-utils,
-    --  jq,
-    --  moreutils,
-    -   pandoc,
-    - }:
-    - 
-    -@@ pkgs/applications/editors/vscode/extensions/chrischinchilla.vscode-pandoc/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     version = "0.7.3";
-    -     hash = "sha256-TGkNYA96mzFtUoM+XPKXJ/AM+hbiLc6Lvk5YDxFUwcI=";
-    -   };
-    --  nativeBuildInputs = [
-    --    jq
-    --    moreutils
-    --  ];
-    --  postInstall = ''
-    --    jq '.contributes.configuration.properties."pandoc.executable".default = "${lib.getExe pandoc}"' $out/$installPrefix/package.json | sponge $out/$installPrefix/package.json
-    --  '';
-    -+  executableConfig."pandoc.executable".package = pandoc;
-    -   meta = {
-    -     description = "Converts Markdown files to pdf, docx, or html files using pandoc";
-    -     homepage = "https://github.com/ChrisChinchilla/vscode-pandoc#readme";
-    -
-      ## pkgs/applications/editors/vscode/extensions/default.nix ##
-     @@
-        config,
-    @@ pkgs/applications/editors/vscode/extensions/default.nix
-        python3Packages,
-        stdenv,
-     @@ pkgs/applications/editors/vscode/extensions/default.nix: let
-    -             hash = "sha256-83hvz4nqpOxou5tFmiXyuUgWjRnTrOu42R+pRJdNbwU=";
-    +             hash = "sha256-wxjqyGIDnYML3jYugRTO+mf4tEC5aFj0SX5cB7GSnlQ=";
-                };
-      
-     -          nativeBuildInputs = [
-    @@ pkgs/applications/editors/vscode/extensions/default.nix: let
-      
-                meta = {
-                  description = "CloudFormation Linter IDE integration, autocompletion, and documentation";
-    -@@ pkgs/applications/editors/vscode/extensions/default.nix: let
-    -           sha256 = "1nlrijjwc35n1xgb5lgnr4yvlgfcxd0vdj93ip8lv2xi8x1ni5f6";
-    -         };
-    - 
-    --        nativeBuildInputs = [
-    --          jq
-    --          moreutils
-    --        ];
-    --
-    -         buildInputs = [ jdk ];
-    - 
-    --        postInstall = ''
-    --          cd "$out/$installPrefix"
-    --          jq '.contributes.configuration.properties."ltex.java.path".default = "${jdk}"' package.json | sponge package.json
-    --        '';
-    -+        executableConfig."ltex.java.path".package = jdk;
-    - 
-    -         meta = {
-    -           license = lib.licenses.mpl20;
-     @@ pkgs/applications/editors/vscode/extensions/default.nix: let
-                version = "0.5.5";
-                sha256 = "sha256-Em+w3FyJLXrpVAe9N7zsHRoMcpvl+psmG1new7nA8iE=";
-    @@ pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-      }:
-      
-     @@ pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     hash = "sha256-/brjx/yY4JLLboI6dLwF/eyX7yhRyMlohhGNFGIrm54=";
-    +     hash = "sha256-zANHyrwcpfSLsp32dohZPZjn/MzvKT/jJvxtvw7ovAU=";
-        };
-      
-     -  nativeBuildInputs = [
-    @@ pkgs/applications/editors/vscode/extensions/eugleo.magic-racket/default.nix
-        vscode-utils,
-      }:
-     @@ pkgs/applications/editors/vscode/extensions/eugleo.magic-racket/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     version = "0.8.0";
-    -     hash = "sha256-yWmJFLXktsJDEDwHO8ZCXQBTw8j5bOv6TXEOO/V8mZs=";
-    +     version = "0.9.0";
-    +     hash = "sha256-EpSSSYoVnXHgJKoqSuMf/fTnGxAVqmc+RfXE5/HZ/C0=";
-        };
-     -  nativeBuildInputs = [
-     -    jq
-    @@ pkgs/applications/editors/vscode/extensions/mads-hartmann.bash-ide-vscode/defaul
-        shellcheck,
-      }:
-     @@ pkgs/applications/editors/vscode/extensions/mads-hartmann.bash-ide-vscode/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     version = "1.43.0";
-    -     hash = "sha256-IpJCzoYZ+L39HqBts487E00RfVnZhLa9wUYs2FIV9pQ=";
-    +     version = "1.43.2";
-    +     hash = "sha256-dNSkfsp3o3ErFQrQjtoU9B8d9fz3tcyB5gSwt3S36F0=";
-        };
-     -  nativeBuildInputs = [
-     -    jq
-    @@ pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
-      
-      vscode-utils.buildVscodeMarketplaceExtension {
-     @@ pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     version = "2.8.8";
-    -     hash = "sha256-mt2bes7aHcAHLMngSLW/zI3kSIzNKALqX+g0UXo84uI=";
-    +     version = "3.2.0";
-    +     hash = "sha256-+/0drSLFq2lnUNIB1HMs4wwDLyImXU7+KyIOtDYe/R4=";
-        };
-     -  nativeBuildInputs = [
-     -    jq
-    @@ pkgs/applications/editors/vscode/extensions/timonwong.shellcheck/default.nix
-        vscode-utils,
-      }:
-     @@ pkgs/applications/editors/vscode/extensions/timonwong.shellcheck/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     version = "0.39.5";
-    -     sha256 = "sha256-8f9LGmNE8ilPYZmbJpmmAx9DkKJXbQzAia11rM3wTec=";
-    +     version = "0.40.1";
-    +     sha256 = "sha256-OFe7XZCoac31V1ZK75tpXmuCmyTdGzPxDo7fJkcUiV4=";
-        };
-     -  nativeBuildInputs = [
-     -    jq
-    @@ pkgs/applications/editors/vscode/extensions/ufo5260987423.magic-scheme/default.n
-      
-      vscode-utils.buildVscodeMarketplaceExtension {
-     @@ pkgs/applications/editors/vscode/extensions/ufo5260987423.magic-scheme/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     hash = "sha256-ibEdsw/ulr+cagB90uALDbSsQV18dPULANCdnjPvhuI=";
-    +     hash = "sha256-pG1TfSXdpGXrS3SG28k/p3p2/kkUezhzAqRePp6k4wA=";
-        };
-      
-     -  postInstall = ''
-    @@ pkgs/applications/editors/vscode/extensions/yzane.markdown-pdf/default.nix
-      }:
-      
-     @@ pkgs/applications/editors/vscode/extensions/yzane.markdown-pdf/default.nix: vscode-utils.buildVscodeMarketplaceExtension {
-    -     version = "2.1.0";
-    -     hash = "sha256-3N4de2jgLbBlDGouFU7XoH4ElL9En9+2ZprMqoL03/E=";
-    +     version = "2.2.0";
-    +     hash = "sha256-rhOSb2wmVdSEFErsgze/+EvKHhgBGRlt2L9AccxWCkE=";
-        };
-     -  nativeBuildInputs = [
-     -    jq
-3:  cca1dbd1e8dc ! 3:  a1fbaa119d70 vscode-utils.buildVscodeExtension: fix cross-compilation with `lib.getExe` Taken from 8378af45ea1d67233ad82885a799cc909d63a34c of #519759
-    @@ Metadata
-     
-      ## Commit message ##
-         vscode-utils.buildVscodeExtension: fix cross-compilation with `lib.getExe`
-    -    Taken from 8378af45ea1d67233ad82885a799cc909d63a34c of #519759
-    +    Taken from 8378af45ea1d67233ad82885a799cc909d63a34c of https://redirect.github.com/NixOS/nixpkgs/pull/519759
-     
-         Co-Authored-By: Weijia Wang <9713184+wegank@users.noreply.github.com>
-     
-4:  e539f2400654 ! 4:  38bd500eeaae vscode-extensions.{hashicorp.terraform,kamadorueda.alejandra,reditorsupport.r}: fix cross-compilation with `lib.getExe` Taken from bd36a617cbbb8e03342a322bbcca3490f26b2481 of #519759
-    @@ Metadata
-     
-      ## Commit message ##
-         vscode-extensions.{hashicorp.terraform,kamadorueda.alejandra,reditorsupport.r}: fix cross-compilation with `lib.getExe`
-    -    Taken from bd36a617cbbb8e03342a322bbcca3490f26b2481 of #519759
-    +    Taken from bd36a617cbbb8e03342a322bbcca3490f26b2481 of https://redirect.github.com/NixOS/nixpkgs/pull/519759
-     
-         Co-Authored-By: Weijia Wang <9713184+wegank@users.noreply.github.com>
-     
-```
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 514753`
+Commit: [`38bd500eeaae18dc5c27b5f7d1f537c34dec0983`](https://github.com/NixOS/nixpkgs/commit/38bd500eeaae18dc5c27b5f7d1f537c34dec0983) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38bd500eeaae18dc5c27b5f7d1f537c34dec0983..pull/514753/head))
+Merge: [`837d8869f50147a334d4374134df0fa0ecbe287e`](https://github.com/NixOS/nixpkgs/commit/837d8869f50147a334d4374134df0fa0ecbe287e)
+
+Triggered by @n0099 (13030387)
+Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/45745106559/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 495 packages built:
+
+- vscode-extensions.ExiaHuang.dictionary
+- vscode-extensions.RoweWilsonFrederiskHolme.wikitext
+- vscode-extensions.a5huynh.vscode-ron
+- vscode-extensions.aaron-bond.better-comments
+- vscode-extensions.adpyke.codesnap
+- vscode-extensions.adzero.vscode-sievehighlight
+- vscode-extensions.alanz.vscode-hie-server
+- vscode-extensions.albymor.increment-selection
+- vscode-extensions.alefragnani.bookmarks
+- vscode-extensions.alefragnani.project-manager
+- vscode-extensions.alexdima.copy-relative-path
+- vscode-extensions.alexisvt.flutter-snippets
+- vscode-extensions.almenon.arepl
+- vscode-extensions.alygin.vscode-tlaplus
+- vscode-extensions.amazonwebservices.amazon-q-vscode
+- vscode-extensions.angular.ng-template
+- vscode-extensions.antfu.icons-carbon
+- vscode-extensions.antfu.slidev
+- vscode-extensions.ExodiusStudios.comment-anchors
+- vscode-extensions.antyos.openscad
+- vscode-extensions.anthropic.claude-code
+- vscode-extensions.apollographql.vscode-apollo
+- vscode-extensions.arcticicestudio.nord-visual-studio-code
+- vscode-extensions.arjun.swagger-viewer
+- vscode-extensions.arktypeio.arkdark
+- vscode-extensions.arrterian.nix-env-selector
+- vscode-extensions.asciidoctor.asciidoctor-vscode
+- vscode-extensions.asdine.cue
+- vscode-extensions.astro-build.astro-vscode
+- vscode-extensions.asvetliakov.vscode-neovim
+- vscode-extensions.attilabuti.brainfuck-syntax
+- vscode-extensions.augment.vscode-augment
+- vscode-extensions.anweber.vscode-httpyac
+- vscode-extensions.b4dm4n.vscode-nixpkgs-fmt
+- vscode-extensions.baccata.scaladex-search
+- vscode-extensions.badochov.ocaml-formatter
+- vscode-extensions.ban.spellright
+- vscode-extensions.banacorn.agda-mode
+- vscode-extensions.batisteo.vscode-django
+- vscode-extensions.bazelbuild.vscode-bazel
+- vscode-extensions.bbenoist.nix
+- vscode-extensions.benfradet.vscode-unison
+- vscode-extensions.bierner.color-info
+- vscode-extensions.bierner.comment-tagged-templates
+- vscode-extensions.bierner.docs-view
+- vscode-extensions.bierner.emojisense
+- vscode-extensions.bierner.github-markdown-preview
+- vscode-extensions.bierner.markdown-checkbox
+- vscode-extensions.bierner.markdown-emoji
+- vscode-extensions.bierner.markdown-footnotes
+- vscode-extensions.bierner.markdown-mermaid
+- vscode-extensions.bierner.markdown-preview-github-styles
+- vscode-extensions.biomejs.biome
+- vscode-extensions.bmalehorn.vscode-fish
+- vscode-extensions.bmewburn.vscode-intelephense-client
+- vscode-extensions.bodil.blueprint-gtk
+- vscode-extensions.bodil.file-browser
+- vscode-extensions.bradgashler.htmltagwrap
+- vscode-extensions.bradlc.vscode-tailwindcss
+- vscode-extensions.brandonkirbyson.solarized-palenight
+- vscode-extensions.brettm12345.nixfmt-vscode
+- vscode-extensions.budparr.language-hugo-vscode
+- vscode-extensions.bungcip.better-toml
+- vscode-extensions.cameron.vscode-pytest
+- vscode-extensions.capatech.betacode
+- vscode-extensions.carrie999.cyberpunk-2020
+- vscode-extensions.castwide.solargraph
+- vscode-extensions.catppuccin.catppuccin-vsc
+- vscode-extensions.catppuccin.catppuccin-vsc-icons
+- vscode-extensions.chanhx.crabviz
+- vscode-extensions.chenglou92.rescript-vscode
+- vscode-extensions.chris-hayes.chatgpt-reborn
+- vscode-extensions.azdavis.millet
+- vscode-extensions.christian-kohler.npm-intellisense
+- vscode-extensions.christian-kohler.path-intellisense
+- vscode-extensions.claui.packaging
+- vscode-extensions.cmschuetz12.wal
+- vscode-extensions.coder.coder-remote
+- vscode-extensions.codezombiech.gitignore
+- vscode-extensions.colejcummins.llvm-syntax-highlighting
+- vscode-extensions.congyiwu.vscode-jupytext
+- vscode-extensions.continue.continue
+- vscode-extensions.coolbear.systemd-unit-file
+- vscode-extensions.csharpier.csharpier-vscode
+- vscode-extensions.cuelangorg.vscode-cue
+- vscode-extensions.cweijan.dbclient-jdbc
+- vscode-extensions.cweijan.vscode-database-client2
+- vscode-extensions.danielgavin.ols
+- vscode-extensions.danielsanmedium.dscodegpt
+- vscode-extensions.daohong-emilio.yash
+- vscode-extensions.dart-code.dart-code
+- vscode-extensions.dart-code.flutter
+- vscode-extensions.databricks.databricks
+- vscode-extensions.davidanson.vscode-markdownlint
+- vscode-extensions.davidlday.languagetool-linter
+- vscode-extensions.dbaeumer.vscode-eslint
+- vscode-extensions.dendron.adjust-heading-level
+- vscode-extensions.dendron.dendron
+- vscode-extensions.dendron.dendron-paste-image
+- vscode-extensions.dendron.dendron-snippet-maker
+- vscode-extensions.denoland.vscode-deno
+- vscode-extensions.detachhead.basedpyright
+- vscode-extensions.dhall.dhall-lang
+- vscode-extensions.dhall.vscode-dhall-lsp-server
+- vscode-extensions.dhedgecock.radical-vscode
+- vscode-extensions.discloud.discloud
+- vscode-extensions.disneystreaming.smithy
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
+- vscode-extensions.docker.docker
+- vscode-extensions.donjayamanne.githistory
+- vscode-extensions.dotenv.dotenv-vscode
+- vscode-extensions.dotjoshjohnson.xml
+- vscode-extensions.dracula-theme.theme-dracula
+- vscode-extensions.drblury.protobuf-vsc
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.earthly.earthfile-syntax-highlighting
+- vscode-extensions.ecmel.vscode-html-css
+- vscode-extensions.editorconfig.editorconfig
+- vscode-extensions.edonet.vscode-command-runner
+- vscode-extensions.eg2.vscode-npm-script
+- vscode-extensions.egirlcatnip.adwaita-github-theme
+- vscode-extensions.elijah-potter.harper
+- vscode-extensions.elixir-lsp.vscode-elixir-ls
+- vscode-extensions.elmtooling.elm-ls-vscode
+- vscode-extensions.emmanuelbeziat.vscode-great-icons
+- vscode-extensions.emroussel.atomize-atom-one-dark-theme
+- vscode-extensions.enkia.tokyo-night
+- vscode-extensions.esbenp.prettier-vscode
+- vscode-extensions.ethansk.restore-terminals
+- vscode-extensions.eugleo.magic-racket
+- vscode-extensions.fabiospampinato.vscode-open-in-github
+- vscode-extensions.file-icons.file-icons
+- vscode-extensions.fill-labs.dependi
+- vscode-extensions.firefox-devtools.vscode-firefox-debug
+- vscode-extensions.firsttris.vscode-jest-runner
+- vscode-extensions.foam.foam-vscode
+- vscode-extensions.formulahendry.auto-close-tag
+- vscode-extensions.formulahendry.auto-rename-tag
+- vscode-extensions.formulahendry.code-runner
+- vscode-extensions.fortran-lang.linter-gfortran
+- vscode-extensions.foxundermoon.shell-format
+- vscode-extensions.freebroccolo.reasonml
+- vscode-extensions.fstarlang.fstar-vscode-assistant
+- vscode-extensions.funkyremi.vscode-google-translate
+- vscode-extensions.garlicbreadcleric.pandoc-markdown-syntax
+- vscode-extensions.geequlim.godot-tools
+- vscode-extensions.gencer.html-slim-scss-css-class-completion
+- vscode-extensions.genieai.chatgpt-vscode
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- vscode-extensions.github.codespaces
+- vscode-extensions.github.copilot
+- vscode-extensions.github.copilot-chat
+- vscode-extensions.github.github-vscode-theme
+- vscode-extensions.github.vscode-github-actions
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.gitlab.gitlab-workflow
+- vscode-extensions.gleam.gleam
+- vscode-extensions.golang.go
+- vscode-extensions.google.colab
+- vscode-extensions.gplane.wasm-language-tools
+- vscode-extensions.grafana.grafana-alloy
+- vscode-extensions.grapecity.gc-excelviewer
+- vscode-extensions.graphql.vscode-graphql
+- vscode-extensions.graphql.vscode-graphql-syntax
+- vscode-extensions.griimick.vhs
+- vscode-extensions.hars.cppsnippets
+- vscode-extensions.hashicorp.hcl
+- vscode-extensions.haskell.haskell
+- vscode-extensions.hbenl.vscode-test-explorer
+- vscode-extensions.hediet.vscode-drawio
+- vscode-extensions.hirse.vscode-ungit
+- vscode-extensions.hiukky.flate
+- vscode-extensions.hookyqr.beautify
+- vscode-extensions.huacnlee.autocorrect
+- vscode-extensions.humao.rest-client
+- vscode-extensions.huytd.nord-light
+- vscode-extensions.ibm.output-colorizer
+- vscode-extensions.iciclesoft.workspacesort
+- vscode-extensions.iliazeus.vscode-ansi
+- vscode-extensions.illixion.vscode-vibrancy-continued
+- vscode-extensions.ginfuru.better-solarized
+- vscode-extensions.intellsmi.comment-translate
+- vscode-extensions.ionic.ionic
+- vscode-extensions.ionide.ionide-fsharp
+- vscode-extensions.irongeek.vscode-env
+- vscode-extensions.inferrinizzard.prettier-sql-vscode
+- vscode-extensions.jacobdufault.fuzzy-search
+- vscode-extensions.jacqueslucke.gcov-viewer
+- vscode-extensions.jakestanger.corn
+- vscode-extensions.james-yu.latex-workshop
+- vscode-extensions.jamesyang999.vscode-emacs-minimum
+- vscode-extensions.janet-lang.vscode-janet
+- vscode-extensions.jasew.anki
+- vscode-extensions.jbockle.jbockle-format-files
+- vscode-extensions.jdinhlife.gruvbox
+- vscode-extensions.chrischinchilla.vscode-pandoc
+- vscode-extensions.jeff-hykin.better-nix-syntax
+- vscode-extensions.jellyedwards.gitsweep
+- vscode-extensions.jetmartin.bats
+- vscode-extensions.jgclark.vscode-todo-highlight
+- vscode-extensions.jjk.jjk
+- vscode-extensions.jkillian.custom-local-formatters
+- vscode-extensions.jnoortheen.nix-ide
+- vscode-extensions.jock.svg
+- vscode-extensions.johnpapa.vscode-peacock
+- vscode-extensions.johnpapa.winteriscoming
+- vscode-extensions.joshmu.periscope
+- vscode-extensions.jroesch.lean
+- vscode-extensions.julialang.language-julia
+- vscode-extensions.justusadam.language-haskell
+- vscode-extensions.k--kato.intellij-idea-keybindings
+- vscode-extensions.kahole.magit
+- vscode-extensions.kalebpace.balena-vscode
+- vscode-extensions.kamadorueda.alejandra
+- vscode-extensions.kamikillerto.vscode-colorize
+- vscode-extensions.karunamurti.haml
+- vscode-extensions.jebbs.plantuml
+- vscode-extensions.kilocode.kilo-code
+- vscode-extensions.kravets.vscode-publint
+- vscode-extensions.kubukoz.nickel-syntax
+- vscode-extensions.lapo.asn1js
+- vscode-extensions.leanprover.lean4
+- vscode-extensions.leonardssh.vscord
+- vscode-extensions.llvm-vs-code-extensions.lldb-dap
+- vscode-extensions.llvm-vs-code-extensions.vscode-clangd
+- vscode-extensions.lokalise.i18n-ally
+- vscode-extensions.ltex-plus.vscode-ltex-plus
+- vscode-extensions.lucperkins.vrl-vscode
+- vscode-extensions.jackmacwindows.craftos-pc
+- vscode-extensions.marp-team.marp-vscode
+- vscode-extensions.marus25.cortex-debug
+- vscode-extensions.matangover.mypy
+- vscode-extensions.mathiasfrohlich.kotlin
+- vscode-extensions.matthewpi.caddyfile-support
+- vscode-extensions.mattn.lisp
+- vscode-extensions.maximedenes.vscoq
+- vscode-extensions.mechatroner.rainbow-csv
+- vscode-extensions.meganrogge.template-string-converter
+- vscode-extensions.mesonbuild.mesonbuild
+- vscode-extensions.meta.pyrefly
+- vscode-extensions.mhutchie.git-graph
+- vscode-extensions.miguelsolorio.fluent-icons
+- vscode-extensions.miguelsolorio.min-theme
+- vscode-extensions.mikestead.dotenv
+- vscode-extensions.mishkinf.goto-next-previous-member
+- vscode-extensions.mkhl.direnv
+- vscode-extensions.mkhl.shfmt
+- vscode-extensions.mongodb.mongodb-vscode
+- vscode-extensions.moshfeu.compare-folders
+- vscode-extensions.motivesoft.vscode-man-page-syntax
+- vscode-extensions.kddejong.vscode-cfn-lint
+- vscode-extensions.ms-azuretools.vscode-containers
+- vscode-extensions.ms-azuretools.vscode-docker
+- vscode-extensions.ms-ceintl.vscode-language-pack-cs
+- vscode-extensions.ms-ceintl.vscode-language-pack-de
+- vscode-extensions.ms-ceintl.vscode-language-pack-es
+- vscode-extensions.ms-ceintl.vscode-language-pack-fr
+- vscode-extensions.ms-ceintl.vscode-language-pack-it
+- vscode-extensions.ms-ceintl.vscode-language-pack-ja
+- vscode-extensions.ms-ceintl.vscode-language-pack-ko
+- vscode-extensions.ms-ceintl.vscode-language-pack-pl
+- vscode-extensions.ms-ceintl.vscode-language-pack-pt-br
+- vscode-extensions.ms-ceintl.vscode-language-pack-qps-ploc
+- vscode-extensions.ms-ceintl.vscode-language-pack-ru
+- vscode-extensions.ms-ceintl.vscode-language-pack-tr
+- vscode-extensions.ms-ceintl.vscode-language-pack-zh-hans
+- vscode-extensions.ms-ceintl.vscode-language-pack-zh-hant
+- vscode-extensions.ms-dotnettools.csdevkit
+- vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+- vscode-extensions.ms-dotnettools.vscodeintellicode-csharp
+- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+- vscode-extensions.ms-pyright.pyright
+- vscode-extensions.ms-python.black-formatter
+- vscode-extensions.ms-python.debugpy
+- vscode-extensions.ms-python.flake8
+- vscode-extensions.ms-python.isort
+- vscode-extensions.ms-python.mypy-type-checker
+- vscode-extensions.ms-python.pylint
+- vscode-extensions.mads-hartmann.bash-ide-vscode
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.ms-python.vscode-python-envs
+- vscode-extensions.ms-toolsai.datawrangler
+- vscode-extensions.ms-toolsai.jupyter
+- vscode-extensions.ms-toolsai.jupyter-keymap
+- vscode-extensions.ms-toolsai.jupyter-renderers
+- vscode-extensions.ms-toolsai.vscode-jupyter-cell-tags
+- vscode-extensions.ms-toolsai.vscode-jupyter-slideshow
+- vscode-extensions.ms-vscode-remote.remote-containers
+- vscode-extensions.ms-vscode-remote.remote-ssh
+- vscode-extensions.ms-vscode-remote.remote-ssh-edit
+- vscode-extensions.ms-vscode-remote.remote-wsl
+- vscode-extensions.ms-vscode-remote.vscode-remote-extensionpack
+- vscode-extensions.ms-vscode.anycode
+- vscode-extensions.ms-vscode.cmake-tools
+- vscode-extensions.ms-vscode.cpptools
+- vscode-extensions.ms-vscode.cpptools-extension-pack
+- vscode-extensions.ms-vscode.hexeditor
+- vscode-extensions.ms-vscode.js-debug
+- vscode-extensions.ms-vscode.js-debug-companion
+- vscode-extensions.ms-vscode.live-server
+- vscode-extensions.ms-vscode.makefile-tools
+- vscode-extensions.ms-vscode.powershell
+- vscode-extensions.ms-vscode.remote-explorer
+- vscode-extensions.ms-vscode.test-adapter-converter
+- vscode-extensions.ms-vscode.vscode-js-profile-table
+- vscode-extensions.ms-vscode.vscode-speech
+- vscode-extensions.ms-vsliveshare.vsliveshare
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- vscode-extensions.mshr-h.veriloghdl
+- vscode-extensions.mskelton.npm-outdated
+- vscode-extensions.mskelton.one-dark-theme
+- vscode-extensions.mvllow.rose-pine
+- vscode-extensions.myriad-dreamin.tinymist
+- vscode-extensions.natqe.reload
+- vscode-extensions.naumovs.color-highlight
+- vscode-extensions.naumovs.theme-oceanicnext
+- vscode-extensions.ndonfris.fish-lsp
+- vscode-extensions.nefrob.vscode-just-syntax
+- vscode-extensions.nhoizey.gremlins
+- vscode-extensions.nimlang.nimlang
+- vscode-extensions.njpwerner.autodocstring
+- vscode-extensions.nomicfoundation.hardhat-solidity
+- vscode-extensions.nonylene.dark-molokai-theme
+- vscode-extensions.nsd.vscode-epics
+- vscode-extensions.nur.just-black
+- vscode-extensions.ocamllabs.ocaml-platform
+- vscode-extensions.ms-python.python
+- vscode-extensions.octref.vetur
+- vscode-extensions.oderwat.indent-rainbow
+- vscode-extensions.oliver-ni.scheme-fmt
+- vscode-extensions.oops418.nix-env-picker
+- vscode-extensions.oracle.oracle-java
+- vscode-extensions.oxc.oxc-vscode
+- vscode-extensions.pflannery.vscode-versionlens
+- vscode-extensions.ph-hawkins.arc-plus
+- vscode-extensions.phind.phind
+- vscode-extensions.phoenixframework.phoenix
+- vscode-extensions.piousdeer.adwaita-theme
+- vscode-extensions.pkief.material-icon-theme
+- vscode-extensions.pkief.material-product-icons
+- vscode-extensions.platformio.platformio-vscode-ide
+- vscode-extensions.pollywoggames.pico8-ls
+- vscode-extensions.posit.air-vscode
+- vscode-extensions.posit.shiny
+- vscode-extensions.pranaygp.vscode-css-peek
+- vscode-extensions.prettier.prettier-vscode
+- vscode-extensions.prince781.vala
+- vscode-extensions.prisma.prisma
+- vscode-extensions.pylyzer.pylyzer
+- vscode-extensions.pythagoratechnologies.gpt-pilot-vs-code
+- vscode-extensions.quarto.quarto
+- vscode-extensions.quicktype.quicktype
+- vscode-extensions.radicle-ide-plugins-team.radicle
+- vscode-extensions.rangav.vscode-thunder-client
+- vscode-extensions.rdebugger.r-debugger
+- vscode-extensions.rebornix.ruby
+- vscode-extensions.redhat.ansible
+- vscode-extensions.redhat.java
+- vscode-extensions.redhat.vscode-xml
+- vscode-extensions.redhat.vscode-yaml
+- vscode-extensions.ocamlpro.superbol
+- vscode-extensions.reditorsupport.r-syntax
+- vscode-extensions.release-candidate.vscode-scheme-repl
+- vscode-extensions.reloadedextensions.reloaded-cpp
+- vscode-extensions.rioj7.commandonallfiles
+- vscode-extensions.ritwickdey.liveserver
+- vscode-extensions.robocorp.robotframework-lsp
+- vscode-extensions.rocq-prover.vsrocq
+- vscode-extensions.roman.ayu-next
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vscode-extensions.rubbersheep.gi
+- vscode-extensions.rubymaniac.vscode-paste-and-indent
+- vscode-extensions.rust-lang.rust-analyzer
+- vscode-extensions.ryu1kn.partial-diff
+- vscode-extensions.sainnhe.gruvbox-material
+- vscode-extensions.samuelcolvin.jinjahtml
+- vscode-extensions.sanaajani.taskrunnercode
+- vscode-extensions.saoudrizwan.claude-dev
+- vscode-extensions.sas.sas-lsp
+- vscode-extensions.scala-lang.scala
+- vscode-extensions.scalameta.metals
+- vscode-extensions.sdras.night-owl
+- vscode-extensions.seatonjiang.gitmoji-vscode
+- vscode-extensions.serayuzgur.crates
+- vscode-extensions.shardulm94.trailing-spaces
+- vscode-extensions.shd101wyy.markdown-preview-enhanced
+- vscode-extensions.shopify.ruby-lsp
+- vscode-extensions.shyykoserhiy.vscode-spotify
+- vscode-extensions.signageos.signageos-vscode-sops
+- vscode-extensions.silofy.hackthebox
+- vscode-extensions.skellock.just
+- vscode-extensions.skyapps.fish-vscode
+- vscode-extensions.slevesque.vscode-multiclip
+- vscode-extensions.smcpeak.default-keys-windows
+- vscode-extensions.sonarsource.sonarlint-vscode
+- vscode-extensions.sourcery.sourcery
+- vscode-extensions.spywhere.guides
+- vscode-extensions.sswg.swift-lang
+- vscode-extensions.stefanjarina.vscode-eex-snippets
+- vscode-extensions.stephlin.vscode-tmux-keybinding
+- vscode-extensions.stkb.rewrap
+- vscode-extensions.streetsidesoftware.code-spell-checker
+- vscode-extensions.streetsidesoftware.code-spell-checker-french
+- vscode-extensions.streetsidesoftware.code-spell-checker-german
+- vscode-extensions.styled-components.vscode-styled-components
+- vscode-extensions.stylelint.vscode-stylelint
+- vscode-extensions.supermaven.supermaven
+- vscode-extensions.svelte.svelte-vscode
+- vscode-extensions.svsool.markdown-memo
+- vscode-extensions.sysdig.sysdig-vscode-ext
+- vscode-extensions.tabnine.tabnine-vscode
+- vscode-extensions.tailscale.vscode-tailscale
+- vscode-extensions.takayama.vscode-qq
+- vscode-extensions.tal7aouy.icons
+- vscode-extensions.tamasfe.even-better-toml
+- vscode-extensions.tauri-apps.tauri-vscode
+- vscode-extensions.tboby.cwtools-vscode
+- vscode-extensions.teabyii.ayu
+- vscode-extensions.teamtype.teamtype
+- vscode-extensions.techtheawesome.rust-yew
+- vscode-extensions.tecosaur.latex-utilities
+- vscode-extensions.tekumara.typos-vscode
+- vscode-extensions.teros-technology.teroshdl
+- vscode-extensions.theangryepicbanana.language-pascal
+- vscode-extensions.thenuprojectcontributors.vscode-nushell-lang
+- vscode-extensions.thorerik.hacker-theme
+- vscode-extensions.tiehuis.zig
+- vscode-extensions.tim-koehler.helm-intellisense
+- vscode-extensions.timonwong.shellcheck
+- vscode-extensions.tobiasalthoff.atom-material-theme
+- vscode-extensions.tombi-toml.tombi
+- vscode-extensions.tomblind.local-lua-debugger-vscode
+- vscode-extensions.tomoki1207.pdf
+- vscode-extensions.tsandall.opa
+- vscode-extensions.tsyesika.guile-scheme-enhanced
+- vscode-extensions.tuttieee.emacs-mcx
+- vscode-extensions.twpayne.vscode-testscript
+- vscode-extensions.twxs.cmake
+- vscode-extensions.tyriar.sort-lines
+- vscode-extensions.ufo5260987423.magic-scheme
+- vscode-extensions.uiua-lang.uiua-vscode
+- vscode-extensions.unifiedjs.vscode-mdx
+- vscode-extensions.usernamehw.errorlens
+- vscode-extensions.viktorqvarfordt.vscode-pitch-black-theme
+- vscode-extensions.vincaslt.highlight-matching-tag
+- vscode-extensions.visualjj.visualjj
+- vscode-extensions.visualstudioexptteam.intellicode-api-usage-examples
+- vscode-extensions.visualstudioexptteam.vscodeintellicode
+- vscode-extensions.visualstudiotoolsforunity.vstuc
+- vscode-extensions.vitaliymaz.vscode-svg-previewer
+- vscode-extensions.vitest.explorer
+- vscode-extensions.vlanguage.vscode-vlang
+- vscode-extensions.vscjava.vscode-gradle
+- vscode-extensions.vscjava.vscode-java-debug
+- vscode-extensions.vscjava.vscode-java-dependency
+- vscode-extensions.vscjava.vscode-java-pack
+- vscode-extensions.vscjava.vscode-java-test
+- vscode-extensions.vscjava.vscode-maven
+- vscode-extensions.vscjava.vscode-spring-initializr
+- vscode-extensions.vscode-icons-team.vscode-icons
+- vscode-extensions.vscodevim.vim
+- vscode-extensions.vspacecode.vspacecode
+- vscode-extensions.vspacecode.whichkey
+- vscode-extensions.vue.volar
+- vscode-extensions.vue.vscode-typescript-vue-plugin
+- vscode-extensions.vytautassurvila.csharp-ls
+- vscode-extensions.w88975.code-translate
+- vscode-extensions.waderyan.gitblame
+- vscode-extensions.wakatime.vscode-wakatime
+- vscode-extensions.wgsl-analyzer.wgsl-analyzer
+- vscode-extensions.wholroyd.jinja
+- vscode-extensions.wingrunr21.vscode-ruby
+- vscode-extensions.wix.vscode-import-cost
+- vscode-extensions.ms-azuretools.vscode-bicep
+- vscode-extensions.woberg.godot-dotnet-tools
+- vscode-extensions.xadillax.viml
+- vscode-extensions.xaver.clang-format
+- vscode-extensions.xdebug.php-debug
+- vscode-extensions.xyz.local-history
+- vscode-extensions.yoavbls.pretty-ts-errors
+- vscode-extensions.yoshi47.selection-path-copier
+- vscode-extensions.yy0931.vscode-sqlite3-editor
+- vscode-extensions.wmaurer.change-case
+- vscode-extensions.yzhang.dictionary-completion
+- vscode-extensions.yzhang.markdown-all-in-one
+- vscode-extensions.zaaack.markdown-editor
+- vscode-extensions.zainchen.json
+- vscode-extensions.zguolee.tabler-icons
+- vscode-extensions.zhuangtongfa.material-theme
+- vscode-extensions.zhwu95.riscv
+- vscode-extensions.ziglang.vscode-zig
+- vscode-extensions.zxh404.vscode-proto3
+- vscode-langservers-extracted
+- vscode-extensions.reditorsupport.r
+- vscode-extensions.yzane.markdown-pdf
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 493 packages built:
+
+- vscode-extensions.ExiaHuang.dictionary
+- vscode-extensions.ExodiusStudios.comment-anchors
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- vscode-extensions.RoweWilsonFrederiskHolme.wikitext
+- vscode-extensions.a5huynh.vscode-ron
+- vscode-extensions.aaron-bond.better-comments
+- vscode-extensions.adpyke.codesnap
+- vscode-extensions.adzero.vscode-sievehighlight
+- vscode-extensions.alanz.vscode-hie-server
+- vscode-extensions.albymor.increment-selection
+- vscode-extensions.alefragnani.bookmarks
+- vscode-extensions.alefragnani.project-manager
+- vscode-extensions.alexdima.copy-relative-path
+- vscode-extensions.alexisvt.flutter-snippets
+- vscode-extensions.almenon.arepl
+- vscode-extensions.alygin.vscode-tlaplus
+- vscode-extensions.amazonwebservices.amazon-q-vscode
+- vscode-extensions.angular.ng-template
+- vscode-extensions.antfu.icons-carbon
+- vscode-extensions.antfu.slidev
+- vscode-extensions.anthropic.claude-code
+- vscode-extensions.antyos.openscad
+- vscode-extensions.anweber.vscode-httpyac
+- vscode-extensions.apollographql.vscode-apollo
+- vscode-extensions.arcticicestudio.nord-visual-studio-code
+- vscode-extensions.arjun.swagger-viewer
+- vscode-extensions.arktypeio.arkdark
+- vscode-extensions.arrterian.nix-env-selector
+- vscode-extensions.asciidoctor.asciidoctor-vscode
+- vscode-extensions.asdine.cue
+- vscode-extensions.astro-build.astro-vscode
+- vscode-extensions.asvetliakov.vscode-neovim
+- vscode-extensions.attilabuti.brainfuck-syntax
+- vscode-extensions.augment.vscode-augment
+- vscode-extensions.azdavis.millet
+- vscode-extensions.b4dm4n.vscode-nixpkgs-fmt
+- vscode-extensions.baccata.scaladex-search
+- vscode-extensions.badochov.ocaml-formatter
+- vscode-extensions.ban.spellright
+- vscode-extensions.banacorn.agda-mode
+- vscode-extensions.batisteo.vscode-django
+- vscode-extensions.bazelbuild.vscode-bazel
+- vscode-extensions.bbenoist.nix
+- vscode-extensions.benfradet.vscode-unison
+- vscode-extensions.bierner.color-info
+- vscode-extensions.bierner.comment-tagged-templates
+- vscode-extensions.bierner.docs-view
+- vscode-extensions.bierner.emojisense
+- vscode-extensions.bierner.github-markdown-preview
+- vscode-extensions.bierner.markdown-checkbox
+- vscode-extensions.bierner.markdown-emoji
+- vscode-extensions.bierner.markdown-footnotes
+- vscode-extensions.bierner.markdown-mermaid
+- vscode-extensions.bierner.markdown-preview-github-styles
+- vscode-extensions.biomejs.biome
+- vscode-extensions.bmalehorn.vscode-fish
+- vscode-extensions.bmewburn.vscode-intelephense-client
+- vscode-extensions.bodil.blueprint-gtk
+- vscode-extensions.bodil.file-browser
+- vscode-extensions.bradgashler.htmltagwrap
+- vscode-extensions.bradlc.vscode-tailwindcss
+- vscode-extensions.brandonkirbyson.solarized-palenight
+- vscode-extensions.brettm12345.nixfmt-vscode
+- vscode-extensions.budparr.language-hugo-vscode
+- vscode-extensions.bungcip.better-toml
+- vscode-extensions.cameron.vscode-pytest
+- vscode-extensions.capatech.betacode
+- vscode-extensions.carrie999.cyberpunk-2020
+- vscode-extensions.castwide.solargraph
+- vscode-extensions.catppuccin.catppuccin-vsc
+- vscode-extensions.catppuccin.catppuccin-vsc-icons
+- vscode-extensions.chanhx.crabviz
+- vscode-extensions.chenglou92.rescript-vscode
+- vscode-extensions.chris-hayes.chatgpt-reborn
+- vscode-extensions.chrischinchilla.vscode-pandoc
+- vscode-extensions.christian-kohler.npm-intellisense
+- vscode-extensions.christian-kohler.path-intellisense
+- vscode-extensions.claui.packaging
+- vscode-extensions.cmschuetz12.wal
+- vscode-extensions.coder.coder-remote
+- vscode-extensions.codezombiech.gitignore
+- vscode-extensions.colejcummins.llvm-syntax-highlighting
+- vscode-extensions.congyiwu.vscode-jupytext
+- vscode-extensions.continue.continue
+- vscode-extensions.coolbear.systemd-unit-file
+- vscode-extensions.csharpier.csharpier-vscode
+- vscode-extensions.cuelangorg.vscode-cue
+- vscode-extensions.cweijan.dbclient-jdbc
+- vscode-extensions.cweijan.vscode-database-client2
+- vscode-extensions.danielgavin.ols
+- vscode-extensions.danielsanmedium.dscodegpt
+- vscode-extensions.daohong-emilio.yash
+- vscode-extensions.dart-code.dart-code
+- vscode-extensions.dart-code.flutter
+- vscode-extensions.databricks.databricks
+- vscode-extensions.davidanson.vscode-markdownlint
+- vscode-extensions.davidlday.languagetool-linter
+- vscode-extensions.dbaeumer.vscode-eslint
+- vscode-extensions.dendron.adjust-heading-level
+- vscode-extensions.dendron.dendron
+- vscode-extensions.dendron.dendron-paste-image
+- vscode-extensions.dendron.dendron-snippet-maker
+- vscode-extensions.denoland.vscode-deno
+- vscode-extensions.detachhead.basedpyright
+- vscode-extensions.dhall.dhall-lang
+- vscode-extensions.dhall.vscode-dhall-lsp-server
+- vscode-extensions.dhedgecock.radical-vscode
+- vscode-extensions.discloud.discloud
+- vscode-extensions.disneystreaming.smithy
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
+- vscode-extensions.docker.docker
+- vscode-extensions.donjayamanne.githistory
+- vscode-extensions.dotenv.dotenv-vscode
+- vscode-extensions.dotjoshjohnson.xml
+- vscode-extensions.dracula-theme.theme-dracula
+- vscode-extensions.drblury.protobuf-vsc
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.earthly.earthfile-syntax-highlighting
+- vscode-extensions.ecmel.vscode-html-css
+- vscode-extensions.editorconfig.editorconfig
+- vscode-extensions.edonet.vscode-command-runner
+- vscode-extensions.eg2.vscode-npm-script
+- vscode-extensions.egirlcatnip.adwaita-github-theme
+- vscode-extensions.elijah-potter.harper
+- vscode-extensions.elixir-lsp.vscode-elixir-ls
+- vscode-extensions.elmtooling.elm-ls-vscode
+- vscode-extensions.emmanuelbeziat.vscode-great-icons
+- vscode-extensions.emroussel.atomize-atom-one-dark-theme
+- vscode-extensions.enkia.tokyo-night
+- vscode-extensions.esbenp.prettier-vscode
+- vscode-extensions.ethansk.restore-terminals
+- vscode-extensions.eugleo.magic-racket
+- vscode-extensions.fabiospampinato.vscode-open-in-github
+- vscode-extensions.file-icons.file-icons
+- vscode-extensions.fill-labs.dependi
+- vscode-extensions.firefox-devtools.vscode-firefox-debug
+- vscode-extensions.firsttris.vscode-jest-runner
+- vscode-extensions.foam.foam-vscode
+- vscode-extensions.formulahendry.auto-close-tag
+- vscode-extensions.formulahendry.auto-rename-tag
+- vscode-extensions.formulahendry.code-runner
+- vscode-extensions.fortran-lang.linter-gfortran
+- vscode-extensions.foxundermoon.shell-format
+- vscode-extensions.freebroccolo.reasonml
+- vscode-extensions.fstarlang.fstar-vscode-assistant
+- vscode-extensions.funkyremi.vscode-google-translate
+- vscode-extensions.garlicbreadcleric.pandoc-markdown-syntax
+- vscode-extensions.geequlim.godot-tools
+- vscode-extensions.gencer.html-slim-scss-css-class-completion
+- vscode-extensions.genieai.chatgpt-vscode
+- vscode-extensions.ginfuru.better-solarized
+- vscode-extensions.github.codespaces
+- vscode-extensions.github.copilot
+- vscode-extensions.github.copilot-chat
+- vscode-extensions.github.github-vscode-theme
+- vscode-extensions.github.vscode-github-actions
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.gitlab.gitlab-workflow
+- vscode-extensions.gleam.gleam
+- vscode-extensions.golang.go
+- vscode-extensions.google.colab
+- vscode-extensions.gplane.wasm-language-tools
+- vscode-extensions.grafana.grafana-alloy
+- vscode-extensions.grapecity.gc-excelviewer
+- vscode-extensions.graphql.vscode-graphql
+- vscode-extensions.graphql.vscode-graphql-syntax
+- vscode-extensions.griimick.vhs
+- vscode-extensions.hars.cppsnippets
+- vscode-extensions.hashicorp.hcl
+- vscode-extensions.haskell.haskell
+- vscode-extensions.hbenl.vscode-test-explorer
+- vscode-extensions.hediet.vscode-drawio
+- vscode-extensions.hirse.vscode-ungit
+- vscode-extensions.hiukky.flate
+- vscode-extensions.hookyqr.beautify
+- vscode-extensions.huacnlee.autocorrect
+- vscode-extensions.humao.rest-client
+- vscode-extensions.huytd.nord-light
+- vscode-extensions.ibm.output-colorizer
+- vscode-extensions.iciclesoft.workspacesort
+- vscode-extensions.iliazeus.vscode-ansi
+- vscode-extensions.illixion.vscode-vibrancy-continued
+- vscode-extensions.inferrinizzard.prettier-sql-vscode
+- vscode-extensions.intellsmi.comment-translate
+- vscode-extensions.ionic.ionic
+- vscode-extensions.ionide.ionide-fsharp
+- vscode-extensions.irongeek.vscode-env
+- vscode-extensions.jackmacwindows.craftos-pc
+- vscode-extensions.jacobdufault.fuzzy-search
+- vscode-extensions.jacqueslucke.gcov-viewer
+- vscode-extensions.jakestanger.corn
+- vscode-extensions.james-yu.latex-workshop
+- vscode-extensions.jamesyang999.vscode-emacs-minimum
+- vscode-extensions.janet-lang.vscode-janet
+- vscode-extensions.jasew.anki
+- vscode-extensions.jbockle.jbockle-format-files
+- vscode-extensions.jdinhlife.gruvbox
+- vscode-extensions.jebbs.plantuml
+- vscode-extensions.jeff-hykin.better-nix-syntax
+- vscode-extensions.jellyedwards.gitsweep
+- vscode-extensions.jetmartin.bats
+- vscode-extensions.jgclark.vscode-todo-highlight
+- vscode-extensions.jjk.jjk
+- vscode-extensions.jkillian.custom-local-formatters
+- vscode-extensions.jnoortheen.nix-ide
+- vscode-extensions.jock.svg
+- vscode-extensions.johnpapa.vscode-peacock
+- vscode-extensions.johnpapa.winteriscoming
+- vscode-extensions.joshmu.periscope
+- vscode-extensions.jroesch.lean
+- vscode-extensions.julialang.language-julia
+- vscode-extensions.justusadam.language-haskell
+- vscode-extensions.k--kato.intellij-idea-keybindings
+- vscode-extensions.kahole.magit
+- vscode-extensions.kalebpace.balena-vscode
+- vscode-extensions.kamadorueda.alejandra
+- vscode-extensions.kamikillerto.vscode-colorize
+- vscode-extensions.karunamurti.haml
+- vscode-extensions.kddejong.vscode-cfn-lint
+- vscode-extensions.kilocode.kilo-code
+- vscode-extensions.kravets.vscode-publint
+- vscode-extensions.kubukoz.nickel-syntax
+- vscode-extensions.lapo.asn1js
+- vscode-extensions.leanprover.lean4
+- vscode-extensions.leonardssh.vscord
+- vscode-extensions.llvm-vs-code-extensions.lldb-dap
+- vscode-extensions.llvm-vs-code-extensions.vscode-clangd
+- vscode-extensions.lokalise.i18n-ally
+- vscode-extensions.ltex-plus.vscode-ltex-plus
+- vscode-extensions.lucperkins.vrl-vscode
+- vscode-extensions.mads-hartmann.bash-ide-vscode
+- vscode-extensions.marp-team.marp-vscode
+- vscode-extensions.marus25.cortex-debug
+- vscode-extensions.matangover.mypy
+- vscode-extensions.mathiasfrohlich.kotlin
+- vscode-extensions.matthewpi.caddyfile-support
+- vscode-extensions.mattn.lisp
+- vscode-extensions.maximedenes.vscoq
+- vscode-extensions.mechatroner.rainbow-csv
+- vscode-extensions.meganrogge.template-string-converter
+- vscode-extensions.mesonbuild.mesonbuild
+- vscode-extensions.meta.pyrefly
+- vscode-extensions.mhutchie.git-graph
+- vscode-extensions.miguelsolorio.fluent-icons
+- vscode-extensions.miguelsolorio.min-theme
+- vscode-extensions.mikestead.dotenv
+- vscode-extensions.mishkinf.goto-next-previous-member
+- vscode-extensions.mkhl.direnv
+- vscode-extensions.mkhl.shfmt
+- vscode-extensions.mongodb.mongodb-vscode
+- vscode-extensions.moshfeu.compare-folders
+- vscode-extensions.motivesoft.vscode-man-page-syntax
+- vscode-extensions.ms-azuretools.vscode-bicep
+- vscode-extensions.ms-azuretools.vscode-containers
+- vscode-extensions.ms-azuretools.vscode-docker
+- vscode-extensions.ms-ceintl.vscode-language-pack-cs
+- vscode-extensions.ms-ceintl.vscode-language-pack-de
+- vscode-extensions.ms-ceintl.vscode-language-pack-es
+- vscode-extensions.ms-ceintl.vscode-language-pack-fr
+- vscode-extensions.ms-ceintl.vscode-language-pack-it
+- vscode-extensions.ms-ceintl.vscode-language-pack-ja
+- vscode-extensions.ms-ceintl.vscode-language-pack-ko
+- vscode-extensions.ms-ceintl.vscode-language-pack-pl
+- vscode-extensions.ms-ceintl.vscode-language-pack-pt-br
+- vscode-extensions.ms-ceintl.vscode-language-pack-qps-ploc
+- vscode-extensions.ms-ceintl.vscode-language-pack-ru
+- vscode-extensions.ms-ceintl.vscode-language-pack-tr
+- vscode-extensions.ms-ceintl.vscode-language-pack-zh-hans
+- vscode-extensions.ms-ceintl.vscode-language-pack-zh-hant
+- vscode-extensions.ms-dotnettools.csdevkit
+- vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+- vscode-extensions.ms-dotnettools.vscodeintellicode-csharp
+- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+- vscode-extensions.ms-pyright.pyright
+- vscode-extensions.ms-python.black-formatter
+- vscode-extensions.ms-python.debugpy
+- vscode-extensions.ms-python.flake8
+- vscode-extensions.ms-python.isort
+- vscode-extensions.ms-python.mypy-type-checker
+- vscode-extensions.ms-python.pylint
+- vscode-extensions.ms-python.python
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.ms-python.vscode-python-envs
+- vscode-extensions.ms-toolsai.datawrangler
+- vscode-extensions.ms-toolsai.jupyter
+- vscode-extensions.ms-toolsai.jupyter-keymap
+- vscode-extensions.ms-toolsai.jupyter-renderers
+- vscode-extensions.ms-toolsai.vscode-jupyter-cell-tags
+- vscode-extensions.ms-toolsai.vscode-jupyter-slideshow
+- vscode-extensions.ms-vscode-remote.remote-containers
+- vscode-extensions.ms-vscode-remote.remote-ssh
+- vscode-extensions.ms-vscode-remote.remote-ssh-edit
+- vscode-extensions.ms-vscode-remote.remote-wsl
+- vscode-extensions.ms-vscode-remote.vscode-remote-extensionpack
+- vscode-extensions.ms-vscode.anycode
+- vscode-extensions.ms-vscode.cmake-tools
+- vscode-extensions.ms-vscode.cpptools
+- vscode-extensions.ms-vscode.cpptools-extension-pack
+- vscode-extensions.ms-vscode.hexeditor
+- vscode-extensions.ms-vscode.js-debug
+- vscode-extensions.ms-vscode.js-debug-companion
+- vscode-extensions.ms-vscode.live-server
+- vscode-extensions.ms-vscode.makefile-tools
+- vscode-extensions.ms-vscode.powershell
+- vscode-extensions.ms-vscode.remote-explorer
+- vscode-extensions.ms-vscode.test-adapter-converter
+- vscode-extensions.ms-vscode.vscode-js-profile-table
+- vscode-extensions.ms-vscode.vscode-speech
+- vscode-extensions.ms-vsliveshare.vsliveshare
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- vscode-extensions.mshr-h.veriloghdl
+- vscode-extensions.mskelton.npm-outdated
+- vscode-extensions.mskelton.one-dark-theme
+- vscode-extensions.mvllow.rose-pine
+- vscode-extensions.myriad-dreamin.tinymist
+- vscode-extensions.natqe.reload
+- vscode-extensions.naumovs.color-highlight
+- vscode-extensions.naumovs.theme-oceanicnext
+- vscode-extensions.ndonfris.fish-lsp
+- vscode-extensions.nefrob.vscode-just-syntax
+- vscode-extensions.nhoizey.gremlins
+- vscode-extensions.nimlang.nimlang
+- vscode-extensions.njpwerner.autodocstring
+- vscode-extensions.nomicfoundation.hardhat-solidity
+- vscode-extensions.nonylene.dark-molokai-theme
+- vscode-extensions.nsd.vscode-epics
+- vscode-extensions.nur.just-black
+- vscode-extensions.ocamllabs.ocaml-platform
+- vscode-extensions.ocamlpro.superbol
+- vscode-extensions.octref.vetur
+- vscode-extensions.oderwat.indent-rainbow
+- vscode-extensions.oliver-ni.scheme-fmt
+- vscode-extensions.oops418.nix-env-picker
+- vscode-extensions.oracle.oracle-java
+- vscode-extensions.oxc.oxc-vscode
+- vscode-extensions.pflannery.vscode-versionlens
+- vscode-extensions.ph-hawkins.arc-plus
+- vscode-extensions.phind.phind
+- vscode-extensions.phoenixframework.phoenix
+- vscode-extensions.piousdeer.adwaita-theme
+- vscode-extensions.pkief.material-icon-theme
+- vscode-extensions.pkief.material-product-icons
+- vscode-extensions.platformio.platformio-vscode-ide
+- vscode-extensions.pollywoggames.pico8-ls
+- vscode-extensions.posit.air-vscode
+- vscode-extensions.posit.shiny
+- vscode-extensions.pranaygp.vscode-css-peek
+- vscode-extensions.prettier.prettier-vscode
+- vscode-extensions.prince781.vala
+- vscode-extensions.prisma.prisma
+- vscode-extensions.pylyzer.pylyzer
+- vscode-extensions.pythagoratechnologies.gpt-pilot-vs-code
+- vscode-extensions.quarto.quarto
+- vscode-extensions.quicktype.quicktype
+- vscode-extensions.radicle-ide-plugins-team.radicle
+- vscode-extensions.rangav.vscode-thunder-client
+- vscode-extensions.rdebugger.r-debugger
+- vscode-extensions.rebornix.ruby
+- vscode-extensions.redhat.ansible
+- vscode-extensions.redhat.java
+- vscode-extensions.redhat.vscode-xml
+- vscode-extensions.redhat.vscode-yaml
+- vscode-extensions.reditorsupport.r
+- vscode-extensions.reditorsupport.r-syntax
+- vscode-extensions.release-candidate.vscode-scheme-repl
+- vscode-extensions.reloadedextensions.reloaded-cpp
+- vscode-extensions.rioj7.commandonallfiles
+- vscode-extensions.ritwickdey.liveserver
+- vscode-extensions.robocorp.robotframework-lsp
+- vscode-extensions.rocq-prover.vsrocq
+- vscode-extensions.roman.ayu-next
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vscode-extensions.rubbersheep.gi
+- vscode-extensions.rubymaniac.vscode-paste-and-indent
+- vscode-extensions.rust-lang.rust-analyzer
+- vscode-extensions.ryu1kn.partial-diff
+- vscode-extensions.sainnhe.gruvbox-material
+- vscode-extensions.samuelcolvin.jinjahtml
+- vscode-extensions.sanaajani.taskrunnercode
+- vscode-extensions.saoudrizwan.claude-dev
+- vscode-extensions.sas.sas-lsp
+- vscode-extensions.scala-lang.scala
+- vscode-extensions.scalameta.metals
+- vscode-extensions.sdras.night-owl
+- vscode-extensions.seatonjiang.gitmoji-vscode
+- vscode-extensions.serayuzgur.crates
+- vscode-extensions.shardulm94.trailing-spaces
+- vscode-extensions.shd101wyy.markdown-preview-enhanced
+- vscode-extensions.shopify.ruby-lsp
+- vscode-extensions.shyykoserhiy.vscode-spotify
+- vscode-extensions.signageos.signageos-vscode-sops
+- vscode-extensions.silofy.hackthebox
+- vscode-extensions.skellock.just
+- vscode-extensions.skyapps.fish-vscode
+- vscode-extensions.slevesque.vscode-multiclip
+- vscode-extensions.smcpeak.default-keys-windows
+- vscode-extensions.sonarsource.sonarlint-vscode
+- vscode-extensions.sourcery.sourcery
+- vscode-extensions.spywhere.guides
+- vscode-extensions.sswg.swift-lang
+- vscode-extensions.stefanjarina.vscode-eex-snippets
+- vscode-extensions.stephlin.vscode-tmux-keybinding
+- vscode-extensions.stkb.rewrap
+- vscode-extensions.streetsidesoftware.code-spell-checker
+- vscode-extensions.streetsidesoftware.code-spell-checker-french
+- vscode-extensions.streetsidesoftware.code-spell-checker-german
+- vscode-extensions.styled-components.vscode-styled-components
+- vscode-extensions.stylelint.vscode-stylelint
+- vscode-extensions.supermaven.supermaven
+- vscode-extensions.svelte.svelte-vscode
+- vscode-extensions.svsool.markdown-memo
+- vscode-extensions.sysdig.sysdig-vscode-ext
+- vscode-extensions.tabnine.tabnine-vscode
+- vscode-extensions.tailscale.vscode-tailscale
+- vscode-extensions.takayama.vscode-qq
+- vscode-extensions.tal7aouy.icons
+- vscode-extensions.tamasfe.even-better-toml
+- vscode-extensions.tauri-apps.tauri-vscode
+- vscode-extensions.tboby.cwtools-vscode
+- vscode-extensions.teabyii.ayu
+- vscode-extensions.teamtype.teamtype
+- vscode-extensions.techtheawesome.rust-yew
+- vscode-extensions.tecosaur.latex-utilities
+- vscode-extensions.tekumara.typos-vscode
+- vscode-extensions.teros-technology.teroshdl
+- vscode-extensions.theangryepicbanana.language-pascal
+- vscode-extensions.thenuprojectcontributors.vscode-nushell-lang
+- vscode-extensions.thorerik.hacker-theme
+- vscode-extensions.tiehuis.zig
+- vscode-extensions.tim-koehler.helm-intellisense
+- vscode-extensions.timonwong.shellcheck
+- vscode-extensions.tobiasalthoff.atom-material-theme
+- vscode-extensions.tombi-toml.tombi
+- vscode-extensions.tomblind.local-lua-debugger-vscode
+- vscode-extensions.tomoki1207.pdf
+- vscode-extensions.tsandall.opa
+- vscode-extensions.tsyesika.guile-scheme-enhanced
+- vscode-extensions.tuttieee.emacs-mcx
+- vscode-extensions.twpayne.vscode-testscript
+- vscode-extensions.twxs.cmake
+- vscode-extensions.tyriar.sort-lines
+- vscode-extensions.uiua-lang.uiua-vscode
+- vscode-extensions.unifiedjs.vscode-mdx
+- vscode-extensions.usernamehw.errorlens
+- vscode-extensions.viktorqvarfordt.vscode-pitch-black-theme
+- vscode-extensions.vincaslt.highlight-matching-tag
+- vscode-extensions.visualjj.visualjj
+- vscode-extensions.visualstudioexptteam.intellicode-api-usage-examples
+- vscode-extensions.visualstudioexptteam.vscodeintellicode
+- vscode-extensions.visualstudiotoolsforunity.vstuc
+- vscode-extensions.vitaliymaz.vscode-svg-previewer
+- vscode-extensions.vitest.explorer
+- vscode-extensions.vlanguage.vscode-vlang
+- vscode-extensions.vscjava.vscode-gradle
+- vscode-extensions.vscjava.vscode-java-debug
+- vscode-extensions.vscjava.vscode-java-dependency
+- vscode-extensions.vscjava.vscode-java-pack
+- vscode-extensions.vscjava.vscode-java-test
+- vscode-extensions.vscjava.vscode-maven
+- vscode-extensions.vscjava.vscode-spring-initializr
+- vscode-extensions.vscode-icons-team.vscode-icons
+- vscode-extensions.vscodevim.vim
+- vscode-extensions.vspacecode.vspacecode
+- vscode-extensions.vspacecode.whichkey
+- vscode-extensions.vue.volar
+- vscode-extensions.vue.vscode-typescript-vue-plugin
+- vscode-extensions.vytautassurvila.csharp-ls
+- vscode-extensions.w88975.code-translate
+- vscode-extensions.waderyan.gitblame
+- vscode-extensions.wakatime.vscode-wakatime
+- vscode-extensions.wgsl-analyzer.wgsl-analyzer
+- vscode-extensions.wholroyd.jinja
+- vscode-extensions.wingrunr21.vscode-ruby
+- vscode-extensions.wix.vscode-import-cost
+- vscode-extensions.wmaurer.change-case
+- vscode-extensions.woberg.godot-dotnet-tools
+- vscode-extensions.xadillax.viml
+- vscode-extensions.xaver.clang-format
+- vscode-extensions.xdebug.php-debug
+- vscode-extensions.xyz.local-history
+- vscode-extensions.yoavbls.pretty-ts-errors
+- vscode-extensions.yoshi47.selection-path-copier
+- vscode-extensions.yy0931.vscode-sqlite3-editor
+- vscode-extensions.yzhang.dictionary-completion
+- vscode-extensions.yzhang.markdown-all-in-one
+- vscode-extensions.zaaack.markdown-editor
+- vscode-extensions.zainchen.json
+- vscode-extensions.zguolee.tabler-icons
+- vscode-extensions.zhuangtongfa.material-theme
+- vscode-extensions.zhwu95.riscv
+- vscode-extensions.ziglang.vscode-zig
+- vscode-extensions.zxh404.vscode-proto3
+- vscode-langservers-extracted
