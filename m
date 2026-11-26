@@ -1,15 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsamplerate: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 26 Nov 2026 18:57:21 +0000
-Message-ID: <593556.merged.1795719441@nixpkgs.nixlore.dev>
-In-Reply-To: <593556@nixpkgs.nixlore.dev>
-References: <593556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-ucm-conf: enable strictDeps, enable structuredAttrs
+Date: Thu, 26 Nov 2026 19:06:22 +0000
+Message-ID: <593569.merged.1795719982@nixpkgs.nixlore.dev>
+In-Reply-To: <593569@nixpkgs.nixlore.dev>
+References: <593569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593569
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b6065e954e1e5cee27b0b50171f9fa8f1e0a86b.
+Merged into staging as 81a229a472ae09c0ddb78dc880881d234e154662.
