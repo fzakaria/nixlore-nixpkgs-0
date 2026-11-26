@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] spaceship-prompt: 4.22.6 -> 4.22.7
-Date: Thu, 26 Nov 2026 10:59:27 +0000
-Message-ID: <593087.merged.1795690767@nixpkgs.nixlore.dev>
-In-Reply-To: <593087@nixpkgs.nixlore.dev>
-References: <593087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ohme: 1.9.2 -> 1.9.3
+Date: Thu, 26 Nov 2026 11:12:47 +0000
+Message-ID: <593094.r6073139239@nixpkgs.nixlore.dev>
+In-Reply-To: <593094@nixpkgs.nixlore.dev>
+References: <593094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593087
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593094#pullrequestreview-6073139239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7215a943a60f13c3a62e75bdd0bc512cbb71ea55.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
