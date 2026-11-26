@@ -1,34 +1,39 @@
-From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/93] linuxPackages.hailo8: add aaravrav as maintainer
-Date: Thu, 26 Nov 2026 10:36:45 +0000
-Message-ID: <593545.patch.c5260eca71c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/93] python3Packages.azure-mgmt-cognitiveservices: 15.0.0b4 -> 15.0.0
+Date: Thu, 26 Nov 2026 10:36:46 +0000
+Message-ID: <593545.patch.2b9a7fda57dd@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/c5260eca71c835fdac6ca727e1c28e5ab46d2b8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/2b9a7fda57ddce63160aef65bd203b6d0e24a6e6
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-cognitiveservices_15.0.0/sdk/cognitiveservices/azure-mgmt-cognitiveservices/CHANGELOG.md
 ---
- pkgs/os-specific/linux/hailo8/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/azure-mgmt-cognitiveservices/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hailo8/default.nix b/pkgs/os-specific/linux/hailo8/default.nix
-index 2e36b1ea4682..dca83647e857 100644
---- a/pkgs/os-specific/linux/hailo8/default.nix
-+++ b/pkgs/os-specific/linux/hailo8/default.nix
-@@ -53,7 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Hailo 8 PCIe driver";
-     homepage = "https://github.com/hailo-ai/hailort-drivers";
-     license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ hexa ];
-+    maintainers = with lib.maintainers; [
-+      hexa
-+      aaravrav
-+    ];
-     platforms = lib.platforms.linux;
+diff --git a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+index d4102f054890..ee2915f995f6 100644
+--- a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-cognitiveservices";
+-  version = "15.0.0b4";
++  version = "15.0.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "azure_mgmt_cognitiveservices";
+     inherit version;
+-    hash = "sha256-pVlaluhJmkS3mZlzzkR1f5+0W+IGokFJaZkajbzpwgk=";
++    hash = "sha256-JdwYgSHAsH/iHKSGrE/vXnZngNMUgp9DOwgwWQX7/ig=";
    };
- })
+ 
+   build-system = [ setuptools ];
