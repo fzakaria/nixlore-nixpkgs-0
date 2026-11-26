@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yara-x: 1.23.0 -> 1.24.0
-Date: Thu, 26 Nov 2026 06:56:37 +0000
-Message-ID: <593464.patch.2002b1b5de90@nixpkgs.nixlore.dev>
-In-Reply-To: <593464@nixpkgs.nixlore.dev>
-References: <593464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemesh: 1.0.2 -> 1.0.3, enable use as a login shell
+Date: Thu, 26 Nov 2026 07:04:33 +0000
+Message-ID: <593460.c7185069544@nixpkgs.nixlore.dev>
+In-Reply-To: <593460@nixpkgs.nixlore.dev>
+References: <593460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593464/commits/2002b1b5de90b0fed29ad75f5c5aa98ed2bd6847
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593460#issuecomment-7185069544
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yara-x/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index 3fdc5fb67fc0..ade13b04efa8 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yara-x";
--  version = "1.23.0";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wLgciyPaDeashJhnlpsKEDFN6H3GdZnTKNiiVLCfD4g=";
-+    hash = "sha256-8x8iFb87iOzi+RM0/utCMNBAiGSlp2Cf3Tjt69R8QYU=";
-   };
- 
--  cargoHash = "sha256-MGFtimHxaGe6kJZWIKCD/gGo4gW0yw11zNn7GPL8i70=";
-+  cargoHash = "sha256-t4K7/7bX5rtxclolOSPaWEfei7o7PoA6UPpaFWzlfiQ=";
- 
-   env = {
-     CARGO_PROFILE_RELEASE_LTO = "fat";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 593460`
+Commit: [`24b28f5ee115d7f34346ed13f71a16f817a5fd02`](https://github.com/NixOS/nixpkgs/commit/24b28f5ee115d7f34346ed13f71a16f817a5fd02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24b28f5ee115d7f34346ed13f71a16f817a5fd02..pull/593460/head))
+Merge: [`a750d132b5946bf55f3019cbbfa1121739a1c368`](https://github.com/NixOS/nixpkgs/commit/a750d132b5946bf55f3019cbbfa1121739a1c368)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/45772117305/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- schemesh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- schemesh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- schemesh
