@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.11]_minizinc:_2.10.1_?= =?utf-8?q?=E2=86=92_2.11.0?=
-Date: Thu, 26 Nov 2026 06:43:04 +0000
-Message-ID: <593454.merged.1795675384@nixpkgs.nixlore.dev>
-In-Reply-To: <593454@nixpkgs.nixlore.dev>
-References: <593454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 1.4.1 -> 1.6.3
+Date: Thu, 26 Nov 2026 06:47:47 +0000
+Message-ID: <593452.r6069667116@nixpkgs.nixlore.dev>
+In-Reply-To: <593452@nixpkgs.nixlore.dev>
+References: <593452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593454
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593452#pullrequestreview-6069667116
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3e62d5c4451b3b951c1b8f322843fb5b63efe428.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
