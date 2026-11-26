@@ -1,87 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mkdocs-rss-plugin: 1.17.9 -> 1.20.0
-Date: Thu, 26 Nov 2026 18:53:19 +0000
-Message-ID: <593767.patch.fd696848f5fe@nixpkgs.nixlore.dev>
-In-Reply-To: <593767@nixpkgs.nixlore.dev>
-References: <593767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiotrimlight: init at 0.4.0
+Date: Thu, 26 Nov 2026 18:55:05 +0000
+Message-ID: <593768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593767/commits/fd696848f5fed9b5103c842abe83c328a1b64ccb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593768
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Guts/mkdocs-rss-plugin/blob/1.20.0/CHANGELOG.md
----
- .../mkdocs-rss-plugin/default.nix              | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+- https://pypi.org/project/aiotrimlight/
+- https://github.com/spdevpro/trimlight-ha-api
+- https://rc.home-assistant.io/integrations/trimlight/
 
-diff --git a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-index 2f21bb5c1320..9a6d968ad5e2 100644
---- a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-@@ -7,6 +7,7 @@
-   gitpython,
-   jsonfeed,
-   mkdocs,
-+  properdocs,
-   pytest-cov-stub,
-   pytestCheckHook,
-   setuptools,
-@@ -16,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mkdocs-rss-plugin";
--  version = "1.17.9";
-+  version = "1.20.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Guts";
-     repo = "mkdocs-rss-plugin";
-     tag = finalAttrs.version;
--    hash = "sha256-rUMjS0+895SsU7qNckLL3BprUQa/3lJDjpwhMkF0jYg=";
-+    hash = "sha256-UUXiMWR7lNclV0VHac27bcZwIBxr5oGLluq27TomTgA=";
-   };
- 
-   build-system = [
-@@ -34,17 +35,22 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     cachecontrol
-     gitpython
--    mkdocs
-   ]
-   ++ cachecontrol.optional-dependencies.filecache;
- 
-+  optional-dependencies = {
-+    mkdocs = [ mkdocs ];
-+    properdocs = [ properdocs ];
-+  };
-+
-   nativeCheckInputs = [
-     feedparser
-     jsonfeed
-     pytest-cov-stub
-     pytestCheckHook
-     validator-collection
--  ];
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   pythonImportsCheck = [ "mkdocs_rss_plugin" ];
- 
-@@ -53,9 +59,13 @@ buildPythonPackage (finalAttrs: {
-     "test_plugin_config_through_mkdocs"
-     "test_remote_image"
-     # Configuration error
-+    "test_page_processing_without_material"
-     "test_plugin_config_blog_enabled"
-+    "test_plugin_config_materialx_blog_enabled_but_integration_disabled"
-+    "test_plugin_config_materialx_blog_enabled"
-     "test_plugin_config_social_cards_enabled_but_integration_disabled"
-     "test_plugin_config_theme_material"
-+    "test_plugin_config_theme_not_material"
-     "test_simple_build"
-   ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593768
+base-commit: d86e1b04d47480b261c82fac245a22a024e7597f
