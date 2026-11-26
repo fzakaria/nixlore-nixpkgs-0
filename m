@@ -1,56 +1,83 @@
-From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
+From: "Pouya Abbassi" <abbassi.pouya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iran-v2ray-rules: init at 202611251453
-Date: Thu, 26 Nov 2026 01:35:15 +0000
-Message-ID: <593385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iran-v2ray-rules: init at 202611251453
+Date: Thu, 26 Nov 2026 01:35:16 +0000
+Message-ID: <593385.patch.6cd797e6f5ea@nixpkgs.nixlore.dev>
+In-Reply-To: <593385@nixpkgs.nixlore.dev>
+References: <593385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593385/commits/6cd797e6f5eadb80ae962236aa8690b174e08487
 X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Add iran-v2ray-rules, a package providing Iran-specific GeoIP and GeoSite databases for V2Ray.
-
-The package fetches the upstream geoip.dat and geosite.dat files from the [Chocolate4U/Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules) project and installs them under share/v2ray/.
-
-These files can be used by v2rayA and other V2Ray-compatible clients for domain- and IP-based routing.
-
-The package tracks upstream releases through its version attribute.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593385
-base-commit: e72a0b1659b1262e4170b6143e6d433baee18d57
+ pkgs/by-name/ir/iran-v2ray-rules/package.nix | 58 ++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/ir/iran-v2ray-rules/package.nix
+
+diff --git a/pkgs/by-name/ir/iran-v2ray-rules/package.nix b/pkgs/by-name/ir/iran-v2ray-rules/package.nix
+new file mode 100644
+index 000000000000..b10a10085777
+--- /dev/null
++++ b/pkgs/by-name/ir/iran-v2ray-rules/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++
++let
++  pname = "v2ray-iran-geo";
++  version = "202611251453";
++
++  geosite = fetchurl {
++    url = "https://github.com/Chocolate4U/Iran-v2ray-rules/releases/download/${version}/geosite.dat";
++    hash = "sha256-e4AlA46s/omzv4tL7gwn1XaebHjidiec8Jy4EY5QOi4=";
++  };
++
++  geoip = fetchurl {
++    url = "https://github.com/Chocolate4U/Iran-v2ray-rules/releases/download/${version}/geoip.dat";
++    hash = "sha256-/rCoVkXMlU/CzlUXJfcpnek4YFqRH9btkBaYPTsydLM=";
++  };
++
++in
++stdenvNoCC.mkDerivation {
++  inherit
++    pname
++    version
++    geosite
++    geoip
++    ;
++
++  __structuredAttrs = true;
++
++  strictDeps = true;
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 "$geosite" "$out/share/v2ray/geosite.dat"
++    install -Dm644 "$geoip" "$out/share/v2ray/geoip.dat"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Iran-specific GeoIP and GeoSite rules for V2Ray";
++    longDescription = ''
++      Iran-specific GeoIP and GeoSite databases maintained by
++      [Chocolate4U](https://github.com/Chocolate4U/Iran-v2ray-rules).
++
++      See the [upstream README](https://github.com/Chocolate4U/Iran-v2ray-rules#readme)
++      for installation instructions and recommended routing rules.
++    '';
++    homepage = "https://github.com/Chocolate4U/Iran-v2ray-rules";
++    platforms = lib.platforms.all;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ pouya ];
++  };
++}
