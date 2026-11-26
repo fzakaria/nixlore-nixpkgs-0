@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] linuxPackages.hailo1x: restrict meta.platforms; hailo1x-firmware: ship eula, clarify license
-Date: Thu, 26 Nov 2026 09:19:55 +0000
-Message-ID: <593510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.hailo1x: restrict meta.platforms
+Date: Thu, 26 Nov 2026 09:19:56 +0000
+Message-ID: <593510.patch.c86f6b60c122@nixpkgs.nixlore.dev>
+In-Reply-To: <593510@nixpkgs.nixlore.dev>
+References: <593510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593510/commits/c86f6b60c122232b4b8c63a8ec96cb5ac71db65f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593504.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 57a9248b51f537e1fec61d0af8f12636a8d7e8fe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593510
-base-commit: bbf42c062297cab75e1abdf175bde786f4c09041
+ pkgs/os-specific/linux/hailo1x/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/hailo1x/default.nix b/pkgs/os-specific/linux/hailo1x/default.nix
+index e24bf115fe98..957fef67fbde 100644
+--- a/pkgs/os-specific/linux/hailo1x/default.nix
++++ b/pkgs/os-specific/linux/hailo1x/default.nix
+@@ -47,6 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ hexa ];
+     mainProgram = "hailort-drivers";
+-    platforms = lib.platforms.all;
++    platforms = lib.platforms.linux;
+   };
+ })
