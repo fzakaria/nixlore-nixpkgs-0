@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] macaulay2: 1.26.06 -> 1.26.11
-Date: Thu, 26 Nov 2026 17:31:30 +0000
-Message-ID: <593684.merged.1795714290@nixpkgs.nixlore.dev>
-In-Reply-To: <593684@nixpkgs.nixlore.dev>
-References: <593684@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.11]_ocamlPackages.{matrix,?= =?utf-8?q?mosaic,toffee}:_0.2.0_=E2=86=92_0.3.0?=
+Date: Thu, 26 Nov 2026 17:37:25 +0000
+Message-ID: <593642.c7199341868@nixpkgs.nixlore.dev>
+In-Reply-To: <593642@nixpkgs.nixlore.dev>
+References: <593642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593684
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593642#issuecomment-7199341868
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 2a9e104c9939b20cf7b50aef6fc79354ead0104b.
+@NixOS/nixpkgs-merge-bot merge
