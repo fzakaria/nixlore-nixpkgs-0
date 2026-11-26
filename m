@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headscale: 0.29.7 -> 0.29.8
-Date: Thu, 26 Nov 2026 16:49:51 +0000
-Message-ID: <593716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: 0.29.7 -> 0.29.8
+Date: Thu, 26 Nov 2026 16:49:52 +0000
+Message-ID: <593716.patch.ff6bc52186fe@nixpkgs.nixlore.dev>
+In-Reply-To: <593716@nixpkgs.nixlore.dev>
+References: <593716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593716/commits/ff6bc52186fe3155f94fc754d96da4b9ec27adb0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/juanfont/headscale/compare/v0.29.7...v0.29.8
 
 Changelog: https://github.com/juanfont/headscale/releases/tag/v0.29.8
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593716
-base-commit: b4d65d490c3704b1122d74171aadb36ebe48a985
+ pkgs/by-name/he/headscale/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 7e901eb535a9..4d40d4d22f35 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -5,19 +5,20 @@
+   installShellFiles,
+   iana-etc,
+   libredirect,
++  nix-update-script,
+   nixosTests,
+   postgresql,
+   stdenv,
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "headscale";
+-  version = "0.29.7";
++  version = "0.29.8";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PmbCdLDqBfz8iqnGRU3XWQU7gvrQ/jeAdYc3mvvjWGk=";
++    hash = "sha256-hb57o443dOI0PL0BiatIO0LjvjH5dOgjPXGNLCg8p0c=";
+   };
+ 
+   postPatch = ''
+@@ -50,10 +51,15 @@ buildGo127Module (finalAttrs: {
+       --zsh <($out/bin/headscale completion zsh)
+   '';
+ 
+-  passthru.tests = { inherit (nixosTests) headscale; };
++  passthru = {
++    tests = { inherit (nixosTests) headscale; };
++
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
++  };
+ 
+   meta = {
+     homepage = "https://github.com/juanfont/headscale";
++    changelog = "https://github.com/juanfont/headscale/releases/tag/v${finalAttrs.version}";
+     description = "Open source, self-hosted implementation of the Tailscale control server";
+     longDescription = ''
+       Tailscale is a modern VPN built on top of Wireguard. It works like an
