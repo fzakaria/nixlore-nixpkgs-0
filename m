@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pycoin: disable test requiring network
-Date: Thu, 26 Nov 2026 17:58:26 +0000
-Message-ID: <593293.merged.1795715906@nixpkgs.nixlore.dev>
-In-Reply-To: <593293@nixpkgs.nixlore.dev>
-References: <593293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cert-x-gen: 1.8.0 -> 1.9.2
+Date: Thu, 26 Nov 2026 18:54:17 +0000
+Message-ID: <593316.c7200979003@nixpkgs.nixlore.dev>
+In-Reply-To: <593316@nixpkgs.nixlore.dev>
+References: <593316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593293
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593316#issuecomment-7200979003
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ecf2d0e4dfdbdafb160632b10a567b3b441016a4.
+Darwin build passes on the community builder.
