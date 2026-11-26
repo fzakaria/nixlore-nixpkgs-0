@@ -1,27 +1,33 @@
-From: "frske" <frske@users.noreply.github.com>
+From: "schrobingus" <schrobingus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-server: harden systemd service
-Date: Thu, 26 Nov 2026 21:55:27 +0000
-Message-ID: <588729.rc4713660731@nixpkgs.nixlore.dev>
-In-Reply-To: <588729.rc4707477052@nixpkgs.nixlore.dev>
-References: <588729@nixpkgs.nixlore.dev> <588729.rc4707477052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macmon: 0.11.0 -> 0.12.0
+Date: Thu, 26 Nov 2026 22:25:44 +0000
+Message-ID: <588731.r6081110498@nixpkgs.nixlore.dev>
+In-Reply-To: <588731@nixpkgs.nixlore.dev>
+References: <588731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588729#discussion_r4713660731
-X-GitHub-Login: frske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588731#pullrequestreview-6081110498
+X-GitHub-Login: schrobingus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
-> @@ -151,6 +151,40 @@ in
-> [...]
->            [ "${cfg.package}/bin/calibre-server" ] ++ execFlags ++ [ "--" ] ++ cfg.libraries
->          );
-> +
-> +        # Hardening
-> +        CapabilityBoundingSet = "";
-> +        NoNewPrivileges = true;
-> +        LockPersonality = true;
-> +        PrivateDevices = true;
+Approved.
 
-It would be a concern on calibre desktop. Calibre server only exposes a web interface in which there is no support for physically plugged in e-readers.
+Apologies for the delay, looks good to me!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588731`
+Commit: `e6c8232c43f21ab6c95b56887289384ff20f40ad`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- macmon
+
+Reviewed-by: schrobingus <schrobingus@users.noreply.github.com>
