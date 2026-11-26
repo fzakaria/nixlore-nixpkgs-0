@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ocamlPackages.matrix: disable tests on Darwin
-Date: Thu, 26 Nov 2026 07:07:21 +0000
-Message-ID: <593224.merged.1795676841@nixpkgs.nixlore.dev>
-In-Reply-To: <593224@nixpkgs.nixlore.dev>
-References: <593224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routinator: 0.16.1 -> 0.16.2
+Date: Thu, 26 Nov 2026 07:47:34 +0000
+Message-ID: <593234.rc4705245277@nixpkgs.nixlore.dev>
+In-Reply-To: <593234.patch.67ac22df54f8@nixpkgs.nixlore.dev>
+References: <593234@nixpkgs.nixlore.dev> <593234.patch.67ac22df54f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593224
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593234#discussion_r4705245277
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0f89d6d3232ffed3186a60e680f40b2933d6fba4.
+> diff --git a/pkgs/by-name/ro/routinator/package.nix b/pkgs/by-name/ro/routinator/package.nix
+> @@ -9,20 +9,24 @@
+> [...]
+> -  cargoHash = "sha256-A4DbwsJrWBsHQqR3xteR974lui61c0OWBkj/d3I2ApI=";
+> +  cargoHash = "sha256-ljIe4O2D66wUDTR/hZO+8OFR7qeF5D/qVaZSlf3BZ1g=";
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [ aws-lc ];
+>  
+> +  env = {
+> +    OPENSSL_NO_VENDOR = 1;
+
+We don't need openssl in buildInputs?
