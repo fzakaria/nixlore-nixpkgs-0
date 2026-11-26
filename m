@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] macaulay2: 1.26.06 -> 1.26.11
-Date: Thu, 26 Nov 2026 17:24:55 +0000
-Message-ID: <593684.c7198976740@nixpkgs.nixlore.dev>
-In-Reply-To: <593684@nixpkgs.nixlore.dev>
-References: <593684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgemodmanager: build with .NET 10
+Date: Thu, 26 Nov 2026 17:25:15 +0000
+Message-ID: <593726.c7198986074@nixpkgs.nixlore.dev>
+In-Reply-To: <593726@nixpkgs.nixlore.dev>
+References: <593726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593684#issuecomment-7198976740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593726#issuecomment-7198986074
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coolcuber wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: coolcuber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: coolcuber is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review pr 593726`
+Commit: [`ad8694c04e871089a73bc1e3ac1419bbd1b5b5ed`](https://github.com/NixOS/nixpkgs/commit/ad8694c04e871089a73bc1e3ac1419bbd1b5b5ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad8694c04e871089a73bc1e3ac1419bbd1b5b5ed..pull/593726/head))
+Merge: [`f8b900602e6f8c7497b7c7aa6726f2b6fbe9c341`](https://github.com/NixOS/nixpkgs/commit/f8b900602e6f8c7497b7c7aa6726f2b6fbe9c341)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45866687199/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- hedgemodmanager
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hedgemodmanager
