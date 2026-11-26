@@ -1,15 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctest: add cmakeConfigModules/hasCmakeConfigModules
-Date: Thu, 26 Nov 2026 16:30:02 +0000
-Message-ID: <593640.merged.1795710602@nixpkgs.nixlore.dev>
-In-Reply-To: <593640@nixpkgs.nixlore.dev>
-References: <593640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lutris-unwrapped: 0.5.22 -> 0.5.23
+Date: Thu, 26 Nov 2026 16:33:01 +0000
+Message-ID: <593706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593640
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8811567c7742a36fc113f70c2eb61ee1fa150971.
+Bot-based backport to `release-26.05`, triggered by a label in #593409.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593706
+base-commit: 94f3f05235dbdbcf2f764190a70c8e14a9c8b41f
