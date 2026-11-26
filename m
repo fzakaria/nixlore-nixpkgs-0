@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] perlPackages.BoostGeometryUtils: fix build with GCC 16
-Date: Thu, 26 Nov 2026 20:46:14 +0000
-Message-ID: <593831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.BoostGeometryUtils: fix build with GCC 16
+Date: Thu, 26 Nov 2026 20:46:15 +0000
+Message-ID: <593831.patch.e5a1036dfa98@nixpkgs.nixlore.dev>
+In-Reply-To: <593831@nixpkgs.nixlore.dev>
+References: <593831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593831/commits/e5a1036dfa980065cfbbdbc14ac14f38ca538bc0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #585590.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
+(cherry picked from commit 8daaf8442608ace4ff53327f1c143ebcea55335b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593831
-base-commit: 5cd93c039378237d2b85f4c972bb9f1854e5cb7e
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 665328c52b4b..13d24bb0935f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2700,13 +2700,13 @@ with self;
+       # Fix out of memory error on Perl 5.19.4 and later.
+       ../development/perl-modules/boost-geometry-utils-fix-oom.patch
+     ];
+-    postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      # Clang on Darwin defaults to a newer C++ mode where the old bundled Boost
+-      # headers no longer compile.
++    postPatch = ''
++      # The old bundled Boost headers do not compile in newer default C++ modes.
+       substituteInPlace Build.PL \
+         --replace-fail "extra_compiler_flags => [qw(-DHAS_BOOL)]" \
+           "extra_compiler_flags => [qw(-DHAS_BOOL -std=c++14)]"
+-
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       # Avoid Boost.MPL enum wrappers that modern Clang rejects as out-of-range
+       # enum constant expressions.
+       substituteInPlace src/boost/numeric/conversion/detail/int_float_mixture.hpp \
