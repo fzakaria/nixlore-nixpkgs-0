@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrord: 3.287.0 -> 3.292.0
-Date: Thu, 26 Nov 2026 21:02:09 +0000
-Message-ID: <593843.patch.3a9cb7e15f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <593843@nixpkgs.nixlore.dev>
-References: <593843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shticker-book-unwritten: 1.20 -> 1.3.1
+Date: Thu, 26 Nov 2026 21:03:19 +0000
+Message-ID: <593844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593843/commits/3a9cb7e15f3c2876b46a2d98743a71708de0c4eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593844
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrord/manifest.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Version bump to 1.3.1
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index 061d0d9255d1..b031855cf82e 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,17 +1,17 @@
- {
--  "version": "3.287.0",
-+  "version": "3.292.0",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.287.0/mirrord_linux_x86_64",
--      "hash": "sha256-9IJhR19cnM5erelK7r3gb0aQXk2HK9x3js9AvAzhrhY="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.292.0/mirrord_linux_x86_64",
-+      "hash": "sha256-vkn36AkxdT4Xgxc8PKBe+Kc7MjKaoPRa6c3PTKNSULE="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.287.0/mirrord_linux_aarch64",
--      "hash": "sha256-bVfdFhEuF1uc37nalxsbw2oK8nveoPu0NMJbdj3hmD4="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.292.0/mirrord_linux_aarch64",
-+      "hash": "sha256-N1a/UF67gXBmrVFXcQzP6xeYSxnVTea5T0iQLgLiGtY="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.287.0/mirrord_mac_universal",
--      "hash": "sha256-nApvMhdLFqRZJDfWq3vqUe69ViMKjKxwwgeNh1qvs0I="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.292.0/mirrord_mac_universal",
-+      "hash": "sha256-XCZsiqs5uAsEudzyKswg01xWDA0r151aGweR6oy+u+Q="
-     }
-   }
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593844
+base-commit: 3d9a5521626791ea4f53fdc56f0219338f1a76b6
