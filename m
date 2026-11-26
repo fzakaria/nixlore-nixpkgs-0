@@ -1,49 +1,53 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/43] zed-editor: 1.29.3 -> 1.30.2
-Date: Thu, 26 Nov 2026 08:14:58 +0000
-Message-ID: <593487.patch.8ea25d13e44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/43] ollama: 0.40.17 -> 0.40.18
+Date: Thu, 26 Nov 2026 08:14:59 +0000
+Message-ID: <593487.patch.79008fac6f75@nixpkgs.nixlore.dev>
 In-Reply-To: <593487@nixpkgs.nixlore.dev>
 References: <593487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593487/commits/8ea25d13e44c65353c205106e9651e61743418dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593487/commits/79008fac6f75580d522e1557dbbc5b1b8d936079
 X-GitHub-Login: MashyBasker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ol/ollama/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 6618db4ec675..73760cad450f 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -101,7 +101,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.29.3";
-+  version = "1.30.2";
- 
-   outputs = [
-     "out"
-@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RN6li+7iN8rO5B3jMUT+wg8NGfx2TwsTupqM0kjzSwY=";
-+    hash = "sha256-exlXazwzBTm367MS1qMWCKazE6yZKGdt2LWhDvWeVaU=";
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 2b33e30d15d7..d65d0d478a5f 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -111,12 +111,12 @@ let
+   # vendored in-tree. Pre-stage the pin (tracks upstream's
+   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
+   # instead of trying to clone over the network in the sandbox.
+-  llamaCppVersion = "b12257";
++  llamaCppVersion = "b12651";
+   llamaCppSrc = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = llamaCppVersion;
+-    hash = "sha256-lOtgL6pGoDaf5wK2y37AyycU0J4BoYvxfVl1h28HbUU=";
++    hash = "sha256-GNdA6CFxrkFNSocjHhZT2ML53WkdvTSQBMieitPR1ts=";
    };
  
-   postPatch = ''
-@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
-   '';
+   wrapperOptions = [
+@@ -152,13 +152,13 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.40.17";
++  version = "0.40.18";
  
--  cargoHash = "sha256-329E+0im6LRHiTf+PztCZ3+NLPpgemGVQVZz1aa2HF0=";
-+  cargoHash = "sha256-ndc/gFMFHYHqZ2N+L/thrhnFRBb+o1Ik322oXAGehPg=";
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PyZVSRttWuHG8zrEuKo3Q1r6O1SI8whj1IJV32cHmcU=";
++    hash = "sha256-MO0AsCSNmrjf63NrdYzBDBL/xEftrHAacsf4gSXZf8g=";
+   };
  
-   __structuredAttrs = true;
- 
+   vendorHash = "sha256-1mzJrZUHH2ouP6I+LVojHbft7No5AumqKZVq0I/Ubsg=";
