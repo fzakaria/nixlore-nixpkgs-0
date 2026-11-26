@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zaparoo: 2.23.0 -> 2.23.1
-Date: Thu, 26 Nov 2026 03:31:13 +0000
-Message-ID: <592939.c7181790244@nixpkgs.nixlore.dev>
-In-Reply-To: <592939@nixpkgs.nixlore.dev>
-References: <592939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 2.3.14 -> 2.4.1
+Date: Thu, 26 Nov 2026 03:32:06 +0000
+Message-ID: <592931.c7181803164@nixpkgs.nixlore.dev>
+In-Reply-To: <592931@nixpkgs.nixlore.dev>
+References: <592931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592939#issuecomment-7181790244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592931#issuecomment-7181803164
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 592939`
-Commit: [`3ca0afd45e2d1506249c81a9484a7ecd343de61b`](https://github.com/NixOS/nixpkgs/commit/3ca0afd45e2d1506249c81a9484a7ecd343de61b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ca0afd45e2d1506249c81a9484a7ecd343de61b..pull/592939/head))
-Merge: [`dea29d1fa01c2dfa17a8cffe08783d05332d13ef`](https://github.com/NixOS/nixpkgs/commit/dea29d1fa01c2dfa17a8cffe08783d05332d13ef)
+Command: `nixpkgs-review pr 592931`
+Commit: [`7db6192aa36e957ff19dacb9c746f70c2ef63fac`](https://github.com/NixOS/nixpkgs/commit/7db6192aa36e957ff19dacb9c746f70c2ef63fac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7db6192aa36e957ff19dacb9c746f70c2ef63fac..pull/592931/head))
+Merge: [`c90f74211a97091107901a98a3af97308ee2b40f`](https://github.com/NixOS/nixpkgs/commit/c90f74211a97091107901a98a3af97308ee2b40f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45748052339/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45748688644/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/45ihhzyjjb0ng8zdny1rkjqhx9c8kbf1-zaparoo-2.23.1
+  /nix/store/x96il223jwkc7ik50rqywd0hxz5l5g3i-diesel-cli-2.4.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zwsk8nizy21n7r1nhdy0x88n9bhbkj08-zaparoo-2.23.1
+  /nix/store/bgbx67zk4jknhp5c3m25jkplcvp8c7r3-diesel-cli-2.4.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/35ff647x3693f5j01cf13bxpkw0qq3dw-zaparoo-2.23.1
+  /nix/store/32dx6kzmkbm7f72bigl1r31y2kh34sdi-diesel-cli-2.4.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- zaparoo
+- diesel-cli
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- zaparoo
+- diesel-cli
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- zaparoo
+- diesel-cli
