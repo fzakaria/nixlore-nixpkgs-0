@@ -1,43 +1,51 @@
-From: "Anish Pallati" <i@anish.land>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/garage: test web admin UI
-Date: Thu, 26 Nov 2026 02:07:53 +0000
-Message-ID: <593395.patch.56a80b880fba@nixpkgs.nixlore.dev>
-In-Reply-To: <593395@nixpkgs.nixlore.dev>
-References: <593395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prosody: 13.0.7 -> 13.0.8
+Date: Thu, 26 Nov 2026 02:14:35 +0000
+Message-ID: <593396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593395/commits/56a80b880fbae1d60b88b3ecccae4982ed5e3ee1
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593396
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- nixos/tests/garage/basic.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Upstream release announcement: https://blog.prosody.im/prosody-13.0.8-released/
 
-diff --git a/nixos/tests/garage/basic.nix b/nixos/tests/garage/basic.nix
-index 67b52c9a8c4a..2142afb76571 100644
---- a/nixos/tests/garage/basic.nix
-+++ b/nixos/tests/garage/basic.nix
-@@ -15,6 +15,7 @@
-           {
-             replication_factor = 1;
-             consistency_mode = "consistent";
-+            admin.api_bind_addr = "[::1]:3903";
-           }
-         else
-           {
-@@ -36,5 +37,11 @@
-         # Now Garage is operational.
-         test_bucket_writes(single_node)
-         test_bucket_over_http(single_node)
-+
-+      ${lib.optionalString (lib.versionAtLeast package.version "2.6") ''
-+        with subtest("Garage serves the web admin UI"):
-+          single_node.wait_for_open_port(3903, "::1")
-+          assert "<title>Garage Web Admin</title>" in single_node.succeed("curl -fsSL http://[::1]:3903/")
-+      ''}
-     '';
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593396
+base-commit: 3b0eadab936e638e081e43841f4bec1ea0a75e38
