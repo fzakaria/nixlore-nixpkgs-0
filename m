@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npq: 3.19.6 -> 3.27.5
-Date: Thu, 26 Nov 2026 05:29:54 +0000
-Message-ID: <593448.patch.f74c85379685@nixpkgs.nixlore.dev>
-In-Reply-To: <593448@nixpkgs.nixlore.dev>
-References: <593448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.2
+Date: Thu, 26 Nov 2026 05:35:01 +0000
+Message-ID: <593389.c7183618041@nixpkgs.nixlore.dev>
+In-Reply-To: <593389@nixpkgs.nixlore.dev>
+References: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593448/commits/f74c85379685f2756c090dc5cfe1aaf5ad0dd6cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389#issuecomment-7183618041
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npq/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
-index 4b61bbdba078..f98937e86c9e 100644
---- a/pkgs/by-name/np/npq/package.nix
-+++ b/pkgs/by-name/np/npq/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "npq";
--  version = "3.19.6";
-+  version = "3.27.5";
- 
-   src = fetchFromGitHub {
-     owner = "lirantal";
-     repo = "npq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UCxo43RAJNH/60gDX99BPSCchvTb2wAJNcMXbQkROII=";
-+    hash = "sha256-BAjPRkjKYy8PIZ+wNnlbLMMNUL1hb9ucQfhgandrfro=";
-   };
- 
-   topPackagesFile = fetchurl {
-@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
- 
-   stdenv = stdenvNoCC;
- 
--  npmDepsHash = "sha256-vSj1aGxFL9l14eiJN1j8RvkMOpb+6KflhAX0BZ1znuw=";
-+  npmDepsHash = "sha256-kmSfsBoULFrqiscamBk30UhNWVWtSXJM6kcGfxEVwNY=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Tested on x86_64-linux and everything looks good, I will test it again when ready for review. One thing I noticed is that two of the patches probably could be upstreamed as well: the fix-notification-name and the disable-update-check as an opt-in build-time option since upstream intentionally keeps the update notice for distro packages
