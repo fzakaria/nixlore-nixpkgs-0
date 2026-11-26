@@ -1,42 +1,66 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rrittste" <rrittste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wiseunpacker: 1.3.3 -> 3.1.0, modernize, build with .NET 10
-Date: Thu, 26 Nov 2026 21:52:37 +0000
-Message-ID: <593867.c7204147647@nixpkgs.nixlore.dev>
-In-Reply-To: <593867@nixpkgs.nixlore.dev>
-References: <593867@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] nixos/versitygw: init module
+Date: Thu, 26 Nov 2026 21:53:54 +0000
+Message-ID: <593874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593867#issuecomment-7204147647
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874
+X-GitHub-Login: rrittste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- Adds NixOS module `services.versitygw` for the existing package
+- VersityGW serves a filesystem via an S3-compatible API
+- Adds rrittste as an additional maintainer of the module
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Assisted-by:
+- Pi 1.5.2
+- openai-codex/gpt-6-luna
+- openai-codex/gpt-6.1-sol
+- openai-codex/gpt-6.1-terra
 
-Command: `nixpkgs-review pr 593867`
-Commit: [`0fd4eb1287c707b71b39bb4aa276e4c8950f5337`](https://github.com/NixOS/nixpkgs/commit/0fd4eb1287c707b71b39bb4aa276e4c8950f5337) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fd4eb1287c707b71b39bb4aa276e4c8950f5337..pull/593867/head))
-Merge: [`1d956c04d51aaca2faaeb948510071936abd6eb2`](https://github.com/NixOS/nixpkgs/commit/1d956c04d51aaca2faaeb948510071936abd6eb2)
+Assisted-in:
+- Writing tests
+- Writing code
+- Writing documentation
+- Reviewing changes
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45900393347/attempts/1
+Full human review done.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- wiseunpacker
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- wiseunpacker
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- wiseunpacker
+GitHub: https://github.com/NixOS/nixpkgs/pull/593874
+base-commit: 3d9a5521626791ea4f53fdc56f0219338f1a76b6
