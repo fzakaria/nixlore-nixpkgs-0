@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.12.0 -> 2.13.0
-Date: Thu, 26 Nov 2026 13:44:37 +0000
-Message-ID: <593466.c7193774100@nixpkgs.nixlore.dev>
-In-Reply-To: <593466@nixpkgs.nixlore.dev>
-References: <593466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-navigator: 26.11.0 -> 26.11.1
+Date: Thu, 26 Nov 2026 15:19:21 +0000
+Message-ID: <593488.merged.1795706361@nixpkgs.nixlore.dev>
+In-Reply-To: <593488@nixpkgs.nixlore.dev>
+References: <593488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593466#issuecomment-7193774100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593488
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593641
+Merged into master as ddd8b3d3be19dfd396f0360eeaf2ade104ae8273.
