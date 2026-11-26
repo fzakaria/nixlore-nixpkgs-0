@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.104.1 -> 1.106.0
-Date: Thu, 26 Nov 2026 11:15:35 +0000
-Message-ID: <593571.patch.19aef641234a@nixpkgs.nixlore.dev>
-In-Reply-To: <593571@nixpkgs.nixlore.dev>
-References: <593571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix UMask for systemd units
+Date: Thu, 26 Nov 2026 11:15:45 +0000
+Message-ID: <593572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593571/commits/19aef641234a473e913a037d545f13751c57c306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593572
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exoscale-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm afraid we don't have octal literals in Nix.
 
-diff --git a/pkgs/by-name/ex/exoscale-cli/package.nix b/pkgs/by-name/ex/exoscale-cli/package.nix
-index 8b68bc8c26b2..d98450bfcd84 100644
---- a/pkgs/by-name/ex/exoscale-cli/package.nix
-+++ b/pkgs/by-name/ex/exoscale-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "exoscale-cli";
--  version = "1.104.1";
-+  version = "1.106.0";
- 
-   src = fetchFromGitHub {
-     owner = "exoscale";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Xp1GZYAyez6PkpX2lVXmUktGpw9IOEkUF6m1lQLcC7c=";
-+    sha256 = "sha256-v5Hrqba4VqooQu7CJJKrWa6P8OCMdAbcBNiY3grow3Y=";
-   };
- 
-   vendorHash = null;
+It's not "wrong" for systemd units (they should have the same serialization), but cases with leading zeros could be misleading.
+
+- `27 = 0o033`
+- `66 = 0o102`
+- `77 = 0o115`
+
+Edits are created with: `find * -type f -exec perl -pi -e 's/UMask = (\d+)/sprintf q{UMask = "%04d"}, $1/ge' {} \;`.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593572
+base-commit: 86543ca6e38a310d12e32e92485b78a2a46f1c7b
