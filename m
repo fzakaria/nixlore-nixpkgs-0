@@ -1,44 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfractint: compile with c17
-Date: Thu, 26 Nov 2026 18:15:10 +0000
-Message-ID: <593748.c7200233959@nixpkgs.nixlore.dev>
-In-Reply-To: <593748@nixpkgs.nixlore.dev>
-References: <593748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apps2samsung: 3.2.1 -> 3.3.1
+Date: Thu, 26 Nov 2026 18:19:47 +0000
+Message-ID: <593739.c7200330666@nixpkgs.nixlore.dev>
+In-Reply-To: <593739@nixpkgs.nixlore.dev>
+References: <593739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593748#issuecomment-7200233959
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593739#issuecomment-7200330666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Confused-Engineer wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Confused-Engineer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Confused-Engineer is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 593748`
-Commit: [`cbe95b2c351842db3d76eb9d96b0faa6424813d7`](https://github.com/NixOS/nixpkgs/commit/cbe95b2c351842db3d76eb9d96b0faa6424813d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbe95b2c351842db3d76eb9d96b0faa6424813d7..pull/593748/head))
-Merge: [`7fd39db808d0c067912512c15c74b6344b85f2c3`](https://github.com/NixOS/nixpkgs/commit/7fd39db808d0c067912512c15c74b6344b85f2c3)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/45873484996/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- xfractint
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- xfractint
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
