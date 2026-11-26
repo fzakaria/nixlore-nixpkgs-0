@@ -1,38 +1,34 @@
 From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/93] linuxPackages.hailo8: fix update script
-Date: Thu, 26 Nov 2026 10:36:44 +0000
-Message-ID: <593545.patch.67e0f28122b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/93] linuxPackages.hailo8: add aaravrav as maintainer
+Date: Thu, 26 Nov 2026 10:36:45 +0000
+Message-ID: <593545.patch.c5260eca71c8@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/67e0f28122b4b0aa86323861b4819ed9995a667e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/c5260eca71c835fdac6ca727e1c28e5ab46d2b8f
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/hailo8/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/hailo8/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/hailo8/default.nix b/pkgs/os-specific/linux/hailo8/default.nix
-index 3272326e1ec7..2e36b1ea4682 100644
+index 2e36b1ea4682..dca83647e857 100644
 --- a/pkgs/os-specific/linux/hailo8/default.nix
 +++ b/pkgs/os-specific/linux/hailo8/default.nix
-@@ -34,8 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = nix-update-script {
--      # 4.x versions track hailo8, later versions track newer hardware
--      extraArgs = [ "--version-regex '^4\\..*$'" ];
-+      extraArgs = [
-+        # 4.x versions track hailo8, later versions track newer hardware.
-+        "--version-regex"
-+        "v(4\\.[0-9]+\\.[0-9]+)$"
-+        "--subpackage"
-+        "tests.hailo8-firmware"
-+      ];
-     };
-     tests = {
-       inherit hailo8-firmware;
+@@ -53,7 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Hailo 8 PCIe driver";
+     homepage = "https://github.com/hailo-ai/hailort-drivers";
+     license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ hexa ];
++    maintainers = with lib.maintainers; [
++      hexa
++      aaravrav
++    ];
+     platforms = lib.platforms.linux;
+   };
+ })
