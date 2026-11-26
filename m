@@ -1,24 +1,19 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: load a potential system wide git config file
-Date: Tue, 24 Nov 2026 16:45:49 +0000
-Message-ID: <579716.c7138168773@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 16:09:12 +0000
+Message-ID: <579716.c7197252066@nixpkgs.nixlore.dev>
 In-Reply-To: <579716@nixpkgs.nixlore.dev>
 References: <579716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579716#issuecomment-7138168773
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579716#issuecomment-7197252066
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is this a breaking change?
+> How is this a breaking change? It just fixes that we break expected features from git by setting `credential.helper = osxkeychain`. This already works like this on Linux and is the expected way according to the documentation, so this is a bug fix in my eyes.
 
-it's skirting the line between bug fix and breaking change. currenlty git is broken so when users upgrade their config starts reading `/etc/gitconfig` and the behaviour of git changes. either way you look at it, it is still worth a callout in the changelog so that end users are aware. git is a very core pacakge many people depened on
+Because users may have config in their `/etc/gitconfig` that they don't want and don't expect Nixpkgs' git to read.
 
-> What discussion are you talking about? I wrote this on my own trying to fix my configuration on nix-darwin.
-
-Same! I created #571580 as I was facing the same issue as #93784 . I made the changes based off of this thread between git and apple devs. I think it would be worth including as context ::
-
-- https://lore.kernel.org/git/63687F17-1BC5-40B4-9708-EACFFEEFCB57@apple.com/
-- https://lore.kernel.org/git/xmqqzhrg3dnv.fsf@gitster-ct.c.googlers.com/
+I agree this is a bug fix, but given the current behaviour has been in place for a very long time, it seems likely to me that people will have adapted to it and may have come to rely on it. That doesn't mean we shouldn't fix the problem, but I do think we should give people who might rely on this behaviour a warning that it's going to change.
