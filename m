@@ -1,31 +1,40 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <mbaerenz@heilmannsoftware.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.git-annex: fix source hash
-Date: Thu, 26 Nov 2026 09:28:57 +0000
-Message-ID: <593513.patch.271b11d51bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <593513@nixpkgs.nixlore.dev>
-References: <593513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.21.1 -> 1.22.0
+Date: Thu, 26 Nov 2026 09:30:11 +0000
+Message-ID: <593502.c7188076510@nixpkgs.nixlore.dev>
+In-Reply-To: <593502@nixpkgs.nixlore.dev>
+References: <593502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593513/commits/271b11d51bd657fac1922a4986f4b10686809dc8
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593502#issuecomment-7188076510
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 623b62de28cc..9d91168d399f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -744,7 +744,7 @@ with haskellLib;
-             name = "git-annex-${super.git-annex.version}-src";
-             url = "git://git-annex.branchable.com/";
-             tag = super.git-annex.version;
--            sha256 = "sha256-eMOsguPJSiBYLBPUM8Ck7uXDt6sLwjXJRjx/p9MtIdI=";
-+            sha256 = "sha256-/taF59kwn3CYcSzD7xg4XJWdUMFXnWt8OCD4v/Q2veQ=";
-             # delete android and Android directories which cause issues on
-             # darwin (case insensitive directory). Since we don't need them
-             # during the build process, we can delete it to prevent a hash
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 593502`
+Commit: [`4ec64745031930f754d52ec8fe5a49112f4dbfad`](https://github.com/NixOS/nixpkgs/commit/4ec64745031930f754d52ec8fe5a49112f4dbfad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ec64745031930f754d52ec8fe5a49112f4dbfad..pull/593502/head))
+Merge: [`afa31a0bd6fb56156f5e193deb09594bb3cfafe4`](https://github.com/NixOS/nixpkgs/commit/afa31a0bd6fb56156f5e193deb09594bb3cfafe4)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/45789118260/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- qmapshack
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- qmapshack
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
