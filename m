@@ -1,35 +1,53 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gitlab: 19.5.8 -> 19.5.9
-Date: Thu, 26 Nov 2026 09:21:25 +0000
-Message-ID: <593485.c7187843279@nixpkgs.nixlore.dev>
-In-Reply-To: <593485@nixpkgs.nixlore.dev>
-References: <593485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.git-annex: fix source hash
+Date: Thu, 26 Nov 2026 09:28:56 +0000
+Message-ID: <593513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593485#issuecomment-7187843279
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593513
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It seems like the git annex version was bumped without bumping its hash, causing a build failure.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+All work done and understood by myself, with AI assistance for research and planning.
 
-Command: `nixpkgs-review pr 593485 --additional-package nixosTests.gitlab.gitlab`
-Commit: `a4d65fbe9b5cbd705fea00e889afb62dc2a1299e`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.gitlab.gitlab
-
-  ✅ 5 packages built:
-
-- gitaly
-- gitlab-pages
-- gitlab-workhorse
-- gitlab
-- gitlab-ee
+GitHub: https://github.com/NixOS/nixpkgs/pull/593513
+base-commit: dee1c97797e44538187e0993cf2f8c3d12c5431d
