@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.22.10 -> 3.22.14
-Date: Thu, 26 Nov 2026 11:33:32 +0000
-Message-ID: <593436.merged.1795692812@nixpkgs.nixlore.dev>
-In-Reply-To: <593436@nixpkgs.nixlore.dev>
-References: <593436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
+Date: Thu, 26 Nov 2026 11:44:53 +0000
+Message-ID: <593357.c7191115497@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593436
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7191115497
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c746fa2c100308c756ec3257762a88373aeb7c8b.
+Thanks! I'll have a closer look later. 
+If you want to join as maintainer, thank you! You can add yourself as a maintainer in an extra commit. 
+
+Can you also apply these changes to Rider? They should work there as well correct? You could also consider adding a hook and share them between both IDEs, see the hook we have for PyCharm. We could move all resharper/radler specific things there.
