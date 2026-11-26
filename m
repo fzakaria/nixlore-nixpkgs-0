@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdownloader: 4.1.0 -> 4.2.0
-Date: Thu, 26 Nov 2026 01:56:37 +0000
-Message-ID: <593214.c7180303999@nixpkgs.nixlore.dev>
-In-Reply-To: <593214@nixpkgs.nixlore.dev>
-References: <593214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 5.14.2 -> 6.0.0
+Date: Thu, 26 Nov 2026 01:58:44 +0000
+Message-ID: <593211.c7180337501@nixpkgs.nixlore.dev>
+In-Reply-To: <593211@nixpkgs.nixlore.dev>
+References: <593211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593214#issuecomment-7180303999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593211#issuecomment-7180337501
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593214`
-Commit: [`820096625e537381541fb7f5748d1332d72fb3e9`](https://github.com/NixOS/nixpkgs/commit/820096625e537381541fb7f5748d1332d72fb3e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/820096625e537381541fb7f5748d1332d72fb3e9..pull/593214/head))
-Merge: [`61b84aa7fe92502503df5c5d3e0432ce9b76398a`](https://github.com/NixOS/nixpkgs/commit/61b84aa7fe92502503df5c5d3e0432ce9b76398a)
+Command: `nixpkgs-review pr 593211`
+Commit: [`4e04ed924a7dd015ce032296dbbf60ef832bc215`](https://github.com/NixOS/nixpkgs/commit/4e04ed924a7dd015ce032296dbbf60ef832bc215) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e04ed924a7dd015ce032296dbbf60ef832bc215..pull/593211/head))
+Merge: [`3d12af5b31de541fce3eabef7150a91617dafff4`](https://github.com/NixOS/nixpkgs/commit/3d12af5b31de541fce3eabef7150a91617dafff4)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45738504047/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45738589619/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/by2m04nqxw6vwkxvbpsywal4i00i8cyn-ytDownloader-4.2.0
+  /nix/store/z0p1ydlsp3vifyl9br0cqxjybn8x5rw1-matomo-6.0.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5cnlbbd20x6h9ygazh78fn6y67kpb5hq-ytDownloader-4.2.0
+  /nix/store/h0ps2nqn960phgazp4fa28jxbhdhvnn7-matomo-6.0.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/pazhnh382606h9y55f1fn8s8f111yxs2-ytDownloader-4.2.0
+  /nix/store/pqih0ixckf9w76v4mv0kqa72rrbk4qrc-matomo-6.0.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ytdownloader
+- matomo
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- ytdownloader
+- matomo
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- ytdownloader
+- matomo
