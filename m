@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/93] python3Packages.svgdigitizer: 0.14.5 -> 0.16.0
-Date: Thu, 26 Nov 2026 10:36:42 +0000
-Message-ID: <593545.patch.3a58ed226ade@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/93] hailo8-firmware: include firmware license
+Date: Thu, 26 Nov 2026 10:36:43 +0000
+Message-ID: <593545.patch.21058e06a5b5@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/3a58ed226aded17d815cb61ad997c17d51f93e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/21058e06a5b5a3653068931f788be66890d68046
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/svgdigitizer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/hailo8-firmware/package.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/svgdigitizer/default.nix b/pkgs/development/python-modules/svgdigitizer/default.nix
-index 978abd15e12a..8006d4923312 100644
---- a/pkgs/development/python-modules/svgdigitizer/default.nix
-+++ b/pkgs/development/python-modules/svgdigitizer/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "svgdigitizer";
--  version = "0.14.5";
-+  version = "0.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "echemdb";
-     repo = "svgdigitizer";
-     tag = finalAttrs.version;
--    hash = "sha256-7a+IY3bxZI3DpkyUx4TQeDNBz80LhfK4s70Bl94liM0=";
-+    hash = "sha256-EhUfgaYISkBCybCALgpXFEzAqHRpycGK18V6hjsrGlM=";
+diff --git a/pkgs/by-name/ha/hailo8-firmware/package.nix b/pkgs/by-name/ha/hailo8-firmware/package.nix
+index 5dd283acbf46..b19b0f3c9a31 100644
+--- a/pkgs/by-name/ha/hailo8-firmware/package.nix
++++ b/pkgs/by-name/ha/hailo8-firmware/package.nix
+@@ -14,6 +14,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-Pr6yCZh7sOSENTviN3TTiTkI3oQGkBbE43NhyHHYQzo=";
    };
  
-   build-system = [
++  # Require review if a new firmware release changes the license text.
++  firmwareEula = fetchurl {
++    name = "hailo-firmware-eula-${finalAttrs.version}";
++    url = "https://raw.githubusercontent.com/hailo-ai/hailort/v${finalAttrs.version}/hailort/hailo_firmware_eula";
++    hash = "sha256-uaHLTHRuj7Eu1A3qQifuh5PCECrVNr5VqEE51JhMirg=";
++  };
++
+   dontUnpack = true;
+   dontBuild = true;
+   dontFixup = true;
+@@ -24,6 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     install -Dm644 "$src" "$out/lib/firmware/hailo/hailo8_fw.bin"
++    install -Dm644 ${finalAttrs.firmwareEula} "$out/share/licenses/$pname/LICENSE"
+ 
+     runHook postInstall
+   '';
+@@ -33,8 +41,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Hailo 8 AI Accelerator firmware";
+     downloadPage = "https://github.com/hailo-ai/hailort-drivers/blob/hailo8/download_firmware.sh";
+-    # https://github.com/hailo-ai/hailort/blob/master/hailort/hailo_firmware_eula
+-    license = lib.licenses.unfreeRedistributable;
++    license = lib.licenses.mkLicense {
++      shortName = "hailoEula";
++      fullName = "Hailo Firmware EULA";
++      url = "https://github.com/hailo-ai/hailort/blob/v${finalAttrs.version}/hailort/hailo_firmware_eula";
++      free = false;
++      redistributable = true;
++    };
++    sourceProvenance = [ lib.sourceTypes.binaryFirmware ];
+     inherit (linuxPackages.hailo8.meta) maintainers;
+   };
+ })
