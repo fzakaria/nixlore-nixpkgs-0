@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: 1.8.8 -> 1.9.2
-Date: Thu, 26 Nov 2026 16:29:42 +0000
-Message-ID: <591683.merged.1795710582@nixpkgs.nixlore.dev>
-In-Reply-To: <591683@nixpkgs.nixlore.dev>
-References: <591683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngoptimizer: Fix build, ignore warning
+Date: Thu, 26 Nov 2026 19:43:30 +0000
+Message-ID: <591660.c7201895145@nixpkgs.nixlore.dev>
+In-Reply-To: <591660@nixpkgs.nixlore.dev>
+References: <591660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591683
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591660#issuecomment-7201895145
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db8951bc650aa4aebb89e5d7807933eea9919dc2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591660`
+Commit: `4b4987ba5c17016d4df3c3e832a44c2c17d86f74`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pngoptimizer
