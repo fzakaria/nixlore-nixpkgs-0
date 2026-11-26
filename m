@@ -1,42 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.570.0 -> 1.574.3
-Date: Thu, 26 Nov 2026 19:43:33 +0000
-Message-ID: <593762.c7201895837@nixpkgs.nixlore.dev>
-In-Reply-To: <593762@nixpkgs.nixlore.dev>
-References: <593762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] digikam: 9.1.0 -> 9.2.0
+Date: Thu, 26 Nov 2026 19:44:23 +0000
+Message-ID: <593786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593762#issuecomment-7201895837
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593786
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://invent.kde.org/graphics/digikam/-/blob/v9.2.0/NEWS
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`be3b67c`](https://github.com/Defelo/nixpkgs-review-gha/commit/be3b67cc210f0fe141fe4f3e65eb510c59df2895))
+Also removed redundant cuda toolkit flags. Verified that the package had the same hash with and without this change while `cudaSupport = true`.
 
-Command: `nixpkgs-review pr 593762`
-Commit: [`21258aa62aacc74bc0858da1dfd679cf97e0c57f`](https://github.com/NixOS/nixpkgs/commit/21258aa62aacc74bc0858da1dfd679cf97e0c57f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21258aa62aacc74bc0858da1dfd679cf97e0c57f..pull/593762/head))
-Merge: [`66894bbd372b1656fe1f3c5cb42d729fdf19d9f5`](https://github.com/NixOS/nixpkgs/commit/66894bbd372b1656fe1f3c5cb42d729fdf19d9f5)
+## Things done
 
-Triggered by @github-actions[bot] (41898282)
-Logs: https://github.com/arunoruto/nixpkgs-review-gha/actions/runs/45885155131/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- copilot-language-server
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- copilot-language-server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- copilot-language-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/593786
+base-commit: 489a564b8ee901d5a30999f7f8fdaa5343d3f64a
