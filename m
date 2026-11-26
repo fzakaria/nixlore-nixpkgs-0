@@ -1,15 +1,36 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] source2viewer-cli: 20.1 -> 21.1
+Subject: [PATCH 1/1] pmbootstrap: install envkernel.sh into $out/bin
 Date: Thu, 26 Nov 2026 18:50:14 +0000
-Message-ID: <593733.c7200906235@nixpkgs.nixlore.dev>
-In-Reply-To: <593733@nixpkgs.nixlore.dev>
-References: <593733@nixpkgs.nixlore.dev>
+Message-ID: <593765.patch.bf0a9643e2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <593765@nixpkgs.nixlore.dev>
+References: <593765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593733#issuecomment-7200906235
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593765/commits/bf0a9643e2d62feba6c96a8d7cb006d1b31877c5
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+---
+ pkgs/by-name/pm/pmbootstrap/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
+index 17ff8029947b..dab663436b36 100644
+--- a/pkgs/by-name/pm/pmbootstrap/package.nix
++++ b/pkgs/by-name/pm/pmbootstrap/package.nix
+@@ -46,6 +46,13 @@ python3Packages.buildPythonApplication rec {
+     versionCheckHook
+   ];
+ 
++  # envkernel.sh can be used to locally compile a kernel for Nura, which is
++  # helpful for quick iteration and testing during kernel development.
++  # Docs: https://wiki.nura.eco/wiki/Compiling_kernels_with_envkernel.sh
++  postInstall = ''
++    install -Dm755 helpers/envkernel.sh "$out/bin/pmb-envkernel.sh"
++  '';
++
+   # Add test dependency in PATH
+   preCheck = ''
+     export PYTHONPATH=$PYTHONPATH:${pmb_test}
