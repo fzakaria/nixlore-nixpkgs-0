@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.mongodb: 2.5.7 -> 2.5.9
-Date: Thu, 26 Nov 2026 10:56:34 +0000
-Message-ID: <593559.patch.404d54e00451@nixpkgs.nixlore.dev>
-In-Reply-To: <593559@nixpkgs.nixlore.dev>
-References: <593559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastddsgen: 4.3.0 -> 4.3.1
+Date: Thu, 26 Nov 2026 10:57:31 +0000
+Message-ID: <593560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593559/commits/404d54e0045128dd3d64cda865505016f4835481
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593560
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v4.3.1
+* https://github.com/eProsima/Fast-DDS-Gen/compare/v4.3.0.0...v4.3.1
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 000d897ab5b7..4129bf3bc0c3 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPecl (finalAttrs: {
-   pname = "mongodb";
--  version = "2.5.7";
-+  version = "2.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     tag = finalAttrs.version;
--    hash = "sha256-aRn8CxV1P2xlH1qQjGEvuhLqVv1qYB9T88Vh3FpTd5A=";
-+    hash = "sha256-vaM7p2ATwkT3Myna7EqswX1ANMoY3BO+kv2EB4FoLAQ=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `8cfd5e665c6f6a4c3329d488560d3db65a2adb3d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fastddsgen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593560
+base-commit: 5b6068b9a21ec7b26c7e804dcad6a36754a30074
