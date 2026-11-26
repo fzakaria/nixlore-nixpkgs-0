@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.22 -> 0.5.23
-Date: Thu, 26 Nov 2026 16:33:13 +0000
-Message-ID: <593409.c7197795054@nixpkgs.nixlore.dev>
-In-Reply-To: <593409@nixpkgs.nixlore.dev>
-References: <593409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: 2.5.0 -> 2.6.0
+Date: Thu, 26 Nov 2026 16:39:26 +0000
+Message-ID: <593453.merged.1795711166@nixpkgs.nixlore.dev>
+In-Reply-To: <593453@nixpkgs.nixlore.dev>
+References: <593453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593409#issuecomment-7197795054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593453
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593707
+Merged into master as 9f003fde3ce8026a0ea678c8bd49d5498607ca7a.
