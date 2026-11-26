@@ -1,55 +1,24 @@
-From: "Markus J. Ankenbrand" <markus.ankenbrand@uni-wuerzburg.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcmtk: 3.7.0 -> 3.7.1
-Date: Thu, 26 Nov 2026 20:20:52 +0000
-Message-ID: <593816.patch.2b7c86593e80@nixpkgs.nixlore.dev>
-In-Reply-To: <593816@nixpkgs.nixlore.dev>
-References: <593816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] python3Packages.pynest2d: fix build by switching to sip6
+Date: Thu, 26 Nov 2026 20:21:12 +0000
+Message-ID: <593817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593816/commits/2b7c86593e80bd3ed32076c081930c523a878bb6
-X-GitHub-Login: iimog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #591287
----
- pkgs/by-name/dc/dcmtk/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #589727.
 
-diff --git a/pkgs/by-name/dc/dcmtk/package.nix b/pkgs/by-name/dc/dcmtk/package.nix
-index 8863f2253183..6df2428ce42b 100644
---- a/pkgs/by-name/dc/dcmtk/package.nix
-+++ b/pkgs/by-name/dc/dcmtk/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dcmtk";
--  version = "3.7.0";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "DCMTK";
-     repo = "dcmtk";
-     tag = "DCMTK-${finalAttrs.version}";
--    hash = "sha256-JUF3IX0LOtpeAJPuTbAJo79sCuPuhh7KNIuQJfcFN/A=";
-+    hash = "sha256-FBsaD4tjJ2p8LTlvlc522Nsmb4eFJugLiCuHv+UpgwY=";
-   };
- 
-   patches = [
-@@ -31,11 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/DCMTK/dcmtk/commit/f9fbc4f3687a43e8342d85ef5584edf6f15f9fc9.patch";
-       hash = "sha256-8ZbcmUYjzbnFxlzKhhE11LeUmr46Mr/gkZdD9V4ocKg=";
-     })
--    # Remove when updating past 3.7.0.
-+    # Remove when updating past 3.7.1.
-     (fetchpatch {
--      name = "CVE-2026-5663.patch";
--      url = "https://github.com/DCMTK/dcmtk/commit/edbb085e45788dccaf0e64d71534cfca925784b8.patch";
--      hash = "sha256-aSK/G5zI1Zyz0aonxnbWP/W5Ra6xCBYGxgPhM+05LXs=";
-+      name = "CVE-2026-133168.patch";
-+      url = "https://github.com/DCMTK/dcmtk/commit/c22836c449bb81834fee5d883e9ebd9d7dab90b9.patch";
-+      hash = "sha256-PZ7ZmZql1svCY9yyrapLkHPN1hHW9oMymatxt4Y0m6M=";
-     })
-     # The following patches are taken from the Debian package
-     # See https://salsa.debian.org/med-team/dcmtk
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593817
+base-commit: 91bbf5076e7c43ce694b137671c57e3ab439f428
