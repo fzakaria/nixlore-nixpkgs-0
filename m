@@ -1,16 +1,31 @@
-From: "devmaxde" <devmaxde@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/matter-server migration due to deprecation
-Date: Thu, 26 Nov 2026 17:09:16 +0000
-Message-ID: <593723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.6 -> 1.0.7
+Date: Thu, 26 Nov 2026 17:11:21 +0000
+Message-ID: <593700.c7198625408@nixpkgs.nixlore.dev>
+In-Reply-To: <593700@nixpkgs.nixlore.dev>
+References: <593700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593723
-X-GitHub-Login: devmaxde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593700#issuecomment-7198625408
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As Noted in #579923 the python-matter-server is officially deprecated. There is a replacement written in Javascript called [matter-js](https://github.com/matter-js/matterjs-server). Can there at some point be an official replacement of matter-server from python to js in one of the upcoming nixos releases?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593700 --additional-package rustfs.tests`
+Commit: `7c33acf06867f437b5e6f0b078f56c1a12d55926`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/593723
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- rustfs.tests.rustfs
+
+  ✅ 1 package built:
+
+- rustfs
