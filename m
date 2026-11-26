@@ -1,40 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.e3dc-ess-modbus: remove disabled
-Date: Thu, 26 Nov 2026 19:24:21 +0000
-Message-ID: <593777.patch.9fd1377eb372@nixpkgs.nixlore.dev>
-In-Reply-To: <593777@nixpkgs.nixlore.dev>
-References: <593777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.opera: 0-unstable-2026-11-09 -> 0-unstable-2026-11-17
+Date: Thu, 26 Nov 2026 19:25:19 +0000
+Message-ID: <593746.c7201565187@nixpkgs.nixlore.dev>
+In-Reply-To: <593746@nixpkgs.nixlore.dev>
+References: <593746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593777/commits/9fd1377eb3729e05a157c0749553a1f7a3e3db85
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593746#issuecomment-7201565187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the pythonOlder restriction for version 3.12.
----
- pkgs/development/python-modules/e3dc-ess-modbus/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/e3dc-ess-modbus/default.nix b/pkgs/development/python-modules/e3dc-ess-modbus/default.nix
-index 58c06ed36459..f549e7a16ddf 100644
---- a/pkgs/development/python-modules/e3dc-ess-modbus/default.nix
-+++ b/pkgs/development/python-modules/e3dc-ess-modbus/default.nix
-@@ -7,7 +7,6 @@
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -15,8 +14,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.2.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
--
-   src = fetchFromGitHub {
-     owner = "AlCalzone";
-     repo = "e3dc-ess-modbus";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
