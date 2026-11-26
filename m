@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CImg Library: Uncontrolled Memory Allocation and Memory Leak in `_load_analyze()` via Crafted NIfTI/Analyze Header
-Date: Tue, 24 Nov 2026 23:01:23 +0000
-Message-ID: <544979.closed.1795561283@nixpkgs.nixlore.dev>
-In-Reply-To: <544979@nixpkgs.nixlore.dev>
-References: <544979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/routinator: After/Want network-online.target
+Date: Thu, 26 Nov 2026 17:31:07 +0000
+Message-ID: <544745.c7199153906@nixpkgs.nixlore.dev>
+In-Reply-To: <544745@nixpkgs.nixlore.dev>
+References: <544745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544979
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544745#issuecomment-7199153906
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The systemd unit that nlnet labs ships just specifies `After=network.target`. This makes sense, since it caches RPKI data and can serve it early that way. I don't think this change is appropriate.
