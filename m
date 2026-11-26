@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrotpm-tools: 1.1.2 -> 2.0.0
-Date: Wed, 25 Nov 2026 21:08:33 +0000
-Message-ID: <589920.merged.1795640913@nixpkgs.nixlore.dev>
-In-Reply-To: <589920@nixpkgs.nixlore.dev>
-References: <589920@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_minizinc:_2.10.1_=E2=86=92_2.11.0?=
+Date: Thu, 26 Nov 2026 06:21:46 +0000
+Message-ID: <589936.merged.1795674106@nixpkgs.nixlore.dev>
+In-Reply-To: <589936@nixpkgs.nixlore.dev>
+References: <589936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589920
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589936
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d5de76fef8b1ccfc9b59dc946ffc23828b869f8.
+Merged into master as e437f4efbde8804adc47c464f6e9cd835d8b9080.
