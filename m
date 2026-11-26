@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ihcsdk: 2.8.14 -> 2.8.15
-Date: Thu, 26 Nov 2026 18:51:57 +0000
-Message-ID: <593766.patch.3828598b4e29@nixpkgs.nixlore.dev>
-In-Reply-To: <593766@nixpkgs.nixlore.dev>
-References: <593766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] source2viewer-cli: 20.1 -> 21.1
+Date: Thu, 26 Nov 2026 18:52:25 +0000
+Message-ID: <593733.c7200945375@nixpkgs.nixlore.dev>
+In-Reply-To: <593733@nixpkgs.nixlore.dev>
+References: <593733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593766/commits/3828598b4e299589658116f4c6cc3f266f216955
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593733#issuecomment-7200945375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ihcsdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@n0rc wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/ihcsdk/default.nix b/pkgs/development/python-modules/ihcsdk/default.nix
-index 21046cc6f532..8fd289357d31 100644
---- a/pkgs/development/python-modules/ihcsdk/default.nix
-+++ b/pkgs/development/python-modules/ihcsdk/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "ihcsdk";
--  version = "2.8.14";
-+  version = "2.8.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dingusdk";
-     repo = "PythonIhcSdk";
-     tag = "v${version}";
--    hash = "sha256-ic44xX31J35ia7p3kP4+0JMCK7TAxMB50AXWttQpo1Y=";
-+    hash = "sha256-AiQhq9M+Ve6KFf0lMyAuwqJ8y/iQ/hUoDCKrFIecmA8=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: n0rc is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
