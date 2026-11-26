@@ -1,54 +1,54 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dux-greeter: fix shellcheck errors in greetd preStart
-Date: Thu, 26 Nov 2026 15:48:33 +0000
-Message-ID: <593698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dux-greeter: fix shellcheck errors in greetd preStart
+Date: Thu, 26 Nov 2026 15:48:34 +0000
+Message-ID: <593698.patch.532774a20afa@nixpkgs.nixlore.dev>
+In-Reply-To: <593698@nixpkgs.nixlore.dev>
+References: <593698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593698/commits/532774a20afa9fd7063c26e29dea3f70f0caa688
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes shellcheck build failures in `unit-script-greetd-pre-start.drv` when `services.displayManager.dux-greeter.enable = true` under `enableStrictShellChecks = true`:
-
-> **AI disclosure**: This fix and PR summary were assisted by Antigravity (Gemini 4 Hydrogen Medium), then reviewed and verified locally.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Built `systemd.units."greetd.service".unit` (including `unit-script-greetd-pre-start.drv`) with `services.displayManager.dux-greeter.enable = true`.
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Hydrogen Medium)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593698
-base-commit: 2319733f53bc7d2d2d17cb340ede445e192fa525
+ .../modules/services/display-managers/dux-greeter.nix  | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/display-managers/dux-greeter.nix b/nixos/modules/services/display-managers/dux-greeter.nix
+index 82013ca12ec1..bf0d4dc2fb16 100644
+--- a/nixos/modules/services/display-managers/dux-greeter.nix
++++ b/nixos/modules/services/display-managers/dux-greeter.nix
+@@ -325,7 +325,8 @@ in
+ 
+         if [ -f session.json ]; then
+             copy_wallpaper() {
+-                local path=$(${jq} -r ".$1 // empty" session.json)
++                local path
++                path=$(${jq} -r ".$1 // empty" session.json)
+                 if [ -f "$path" ]; then
+                     cp "$path" "$2"
+                     ${jq} ".$1 = \"${cacheDir}/$2\"" session.json > session.tmp
+@@ -334,8 +335,9 @@ in
+             }
+ 
+             copy_monitor_wallpapers() {
+-                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read monitor path; do
+-                    local dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
++                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read -r monitor path; do
++                    local dest
++                    dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
+                     if [ -f "$path" ]; then
+                         cp "$path" "$dest"
+                         ${jq} --arg m "$monitor" --arg p "${cacheDir}/$dest" ".$1[\$m] = \$p" session.json > session.tmp
+@@ -362,7 +364,7 @@ in
+         fi
+ 
+         mv dms-colors.json colors.json || :
+-        chown dms-greeter:dms-greeter * || :
++        chown dms-greeter:dms-greeter ./* || :
+       '';
+ 
+     services.displayManager.dux-greeter.configFiles = lib.mkIf (
