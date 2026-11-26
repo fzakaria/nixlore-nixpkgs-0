@@ -1,51 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clementine: 1.4.1-60-g1a3e8b56f -> 1.4.7
-Date: Thu, 26 Nov 2026 13:36:52 +0000
-Message-ID: <593637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clementine: add phanirithvij as maintainer
+Date: Thu, 26 Nov 2026 13:36:53 +0000
+Message-ID: <593637.patch.4d0a80b6d1b4@nixpkgs.nixlore.dev>
+In-Reply-To: <593637@nixpkgs.nixlore.dev>
+References: <593637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593637/commits/4d0a80b6d1b4eb45674c2de8e3c8e8971bc4d460
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am interested in adopting it, for testing subsonic api of [funkwhale](https://github.com/NixOS/nixpkgs/pull/512046), and as a normal desktop music player, it has a good fade effect when switching tracks.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593637
-base-commit: 7a7dfe5c1bf7d716b80ad039ef30b253a442d96a
+ pkgs/by-name/cl/clementine/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cl/clementine/package.nix b/pkgs/by-name/cl/clementine/package.nix
+index f4fdb5535478..950aceced27f 100644
+--- a/pkgs/by-name/cl/clementine/package.nix
++++ b/pkgs/by-name/cl/clementine/package.nix
+@@ -150,6 +150,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     mainProgram = "clementine";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ phanirithvij ];
+   };
+ })
