@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tbontb-iaq" <tbontb-iaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.26.2 -> 1.27.0
-Date: Thu, 26 Nov 2026 02:46:43 +0000
-Message-ID: <593398.merged.1795661203@nixpkgs.nixlore.dev>
-In-Reply-To: <593398@nixpkgs.nixlore.dev>
-References: <593398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-patchelf: skip statically linked PIE executables
+Date: Thu, 26 Nov 2026 02:54:31 +0000
+Message-ID: <593406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593398
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593406
+X-GitHub-Login: tbontb-iaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fc753702d3cbb88329d09a4cf7eb092c2411fe0f.
+Fixes #593403
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593406
+base-commit: b490b441b676aa37437e84a07fd0db4fea4285c3
