@@ -1,17 +1,19 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage_3: init at v3.0.0-beta1
-Date: Thu, 26 Nov 2026 18:05:52 +0000
-Message-ID: <593390.c7200049510@nixpkgs.nixlore.dev>
-In-Reply-To: <593390@nixpkgs.nixlore.dev>
-References: <593390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage-webadmin: init at v0.2.3
+Date: Thu, 26 Nov 2026 18:15:14 +0000
+Message-ID: <593395.r6078856369@nixpkgs.nixlore.dev>
+In-Reply-To: <593395@nixpkgs.nixlore.dev>
+References: <593395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593390#issuecomment-7200049510
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593395#pullrequestreview-6078856369
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should set `__structuredAttrs = true`.
+Approved.
 
-I am really excited for v3 (no need to fake anonymous access)!
+lgtm!
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
