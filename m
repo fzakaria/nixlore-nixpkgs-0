@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwpe: init at 1.6.3
-Date: Wed, 25 Nov 2026 23:41:35 +0000
-Message-ID: <530667.r6066540609@nixpkgs.nixlore.dev>
-In-Reply-To: <530667@nixpkgs.nixlore.dev>
-References: <530667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifcopenshell,python3Packages.ifcopenshell: 0.8.3 -> 0.9.0 and split package in 2
+Date: Thu, 26 Nov 2026 08:11:23 +0000
+Message-ID: <531034.c7186295707@nixpkgs.nixlore.dev>
+In-Reply-To: <531034@nixpkgs.nixlore.dev>
+References: <531034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530667#pullrequestreview-6066540609
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531034#issuecomment-7186295707
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+@autra , please resolve the conflict.
