@@ -1,71 +1,51 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] renode-bin: 1.17.0 -> 1.17.1
-Date: Thu, 26 Nov 2026 11:20:59 +0000
-Message-ID: <593577.patch.f1f39d5659cd@nixpkgs.nixlore.dev>
-In-Reply-To: <593577@nixpkgs.nixlore.dev>
-References: <593577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] zapzap: backport updates to nixos-26.05
+Date: Thu, 26 Nov 2026 11:21:32 +0000
+Message-ID: <593578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593577/commits/f1f39d5659cda643b50bb62caf9f836f68949560
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593578
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/renode/renode/releases/tag/v1.17.1
+Fixes : #591260
 
-The release targets net10.0, so use the .NET 10 runtime. .NET 8 is
-end of life.
+## Things done
 
-Add docutils, which upstream now lists in tests/requirements.txt for
-.robot.rst support.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Ref: https://github.com/NixOS/nixpkgs/issues/593430
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Assisted-by: Claude Code (claude-opus-5-5)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/re/renode-bin/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/re/renode-bin/package.nix b/pkgs/by-name/re/renode-bin/package.nix
-index b64d53eb56f5..e0bfe96bcaf9 100644
---- a/pkgs/by-name/re/renode-bin/package.nix
-+++ b/pkgs/by-name/re/renode-bin/package.nix
-@@ -30,6 +30,7 @@ let
-     with python3Packages;
-     makePythonPath [
-       construct
-+      docutils
-       psutil
-       pyyaml
-       requests
-@@ -66,11 +67,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renode";
--  version = "1.17.0";
-+  version = "1.17.1";
- 
-   src = fetchurl {
-     url = "https://github.com/renode/renode/releases/download/v${finalAttrs.version}/renode-${finalAttrs.version}.linux.tar.gz";
--    hash = "sha256-1kz/3kjnIGS6nof/NOGGy3qo2PKW3sm7vNaot2rn/XY=";
-+    hash = "sha256-1H2y296o8cR81qK2z+CMGZOdVCn62aeTnocoA4eGe74=";
-   };
- 
-   nativeBuildInputs = [
-@@ -118,13 +119,13 @@ stdenv.mkDerivation (finalAttrs: {
-     mv .renode-root $out/libexec/renode
- 
-     makeWrapper "$out/libexec/renode/renode" "$out/bin/renode" \
--      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_8_0 ]}" \
-+      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_10_0 ]}" \
-       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
-       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
-       --prefix PYTHONPATH : "${pythonLibs}" \
-       --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
-     makeWrapper "$out/libexec/renode/renode-test" "$out/bin/renode-test" \
--      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_8_0 ]}" \
-+      --prefix PATH : "$out/libexec/renode:${lib.makeBinPath [ dotnetCorePackages.runtime_10_0 ]}" \
-       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
-       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
-       --prefix PYTHONPATH : "${pythonLibs}" \
+GitHub: https://github.com/NixOS/nixpkgs/pull/593578
+base-commit: 7215a943a60f13c3a62e75bdd0bc512cbb71ea55
