@@ -1,8 +1,8 @@
 From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] anup: use finalAttrs, remove unused function arg
-Date: Thu, 26 Nov 2026 14:59:46 +0000
-Message-ID: <593675.closed.1795705186@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 14:59:52 +0000
+Message-ID: <593675.reopened.1795705192@nixpkgs.nixlore.dev>
 In-Reply-To: <593675@nixpkgs.nixlore.dev>
 References: <593675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
