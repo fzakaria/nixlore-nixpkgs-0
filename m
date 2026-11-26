@@ -1,49 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mpg123: add pkgConfigModules/testMetaPkgConfig
-Date: Thu, 26 Nov 2026 11:26:17 +0000
-Message-ID: <593579.patch.c02d5ddcd5af@nixpkgs.nixlore.dev>
-In-Reply-To: <593579@nixpkgs.nixlore.dev>
-References: <593579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dispatcharr: init at 0.34.1
+Date: Thu, 26 Nov 2026 11:29:34 +0000
+Message-ID: <593574.c7190797527@nixpkgs.nixlore.dev>
+In-Reply-To: <593574@nixpkgs.nixlore.dev>
+References: <593574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593579/commits/c02d5ddcd5af518bbba294da50bdb50733de89ab
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593574#issuecomment-7190797527
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpg123/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mpg123/package.nix b/pkgs/by-name/mp/mpg123/package.nix
-index 9654511ecf76..e535b138a017 100644
---- a/pkgs/by-name/mp/mpg123/package.nix
-+++ b/pkgs/by-name/mp/mpg123/package.nix
-@@ -15,6 +15,7 @@
-   withConplay ? !stdenv.hostPlatform.isWindows,
-   perl,
-   writeScript,
-+  testers,
- }:
- 
- assert withConplay -> !libOnly;
-@@ -92,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-           pcre2grep -o1 '<a href="download/mpg123-([0-9.]+).tar.bz2">')"
-       update-source-version ${finalAttrs.pname} "$new_version"
-     '';
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-   __structuredAttrs = true;
-@@ -102,5 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl21Only;
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [
-+      "libmpg123"
-+      "libout123"
-+      "libsyn123"
-+    ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593574`
+Commit: [`adbaaa9c6ba4a8efe209eb11db8b888bb002a2ee`](https://github.com/NixOS/nixpkgs/commit/adbaaa9c6ba4a8efe209eb11db8b888bb002a2ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/adbaaa9c6ba4a8efe209eb11db8b888bb002a2ee..pull/593574/head))
+Merge: [`e57ab3872e5a38e5cfab5aba9696cd6d4834daa8`](https://github.com/NixOS/nixpkgs/commit/e57ab3872e5a38e5cfab5aba9696cd6d4834daa8)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/45809240761/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.django-db-geventpool
+- python314Packages.django-db-geventpool
+- dispatcharr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.django-db-geventpool
+- python313Packages.django-db-geventpool
+- dispatcharr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.django-db-geventpool
+- python314Packages.django-db-geventpool
