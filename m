@@ -1,45 +1,53 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bmputil: use finalAttrs
-Date: Thu, 26 Nov 2026 15:22:15 +0000
-Message-ID: <593685.patch.dc329d28dfbf@nixpkgs.nixlore.dev>
-In-Reply-To: <593685@nixpkgs.nixlore.dev>
-References: <593685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duplicati: 2.4.1.0 -> 2.4.1.2
+Date: Thu, 26 Nov 2026 15:23:27 +0000
+Message-ID: <593686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593685/commits/dc329d28dfbf6aa34731a05301816d33b5d4735f
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593686
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bm/bmputil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/duplicati/duplicati/releases/tag/v2.4.1.1_stable_2026-11-25
 
-diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
-index 1fc4cf17e019..09c2dca621ae 100644
---- a/pkgs/by-name/bm/bmputil/package.nix
-+++ b/pkgs/by-name/bm/bmputil/package.nix
-@@ -11,14 +11,14 @@
-   oniguruma,
-   udev,
- }:
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bmputil";
-   version = "1.2.0";
- 
-   src = fetchFromCodeberg {
-     owner = "blackmagic-debug";
-     repo = "bmputil";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-WX26rDFLWtEG/BvVwPjsY3X1ebvNseEpdgJRGMynyBo=";
-   };
- 
-@@ -57,4 +57,4 @@ rustPlatform.buildRustPackage rec {
-       lib.maintainers.karstx
-     ];
-   };
--}
-+})
+I am so fed up with how every ngclient bump break the update script. Let's just fetch the pre-built one from npm.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593686
+base-commit: b29df482d521a3a52cb3d2eae1180bab2c5fe35b
