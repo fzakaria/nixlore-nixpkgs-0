@@ -1,20 +1,53 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable CoreFoundation in bundled gettext on darwin
-Date: Thu, 05 Nov 2026 13:45:20 +0000
-Message-ID: <565511.c6659563760@nixpkgs.nixlore.dev>
-In-Reply-To: <565511@nixpkgs.nixlore.dev>
-References: <565511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
+Date: Thu, 26 Nov 2026 00:11:04 +0000
+Message-ID: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565511#issuecomment-6659563760
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream reports are now on the mailing lists:
+Fixes https://github.com/NixOS/nixpkgs/issues/590447
 
-- gettext (Cc gnulib): https://lists.gnu.org/archive/html/bug-gettext/2026-11/msg00001.html
-- bash: https://lists.gnu.org/archive/html/bug-bash/2026-11/msg00004.html
+The feature these libraries provide is only enabled on Windows, so they can just be deleted.
 
-The root cause is in libintl's `setlocale()` override. When AppleLocale is a name libc rejects (e.g. `en_US@rg=fizzzz`, English with a non-default region), its `LC_MESSAGES` fallback calls `CFLocaleCopyPreferredLanguages()` on every call without caching, so it ends up calling CoreFoundation in forked children. gettext 1.0 and bash devel still have this. Until it's fixed upstream, the configure flags in this PR are a good fix for nixpkgs.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593357
+base-commit: 0f83dd8e3fe7c80210e6ae98de8fd893ee039d2f
