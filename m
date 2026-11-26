@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycoin: disable test requiring network
-Date: Wed, 25 Nov 2026 21:25:09 +0000
-Message-ID: <591034.c7175050080@nixpkgs.nixlore.dev>
-In-Reply-To: <591034@nixpkgs.nixlore.dev>
-References: <591034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.82.0 -> 0.83.2
+Date: Thu, 26 Nov 2026 11:28:09 +0000
+Message-ID: <591047.merged.1795692489@nixpkgs.nixlore.dev>
+In-Reply-To: <591047@nixpkgs.nixlore.dev>
+References: <591047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591034#issuecomment-7175050080
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591047
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593293
+Merged into master as 8870aa1a8e2e2cdb4b40e375a1ede3ca8a4ce44b.
