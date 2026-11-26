@@ -1,84 +1,49 @@
-From: "Eric Wardner" <ewardner22@gmail.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/93] tether: 0.2.37 -> 0.3.6
-Date: Thu, 26 Nov 2026 10:37:03 +0000
-Message-ID: <593545.patch.9a706547d303@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/93] zed-editor: 1.29.3 -> 1.30.2
+Date: Thu, 26 Nov 2026 10:37:04 +0000
+Message-ID: <593545.patch.8ea25d13e44c@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/9a706547d3039b5293b9ea7a76d0ee3135a4f25a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/8ea25d13e44c65353c205106e9651e61743418dc
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zackb/tether/releases/tag/v0.3.6
-Diff: https://github.com/zackb/tether/compare/v0.2.37...v0.3.6
-Assisted-by: Claude Code (Claude Fable 5.2)
 ---
- pkgs/by-name/te/tether/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/tether/package.nix b/pkgs/by-name/te/tether/package.nix
-index 2097f0931e3c..3ed55ec00d39 100644
---- a/pkgs/by-name/te/tether/package.nix
-+++ b/pkgs/by-name/te/tether/package.nix
-@@ -7,6 +7,7 @@
-   pkg-config,
-   wrapGAppsHook3,
-   avahi,
-+  ffmpeg,
-   gettext,
-   glib,
-   gtest,
-@@ -14,15 +15,17 @@
-   gtk3,
-   libnotify,
-   libsecret,
-+  ncurses,
-   nlohmann_json,
-   openssl,
-+  pipewire,
-   procps,
-   wayland,
- }:
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 6618db4ec675..73760cad450f 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -101,7 +101,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "1.29.3";
++  version = "1.30.2";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tether";
--  version = "0.2.37";
-+  version = "0.3.6";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -31,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "zackb";
-     repo = "tether";
+   outputs = [
+     "out"
+@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-kJ2yOyL9NPrYW8gxEBDgoPMhyt2z3sNj6Hj32QLKZW8=";
-+    hash = "sha256-vdAjOi9e4L7M5RfYDuyl5ipbiEK+NU0MR30khCOucLo=";
+-    hash = "sha256-RN6li+7iN8rO5B3jMUT+wg8NGfx2TwsTupqM0kjzSwY=";
++    hash = "sha256-exlXazwzBTm367MS1qMWCKazE6yZKGdt2LWhDvWeVaU=";
    };
  
    postPatch = ''
-@@ -48,18 +51,21 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+   '';
  
-   buildInputs = [
-     avahi
-+    ffmpeg
-     glib
-     gtk-layer-shell
-     gtk3
-     libnotify
-     libsecret
-+    ncurses
-     openssl
-+    pipewire
-     wayland
-   ];
+-  cargoHash = "sha256-329E+0im6LRHiTf+PztCZ3+NLPpgemGVQVZz1aa2HF0=";
++  cargoHash = "sha256-ndc/gFMFHYHqZ2N+L/thrhnFRBb+o1Ik322oXAGehPg=";
  
-   cmakeFlags = [
-     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON" "${nlohmann_json.src}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
-     (lib.cmakeFeature "TETHER_VERSION" finalAttrs.version)
-     (lib.cmakeFeature "CHROME_MESSAGING_DIR" "etc/chromium/native-messaging-hosts")
+   __structuredAttrs = true;
+ 
