@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alt-tab-macos: bump, adopt
-Date: Thu, 26 Nov 2026 07:28:12 +0000
-Message-ID: <591551.merged.1795678092@nixpkgs.nixlore.dev>
-In-Reply-To: <591551@nixpkgs.nixlore.dev>
-References: <591551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folo: 1.14.0 -> 1.18.0
+Date: Thu, 26 Nov 2026 18:15:35 +0000
+Message-ID: <591521.r6078859841@nixpkgs.nixlore.dev>
+In-Reply-To: <591521@nixpkgs.nixlore.dev>
+References: <591521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591551
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591521#pullrequestreview-6078859841
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31e57fce9299500b8ef02e16e5ddfeb02c1dcbd3.
+Approved.
+
+Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
