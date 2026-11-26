@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: fix build
-Date: Thu, 26 Nov 2026 17:09:18 +0000
-Message-ID: <593285.c7198576142@nixpkgs.nixlore.dev>
-In-Reply-To: <593285@nixpkgs.nixlore.dev>
-References: <593285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pycoin: disable test requiring network
+Date: Thu, 26 Nov 2026 17:51:33 +0000
+Message-ID: <593293.c7199773820@nixpkgs.nixlore.dev>
+In-Reply-To: <593293@nixpkgs.nixlore.dev>
+References: <593293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593285#issuecomment-7198576142
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593293#issuecomment-7199773820
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593722
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593293`
+Commit: `688a1e519e0f304e28dacc307c1f05efc372b314`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- pycoin (python314Packages.pycoin)
+- python313Packages.pycoin
