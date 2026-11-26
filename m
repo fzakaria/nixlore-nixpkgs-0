@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.automate-home: 0.9.1 -> 0.9.1-unstable-2026-11-15
-Date: Thu, 26 Nov 2026 11:12:04 +0000
-Message-ID: <593384.merged.1795691524@nixpkgs.nixlore.dev>
-In-Reply-To: <593384@nixpkgs.nixlore.dev>
-References: <593384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: fix patch hash
+Date: Thu, 26 Nov 2026 11:22:50 +0000
+Message-ID: <593423.c7190651298@nixpkgs.nixlore.dev>
+In-Reply-To: <593423@nixpkgs.nixlore.dev>
+References: <593423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593384
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593423#issuecomment-7190651298
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86543ca6e38a310d12e32e92485b78a2a46f1c7b.
+It won't invalidate the path.  But it'll trigger a rebuild so I would least know the hash is wrong.
