@@ -1,16 +1,30 @@
-From: "hello-smile6" <hello-smile6@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix UMask for systemd units
-Date: Thu, 26 Nov 2026 13:07:11 +0000
-Message-ID: <593572.c7192900855@nixpkgs.nixlore.dev>
-In-Reply-To: <593572@nixpkgs.nixlore.dev>
-References: <593572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.37.3 -> 1.37.4
+Date: Thu, 26 Nov 2026 13:07:53 +0000
+Message-ID: <593587.c7192917042@nixpkgs.nixlore.dev>
+In-Reply-To: <593587@nixpkgs.nixlore.dev>
+References: <593587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593572#issuecomment-7192900855
-X-GitHub-Login: hello-smile6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593587#issuecomment-7192917042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/e3be0610f6c1b2c223f965f61f253d2b9f395a36/nixos/modules/services/web-servers/nginx/default.nix#L1675
-Technically out of scope, but for lines like this, would it perhaps be useful to have a helper function in lib that allows bit-level combination of multiple strings and outputs the result as a string in `outPath`? Sorry if this is rude to suggest, I am not aware of any relevant policies for modifying lib
+@saschagrunert wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
