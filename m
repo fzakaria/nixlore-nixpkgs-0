@@ -1,24 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4: build web UI from source
-Date: Thu, 26 Nov 2026 02:11:35 +0000
-Message-ID: <593345.rc4703127635@nixpkgs.nixlore.dev>
-In-Reply-To: <593345.rc4702337469@nixpkgs.nixlore.dev>
-References: <593345@nixpkgs.nixlore.dev> <593345.rc4702337469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-oscilloscope: fix build with glibc 2.44
+Date: Thu, 26 Nov 2026 02:37:56 +0000
+Message-ID: <593261.r6067819886@nixpkgs.nixlore.dev>
+In-Reply-To: <593261@nixpkgs.nixlore.dev>
+References: <593261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593345#discussion_r4703127635
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593261#pullrequestreview-6067819886
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/transmission_4/package.nix b/pkgs/by-name/tr/transmission_4/package.nix
-> @@ -214,6 +236,13 @@ stdenv.mkDerivation (finalAttrs: {
->        makeWrapper $out/Applications/Transmission.app/Contents/MacOS/Transmission $out/bin/transmission-mac
->      '';
->  
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [
-> +      "--subpackage"
+Approved.
 
-Ah no, then it's ok probably.
+Fixed the build on my machine, nice fix!
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
