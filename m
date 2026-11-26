@@ -1,44 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrb-338: init at 2026.1204.1105
-Date: Thu, 26 Nov 2026 21:24:01 +0000
-Message-ID: <593842.c7203689045@nixpkgs.nixlore.dev>
-In-Reply-To: <593842@nixpkgs.nixlore.dev>
-References: <593842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] apps2samsung: 3.2.1 -> 3.3.1
+Date: Thu, 26 Nov 2026 21:25:15 +0000
+Message-ID: <593846.c7203709190@nixpkgs.nixlore.dev>
+In-Reply-To: <593846@nixpkgs.nixlore.dev>
+References: <593846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593842#issuecomment-7203689045
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593846#issuecomment-7203709190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@schembriaiden wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: schembriaiden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: schembriaiden is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 593842`
-Commit: [`e651019f2b2d1242e84b4d9b7ce803128b98975c`](https://github.com/NixOS/nixpkgs/commit/e651019f2b2d1242e84b4d9b7ce803128b98975c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e651019f2b2d1242e84b4d9b7ce803128b98975c..pull/593842/head))
-Merge: [`3e148d33a1dd2d0d8c5b6b7d2fd8b76d16f67069`](https://github.com/NixOS/nixpkgs/commit/3e148d33a1dd2d0d8c5b6b7d2fd8b76d16f67069)
-
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/45894876733/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- openrb-338
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- openrb-338
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
