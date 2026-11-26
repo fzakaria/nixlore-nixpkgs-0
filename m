@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.19.6 -> 1.19.7
-Date: Thu, 26 Nov 2026 00:03:42 +0000
-Message-ID: <593296.c7178351994@nixpkgs.nixlore.dev>
-In-Reply-To: <593296@nixpkgs.nixlore.dev>
-References: <593296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] cryptomator: 1.19.6 -> 1.19.7
+Date: Thu, 26 Nov 2026 00:03:49 +0000
+Message-ID: <593352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593296#issuecomment-7178351994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593352
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #593351
+Bot-based backport to `release-26.11`, triggered by a label in #593296.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593352
+base-commit: 823a281b8fec58291825dfdab54b1a34fb48dc5b
