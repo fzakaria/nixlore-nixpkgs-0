@@ -1,174 +1,46 @@
-From: =?utf-8?q?Cl=C3=A9ment_DOUIN?= <clement.douin@posteo.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carillon: init at 1.0.0
-Date: Thu, 26 Nov 2026 21:52:07 +0000
-Message-ID: <593873.patch.a833684afa79@nixpkgs.nixlore.dev>
-In-Reply-To: <593873@nixpkgs.nixlore.dev>
-References: <593873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cardamum: init at 1.0.0
+Date: Thu, 26 Nov 2026 21:52:26 +0000
+Message-ID: <593850.c7204144733@nixpkgs.nixlore.dev>
+In-Reply-To: <593850@nixpkgs.nixlore.dev>
+References: <593850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593873/commits/a833684afa79e01aa7097952ae7170ab63bf3b7d
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593850#issuecomment-7204144733
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/carillon/package.nix | 149 +++++++++++++++++++++++++++
- 1 file changed, 149 insertions(+)
- create mode 100644 pkgs/by-name/ca/carillon/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/carillon/package.nix b/pkgs/by-name/ca/carillon/package.nix
-new file mode 100644
-index 000000000000..a3e59f23d683
---- /dev/null
-+++ b/pkgs/by-name/ca/carillon/package.nix
-@@ -0,0 +1,149 @@
-+{
-+  aws-lc,
-+  buildFeatures ? [ ],
-+  buildNoDefaultFeatures ? false,
-+  buildPackages,
-+  dbus,
-+  fetchFromGitHub,
-+  installManPages ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-+  installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-+  installShellFiles,
-+  lib,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  sqlite,
-+  stdenv,
-+  windows,
-+}:
-+
-+let
-+  nativeTls = builtins.elem "native-tls" buildFeatures;
-+  rustlsAws = builtins.elem "rustls-aws" buildFeatures;
-+  pimdir = !buildNoDefaultFeatures || builtins.elem "pimdir" buildFeatures;
-+  notify = !buildNoDefaultFeatures || builtins.elem "notify" buildFeatures;
-+  vendored =
-+    stdenv.hostPlatform.isWindows || !buildNoDefaultFeatures || builtins.elem "vendored" buildFeatures;
-+  systemDbus = notify && !vendored;
-+
-+  # dbus calls libgcc outline atomics that the static aarch64 link cannot
-+  # resolve (__aarch64_ldset4_sync & co), so inline them instead.
-+  dbus' =
-+    if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64 then
-+      dbus.overrideAttrs (old: {
-+        env = (old.env or { }) // {
-+          NIX_CFLAGS_COMPILE = (old.env.NIX_CFLAGS_COMPILE or "") + " -mno-outline-atomics";
-+        };
-+      })
-+    else
-+      dbus;
-+
-+  # nixpkgs' mingw sqlite fails its pthread probe and compiles
-+  # single-threaded, defining no sqlite3_mutex_* rusqlite links against
-+  sqlite' =
-+    if stdenv.hostPlatform.isWindows then
-+      sqlite.overrideAttrs (old: {
-+        buildInputs = (old.buildInputs or [ ]) ++ [ windows.pthreads ];
-+      })
-+    else
-+      sqlite;
-+
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  inherit buildNoDefaultFeatures;
-+
-+  pname = "carillon";
-+  version = "1.0.0";
-+  cargoHash = "sha256-vBaGQRU8a6oVwBepY2KR3jFPa7nNI+uefc/M52dT3P0=";
-+
-+  src = fetchFromGitHub {
-+    owner = "pimalaya";
-+    repo = "carillon";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gYTJZunepbfEOgiMH5ovE95X19M2FIp6z3SBC7zDDcQ=";
-+  };
-+
-+  env = {
-+    # pkg-config hands the linker libdbus and libsqlite3 but no rpath,
-+    # leaving a binary that cannot find them: not in postInstall, which runs
-+    # it, nor once installed.
-+    NIX_LDFLAGS = lib.concatStringsSep " " (
-+      lib.optional systemDbus ("-rpath " + lib.getLib dbus' + "/lib")
-+      ++ [ ("-rpath " + lib.getLib sqlite' + "/lib") ]
-+    );
-+
-+    # openssl should not be provided by vendors, not even on windows
-+    OPENSSL_NO_VENDOR = 1;
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+  ];
-+
-+  buildInputs =
-+    lib.optional pimdir sqlite'
-+    ++ lib.optional nativeTls openssl
-+    ++ lib.optional rustlsAws aws-lc
-+    ++ lib.optional systemDbus dbus';
-+
-+  buildFeatures =
-+    buildFeatures
-+    # dbus is provided by vendors on windows
-+    ++ lib.optional stdenv.hostPlatform.isWindows "vendored";
-+
-+  # the tests' dev-dependencies link sqlite, whatever the features
-+  checkInputs = [ sqlite' ];
-+
-+  postInstall =
-+    let
-+      exe =
-+        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-+          "$out/bin/carillon"
-+        else
-+          lib.getExe buildPackages.carillon;
-+    in
-+    ''
-+      mkdir -p $out/share/{completions,man,schemas}
-+      install -Dm644 config.sample.toml "$out"/share/doc/carillon/config.sample.toml
-+      ${exe} completion -d "$out"/share/completions bash elvish fish powershell zsh
-+      ${exe} manual -d "$out"/share/man
-+      ${exe} json-schema -d "$out"/share/schemas
-+    ''
-+    + lib.optionalString installManPages ''
-+      installManPage "$out"/share/man/*
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      mkdir -p "$out"/lib/systemd/user
-+      substitute assets/carillon@.service "$out"/lib/systemd/user/carillon@.service \
-+        --replace-fail %install_dir% "$out"/bin
-+    ''
-+    + lib.optionalString installShellCompletions ''
-+      installShellCompletion --cmd carillon \
-+        --bash "$out"/share/completions/carillon.bash \
-+        --fish "$out"/share/completions/carillon.fish \
-+        --zsh "$out"/share/completions/_carillon
-+    '';
-+
-+  # disable impure integration tests: they bind sockets and spawn processes
-+  cargoTestFlags = [ "--bins" ];
-+
-+  # some unit tests require network, should be fixed for next release
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "CLI to watch PIM collection changes";
-+    mainProgram = "carillon";
-+    homepage = "https://github.com/pimalaya/carillon";
-+    changelog = "https://github.com/pimalaya/carillon/releases/tag/${finalAttrs.src.tag}";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        asl20
-+        mit
-+      ];
-+    maintainers = with lib.maintainers; [ soywod ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593850`
+Commit: [`536a29864feb7936e140a9c9131dd14399e37ea4`](https://github.com/NixOS/nixpkgs/commit/536a29864feb7936e140a9c9131dd14399e37ea4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/536a29864feb7936e140a9c9131dd14399e37ea4..pull/593850/head))
+Merge: [`73664b2824f241d38e32acc4c694fa75c3f99d81`](https://github.com/NixOS/nixpkgs/commit/73664b2824f241d38e32acc4c694fa75c3f99d81)
+
+Triggered by @soywod (10437171)
+Logs: https://github.com/soywod/nixpkgs-review-gha/actions/runs/45899581068/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cardamum
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cardamum
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cardamum
