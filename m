@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.40.17 -> 0.40.18
-Date: Thu, 26 Nov 2026 07:15:43 +0000
-Message-ID: <593355.merged.1795677343@nixpkgs.nixlore.dev>
-In-Reply-To: <593355@nixpkgs.nixlore.dev>
-References: <593355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterjs-server: 1.5.5 -> 1.6.1
+Date: Thu, 26 Nov 2026 07:48:21 +0000
+Message-ID: <593353.c7185853931@nixpkgs.nixlore.dev>
+In-Reply-To: <593353@nixpkgs.nixlore.dev>
+References: <593353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593355
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593353#issuecomment-7185853931
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35046314d571722ba6e1eb333de06ba7cd79e698.
+https://github.com/NixOS/nixpkgs/pull/592217
