@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-dynamic-dns: 4.5.15 -> 4.5.16
-Date: Thu, 26 Nov 2026 03:40:28 +0000
-Message-ID: <593418.patch.42326d065cb3@nixpkgs.nixlore.dev>
-In-Reply-To: <593418@nixpkgs.nixlore.dev>
-References: <593418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shopify-spy: 0.4.1 -> 0.5.0
+Date: Thu, 26 Nov 2026 03:41:51 +0000
+Message-ID: <593397.c7181944705@nixpkgs.nixlore.dev>
+In-Reply-To: <593397@nixpkgs.nixlore.dev>
+References: <593397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593418/commits/42326d065cb357546166326c55ca9a18afd0213e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593397#issuecomment-7181944705
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-index fc2506698a2d..c134dc883785 100644
---- a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-@@ -6,7 +6,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cloudflare-dynamic-dns";
--  version = "4.5.15";
-+  version = "4.5.16";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
-     owner = "zebradil";
-     repo = "cloudflare-dynamic-dns";
-     tag = finalAttrs.version;
--    hash = "sha256-gWOFnv/MekcPR2F14tZwtzrw6NM4X7yJ6Ji3QhzXcx8=";
-+    hash = "sha256-nQChIAhCyQ4TuP5rUqmWfl3ODNizbBsRWssu3L5URLE=";
-   };
- 
--  vendorHash = "sha256-X7cs5Wq7ZrUQj9jb9CnPDl4M6Se9BiNDuvfnycXu3QU=";
-+  vendorHash = "sha256-V0o6Zv8lKwDKzFvKdV37pxlHrZZcuzKRsv0kHtHpp2I=";
- 
-   subPackages = ".";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593397 --tests`
+Commit: [`0db5a34a05d4a5e4ea4d0d52ec0de8fd368cf9c4`](https://github.com/NixOS/nixpkgs/commit/0db5a34a05d4a5e4ea4d0d52ec0de8fd368cf9c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0db5a34a05d4a5e4ea4d0d52ec0de8fd368cf9c4..pull/593397/head))
+Merge: [`583c7dbe12774a600b807da20de61ab2d168eafd`](https://github.com/NixOS/nixpkgs/commit/583c7dbe12774a600b807da20de61ab2d168eafd)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/45750203355/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 3 packages built:
+
+- python313Packages.shopify-spy
+- python314Packages.shopify-spy
+- shopify-spy
