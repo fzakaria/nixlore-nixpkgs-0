@@ -1,53 +1,92 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tile-ble: init at 0.1.0
-Date: Thu, 26 Nov 2026 20:09:01 +0000
-Message-ID: <593812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tile-ble: init at 0.1.0
+Date: Thu, 26 Nov 2026 20:09:02 +0000
+Message-ID: <593812.patch.b13a814d44ed@nixpkgs.nixlore.dev>
+In-Reply-To: <593812@nixpkgs.nixlore.dev>
+References: <593812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593812/commits/b13a814d44ed1c784cfa68786ca44e1ccc90758d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/tile-ble/0.1.0/
-- https://github.com/joostlek/python-tile-ble
-- https://rc.home-assistant.io/integrations/tile_ble/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593812
-base-commit: 2885a2f2302fc6c4a38a3424133872daf94137ce
+ .../python-modules/tile-ble/default.nix       | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tile-ble/default.nix
+
+diff --git a/pkgs/development/python-modules/tile-ble/default.nix b/pkgs/development/python-modules/tile-ble/default.nix
+new file mode 100644
+index 000000000000..7c0c12deebaf
+--- /dev/null
++++ b/pkgs/development/python-modules/tile-ble/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  aiohttp,
++  bleak,
++  bleak-retry-connector,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  syrupy,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "tile-ble";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "joostlek";
++    repo = "python-tile-ble";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZlSH9X4IvRR4Hlm1GUh3Q8o362DyqLHoFuyjZdqBLZ4=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    bleak
++    bleak-retry-connector
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++    syrupy
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "tile_ble" ];
++
++  meta = {
++    description = "Asynchronous Python client for Tile trackers over Bluetooth";
++    homepage = "https://github.com/joostlek/python-tile-ble";
++    changelog = "https://github.com/joostlek/python-tile-ble/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7121237a7df..81196f07ce63 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21108,6 +21108,8 @@ self: super: with self; {
+ 
+   tiktoken = callPackage ../development/python-modules/tiktoken { };
+ 
++  tile-ble = callPackage ../development/python-modules/tile-ble { };
++
+   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
+ 
+   tilelang = callPackage ../development/python-modules/tilelang { };
