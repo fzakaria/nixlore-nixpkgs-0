@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.installer: 1.0.1 -> 1.1.0
-Date: Wed, 25 Nov 2026 19:05:10 +0000
-Message-ID: <590216.merged.1795633510@nixpkgs.nixlore.dev>
-In-Reply-To: <590216@nixpkgs.nixlore.dev>
-References: <590216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
+Date: Thu, 26 Nov 2026 03:25:45 +0000
+Message-ID: <590151.c7181710879@nixpkgs.nixlore.dev>
+In-Reply-To: <590151@nixpkgs.nixlore.dev>
+References: <590151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590216
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#issuecomment-7181710879
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 10c999ac4fd4b78817e4c6e27126ba5ae8c0e365.
+@amarshall @adamcstephens @ThinkChaos Please take another look at my admendments
