@@ -1,48 +1,16 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "hello-smile6" <hello-smile6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-headers: enable strictDeps, structuredAttrs, modernize
-Date: Thu, 26 Nov 2026 13:06:36 +0000
-Message-ID: <593614.patch.28c99d9cb6c3@nixpkgs.nixlore.dev>
-In-Reply-To: <593614@nixpkgs.nixlore.dev>
-References: <593614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix UMask for systemd units
+Date: Thu, 26 Nov 2026 13:07:11 +0000
+Message-ID: <593572.c7192900855@nixpkgs.nixlore.dev>
+In-Reply-To: <593572@nixpkgs.nixlore.dev>
+References: <593572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593614/commits/28c99d9cb6c3522da7163fd7726bae7fca2850e6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593572#issuecomment-7192900855
+X-GitHub-Login: hello-smile6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencl-headers/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/opencl-headers/package.nix b/pkgs/by-name/op/opencl-headers/package.nix
-index 52082350a991..64affc07b66a 100644
---- a/pkgs/by-name/op/opencl-headers/package.nix
-+++ b/pkgs/by-name/op/opencl-headers/package.nix
-@@ -17,12 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-Headers";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-qL8lFtjj+rYTsNz9RALx3pIlugAkcwclbGW7VIiijXk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qL8lFtjj+rYTsNz9RALx3pIlugAkcwclbGW7VIiijXk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  strictDeps = true;
-+
-   passthru.tests = {
-     inherit
-       ocl-icd
-@@ -36,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Khronos OpenCL headers version ${finalAttrs.version}";
-     homepage = "https://www.khronos.org/registry/cl/";
+https://github.com/NixOS/nixpkgs/blob/e3be0610f6c1b2c223f965f61f253d2b9f395a36/nixos/modules/services/web-servers/nginx/default.nix#L1675
+Technically out of scope, but for lines like this, would it perhaps be useful to have a helper function in lib that allows bit-level combination of multiple strings and outputs the result as a string in `outPath`? Sorry if this is rude to suggest, I am not aware of any relevant policies for modifying lib
