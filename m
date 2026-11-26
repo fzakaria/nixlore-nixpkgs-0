@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2026-09-02 -> 0-unstable-2026-11-22
-Date: Thu, 26 Nov 2026 03:04:39 +0000
-Message-ID: <593349.rc4703430754@nixpkgs.nixlore.dev>
-In-Reply-To: <593349.patch.5b50600ac733@nixpkgs.nixlore.dev>
-References: <593349@nixpkgs.nixlore.dev> <593349.patch.5b50600ac733@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 03:14:41 +0000
+Message-ID: <593349.rc4703487806@nixpkgs.nixlore.dev>
+In-Reply-To: <593349.rc4703430754@nixpkgs.nixlore.dev>
+References: <593349@nixpkgs.nixlore.dev> <593349.rc4703430754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593349#discussion_r4703430754
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593349#discussion_r4703487806
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/libretro/mame2010-libretro/pull/176
 > +    ./mame2010-path-default-slash.patch
 
-Would it be simpler to use `substituteInPlace`?
+Maybe. But I sent that patch upstream since it is not fixed there yet and I vendored it because the PR is still open.
+AFAIK the update bot can remove it cleanly after it is merged upstream too.
