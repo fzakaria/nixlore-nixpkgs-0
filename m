@@ -1,32 +1,24 @@
-From: "emilycares" <emilydoescare@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pngoptimizer: Fix build, ignore warning
-Date: Thu, 26 Nov 2026 19:50:13 +0000
-Message-ID: <593794.patch.815db172dcb2@nixpkgs.nixlore.dev>
-In-Reply-To: <593794@nixpkgs.nixlore.dev>
-References: <593794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] lely-core: Fix build, ignore warning
+Date: Thu, 26 Nov 2026 19:51:05 +0000
+Message-ID: <593795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593794/commits/815db172dcb24c9d9bc198a0ece79d8e74e2a580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593795
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b4987ba5c17016d4df3c3e832a44c2c17d86f74)
----
- pkgs/by-name/pn/pngoptimizer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591650.
 
-diff --git a/pkgs/by-name/pn/pngoptimizer/package.nix b/pkgs/by-name/pn/pngoptimizer/package.nix
-index c1c4b6c70473..a154e1f34bbf 100644
---- a/pkgs/by-name/pn/pngoptimizer/package.nix
-+++ b/pkgs/by-name/pn/pngoptimizer/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   # Fix build with GCC 15
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=old-style-definition";
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=old-style-definition -Wno-error=unused-but-set-variable";
- 
-   postInstall = ''
-     mv $out/usr/bin $out/bin
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593795
+base-commit: 91bbf5076e7c43ce694b137671c57e3ab439f428
