@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] transmission_4: build web UI from source
-Date: Thu, 26 Nov 2026 03:45:11 +0000
-Message-ID: <593414.merged.1795664711@nixpkgs.nixlore.dev>
-In-Reply-To: <593414@nixpkgs.nixlore.dev>
-References: <593414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shopify-spy: 0.4.1 -> 0.5.0
+Date: Thu, 26 Nov 2026 03:46:01 +0000
+Message-ID: <593397.r6068274228@nixpkgs.nixlore.dev>
+In-Reply-To: <593397@nixpkgs.nixlore.dev>
+References: <593397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593414
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593397#pullrequestreview-6068274228
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 37f66a521523053e398470e26792a0b2446e46ac.
+Approved.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
