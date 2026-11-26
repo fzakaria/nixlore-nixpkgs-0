@@ -1,24 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] headscale: 0.29.7 -> 0.29.8
-Date: Thu, 26 Nov 2026 22:25:48 +0000
-Message-ID: <593884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: 0.29.7 -> 0.29.8
+Date: Thu, 26 Nov 2026 22:25:49 +0000
+Message-ID: <593884.patch.f60e053e5c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <593884@nixpkgs.nixlore.dev>
+References: <593884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593884/commits/f60e053e5c7f979a1efa1c7668e39321d5a38d9c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #593716.
+Diff: https://github.com/juanfont/headscale/compare/v0.29.7...v0.29.8
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/juanfont/headscale/releases/tag/v0.29.8
+(cherry picked from commit ff6bc52186fe3155f94fc754d96da4b9ec27adb0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593884
-base-commit: 4982bd877a9cc3f65b560f3d443c2c60f3d3c200
+ pkgs/by-name/he/headscale/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 7e901eb535a9..4d40d4d22f35 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -5,19 +5,20 @@
+   installShellFiles,
+   iana-etc,
+   libredirect,
++  nix-update-script,
+   nixosTests,
+   postgresql,
+   stdenv,
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "headscale";
+-  version = "0.29.7";
++  version = "0.29.8";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PmbCdLDqBfz8iqnGRU3XWQU7gvrQ/jeAdYc3mvvjWGk=";
++    hash = "sha256-hb57o443dOI0PL0BiatIO0LjvjH5dOgjPXGNLCg8p0c=";
+   };
+ 
+   postPatch = ''
+@@ -50,10 +51,15 @@ buildGo127Module (finalAttrs: {
+       --zsh <($out/bin/headscale completion zsh)
+   '';
+ 
+-  passthru.tests = { inherit (nixosTests) headscale; };
++  passthru = {
++    tests = { inherit (nixosTests) headscale; };
++
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
++  };
+ 
+   meta = {
+     homepage = "https://github.com/juanfont/headscale";
++    changelog = "https://github.com/juanfont/headscale/releases/tag/v${finalAttrs.version}";
+     description = "Open source, self-hosted implementation of the Tailscale control server";
+     longDescription = ''
+       Tailscale is a modern VPN built on top of Wireguard. It works like an
