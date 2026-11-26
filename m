@@ -1,30 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tkmm: 2.0.0-beta3 -> 2.2.2, modernize, use .NET 10
-Date: Thu, 26 Nov 2026 20:54:41 +0000
-Message-ID: <593813.c7203196377@nixpkgs.nixlore.dev>
-In-Reply-To: <593813@nixpkgs.nixlore.dev>
-References: <593813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] qr-backup: use graphicsmagick-imagemagick-compat, drop reference to pkgs
+Date: Thu, 26 Nov 2026 20:54:52 +0000
+Message-ID: <593832.r6080387016@nixpkgs.nixlore.dev>
+In-Reply-To: <593832@nixpkgs.nixlore.dev>
+References: <593832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593813#issuecomment-7203196377
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593832#pullrequestreview-6080387016
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 593813`
-Commit: [`e17dd4fb017495e58eac1880765b622572805b56`](https://github.com/NixOS/nixpkgs/commit/e17dd4fb017495e58eac1880765b622572805b56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e17dd4fb017495e58eac1880765b622572805b56..pull/593813/head))
-Merge: [`8c8395fb2ff3abd4cd10144460b3a597458eedf7`](https://github.com/NixOS/nixpkgs/commit/8c8395fb2ff3abd4cd10144460b3a597458eedf7)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/45893643622/attempts/1
+Command: `nixpkgs-review pr 593832`
+Commit: `2a24d3400f7d0b97ec697f7472546539f0ce6298`
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `x86_64-linux`
 
-- tkmm
+  ✅ 1 package built:
+
+- qr-backup
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
