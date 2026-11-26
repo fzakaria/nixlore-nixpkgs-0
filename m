@@ -1,58 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cartography: init at 0.145.0
-Date: Thu, 26 Nov 2026 00:17:05 +0000
-Message-ID: <593360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.workos: init at 10.9.0
+Date: Thu, 26 Nov 2026 00:17:06 +0000
+Message-ID: <593360.patch.1b5d0d4c1c18@nixpkgs.nixlore.dev>
+In-Reply-To: <593360@nixpkgs.nixlore.dev>
+References: <593360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593360/commits/1b5d0d4c1c18b03b215478ed2bd43cb6fd3bebdb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool that pulls infrastructure assets and their relationships
-into a Neo4j graph database
+Python SDK for interacting with the WorkOS API
 
-https://github.com/cartography-cncf/cartography
-
-Depends on https://github.com/NixOS/nixpkgs/pull/593138, https://github.com/NixOS/nixpkgs/pull/592960
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/workos/workos-python
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593360
-base-commit: b8127609b3533df9df7467938728ee3fb47a3dce
+ .../python-modules/workos/default.nix         | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/workos/default.nix
+
+diff --git a/pkgs/development/python-modules/workos/default.nix b/pkgs/development/python-modules/workos/default.nix
+new file mode 100644
+index 000000000000..88ccb52bb463
+--- /dev/null
++++ b/pkgs/development/python-modules/workos/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  fetchFromGitHub,
++  httpx2,
++  nix-update-script,
++  pyjwt,
++  pytest-asyncio,
++  pytestCheckHook,
++  typing-extensions,
++  uv-build,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "workos";
++  version = "10.9.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "workos";
++    repo = "workos-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-NF7D93EhquwdnPd2mQpgRhXnaT5lLoTJx+CGMMKAkXc=";
++  };
++
++  build-system = [ uv-build ];
++
++  dependencies = [
++    cryptography
++    httpx2
++    pyjwt
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "workos" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Python SDK for interacting with the WorkOS API";
++    homepage = "https://github.com/workos/workos-python";
++    changelog = "https://github.com/workos/workos-python/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7121237a7df..b780fb3e49f1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23109,6 +23109,8 @@ self: super: with self; {
+ 
+   wordninja = callPackage ../development/python-modules/wordninja { };
+ 
++  workos = callPackage ../development/python-modules/workos { };
++
+   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
+ 
+   wrapcco = callPackage ../development/python-modules/wrapcco { };
