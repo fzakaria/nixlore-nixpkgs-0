@@ -1,32 +1,52 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plymouth: detect theme dependencies by directory
-Date: Thu, 26 Nov 2026 14:25:33 +0000
-Message-ID: <593655.patch.bb86ac9d9376@nixpkgs.nixlore.dev>
-In-Reply-To: <593655@nixpkgs.nixlore.dev>
-References: <593655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradient: 2.0.1 -> 2.1.0
+Date: Thu, 26 Nov 2026 14:26:02 +0000
+Message-ID: <593656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593655/commits/bb86ac9d93765d133ba9748a8beb2acf7c3671f7
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593656
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- nixos/modules/system/boot/plymouth.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bump gradient, gradient-cli and gradient-frontend to 2.1.0 and update the credential names of the NixOS module for 2.1.0 
+Changelog: https://github.com/wavelens/gradient/releases/tag/v2.1.0
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 6a7772b64404..ab56f6fbdaf2 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -263,7 +263,7 @@ in
-             mkdir -p $out/${cfg.theme}
-             cp -r ${themesEnv}/share/plymouth/themes/${cfg.theme}/* $out/${cfg.theme}
-             # Copy more themes if the theme depends on others
--            for theme in $(grep -hRo '/share/plymouth/themes/.*$' $out | xargs -n1 basename); do
-+            for theme in $(grep -hREo '/share/plymouth/themes/[^/[:space:]]+' "$out" | cut -d/ -f5 | sort -u); do
-                 if [[ -d "${themesEnv}/share/plymouth/themes/$theme" ]]; then
-                     if [[ ! -d "$out/$theme" ]]; then
-                       echo "Adding dependent theme: $theme"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593656
+base-commit: 676ac2a966195329fb3e6dc325fc65c61927570a
