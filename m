@@ -1,13 +1,13 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rasdaemon: 0.8.4 -> 0.8.5
-Date: Thu, 26 Nov 2026 03:54:42 +0000
-Message-ID: <593421.c7182129712@nixpkgs.nixlore.dev>
-In-Reply-To: <593421@nixpkgs.nixlore.dev>
-References: <593421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: fix patch hash
+Date: Thu, 26 Nov 2026 03:54:47 +0000
+Message-ID: <593423.c7182130832@nixpkgs.nixlore.dev>
+In-Reply-To: <593423@nixpkgs.nixlore.dev>
+References: <593423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593421#issuecomment-7182129712
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593423#issuecomment-7182130832
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 593421`
-Commit: [`ffcac204f687b5d1dd0541f8692ad8535c37d580`](https://github.com/NixOS/nixpkgs/commit/ffcac204f687b5d1dd0541f8692ad8535c37d580) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffcac204f687b5d1dd0541f8692ad8535c37d580..pull/593421/head))
-Merge: [`85f7c6ce40b4af6816cb0550354745bf24a58e07`](https://github.com/NixOS/nixpkgs/commit/85f7c6ce40b4af6816cb0550354745bf24a58e07)
+Command: `nixpkgs-review pr 593423 -p dbus-broker`
+Commit: [`84346c959cc7d54f8846b4704e00e4effafebcb4`](https://github.com/NixOS/nixpkgs/commit/84346c959cc7d54f8846b4704e00e4effafebcb4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84346c959cc7d54f8846b4704e00e4effafebcb4..pull/593423/head))
+Merge: [`86d18486a3859fbf2137d77fcb1c5d26fb29e72f`](https://github.com/NixOS/nixpkgs/commit/86d18486a3859fbf2137d77fcb1c5d26fb29e72f)
 
-Triggered by @n0099 (13030387)
-Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/45751632885/attempts/1
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/45751513139/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- rasdaemon (error-inject.edac-inject)
+- dbus-broker
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- rasdaemon (error-inject.edac-inject)
+- dbus-broker
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- dbus-broker
