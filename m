@@ -1,27 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "sorooris" <sorooris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi: 21.2 -> 22.0
-Date: Thu, 26 Nov 2026 06:45:29 +0000
-Message-ID: <592915.rc4704767414@nixpkgs.nixlore.dev>
-In-Reply-To: <592915.rc4698001137@nixpkgs.nixlore.dev>
-References: <592915@nixpkgs.nixlore.dev> <592915.rc4698001137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civicrm: 6.20.0 -> 6.20.1
+Date: Thu, 26 Nov 2026 09:51:18 +0000
+Message-ID: <592851.r6071875823@nixpkgs.nixlore.dev>
+In-Reply-To: <592851@nixpkgs.nixlore.dev>
+References: <592851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915#discussion_r4704767414
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592851#pullrequestreview-6071875823
+X-GitHub-Login: sorooris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-> @@ -144,25 +146,19 @@ let
-> [...]
->    # We can build these externally but FindLibDvd.cmake forces us to build it
->    # them, so we currently just use them for the src.
-> -  libdvdcss = fetchFromGitHub {
-> -    owner = "xbmc";
-> -    repo = "libdvdcss";
-> -    rev = "1.4.3-Next-Nexus-Alpha2-2";
-> -    hash = "sha256-CJMGH50mNAkovccNcol5ArF3zUnZKfbVB9EXyQgu5k4=";
-> +  libdvdcss = fetchzip {
+Approved.
 
-How do I work backwards from that file to a commit/branch/tag?
+Reviewed-by: sorooris <sorooris@users.noreply.github.com>
