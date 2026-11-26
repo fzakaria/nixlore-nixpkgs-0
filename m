@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.9.0 -> 15.10.0
-Date: Thu, 26 Nov 2026 02:33:13 +0000
-Message-ID: <593102.c7180908894@nixpkgs.nixlore.dev>
-In-Reply-To: <593102@nixpkgs.nixlore.dev>
-References: <593102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ohme: 1.9.2 -> 1.9.3
+Date: Thu, 26 Nov 2026 02:33:25 +0000
+Message-ID: <593094.c7180911938@nixpkgs.nixlore.dev>
+In-Reply-To: <593094@nixpkgs.nixlore.dev>
+References: <593094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593102#issuecomment-7180908894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593094#issuecomment-7180911938
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593102`
-Commit: [`65f9f51bf031e27d5054343b4789c714f6913e92`](https://github.com/NixOS/nixpkgs/commit/65f9f51bf031e27d5054343b4789c714f6913e92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65f9f51bf031e27d5054343b4789c714f6913e92..pull/593102/head))
-Merge: [`d5edbcb95eb34fcd01277e8439ed1e71ceaea220`](https://github.com/NixOS/nixpkgs/commit/d5edbcb95eb34fcd01277e8439ed1e71ceaea220)
+Command: `nixpkgs-review pr 593094`
+Commit: [`ec70f3823fb535ee3837d88d5d6f483a4bad789b`](https://github.com/NixOS/nixpkgs/commit/ec70f3823fb535ee3837d88d5d6f483a4bad789b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec70f3823fb535ee3837d88d5d6f483a4bad789b..pull/593094/head))
+Merge: [`e8548557e7860ec57c50698c172b6d319612c85f`](https://github.com/NixOS/nixpkgs/commit/e8548557e7860ec57c50698c172b6d319612c85f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45742062888/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45742497388/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,11 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/53lmbgvwhaw1bx7w7qy81rw8ihppwixy-sql-formatter-15.10.0
+  /nix/store/0v8z39sf5s3iyw7lzgjlhkyqimvylk6i-python3.14-ohme-1.9.3 \
+  /nix/store/cg7gjvw1x3l3jgqggpbbr8l6jgy2s7sr-python3.13-ohme-1.9.3 \
+  /nix/store/jzh10bfs3cb7fxsdhb3manhfzy7gy13b-homeassistant-test-ohme-2026.11.3 \
+  /nix/store/a5y0l9ihs43mdxiiva87l3c5py13c22l-python3.14-ohme-1.9.3-dist \
+  /nix/store/8197ir2pbv6lff48y640adzgc184r8ka-python3.13-ohme-1.9.3-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +46,11 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y450m6jib40sygzdig4wm4m41n3v2bqw-sql-formatter-15.10.0
+  /nix/store/71hyizginf2hazh6zrmd2wbnjyc53j0c-python3.13-ohme-1.9.3-dist \
+  /nix/store/bahl58w8gdq9fhypyj3zk4zhm3fk37pz-python3.14-ohme-1.9.3 \
+  /nix/store/alrfr4q6pma92csf20pzpv44325f26cg-python3.13-ohme-1.9.3 \
+  /nix/store/xbnc8llfzy93b5xa89i8szz79xl7jhan-homeassistant-test-ohme-2026.11.3 \
+  /nix/store/mhibv771dn5svjic6gjhjqqy01fffsxf-python3.14-ohme-1.9.3-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +60,33 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6hnybr8d8njgi55ckgqizwmlwh1js02z-sql-formatter-15.10.0
+  /nix/store/6kgbrcvsdp7xnv8h96khls61r5947ng7-python3.14-ohme-1.9.3 \
+  /nix/store/x5jai3yqilih326gall2pfin70wpgdhi-python3.14-ohme-1.9.3-dist \
+  /nix/store/jid4zi182j84ipvhn58gb8mfldh1jzx1-python3.13-ohme-1.9.3-dist \
+  /nix/store/aiisy84q05db24awkk5c8ypmsbxhwhs7-python3.13-ohme-1.9.3
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- sql-formatter
+- python313Packages.ohme
+- python314Packages.ohme
+- tests.home-assistant-components.ohme
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- sql-formatter
+- python313Packages.ohme
+- python314Packages.ohme
+- tests.home-assistant-components.ohme
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- sql-formatter
+- python313Packages.ohme
+- python314Packages.ohme
