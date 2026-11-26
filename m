@@ -1,102 +1,80 @@
 From: "Robin Rittsteiger" <robinrittsteiger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nixos/versitygw: test module configuration guards
-Date: Thu, 26 Nov 2026 21:54:01 +0000
-Message-ID: <593874.patch.201b3cc422ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nixos/versitygw: escape object root in tmpfiles
+Date: Thu, 26 Nov 2026 21:54:02 +0000
+Message-ID: <593874.patch.41262e8920e9@nixpkgs.nixlore.dev>
 In-Reply-To: <593874@nixpkgs.nixlore.dev>
 References: <593874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874/commits/201b3cc422ffdf5f3c8c9fc0905c543e72693a33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593874/commits/41262e8920e9a99405d1273f93a8074d2f465b4d
 X-GitHub-Login: rrittste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi 1.5.2 (openai-codex/gpt-6.1-sol)
+Assisted-by: Pi 1.5.2 (openai-codex/gpt-6.1-terra)
 ---
- pkgs/by-name/ve/versitygw/package.nix     |  1 +
- pkgs/by-name/ve/versitygw/test-module.nix | 63 +++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/ve/versitygw/test-module.nix
+ nixos/modules/services/web-servers/versitygw.nix | 9 +++++----
+ nixos/tests/versitygw.nix                        | 2 +-
+ pkgs/by-name/ve/versitygw/test-module.nix        | 8 ++++++++
+ 3 files changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index 441f6041e321..0899c6a4e7e0 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -84,6 +84,7 @@ buildGoModule (finalAttrs: {
+diff --git a/nixos/modules/services/web-servers/versitygw.nix b/nixos/modules/services/web-servers/versitygw.nix
+index 5e3a9d49a990..cc0d0d778579 100644
+--- a/nixos/modules/services/web-servers/versitygw.nix
++++ b/nixos/modules/services/web-servers/versitygw.nix
+@@ -134,10 +134,11 @@ in
+     };
+     users.groups = lib.mkIf (cfg.group == "versitygw") { versitygw = { }; };
  
-   passthru = {
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      module = callPackage ./test-module.nix { };
-       nixos = nixosTests.versitygw.extendNixOS {
-         module.services.versitygw.package = finalAttrs.finalPackage;
-       };
+-    systemd.tmpfiles.settings."10-versitygw".${cfg.rootDirectory}.d = {
+-      inherit (cfg) user group;
+-      mode = "0750";
+-    };
++    systemd.tmpfiles.rules = [
++      "d ${
++        builtins.toJSON (lib.replaceStrings [ "%" ] [ "%%" ] cfg.rootDirectory)
++      } 0750 ${cfg.user} ${cfg.group} - -"
++    ];
+ 
+     systemd.services.versitygw = {
+       description = "Versity S3 Gateway";
+diff --git a/nixos/tests/versitygw.nix b/nixos/tests/versitygw.nix
+index 5db511698ece..8cc0d6e21e98 100644
+--- a/nixos/tests/versitygw.nix
++++ b/nixos/tests/versitygw.nix
+@@ -118,7 +118,7 @@ in
+     virtualisation.memorySize = 1024;
+     services.versitygw = {
+       enable = true;
+-      rootDirectory = "/srv/versitygw";
++      rootDirectory = "/srv/s3-%m's data";
+       environmentFile = "/run/versitygw-test/root.env";
+       settings = {
+         VGW_PORT = "127.0.0.1:7070";
 diff --git a/pkgs/by-name/ve/versitygw/test-module.nix b/pkgs/by-name/ve/versitygw/test-module.nix
-new file mode 100644
-index 000000000000..3a1482f49217
---- /dev/null
+index 3a1482f49217..75c3c64d1932 100644
+--- a/pkgs/by-name/ve/versitygw/test-module.nix
 +++ b/pkgs/by-name/ve/versitygw/test-module.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  nixos,
-+  runCommand,
-+}:
-+
-+let
-+  evaluate =
-+    extra:
-+    (nixos {
-+      imports = [ extra ];
-+      system.stateVersion = lib.trivial.release;
-+    }).config;
-+  disabled = evaluate { };
-+  service = {
-+    enable = true;
-+    rootDirectory = "/srv/versitygw";
-+    environmentFile = "/run/secrets/versitygw.env";
-+  };
-+  valid = evaluate {
+@@ -26,6 +26,11 @@ let
+       };
+     };
+   };
++  unusualPath = evaluate {
 +    services.versitygw = service // {
-+      settings = {
-+        VGW_QUIET = true;
-+        VGW_MAX_CONNECTIONS = 100;
-+        VGW_UNUSED = null;
-+      };
++      rootDirectory = "/srv/s3-%m's data";
 +    };
 +  };
-+  failures =
-+    settings:
-+    lib.filter (assertion: !assertion.assertion && lib.hasPrefix "services.versitygw" assertion.message)
-+      (evaluate {
-+        services.versitygw = service // {
-+          inherit settings;
-+        };
-+      }).assertions;
-+in
-+assert !(disabled.systemd.services ? versitygw);
-+assert !(disabled.users.users ? versitygw);
-+assert valid.systemd.services.versitygw.environment.VGW_QUIET == "true";
-+assert valid.systemd.services.versitygw.environment.VGW_MAX_CONNECTIONS == "100";
-+assert !(valid.systemd.services.versitygw.environment ? VGW_UNUSED);
-+assert valid.networking.firewall.allowedTCPPorts == [ ];
-+assert failures { } == [ ];
-+assert lib.all
-+  (
-+    key:
-+    lib.assertMsg (
-+      lib.length (failures {
-+        ${key} = "fixture";
-+      }) == 1
-+    ) "The VersityGW module must reject ${key} in settings"
-+  )
-+  [
-+    "VGW_IAM_DIR"
-+    "ROOT_ACCESS_KEY"
-+    "ROOT_ACCESS_KEY_ID"
-+    "ROOT_SECRET_KEY"
-+    "ROOT_SECRET_ACCESS_KEY"
-+  ];
-+runCommand "versitygw-test-module" { } ''
-+  touch "$out"
-+''
+   failures =
+     settings:
+     lib.filter (assertion: !assertion.assertion && lib.hasPrefix "services.versitygw" assertion.message)
+@@ -41,6 +46,9 @@ assert valid.systemd.services.versitygw.environment.VGW_QUIET == "true";
+ assert valid.systemd.services.versitygw.environment.VGW_MAX_CONNECTIONS == "100";
+ assert !(valid.systemd.services.versitygw.environment ? VGW_UNUSED);
+ assert valid.networking.firewall.allowedTCPPorts == [ ];
++assert lib.any (
++  rule: rule == ''d "/srv/s3-%%m's data" 0750 versitygw versitygw - -''
++) unusualPath.systemd.tmpfiles.rules;
+ assert failures { } == [ ];
+ assert lib.all
+   (
