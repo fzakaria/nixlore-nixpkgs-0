@@ -1,70 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flac: add pkgConfigModules/cmakeConfigModules, propagate libogg
-Date: Thu, 26 Nov 2026 17:52:21 +0000
-Message-ID: <593740.patch.c307fc22887b@nixpkgs.nixlore.dev>
-In-Reply-To: <593740@nixpkgs.nixlore.dev>
-References: <593740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libserdes: 8.3.0 -> 8.4.1
+Date: Thu, 26 Nov 2026 17:52:39 +0000
+Message-ID: <593741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593740/commits/c307fc22887bccb7ee6253db8f5bec606f133dd0
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593741
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CMake module expects libogg's CMake module to be available.
----
- pkgs/by-name/fl/flac/package.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+Very weird but the package hash is the same as the previous version (despite my bumping it)
 
-diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
-index 48d1cb4d1bcf..acd45afb1537 100644
---- a/pkgs/by-name/fl/flac/package.nix
-+++ b/pkgs/by-name/fl/flac/package.nix
-@@ -10,6 +10,7 @@
-   pkg-config,
-   stdenv,
-   versionCheckHook,
-+  testers,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flac";
-@@ -32,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-   ];
- 
--  buildInputs = [ libogg ];
-+  propagatedBuildInputs = [ libogg ];
- 
-   strictDeps = true;
- 
-@@ -62,7 +63,15 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
--  passthru.updateScript = nix-update-script { extraArgs = [ "--url=https://github.com/xiph/flac" ]; };
-+  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--url=https://github.com/xiph/flac" ]; };
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    tests.cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
- 
-   __structuredAttrs = true;
- 
-@@ -79,5 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl21Plus
-     ];
-     maintainers = with lib.maintainers; [ ruuda ];
-+    pkgConfigModules = [
-+      "flac"
-+      "flac++"
-+    ];
-+    cmakeConfigModules = [
-+      "flac"
-+    ];
-   };
- })
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593741
+base-commit: d88fa69a2986f116f1e1949a7bdb978499d3d421
