@@ -1,31 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: 1.0.6 -> 1.0.7
-Date: Thu, 26 Nov 2026 17:11:21 +0000
-Message-ID: <593700.c7198625408@nixpkgs.nixlore.dev>
-In-Reply-To: <593700@nixpkgs.nixlore.dev>
-References: <593700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] magic-wormhole: 0.24.0 -> 0.25.0
+Date: Thu, 26 Nov 2026 17:12:49 +0000
+Message-ID: <593724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593700#issuecomment-7198625408
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593724
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #593586.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 593700 --additional-package rustfs.tests`
-Commit: `7c33acf06867f437b5e6f0b078f56c1a12d55926`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- rustfs.tests.rustfs
-
-  ✅ 1 package built:
-
-- rustfs
+GitHub: https://github.com/NixOS/nixpkgs/pull/593724
+base-commit: 0ccbceb12acf54378bd041d3112c3c88b7cfd4ec
