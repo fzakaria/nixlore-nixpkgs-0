@@ -1,15 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system-sendmail: enable strictDeps, structuredAttrs
-Date: Thu, 26 Nov 2026 19:26:05 +0000
-Message-ID: <593528.merged.1795721165@nixpkgs.nixlore.dev>
-In-Reply-To: <593528@nixpkgs.nixlore.dev>
-References: <593528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvidcore: enable strictDeps, structuredAttrs, modernize
+Date: Thu, 26 Nov 2026 19:27:41 +0000
+Message-ID: <593534.merged.1795721261@nixpkgs.nixlore.dev>
+In-Reply-To: <593534@nixpkgs.nixlore.dev>
+References: <593534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593534
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 899e447d0b207db80925cd978846b399581b1b51.
+Merged into staging as 57158109c72a40cba55af109275ff83a38e3c1e3.
