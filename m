@@ -1,53 +1,55 @@
-From: "iimog" <iimog@users.noreply.github.com>
+From: "Markus J. Ankenbrand" <markus.ankenbrand@uni-wuerzburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcmtk: 3.7.0 -> 3.7.1
-Date: Thu, 26 Nov 2026 20:20:51 +0000
-Message-ID: <593816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcmtk: 3.7.0 -> 3.7.1
+Date: Thu, 26 Nov 2026 20:20:52 +0000
+Message-ID: <593816.patch.2b7c86593e80@nixpkgs.nixlore.dev>
+In-Reply-To: <593816@nixpkgs.nixlore.dev>
+References: <593816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593816/commits/2b7c86593e80bd3ed32076c081930c523a878bb6
 X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates dcmtk to version 3.7.1 (patch release). It has some security and performance improvements ([full change log](https://github.com/DCMTK/dcmtk/blob/master/docs/ANNOUNCE.371)). In addition to the update, the patch for CVE-2026-133168 is also included.
-
 Fix #591287
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593816
-base-commit: 9dbfa28dd0812cada90a4f39067a35b7d73796df
+ pkgs/by-name/dc/dcmtk/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/dc/dcmtk/package.nix b/pkgs/by-name/dc/dcmtk/package.nix
+index 8863f2253183..6df2428ce42b 100644
+--- a/pkgs/by-name/dc/dcmtk/package.nix
++++ b/pkgs/by-name/dc/dcmtk/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dcmtk";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "DCMTK";
+     repo = "dcmtk";
+     tag = "DCMTK-${finalAttrs.version}";
+-    hash = "sha256-JUF3IX0LOtpeAJPuTbAJo79sCuPuhh7KNIuQJfcFN/A=";
++    hash = "sha256-FBsaD4tjJ2p8LTlvlc522Nsmb4eFJugLiCuHv+UpgwY=";
+   };
+ 
+   patches = [
+@@ -31,11 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/DCMTK/dcmtk/commit/f9fbc4f3687a43e8342d85ef5584edf6f15f9fc9.patch";
+       hash = "sha256-8ZbcmUYjzbnFxlzKhhE11LeUmr46Mr/gkZdD9V4ocKg=";
+     })
+-    # Remove when updating past 3.7.0.
++    # Remove when updating past 3.7.1.
+     (fetchpatch {
+-      name = "CVE-2026-5663.patch";
+-      url = "https://github.com/DCMTK/dcmtk/commit/edbb085e45788dccaf0e64d71534cfca925784b8.patch";
+-      hash = "sha256-aSK/G5zI1Zyz0aonxnbWP/W5Ra6xCBYGxgPhM+05LXs=";
++      name = "CVE-2026-133168.patch";
++      url = "https://github.com/DCMTK/dcmtk/commit/c22836c449bb81834fee5d883e9ebd9d7dab90b9.patch";
++      hash = "sha256-PZ7ZmZql1svCY9yyrapLkHPN1hHW9oMymatxt4Y0m6M=";
+     })
+     # The following patches are taken from the Debian package
+     # See https://salsa.debian.org/med-team/dcmtk
