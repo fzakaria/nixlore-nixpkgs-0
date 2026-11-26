@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apify-cli: 1.12.0 -> 1.14.0
-Date: Wed, 25 Nov 2026 21:27:53 +0000
-Message-ID: <592031.c7175111604@nixpkgs.nixlore.dev>
-In-Reply-To: <592031@nixpkgs.nixlore.dev>
-References: <592031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwts: 26.07.00 -> 26.11.00, add additional maintainer
+Date: Thu, 26 Nov 2026 10:02:44 +0000
+Message-ID: <592046.c7188833541@nixpkgs.nixlore.dev>
+In-Reply-To: <592046@nixpkgs.nixlore.dev>
+References: <592046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592031#issuecomment-7175111604
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592046#issuecomment-7188833541
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593297
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592046`
+Commit: `11e2b8550ecdffeb8b186206e44ff40c8d849889`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fwts
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- fwts
