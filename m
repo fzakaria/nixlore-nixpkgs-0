@@ -1,27 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routinator: 0.16.1 -> 0.16.2
-Date: Thu, 26 Nov 2026 07:47:34 +0000
-Message-ID: <593234.rc4705245277@nixpkgs.nixlore.dev>
-In-Reply-To: <593234.patch.67ac22df54f8@nixpkgs.nixlore.dev>
-References: <593234@nixpkgs.nixlore.dev> <593234.patch.67ac22df54f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hindsight-cli: fix update script
+Date: Thu, 26 Nov 2026 07:53:17 +0000
+Message-ID: <593213.merged.1795679597@nixpkgs.nixlore.dev>
+In-Reply-To: <593213@nixpkgs.nixlore.dev>
+References: <593213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593234#discussion_r4705245277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593213
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/routinator/package.nix b/pkgs/by-name/ro/routinator/package.nix
-> @@ -9,20 +9,24 @@
-> [...]
-> -  cargoHash = "sha256-A4DbwsJrWBsHQqR3xteR974lui61c0OWBkj/d3I2ApI=";
-> +  cargoHash = "sha256-ljIe4O2D66wUDTR/hZO+8OFR7qeF5D/qVaZSlf3BZ1g=";
->  
->    nativeBuildInputs = [ pkg-config ];
->    buildInputs = [ aws-lc ];
->  
-> +  env = {
-> +    OPENSSL_NO_VENDOR = 1;
-
-We don't need openssl in buildInputs?
+Merged into master as dc02017791744b2aad67e02d1c638b16545cae4e.
