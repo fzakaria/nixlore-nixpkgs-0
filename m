@@ -1,49 +1,35 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "Palmer Cox" <p@lmercox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fireperf: init at 0.4.0
-Date: Thu, 26 Nov 2026 00:22:42 +0000
-Message-ID: <593361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dagenix
+Date: Thu, 26 Nov 2026 00:22:43 +0000
+Message-ID: <593361.patch.18874b745260@nixpkgs.nixlore.dev>
+In-Reply-To: <593361@nixpkgs.nixlore.dev>
+References: <593361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593361/commits/18874b745260b7b55b1a8aa33ead0cdac6acb821
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593361
-base-commit: 676ac2a966195329fb3e6dc325fc65c61927570a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..9755e804ce46 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6437,6 +6437,12 @@
+     github = "dadada";
+     githubId = 7216772;
+   };
++  dagenix = {
++    name = "Palmer Cox";
++    email = "p@lmercox.com";
++    github = "dagenix";
++    githubId = 2101211;
++  };
+   daimond113 = {
+     name = "daimond113";
+     github = "daimond113";
