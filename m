@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 1.6.20 -> 1.6.23
-Date: Thu, 26 Nov 2026 03:15:35 +0000
-Message-ID: <593012.c7181544110@nixpkgs.nixlore.dev>
-In-Reply-To: <593012@nixpkgs.nixlore.dev>
-References: <593012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-retry: 0.9.9.20260408 -> 0.9.9.20261122
+Date: Thu, 26 Nov 2026 03:17:13 +0000
+Message-ID: <592988.c7181572523@nixpkgs.nixlore.dev>
+In-Reply-To: <592988@nixpkgs.nixlore.dev>
+References: <592988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593012#issuecomment-7181544110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592988#issuecomment-7181572523
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593012`
-Commit: [`a7b6ecbc43425e0697b8c4c7ef9e6829d1c5b056`](https://github.com/NixOS/nixpkgs/commit/a7b6ecbc43425e0697b8c4c7ef9e6829d1c5b056) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7b6ecbc43425e0697b8c4c7ef9e6829d1c5b056..pull/593012/head))
-Merge: [`83e47eb3d2c8603457536f04254aa7a90c009710`](https://github.com/NixOS/nixpkgs/commit/83e47eb3d2c8603457536f04254aa7a90c009710)
+Command: `nixpkgs-review pr 592988`
+Commit: [`74e07515b087e73561dbac4f95ebac15a19b63c3`](https://github.com/NixOS/nixpkgs/commit/74e07515b087e73561dbac4f95ebac15a19b63c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74e07515b087e73561dbac4f95ebac15a19b63c3..pull/592988/head))
+Merge: [`b85f580701e7bc8a7add0436b7ea1189d8d50d6a`](https://github.com/NixOS/nixpkgs/commit/b85f580701e7bc8a7add0436b7ea1189d8d50d6a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45746608259/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45746687064/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/w528hf7d1hsggwrk4z7adlw15p7yasy0-vscode-extension-ms-windows-ai-studio-windows-ai-studio-1.6.22
+  /nix/store/j0cdwfhb17gjyrjnk8yrfy0kakhylbmx-python3.13-types-retry-0.9.9.20261122 \
+  /nix/store/5nllbpwnrysp9phd6i780jn4p7sysscc-python3.14-types-retry-0.9.9.20261122-dist \
+  /nix/store/5fn8ymr6dhp9w1bphashadbm23avby8d-python3.14-types-retry-0.9.9.20261122 \
+  /nix/store/vm5gpydzf5ijjy9dgf618wn66s1jaf47-python3.13-types-retry-0.9.9.20261122-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bf7qrmbziirxsvfa1awzrq582nr1jijb-vscode-extension-ms-windows-ai-studio-windows-ai-studio-1.6.22
+  /nix/store/miaddzihzdn4d2pv79q2d3snm4mpirky-python3.14-types-retry-0.9.9.20261122-dist \
+  /nix/store/vpa5qyfyk57i5kbdz78pyx1z9pw8cwn2-python3.14-types-retry-0.9.9.20261122 \
+  /nix/store/acxczhb656q3xw3l5sfk5wfh2lblg9iy-python3.13-types-retry-0.9.9.20261122-dist \
+  /nix/store/m2krri7q59xy5m4ansziccgbpmqlddx0-python3.13-types-retry-0.9.9.20261122
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jhz4vqz8cam0iq13qib4fa4x373rpsbr-vscode-extension-ms-windows-ai-studio-windows-ai-studio-1.6.22
+  /nix/store/8bmyn1vj6wqqhj0kr6sg5cc4fhz6r7d0-python3.13-types-retry-0.9.9.20261122-dist \
+  /nix/store/q95h5jz2lzgl4j0pbsj3n0ms35bhnkia-python3.14-types-retry-0.9.9.20261122 \
+  /nix/store/plx02i2m6hhyc1va2lqzc4l1jmpi78hd-python3.14-types-retry-0.9.9.20261122-dist \
+  /nix/store/51kzccvqg1sfqi33cs6gjwjza7az4v4b-python3.13-types-retry-0.9.9.20261122
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- python314Packages.types-retry
+- python313Packages.types-retry
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- python313Packages.types-retry
+- python314Packages.types-retry
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- python313Packages.types-retry
+- python314Packages.types-retry
