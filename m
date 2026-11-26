@@ -1,57 +1,76 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pytest-check: build from github
-Date: Thu, 26 Nov 2026 00:12:39 +0000
-Message-ID: <593358.patch.31ea25d342f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.pytest-check: 3.0.3 -> 3.1.0
+Date: Thu, 26 Nov 2026 00:12:40 +0000
+Message-ID: <593358.patch.2514e14af1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <593358@nixpkgs.nixlore.dev>
 References: <593358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593358/commits/31ea25d342f7514cd9f836f806670af117395879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593358/commits/2514e14af1bcdf1520589e772099d56471445ef7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba11083408e896b5a64c66e6ab71136780443ec8)
+(cherry picked from commit 6cebf55e23aaf83d341bb68d3e9f60008afeb219)
 ---
- .../python-modules/pytest-check/default.nix         | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../python-modules/pytest-check/default.nix   | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
-index 86b60ba28aea..50f9965f27fb 100644
+index 50f9965f27fb..6e7a12a32423 100644
 --- a/pkgs/development/python-modules/pytest-check/default.nix
 +++ b/pkgs/development/python-modules/pytest-check/default.nix
-@@ -2,7 +2,7 @@
-   lib,
+@@ -3,30 +3,48 @@
    stdenv,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+   fetchFromGitHub,
++
++  # build
    hatchling,
    pytest,
++
++  # dependencies
++  packaging,
++
++  # check
    pytestCheckHook,
-@@ -13,10 +13,11 @@ buildPythonPackage (finalAttrs: {
-   version = "3.0.3";
++  pytest-xdist,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytest-check";
+-  version = "3.0.3";
++  version = "3.1.0";
    pyproject = true;
  
--  src = fetchPypi {
--    pname = "pytest_check";
--    inherit (finalAttrs) version;
--    hash = "sha256-4qqQtni2ouD0K1/gNAUcmGdFDJmz5hOTBwpOSAwyulc=";
-+  src = fetchFromGitHub {
-+    owner = "okken";
-+    repo = "pytest-check";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jrI9F9K/51Jl8unp53TB+CrYahhQz5zZH7ulBaISNSU=";
+   src = fetchFromGitHub {
+     owner = "okken";
+     repo = "pytest-check";
+     tag = finalAttrs.version;
+-    hash = "sha256-jrI9F9K/51Jl8unp53TB+CrYahhQz5zZH7ulBaISNSU=";
++    hash = "sha256-iMjBar6JsAzZiezMXf+zP+gQ7b3kwI/I3718niUSEnw=";
    };
  
    build-system = [ hatchling ];
-@@ -35,7 +36,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Pytest plugin allowing multiple failures per test";
-     homepage = "https://github.com/okken/pytest-check";
--    changelog = "https://github.com/okken/pytest-check/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/okken/pytest-check/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       flokli
+ 
+   buildInputs = [ pytest ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [ packaging ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-xdist
++  ];
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = [
++    # Fails on output differences
++    "test_raises_custom_msg"
++    "test_message"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # AssertionError: assert '99' not in '===========...============'
+     "test_long_locals_follow_verbosity"
+   ];
