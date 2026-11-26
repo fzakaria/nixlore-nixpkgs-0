@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] zed-editor: 1.29.3 -> 1.30.2
-Date: Thu, 26 Nov 2026 07:58:07 +0000
-Message-ID: <593480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: 1.29.3 -> 1.30.2
+Date: Thu, 26 Nov 2026 07:58:08 +0000
+Message-ID: <593480.patch.790466f37906@nixpkgs.nixlore.dev>
+In-Reply-To: <593480@nixpkgs.nixlore.dev>
+References: <593480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593480/commits/790466f3790650f99ea8035af5d8eb917754aa88
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593257.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8ea25d13e44c65353c205106e9651e61743418dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593480
-base-commit: 34a1d894c3993d21213c3a81e64c1411ae35a82d
+ pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 6618db4ec675..73760cad450f 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -101,7 +101,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "1.29.3";
++  version = "1.30.2";
+ 
+   outputs = [
+     "out"
+@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RN6li+7iN8rO5B3jMUT+wg8NGfx2TwsTupqM0kjzSwY=";
++    hash = "sha256-exlXazwzBTm367MS1qMWCKazE6yZKGdt2LWhDvWeVaU=";
+   };
+ 
+   postPatch = ''
+@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+   '';
+ 
+-  cargoHash = "sha256-329E+0im6LRHiTf+PztCZ3+NLPpgemGVQVZz1aa2HF0=";
++  cargoHash = "sha256-ndc/gFMFHYHqZ2N+L/thrhnFRBb+o1Ik322oXAGehPg=";
+ 
+   __structuredAttrs = true;
+ 
