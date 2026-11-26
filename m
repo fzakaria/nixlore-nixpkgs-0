@@ -1,36 +1,39 @@
-From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/93] linuxPackages.hailo8: fix metadata
-Date: Thu, 26 Nov 2026 10:36:41 +0000
-Message-ID: <593545.patch.6891b57c2cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/93] python3Packages.svgdigitizer: 0.14.5 -> 0.16.0
+Date: Thu, 26 Nov 2026 10:36:42 +0000
+Message-ID: <593545.patch.3a58ed226ade@nixpkgs.nixlore.dev>
 In-Reply-To: <593545@nixpkgs.nixlore.dev>
 References: <593545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/6891b57c2cbb6478584329870fa3b6059258962d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593545/commits/3a58ed226aded17d815cb61ad997c17d51f93e4e
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/hailo8/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/svgdigitizer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hailo8/default.nix b/pkgs/os-specific/linux/hailo8/default.nix
-index 1ee1dd9eff25..3272326e1ec7 100644
---- a/pkgs/os-specific/linux/hailo8/default.nix
-+++ b/pkgs/os-specific/linux/hailo8/default.nix
-@@ -45,11 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
+diff --git a/pkgs/development/python-modules/svgdigitizer/default.nix b/pkgs/development/python-modules/svgdigitizer/default.nix
+index 978abd15e12a..8006d4923312 100644
+--- a/pkgs/development/python-modules/svgdigitizer/default.nix
++++ b/pkgs/development/python-modules/svgdigitizer/default.nix
+@@ -28,14 +28,14 @@
  
-   meta = {
--    description = "Hailo 10/15 PCIe driver";
-+    description = "Hailo 8 PCIe driver";
-     homepage = "https://github.com/hailo-ai/hailort-drivers";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ hexa ];
--    mainProgram = "hailort-drivers";
--    platforms = lib.platforms.all;
-+    platforms = lib.platforms.linux;
+ buildPythonPackage (finalAttrs: {
+   pname = "svgdigitizer";
+-  version = "0.14.5";
++  version = "0.16.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "echemdb";
+     repo = "svgdigitizer";
+     tag = finalAttrs.version;
+-    hash = "sha256-7a+IY3bxZI3DpkyUx4TQeDNBz80LhfK4s70Bl94liM0=";
++    hash = "sha256-EhUfgaYISkBCybCALgpXFEzAqHRpycGK18V6hjsrGlM=";
    };
- })
+ 
+   build-system = [
