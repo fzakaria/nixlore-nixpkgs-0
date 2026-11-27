@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyboard: 0.13.5-unstable-2023-01-31 -> 0.13.5
-Date: Fri, 20 Nov 2026 03:22:38 +0000
-Message-ID: <497222.closed.1795144958@nixpkgs.nixlore.dev>
-In-Reply-To: <497222@nixpkgs.nixlore.dev>
-References: <497222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-fortran-mpi: 1.14.6 -> 2.1.0
+Date: Fri, 27 Nov 2026 09:48:52 +0000
+Message-ID: <497153.closed.1795772932@nixpkgs.nixlore.dev>
+In-Reply-To: <497153@nixpkgs.nixlore.dev>
+References: <497153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497222
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497153
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
