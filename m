@@ -1,15 +1,16 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pystiebeleltron: 0.10.1 -> 0.11.0
-Date: Fri, 27 Nov 2026 05:45:57 +0000
-Message-ID: <593688.merged.1795758357@nixpkgs.nixlore.dev>
-In-Reply-To: <593688@nixpkgs.nixlore.dev>
-References: <593688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clementine: 1.4.1-60-g1a3e8b56f -> 1.4.7
+Date: Fri, 27 Nov 2026 06:35:58 +0000
+Message-ID: <593637.c7211673673@nixpkgs.nixlore.dev>
+In-Reply-To: <593637@nixpkgs.nixlore.dev>
+References: <593637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593688
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593637#issuecomment-7211673673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48d5671139447c8edfcab8f44ff6d8168840d888.
+Successfully created backport PR for `release-26.11`:
+- #593988
