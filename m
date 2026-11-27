@@ -1,66 +1,54 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.9.0 -> 0.10.0
-Date: Fri, 27 Nov 2026 22:28:40 +0000
-Message-ID: <594314.c7229359947@nixpkgs.nixlore.dev>
-In-Reply-To: <594314@nixpkgs.nixlore.dev>
-References: <594314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 32.6.10 -> 32.8.0
+Date: Fri, 27 Nov 2026 22:29:18 +0000
+Message-ID: <594352.c7229368695@nixpkgs.nixlore.dev>
+In-Reply-To: <594352@nixpkgs.nixlore.dev>
+References: <594352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594314#issuecomment-7229359947
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352#issuecomment-7229368695
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 594314`
-Commit: [`95b7cdb97c2510f5162051a8aefef756a176a10a`](https://github.com/NixOS/nixpkgs/commit/95b7cdb97c2510f5162051a8aefef756a176a10a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95b7cdb97c2510f5162051a8aefef756a176a10a..pull/594314/head))
-Merge: [`902f26c6f82163a89a5551edb8b874bed34e6f13`](https://github.com/NixOS/nixpkgs/commit/902f26c6f82163a89a5551edb8b874bed34e6f13)
+Command: `nixpkgs-review pr 594352`
+Commit: [`01af612332b5e12a5cfd20e95e89f7b81e0fa02b`](https://github.com/NixOS/nixpkgs/commit/01af612332b5e12a5cfd20e95e89f7b81e0fa02b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01af612332b5e12a5cfd20e95e89f7b81e0fa02b..pull/594352/head))
+Merge: [`fb6a3490ef66279bf353a47a1e55af8f7d211a90`](https://github.com/NixOS/nixpkgs/commit/fb6a3490ef66279bf353a47a1e55af8f7d211a90)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46076210325/attempts/1
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/46076415660/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/jchfvx6fckgalnq7fdvj5s3p9bri7axi-d2-0.10.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/sgsb5kvki8f1wdq6q7l05ci1p3p4xhp8-d2-0.10.0
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-  :white_check_mark: 1 package built:
-
-- d2
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- python314Packages.mkdocs-drawio-exporter
+- python313Packages.mkdocs-drawio-exporter
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 5 packages built:
 
-  :white_check_mark: 1 package built:
-
-- d2
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- python313Packages.mkdocs-drawio-exporter
+- python314Packages.mkdocs-drawio-exporter
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 5 packages failed to build:
 
-  :x: 1 package failed to build:
-
-- d2
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- python313Packages.mkdocs-drawio-exporter
+- python314Packages.mkdocs-drawio-exporter
