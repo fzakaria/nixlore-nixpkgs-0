@@ -1,58 +1,69 @@
 From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zsync-rs: init at 0.3.0
-Date: Fri, 27 Nov 2026 15:31:14 +0000
-Message-ID: <594228.patch.66d91a83dace@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] appimage-thumbnailer: init at 5.0.0
+Date: Fri, 27 Nov 2026 15:31:15 +0000
+Message-ID: <594228.patch.cb8fd70495ee@nixpkgs.nixlore.dev>
 In-Reply-To: <594228@nixpkgs.nixlore.dev>
 References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228/commits/66d91a83dace3b95f3a27d83bc9f6709ce378ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228/commits/cb8fd70495ee523e5e2b789e100fee4596497387
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zs/zsync-rs/package.nix | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/zs/zsync-rs/package.nix
+ .../ap/appimage-thumbnailer/package.nix       | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ap/appimage-thumbnailer/package.nix
 
-diff --git a/pkgs/by-name/zs/zsync-rs/package.nix b/pkgs/by-name/zs/zsync-rs/package.nix
+diff --git a/pkgs/by-name/ap/appimage-thumbnailer/package.nix b/pkgs/by-name/ap/appimage-thumbnailer/package.nix
 new file mode 100644
-index 000000000000..f6a95591bb03
+index 000000000000..02de7d9abb13
 --- /dev/null
-+++ b/pkgs/by-name/zs/zsync-rs/package.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/by-name/ap/appimage-thumbnailer/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  rustPlatform,
-+  fetchCrate,
++  fetchFromGitHub,
++  pkg-config,
++  zstd,
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zsync-rs";
-+  version = "0.3.0";
++  pname = "appimage-thumbnailer";
++  version = "5.0.0";
 +
-+  src = fetchCrate {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-LAU51dbMNl79reHkC6EyHfyZANyFVqgmceOzs54iB10=";
++  src = fetchFromGitHub {
++    owner = "kem-a";
++    repo = "appimage-thumbnailer";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dbJhIP2SMRLjr3M+hfvjptS8qlj7hE/aY8l4Wm9vImw=";
 +  };
 +
-+  cargoHash = "sha256-HUba2g4UTzsDc62DoDVyrYWSN3kGyeo28nHFPR5C0Ic=";
++  cargoHash = "sha256-0yUSctFqxCPuu+mu7WzWNUz9/SHbTqvlzZd/sr5+rCg=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ zstd ];
 +
 +  postInstall = ''
-+    mv $out/bin/zsync $out/bin/zsync-rs
++    mkdir -p $out/share/thumbnailers
++    substitute $src/appimage-thumbnailer.thumbnailer.in \
++      $out/share/thumbnailers/appimage-thumbnailer.thumbnailer \
++      --replace-fail @EXEC_PATH@ "$out/bin/appimage-thumbnailer" \
++      --replace-fail @TRYEXEC_PATH@ "$out/bin/appimage-thumbnailer"
 +  '';
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  meta = {
-+    description = "Rsync algorithm over HTTP with JSON progress";
-+    homepage = "https://github.com/QaidVoid/zsync-rs";
++    description = "freedesktop.org thumbnailer for AppImages";
++    homepage = "https://github.com/kem-a/appimage-thumbnailer";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ MuntasirSZN ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "zsync-rs";
++    platforms = lib.platforms.linux;
++    mainProgram = "appimage-thumbnailer";
 +  };
 +})
