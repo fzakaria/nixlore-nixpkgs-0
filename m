@@ -1,74 +1,125 @@
 From: "Stephen Huan" <stephen.huan@cgdct.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nanoda-lib: 0.3.2 -> 0.4.19
-Date: Fri, 27 Nov 2026 10:24:55 +0000
-Message-ID: <594052.patch.2e9d8cb481fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] lean4: add additional kernels
+Date: Fri, 27 Nov 2026 10:24:56 +0000
+Message-ID: <594052.patch.782eb94f144c@nixpkgs.nixlore.dev>
 In-Reply-To: <594052@nixpkgs.nixlore.dev>
 References: <594052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594052/commits/2e9d8cb481fde111df1a4f38fce76163f220ebf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594052/commits/782eb94f144c13cefe9860258f9ca38ceeaf952f
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nanoda-lib/package.nix | 29 +++++++++-----------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ pkgs/by-name/le/lean4/package.nix             | 16 +++++++++
+ .../lean-modules/lean4/default.nix            | 34 ++++++++++++++++++-
+ 2 files changed, 49 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
-index 8f20e95711c8..efe06b353156 100644
---- a/pkgs/by-name/na/nanoda-lib/package.nix
-+++ b/pkgs/by-name/na/nanoda-lib/package.nix
-@@ -2,41 +2,32 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  nix-update-script,
- }:
+diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
+index 8eeaa1eb0111..adc6a4f4dc02 100644
+--- a/pkgs/by-name/le/lean4/package.nix
++++ b/pkgs/by-name/le/lean4/package.nix
+@@ -8,6 +8,10 @@
+   gmp,
+   cadical,
+   leangz,
++  lean4lean,
++  nanoda-lib,
++  con-leche,
++  con-ron,
+   makeWrapper,
+   openssl,
+   pkg-config,
+@@ -44,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
+         stage0/src/CMakeLists.txt \
+         stage0/src/runtime/CMakeLists.txt \
+         --replace-fail '${pattern}' '${finalAttrs.mimalloc-src}'
++
++      substituteInPlace src/stdlib.make.in \
++        --replace-fail '/usr/bin/env bash' "$(command -v bash)"
+     ''
+     # Remove tests that fails in sandbox.
+     # It expects `sourceRoot` to be a git repository.
+@@ -73,7 +80,16 @@ stdenv.mkDerivation (finalAttrs: {
+     openssl
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nanoda-lib";
--  version = "0.3.2";
-+  version = "0.4.19";
-   __structuredAttrs = true;
++  postBuild = ''
++    make -C stage1 leanchecker-paranoid -j$NIX_BUILD_CORES
++  '';
++
+   postInstall = ''
++    install -m755 "${lib.getExe lean4lean}" -t "$out/bin/"
++    install -m755 "${lib.getExe nanoda-lib}" -t "$out/bin/"
++    install -m755 "${lib.getExe con-leche}" -t "$out/bin/"
++    install -m755 "${lib.getExe con-ron}" -t "$out/bin/"
++
+     wrapProgram $out/bin/lean \
+       --prefix PATH : ${cadical'}/bin
+   '';
+diff --git a/pkgs/development/lean-modules/lean4/default.nix b/pkgs/development/lean-modules/lean4/default.nix
+index 5510f0b00cbe..7c4e2675aebe 100644
+--- a/pkgs/development/lean-modules/lean4/default.nix
++++ b/pkgs/development/lean-modules/lean4/default.nix
+@@ -12,6 +12,11 @@
+   cadical,
+   cadical' ? cadical.override { version = "2.1.3"; },
+   leangz,
++  leanPackages,
++  lean4lean,
++  nanoda-lib,
++  con-leche,
++  con-ron,
+   openssl,
+   pkg-config,
+   libuv,
+@@ -59,6 +64,9 @@ let
+           --replace-fail \
+             'let upToDate := (← olean.pathExists) ∧' \
+             'let upToDate := cfg.pkgDir.toString.startsWith "/nix/store/" ∨ (← olean.pathExists) ∧'
++
++        substituteInPlace src/stdlib.make.in \
++          --replace-fail '/usr/bin/env bash' "$(command -v bash)"
+       '';
  
-   src = fetchFromGitHub {
-     owner = "ammkrn";
-     repo = "nanoda_lib";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-YKoexQz/2Z+sxdNtJfNvkZRbLFff1SXaWRzTcrU9Oz4=";
-+    # https://github.com/leanprover/lean4/blob/v{version}/src/CMakeLists.txt
-+    rev = "831ba4e661ab5af55a6b1dcf69fa86c0f81f1332";
-+    hash = "sha256-gp8Aul2AyRh926mdmQbNcpqJ/FNzbTmA4DJUHjrc73s=";
+     preConfigure = ''
+@@ -94,6 +102,10 @@ let
+       "-DFETCHCONTENT_SOURCE_DIR_MIMALLOC=${finalAttrs.mimalloc-src}"
+     ];
+ 
++    postBuild = ''
++      make -C stage1 leanchecker-paranoid -j$NIX_BUILD_CORES
++    '';
++
+     passthru.tests = {
+       version = testers.testVersion {
+         package = finalAttrs.finalPackage;
+@@ -156,5 +168,25 @@ let
+         };
+     };
    };
- 
--  cargoHash = "sha256-Low43L/Yd/OLjfE+9om1gztfrdFhZptjJJEZg92m3xg=";
--
--  checkFlags = [
--    # Error: "failed to open configuration file: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }"
--    "--skip=tests::declar::aesop_goal_unsafe"
--    "--skip=tests::declar::mutual_def"
--    "--skip=tests::natlit::e_nat_tests"
--    "--skip=tests::pretty_printer::pp_prelude"
--    "--skip=tests::stringlit::string_lit_tests"
--    "--skip=tests::util::check_prelude"
--  ];
--
--  passthru.updateScript = nix-update-script { };
-+  cargoHash = "sha256-BH7GdzOWBPB4cWOSQ1Dhr4XMKVqNeVmG9F9HH5UZuhk=";
- 
-   meta = {
-     description = "Library implementing type inference/checking functionality based on the Lean theorem prover";
-     homepage = "https://github.com/ammkrn/nanoda_lib";
--    changelog = "https://github.com/ammkrn/nanoda_lib/releases/tag/${finalAttrs.src.tag}";
-+    changelog = "https://github.com/ammkrn/nanoda_lib/releases";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ drupol ];
-+    maintainers = with lib.maintainers; [
-+      drupol
-+      stephen-huan
-+    ];
-     mainProgram = "nanoda_bin";
-   };
- })
++
++  buildLakePackage = leanPackages.buildLakePackage.override { lean4 = wrapped; };
++  leanPackages' = leanPackages // {
++    inherit buildLakePackage;
++  };
++  batteries = leanPackages.batteries.override { inherit buildLakePackage; };
++  lean4export = leanPackages.lean4export.override { inherit buildLakePackage; };
++  lean4lean' = lean4lean.override {
++    leanPackages = leanPackages' // {
++      inherit batteries lean4export;
++    };
++  };
++  con-leche' = con-leche.override { leanPackages = leanPackages'; };
+ in
+-wrapped
++wrapped.overrideAttrs (previousAttrs: {
++  buildCommand = previousAttrs.buildCommand + ''
++    install -m755 "${lib.getExe lean4lean'}" -t "$out/bin/"
++    install -m755 "${lib.getExe nanoda-lib}" -t "$out/bin/"
++    install -m755 "${lib.getExe con-leche'}" -t "$out/bin/"
++    install -m755 "${lib.getExe con-ron}" -t "$out/bin/"
++  '';
++})
