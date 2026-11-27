@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "typeparameter" <typeparameter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crush: 0.101.0 -> 0.103.0
-Date: Fri, 27 Nov 2026 01:51:08 +0000
-Message-ID: <593938.patch.dd88f1a1c0d8@nixpkgs.nixlore.dev>
-In-Reply-To: <593938@nixpkgs.nixlore.dev>
-References: <593938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oh-my-zsh: add typeparameter as maintainer
+Date: Fri, 27 Nov 2026 02:02:29 +0000
+Message-ID: <593940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593938/commits/dd88f1a1c0d89d9bea25c806a832b8416ce55f0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593940
+X-GitHub-Login: typeparameter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds me (@typeparameter) as a maintainer of the oh-my-zsh package. This package has no current maintainers, and I feel I am able to take up the responsibility.
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index 3894cb2e98c8..7513ea8e4efe 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "crush";
--  version = "0.101.0";
-+  version = "0.103.0";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "crush";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Rm+RadbyZJbnp8mdTFurNkNMgVJd5MeBdEbnuS3vqaM=";
-+    hash = "sha256-DVKLsjeut2+q7LHHWIwpJXLacga8G/EaJBJmqBAi8Xs=";
-   };
- 
--  vendorHash = "sha256-MME0AeBNRUxiNE4sOx5E5VsdxlpP8mvFPtYYWSEoakM=";
-+  vendorHash = "sha256-OajHilzqIsX0L/1kBgjlj2XwJilWv4kGl3ILZyPBaak=";
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593940
+base-commit: c057d7e3596b212686e47fb3d9f4b67c1f2ca3bc
