@@ -1,17 +1,17 @@
-From: "gcleroux" <gcleroux@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: 1.11.0 -> 1.13.0
-Date: Fri, 27 Nov 2026 20:06:08 +0000
-Message-ID: <593916.r6092911098@nixpkgs.nixlore.dev>
-In-Reply-To: <593916@nixpkgs.nixlore.dev>
-References: <593916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matio: 1.5.30 -> 1.6.0
+Date: Fri, 27 Nov 2026 20:07:42 +0000
+Message-ID: <593969.c7227201273@nixpkgs.nixlore.dev>
+In-Reply-To: <593969@nixpkgs.nixlore.dev>
+References: <593969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593916#pullrequestreview-6092911098
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593969#issuecomment-7227201273
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`mathematica{,-webdoc,-webdoc-cuda,-cuda}` packages fail due to `requireFile`, `rayforge` is already failing on master https://hydra.nixos.org/build/354862397
 
-Reviewed-by: gcleroux <gcleroux@users.noreply.github.com>
+Nothing fails due to this PR, and now we run the whole test suite. Due to rebuild count it probably should go into staging, please let me know and I will change.
