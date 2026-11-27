@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: fix systemd-ask-password detection
-Date: Fri, 27 Nov 2026 09:33:14 +0000
-Message-ID: <582293.c7214817105@nixpkgs.nixlore.dev>
-In-Reply-To: <582293@nixpkgs.nixlore.dev>
-References: <582293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: avoid infinite recursion when overlaying binary packages
+Date: Fri, 27 Nov 2026 20:08:43 +0000
+Message-ID: <582310.r6092929447@nixpkgs.nixlore.dev>
+In-Reply-To: <582310@nixpkgs.nixlore.dev>
+References: <582310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582293#issuecomment-7214817105
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582310#pullrequestreview-6092929447
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we should drop `systemdLibs` instead here, as I see no point in having **both** in the closure of `openvpn`.  **Or** ideally this tiny utility would get split out somehow.
+Approved.
+
+Ah, sorry, I forgot about this... it's very sensible and it evaluates correctly. I suppose it now needs backporting to 26.11. My bad.
+
+Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
