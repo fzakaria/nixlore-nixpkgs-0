@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: quote the name of the removed package in the alias throw
-Date: Thu, 26 Nov 2026 22:35:04 +0000
-Message-ID: <593318.merged.1795732504@nixpkgs.nixlore.dev>
-In-Reply-To: <593318@nixpkgs.nixlore.dev>
-References: <593318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 4.1.2 -> 4.2.0
+Date: Fri, 27 Nov 2026 05:52:15 +0000
+Message-ID: <593266.merged.1795758735@nixpkgs.nixlore.dev>
+In-Reply-To: <593266@nixpkgs.nixlore.dev>
+References: <593266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593318
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593266
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bba23a8b5c25d29260a5767fcdff63ecd85873ba.
+Merged into master as 6d1794623013e67f12552285e7469db5fcf07313.
