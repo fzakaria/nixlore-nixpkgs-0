@@ -1,38 +1,86 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: 4.10.4 -> 4.10.5
-Date: Fri, 27 Nov 2026 13:36:52 +0000
-Message-ID: <594098.patch.fb8f1d1868dd@nixpkgs.nixlore.dev>
-In-Reply-To: <594098@nixpkgs.nixlore.dev>
-References: <594098@nixpkgs.nixlore.dev>
+Subject: nixos/tests: Error during cleanup of container-only test
+Date: Fri, 27 Nov 2026 13:41:07 +0000
+Message-ID: <594099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594098/commits/fb8f1d1868dd692e9f97da6307bff9eae6038a02
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594099
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/weechat/weechat/releases/tag/v4.10.5
-(cherry picked from commit 364f78b85acafb9bd4f4244ea3b5a55d10aceaf4)
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 6eb76eb8fcd4..d9afac42fab6 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -106,11 +106,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
- 
- stdenv.mkDerivation rec {
-   pname = "weechat";
--  version = "4.10.4";
-+  version = "4.10.5";
- 
-   src = fetchurl {
-     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--    hash = "sha256-m2eoaTMPNEmPCNyrSe3BxU6aivE2GI0w1e0fuCVxBto=";
-+    hash = "sha256-GtIsDt4UfZUs+eqjWmHCMnsF+z2QspUjQ5JVnLL4Zq0=";
-   };
- 
-   patches = [
+- Unstable (27.05)
+
+### Describe the bug
+
+[`self.vhost_vsock` is only set if `self.vm_start_scripts`](https://github.com/NixOS/nixpkgs/blob/2786a2a72088ecf32aea5b3ec52099e6a7cff78f/nixos/lib/test-driver/src/test_driver/driver.py#L209); consequently [the cleanup attempts to `del` an unset key](https://github.com/NixOS/nixpkgs/blob/2786a2a72088ecf32aea5b3ec52099e6a7cff78f/nixos/lib/test-driver/src/test_driver/driver.py#L329) if there are no `vm_start_scripts` causing an error every time a test is run when there are only containers and no VMs.
+
+### Steps to reproduce
+
+Run a test with only containers and `sshBackdoor.enable = true`.
+
+### Expected behaviour
+
+Test succeeds.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Error during cleanup of vhost-device-vsock process: 'Driver' object has no attribute 'vhost_vsock'
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.0, NixOS, 26.11 (Zokor), 26.11`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.97.0-dev-5aaf3b9
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: signed-caches, gc
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/benaryorg/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/benaryorg/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/benaryorg/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/benaryorg/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/4wga7kqs4hp9dy29sr1zz9k3fdm5cffg-lix-2.97.0-dev-5aaf3b9/share`
+ - nixpkgs: `/nix/store/94cryyr355finjqapfjkvqi9b919xydg-source`
+
+### Notify maintainers
+
+(pinging the people from #453305 which added the code)
+
+@Ma27 @roberth @tfc 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/594099
