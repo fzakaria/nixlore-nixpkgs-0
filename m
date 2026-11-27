@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gst_all_1.gst-*: 1.26.11 -> 1.28.4
-Date: Sun, 15 Nov 2026 17:55:19 +0000
-Message-ID: <514056.c6898759995@nixpkgs.nixlore.dev>
-In-Reply-To: <514056@nixpkgs.nixlore.dev>
-References: <514056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leshade: init at 2.5.0
+Date: Fri, 27 Nov 2026 22:35:53 +0000
+Message-ID: <514067.r6093991752@nixpkgs.nixlore.dev>
+In-Reply-To: <514067@nixpkgs.nixlore.dev>
+References: <514067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514056#issuecomment-6898759995
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514067#pullrequestreview-6093991752
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #588684
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
