@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lutris: provide XKB data for the PCSX2 AppImage
-Date: Fri, 27 Nov 2026 14:36:15 +0000
-Message-ID: <594200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutris: provide XKB data for the PCSX2 AppImage
+Date: Fri, 27 Nov 2026 14:36:16 +0000
+Message-ID: <594200.patch.bc258ca12f35@nixpkgs.nixlore.dev>
+In-Reply-To: <594200@nixpkgs.nixlore.dev>
+References: <594200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594200/commits/bc258ca12f35f3e397f63978068fb738be7dfe81
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #593890.
+PCSX2's AppImage bundles libxkbcommon, which looks for the XKB database
+at /usr/share/X11/xkb. The FHS environment did not provide that
+directory, so Qt's Wayland platform plugin failed to create an XKB
+context and PCSX2 crashed with a SIGSEGV in its setup wizard.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Add xkeyboard-config to targetPkgs.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: DeepSeek Harness (DeepSeek V4.1 Flash 1017)
+(cherry picked from commit b90d748e8b2b1d3bb48dc39b79ad35830b86ac14)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594200
-base-commit: 48511ecac2d710e8aef8aea250d6583c0b6fe86f
+ pkgs/by-name/lu/lutris/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lu/lutris/package.nix b/pkgs/by-name/lu/lutris/package.nix
+index d40cd205f224..8c493ff3a4aa 100644
+--- a/pkgs/by-name/lu/lutris/package.nix
++++ b/pkgs/by-name/lu/lutris/package.nix
+@@ -74,6 +74,10 @@ buildFHSEnv {
+     [
+       lutris-unwrapped
+ 
++      # XKB data for Qt/Wayland
++      # PCSX2's AppImage expects /usr/share/X11/xkb
++      xkeyboard-config
++
+       # Appimages
+       fuse
+ 
+@@ -267,8 +271,6 @@ buildFHSEnv {
+       libbsd
+       harfbuzz
+ 
+-      # PCSX2 // TODO: "libgobject-2.0.so.0: wrong ELF class: ELFCLASS64"
+-
+       # WINE
+       cups
+       lcms2
