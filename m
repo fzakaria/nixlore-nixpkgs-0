@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cspell: 10.5.1 -> 10.5.2
-Date: Fri, 27 Nov 2026 22:23:36 +0000
-Message-ID: <593960.merged.1795818216@nixpkgs.nixlore.dev>
-In-Reply-To: <593960@nixpkgs.nixlore.dev>
-References: <593960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-manager.depotdownloader: Update dotnet to 10 #593430
+Date: Fri, 27 Nov 2026 22:26:00 +0000
+Message-ID: <593980.c7229323356@nixpkgs.nixlore.dev>
+In-Reply-To: <593980@nixpkgs.nixlore.dev>
+References: <593980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593980#issuecomment-7229323356
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82341aab14211c50997828463c7388f6b1eaeb3d.
+It looks like they no longer use DepotDownloader as of Zagrios/bs-manager@a14adf509a4e685d9d8cb2f7324cdf071fa738bc (though obviously hasn't made it into a release yet)
