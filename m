@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.compas: init at 2.15.1
-Date: Sun, 22 Nov 2026 04:26:36 +0000
-Message-ID: <519459.rc4656667559@nixpkgs.nixlore.dev>
-In-Reply-To: <519459.patch.512bc62ad5b4@nixpkgs.nixlore.dev>
-References: <519459@nixpkgs.nixlore.dev> <519459.patch.512bc62ad5b4@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 10:08:31 +0000
+Message-ID: <519459.c7215524050@nixpkgs.nixlore.dev>
+In-Reply-To: <519459@nixpkgs.nixlore.dev>
+References: <519459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459#discussion_r4656667559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459#issuecomment-7215524050
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/compas/default.nix b/pkgs/development/python-modules/compas/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-mock
-> +  ];
-> +
-> +  disabledTests = [
-
-Ideally we want to use disabledTestPaths
+Thanks @SuperSandro2000, I've updated the PR.
