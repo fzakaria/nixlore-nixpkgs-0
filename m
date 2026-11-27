@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] way-displays: 2.0.1 -> 2.0.2
-Date: Fri, 27 Nov 2026 03:28:59 +0000
-Message-ID: <593953.patch.5f5cfc627a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <593953@nixpkgs.nixlore.dev>
-References: <593953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
+Date: Fri, 27 Nov 2026 03:29:00 +0000
+Message-ID: <593936.rc4715393199@nixpkgs.nixlore.dev>
+In-Reply-To: <593936.patch.13a0fceda8f8@nixpkgs.nixlore.dev>
+References: <593936@nixpkgs.nixlore.dev> <593936.patch.13a0fceda8f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593953/commits/5f5cfc627a9a4e3473ce32ce7e75f18081efb247
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4715393199
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/way-displays/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "odin4 is a flash tool for Samsung devices";
+> +    homepage = "https://github.com/Llucs/odin4";
+> +    license = lib.licenses.asl20;
+> +    mainProgram = finalAttrs.pname;
 
-diff --git a/pkgs/by-name/wa/way-displays/package.nix b/pkgs/by-name/wa/way-displays/package.nix
-index b368d124d146..89595af5bef6 100644
---- a/pkgs/by-name/wa/way-displays/package.nix
-+++ b/pkgs/by-name/wa/way-displays/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "way-displays";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "alex-courtis";
-     repo = "way-displays";
-     rev = finalAttrs.version;
--    sha256 = "sha256-OHIztOHxqkGuOCaNn/1w+qHSZAw7PrVOeXKRAsqJYTk=";
-+    sha256 = "sha256-O6oVTGP4fWXH+QJ6HDuaKgYwtm9pju1IPFKYVHD9flA=";
-   };
- 
-   strictDeps = true;
+Can you just set this too odin4.
