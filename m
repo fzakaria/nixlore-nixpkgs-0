@@ -1,27 +1,29 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maki: init at 0.6.5
-Date: Fri, 27 Nov 2026 14:10:56 +0000
-Message-ID: <562625.rc4720381767@nixpkgs.nixlore.dev>
-In-Reply-To: <562625.patch.f0b9fb42ac4f@nixpkgs.nixlore.dev>
-References: <562625@nixpkgs.nixlore.dev> <562625.patch.f0b9fb42ac4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhythia: init at 0.2.0
+Date: Fri, 27 Nov 2026 21:52:33 +0000
+Message-ID: <562711.rc4723894024@nixpkgs.nixlore.dev>
+In-Reply-To: <562711.rc4715982960@nixpkgs.nixlore.dev>
+References: <562711@nixpkgs.nixlore.dev> <562711.rc4715982960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562625#discussion_r4720381767
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562711#discussion_r4723894024
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maki/package.nix b/pkgs/by-name/ma/maki/package.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/by-name/rh/rhythia/package.nix b/pkgs/by-name/rh/rhythia/package.nix
+> @@ -0,0 +1,190 @@
 > [...]
 > +
-> +  buildInputs = [
-> +    curl
-> +    openssl
-> +    zlib
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +    wayland
+> +  meta = {
+> +    homepage = "https://wiki.rhythia.net/";
+> +    description = "Aim-based rhythm game client built in Godot 4";
+> +    license = lib.licenses.agpl3Only;
+> +    platforms = [
+> +      "aarch64-linux"
+> +      "x86_64-linux"
 
-It looks like maki is a TUI program, why would Wayland be pulled?
+I've heard other maintainers say that if it works on specific platform, to only enable it on those, so that people on other platforms won't need to wait an arbitrary amount of time for it to fail, but rather will just get the failure at eval time
+
+and I agree with that, rhythia only recently started supporting `aarch64-linux` and aside from that only supports officially `x86_64-linux` and `aarch64-darwin` - if that changes, either way someone will need to test the package on that new platform, to ensure we're not shipping broken software without marking it as such
