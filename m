@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tome4: switch to te4.org source tarball
-Date: Fri, 27 Nov 2026 14:40:53 +0000
-Message-ID: <594205.patch.73b0af3dda40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tome4: remove updateScript
+Date: Fri, 27 Nov 2026 14:40:54 +0000
+Message-ID: <594205.patch.134506204fd9@nixpkgs.nixlore.dev>
 In-Reply-To: <594205@nixpkgs.nixlore.dev>
 References: <594205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594205/commits/73b0af3dda407959ef2f6d534241645a5791780f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594205/commits/134506204fd977626be6b5d37bbf4598b5b5b121
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/to/tome4/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/to/tome4/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/by-name/to/tome4/package.nix b/pkgs/by-name/to/tome4/package.nix
-index 4007e2c0b2bd..5a414b839d25 100644
+index 5a414b839d25..dc9bcbb38ecd 100644
 --- a/pkgs/by-name/to/tome4/package.nix
 +++ b/pkgs/by-name/to/tome4/package.nix
-@@ -1,12 +1,13 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitLab,
-+  fetchurl,
-   fetchpatch2,
-   copyDesktopItems,
-   makeDesktopItem,
-   makeWrapper,
-   premake4,
-+  unzip,
-   openal,
-   libpng,
-   libvorbis,
-@@ -31,13 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "tome4";
-   version = "1.7.6";
+@@ -17,7 +17,6 @@
+   SDL2_ttf,
+   libx11,
+   xorgproto,
+-  nix-update-script,
+ }:
  
--  # Official source according to https://te4.org/wiki/How_to_compile
--  src = fetchFromGitLab {
--    domain = "git.net-core.org";
--    owner = "tome";
--    repo = "t-engine4";
--    tag = "tome-${finalAttrs.version}";
--    hash = "sha256-v0YPbmaOqKYgFkOe/X0FCirucrMo2UGAyhZ7MFj+nsU=";
-+  src = fetchurl {
-+    url = "https://te4.org/dl/t-engine/t-engine4-src-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-mJ3qAIA/jNyt4CT0ZH1IC7GsDUN8JUKSwHVJwnKkaAw=";
-   };
+ let
+@@ -129,13 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   prePatch = ''
-@@ -65,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     copyDesktopItems
-     makeWrapper
-     premake4
-+    unzip
-   ];
- 
-   # tome4 vendors quite a few libraries so someone might want to look
-@@ -122,7 +120,9 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper $dir/t-engine $out/bin/tome4 \
-       --chdir "$dir"
- 
--    install -Dm644 game/engines/default/data/gfx/te4-icon.png -t $out/share/icons/hicolor/64x64
-+    # the release tarball ships the engine as a zip archive
-+    unzip -p game/engines/te4-${finalAttrs.version}.teae data/gfx/te4-icon.png > te4-icon.png
-+    install -Dm644 te4-icon.png -t $out/share/icons/hicolor/64x64
- 
-     install -Dm644 -t $out/share/doc/tome4 CONTRIBUTING COPYING COPYING-MEDIA CREDITS
- 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "tome-(.*)"
+-    ];
+-  };
+-
+   meta = {
+     description = "Tales of Maj'eyal (rogue-like game)";
+     mainProgram = "tome4";
