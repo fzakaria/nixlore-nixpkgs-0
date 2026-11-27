@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 2.0.3 -> 2.0.4
-Date: Fri, 27 Nov 2026 03:56:24 +0000
-Message-ID: <593764.c7209390867@nixpkgs.nixlore.dev>
-In-Reply-To: <593764@nixpkgs.nixlore.dev>
-References: <593764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyscraper: 3.21.1 -> 3.21.2
+Date: Fri, 27 Nov 2026 03:59:07 +0000
+Message-ID: <593747.c7209425605@nixpkgs.nixlore.dev>
+In-Reply-To: <593747@nixpkgs.nixlore.dev>
+References: <593747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593764#issuecomment-7209390867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593747#issuecomment-7209425605
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593764`
-Commit: [`2d6bf3c01db636d62751e1afb943cb19105e5429`](https://github.com/NixOS/nixpkgs/commit/2d6bf3c01db636d62751e1afb943cb19105e5429) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d6bf3c01db636d62751e1afb943cb19105e5429..pull/593764/head))
-Merge: [`34e8cd3709a1d9358505c5af178665905cc654df`](https://github.com/NixOS/nixpkgs/commit/34e8cd3709a1d9358505c5af178665905cc654df)
+Command: `nixpkgs-review pr 593747`
+Commit: [`f4f1b164cef3eeaf3e6f6e724423a01046cd818b`](https://github.com/NixOS/nixpkgs/commit/f4f1b164cef3eeaf3e6f6e724423a01046cd818b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4f1b164cef3eeaf3e6f6e724423a01046cd818b..pull/593747/head))
+Merge: [`3125f138e00481ba799997799c804f744f380e9e`](https://github.com/NixOS/nixpkgs/commit/3125f138e00481ba799997799c804f744f380e9e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45936752765/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45936905240/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/il3cnb3mv5l44sl75g51y368ry0lv423-liferea-2.0.4
+  /nix/store/6xmxs3636mbc3p4d90nq3c3nvc1fizzy-skyscraper-3.21.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/p0l541amk9p1i89i04bl5i2x17h1zphm-liferea-2.0.4
+  /nix/store/3pm3pfv996wcrbk4wx7ck9y1r6sypgyf-skyscraper-3.21.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- liferea
+- skyscraper
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- liferea
+- skyscraper
