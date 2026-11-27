@@ -1,51 +1,45 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unison-fsmonitor: use finalAttrs, switch from rev to tag
-Date: Fri, 27 Nov 2026 15:35:01 +0000
-Message-ID: <594231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unison-fsmonitor: use finalAttrs
+Date: Fri, 27 Nov 2026 15:35:02 +0000
+Message-ID: <594231.patch.26c46fc47ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <594231@nixpkgs.nixlore.dev>
+References: <594231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594231/commits/26c46fc47ac4c8165da06a822880b17e9b521296
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs in `unison-fsmonitor` and switch from rev to tag
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594231
-base-commit: 8e689d2568ab1c9f28dca5a4a9941a150a9b8117
+ pkgs/by-name/un/unison-fsmonitor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/un/unison-fsmonitor/package.nix b/pkgs/by-name/un/unison-fsmonitor/package.nix
+index 1ce0f717a6aa..04cf9d1e865f 100644
+--- a/pkgs/by-name/un/unison-fsmonitor/package.nix
++++ b/pkgs/by-name/un/unison-fsmonitor/package.nix
+@@ -4,14 +4,14 @@
+   rustPlatform,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "unison-fsmonitor";
+   version = "0.3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "autozimu";
+     repo = "unison-fsmonitor";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-hMrfEKW4klzHF89UGI4NUwXE6/Yk/wsUXUxe7ZPy/b8=";
+   };
+ 
+@@ -30,4 +30,4 @@ rustPlatform.buildRustPackage rec {
+     platforms = lib.platforms.darwin;
+     mainProgram = "unison-fsmonitor";
+   };
+-}
++})
