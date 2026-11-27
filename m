@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
-Date: Fri, 27 Nov 2026 21:20:25 +0000
-Message-ID: <580697.rc4723722268@nixpkgs.nixlore.dev>
-In-Reply-To: <580697.patch.97b17a69a490@nixpkgs.nixlore.dev>
-References: <580697@nixpkgs.nixlore.dev> <580697.patch.97b17a69a490@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 21:21:09 +0000
+Message-ID: <580697.rc4723726076@nixpkgs.nixlore.dev>
+In-Reply-To: <580697.rc4723722268@nixpkgs.nixlore.dev>
+References: <580697@nixpkgs.nixlore.dev> <580697.rc4723722268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4723722268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4723726076
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # leaveDotGit = true;
 > +      # deepClone = true;
 
-did you try postCheckout?
+ah, checked the links
