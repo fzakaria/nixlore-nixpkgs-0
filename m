@@ -1,50 +1,15 @@
-From: "ErmitaVulpe" <emily.wilczek@proton.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surge-downloader: 0.12.4 -> 0.13.0
-Date: Fri, 27 Nov 2026 21:22:09 +0000
-Message-ID: <594343.patch.d7e8c4687ead@nixpkgs.nixlore.dev>
-In-Reply-To: <594343@nixpkgs.nixlore.dev>
-References: <594343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 2.2.0 -> 2.3.0
+Date: Fri, 27 Nov 2026 21:24:19 +0000
+Message-ID: <594306.merged.1795814659@nixpkgs.nixlore.dev>
+In-Reply-To: <594306@nixpkgs.nixlore.dev>
+References: <594306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594343/commits/d7e8c4687ead37e8b10fe41aac8e9b526b539297
-X-GitHub-Login: ErmitaVulpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594306
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surge-downloader/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/su/surge-downloader/package.nix b/pkgs/by-name/su/surge-downloader/package.nix
-index 1e125632edac..54d57e6a933a 100644
---- a/pkgs/by-name/su/surge-downloader/package.nix
-+++ b/pkgs/by-name/su/surge-downloader/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "surge-downloader";
--  version = "0.12.4";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "SurgeDM";
-     repo = "Surge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/i6MBfi0Btl32Wz3iVU9QjTf7Y3xOodiXJ6Ix/dcCQU=";
-+    hash = "sha256-CoAkTKhnQXiq4x4xYajgx3dTw9/dxOzwBgRMXlOBv54=";
-   };
- 
--  vendorHash = "sha256-+L0Pq4+d5rgVsoV17991TWkloEFg7ohde6UCpl0NBlY=";
-+  vendorHash = "sha256-STf2NB5HkWBmTwJSotuWgvQY3zS8vAE0qRRjO/haTsg=";
- 
-   subPackages = [ "." ];
- 
-@@ -45,6 +45,7 @@ buildGoModule (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  __darwinAllowLocalNetworking = true;
-   __structuredAttrs = true;
- 
-   meta = {
+Merged into master as 9d274e14f2b6609d623a6dbba8aa030b55a0899c.
