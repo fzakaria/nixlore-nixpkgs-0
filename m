@@ -1,71 +1,62 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pylxd: Improper certificate validation in websocket connections
-Date: Fri, 27 Nov 2026 13:49:30 +0000
-Message-ID: <594114@nixpkgs.nixlore.dev>
+Subject: NetBird: Local Privilege Escalation via Unauthenticated IPC Socket
+Date: Fri, 27 Nov 2026 13:49:34 +0000
+Message-ID: <594115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594115
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3651)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3652)
 
-## [CVE-2026-127163](https://tracker.security.nixos.org/suggestions/by-id/80041) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-127163))
+## [CVE-2026-115576](https://tracker.security.nixos.org/suggestions/by-id/80153) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115576))
 
-**9.1 CRITICAL** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+**8.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**pylxd: Improper certificate validation in websocket connections**
-Improper certificate validation in websocket connections in Canonical pylxd before 2.4.3 allows a network attacker to read command stdin and spoof command output via impersonating a remote LXD endpoint.
+**NetBird: Local Privilege Escalation via Unauthenticated IPC Socket**
+NetBird is a zero-trust networking platform that connects people, machines, and AI agents across any network. From versions 0.5.0 through 0.75.1, the client daemon exposes its gRPC control interface to any local process without authentication. On Linux, macOS, and FreeBSD, the interface is a Unix domain socket that is accessible to all local users, allowing any of them to control the daemon. An attacker with a low-privilege account can read or modify privileged VPN and daemon settings, disconnect or hijack the NetBird peer, and gain an unauthenticated root shell via the built-in SSH server. This issue is fixed in version 0.76.0.
 
 ### References
 
-- https://github.com/canonical/pylxd/security/advisories/GHSA-3wgp-hmvf-xj8h (`vendor-advisory`)
+- [https://github.com/netbirdio/netbird/security/advisories/GHSA-qcpp-8vwj-hhwr](https://github.com/netbirdio/netbird/security/advisories/GHSA-qcpp-8vwj-hhwr) (`x_refsource_CONFIRM`)
+- [https://github.com/netbirdio/netbird/pull/6967](https://github.com/netbirdio/netbird/pull/6967) (`x_refsource_MISC`)
+- [https://github.com/netbirdio/netbird/commit/0f5d2d91fb3d969e30cb13396e5b6917a8f6617b](https://github.com/netbirdio/netbird/commit/0f5d2d91fb3d969e30cb13396e5b6917a8f6617b) (`x_refsource_MISC`)
+- [https://github.com/netbirdio/netbird/releases/tag/v0.76.0](https://github.com/netbirdio/netbird/releases/tag/v0.76.0) (`x_refsource_MISC`)
 
+### Additional comment
+```
+Needs something for 26.05
+```
 ## Affected packages
 
-- `python313Packages.pylxd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pylxd+in%3Atitle))
-  - 2.4.0@master
-  - 2.4.0@release-26.05
-  - 2.4.0@release-26.11
-- `python314Packages.pylxd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pylxd+in%3Atitle))
-  - 2.4.0@master
-  - 2.4.0@release-26.05
-  - 2.4.0@release-26.11
+- `netbird` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+netbird+in%3Atitle))
+  - 0.82.0@master
+  - 0.71.4@release-26.05
+  - 0.82.0@release-26.11
+
+## Affected package maintainers
+
+@LoCrealloc, @Saturn745
 
 # Next steps
 
@@ -73,4 +64,4 @@ Improper certificate validation in websocket connections in Canonical pylxd befo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594114
+GitHub: https://github.com/NixOS/nixpkgs/issues/594115
