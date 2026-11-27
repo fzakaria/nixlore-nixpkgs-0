@@ -1,31 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpf-check: 3.11.1 -> 3.12.0
-Date: Fri, 27 Nov 2026 14:47:28 +0000
-Message-ID: <594013.c7221231680@nixpkgs.nixlore.dev>
-In-Reply-To: <594013@nixpkgs.nixlore.dev>
-References: <594013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2026-08-07 -> 0-unstable-2026-11-26
+Date: Fri, 27 Nov 2026 14:51:18 +0000
+Message-ID: <593995.c7221312584@nixpkgs.nixlore.dev>
+In-Reply-To: <593995@nixpkgs.nixlore.dev>
+References: <593995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594013#issuecomment-7221231680
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593995#issuecomment-7221312584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@qubitnano wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: qubitnano is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 594013`
-Commit: [`bb1a441faa29648e04f701d4be7b1da79d2607de`](https://github.com/NixOS/nixpkgs/commit/bb1a441faa29648e04f701d4be7b1da79d2607de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb1a441faa29648e04f701d4be7b1da79d2607de..pull/594013/head))
-Merge: [`7b14f37ec25730c2a2d94e6c29dfb84a6dcf8e24`](https://github.com/NixOS/nixpkgs/commit/7b14f37ec25730c2a2d94e6c29dfb84a6dcf8e24)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46017972136/attempts/1
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- mpf-check
-- redumper-gui
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
