@@ -1,51 +1,54 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spade: use finalAttrs
-Date: Fri, 27 Nov 2026 16:52:57 +0000
-Message-ID: <594261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spade: use finalAttrs
+Date: Fri, 27 Nov 2026 16:52:58 +0000
+Message-ID: <594261.patch.26e7ca12911b@nixpkgs.nixlore.dev>
+In-Reply-To: <594261@nixpkgs.nixlore.dev>
+References: <594261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594261/commits/26e7ca12911b33c2f934bec85747232af8d1a583
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs in `spade`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594261
-base-commit: 1ef1d003c245f6500bd737c963b995724abb226c
+ pkgs/by-name/sp/spade/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
+index b98fe267a4f0..f492e27573c7 100644
+--- a/pkgs/by-name/sp/spade/package.nix
++++ b/pkgs/by-name/sp/spade/package.nix
+@@ -16,14 +16,14 @@
+   zstd,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "spade";
+   version = "0.21.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "spade-lang";
+     repo = "spade";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-NzPF0AtqylQTgFVDtipHZt06rGRPXkHfR708UoxOpHE=";
+     # only needed for vatch, which contains test data
+     fetchSubmodules = true;
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
+     # rust + gitlab + fetchgit is a rare combo
+     (writeScript "update-spade" ''
+       VERSION="$(
+-        ${lib.getExe git} ls-remote --tags --sort -version:refname ${lib.escapeShellArg src.gitRepoUrl} \
++        ${lib.getExe git} ls-remote --tags --sort -version:refname ${lib.escapeShellArg finalAttrs.src.gitRepoUrl} \
+           | cut -f2 | grep ^refs/tags/v | cut -d/ -f3- | cut -c2- \
+           | sort --version-sort --reverse | head -n1
+       )"
+@@ -90,4 +90,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ pbsds ];
+     mainProgram = "spade";
+   };
+-}
++})
