@@ -1,48 +1,26 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "unlessgames" <unlessgames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncmpcpp: fix darwin build
-Date: Fri, 27 Nov 2026 02:36:53 +0000
-Message-ID: <593944.patch.8ea3691b4953@nixpkgs.nixlore.dev>
-In-Reply-To: <593944@nixpkgs.nixlore.dev>
-References: <593944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elm-language-server: 2.8.0 -> 2.10.0
+Date: Fri, 27 Nov 2026 02:39:39 +0000
+Message-ID: <593945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593944/commits/8ea3691b495371a4718429f0ba36cc03f3b85e64
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593945
+X-GitHub-Login: unlessgames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0c7ee72a5e10e9cad82349eeb0c84dfe4fc2a23)
----
- pkgs/by-name/nc/ncmpcpp/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Updated elm-language-server to [latest release](https://github.com/elm-tooling/elm-language-server/releases/tag/2.10.0) as the maintainer for this package left and there are useful changes upstream (non-breaking).
 
-diff --git a/pkgs/by-name/nc/ncmpcpp/package.nix b/pkgs/by-name/nc/ncmpcpp/package.nix
-index 275e95f68bcc..816e6d96c6ee 100644
---- a/pkgs/by-name/nc/ncmpcpp/package.nix
-+++ b/pkgs/by-name/nc/ncmpcpp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   boost187,
-   libmpdclient,
-   ncurses,
-@@ -32,6 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-w3deSy71SWWD2kZKREowZh3KMNCBfBJbrjM0vW4/GrI=";
-   };
- 
-+  # fix darwin build
-+  # https://github.com/ncmpcpp/ncmpcpp/issues/663
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/ncmpcpp/ncmpcpp/commit/10718bbfb69ad54d54324d3e4e86514815d4245c.patch";
-+      excludes = [ "CHANGELOG.md" ];
-+      hash = "sha256-aG+zGGpe0hUVUaBfMiPrcCeM1O7iIIgIs+50c3N1rYo=";
-+    })
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   strictDeps = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593945
+base-commit: 99f76be95300f80312f917bda993d0df8bcd3bc3
