@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.siuba: fix build with pandas 3
-Date: Fri, 27 Nov 2026 20:11:51 +0000
-Message-ID: <594295.c7227268775@nixpkgs.nixlore.dev>
-In-Reply-To: <594295@nixpkgs.nixlore.dev>
-References: <594295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python314Packages.dicomweb-client: unbreak by patching for pillow 13 compatibility
+Date: Fri, 27 Nov 2026 20:11:58 +0000
+Message-ID: <594301.c7227270715@nixpkgs.nixlore.dev>
+In-Reply-To: <594301@nixpkgs.nixlore.dev>
+References: <594301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594295#issuecomment-7227268775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594301#issuecomment-7227270715
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594295`
-Commit: `1b12abab535ac4c3073fb0f640b21b8bd8d057f8`
+Command: `nixpkgs-review pr 594301`
+Commit: `145e007d8f784f0de3a7d01b79ab95f2b149af18`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  :white_check_mark: 4 packages built:
 
-- python314Packages.siuba
-- python313Packages.siuba
+- python313Packages.dicomweb-client
+- python313Packages.dicomweb-client.dist
+- python314Packages.dicomweb-client
+- python314Packages.dicomweb-client.dist
