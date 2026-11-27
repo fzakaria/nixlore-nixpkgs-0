@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.antspyx: init at 0.6.3
-Date: Fri, 27 Nov 2026 13:29:41 +0000
-Message-ID: <573660.r6088900421@nixpkgs.nixlore.dev>
-In-Reply-To: <573660@nixpkgs.nixlore.dev>
-References: <573660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
+Date: Fri, 27 Nov 2026 13:37:14 +0000
+Message-ID: <573943.rc4720053864@nixpkgs.nixlore.dev>
+In-Reply-To: <573943.rc4719670115@nixpkgs.nixlore.dev>
+References: <573943@nixpkgs.nixlore.dev> <573943.rc4719670115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573660#pullrequestreview-6088900421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r4720053864
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -769,6 +769,8 @@ The above example can be migrated via the following structured code block:
+>    It previously followed the global `security.pam.u2f.enable` and `security.pam.yubico.enable`.
+>    The per-service options default to the global ones, so only configurations that disable them for `polkit-1` see a change.
+>  
+> +- The D-Bus message buses no longer log "Ignoring duplicate name" warnings for most services. The buses now only read the system profile, and the packages in {option}`services.dbus.packages` are linked into it without their binaries. The session bus finds session services only through `XDG_DATA_DIRS`. Packages in {option}`environment.systemPackages` work as before. A session service is still found twice when the same package is installed in more than one profile, for example in {option}`environment.systemPackages` and a Home Manager profile.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done.
