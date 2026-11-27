@@ -1,49 +1,68 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_why3find:_1.3.0_=E2=86=92_1.3.1?=
-Date: Fri, 27 Nov 2026 20:05:23 +0000
-Message-ID: <594331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_why3find:_1.3.0_=E2=86=92_1.3.1?=
+Date: Fri, 27 Nov 2026 20:05:24 +0000
+Message-ID: <594331.patch.76e9758b2ad3@nixpkgs.nixlore.dev>
+In-Reply-To: <594331@nixpkgs.nixlore.dev>
+References: <594331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594331/commits/76e9758b2ad387f6515309b3ece8ad217a02feb3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594331
-base-commit: 6b9123e089013823ebc0aa8333ad6d4f8dae4953
+ pkgs/by-name/wh/why3find/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wh/why3find/package.nix b/pkgs/by-name/wh/why3find/package.nix
+index edb4f1cbd485..d2b40a43888c 100644
+--- a/pkgs/by-name/wh/why3find/package.nix
++++ b/pkgs/by-name/wh/why3find/package.nix
+@@ -10,7 +10,7 @@
+ 
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "why3find";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   # why3find looks up its dune-site locations in its library directory at
+   # runtime, so the library can't be split into a separate "dev" output.
+@@ -21,19 +21,23 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     owner = "pub";
+     repo = "why3find";
+     tag = finalAttrs.version;
+-    hash = "sha256-G1Cmmo83Le1WRBTeit2NvyXvWpw0yJtd2kRiGMKSPrs=";
++    hash = "sha256-vDqGp8sznG+QC4T0JpvkGvBY7eIlgfwQTKq/pnGLjDA=";
+   };
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.sigtool # codesign
+   ];
+ 
++  buildInputs = with ocamlPackages; [
++    cpu
++  ];
++
+   propagatedBuildInputs = with ocamlPackages; [
+     dune-site
+     terminal_size
+     why3
+     yojson
+-    zmq
++    xdg
+   ];
+ 
+   doCheck = true;
+@@ -43,6 +47,10 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     why3
+   ];
+ 
++  checkInputs = with ocamlPackages; [
++    zmq
++  ];
++
+   meta = {
+     description = "Why3 Package Manager";
+     homepage = "https://git.frama-c.com/pub/why3find";
