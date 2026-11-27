@@ -1,42 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpPackages.phpmd: 2.15.0 -> 3.0.0; add update script
-Date: Fri, 27 Nov 2026 15:09:05 +0000
-Message-ID: <594214.c7221690000@nixpkgs.nixlore.dev>
-In-Reply-To: <594214@nixpkgs.nixlore.dev>
-References: <594214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quantum-espresso: add riscv64-linux support
+Date: Fri, 27 Nov 2026 15:10:21 +0000
+Message-ID: <594219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594214#issuecomment-7221690000
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594219
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] riscv64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 594214`
-Commit: [`7efc9e28d6cd3eeca4599211f1d6ccb85b1b7e55`](https://github.com/NixOS/nixpkgs/commit/7efc9e28d6cd3eeca4599211f1d6ccb85b1b7e55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7efc9e28d6cd3eeca4599211f1d6ccb85b1b7e55..pull/594214/head))
-Merge: [`c68dfd0daf8239e8332594991b762f92ef9311e4`](https://github.com/NixOS/nixpkgs/commit/c68dfd0daf8239e8332594991b762f92ef9311e4)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/46021165575/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- phpPackages.phpmd (php85Packages.phpmd)
-- php86Packages.phpmd
-- php83Packages.phpmd
-- php84Packages.phpmd
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- php83Packages.phpmd
-- php84Packages.phpmd
-- phpPackages.phpmd (php85Packages.phpmd)
-- php86Packages.phpmd
+GitHub: https://github.com/NixOS/nixpkgs/pull/594219
+base-commit: 63af6144e3332eda12319d890d0e3d31bef4846b
