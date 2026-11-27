@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: fix cuda build
-Date: Fri, 27 Nov 2026 18:01:05 +0000
-Message-ID: <594247.r6091837613@nixpkgs.nixlore.dev>
-In-Reply-To: <594247@nixpkgs.nixlore.dev>
-References: <594247@nixpkgs.nixlore.dev>
+Subject: Re: nixos/run0: persistentAuth does not seem to work
+Date: Fri, 27 Nov 2026 18:07:02 +0000
+Message-ID: <594271.c7225142047@nixpkgs.nixlore.dev>
+In-Reply-To: <594271@nixpkgs.nixlore.dev>
+References: <594271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594247#pullrequestreview-6091837613
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594271#issuecomment-7225142047
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+hmm. i can't eval your flake as it doesn't automatically fetch its tack inputs. i can reproduce your example though. my guess would be its a race condition between polkit remembering that session and the new request comming in (just a guess, i have no concrete proof of this). if i introduce a `sleep 0.1` in between the run0 calls it works.
