@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghc: fix loongarch64-linux build
-Date: Fri, 27 Nov 2026 20:03:11 +0000
-Message-ID: <591044.rc4723251558@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 20:05:10 +0000
+Message-ID: <591044.rc4723267126@nixpkgs.nixlore.dev>
 In-Reply-To: <591044.rc4716836509@nixpkgs.nixlore.dev>
 References: <591044@nixpkgs.nixlore.dev> <591044.rc4716836509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044#discussion_r4723251558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044#discussion_r4723267126
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # If enabled, use Hadrian's quick flavour.
 > +  enableQuickFlavour ?
 
-I'm not sure what the alternative could be, given that there is no known workaround for the issue other than this one.
+It might be possible to build the default variant, but the fix would also include disabling optimization for GHC, as well as for all Haskell packages, not just the two packages in the PR (which are required to fix pandoc).
