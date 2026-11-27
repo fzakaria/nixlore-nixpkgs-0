@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ndgigliotti" <ndgigliotti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] zed-editor: 1.29.3 -> 1.30.2
-Date: Fri, 27 Nov 2026 18:37:30 +0000
-Message-ID: <593480.merged.1795804650@nixpkgs.nixlore.dev>
-In-Reply-To: <593480@nixpkgs.nixlore.dev>
-References: <593480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-spy: 0.5.0 -> 0.5.1
+Date: Fri, 27 Nov 2026 20:02:30 +0000
+Message-ID: <593506.c7227116199@nixpkgs.nixlore.dev>
+In-Reply-To: <593506@nixpkgs.nixlore.dev>
+References: <593506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593480
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593506#issuecomment-7227116199
+X-GitHub-Login: ndgigliotti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9bf3bea5c542094601d330090ca07a827e3b566e.
+Please close this in favor of my replacement #594316 where I've fixed the failing Darwin tests.
