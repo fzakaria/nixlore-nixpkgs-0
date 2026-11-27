@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piki: init at 0.7.1
-Date: Fri, 27 Nov 2026 23:00:02 +0000
-Message-ID: <594310.c7229789113@nixpkgs.nixlore.dev>
-In-Reply-To: <594310@nixpkgs.nixlore.dev>
-References: <594310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpantom-lsp: 0.11.1 -> 1.1.0
+Date: Fri, 27 Nov 2026 23:01:12 +0000
+Message-ID: <594369.c7229805610@nixpkgs.nixlore.dev>
+In-Reply-To: <594369@nixpkgs.nixlore.dev>
+References: <594369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594310#issuecomment-7229789113
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594369#issuecomment-7229805610
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594310`
-Commit: [`dbd0babeef339b87feadc70dd8f5a14c9e6409ed`](https://github.com/NixOS/nixpkgs/commit/dbd0babeef339b87feadc70dd8f5a14c9e6409ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbd0babeef339b87feadc70dd8f5a14c9e6409ed..pull/594310/head))
-Merge: [`5879458cceedc0ebfc9fdecea560ecae70b15501`](https://github.com/NixOS/nixpkgs/commit/5879458cceedc0ebfc9fdecea560ecae70b15501)
-
-Triggered by @pixelcmnd (214547027)
-Logs: https://github.com/pixelcmnd/nixpkgs-review-gha/actions/runs/46079060904/attempts/1
+Command: `nixpkgs-review pr 594369`
+Commit: `8a6c04c8a63c20c1ceec8bfea99354f02c10c04a`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- piki
+  ✅ 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- piki
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- piki
+- phpantom-lsp
