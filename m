@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioengiebelgium: 0.8.2 -> 0.14.0
-Date: Fri, 27 Nov 2026 23:16:05 +0000
-Message-ID: <594084.c7230006991@nixpkgs.nixlore.dev>
-In-Reply-To: <594084@nixpkgs.nixlore.dev>
-References: <594084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hydropeak-opendata: 0.3.0 -> 0.4.1
+Date: Fri, 27 Nov 2026 23:17:06 +0000
+Message-ID: <594082.c7230021018@nixpkgs.nixlore.dev>
+In-Reply-To: <594082@nixpkgs.nixlore.dev>
+References: <594082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594084#issuecomment-7230006991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594082#issuecomment-7230021018
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594084`
-Commit: [`a5f811638729d484a7246b559fcabab58ac99d37`](https://github.com/NixOS/nixpkgs/commit/a5f811638729d484a7246b559fcabab58ac99d37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5f811638729d484a7246b559fcabab58ac99d37..pull/594084/head))
-Merge: [`7ba767cd66d6cbff022282391ace6098370d83c2`](https://github.com/NixOS/nixpkgs/commit/7ba767cd66d6cbff022282391ace6098370d83c2)
+Command: `nixpkgs-review pr 594082`
+Commit: [`e9bb7e15155aebb31f1a2479faa4ebd0d56021d9`](https://github.com/NixOS/nixpkgs/commit/e9bb7e15155aebb31f1a2479faa4ebd0d56021d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9bb7e15155aebb31f1a2479faa4ebd0d56021d9..pull/594082/head))
+Merge: [`8140c4b31df7e02fc76c8300c0a1084e961c0cb7`](https://github.com/NixOS/nixpkgs/commit/8140c4b31df7e02fc76c8300c0a1084e961c0cb7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46080026117/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46080305387/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,11 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ssgyghwj39nb3hag764hrzblwv2ncfgi-homeassistant-test-engie_be-2026.11.3 \
-  /nix/store/92fs5i0qzj80yq8v535rakfv575h459j-python3.14-aioengiebelgium-0.14.0-dist \
-  /nix/store/fvs3ms297gj24vwvdqsa85mddwvfm65d-python3.14-aioengiebelgium-0.14.0
+  /nix/store/0qihxfab623sidkmk168n2735vxxjvlb-homeassistant-test-hydroquebec_peak-2026.11.3 \
+  /nix/store/8ly8pkqf9n6ab2mpwmvflpx593pjbsyi-python3.13-hydropeak-opendata-0.4.1-dist \
+  /nix/store/7da9zhpmxkzyhgkpqcvhyscxarb15j11-python3.13-hydropeak-opendata-0.4.1 \
+  /nix/store/sxwhkd02hz91xvzgqvm0azq8n5c54mcf-python3.14-hydropeak-opendata-0.4.1 \
+  /nix/store/cvbjv24y0gyz5awzm8wc6r2fxpysqp1g-python3.14-hydropeak-opendata-0.4.1-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -44,9 +46,11 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/w5aifgl7bysjz040yw6hw9nifbjb4x2a-python3.14-aioengiebelgium-0.14.0 \
-  /nix/store/8wp1nrigyqjksqa0nzwkli32dgbn70ar-python3.14-aioengiebelgium-0.14.0-dist \
-  /nix/store/ijr2z295n18jq4kk69g5r3wyd2386gl8-homeassistant-test-engie_be-2026.11.3
+  /nix/store/wlc14jpbg9ripf1n7j106d54l58fdcrm-python3.13-hydropeak-opendata-0.4.1-dist \
+  /nix/store/3srlwwr5za87yr9x9hfadvkwhsdqbq93-python3.14-hydropeak-opendata-0.4.1 \
+  /nix/store/49jvxg0y9rdw60j0g42gxq7ryjnv7w82-homeassistant-test-hydroquebec_peak-2026.11.3 \
+  /nix/store/r41pckig5r2frmg80864y38jdra6lfan-python3.14-hydropeak-opendata-0.4.1-dist \
+  /nix/store/vcaa1k03bn2043ynr8ib0xa2kg072984-python3.13-hydropeak-opendata-0.4.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -56,28 +60,33 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5p9z2radn8v7lpc0kmfnd63zqnwjsppx-python3.14-aioengiebelgium-0.14.0-dist \
-  /nix/store/p9g9a3wh1c0nvm9q82csmpmi26msyc7k-python3.14-aioengiebelgium-0.14.0
+  /nix/store/hj1qk50qaj5r4kb5a1yqf7vh61dzyylq-python3.14-hydropeak-opendata-0.4.1 \
+  /nix/store/glrxcv4va14hkn21jdj4mf2fw5yyi7ir-python3.13-hydropeak-opendata-0.4.1 \
+  /nix/store/q4ib6cnbcn7bv6pjp2pvmlp2zr354y3p-python3.14-hydropeak-opendata-0.4.1-dist \
+  /nix/store/2khsmkj9wsjzqag5kg8z7xlw117790ad-python3.13-hydropeak-opendata-0.4.1-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- python314Packages.aioengiebelgium
-- tests.home-assistant-components.engie_be
+- python313Packages.hydropeak-opendata
+- python314Packages.hydropeak-opendata
+- tests.home-assistant-components.hydroquebec_peak
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- python314Packages.aioengiebelgium
-- tests.home-assistant-components.engie_be
+- python314Packages.hydropeak-opendata
+- python313Packages.hydropeak-opendata
+- tests.home-assistant-components.hydroquebec_peak
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- python314Packages.aioengiebelgium
+- python313Packages.hydropeak-opendata
+- python314Packages.hydropeak-opendata
