@@ -1,15 +1,15 @@
-From: "kaayzouee" <kaayzouee@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antlr3_5: remove workflow from maintainers
-Date: Fri, 27 Nov 2026 10:23:45 +0000
-Message-ID: <593770.c7215833692@nixpkgs.nixlore.dev>
-In-Reply-To: <593770@nixpkgs.nixlore.dev>
-References: <593770@nixpkgs.nixlore.dev>
+Subject: Re: freecad: segfault on polar pattern
+Date: Fri, 27 Nov 2026 11:22:59 +0000
+Message-ID: <593779.c7217008845@nixpkgs.nixlore.dev>
+In-Reply-To: <593779@nixpkgs.nixlore.dev>
+References: <593779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593770#issuecomment-7215833692
-X-GitHub-Login: kaayzouee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593779#issuecomment-7217008845
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also why are you removing some parts in the PR template? Isn’t it not allowed?
+This is probably happening because `opencascade-occt` is very outdated. I can try to update this package but I don't think I'll manage to do it as I lack the computational power to compile freecad and opencascade on my own in a reasonable amount of time.
