@@ -1,15 +1,24 @@
-From: "develop7" <develop7@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 1.5.0 -> 2.0.2
-Date: Fri, 27 Nov 2026 12:56:24 +0000
-Message-ID: <592508.c7218862117@nixpkgs.nixlore.dev>
-In-Reply-To: <592508@nixpkgs.nixlore.dev>
-References: <592508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: drop obsolete Dolphin FHS dependencies
+Date: Fri, 27 Nov 2026 14:36:23 +0000
+Message-ID: <592469.c7220996024@nixpkgs.nixlore.dev>
+In-Reply-To: <592469@nixpkgs.nixlore.dev>
+References: <592469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592508#issuecomment-7218862117
-X-GitHub-Login: develop7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592469#issuecomment-7220996024
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, gotchu
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-592469-to-release-26.05 origin/release-26.05
+cd .worktree/backport-592469-to-release-26.05
+git switch --create backport-592469-to-release-26.05
+git cherry-pick -x f8e7c78f7c8d836ed078418f6233f8f7b0c1af27
+```
