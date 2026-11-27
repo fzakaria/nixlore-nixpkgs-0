@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysrdaligateway: 0.21.0 -> 0.21.1
-Date: Fri, 27 Nov 2026 16:20:51 +0000
-Message-ID: <594250.patch.14879732e27e@nixpkgs.nixlore.dev>
-In-Reply-To: <594250@nixpkgs.nixlore.dev>
-References: <594250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.14.30833 -> 3.15.14
+Date: Fri, 27 Nov 2026 16:21:09 +0000
+Message-ID: <594191.c7223157756@nixpkgs.nixlore.dev>
+In-Reply-To: <594191@nixpkgs.nixlore.dev>
+References: <594191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594250/commits/14879732e27e6973e896d1003db26a14d8af5d9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594191#issuecomment-7223157756
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysrdaligateway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pysrdaligateway/default.nix b/pkgs/development/python-modules/pysrdaligateway/default.nix
-index 5e9932bcda5b..f84a5b6234fb 100644
---- a/pkgs/development/python-modules/pysrdaligateway/default.nix
-+++ b/pkgs/development/python-modules/pysrdaligateway/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pysrdaligateway";
--  version = "0.21.0";
-+  version = "0.21.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maginawin";
-     repo = "PySrDaliGateway";
-     tag = "v${version}";
--    hash = "sha256-X9XLwlS4WAkNMghrs0AtHl2vwt/R2BEWPsqPY8gZNUs=";
-+    hash = "sha256-5SrCCl5fNTwuWpOk2DW5RNQFgiSgbze3J/BMgcuL/6k=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594191 --checkout commit`
+Commit: `fe68f07b39ba8bce7cde8a0bbfca014bca73e045`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- devin-desktop
