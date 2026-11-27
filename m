@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 9router: init at 0.5.86
-Date: Fri, 27 Nov 2026 13:33:44 +0000
-Message-ID: <566364.closed.1795786424@nixpkgs.nixlore.dev>
-In-Reply-To: <566364@nixpkgs.nixlore.dev>
-References: <566364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/t3code: init
+Date: Fri, 27 Nov 2026 19:13:51 +0000
+Message-ID: <566470.r6092451236@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566364
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#pullrequestreview-6092451236
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: repparw <repparw@users.noreply.github.com>
