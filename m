@@ -1,17 +1,17 @@
-From: "cktiel" <cktiel@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: segfault on polar pattern
-Date: Fri, 27 Nov 2026 15:42:03 +0000
-Message-ID: <593779.c7222375984@nixpkgs.nixlore.dev>
-In-Reply-To: <593779@nixpkgs.nixlore.dev>
-References: <593779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr3_5: remove workflow from maintainers
+Date: Fri, 27 Nov 2026 19:58:38 +0000
+Message-ID: <593770.c7227053548@nixpkgs.nixlore.dev>
+In-Reply-To: <593770@nixpkgs.nixlore.dev>
+References: <593770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593779#issuecomment-7222375984
-X-GitHub-Login: cktiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593770#issuecomment-7227053548
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah. This looks related to: [#574647](https://github.com/NixOS/nixpkgs/pull/574647) See also: [GCC Bug 127917](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127917) Upstream issue: [FreeCAD/FreeCAD#33616](https://github.com/FreeCAD/FreeCAD/issues/33616)
+> Also why are you removing some parts in the PR template? Isn’t it not allowed?
 
-Thanks. I'll try to draft a pull request to update occt to 8.0.2 when i setup my build machine.
+You're right good catch, corrected. No idea why my Claude decided to do that.
