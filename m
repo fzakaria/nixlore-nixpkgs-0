@@ -1,17 +1,27 @@
-From: "n1t3y" <n1t3y@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xray: add extraSettingsFiles option
-Date: Fri, 27 Nov 2026 12:52:01 +0000
-Message-ID: <562600.rc4719602345@nixpkgs.nixlore.dev>
-In-Reply-To: <562600.patch.5fe62cc2d98a@nixpkgs.nixlore.dev>
-References: <562600@nixpkgs.nixlore.dev> <562600.patch.5fe62cc2d98a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maki: init at 0.6.5
+Date: Fri, 27 Nov 2026 14:10:56 +0000
+Message-ID: <562625.rc4720381767@nixpkgs.nixlore.dev>
+In-Reply-To: <562625.patch.f0b9fb42ac4f@nixpkgs.nixlore.dev>
+References: <562625@nixpkgs.nixlore.dev> <562625.patch.f0b9fb42ac4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562600#discussion_r4719602345
-X-GitHub-Login: n1t3y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562625#discussion_r4720381767
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+> diff --git a/pkgs/by-name/ma/maki/package.nix b/pkgs/by-name/ma/maki/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    curl
+> +    openssl
+> +    zlib
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +    wayland
 
-I would change the type of this option as well to unify extension detection logic, but it would introduce `format` and `tail` options (former changes behavior while latter doesn't make sense for this option), require changing line 61 (throwing on auto-detection failure) and would be out of the scope of current PR
+It looks like maki is a TUI program, why would Wayland be pulled?
