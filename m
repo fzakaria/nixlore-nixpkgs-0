@@ -1,17 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.22.0 -> 0.22.2
-Date: Fri, 27 Nov 2026 21:21:04 +0000
-Message-ID: <594256.r6093443023@nixpkgs.nixlore.dev>
-In-Reply-To: <594256@nixpkgs.nixlore.dev>
-References: <594256@nixpkgs.nixlore.dev>
+Subject: Re: nixos/run0: persistentAuth does not seem to work
+Date: Fri, 27 Nov 2026 21:21:33 +0000
+Message-ID: <594271.c7228372231@nixpkgs.nixlore.dev>
+In-Reply-To: <594271@nixpkgs.nixlore.dev>
+References: <594271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594256#pullrequestreview-6093443023
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594271#issuecomment-7228372231
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+oh you beautiful beautiful shrimp
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+thank you so much, it works!
+
+Yeah, upstreaming that to nixpkgs might not be a bad idea. 
+
+i can keep this issue open for now until that's the case, or it can be closed if that is what you wish :D
