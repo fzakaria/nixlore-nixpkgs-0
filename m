@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.37.0 -> 2.42.0
-Date: Fri, 27 Nov 2026 08:30:19 +0000
-Message-ID: <593976.c7213608651@nixpkgs.nixlore.dev>
-In-Reply-To: <593976@nixpkgs.nixlore.dev>
-References: <593976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff, ty: add passthru.test for run-nspawn
+Date: Fri, 27 Nov 2026 08:40:13 +0000
+Message-ID: <593984.merged.1795768813@nixpkgs.nixlore.dev>
+In-Reply-To: <593984@nixpkgs.nixlore.dev>
+References: <593984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593976#issuecomment-7213608651
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593984
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594016
+Merged into master as bf60c670a4e8ebed8457c74cbf24bc84a8c8a1ac.
