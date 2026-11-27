@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbld: 0.49.2 -> 0.50.0
-Date: Fri, 27 Nov 2026 19:50:18 +0000
-Message-ID: <594324.patch.9e6499996f78@nixpkgs.nixlore.dev>
-In-Reply-To: <594324@nixpkgs.nixlore.dev>
-References: <594324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] aurral: 3.0.1 -> 3.1.0
+Date: Fri, 27 Nov 2026 19:50:22 +0000
+Message-ID: <594303.c7226919918@nixpkgs.nixlore.dev>
+In-Reply-To: <594303@nixpkgs.nixlore.dev>
+References: <594303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594324/commits/9e6499996f78f5129b9f5ae9e51d64b3114fbec2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594303#issuecomment-7226919918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kb/kbld/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@staticdev wants to merge this PR.
 
-diff --git a/pkgs/by-name/kb/kbld/package.nix b/pkgs/by-name/kb/kbld/package.nix
-index ebdf87c14196..2948967ca0dd 100644
---- a/pkgs/by-name/kb/kbld/package.nix
-+++ b/pkgs/by-name/kb/kbld/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kbld";
--  version = "0.49.2";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "carvel-dev";
-     repo = "kbld";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BMiT/JNlny2Gla/6sw63nBSqqLvaBJ8Rvr11cj/4vDQ=";
-+    hash = "sha256-SABE/fSx6Bqfr9BH6Uo8wtkb354TNgNvIgv5nvMnfz4=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: staticdev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: staticdev is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
