@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-polaris: 10.2.6 -> 10.2.7
-Date: Fri, 27 Nov 2026 05:57:33 +0000
-Message-ID: <593392.c7211091961@nixpkgs.nixlore.dev>
-In-Reply-To: <593392@nixpkgs.nixlore.dev>
-References: <593392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: 5.1 -> 5.2
+Date: Fri, 27 Nov 2026 06:01:02 +0000
+Message-ID: <593373.c7211141588@nixpkgs.nixlore.dev>
+In-Reply-To: <593373@nixpkgs.nixlore.dev>
+References: <593373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593392#issuecomment-7211091961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593373#issuecomment-7211141588
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593392`
-Commit: [`e42f1fb7dafb51c2744e71e35cf1bb7e3de407df`](https://github.com/NixOS/nixpkgs/commit/e42f1fb7dafb51c2744e71e35cf1bb7e3de407df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e42f1fb7dafb51c2744e71e35cf1bb7e3de407df..pull/593392/head))
-Merge: [`05bb39aa30201c1613c21cccafe56ccbc33f6deb`](https://github.com/NixOS/nixpkgs/commit/05bb39aa30201c1613c21cccafe56ccbc33f6deb)
+Command: `nixpkgs-review pr 593373`
+Commit: [`cffc89f3af6a880d08852e0271143c3899a49c74`](https://github.com/NixOS/nixpkgs/commit/cffc89f3af6a880d08852e0271143c3899a49c74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cffc89f3af6a880d08852e0271143c3899a49c74..pull/593373/head))
+Merge: [`f931189f26042fca268efe2860c16e8854031e21`](https://github.com/NixOS/nixpkgs/commit/f931189f26042fca268efe2860c16e8854031e21)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45947934370/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45948797266/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/z8swjcy24gz5yjaffnw2bzlplyjn5jxg-kubernetes-polaris-10.2.7
+  /nix/store/pqsp0bni7fffy3nrn1kdpha46fhyqjsk-ani-cli-5.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/px340nhvrgn0p0d7dab8335w2hlxazf7-kubernetes-polaris-10.2.7
+  /nix/store/zfhf2z7s4wgysvj9d7yib86hbqirjg14-ani-cli-5.2
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/q4v962s7vkkalssf8nv2l3bzb68lcs38-kubernetes-polaris-10.2.7
+  /nix/store/zw3rsvaizxi3jccpzjprfymh5p5w0n4p-ani-cli-5.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- kubernetes-polaris
+- ani-cli
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- kubernetes-polaris
+- ani-cli
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- kubernetes-polaris
+- ani-cli
