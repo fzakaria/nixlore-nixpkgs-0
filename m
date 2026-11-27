@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tlds: 2026102900 -> 2026112100
-Date: Fri, 27 Nov 2026 20:33:00 +0000
-Message-ID: <594334.patch.69aa167f0796@nixpkgs.nixlore.dev>
-In-Reply-To: <594334@nixpkgs.nixlore.dev>
-References: <594334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shopify-spy: 0.5.0 -> 0.5.1
+Date: Fri, 27 Nov 2026 20:37:06 +0000
+Message-ID: <594316.merged.1795811826@nixpkgs.nixlore.dev>
+In-Reply-To: <594316@nixpkgs.nixlore.dev>
+References: <594316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594334/commits/69aa167f0796c7517d3a4db0b8182d53db50ee68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594316
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tlds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tlds/default.nix b/pkgs/development/python-modules/tlds/default.nix
-index d276c5ddf522..d15e501267ef 100644
---- a/pkgs/development/python-modules/tlds/default.nix
-+++ b/pkgs/development/python-modules/tlds/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tlds";
--  version = "2026102900";
-+  version = "2026112100";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kichik";
-     repo = "tlds";
-     tag = finalAttrs.version;
--    hash = "sha256-n6pY/Qx7/lyqIgq5L4z3aENVk2x1wFHc2uMv5rr03wk=";
-+    hash = "sha256-uL8e8qRxc37anAeciICVTGgQp5Uz+CI9Kbo+AyUAXCg=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Merged into master as 8981ace859d5807f95efbf2797db0873f70ee95d.
