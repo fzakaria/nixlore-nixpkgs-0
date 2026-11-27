@@ -1,35 +1,30 @@
-From: "adryd" <me@adryd.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkscape: Fix crash when dragging items in the layers menu
-Date: Fri, 27 Nov 2026 22:53:33 +0000
-Message-ID: <594368.patch.debdce962c80@nixpkgs.nixlore.dev>
-In-Reply-To: <594368@nixpkgs.nixlore.dev>
-References: <594368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ersatztv: 26.11.6 -> 26.14.0
+Date: Fri, 27 Nov 2026 22:53:34 +0000
+Message-ID: <594296.c7229703017@nixpkgs.nixlore.dev>
+In-Reply-To: <594296@nixpkgs.nixlore.dev>
+References: <594296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594368/commits/debdce962c80b58907f64578fb6afa3bea560f7b
-X-GitHub-Login: adryd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594296#issuecomment-7229703017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/inkscape/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@font44 wants to merge this PR.
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index 9a8426912a17..2b102dcc87fd 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -113,6 +113,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ./fix-build-poppler-26.06.0.patch
-     # https://gitlab.com/inkscape/inkscape/-/merge_requests/8034
-     ./fix-build-poppler-26.07.0.patch
-+    # https://gitlab.com/inkscape/inkscape/-/merge_requests/7996
-+    (fetchpatch {
-+      name = "fix-drag-crash";
-+      url = "https://gitlab.com/inkscape/inkscape/-/commit/b69bac78bccaa1c9199ca95fc148db42fecaa710.patch";
-+      hash = "sha256-5z7XgO3rdvQREcTSg1v/AWke3ZyuDgVRPqm5kU5z6ls=";
-+    })
-   ];
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: font44 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: font44 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
