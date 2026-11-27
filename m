@@ -1,46 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labymod-launcher: 3.0.14 -> 3.2.2
-Date: Fri, 27 Nov 2026 04:15:53 +0000
-Message-ID: <593961.patch.28966733ba7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labymod-launcher: 3.0.14 -> 3.2.2
+Date: Fri, 27 Nov 2026 04:22:35 +0000
+Message-ID: <593961.c7209747489@nixpkgs.nixlore.dev>
 In-Reply-To: <593961@nixpkgs.nixlore.dev>
 References: <593961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593961/commits/28966733ba7cffbc2b1fd7e0966967cda9e92269
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593961#issuecomment-7209747489
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/la/labymod-launcher/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/labymod-launcher/package.nix b/pkgs/by-name/la/labymod-launcher/package.nix
-index c682d0b4cb3a..975d031b8777 100644
---- a/pkgs/by-name/la/labymod-launcher/package.nix
-+++ b/pkgs/by-name/la/labymod-launcher/package.nix
-@@ -6,18 +6,18 @@
- 
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "labymod-launcher";
--  version = "3.0.14";
-+  version = "3.2.2";
-   src = fetchurl {
-     name = "labymod-launcher";
--    url = "https://releases.r2.labymod.net/launcher/linux/x64/LabyMod%20Launcher-${finalAttrs.version}.AppImage";
--    hash = "sha256-+NEO4Z8/g54o11YtCFzvNTWHcOTDZyBAQvEcpNg9/Nw=";
-+    url = "https://releases.r2.labymod.net/launcher/stable/linux/x64/LabyMod%20Launcher-${finalAttrs.version}-x86_64.AppImage";
-+    hash = "sha256-bwr6dNovZnsNpp4uZ15ofuxmvmUwo0LcBqV0ZFvamGI=";
-   };
- 
-   extraInstallCommands = ''
-     install -Dm444 ${finalAttrs.contents}/labymodlauncher.desktop $out/share/applications/labymod-launcher.desktop
-     install -Dm444 ${finalAttrs.contents}/resources/icons/icon.png $out/share/icons/hicolor/512x512/apps/labymod-launcher.png
-     substituteInPlace $out/share/applications/labymod-launcher.desktop \
--      --replace-fail 'Exec=labymodlauncher' 'Exec=labymod-launcher' \
-+      --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=labymod-launcher' \
-       --replace-fail 'Icon=labymodlauncher' 'Icon=labymod-launcher'
-   '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 593961`
+Commit: [`28966733ba7cffbc2b1fd7e0966967cda9e92269`](https://github.com/NixOS/nixpkgs/commit/28966733ba7cffbc2b1fd7e0966967cda9e92269) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28966733ba7cffbc2b1fd7e0966967cda9e92269..pull/593961/head))
+Merge: [`c16e99a7ab2b23ffd248ab9251e73fdc22e85de7`](https://github.com/NixOS/nixpkgs/commit/c16e99a7ab2b23ffd248ab9251e73fdc22e85de7)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/45938968180/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- labymod-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
