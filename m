@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] databricks-cli: 1.26.0 -> 1.28.0
-Date: Fri, 27 Nov 2026 13:34:12 +0000
-Message-ID: <594096.patch.e705f94398f2@nixpkgs.nixlore.dev>
-In-Reply-To: <594096@nixpkgs.nixlore.dev>
-References: <594096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] weechat: 4.10.4 -> 4.10.5
+Date: Fri, 27 Nov 2026 13:36:41 +0000
+Message-ID: <594097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594096/commits/e705f94398f2ee902dd89c93049e0ded1f8907c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #593877.
 
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-index 6364d1ddc262..0a2775c94739 100644
---- a/pkgs/by-name/da/databricks-cli/package.nix
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -9,7 +9,7 @@
- }:
- buildGoLatestModule (finalAttrs: {
-   pname = "databricks-cli";
--  version = "1.26.0";
-+  version = "1.28.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ buildGoLatestModule (finalAttrs: {
-     owner = "databricks";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i/AkLWjYCJ30MwBhzEU93j1+s3grMpJVLwpZfkO/BXI=";
-+    hash = "sha256-RUSSl99qHtiUyOwHo3QjLz7O6cYvB0qv2PuhuJFycYQ=";
-   };
- 
--  vendorHash = "sha256-i6cL1bsU1a3xnog108fx9FhrU8SiwFJB3CuFyRitm/g=";
-+  vendorHash = "sha256-LfBXpwXloyIYaWlw4J+ydlcSy5o584k8UZKVTBKbqrQ=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594097
+base-commit: 4cc4983f4b2e4722b56b917a207ed6db0266c593
