@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usb-modeswitch-data: 20251207 -> 20261111
-Date: Fri, 27 Nov 2026 00:42:57 +0000
-Message-ID: <593925.patch.89336a986b43@nixpkgs.nixlore.dev>
-In-Reply-To: <593925@nixpkgs.nixlore.dev>
-References: <593925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: wrapper: drop a wrong extension policy support check
+Date: Fri, 27 Nov 2026 00:45:04 +0000
+Message-ID: <593926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593925/commits/89336a986b4370d7fe06d5613a7ede5540dfdadc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593926
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usb-modeswitch-data/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Motivation: this check is wrong and I always override it in various hacky ways.
 
-diff --git a/pkgs/by-name/us/usb-modeswitch-data/package.nix b/pkgs/by-name/us/usb-modeswitch-data/package.nix
-index 348ff4fa7fee..fbeb1eb022fc 100644
---- a/pkgs/by-name/us/usb-modeswitch-data/package.nix
-+++ b/pkgs/by-name/us/usb-modeswitch-data/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "usb-modeswitch-data";
--  version = "20251207";
-+  version = "20261111";
- 
-   src = fetchurl {
-     url = "https://www.draisberghof.de/usb_modeswitch/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-C7EtZK7l5GfDGvYaU/uCj/eqWcVKgsqF7u3kxWkL+mY=";
-+    hash = "sha256-IhUHV02n0R3r26lOQM8WS1n7ixm+Gj7L7HbjSLek+nM=";
-   };
- 
-   doInstallCheck = true;
+* Sideloading and signature verification are not the same condition; it is useful to load uB0 via policy even if signature verification is mandatory
+* Sideloading via policy is supported wider (I think all our versions?) than sideloading in general
+* Signature verification can be switched off in FF DevEd and FF ESR, although both are marked as if not
+
+Overall, the check mixes unrelated concerns, and the metadata it uses is incorrect probably more often than not, and it cannot be overridden cleanly, and I have been using what this checks claims doesn't work for more than a year now. 
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593926
+base-commit: aad566b03c847d7bf0b366272433386c0cdf84e6
