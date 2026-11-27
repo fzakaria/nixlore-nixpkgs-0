@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] phpPackages.psalm: 7.12.0 -> 7.22.1; add update script; add myself as maintainer
-Date: Fri, 27 Nov 2026 15:22:05 +0000
-Message-ID: <594206.merged.1795792925@nixpkgs.nixlore.dev>
-In-Reply-To: <594206@nixpkgs.nixlore.dev>
-References: <594206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] phpPackages.psalm: 7.12.0 -> 7.22.1; add update script; add myself as maintainer
+Date: Fri, 27 Nov 2026 15:22:26 +0000
+Message-ID: <594224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594206
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862311bba761421a2f78dddb4035b7cbc6641a82.
+Bot-based backport to `release-26.11`, triggered by a label in #594206.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594224
+base-commit: 1a456d4a32d35f4251dfb338f61e23f7df999082
