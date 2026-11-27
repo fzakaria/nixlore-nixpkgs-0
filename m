@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei-templates: 10.5.2 -> 10.5.3
-Date: Fri, 27 Nov 2026 08:27:54 +0000
-Message-ID: <594015.patch.7abdb8517a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <594015@nixpkgs.nixlore.dev>
-References: <594015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] tart: 2.37.0 -> 2.42.0
+Date: Fri, 27 Nov 2026 08:30:16 +0000
+Message-ID: <594016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594015/commits/7abdb8517a1adb64ac03c286d0611a5d2339d836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594016
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593976.
 
-diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
-index 756d1aab2390..67c8c81aebad 100644
---- a/pkgs/by-name/nu/nuclei-templates/package.nix
-+++ b/pkgs/by-name/nu/nuclei-templates/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nuclei-templates";
--  version = "10.5.2";
-+  version = "10.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei-templates";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d3+1GcqLNCcr+HlOY6y3Jkh39uCPQHN6DvXLIN68AzY=";
-+    hash = "sha256-mTSeSVnni+CkQ64cAzHKGQMV3KhLbKP0XXNdmkyRVTU=";
-   };
- 
-   installPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594016
+base-commit: 2289992d5d1e9aba2836f694017a31f7e0c26327
