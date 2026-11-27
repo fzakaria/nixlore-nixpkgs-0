@@ -1,63 +1,32 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sozu: 1.1.1 -> 2.3.6
-Date: Fri, 27 Nov 2026 23:32:28 +0000
-Message-ID: <594388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sozu: add kamadorueda to maintainers
+Date: Fri, 27 Nov 2026 23:32:29 +0000
+Message-ID: <594388.patch.af830b347e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <594388@nixpkgs.nixlore.dev>
+References: <594388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594388/commits/af830b347e3d7e73e4d4f298e9f33cc3273861d7
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update sozu from 1.1.1 to 2.3.6, and add myself as maintainer.
-
-Changelog: https://github.com/sozu-proxy/sozu/releases/tag/2.3.6
-
-- Add `versionCheckHook`.
-- Remove the Darwin patch: 2.3.6 has the fix (`unsafe extern "C"`).
-- `testers.testVersion` is replaced by `versionCheckHook`.
-
-  nixpkgs-review (x86_64-linux): 1 package built: sozu
-`nixpkgs-review rev adopt-sozu` on master ce9fc27f80ce
-
-This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] Version check with `versionCheckHook`.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594388
-base-commit: 05d24ad2a82f66790e8993d87fcad3bc25f8de08
+ pkgs/by-name/so/sozu/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/sozu/package.nix b/pkgs/by-name/so/sozu/package.nix
+index 3ea89390d191..a5af24d80601 100644
+--- a/pkgs/by-name/so/sozu/package.nix
++++ b/pkgs/by-name/so/sozu/package.nix
+@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://www.sozu.io";
+     changelog = "https://github.com/sozu-proxy/sozu/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.agpl3Only;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
+     mainProgram = "sozu";
+     # error[E0432]: unresolved import `std::arch::x86_64`
+     broken = !stdenv.hostPlatform.isx86_64;
