@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mautrix-bluesky: init at 25.10, mautrix-gvoice: init at 26.11, mautrix-irc: init at 0-unstable-2026-11-16, mautrix-linkedin: init at 26.11, mautrix-twitter: init at 26.09, mautrix-zulip: init at 25.11
-Date: Fri, 27 Nov 2026 02:47:29 +0000
-Message-ID: <579016.c7208437329@nixpkgs.nixlore.dev>
-In-Reply-To: <579016@nixpkgs.nixlore.dev>
-References: <579016@nixpkgs.nixlore.dev>
+Subject: Re: NixOS fails to boot
+Date: Fri, 27 Nov 2026 05:39:14 +0000
+Message-ID: <578910.c7210820577@nixpkgs.nixlore.dev>
+In-Reply-To: <578910@nixpkgs.nixlore.dev>
+References: <578910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016#issuecomment-7208437329
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578910#issuecomment-7210820577
+X-GitHub-Login: Squawkykaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8073
+I also have this issue. Could it possbily be amd or cpu-related in some way? Or is it just some broken kernel configs?
