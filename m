@@ -1,13 +1,13 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvtop: 3.3.2 -> 3.4.0, merge nvtopPackages into a single package
-Date: Fri, 27 Nov 2026 01:01:25 +0000
-Message-ID: <586196.rc4714672764@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 09:31:54 +0000
+Message-ID: <586196.rc4717707988@nixpkgs.nixlore.dev>
 In-Reply-To: <586196.rc4712892652@nixpkgs.nixlore.dev>
 References: <586196@nixpkgs.nixlore.dev> <586196.rc4712892652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196#discussion_r4714672764
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196#discussion_r4717707988
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  msm ? stdenv.hostPlatform.isLinux,
 > +  nvidia ? stdenv.hostPlatform.isLinux,
 
-Neither is needed at build time.
-
-The nvidia backend dlopens `libnvidia-ml.so` at runtime, and `autoAddDriverRunpath` adds `/run/opengl-driver/lib` to the binary's RUNPATH where NixOS exposes the driver libraries when `hardware.nvidia` is enabled.
-
-The amd backend only uses libdrm, not ROCm.
+We had this debate a few months back, and I think we went with not conditioning it on `cudaSupport`. Although I'm pretty sure you'll find examples that are conditional in the tree.
