@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] prometheus-alertmanager: 0.35.0 -> 0.35.1
-Date: Fri, 27 Nov 2026 22:01:06 +0000
-Message-ID: <594354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-alertmanager: 0.35.0 -> 0.35.1
+Date: Fri, 27 Nov 2026 22:01:07 +0000
+Message-ID: <594354.patch.24cf4c607a28@nixpkgs.nixlore.dev>
+In-Reply-To: <594354@nixpkgs.nixlore.dev>
+References: <594354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594354/commits/24cf4c607a282585ee0bde16dbddd53e15ea27d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593476.
+https://github.com/prometheus/alertmanager/releases/tag/v0.35.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 46243e00105d5b8190d21628edd4fc8dafc06156)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594354
-base-commit: d4d7f15aabab969e900be44ac98d25f171951d2d
+ pkgs/by-name/pr/prometheus-alertmanager/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-alertmanager/package.nix b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
+index bba1d40a11ff..652b3c306c05 100644
+--- a/pkgs/by-name/pr/prometheus-alertmanager/package.nix
++++ b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "alertmanager";
+-  version = "0.35.0";
++  version = "0.35.1";
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "alertmanager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5LvztWE9NyidvondMWQtDG1N2HpGHV3Urz9kNrUk7B0=";
++    hash = "sha256-PGGZCdamxZjsINnVxbHQZQ0uJ93XVn+7f6mOvDTX3Sg=";
+   };
+ 
+   postPatch = ''
