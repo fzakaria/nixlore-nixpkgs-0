@@ -1,50 +1,51 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.14.4 -> 1.14.5
-Date: Fri, 27 Nov 2026 08:48:54 +0000
-Message-ID: <594021.patch.023b986c4780@nixpkgs.nixlore.dev>
-In-Reply-To: <594021@nixpkgs.nixlore.dev>
-References: <594021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 2.1.24 -> 2.1.25
+Date: Fri, 27 Nov 2026 08:54:39 +0000
+Message-ID: <594022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594021/commits/023b986c4780fa0e9da436f112df4ff0860a4ea4
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594022
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SagerNet/sing-box/compare/v1.14.4...v1.14.5
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: https://forums.factorio.com/viewtopic.php?t=136965
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index cf0af2c4aeed..4c57a86cc3ea 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -19,7 +19,7 @@ assert lib.assertMsg (
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
-   # NOTE: also update cronet-go
--  version = "1.14.4";
-+  version = "1.14.5";
- 
-   __structuredAttrs = true;
- 
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1tP0gXUTLGVR32c11nypsZSx2FtBOmKMTJkt+7j/fJU=";
-+    hash = "sha256-BID9YMyyqkx4itqzzBU48DFp3ndXU/J5x5kEss3GK4k=";
-   };
- 
-   # Remove distrusted CA certificates from the embedded root stores.
-@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
-       common/certificate/{mozilla,chrome}.go
-   '';
- 
--  vendorHash = "sha256-xZWWzvyTrbaxqHG1UdKOVLOd5dPf9z6JfPJf3WeTm5Y=";
-+  vendorHash = "sha256-oq5JCK4Y6p1YeRDAtPrSC/KcsaN6ioKoYk9k2W5ehNQ=";
- 
-   tags = [
-     "with_gvisor"
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594022
+base-commit: 8d150a75d715d37a6a1872da4dd4a50f9d01b459
