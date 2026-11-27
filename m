@@ -1,61 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-chameleon-gnupg: use finalAttrs
-Date: Fri, 27 Nov 2026 16:34:46 +0000
-Message-ID: <594254.patch.368049f23c04@nixpkgs.nixlore.dev>
-In-Reply-To: <594254@nixpkgs.nixlore.dev>
-References: <594254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sn0int: use finalAttrs
+Date: Fri, 27 Nov 2026 16:36:49 +0000
+Message-ID: <594255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594254/commits/368049f23c04aa2f04769dd5c82553a6008ab5ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594255
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/se/sequoia-chameleon-gnupg/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+use finalAttrs in `sn0int`
 
-diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-index 2da83ae10d6b..415feafc741f 100644
---- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-+++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-@@ -13,14 +13,14 @@
-   installShellFiles,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sequoia-chameleon-gnupg";
-   version = "0.13.1";
- 
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = "sequoia-chameleon-gnupg";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-K9aeWrqJGPx2RymCXWNdNUTXXtO4NNm6Rd3jz+YxEi0=";
-   };
- 
-@@ -60,11 +60,11 @@ rustPlatform.buildRustPackage rec {
-     ln -s gpg $out/bin/gpg2
-     ln -s ${lib.getExe' gnupg "gpg"} $out/bin/gpg-g10code
- 
--    installManPage ${env.ASSET_OUT_DIR}/man-pages/*.1
-+    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.1
-     installShellCompletion --cmd gpg-sq \
--      --bash ${env.ASSET_OUT_DIR}/shell-completions/gpg-sq.bash \
--      --zsh ${env.ASSET_OUT_DIR}/shell-completions/_gpg-sq \
--      --fish ${env.ASSET_OUT_DIR}/shell-completions/gpg-sq.fish
-+      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/gpg-sq.bash \
-+      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_gpg-sq \
-+      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/gpg-sq.fish
-   '';
- 
-   # gpgconf: error creating socket directory
-@@ -77,4 +77,4 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [ nickcao ];
-     mainProgram = "gpg-sq";
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594255
+base-commit: 2ec1001bd59092b98894b3d2427e8f35d77a7133
