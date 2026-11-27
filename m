@@ -1,131 +1,60 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fceux: security issues < 2.8.0 (needs backports)
-Date: Fri, 27 Nov 2026 13:56:13 +0000
-Message-ID: <594139@nixpkgs.nixlore.dev>
+Subject: Eval injection in Metasploit Framework HWBridge custom method names
+Date: Fri, 27 Nov 2026 13:56:32 +0000
+Message-ID: <594140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594140
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3676)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3677)
 
-## [CVE-2026-136918](https://tracker.security.nixos.org/suggestions/by-id/79315) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136918))
+## [CVE-2026-130336](https://tracker.security.nixos.org/suggestions/by-id/79269) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-130336))
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**FCEUX before 2.8.0 Heap Out-of-Bounds Write via UNIF MAPR Chunk Length**
-FCEUX before 2.8.0 contains an integer overflow in SetBoardName() in src/unif.cpp that allows crafted UNIF ROM files to write past a heap buffer. Attackers can persuade users to open a .unf file with a 0xFFFFFFFF MAPR chunk length, wrapping the allocation to zero and corrupting heap memory to crash the emulator or execute code.
+**Eval injection in Metasploit Framework HWBridge custom method names**
+Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') in the HWBridge custom methods command dispatcher (lib/rex/post/hwbridge/ui/console/command_dispatcher/custom_methods.rb) in Rapid7 Metasploit Framework versions prior to 6.5.10 on all platforms allows a malicious or compromised hardware bridge to execute arbitrary code in the msfconsole process via a crafted method_name returned by the /custom_methods endpoint. The injected code runs automatically when the operator connects to the bridge, without the operator invoking any custom command.
 
 ### References
 
-- https://github.com/TASEmulators/fceux/issues/862 (`issue-tracking`)
-- https://github.com/TASEmulators/fceux/commit/d9132c2a37bf05e31b8a09f9ad938d46ff193bf1 (`patch`)
-- [FCEUX v2.8.0 Release Notes](https://github.com/TASEmulators/fceux/releases/tag/v2.8.0) (`release-notes`)
-- https://github.com/TASEmulators/fceux/blob/fceux-2.7.0/src/unif.cpp#L281-L285 (`technical-description`)
-- [VulnCheck Advisory: FCEUX before 2.8.0 Heap Out-of-Bounds Write via UNIF MAPR Chunk Length](https://www.vulncheck.com/advisories/fceux-before-2.8.0-heap-out-of-bounds-write-via-unif-mapr-chunk-length) (`third-party-advisory`)
+- [Fix: Fixes HWBridge custom method names (PR #22111)](https://github.com/rapid7/metasploit-framework/pull/22111) (`patch`)
+- [Metasploit Framework 6.5.10 release](https://github.com/rapid7/metasploit-framework/releases/tag/6.5.10) (`release-notes`)
 
-## [CVE-2026-136919](https://tracker.security.nixos.org/suggestions/by-id/79523) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136919))
-
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**FCEUX 2.5.0 before 2.8.0 Heap Out-of-Bounds Write via NES 2.0 PRG ROM Size**
-FCEUX 2.5.0 before 2.8.0 contains an integer overflow in iNESLoad() in src/ines.cpp that allows a crafted NES 2.0 ROM to write past a heap buffer. Attackers can persuade users to open a .nes file using exponent-multiplier PRG ROM size notation with mappers 53, 198, 228 or 547 to corrupt memory, crashing the emulator and possibly executing code.
-
-### References
-
-- https://github.com/TASEmulators/fceux/issues/862 (`issue-tracking`)
-- https://github.com/TASEmulators/fceux/commit/98b5fb2ea4ec6284d2d5b0180e81f648f4f68f9c (`patch`)
-- [FCEUX v2.8.0 Release Notes](https://github.com/TASEmulators/fceux/releases/tag/v2.8.0) (`release-notes`)
-- https://github.com/TASEmulators/fceux/blob/fceux-2.7.0/src/ines.cpp#L872-L978 (`technical-description`)
-- [VulnCheck Advisory: FCEUX 2.5.0 before 2.8.0 Heap Out-of-Bounds Write via NES 2.0 PRG ROM Size](https://www.vulncheck.com/advisories/fceux-2.5.0-before-2.8.0-heap-out-of-bounds-write-via-nes-2.0-prg-rom-size) (`third-party-advisory`)
-
+### Additional comment
+```
+Needs something for 26.05
+```
 ## Affected packages
 
-- `fceux` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fceux+in%3Atitle))
-  - 2.8.0@master
-  - 2.6.6-unstable-2026-04-13@release-26.05
-  - 2.7.0@release-26.11
-- `fceux-qt5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fceux-qt5+in%3Atitle))
-  - 2.8.0@master
-  - 2.6.6-unstable-2026-04-13@release-26.05
-  - 2.7.0@release-26.11
-- `fceux-qt6` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fceux-qt6+in%3Atitle))
-  - 2.8.0@master
-  - 2.6.6-unstable-2026-04-13@release-26.05
-  - 2.7.0@release-26.11
+- `metasploit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+metasploit+in%3Atitle))
+  - 6.5.12@master
+  - 6.4.131@release-26.05
+  - 6.5.11@release-26.11
 
 ## Affected package maintainers
 
-@kuflierl
+@Misaka13514, @fabaff, @makefu
 
 # Next steps
 
@@ -133,4 +62,4 @@ FCEUX 2.5.0 before 2.8.0 contains an integer overflow in iNESLoad() in src/ines.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594139
+GitHub: https://github.com/NixOS/nixpkgs/issues/594140
