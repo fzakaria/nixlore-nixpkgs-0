@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] m17n_db: 1.8.10 -> 1.8.20
-Date: Sun, 15 Nov 2026 11:46:20 +0000
-Message-ID: <511249.c6893830033@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 00:38:22 +0000
+Message-ID: <511249.c7206627492@nixpkgs.nixlore.dev>
 In-Reply-To: <511249@nixpkgs.nixlore.dev>
 References: <511249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511249#issuecomment-6893830033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511249#issuecomment-7206627492
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for m17n_db is: Multilingual text processing library (database)
 
 meta.homepage for m17n_db is: https://www.nongnu.org/m17n/
 
-meta.changelog for m17n_db is: https://git.savannah.nongnu.org/cgit/m17n/m17n-db.git/plain/NEWS?h=REL-1-8-17
+meta.changelog for m17n_db is: https://git.savannah.nongnu.org/cgit/m17n/m17n-db.git/plain/NEWS?h=REL-1-8-19
 
 ###### Updates performed
 - Version update
@@ -33,8 +33,8 @@ meta.changelog for m17n_db is: https://git.savannah.nongnu.org/cgit/m17n/m17n-db
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.8.17 with grep in /nix/store/598dhr3ygmx0xq3gxbzxv01harpig2si-m17n-db-1.8.17
-- found 1.8.17 in filename of file in /nix/store/598dhr3ygmx0xq3gxbzxv01harpig2si-m17n-db-1.8.17
+- found 1.8.19 with grep in /nix/store/jjdagvc93i39lj2y0arrrycqkmibgw12-m17n-db-1.8.19
+- found 1.8.19 in filename of file in /nix/store/jjdagvc93i39lj2y0arrrycqkmibgw12-m17n-db-1.8.19
 
 ---
 
@@ -42,7 +42,7 @@ meta.changelog for m17n_db is: https://git.savannah.nongnu.org/cgit/m17n/m17n-db
 ```
 104 total rebuild path(s)
 
-87 package rebuild(s)
+88 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -101,7 +101,7 @@ mlterm
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/598dhr3ygmx0xq3gxbzxv01harpig2si-m17n-db-1.8.17 \
+nix-store -r /nix/store/jjdagvc93i39lj2y0arrrycqkmibgw12-m17n-db-1.8.19 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nixos.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nixos.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -113,16 +113,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A m17n_db https://github.com/r-ryantm/nixpkgs/archive/0fc2264b6af85ba796d5d1ba9f94f1e5722af7ba.tar.gz
+nix-build -A m17n_db https://github.com/r-ryantm/nixpkgs/archive/6823f82cfe5163f347e4b4cda2906c1e8d297891.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/0fc2264b6af85ba796d5d1ba9f94f1e5722af7ba#m17n_db
+nix build github:r-ryantm/nixpkgs/6823f82cfe5163f347e4b4cda2906c1e8d297891#m17n_db
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/598dhr3ygmx0xq3gxbzxv01harpig2si-m17n-db-1.8.17
-ls -la /nix/store/598dhr3ygmx0xq3gxbzxv01harpig2si-m17n-db-1.8.17/bin
+ls -la /nix/store/jjdagvc93i39lj2y0arrrycqkmibgw12-m17n-db-1.8.19
+ls -la /nix/store/jjdagvc93i39lj2y0arrrycqkmibgw12-m17n-db-1.8.19/bin
 ```
 ---
 
@@ -135,7 +135,99 @@ This gives evidence on whether the upgrade will break dependent packages.
 Note sometimes packages show up as _failed to build_ independent of the
 change, simply because they are already broken on the target branch.
 
-:warning: nixpkgs-review took longer than 180m and timed out
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `6823f82cfe5163f347e4b4cda2906c1e8d297891`
+
+---
+### `x86_64-linux`
+
+  :x: 22 packages failed to build:
+
+- afew
+- aerc
+- alot
+- astroid
+- haskellPackages.notmuch
+- haskellPackages.trexio-hs
+- meli
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- python313Packages.notmuch
+- python313Packages.notmuch2
+- python314Packages.notmuch
+- python314Packages.notmuch2
+- lieer
+- vimPlugins.notmuch-nvim
+- why3find
+- vimPlugins.notmuch-vim
+
+  :white_check_mark: 56 packages built:
+
+- agdaPackages._1lab
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.agda2hs-base
+- agdaPackages.agdarsec
+- agdaPackages.cubical
+- agdaPackages.cubical-mini
+- agdaPackages.generics
+- agdaPackages.standard-library
+- agdaPackages.standard-library-classes
+- agdaPackages.standard-library-meta
+- agdaPackages.functional-linear-algebra
+- agda
+- cflow
+- cscope
+- cp2k
+- emacs
+- auctex
+- emacs-lsp-booster
+- easycrypt
+- fcitx5-m17n
+- frama-c
+- emacspeak
+- haskellPackages.Agda
+- haskellPackages.agda2hs
+- ibus-engines.m17n
+- emacs-gtk
+- ibus-engines.typing-booster
+- idutils
+- ibus-engines.typing-booster-unwrapped
+- frama-c-gui
+- m17n_db
+- m17n_lib
+- mlterm
+- mlterm-wayland
+- mu
+- nam-shub-of-enki
+- ocamlPackages.frama-c
+- ocamlPackages.frama-c-lannotate
+- ocamlPackages.frama-c-luncov
+- ocamlPackages.lambdapi
+- lbdb
+- pycflow2dot
+- python313Packages.tblite
+- python314Packages.pycflow2dot
+- python314Packages.tblite
+- rtags
+- stevia
+- supercollider_scel
+- tblite
+- trexio
+- uim
+- python313Packages.pycflow2dot
+- why3
+- xtb
+- vimPlugins.vim-agda
 
 ---
 
