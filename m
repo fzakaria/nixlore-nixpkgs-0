@@ -1,21 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.5.2 -> 3.5.4
-Date: Fri, 27 Nov 2026 04:38:11 +0000
-Message-ID: <589853.c7209963209@nixpkgs.nixlore.dev>
-In-Reply-To: <589853@nixpkgs.nixlore.dev>
-References: <589853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algol68g: 3.13.4 -> 3.14.0
+Date: Fri, 27 Nov 2026 21:22:16 +0000
+Message-ID: <589832.c7228382974@nixpkgs.nixlore.dev>
+In-Reply-To: <589832@nixpkgs.nixlore.dev>
+References: <589832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589853#issuecomment-7209963209
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589832#issuecomment-7228382974
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When I build `openexr.tests` with this atop nixpkgs master, I get
-> 
-> > substituteStream() in derivation python3.14-openexr-3.5.4: ERROR: pattern cmake.targets doesn't match anything in file 'pyproject.toml'
-> 
-> but I don't think that needs to block merging this security fix.
+## `nixpkgs-review` result
 
-It would have been as simple as removing a line from `postPatch`. I added a commit to python-updates.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589832`
+Commit: `29408bd774ce125e8f83faaa14757414efd6e3ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- algol68g
+- algol68g.doc
+- algol68g.man
