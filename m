@@ -1,22 +1,22 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC through 26.07.0 Infinite Loop in gf_rtsp_do_deinterleave via RTSP Data
-Date: Fri, 27 Nov 2026 13:59:28 +0000
-Message-ID: <594159@nixpkgs.nixlore.dev>
+Subject: AppStream 0.14.5 before 1.2.3 Infinite Loop via Qt .qm Translation Parser
+Date: Fri, 27 Nov 2026 13:59:31 +0000
+Message-ID: <594160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594160
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3695)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3696)
 
-## [CVE-2026-136191](https://tracker.security.nixos.org/suggestions/by-id/78192) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136191))
+## [CVE-2026-136413](https://tracker.security.nixos.org/suggestions/by-id/78203) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136413))
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
@@ -27,7 +27,7 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
@@ -49,31 +49,30 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**GPAC through 26.07.0 Infinite Loop in gf_rtsp_do_deinterleave via RTSP Data**
-GPAC through 26.07.0 contains an infinite loop vulnerability in gf_rtsp_do_deinterleave that allows malicious RTSP servers to hang clients by sending non-RTSP, non-interleaved data. Attackers can answer a client request with a few bytes not starting with '$', 'RTSP', or 'HTTP', causing the RTSP client thread to spin forever and consume a full CPU core.
+**AppStream 0.14.5 before 1.2.3 Infinite Loop via Qt .qm Translation Parser**
+AppStream 0.14.5 before 1.2.3 contains an infinite loop vulnerability in asc_l10n_parse_data_qt() that allows attackers to hang compose runs by supplying unchecked tag lengths in Qt .qm files. Attackers can place a crafted .qm file with a 0xFFFFFFFB tag length, referenced by a component's qt translation element, to wrap the read offset and hang appstreamcli compose indefinitely.
 
 ### References
 
-- https://github.com/gpac/gpac/issues/4070 (`issue-tracking`, `exploit`)
-- https://github.com/gpac/gpac/commit/0c2e074ed0126a2c4f1858f9556606a29cc7b566 (`patch`)
-- https://github.com/gpac/gpac/blob/v26.07.0/src/ietf/rtsp_session.c#L603-L629 (`technical-description`)
-- https://github.com/gpac/gpac/blob/v26.07.0/src/ietf/rtsp_session.c#L634-L648 (`technical-description`)
-- [VulnCheck Advisory: GPAC through 26.07.0 Infinite Loop in gf_rtsp_do_deinterleave via RTSP Data](https://www.vulncheck.com/advisories/gpac-through-26.07.0-infinite-loop-in-gf-rtsp-do-deinterleave-via-rtsp-data) (`third-party-advisory`)
+- https://github.com/ximion/appstream/commit/aad790e555dd94f2463ef9eda5225f0397d3ecf8 (`patch`)
+- https://github.com/ximion/appstream/tree/v1.2.3 (`release-notes`)
+- https://github.com/ximion/appstream/blob/61fc6124f15e8cd1eb101806245ce657317feb4a/compose/asc-utils-l10n.c#L238-L275 (`technical-description`)
+- [VulnCheck Advisory: AppStream 0.14.5 before 1.2.3 Infinite Loop via Qt .qm Translation Parser](https://www.vulncheck.com/advisories/appstream-0.14.5-before-1.2.3-infinite-loop-via-qt-qm-translation-parser) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable.
+```
 ## Affected packages
 
-- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
-  - 26.07.0@master
-  - 26.07.0@release-26.05
-  - 26.07.0@release-26.11
-- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
-  - 26.07.0-unstable-2026-11-18@master
-  - 26.07.0-unstable-2026-08-04@release-26.05
-  - 26.07.0-unstable-2026-11-18@release-26.11
+- `appstream` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+appstream+in%3Atitle))
+  - 1.2.3@master
+  - 1.1.2@release-26.05
+  - 1.2.3@release-26.11
 
 ## Affected package maintainers
 
-@thesn10, @mgdelacroix
+@eclairevoyant
 
 # Next steps
 
@@ -81,4 +80,4 @@ GPAC through 26.07.0 contains an infinite loop vulnerability in gf_rtsp_do_deint
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594159
+GitHub: https://github.com/NixOS/nixpkgs/issues/594160
