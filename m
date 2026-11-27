@@ -1,12 +1,12 @@
 From: "DarkGuibrine" <me@darkgui.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add darkguibrine
-Date: Fri, 27 Nov 2026 11:59:32 +0000
-Message-ID: <594072.patch.2094144eafec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] keyguard: add darkguibrine as maintainer
+Date: Fri, 27 Nov 2026 11:59:33 +0000
+Message-ID: <594072.patch.48e1144dd65c@nixpkgs.nixlore.dev>
 In-Reply-To: <594072@nixpkgs.nixlore.dev>
 References: <594072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072/commits/2094144eafec56071523e7ff0e396bc9c729071f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072/commits/48e1144dd65c2681bb13d02447b46aace229e97f
 X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ke/keyguard/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5846d471d189..714dc1c3d8a9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6617,6 +6617,12 @@
-     githubId = 39523942;
-     name = "Alex Clarke";
-   };
-+  darkguibrine = {
-+    email = "me@darkgui.com.br";
-+    github = "DarkGuibrine";
-+    githubId = 112888817;
-+    name = "Guilherme Hermando";
-+  };
-   darkonion0 = {
-     name = "Alexandre Peruggia";
-     email = "darkgenius1@protonmail.com";
+diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
+index 2699d3965ea8..109b0b1194ad 100644
+--- a/pkgs/by-name/ke/keyguard/package.nix
++++ b/pkgs/by-name/ke/keyguard/package.nix
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/AChep/keyguard-app";
+     mainProgram = "Keyguard";
+     license = lib.licenses.unfree;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ darkguibrine ];
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+       binaryBytecode
