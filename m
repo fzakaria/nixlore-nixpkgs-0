@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] obs-studio: 32.2.2 -> 33.0.3, update & fix plugins with OBS 33
-Date: Thu, 26 Nov 2026 09:28:32 +0000
-Message-ID: <591735.merged.1795685312@nixpkgs.nixlore.dev>
-In-Reply-To: <591735@nixpkgs.nixlore.dev>
-References: <591735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae: fix update script
+Date: Fri, 27 Nov 2026 02:00:57 +0000
+Message-ID: <591754.merged.1795744857@nixpkgs.nixlore.dev>
+In-Reply-To: <591754@nixpkgs.nixlore.dev>
+References: <591754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591735
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591754
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee5f4a294627752cfda94fd37e3dd6b7754d1a4c.
+Merged into master as c48f2ff08c551fa388a4710c09b83ef8e69559e1.
