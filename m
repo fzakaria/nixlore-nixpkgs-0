@@ -1,27 +1,17 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpgframework: init at 5.6.1; commlink6: init at 1.14.0
-Date: Fri, 27 Nov 2026 15:14:38 +0000
-Message-ID: <589177.rc4721035246@nixpkgs.nixlore.dev>
-In-Reply-To: <589177.patch.6aa1dd9fc31e@nixpkgs.nixlore.dev>
-References: <589177@nixpkgs.nixlore.dev> <589177.patch.6aa1dd9fc31e@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 15:41:38 +0000
+Message-ID: <589177.r6089977105@nixpkgs.nixlore.dev>
+In-Reply-To: <589177@nixpkgs.nixlore.dev>
+References: <589177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4721035246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#pullrequestreview-6089977105
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rp/rpgframework/package.nix b/pkgs/by-name/rp/rpgframework/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  version = "5.6.1";
-> +
-> +  __structuredAttrs = true;
-> +
-> +  strictDeps = true;
-> +
-> +  checkMeta = true;
+Changes requested.
 
-Why is this here? `checkMeta` is something I'd expect to see in a Nixpkgs config, not a package definition.
+I think there's some context missing here. How is this package supposed to be used? It seems to create a stack of `.jar` files, but they're not actually used for anything.
