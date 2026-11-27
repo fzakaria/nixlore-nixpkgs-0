@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.siuba: fix build with pandas 3
-Date: Fri, 27 Nov 2026 18:24:39 +0000
-Message-ID: <594295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.siuba: fix build with pandas 3
+Date: Fri, 27 Nov 2026 18:24:40 +0000
+Message-ID: <594295.patch.1b12abab535a@nixpkgs.nixlore.dev>
+In-Reply-To: <594295@nixpkgs.nixlore.dev>
+References: <594295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594295/commits/1b12abab535ac4c3073fb0f640b21b8bd8d057f8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591189.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-6)
+(cherry picked from commit 703a359baa4e9a81154a3c04fb5bab11ca958195)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594295
-base-commit: 889509979a2d2277ad9370c5608e566b42d0a69d
+ pkgs/development/python-modules/siuba/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/siuba/default.nix b/pkgs/development/python-modules/siuba/default.nix
+index 6a6819a57c2a..9906521d9506 100644
+--- a/pkgs/development/python-modules/siuba/default.nix
++++ b/pkgs/development/python-modules/siuba/default.nix
+@@ -27,6 +27,12 @@ buildPythonPackage rec {
+     hash = "sha256-rd/yQH3sbZqQAQ1AN44vChe30GMJuIlZj3Ccfv1m3lU=";
+   };
+ 
++  # Remove an unused import of a private module removed in pandas 3.
++  postPatch = ''
++    substituteInPlace siuba/dply/verbs.py \
++      --replace-fail 'from pandas.core.reshape.util import cartesian_product' ""
++  '';
++
+   propagatedBuildInputs = [
+     numpy
+     pandas
