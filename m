@@ -1,66 +1,53 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "adryd325" <adryd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ersatztv: 26.11.6 -> 26.14.0
-Date: Fri, 27 Nov 2026 22:52:16 +0000
-Message-ID: <594296.c7229685132@nixpkgs.nixlore.dev>
-In-Reply-To: <594296@nixpkgs.nixlore.dev>
-References: <594296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkscape: Fix crash when dragging items in the layers menu
+Date: Fri, 27 Nov 2026 22:53:32 +0000
+Message-ID: <594368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594296#issuecomment-7229685132
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594368
+X-GitHub-Login: adryd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Inkscape 1.4.4 crashes [when dragging objects in the layers tab](https://gitlab.com/inkscape/inkscape/-/work_items/5256). This change applies the patch in [MR 7996](https://gitlab.com/inkscape/inkscape/-/merge_requests/7996). I slightly modified the patch because it was failing to apply on .gitlab-ci.yml.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+MR 7996 has not been merged yet. I'm pretty sure that's because the area of code affected was rewritten in their 1.5 branch. See this comment https://gitlab.com/inkscape/inkscape/-/merge_requests/7996#note_3647530692
 
-Command: `nixpkgs-review pr 594296`
-Commit: [`09557243c71562835a437a9da31cf839284f9970`](https://github.com/NixOS/nixpkgs/commit/09557243c71562835a437a9da31cf839284f9970) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09557243c71562835a437a9da31cf839284f9970..pull/594296/head))
-Merge: [`91be0dcc085e05dfa773479fff2569db24361edd`](https://github.com/NixOS/nixpkgs/commit/91be0dcc085e05dfa773479fff2569db24361edd)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46076750594/attempts/1
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7agw2dl72vic7ck0535jz0fb4ddz8p4a-ersatztv-26.14.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/r0hhfajzgir7n8dn1bprhiz4492dahjf-ersatztv-26.14.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ersatztv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ersatztv
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- ersatztv
+GitHub: https://github.com/NixOS/nixpkgs/pull/594368
+base-commit: 0a1669c1a85d24a5723d3e5b8526978c6940227a
