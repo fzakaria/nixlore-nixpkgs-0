@@ -1,51 +1,54 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sn0int: use finalAttrs
-Date: Fri, 27 Nov 2026 16:36:49 +0000
-Message-ID: <594255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sn0int: use finalAttrs
+Date: Fri, 27 Nov 2026 16:36:50 +0000
+Message-ID: <594255.patch.f8f906119362@nixpkgs.nixlore.dev>
+In-Reply-To: <594255@nixpkgs.nixlore.dev>
+References: <594255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594255/commits/f8f9061193620d1eca9a6b9fc1f0ca5b7cb2cef1
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs in `sn0int`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594255
-base-commit: 2ec1001bd59092b98894b3d2427e8f35d77a7133
+ pkgs/by-name/sn/sn0int/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sn/sn0int/package.nix b/pkgs/by-name/sn/sn0int/package.nix
+index c0b029a37e80..e7a6b4aaf491 100644
+--- a/pkgs/by-name/sn/sn0int/package.nix
++++ b/pkgs/by-name/sn/sn0int/package.nix
+@@ -11,14 +11,14 @@
+   installShellFiles,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sn0int";
+   version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "kpcyrd";
+     repo = "sn0int";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tiJLwlxZ9ndircgkH23ew+3QJeuuqt93JahAtFPcuG8=";
+   };
+ 
+@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Semi-automatic OSINT framework and package manager";
+     homepage = "https://github.com/kpcyrd/sn0int";
+-    changelog = "https://github.com/kpcyrd/sn0int/releases/tag/v${version}";
++    changelog = "https://github.com/kpcyrd/sn0int/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       fab
+@@ -60,4 +60,4 @@ rustPlatform.buildRustPackage rec {
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "sn0int";
+   };
+-}
++})
