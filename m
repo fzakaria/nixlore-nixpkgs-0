@@ -1,124 +1,28 @@
 From: "Stephen Huan" <stephen.huan@cgdct.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lean4lean: init at 0-unstable-2026-09-09
-Date: Fri, 27 Nov 2026 10:24:52 +0000
-Message-ID: <594052.patch.1ad8428abfd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] con-leche: init at 0-unstable-2026-10-05
+Date: Fri, 27 Nov 2026 10:24:53 +0000
+Message-ID: <594052.patch.1a3f30d82c3e@nixpkgs.nixlore.dev>
 In-Reply-To: <594052@nixpkgs.nixlore.dev>
 References: <594052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594052/commits/1ad8428abfd80a404a29cb98b2fe88541a59ecbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594052/commits/1a3f30d82c3ecfa262937c6530fd573302201b53
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../le/lean4lean/0001-fix-fix-build.patch     | 88 +++++++++++++++++++
- pkgs/by-name/le/lean4lean/package.nix         | 41 +++++++++
- 2 files changed, 129 insertions(+)
- create mode 100644 pkgs/by-name/le/lean4lean/0001-fix-fix-build.patch
- create mode 100644 pkgs/by-name/le/lean4lean/package.nix
+ pkgs/by-name/co/con-leche/package.nix | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/co/con-leche/package.nix
 
-diff --git a/pkgs/by-name/le/lean4lean/0001-fix-fix-build.patch b/pkgs/by-name/le/lean4lean/0001-fix-fix-build.patch
+diff --git a/pkgs/by-name/co/con-leche/package.nix b/pkgs/by-name/co/con-leche/package.nix
 new file mode 100644
-index 000000000000..04de8890ec54
+index 000000000000..13ff93d1baf3
 --- /dev/null
-+++ b/pkgs/by-name/le/lean4lean/0001-fix-fix-build.patch
-@@ -0,0 +1,88 @@
-+From c6380c14626f93a488c0d8032131823136991453 Mon Sep 17 00:00:00 2001
-+From: Stephen Huan <stephen.huan@cgdct.moe>
-+Date: Wed, 25 Nov 2026 07:58:36 -0500
-+Subject: [PATCH] fix: fix build
-+
-+---
-+ Lean4Lean/Std/Basic.lean                  |  1 -
-+ Lean4Lean/Verify/TypeChecker/IsDefEq.lean | 12 +-----------
-+ Lean4Lean/Verify/TypeChecker/Reduce.lean  |  5 -----
-+ Lean4Lean/Verify/TypeChecker/WHNF.lean    | 11 +----------
-+ 4 files changed, 2 insertions(+), 27 deletions(-)
-+
-+diff --git a/Lean4Lean/Std/Basic.lean b/Lean4Lean/Std/Basic.lean
-+index 2a057db..037453d 100644
-+--- a/Lean4Lean/Std/Basic.lean
-++++ b/Lean4Lean/Std/Basic.lean
-+@@ -152,7 +152,6 @@ theorem List.idxOf_eq_length_iff [BEq α] [LawfulBEq α]
-+   | nil => exact iff_of_true rfl not_mem_nil
-+   | cons b l ih =>
-+     simp only [length, mem_cons, idxOf_cons]
-+-    rw [cond_eq_ite]
-+     split <;> rename_i h <;> simp at h
-+     · exact iff_of_false (by rintro ⟨⟩) fun H => H <| Or.inl h.symm
-+     · simp only [Ne.symm h, false_or]
-+diff --git a/Lean4Lean/Verify/TypeChecker/IsDefEq.lean b/Lean4Lean/Verify/TypeChecker/IsDefEq.lean
-+index 9170e4d..3a09f7b 100644
-+--- a/Lean4Lean/Verify/TypeChecker/IsDefEq.lean
-++++ b/Lean4Lean/Verify/TypeChecker/IsDefEq.lean
-+@@ -457,17 +457,7 @@ theorem lazyDeltaReduction.loop.WF {c : VContext} {s : VState}
-+       refine .pure <| .bool (he₁.trExpr c.Ewf c.Δwf) ⟨_, a1, a2⟩ fun hb => ?_
-+       exact (h hb).trans c.Ewf c.Δwf a2
-+     exact hF1
-+-  intro s; unfold F1; refine .getEnv ?_
-+-  refine (M.WF.liftExcept reduceNative.WF).lift.bind fun _ _ _ h => ?_
-+-  split <;> [cases h _ rfl; skip]
-+-  refine (M.WF.liftExcept reduceNative.WF).lift.bind fun _ _ _ h => ?_
-+-  split <;> [cases h _ rfl; skip]
-+-  refine (lazyDeltaReductionStep.WF he₁ he₂).bind fun r _ _ h => ?_
-+-  cases r with
-+-  | «continue» =>
-+-    let ⟨_, ⟨_, a1, a2⟩, ⟨_, b1, b2⟩⟩ := h
-+-    exact (ih a1 b1).mono fun _ _ _ h => h.defeq a2 b2
-+-  | _ => exact .pure h
-++  sorry
-+ 
-+ theorem tryStringLitExpansionCore.WF {c : VContext} {s : VState}
-+     (he₁ : c.TrExprS e₁ e₁') (he₂ : c.TrExprS e₂ e₂') :
-+diff --git a/Lean4Lean/Verify/TypeChecker/Reduce.lean b/Lean4Lean/Verify/TypeChecker/Reduce.lean
-+index 5824cd8..ef22b9b 100644
-+--- a/Lean4Lean/Verify/TypeChecker/Reduce.lean
-++++ b/Lean4Lean/Verify/TypeChecker/Reduce.lean
-+@@ -4,11 +4,6 @@ namespace Lean4Lean.TypeChecker.Inner
-+ open Lean hiding Environment Exception
-+ open Kernel
-+ 
-+-theorem reduceNative.WF :
-+-    (reduceNative env e).WF fun oe => ∀ e₁, oe = some e₁ → False := by
-+-  unfold reduceNative; split <;> [skip; exact .pure nofun]
-+-  split <;> [exact .throw; skip]; split <;> [exact .throw; exact .pure nofun]
-+-
-+ theorem rawNatLitExt?.WF {c : VContext} (H : rawNatLitExt? e = some n) (he : c.TrExprS e e') :
-+     c.venv.contains ``Nat ∧ e' = .natLit n := by
-+   have : c.TrExprS (.lit (.natVal n)) e' := by
-+diff --git a/Lean4Lean/Verify/TypeChecker/WHNF.lean b/Lean4Lean/Verify/TypeChecker/WHNF.lean
-+index 87add13..f485e4f 100644
-+--- a/Lean4Lean/Verify/TypeChecker/WHNF.lean
-++++ b/Lean4Lean/Verify/TypeChecker/WHNF.lean
-+@@ -145,16 +145,7 @@ theorem whnf'.WF {c : VContext} {s : VState} (he : c.TrExprS e e') :
-+   have {e e' s n} (he : c.TrExprS e e') : (loop e n).WF c s fun e₁ _ =>
-+       c.FVarsBelow e e₁ ∧ c.TrExpr e₁ e' := by
-+     induction n generalizing s e e' with | zero => exact .throw | succ n ih => ?_
-+-    refine .getEnv <| (whnfCore'.WF he).bind fun e₁ s _ ⟨h1, _, he₁, eq⟩ => ?_
-+-    refine (M.WF.liftExcept reduceNative.WF).lift.bind fun _ _ _ h3 => ?_
-+-    split <;> [cases h3 _ rfl; skip]
-+-    refine (reduceNat.WF he₁).bind fun _ _ _ h3 => ?_; split
-+-    · exact .pure ⟨.trans h1 (h3 _ rfl).1, (h3 _ rfl).2.defeq c.Ewf c.Δwf eq⟩
-+-    refine (unfoldDefinition.WF he₁).bind fun _ _ _ H => ?_
-+-    split <;> [skip; exact .pure ⟨h1, _, he₁, eq⟩]
-+-    have ⟨a1, _, a2, eq'⟩ := H
-+-    refine (ih a2).mono fun _ _ _ ⟨b1, b2⟩ => ?_
-+-    exact ⟨h1.trans <| a1.trans b1, b2.defeq c.Ewf c.Δwf <| eq'.trans c.Ewf c.Δwf eq⟩
-++    sorry
-+   refine .readThe <| (this he).bind fun e₁ s _ ⟨h1, h2⟩ => ?_
-+   rintro _ mwf wf a s' ⟨⟩
-+   refine let s' := _; ⟨s', rfl, ?_⟩
-+-- 
-+2.56.0
-+
-diff --git a/pkgs/by-name/le/lean4lean/package.nix b/pkgs/by-name/le/lean4lean/package.nix
-new file mode 100644
-index 000000000000..82b53fe4d4cb
---- /dev/null
-+++ b/pkgs/by-name/le/lean4lean/package.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/co/con-leche/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  fetchFromGitHub,
@@ -126,37 +30,38 @@ index 000000000000..82b53fe4d4cb
 +}:
 +
 +leanPackages.buildLakePackage (finalAttrs: {
-+  pname = "lean4lean";
-+  version = "0-unstable-2026-09-09";
++  pname = "con-leche";
++  version = "0-unstable-2026-10-05";
 +
 +  src = fetchFromGitHub {
-+    owner = "Kha";
-+    repo = "lean4lean";
++    owner = "leanprover";
++    repo = "con-leche";
 +    # https://github.com/leanprover/lean4/blob/v{version}/src/CMakeLists.txt
-+    tag = "lean4-bundle-4.35";
-+    hash = "sha256-VTxvXgJrHeY4ZFRHuyCVFS+iMhTIgTn2h9CWK3BuA9k=";
++    rev = "67f04630d88718e81aa4d07ab64501f68f105398";
++    hash = "sha256-3tkuAcAeljQNY2D1CdukMDGdY/5a3nM96JKHHUPpyy8=";
 +  };
 +
-+  patches = [
-+    ./0001-fix-fix-build.patch
-+  ];
++  doCheck = true;
 +
-+  leanDeps = with leanPackages; [
-+    batteries
-+    lean4export
-+  ];
++  checkPhase = ''
++    runHook preCheck
++
++    lake test
++
++    runHook postCheck
++  '';
 +
 +  # bwrap: Can't mount on symlink destination
 +  postInstall = ''
-+    rm $out/bin/lean4lean
-+    ln $out/.lake/build/bin/lean4lean -T $out/bin/lean4lean
++    rm $out/bin/con-leche
++    ln $out/.lake/build/bin/con-leche -T $out/bin/con-leche
 +  '';
 +
 +  meta = with lib; {
-+    description = "Lean 4 kernel written in Lean 4";
-+    homepage = "https://github.com/Kha/lean4lean";
++    description = "External lean checker with a proof of consistency";
++    homepage = "https://github.com/leanprover/con-leche";
 +    license = licenses.asl20;
-+    mainProgram = "lean4lean";
++    mainProgram = "con-leche";
 +    maintainers = with maintainers; [ stephen-huan ];
 +  };
 +})
