@@ -1,10 +1,12 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus: 7.6.0 -> 7.7.0
-Date: Fri, 27 Nov 2026 09:53:36 +0000
-Message-ID: <594047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus: 7.6.0 -> 7.7.0
+Date: Fri, 27 Nov 2026 09:53:37 +0000
+Message-ID: <594047.patch.cbd76099adeb@nixpkgs.nixlore.dev>
+In-Reply-To: <594047@nixpkgs.nixlore.dev>
+References: <594047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594047/commits/cbd76099adebe642070561ab038db0ba58f1e0a6
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -58,41 +60,34 @@ Fixes: GHSA-wgg4-rrw6-c64w (High)
 Fixes: GHSA-whqq-3g5w-5p5w (High)
 Fixes: GHSA-wm96-rxh7-f5w2 (High)
 Fixes: GHSA-xw8w-vwh3-9w5v (Critical)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594047
-base-commit: 7387b85bd88ea125935fc231d98dbeec84ca33da
+ pkgs/by-name/in/incus/package.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index b6915564ee97..b494a43f7013 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,19 +1,7 @@
+ import ./generic.nix {
+-  hash = "sha256-JO6qZvsy3EcMYVXF3SjQljOSAEG1RlQTK+eiQIT9c1s=";
+-  version = "7.6.0";
+-  vendorHash = "sha256-3T3NXH3GVfn1K6dfObOji4GCkcYzio8yRfdV5nyOAtE=";
+-  patches = fetchpatch: [
+-    # client: Only probe Unix sockets when several exist
+-    (fetchpatch {
+-      url = "https://github.com/lxc/incus/commit/d34562e45efe62c8c31523f7c82a508d13f68219.patch";
+-      hash = "sha256-HrnNuMb9vw5Na97UiZZujdHekTkUOsKnowiHyMBqp5Q=";
+-    })
+-    # incus-user: Serialize user setup across connections
+-    (fetchpatch {
+-      url = "https://github.com/lxc/incus/commit/ef9a103401c19d26a3def929c310eadfa376bfea.patch";
+-      hash = "sha256-cTsf+FvG1inYfZDIZAfP61K1YJ3gmUZj5yfkyxL7D54=";
+-    })
+-  ];
++  hash = "sha256-00qJ5OFGET00/8jTz2a+8lnQsvvFPxn0YBidAgP9mEI=";
++  version = "7.7.0";
++  vendorHash = "sha256-dPzySn5BTeGXpWnoM8wS4DcOQM+LE51aUi4eoZoWWkc=";
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
+   ];
