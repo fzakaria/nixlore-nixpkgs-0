@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-09-21 -> 2026.1.0-unstable-2026-11-15
-Date: Thu, 26 Nov 2026 16:43:43 +0000
-Message-ID: <581228.merged.1795711423@nixpkgs.nixlore.dev>
-In-Reply-To: <581228@nixpkgs.nixlore.dev>
-References: <581228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.glyphslib: 6.16.1 -> 6.17.2
+Date: Fri, 27 Nov 2026 12:46:54 +0000
+Message-ID: <581229.merged.1795783614@nixpkgs.nixlore.dev>
+In-Reply-To: <581229@nixpkgs.nixlore.dev>
+References: <581229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581228
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581229
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b140232da1b0426ebbbe042800d2bd939a1dc114.
+Merged into master as 076e1410ad649dbb774c760a6962a42a2e30a203.
