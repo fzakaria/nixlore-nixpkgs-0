@@ -1,50 +1,69 @@
-From: "NikoPit" <NikoPit@users.noreply.github.com>
+From: "elysia" <3302843873@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spacewalk: init at 0.1.2
-Date: Fri, 27 Nov 2026 14:59:01 +0000
-Message-ID: <594213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spacewalk: init at 0.1.2
+Date: Fri, 27 Nov 2026 14:59:02 +0000
+Message-ID: <594213.patch.105103888aec@nixpkgs.nixlore.dev>
+In-Reply-To: <594213@nixpkgs.nixlore.dev>
+References: <594213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594213/commits/105103888aec41c3c4fe25c6abde4d51e9eb6aa7
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Spacewalk](https://github.com/InsaneArts/Spacewalk)
-
-LLM assistance: OpenAI Codex (GPT-6).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594213
-base-commit: 3066a992538b48ef9eea64cd4d160cf7e1af09ff
+ pkgs/by-name/sp/spacewalk/package.nix | 43 +++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spacewalk/package.nix
+
+diff --git a/pkgs/by-name/sp/spacewalk/package.nix b/pkgs/by-name/sp/spacewalk/package.nix
+new file mode 100644
+index 000000000000..beb295ff284c
+--- /dev/null
++++ b/pkgs/by-name/sp/spacewalk/package.nix
+@@ -0,0 +1,43 @@
++{
++  fetchurl,
++  lib,
++  stdenvNoCC,
++  unzip,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "spacewalk";
++  version = "0.1.2";
++
++  src = fetchurl {
++    url = "https://github.com/InsaneArts/Spacewalk/releases/download/v${finalAttrs.version}/Spacewalk-v${finalAttrs.version}.zip";
++    hash = "sha256-U6LJJ1dv4OR6HDJCjENxcXRwacKxDh3+JUC2h401vuI=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  sourceRoot = ".";
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/Applications" "$out/bin"
++    cp -R Spacewalk.app "$out/Applications/"
++    ln -s ../Applications/Spacewalk.app/Contents/MacOS/spacewalk-cli "$out/bin/spacewalk"
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/InsaneArts/Spacewalk/releases/tag/v${finalAttrs.version}";
++    description = "Animated switching between macOS Spaces";
++    homepage = "https://github.com/InsaneArts/Spacewalk";
++    license = lib.licenses.mit;
++    longDescription = ''
++      Spacewalk provides animated transitions when switching between macOS Spaces.
++      It requires macOS 26.6 or newer on Apple Silicon.
++    '';
++    mainProgram = "spacewalk";
++    platforms = [ "aarch64-darwin" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++})
