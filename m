@@ -1,59 +1,40 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] myman: remove updateScript
-Date: Fri, 27 Nov 2026 04:48:33 +0000
-Message-ID: <593967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] myman: remove updateScript
+Date: Fri, 27 Nov 2026 04:48:34 +0000
+Message-ID: <593967.patch.645ef3a2a4c7@nixpkgs.nixlore.dev>
+In-Reply-To: <593967@nixpkgs.nixlore.dev>
+References: <593967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593967/commits/645ef3a2a4c74b10f656da2adafdc7c0497b61b5
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/myman/2026-11-25.log
-
-nix-update can't read SourceForge, so the script fails with VersionError on every bot run since 2026-10-19.
-
-Without the script the bot goes back to its version rewriter, as in https://nixpkgs-update-logs.nixos.org/myman/2026-06-26.log that is able to update the package
-
-(Repology currently lists a snapshot as latest for myman, but it is actually up to date. I've sent a rule PR to fix it)
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593967
-base-commit: f0fa6f183eec9ee23ec8b896f861c5951289ac40
+ pkgs/by-name/my/myman/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/my/myman/package.nix b/pkgs/by-name/my/myman/package.nix
+index fee2e7f952f2..a5e797a0fd04 100644
+--- a/pkgs/by-name/my/myman/package.nix
++++ b/pkgs/by-name/my/myman/package.nix
+@@ -5,7 +5,6 @@
+   groff,
+   mandoc,
+   ncurses,
+-  nix-update-script,
+   util-linux,
+   versionCheckHook,
+ }:
+@@ -46,8 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Text-mode videogame inspired by Namco's Pac-Man";
+     homepage = "https://myman.sourceforge.io/";
