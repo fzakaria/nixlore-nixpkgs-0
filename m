@@ -1,139 +1,76 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.64.3 -> 0.65.0
-Date: Fri, 27 Nov 2026 04:09:55 +0000
-Message-ID: <593848.r6083388299@nixpkgs.nixlore.dev>
-In-Reply-To: <593848@nixpkgs.nixlore.dev>
-References: <593848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-bird-exporter: 1.7.1 -> 1.7.2
+Date: Fri, 27 Nov 2026 04:11:11 +0000
+Message-ID: <593868.c7209590834@nixpkgs.nixlore.dev>
+In-Reply-To: <593868@nixpkgs.nixlore.dev>
+References: <593868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593848#pullrequestreview-6083388299
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593868#issuecomment-7209590834
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Since the Tier 1 Linux build passes, this PR can be merged, so I'm approving it now.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-However, I'm not sure if the Darwin build will pass on Hydra (it fails only with `sandbox=true` on GHA). I'll open a follow-up PR to skip the failing test on Darwin.
+Command: `nixpkgs-review pr 593868`
+Commit: [`806d4b584b639c11166d6c27fc3488c3786aa959`](https://github.com/NixOS/nixpkgs/commit/806d4b584b639c11166d6c27fc3488c3786aa959) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/806d4b584b639c11166d6c27fc3488c3786aa959..pull/593868/head))
+Merge: [`48d40c92be20e1a1cd6e7ffb2dcd8e45305b6daf`](https://github.com/NixOS/nixpkgs/commit/48d40c92be20e1a1cd6e7ffb2dcd8e45305b6daf)
 
-## `nixpkgs-review` result
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45937691584/attempts/1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Download packages from cache:
 
-Command: `nixpkgs-review pr 593848`
-Commit: `c5f0fa6002e439b190b35cd08161625b1ff9d856`
-
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/503qsdrfi53v2i6970x834v8da1agh1v-bird-exporter-1.7.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vjjcx43isfx2hsb5bs0clpnk6hnj4a9h-bird-exporter-1.7.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7d2wx6bq7n084xpbz8ki3d8qaja13q07-bird-exporter-1.7.2
+```
 ---
 ### `x86_64-linux`
 
-  ✅ 15 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-biome
+- prometheus-bird-exporter
 
 ---
 ### `aarch64-linux`
 
-  ✅ 15 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-biome
+- prometheus-bird-exporter
 
 ---
-### `aarch64-darwin` (sandbox=true)
+### `aarch64-darwin` (sandbox = true)
 
-  ❌ 15 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-
-dprint
-<pre>test utils::url::test::request_error_message_when_cannot_connect ... ok
-test utils::url::test::should_make_single_attempt_when_failing_fast ... ok
-test utils::unsync::test::semaphore ... ok
-test utils::url::test::unsafe_ignore_cert ... ok
-test environment::real_environment::test::should_watch_files_that_may_not_exist ... FAILED
-
-failures:
-
----- environment::real_environment::test::should_watch_files_that_may_not_exist stdout ----
-
-thread &#x27;environment::real_environment::test::should_watch_files_that_may_not_exist&#x27; (87209) panicked at crates/dprint/src/environment/real_environment.rs:1166:9:
-assertion failed: matches!(change, Ok(Some(())))
-
-failures:
-    environment::real_environment::test::should_watch_files_that_may_not_exist
-
-test result: FAILED. 1646 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 24.64s
-
-error: test failed, to rerun pass `-p dprint --bin dprint`</pre>
-
----
-### `aarch64-darwin` (sandbox=false)
-
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/45934598300) (nixpkgs-review 4.0.0)
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+- prometheus-bird-exporter
