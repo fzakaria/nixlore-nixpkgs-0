@@ -1,52 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "TheKK" <TheKK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4-qt: skip gui tests on darwin
-Date: Fri, 27 Nov 2026 02:43:41 +0000
-Message-ID: <593399.c7208378332@nixpkgs.nixlore.dev>
-In-Reply-To: <593399@nixpkgs.nixlore.dev>
-References: <593399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.itk: fix build with swig >= 4.5.0
+Date: Fri, 27 Nov 2026 04:01:16 +0000
+Message-ID: <593451.c7209454335@nixpkgs.nixlore.dev>
+In-Reply-To: <593451@nixpkgs.nixlore.dev>
+References: <593451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593399#issuecomment-7208378332
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593451#issuecomment-7209454335
+X-GitHub-Login: TheKK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 593399`
-Commit: `5f96e243b95bcca9f48e804433e4e0dd0f4ab564`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- libtransmission_4
-- transmission_4
-- fragments
-- transmission_4-qt
-- transmission_4-gtk
-
----
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- fragments
-- libtransmission_4
-- transmission_4
-- transmission_4-gtk
-- transmission_4-qt
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- libtransmission_4
-- transmission_4
-- transmission_4-mac
-- transmission_4-qt
+I'll do some survey to see why it could be built with python 3 before. I can't tell if the version of SWIG affects files like `Modules/Bridge/NumPy/include/itkPyBuffer.hxx` as well since they do not look like SWIG interface file. And not sure is it safe to replace `PyInt_AsLong` in them directly.
