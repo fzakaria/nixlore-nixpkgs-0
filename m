@@ -1,40 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pylama: use gitMinimal
-Date: Fri, 27 Nov 2026 05:14:18 +0000
-Message-ID: <593971.patch.aadb30cd9768@nixpkgs.nixlore.dev>
-In-Reply-To: <593971@nixpkgs.nixlore.dev>
-References: <593971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimp: fix darwin build
+Date: Fri, 27 Nov 2026 05:16:57 +0000
+Message-ID: <593972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593971/commits/aadb30cd9768734d76b7c723e9bfb18466273830
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593972
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+alternative: https://github.com/NixOS/nixpkgs/pull/513484
 
-diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
-index d2bdf047e04d..39ea7ba00d00 100644
---- a/pkgs/development/python-modules/pylama/default.nix
-+++ b/pkgs/development/python-modules/pylama/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   replaceVars,
--  git,
-+  gitMinimal,
-   eradicate,
-   mccabe,
-   mypy,
-@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
- 
-   patches = [
-     (replaceVars ./paths.patch {
--      git = "${lib.getBin git}/bin/git";
-+      git = lib.getExe gitMinimal;
-     })
-     ./pytest-9.1-compat.patch
-     ./setuptools-82-compat.patch
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593972
+base-commit: 94133c8e76ddaa21925cb3811cb417bdecf7a8ee
