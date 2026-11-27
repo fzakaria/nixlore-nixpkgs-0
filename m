@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: segfault on polar pattern
-Date: Fri, 27 Nov 2026 20:33:18 +0000
-Message-ID: <593779.c7227616819@nixpkgs.nixlore.dev>
-In-Reply-To: <593779@nixpkgs.nixlore.dev>
-References: <593779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] alcom: 1.1.9 -> 1.1.10
+Date: Fri, 27 Nov 2026 20:37:02 +0000
+Message-ID: <593752.merged.1795811822@nixpkgs.nixlore.dev>
+In-Reply-To: <593752@nixpkgs.nixlore.dev>
+References: <593752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593779#issuecomment-7227616819
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593752
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-occt 8.0.2 is sadly a major version update and breaks vtk, so that won't immediately work by itself
+Merged into release-26.05 as da3240a82aa706f164fa57b65904b554193fb676.
