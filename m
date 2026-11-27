@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-daemon: 0.14.1 -> 0.14.3
-Date: Fri, 27 Nov 2026 03:50:05 +0000
-Message-ID: <593860.c7209308292@nixpkgs.nixlore.dev>
-In-Reply-To: <593860@nixpkgs.nixlore.dev>
-References: <593860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-vpn-cli: 1.1.0 -> 1.1.1
+Date: Fri, 27 Nov 2026 03:51:04 +0000
+Message-ID: <593847.c7209321154@nixpkgs.nixlore.dev>
+In-Reply-To: <593847@nixpkgs.nixlore.dev>
+References: <593847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593860#issuecomment-7209308292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593847#issuecomment-7209321154
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593860`
-Commit: [`904ffe9d654ef7c2e0f4f5acd733fff67a322bbe`](https://github.com/NixOS/nixpkgs/commit/904ffe9d654ef7c2e0f4f5acd733fff67a322bbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/904ffe9d654ef7c2e0f4f5acd733fff67a322bbe..pull/593860/head))
-Merge: [`e72fbba4f0e1e809958fb204510ebff687d6c745`](https://github.com/NixOS/nixpkgs/commit/e72fbba4f0e1e809958fb204510ebff687d6c745)
+Command: `nixpkgs-review pr 593847`
+Commit: [`61464d132d586c132d3cad2db32ded04dfb71b8c`](https://github.com/NixOS/nixpkgs/commit/61464d132d586c132d3cad2db32ded04dfb71b8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61464d132d586c132d3cad2db32ded04dfb71b8c..pull/593847/head))
+Merge: [`961553b9554cb05c21f215e49365531af75cd52a`](https://github.com/NixOS/nixpkgs/commit/961553b9554cb05c21f215e49365531af75cd52a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45936222669/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45936301360/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/85720nmqvfikv3rxcsnn80ln5iff6ncg-proton-vpn-cli-1.1.0-dist \
-  /nix/store/kmjpf5afwa7p2b14q4bqpp9zvyhfb15b-python3.14-proton-vpn-daemon-0.14.2-dist \
-  /nix/store/lja7nap9g6h1jpx85wdr69jf00m8k374-proton-vpn-cli-1.1.0 \
-  /nix/store/m15kdqv3s016svnv2xy0ikgd7ij7iznh-python3.14-proton-vpn-daemon-0.14.2 \
-  /nix/store/7gnk5iz5b3vqhpdx1y8hk8cxsjq088gn-python3.13-proton-vpn-daemon-0.14.2-dist \
-  /nix/store/vfy63gnhsc0lnvnyzl1knzs0lrqk31z9-python3.13-proton-vpn-daemon-0.14.2
+  /nix/store/hqnyc9fvlwrfzsyzg3p42dfd1zlpbyqn-proton-vpn-cli-1.1.1-dist \
+  /nix/store/gykhc8v37iasl566i6axfx3q11rsycl2-proton-vpn-cli-1.1.1
 ```
 - `aarch64-linux`
 ```shell
@@ -47,27 +43,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0a627377jkx90rbpralzcghj0pn1dfsh-python3.14-proton-vpn-daemon-0.14.2 \
-  /nix/store/dscf0sx3wfz9pfn6xy02w3qgk49gsnqa-proton-vpn-cli-1.1.0 \
-  /nix/store/hq89bcg1ziq185sb9l20b3iyvr44qkdh-python3.13-proton-vpn-daemon-0.14.2 \
-  /nix/store/ri6ialwyyh610nhb252nvzhyqc7xpn7c-proton-vpn-cli-1.1.0-dist \
-  /nix/store/2j5bx9xi1xl1769hpjnqdsgynl6z4nqx-python3.13-proton-vpn-daemon-0.14.2-dist \
-  /nix/store/cyjjmkk51ir5fyx1bszjxl3mw65ji44f-python3.14-proton-vpn-daemon-0.14.2-dist
+  /nix/store/lzsifvgrm6xia0nvary1k21w877bijz2-proton-vpn-cli-1.1.1 \
+  /nix/store/va7bxiflmbz04rdh3jyflz041d7y62af-proton-vpn-cli-1.1.1-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.proton-vpn-daemon
 - proton-vpn-cli
-- python313Packages.proton-vpn-daemon
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.proton-vpn-daemon
 - proton-vpn-cli
-- python313Packages.proton-vpn-daemon
