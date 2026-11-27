@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brush: 0.4.0 -> 0.5.0
-Date: Fri, 27 Nov 2026 11:37:15 +0000
-Message-ID: <594055.merged.1795779435@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 11:37:49 +0000
+Message-ID: <594055.c7217295583@nixpkgs.nixlore.dev>
 In-Reply-To: <594055@nixpkgs.nixlore.dev>
 References: <594055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594055
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594055#issuecomment-7217295583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd07c91918d6b42c31c2713a525e84887ee5a1fd.
+Successfully created backport PR for `release-26.11`:
+- #594067
