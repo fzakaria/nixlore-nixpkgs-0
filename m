@@ -1,13 +1,13 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
-Date: Thu, 26 Nov 2026 23:06:13 +0000
-Message-ID: <588993.c7205256040@nixpkgs.nixlore.dev>
-In-Reply-To: <588993@nixpkgs.nixlore.dev>
-References: <588993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dyalog: 20.0.53963 -> 21.0.55109, fix HTMLRenderer, run mapl from bin/dyalog
+Date: Fri, 27 Nov 2026 19:02:29 +0000
+Message-ID: <589001.c7226127962@nixpkgs.nixlore.dev>
+In-Reply-To: <589001@nixpkgs.nixlore.dev>
+References: <589001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588993#issuecomment-7205256040
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589001#issuecomment-7226127962
+X-GitHub-Login: MaxCan-Code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588993 --include-pr 592185 --include-pr 592082`
-Commit: `5306d868976697cae6bb07017d2c1401e7e137b4`
+Command: `nixpkgs-review pr 589001 --extra-nixpkgs-config '{dyalog.acceptLicense=true;packageOverrides=pkgs:{dyalog=pkgs.dyalog.override{dotnetSupport=true;sqaplSupport=true;zeroFootprintRideSupport=true;enableDocs=true;};};}' --tests`
+Commit: `4f80704f3747b34a11b8c1fb2b086725386c538b`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  ✅ 3 packages built:
+  ⏩ 1 package blacklisted:
 
-- python314Packages.lln-libparse
-- python313Packages.lln-libparse
-- librelane
+- tests.nixos-functions.nixos-test
 
----
-Tested together with #592185 (merged since) and #592082. `librelane` still needs #592082 on master (`pdk-ciel` vs. click 8.5).
+  ✅ 1 test built:
+
+- nixpkgs-manual.tests.manpage-urls
+
+  ✅ 2 packages built:
+
+- dyalog
+- nixpkgs-manual
