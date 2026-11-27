@@ -1,51 +1,104 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sing-box: 1.14.4 -> 1.14.5
-Date: Fri, 27 Nov 2026 12:06:41 +0000
-Message-ID: <594074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cronet-go: 150.0.7871.63-3 -> 154.0.8037.49-2
+Date: Fri, 27 Nov 2026 12:06:42 +0000
+Message-ID: <594074.patch.1389775d1c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <594074@nixpkgs.nixlore.dev>
+References: <594074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594074/commits/1389775d1c3eb1f0514ceb77a839a447b03cdf37
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SagerNet/sing-box/releases/tag/v1.14.5
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594074
-base-commit: a83836217e80afba7a51ecee2696410fa318eb4e
+ pkgs/by-name/cr/cronet-go/cflags.patch | 20 ++++++++++----------
+ pkgs/by-name/cr/cronet-go/package.nix  | 13 ++++++++-----
+ 2 files changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cronet-go/cflags.patch b/pkgs/by-name/cr/cronet-go/cflags.patch
+index 14d8ee267e4c..e875f7b51e6b 100644
+--- a/pkgs/by-name/cr/cronet-go/cflags.patch
++++ b/pkgs/by-name/cr/cronet-go/cflags.patch
+@@ -1,15 +1,15 @@
+ --- a/naiveproxy/src/build/config/compiler/BUILD.gn
+ +++ b/naiveproxy/src/build/config/compiler/BUILD.gn
+-@@ -580,7 +580,7 @@
+-     # Flags for diagnostics.
++@@ -593,7 +593,7 @@
+      cflags += [ "-fcolor-diagnostics" ]
+-     if (!is_win) {
+--      cflags += [ "-fdiagnostics-show-inlining-chain" ]
+-+      # cflags += [ "-fdiagnostics-show-inlining-chain" ]
+-     } else {
+-       # Combine after https://github.com/llvm/llvm-project/pull/192241
+-       cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
+-@@ -618,9 +618,9 @@
++     if (!is_wasm) {
++       if (!is_win) {
++-        cflags += [ "-fdiagnostics-show-inlining-chain" ]
+++        # cflags += [ "-fdiagnostics-show-inlining-chain" ]
++       } else {
++         # Combine after https://github.com/llvm/llvm-project/pull/192241
++         cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
++@@ -632,9 +632,9 @@
+      # The performance improvement does not seem worth the risk. See
+      # https://crbug.com/484082200 for background and https://crrev.com/c/7593035
+      # for discussion.
+@@ -24,7 +24,7 @@
+      # by default. https://crbug.com/765793
+ --- a/naiveproxy/src/build/config/sanitizers/sanitizers.gni
+ +++ b/naiveproxy/src/build/config/sanitizers/sanitizers.gni
+-@@ -541,7 +541,7 @@
++@@ -549,7 +549,7 @@
+          # be usable even in release builds, i.e. as widely as possible.
+          # It's important not to have full-on UBSan workarounds activate
+          # just because we built support for a specific sanitizer.
+diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
+index 17478694f4d3..122184f18c1a 100644
+--- a/pkgs/by-name/cr/cronet-go/package.nix
++++ b/pkgs/by-name/cr/cronet-go/package.nix
+@@ -13,8 +13,10 @@
+   python3,
+   xcbuild,
+ 
++  # propagatedBuildInputs
++  apple-sdk_26,
++
+   # buildInputs
+-  apple-sdk_15,
+   darwin,
+ }:
+ let
+@@ -29,16 +31,16 @@ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cronet-go";
+   # NOTE: https://github.com/SagerNet/sing-box/blob/stable/.github/CRONET_GO_VERSION
+-  version = "150.0.7871.63-3";
++  version = "154.0.8037.49-2";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "SagerNet";
+     repo = "cronet-go";
+     # NOTE: keep rev for easier overriding
+-    rev = "049f2909701ca088c9569f6b303bba5376a2b2ff";
++    rev = "e265295f7be0bc2209ec36078028667e6b9c217e";
+     fetchSubmodules = true;
+-    hash = "sha256-705cctVHseRSJuEPFxlTRJJUWsNgZ4y5ZQ9nwhyTqFY=";
++    hash = "sha256-3rxR8bRsh0EJQJ6fqVOS/7E+OO001b9BvQM1Q7QdIyM=";
+   };
+ 
+   patches = [
+@@ -71,7 +73,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional stdenvNoCC.hostPlatform.isDarwin xcbuild;
+ 
+-  buildInputs = lib.optional stdenvNoCC.hostPlatform.isDarwin apple-sdk_15;
++  # for statically linking to libcronet.a
++  propagatedBuildInputs = lib.optional stdenvNoCC.hostPlatform.isDarwin apple-sdk_26;
+ 
+   buildPhase = ''
+     runHook preBuild
