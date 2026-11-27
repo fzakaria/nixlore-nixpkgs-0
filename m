@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3nd3r1" <3nd3r1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hydropeak-opendata: 0.3.0 -> 0.4.1
-Date: Fri, 27 Nov 2026 12:48:31 +0000
-Message-ID: <594082.patch.e9bb7e15155a@nixpkgs.nixlore.dev>
-In-Reply-To: <594082@nixpkgs.nixlore.dev>
-References: <594082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kubin: init at 0.1.0
+Date: Fri, 27 Nov 2026 12:49:09 +0000
+Message-ID: <594083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594082/commits/e9bb7e15155aebb31f1a2479faa4ebd0d56021d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594083
+X-GitHub-Login: 3nd3r1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/hydropeak-opendata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/hydropeak-opendata/default.nix b/pkgs/development/python-modules/hydropeak-opendata/default.nix
-index 5dccfbd11eb2..e6481f91f223 100644
---- a/pkgs/development/python-modules/hydropeak-opendata/default.nix
-+++ b/pkgs/development/python-modules/hydropeak-opendata/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hydropeak-opendata";
--  version = "0.3.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Beat-YT";
-     repo = "hydropeak-opendata";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-09f8SjY3OEYU3PkOHFjsUmqKNw+hCi/ZY56f7UjZ7w0=";
-+    hash = "sha256-ZCzLvkgNttcwI6G6DlJWKfxaJMNrnEQGngfflJlMo4w=";
-   };
- 
-   build-system = [ hatchling ];
+Adds [`kubin`](https://github.com/3nd3r1/kubin), a CLI that captures a broken Kubernetes cluster into a redacted snapshot and uploads it to a kubin server so it can be shared as a link.
+
+- Adds `_3nd3r1` to `maintainers/maintainer-list.nix`
+- Adds `pkgs/by-name/ku/kubin/package.nix` using `buildGoModule` with `modRoot = "cli"`, sandbox tests enabled, shell completions (bash, fish, zsh), and `versionCheckHook`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is sandboxing enabled in `nix.conf`? (N/A, built on x86_64-linux with sandboxing)
+- [x] Tested, as applicable:
+  - [x] All unit tests pass in `checkPhase`
+  - [x] `versionCheckHook` passes (`kubin --version` prints `kubin v0.1.0 (commit none)`)
+  - [x] Shell completions generated for bash, fish, and zsh
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/by-name/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md), and `nixfmt --check`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594083
+base-commit: aad01069bdb9c54a7cae6bb24abe4c3a7972911a
