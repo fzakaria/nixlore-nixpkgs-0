@@ -1,15 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txtpbfmt: 0-unstable-2026-10-13 -> 0-unstable-2026-11-16
-Date: Fri, 27 Nov 2026 14:34:13 +0000
-Message-ID: <594089.c7220949966@nixpkgs.nixlore.dev>
-In-Reply-To: <594089@nixpkgs.nixlore.dev>
-References: <594089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 3.0.1 -> 3.1.0
+Date: Fri, 27 Nov 2026 14:38:26 +0000
+Message-ID: <594081.r6089753113@nixpkgs.nixlore.dev>
+In-Reply-To: <594081@nixpkgs.nixlore.dev>
+References: <594081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594089#issuecomment-7220949966
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594081#pullrequestreview-6089753113
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: hrenard <hrenard@users.noreply.github.com>
