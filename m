@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] azure-static-sites-client: 0-unstable-2025-07-21 -> 0-unstable-2026-10-29
-Date: Fri, 27 Nov 2026 20:11:41 +0000
-Message-ID: <594281.c7227266223@nixpkgs.nixlore.dev>
-In-Reply-To: <594281@nixpkgs.nixlore.dev>
-References: <594281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.siuba: fix build with pandas 3
+Date: Fri, 27 Nov 2026 20:11:51 +0000
+Message-ID: <594295.c7227268775@nixpkgs.nixlore.dev>
+In-Reply-To: <594295@nixpkgs.nixlore.dev>
+References: <594295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594281#issuecomment-7227266223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594295#issuecomment-7227268775
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594281`
-Commit: `b1c516fa80ffe10ea937ad3509d06839b04eaf87`
+Command: `nixpkgs-review pr 594295`
+Commit: `1b12abab535ac4c3073fb0f640b21b8bd8d057f8`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 2 packages built:
 
-- azure-static-sites-client
+- python314Packages.siuba
+- python313Packages.siuba
