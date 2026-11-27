@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lutris: drop obsolete Dolphin FHS dependencies
-Date: Fri, 27 Nov 2026 14:36:23 +0000
-Message-ID: <592469.c7220996024@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 14:36:24 +0000
+Message-ID: <592469.c7220996411@nixpkgs.nixlore.dev>
 In-Reply-To: <592469@nixpkgs.nixlore.dev>
 References: <592469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592469#issuecomment-7220996024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592469#issuecomment-7220996411
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
