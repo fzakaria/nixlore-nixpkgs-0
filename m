@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "cilki" <cilki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gcc15 on aarch64-darwin
-Date: Sun, 27 Sep 2026 04:36:46 +0000
-Message-ID: <425992.closed.1790483806@nixpkgs.nixlore.dev>
-In-Reply-To: <425992@nixpkgs.nixlore.dev>
-References: <425992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v-analyzer: init at 0.0.6-unstable-2025-12-26
+Date: Fri, 27 Nov 2026 22:45:34 +0000
+Message-ID: <425973.closed.1795819534@nixpkgs.nixlore.dev>
+In-Reply-To: <425973@nixpkgs.nixlore.dev>
+References: <425973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425992
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425973
+X-GitHub-Login: cilki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
