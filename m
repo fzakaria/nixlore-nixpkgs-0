@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nitypes: 1.1.0 -> 1.2.0.dev0
-Date: Fri, 27 Nov 2026 04:40:20 +0000
-Message-ID: <593966.patch.dbf6c92a01f3@nixpkgs.nixlore.dev>
-In-Reply-To: <593966@nixpkgs.nixlore.dev>
-References: <593966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.influxdb: 13.1.10 -> 13.2.0
+Date: Fri, 27 Nov 2026 04:41:16 +0000
+Message-ID: <593954.c7210012467@nixpkgs.nixlore.dev>
+In-Reply-To: <593954@nixpkgs.nixlore.dev>
+References: <593954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593966/commits/dbf6c92a01f3414bf4d340c02c00584223962343
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593954#issuecomment-7210012467
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nitypes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nitypes/default.nix b/pkgs/development/python-modules/nitypes/default.nix
-index 50354c10b3c2..308a0b25453b 100644
---- a/pkgs/development/python-modules/nitypes/default.nix
-+++ b/pkgs/development/python-modules/nitypes/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nitypes";
--  version = "1.1.0";
-+  version = "1.2.0.dev0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ni";
-     repo = "nitypes-python";
-     tag = finalAttrs.version;
--    hash = "sha256-gUHu5Bp9qJGX3gTRVmE5J/86zpcSrlypKBkan9LZY2s=";
-+    hash = "sha256-+do+RhBaFnMfVh30VbGyvWej6h8ogxMsK5HgRdxbdnc=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593954`
+Commit: [`bafd208747f36feffd7251387a7807e3806e0deb`](https://github.com/NixOS/nixpkgs/commit/bafd208747f36feffd7251387a7807e3806e0deb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bafd208747f36feffd7251387a7807e3806e0deb..pull/593954/head))
+Merge: [`7ac82883fca720ef107cf3fe8a10c7c70a9ed36f`](https://github.com/NixOS/nixpkgs/commit/7ac82883fca720ef107cf3fe8a10c7c70a9ed36f)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/45941054344/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.influxdb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.influxdb
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.influxdb
