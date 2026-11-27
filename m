@@ -1,19 +1,15 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman-desktop: 1.30.5 -> 1.30.7
-Date: Fri, 27 Nov 2026 02:03:04 +0000
-Message-ID: <591740.r6082543682@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 02:10:44 +0000
+Message-ID: <591740.merged.1795745444@nixpkgs.nixlore.dev>
 In-Reply-To: <591740@nixpkgs.nixlore.dev>
 References: <591740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591740#pullrequestreview-6082543682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591740
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Merged into master as 8b6af8edd09a998d253c86e70b856e7cbd0d4d7e.
