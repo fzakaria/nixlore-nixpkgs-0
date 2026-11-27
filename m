@@ -1,69 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] appstream: 1.1.2 -> 1.1.3
-Date: Fri, 27 Nov 2026 15:11:13 +0000
-Message-ID: <594220.patch.e9758fbe6148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mmex: add upstream patch for appstream 1.2
+Date: Fri, 27 Nov 2026 15:11:14 +0000
+Message-ID: <594220.patch.98a413586183@nixpkgs.nixlore.dev>
 In-Reply-To: <594220@nixpkgs.nixlore.dev>
 References: <594220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594220/commits/e9758fbe61485d2503a35cd6c05dd913c3ec12b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594220/commits/98a413586183b02ee15fc56258d95837d773e805
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd01bdc65ee19e5527de0031ac1ec5a152cac837)
+(cherry picked from commit a302d0e6324024203f5dc25c7fc17b6c2fcc7226)
 ---
- pkgs/development/libraries/appstream/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/mm/mmex/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
-index 61e1d7792264..095a87c4d853 100644
---- a/pkgs/development/libraries/appstream/default.nix
-+++ b/pkgs/development/libraries/appstream/default.nix
-@@ -12,8 +12,9 @@
+diff --git a/pkgs/by-name/mm/mmex/package.nix b/pkgs/by-name/mm/mmex/package.nix
+index 5dde256cfdb9..3e37dce375cb 100644
+--- a/pkgs/by-name/mm/mmex/package.nix
++++ b/pkgs/by-name/mm/mmex/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   appstream,
    cmake,
    gettext,
-   xmlto,
--  docbook-xsl-nons,
-+  docbook-xsl-ns,
-   docbook_xml_dtd_45,
-+  libblake3,
-   libxslt,
-   libstemmer,
-   glib,
-@@ -42,7 +43,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "appstream";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   outputs = [
-     "out"
-@@ -54,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ximion";
-     repo = "appstream";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-tvdWWdL6PthffAZZnNZ3+17/eJdZFx8xFkqm7IvyPWE=";
-+    hash = "sha256-z9HmTYOjglki+ID7GPMf3jGLOAkxLqJd4+GsIR3W3u4=";
+@@ -30,6 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-DE235wSfq20X3qh2L0KfFLk/54CW6l4Qn1K5r9nePQg=";
    };
  
-   patches = [
-@@ -81,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-     libxslt
-     xmlto
--    docbook-xsl-nons
-+    docbook-xsl-ns
-     docbook_xml_dtd_45
-     glib
-     itstool
-@@ -99,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    libblake3
-     libstemmer
-     glib
-     xapian
++  patches = [
++    # https://github.com/moneymanagerex/moneymanagerex/pull/8534
++    (fetchpatch {
++      name = "appstream-1.2-compat.patch";
++      url = "https://github.com/moneymanagerex/moneymanagerex/commit/7835f3d532b53c1e8d87d0a71fceada9975ede65.patch";
++      hash = "sha256-S3bMo247euH+7pZlpNpNIzniQXHbBviNVOrjuyalJ/Y=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace src/dbwrapper.cpp src/model/Model_Report.cpp \
+       --replace-fail "sqlite3mc_amalgamation.h" "sqlite3.h"
