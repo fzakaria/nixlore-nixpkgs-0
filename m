@@ -1,15 +1,24 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] phpPackages.psalm: 7.12.0 -> 7.22.1; add update script; add myself as maintainer
-Date: Fri, 27 Nov 2026 15:04:03 +0000
-Message-ID: <594206.c7221581529@nixpkgs.nixlore.dev>
-In-Reply-To: <594206@nixpkgs.nixlore.dev>
-References: <594206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] incus-lts: 7.0.2 -> 7.0.2-unstable-2026-11-27
+Date: Fri, 27 Nov 2026 15:04:04 +0000
+Message-ID: <594215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594206#issuecomment-7221581529
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594215
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you remove me as a maintainer, if you want? As you can see I haven't done a good job maintaining this. I don't use the tool.
+Bot-based backport to `release-26.05`, triggered by a label in #594056.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594215
+base-commit: 954a1aec0b2d4e49632817f792da930f1d319b8d
