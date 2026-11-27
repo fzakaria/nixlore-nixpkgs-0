@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scim2-tester: 0.6.4 -> 0.6.6
-Date: Fri, 27 Nov 2026 09:05:23 +0000
-Message-ID: <594028.patch.5a979c3bee0c@nixpkgs.nixlore.dev>
-In-Reply-To: <594028@nixpkgs.nixlore.dev>
-References: <594028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] collision: 3.14.0 -> 3.14.1
+Date: Fri, 27 Nov 2026 09:08:19 +0000
+Message-ID: <594029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594028/commits/5a979c3bee0c038ddbde9a019fc5a8ee67464884
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594029
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scim2-tester/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update __collision__ from 3.14.0 to 3.14.1.
 
-diff --git a/pkgs/development/python-modules/scim2-tester/default.nix b/pkgs/development/python-modules/scim2-tester/default.nix
-index 43d6e44fc495..0f2d1b1c6329 100644
---- a/pkgs/development/python-modules/scim2-tester/default.nix
-+++ b/pkgs/development/python-modules/scim2-tester/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "scim2-tester";
--  version = "0.6.4";
-+  version = "0.6.6";
- 
-   pyproject = true;
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "python-scim";
-     repo = "scim2-tester";
-     tag = version;
--    hash = "sha256-V57yIi/0SbvRxqtXbZ5TKbNzieVZpIhx3l0Kwm/N7JE=";
-+    hash = "sha256-xg3TJTQa/ozrkeYC503SoJ5Ag0Snqzu6/bpQnAKYCx8=";
-   };
- 
-   postPatch = ''
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Built locally with `nix-build -A collision`.
+  - [x] Verified binary with `./result/bin/collision`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594029
+base-commit: 8d150a75d715d37a6a1872da4dd4a50f9d01b459
