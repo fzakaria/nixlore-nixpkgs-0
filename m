@@ -1,16 +1,17 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
-Date: Fri, 27 Nov 2026 23:16:26 +0000
-Message-ID: <594349.c7230011870@nixpkgs.nixlore.dev>
-In-Reply-To: <594349@nixpkgs.nixlore.dev>
-References: <594349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine-full: 12.11.1 -> 12.11.2
+Date: Fri, 27 Nov 2026 23:16:29 +0000
+Message-ID: <594287.r6094206648@nixpkgs.nixlore.dev>
+In-Reply-To: <594287@nixpkgs.nixlore.dev>
+References: <594287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594349#issuecomment-7230011870
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594287#pullrequestreview-6094206648
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking
-- https://github.com/NixOS/nixpkgs/issues/524779
+Approved.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
