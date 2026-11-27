@@ -1,36 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] app-manager: init at 4.0.0-beta7
-Date: Fri, 27 Nov 2026 16:28:43 +0000
-Message-ID: <594228.c7223307695@nixpkgs.nixlore.dev>
-In-Reply-To: <594228@nixpkgs.nixlore.dev>
-References: <594228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.triton.gpuCheck: fix build
+Date: Fri, 27 Nov 2026 16:28:59 +0000
+Message-ID: <594253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7223307695
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594253
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 594228 --tests`
-Commit: [`2c1d1ed24617c6bd70b486e7a72435bde041e217`](https://github.com/NixOS/nixpkgs/commit/2c1d1ed24617c6bd70b486e7a72435bde041e217) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c1d1ed24617c6bd70b486e7a72435bde041e217..pull/594228/head))
-Merge: [`8e828d793cf97d8b6fe66100b04072b0486d957f`](https://github.com/NixOS/nixpkgs/commit/8e828d793cf97d8b6fe66100b04072b0486d957f)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @MuntasirSZN (161931072)
-Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/46032245114/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- app-manager
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- app-manager
+GitHub: https://github.com/NixOS/nixpkgs/pull/594253
+base-commit: fa40c9cba8ca77d2f8c6f130a2e60d829bb063a9
