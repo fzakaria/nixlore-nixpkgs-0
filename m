@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpupad: 4.7.0 -> 4.8.1
-Date: Fri, 27 Nov 2026 04:12:45 +0000
-Message-ID: <593603.c7209613344@nixpkgs.nixlore.dev>
-In-Reply-To: <593603@nixpkgs.nixlore.dev>
-References: <593603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-downloader: 0.12.4 -> 0.13.0
+Date: Fri, 27 Nov 2026 05:10:29 +0000
+Message-ID: <593620.c7210411135@nixpkgs.nixlore.dev>
+In-Reply-To: <593620@nixpkgs.nixlore.dev>
+References: <593620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593603#issuecomment-7209613344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593620#issuecomment-7210411135
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593603`
-Commit: [`b561a001c72c026e5eb19a9a6f77fc549e098d9c`](https://github.com/NixOS/nixpkgs/commit/b561a001c72c026e5eb19a9a6f77fc549e098d9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b561a001c72c026e5eb19a9a6f77fc549e098d9c..pull/593603/head))
-Merge: [`be4826a9e06923b1585d141f2f8dceb107b305ba`](https://github.com/NixOS/nixpkgs/commit/be4826a9e06923b1585d141f2f8dceb107b305ba)
+Command: `nixpkgs-review pr 593620`
+Commit: [`612960aeb81983246ee543f629cde15340ef6a97`](https://github.com/NixOS/nixpkgs/commit/612960aeb81983246ee543f629cde15340ef6a97) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/612960aeb81983246ee543f629cde15340ef6a97..pull/593620/head))
+Merge: [`57d53dd5415f83ae0321e519a90020510e263157`](https://github.com/NixOS/nixpkgs/commit/57d53dd5415f83ae0321e519a90020510e263157)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45937754644/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45943612025/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vhbhlq4h4vhrk3h80jap6lp35h4aqqap-gpupad-4.8.1
+  /nix/store/2km9xbqi6vcnkfvdhagphbdydpkjli0g-surge-downloader-0.13.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/91mzm40qymr0nnhmq9p93k6wshsxxy82-gpupad-4.8.1
+  /nix/store/wfs0sgg6xdmhyj0ab3mqg9aa0s283v8v-surge-downloader-0.13.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gpupad
+- surge-downloader
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- gpupad
+- surge-downloader
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- surge-downloader
