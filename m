@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-static-sites-client: 0-unstable-2025-07-21 -> 0-unstable-2026-10-29
-Date: Fri, 27 Nov 2026 17:57:38 +0000
-Message-ID: <591491.c7224969321@nixpkgs.nixlore.dev>
-In-Reply-To: <591491@nixpkgs.nixlore.dev>
-References: <591491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roomarranger: 11.1.0 -> 11.3.0, fix build
+Date: Fri, 27 Nov 2026 18:00:27 +0000
+Message-ID: <591475.merged.1795802427@nixpkgs.nixlore.dev>
+In-Reply-To: <591475@nixpkgs.nixlore.dev>
+References: <591475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591491#issuecomment-7224969321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591475
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594281
+Merged into master as a1814afeaa33ec69122f72e641e77398a0858838.
