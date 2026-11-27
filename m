@@ -1,33 +1,24 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] phpPackages.psalm: remove patka from maintainers
-Date: Fri, 27 Nov 2026 14:44:56 +0000
-Message-ID: <594206.patch.7be87c264fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <594206@nixpkgs.nixlore.dev>
-References: <594206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/firefox: update policies reference documentation URL
+Date: Fri, 27 Nov 2026 14:45:47 +0000
+Message-ID: <594207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594206/commits/7be87c264fa46c566afab4746624f80d15d3b5bc
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/psalm/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594037.
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index 561ed80044ad..40ff5a7e91e7 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -49,9 +49,6 @@ php.buildComposerProject2 (finalAttrs: {
-     homepage = "https://github.com/vimeo/psalm";
-     license = lib.licenses.mit;
-     mainProgram = "psalm";
--    maintainers = with lib.maintainers; [
--      patka
--      piotrkwiecinski
--    ];
-+    maintainers = with lib.maintainers; [ piotrkwiecinski ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594207
+base-commit: 5822d24a6c2ec1815826704f38c91c9d96b5e6a9
