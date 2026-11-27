@@ -1,27 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] martin: replace prebuilt maplibre-native
-Date: Fri, 27 Nov 2026 18:10:50 +0000
-Message-ID: <594241.c7225213002@nixpkgs.nixlore.dev>
-In-Reply-To: <594241@nixpkgs.nixlore.dev>
-References: <594241@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 18:11:28 +0000
+Message-ID: <594241.rc4722514853@nixpkgs.nixlore.dev>
+In-Reply-To: <594241.patch.48b4a6eede65@nixpkgs.nixlore.dev>
+References: <594241@nixpkgs.nixlore.dev> <594241.patch.48b4a6eede65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594241#issuecomment-7225213002
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594241#discussion_r4722514853
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ma/martin/package.nix b/pkgs/by-name/ma/martin/package.nix
+> @@ -157,13 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> -      binaryNativeCode # maplibre-native
+> -      fromSource
+> -    ];
+> -    platforms = [
+> -      "aarch64-linux"
+> -      "x86_64-linux"
+> -    ];
+> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 594241`
-Commit: `957f55ba03d7c74d7c6b02ea2467346bade8fb44`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- martin
+```suggestion
+```
+It's default.
