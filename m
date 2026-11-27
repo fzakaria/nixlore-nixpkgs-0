@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Martin darwin
-Date: Fri, 27 Nov 2026 22:35:19 +0000
-Message-ID: <594311.c7229453574@nixpkgs.nixlore.dev>
-In-Reply-To: <594311@nixpkgs.nixlore.dev>
-References: <594311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 32.6.10 -> 32.8.0
+Date: Fri, 27 Nov 2026 22:35:21 +0000
+Message-ID: <594352.c7229453917@nixpkgs.nixlore.dev>
+In-Reply-To: <594352@nixpkgs.nixlore.dev>
+References: <594352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594311#issuecomment-7229453574
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352#issuecomment-7229453917
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for the integration tests, yes, they are not working (dozens of them, you haven't seen them all yet ;-)). I'm currently trying to understand why the martin doesn't start in the nix build (same on linux).
+upstream dropped the whole mac block and beforePack/afterSign from electron-builder-linux-mac.json in the 32.7.4 release commit (5e8406789)
