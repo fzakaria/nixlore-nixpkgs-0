@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonshine: 0.19.0 -> 0.19.2
-Date: Fri, 27 Nov 2026 14:50:08 +0000
-Message-ID: <593990.r6089901353@nixpkgs.nixlore.dev>
-In-Reply-To: <593990@nixpkgs.nixlore.dev>
-References: <593990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] maintainers: update mio email
+Date: Fri, 27 Nov 2026 14:50:21 +0000
+Message-ID: <593982.merged.1795791021@nixpkgs.nixlore.dev>
+In-Reply-To: <593982@nixpkgs.nixlore.dev>
+References: <593982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593990#pullrequestreview-6089901353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593982
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into release-26.11 as 8fc46bf31e99d58648298e8bc55ef00e1bdd3744.
