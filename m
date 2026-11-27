@@ -1,86 +1,74 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/tests: Error during cleanup of container-only test
-Date: Fri, 27 Nov 2026 13:41:07 +0000
-Message-ID: <594099@nixpkgs.nixlore.dev>
+Subject: LIVE555 before 2026.08.25 Heap Out-of-Bounds Read via parseVorbisOrTheoraConfigStr()
+Date: Fri, 27 Nov 2026 13:41:08 +0000
+Message-ID: <594100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594099
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594100
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3638)
 
-- Unstable (27.05)
+## [CVE-2026-137587](https://tracker.security.nixos.org/suggestions/by-id/79803) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137587))
 
-### Describe the bug
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-[`self.vhost_vsock` is only set if `self.vm_start_scripts`](https://github.com/NixOS/nixpkgs/blob/2786a2a72088ecf32aea5b3ec52099e6a7cff78f/nixos/lib/test-driver/src/test_driver/driver.py#L209); consequently [the cleanup attempts to `del` an unset key](https://github.com/NixOS/nixpkgs/blob/2786a2a72088ecf32aea5b3ec52099e6a7cff78f/nixos/lib/test-driver/src/test_driver/driver.py#L329) if there are no `vm_start_scripts` causing an error every time a test is run when there are only containers and no VMs.
+**LIVE555 before 2026.08.25 Heap Out-of-Bounds Read via parseVorbisOrTheoraConfigStr()**
+LIVE555 Streaming Media before 2026.08.25 contains a heap out-of-bounds read vulnerability in parseVorbisOrTheoraConfigStr() that trusts attacker-supplied 16-bit header length fields. A malicious RTSP server or crafted SDP Vorbis or Theora configuration can crash clients or leak heap memory through proxied SDP configurations.
 
-### Steps to reproduce
+### References
 
-Run a test with only containers and `sshBackdoor.enable = true`.
+- https://download.live555.com/changelog.txt (`release-notes`)
+- http://www.live555.com/liveMedia/ (`product`)
+- [VulnCheck Advisory: LIVE555 before 2026.08.25 Heap Out-of-Bounds Read via parseVorbisOrTheoraConfigStr()](https://www.vulncheck.com/advisories/live555-before-2026.08.25-heap-out-of-bounds-read-via-parsevorbisortheoraconfigstr) (`third-party-advisory`)
 
-### Expected behaviour
+## Affected packages
 
-Test succeeds.
+- `live555` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+live555+in%3Atitle))
+  - 2026.01.12@master
+  - 2024.09.20@release-26.05
+  - 2026.01.12@release-26.11
 
-### Screenshots
+# Next steps
 
-_No response_
-
-### Relevant log output
-
-```console
-Error during cleanup of vhost-device-vsock process: 'Driver' object has no attribute 'vhost_vsock'
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.0, NixOS, 26.11 (Zokor), 26.11`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.97.0-dev-5aaf3b9
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: signed-caches, gc
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/benaryorg/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/benaryorg/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/benaryorg/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/benaryorg/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/4wga7kqs4hp9dy29sr1zz9k3fdm5cffg-lix-2.97.0-dev-5aaf3b9/share`
- - nixpkgs: `/nix/store/94cryyr355finjqapfjkvqi9b919xydg-source`
-
-### Notify maintainers
-
-(pinging the people from #453305 which added the code)
-
-@Ma27 @roberth @tfc 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594099
+GitHub: https://github.com/NixOS/nixpkgs/issues/594100
