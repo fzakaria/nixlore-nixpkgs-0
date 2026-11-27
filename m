@@ -1,51 +1,31 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "Benoit de Chezelles" <benoit.dechezelles@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.shtab: change license to mpl20
-Date: Fri, 27 Nov 2026 18:05:19 +0000
-Message-ID: <594285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.shtab: change license to mpl20
+Date: Fri, 27 Nov 2026 18:05:20 +0000
+Message-ID: <594285.patch.9e8f4b4ecd24@nixpkgs.nixlore.dev>
+In-Reply-To: <594285@nixpkgs.nixlore.dev>
+References: <594285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594285/commits/9e8f4b4ecd2408c2f0496137d7dac2f68057342c
 X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The license changed a few versions ago: https://github.com/tqdm/shtab/commit/c92736242509d24571d5d0802d6b92f32a3c1050#diff-b4668a52683f65fbc0528f6590ba160c9c64c88c302b6262c506266eb1d35180
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594285
-base-commit: d36db5f3c2650d62c4a00d75ff02241b3be74bed
+ pkgs/development/python-modules/shtab/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
+index e6a8548f8a64..36f58991b7e6 100644
+--- a/pkgs/development/python-modules/shtab/default.nix
++++ b/pkgs/development/python-modules/shtab/default.nix
+@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
+     mainProgram = "shtab";
+     homepage = "https://tqdm.github.io/shtab/";
+     changelog = "https://github.com/tqdm/shtab/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.asl20;
++    license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ })
