@@ -1,17 +1,15 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windowtolayer: use finalAttrs
-Date: Fri, 27 Nov 2026 16:57:37 +0000
-Message-ID: <594229.r6091274367@nixpkgs.nixlore.dev>
-In-Reply-To: <594229@nixpkgs.nixlore.dev>
-References: <594229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: 1.26.2 -> 1.26.3
+Date: Fri, 27 Nov 2026 16:57:53 +0000
+Message-ID: <594209.merged.1795798673@nixpkgs.nixlore.dev>
+In-Reply-To: <594209@nixpkgs.nixlore.dev>
+References: <594209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594229#pullrequestreview-6091274367
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Anomalocaridid <Anomalocaridid@users.noreply.github.com>
+Merged into master as b08860896bf46b752d1895eff44354886388b85a.
