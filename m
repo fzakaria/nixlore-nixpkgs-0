@@ -1,8 +1,8 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tree-sitter-grammars.tree-sitter-markdown{,-inline}: update scripts update wrong hashes
-Date: Fri, 27 Nov 2026 09:14:50 +0000
-Message-ID: <587680.closed.1795770890@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 09:14:57 +0000
+Message-ID: <587680.reopened.1795770897@nixpkgs.nixlore.dev>
 In-Reply-To: <587680@nixpkgs.nixlore.dev>
 References: <587680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
