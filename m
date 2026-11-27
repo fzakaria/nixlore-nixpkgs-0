@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudquery: 6.51.0 -> 6.51.1
-Date: Fri, 27 Nov 2026 22:22:13 +0000
-Message-ID: <594342.c7229270271@nixpkgs.nixlore.dev>
-In-Reply-To: <594342@nixpkgs.nixlore.dev>
-References: <594342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbld: 0.49.2 -> 0.50.0
+Date: Fri, 27 Nov 2026 22:22:30 +0000
+Message-ID: <594324.c7229274229@nixpkgs.nixlore.dev>
+In-Reply-To: <594324@nixpkgs.nixlore.dev>
+References: <594324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594342#issuecomment-7229270271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594324#issuecomment-7229274229
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594342`
-Commit: [`f1d3b7bc8a1dba32b5f3ca817354bf3003274d8b`](https://github.com/NixOS/nixpkgs/commit/f1d3b7bc8a1dba32b5f3ca817354bf3003274d8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1d3b7bc8a1dba32b5f3ca817354bf3003274d8b..pull/594342/head))
-Merge: [`25c6ab67d6d5c0f3990ef6fdde131e93f1ff25a4`](https://github.com/NixOS/nixpkgs/commit/25c6ab67d6d5c0f3990ef6fdde131e93f1ff25a4)
+Command: `nixpkgs-review pr 594324`
+Commit: [`9e6499996f78f5129b9f5ae9e51d64b3114fbec2`](https://github.com/NixOS/nixpkgs/commit/9e6499996f78f5129b9f5ae9e51d64b3114fbec2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e6499996f78f5129b9f5ae9e51d64b3114fbec2..pull/594324/head))
+Merge: [`aec1715ffb43f221309f606050f4e2317da2c195`](https://github.com/NixOS/nixpkgs/commit/aec1715ffb43f221309f606050f4e2317da2c195)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46075448985/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46075732856/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/m8a98p7i34zrigl5584jkj0v5yizkxk6-cloudquery-6.51.1
+  /nix/store/nl6w22fzgq46lcgav3hvsvm9x9hkqi2k-kbld-0.50.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7vmlvia3qrhvz2mywav6pgvvkc07r9lx-cloudquery-6.51.1
+  /nix/store/lqfllwnhbyac1cd6z0cx6rpnw1rmriv1-kbld-0.50.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5hg5isicdql927lnlxxhk14riwpj3yxv-cloudquery-6.51.1
+  /nix/store/5ha5bfpl57p4sblhnkq5pdf7z4k7fak9-kbld-0.50.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cloudquery
+- kbld
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- cloudquery
+- kbld
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- cloudquery
+- kbld
