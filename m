@@ -1,15 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cef-binary: add libpulseaudio to runpath
-Date: Fri, 27 Nov 2026 15:20:11 +0000
-Message-ID: <592714.c7221929888@nixpkgs.nixlore.dev>
-In-Reply-To: <592714@nixpkgs.nixlore.dev>
-References: <592714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.4 -> 1.4.5
+Date: Fri, 27 Nov 2026 17:51:36 +0000
+Message-ID: <592725.r6091755739@nixpkgs.nixlore.dev>
+In-Reply-To: <592725@nixpkgs.nixlore.dev>
+References: <592725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592714#issuecomment-7221929888
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592725#pullrequestreview-6091755739
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would rather not widen the scope of this PR. Those can be a follow-up once this lands.
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
