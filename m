@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] humility: drop
-Date: Thu, 26 Nov 2026 20:46:08 +0000
-Message-ID: <588602.c7203053221@nixpkgs.nixlore.dev>
-In-Reply-To: <588602@nixpkgs.nixlore.dev>
-References: <588602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: fix missing web device_page
+Date: Fri, 27 Nov 2026 20:34:17 +0000
+Message-ID: <588571.c7227632658@nixpkgs.nixlore.dev>
+In-Reply-To: <588571@nixpkgs.nixlore.dev>
+References: <588571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588602#issuecomment-7203053221
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588571#issuecomment-7227632658
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #593830
+@MiniHarinn do you think it would be merge now that restriction on master is over ?
