@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.theben-conexa-smgw: 0.4.3 -> 0.4.4
-Date: Fri, 27 Nov 2026 04:26:37 +0000
-Message-ID: <593808.c7209801997@nixpkgs.nixlore.dev>
-In-Reply-To: <593808@nixpkgs.nixlore.dev>
-References: <593808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 25.2.15 -> 25.2.44
+Date: Fri, 27 Nov 2026 04:27:07 +0000
+Message-ID: <593810.c7209808807@nixpkgs.nixlore.dev>
+In-Reply-To: <593810@nixpkgs.nixlore.dev>
+References: <593810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593808#issuecomment-7209801997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593810#issuecomment-7209808807
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593808`
-Commit: [`14018a386fe53f458fe3b5a96f47d3f1aff76660`](https://github.com/NixOS/nixpkgs/commit/14018a386fe53f458fe3b5a96f47d3f1aff76660) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14018a386fe53f458fe3b5a96f47d3f1aff76660..pull/593808/head))
-Merge: [`5840f370faccaf388c7ff8b01ebbe7975566fd11`](https://github.com/NixOS/nixpkgs/commit/5840f370faccaf388c7ff8b01ebbe7975566fd11)
+Command: `nixpkgs-review pr 593810`
+Commit: [`8262634506d95f3fc01c95d02e3c51b0d8d2a77f`](https://github.com/NixOS/nixpkgs/commit/8262634506d95f3fc01c95d02e3c51b0d8d2a77f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8262634506d95f3fc01c95d02e3c51b0d8d2a77f..pull/593810/head))
+Merge: [`2dce71994c02abecc68bb7f87fb535ebf9444a5c`](https://github.com/NixOS/nixpkgs/commit/2dce71994c02abecc68bb7f87fb535ebf9444a5c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45939159107/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45939094511/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fmjwn7kzrhsyv3bmznssznik1m1g3ap6-python3.14-theben-conexa-smgw-0.4.4-dist \
-  /nix/store/7d6l6cy4jlvb22vkv0lfq6586fhzblcd-python3.14-theben-conexa-smgw-0.4.4 \
-  /nix/store/0giybhcx98s33cbbvd8qv9lvqlqk02g8-homeassistant-test-theben_conexa-2026.11.3
+  /nix/store/v1kam5w4wdk5r4xkd3wkd70qaymcvcr4-balena-cli-25.2.44
 ```
 - `aarch64-linux`
 ```shell
@@ -44,9 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/b332hngx85xs1nkm3zx8wnr4p3dd4sy7-homeassistant-test-theben_conexa-2026.11.3 \
-  /nix/store/267q6nqwl4xq8zpbcfpa55iqjc8ivpny-python3.14-theben-conexa-smgw-0.4.4-dist \
-  /nix/store/fl1zf2z0gfnap06ryybgbwp4fypcix28-python3.14-theben-conexa-smgw-0.4.4
+  /nix/store/mzagqzlb9p7pgrh8wwaf9v1hi7qm4618-balena-cli-25.2.44
 ```
 - `aarch64-darwin`
 ```shell
@@ -56,28 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/msf15iwzf47jh3cy3igbiz68k43kx4cr-python3.14-theben-conexa-smgw-0.4.4 \
-  /nix/store/jzxqjdznm4hrdxmdb1nlil0rwrplli6b-python3.14-theben-conexa-smgw-0.4.4-dist
+  /nix/store/5hh4wniflsfi960adqkcbgpz65b35xp5-balena-cli-25.2.44
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.theben-conexa-smgw
-- tests.home-assistant-components.theben_conexa
+- balena-cli
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.theben-conexa-smgw
-- tests.home-assistant-components.theben_conexa
+- balena-cli
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- python314Packages.theben-conexa-smgw
+- balena-cli
