@@ -1,15 +1,18 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vfblib: 0.12.2 -> 0.12.3
-Date: Fri, 27 Nov 2026 11:46:54 +0000
-Message-ID: <593744.merged.1795780014@nixpkgs.nixlore.dev>
-In-Reply-To: <593744@nixpkgs.nixlore.dev>
-References: <593744@nixpkgs.nixlore.dev>
+Subject: Re: freecad: segfault on polar pattern
+Date: Fri, 27 Nov 2026 15:27:10 +0000
+Message-ID: <593779.c7222074630@nixpkgs.nixlore.dev>
+In-Reply-To: <593779@nixpkgs.nixlore.dev>
+References: <593779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593744
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593779#issuecomment-7222074630
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 600e41b900fb5e99d679b111ad9e097c7ce0faf7.
+Ah.
+This looks related to: #574647
+See also: [GCC Bug 127917](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127917)
+Upstream issue: https://github.com/FreeCAD/FreeCAD/issues/33616
