@@ -1,182 +1,60 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "nixos: register packages with system dbus services for dbus"
-Date: Fri, 27 Nov 2026 11:58:27 +0000
-Message-ID: <594071.patch.f2105ed3816d@nixpkgs.nixlore.dev>
-In-Reply-To: <594071@nixpkgs.nixlore.dev>
-References: <594071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] keyguard: 2.3.4 -> 3.10.0
+Date: Fri, 27 Nov 2026 11:59:31 +0000
+Message-ID: <594072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594071/commits/f2105ed3816d9cfa158d934f2f9432209e18c73e
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 453cc37cac12dd67bf2003a13d7f451cf464acdb.
----
- nixos/modules/programs/k3b.nix                                  | 2 --
- nixos/modules/services/audio/alsa.nix                           | 2 --
- nixos/modules/services/audio/pulseaudio.nix                     | 2 --
- nixos/modules/services/hardware/bolt.nix                        | 1 -
- nixos/modules/services/hardware/inputplumber.nix                | 1 -
- nixos/modules/services/hardware/powerstation.nix                | 1 -
- nixos/modules/services/hardware/tlp.nix                         | 2 --
- .../services/home-automation/openthread-border-router.nix       | 2 --
- nixos/modules/services/networking/connman.nix                   | 2 --
- nixos/modules/services/networking/netplan.nix                   | 2 --
- nixos/modules/services/security/usbguard.nix                    | 1 -
- nixos/modules/services/x11/display-managers/xpra.nix            | 2 --
- 12 files changed, 20 deletions(-)
+I am updating this package because I currently use it through Flatpak and would like to use it natively on my system. It currently has no maintainer, is outdated and broken, so I am opening this PR to become the maintainer and keep it up to date.
 
-diff --git a/nixos/modules/programs/k3b.nix b/nixos/modules/programs/k3b.nix
-index 0c07ecf0dde0..f51327dc23cb 100644
---- a/nixos/modules/programs/k3b.nix
-+++ b/nixos/modules/programs/k3b.nix
-@@ -29,8 +29,6 @@
-       cdrtools
-     ];
- 
--    services.dbus.packages = [ pkgs.kdePackages.k3b ];
--
-     security.wrappers = {
-       cdrdao = {
-         setuid = true;
-diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
-index 6e56cab259b6..7bd0200e3c02 100644
---- a/nixos/modules/services/audio/alsa.nix
-+++ b/nixos/modules/services/audio/alsa.nix
-@@ -446,8 +446,6 @@ in
- 
-       # Install CLI tools and systemd units
-       environment.systemPackages = [ pkgs.bluez-alsa ];
--      services.dbus.packages = [ pkgs.bluez-alsa ];
--
-       systemd.packages = [ pkgs.bluez-alsa ];
- 
-       # See Nixpkgs issue #81138
-diff --git a/nixos/modules/services/audio/pulseaudio.nix b/nixos/modules/services/audio/pulseaudio.nix
-index 02fc203bef94..604c486b91b4 100644
---- a/nixos/modules/services/audio/pulseaudio.nix
-+++ b/nixos/modules/services/audio/pulseaudio.nix
-@@ -250,8 +250,6 @@ in
- 
-         environment.systemPackages = [ overriddenPackage ];
- 
--        services.dbus.packages = [ overriddenPackage ];
--
-         environment.etc = {
-           "alsa/conf.d/99-pulseaudio.conf".text = alsaConf;
- 
-diff --git a/nixos/modules/services/hardware/bolt.nix b/nixos/modules/services/hardware/bolt.nix
-index 09c93d0b0c47..3c024b024565 100644
---- a/nixos/modules/services/hardware/bolt.nix
-+++ b/nixos/modules/services/hardware/bolt.nix
-@@ -27,7 +27,6 @@ in
- 
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
--    services.dbus.packages = [ cfg.package ];
-     services.udev.packages = [ cfg.package ];
-     systemd.packages = [ cfg.package ];
-   };
-diff --git a/nixos/modules/services/hardware/inputplumber.nix b/nixos/modules/services/hardware/inputplumber.nix
-index a83bed35650c..fa281b94261f 100644
---- a/nixos/modules/services/hardware/inputplumber.nix
-+++ b/nixos/modules/services/hardware/inputplumber.nix
-@@ -17,7 +17,6 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
-     environment.pathsToLink = [ "/share/inputplumber" ];
--    services.dbus.packages = [ cfg.package ];
- 
-     systemd.services.inputplumber = {
-       description = "InputPlumber Service";
-diff --git a/nixos/modules/services/hardware/powerstation.nix b/nixos/modules/services/hardware/powerstation.nix
-index a2854a27432b..2ea4c96c6c96 100644
---- a/nixos/modules/services/hardware/powerstation.nix
-+++ b/nixos/modules/services/hardware/powerstation.nix
-@@ -16,7 +16,6 @@ in
- 
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
--    services.dbus.packages = [ cfg.package ];
- 
-     systemd.services.powerstation = {
-       description = "PowerStation Service";
-diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
-index dfc31c3561ac..faf4d18b503e 100644
---- a/nixos/modules/services/hardware/tlp.nix
-+++ b/nixos/modules/services/hardware/tlp.nix
-@@ -118,8 +118,6 @@ in
-     ]
-     ++ lib.optionals cfg.pd.enable [ cfg.pd.package ];
- 
--    services.dbus.packages = lib.optionals cfg.pd.enable [ cfg.pd.package ];
--
-     services.tlp.settings =
-       let
-         cfg = config.powerManagement;
-diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
-index bbcda7f1c0ae..9e2fec915ae0 100644
---- a/nixos/modules/services/home-automation/openthread-border-router.nix
-+++ b/nixos/modules/services/home-automation/openthread-border-router.nix
-@@ -175,8 +175,6 @@ in
-     # ot-ctl can be used to query the router instance
-     environment.systemPackages = [ cfg.package ];
- 
--    services.dbus.packages = [ cfg.package ];
--
-     # Shared by the agent and web interface for the OpenThread control socket.
-     users.groups.otbr = { };
- 
-diff --git a/nixos/modules/services/networking/connman.nix b/nixos/modules/services/networking/connman.nix
-index 0068bb0f2f24..45168c643ee9 100644
---- a/nixos/modules/services/networking/connman.nix
-+++ b/nixos/modules/services/networking/connman.nix
-@@ -115,8 +115,6 @@ in
- 
-     environment.systemPackages = [ cfg.package ];
- 
--    services.dbus.packages = [ cfg.package ];
--
-     systemd.services.connman = {
-       description = "Connection service";
-       wantedBy = [ "multi-user.target" ];
-diff --git a/nixos/modules/services/networking/netplan.nix b/nixos/modules/services/networking/netplan.nix
-index b2e7699bf72e..a4ab0f901f55 100644
---- a/nixos/modules/services/networking/netplan.nix
-+++ b/nixos/modules/services/networking/netplan.nix
-@@ -39,8 +39,6 @@ in
-     warnings = lib.optionals (!(networkdEnabled || networkmanagerEnabled)) [
-       "You enabled the netplan-configure service, but you haven't enabled a backend for it. It's likely you want to enable either networkd or NetworkManager."
-     ];
--    services.dbus.packages = [ cfg.package ];
--
-     environment = {
-       systemPackages = [ cfg.package ];
-       etc = builtins.listToAttrs (
-diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
-index 13e0832ade6e..ef06910b1497 100644
---- a/nixos/modules/services/security/usbguard.nix
-+++ b/nixos/modules/services/security/usbguard.nix
-@@ -184,7 +184,6 @@ in
-   config = lib.mkIf cfg.enable {
- 
-     environment.systemPackages = [ cfg.package ];
--    services.dbus.packages = [ cfg.package ];
- 
-     systemd.services = {
-       usbguard = {
-diff --git a/nixos/modules/services/x11/display-managers/xpra.nix b/nixos/modules/services/x11/display-managers/xpra.nix
-index 363b6cf81722..d7d31e6fc428 100644
---- a/nixos/modules/services/x11/display-managers/xpra.nix
-+++ b/nixos/modules/services/x11/display-managers/xpra.nix
-@@ -327,8 +327,6 @@ in
- 
-     environment.systemPackages = [ pkgs.xpra ];
- 
--    services.dbus.packages = [ pkgs.xpra ];
--
-     services.pulseaudio.enable = mkDefault cfg.pulseaudio;
-     services.pulseaudio.systemWide = mkDefault cfg.pulseaudio;
-   };
+I used OpenCode with DeepSeek V4.1 Flash 1017 to assist me. I reviewed and tested the result.
+
+Original wording (Portuguese)
+Estou atualizando esse pacote pois uso ele atualmente via flatpak e gostaria de usar nativo no meu sistema. Atualmente ele está sem mantedor, desatualizado e quebrado por isso estou fazendo esse PR para ser o mantedor e manter ele atualizado.
+
+Foi utilizado o Opencode com o DeepSeek v4.1 flash 1017 para me auxiliar. Revisei e testei o resultado.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+Closes #568449. Supersedes #495316.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594072
+base-commit: 0c08d75a1e6735054cfad1a121a4a7083dfe9034
