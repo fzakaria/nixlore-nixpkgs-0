@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-xmp-toolkit: 2.0.2 -> 2.1.0
-Date: Fri, 27 Nov 2026 12:08:27 +0000
-Message-ID: <594007.c7217886364@nixpkgs.nixlore.dev>
-In-Reply-To: <594007@nixpkgs.nixlore.dev>
-References: <594007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto-rust: 0.27.0 -> 0.28.1
+Date: Fri, 27 Nov 2026 12:08:40 +0000
+Message-ID: <594010.c7217890550@nixpkgs.nixlore.dev>
+In-Reply-To: <594010@nixpkgs.nixlore.dev>
+References: <594010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594007#issuecomment-7217886364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594010#issuecomment-7217890550
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594007`
-Commit: [`3a5c9bd62061a6be2b877791263c62f37e103f42`](https://github.com/NixOS/nixpkgs/commit/3a5c9bd62061a6be2b877791263c62f37e103f42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a5c9bd62061a6be2b877791263c62f37e103f42..pull/594007/head))
-Merge: [`03ad707f2f42bfbac0d647c1e30d66d73900f3b7`](https://github.com/NixOS/nixpkgs/commit/03ad707f2f42bfbac0d647c1e30d66d73900f3b7)
+Command: `nixpkgs-review pr 594010`
+Commit: [`d85abd3f76c8f115802becc9e520cffc3f538e26`](https://github.com/NixOS/nixpkgs/commit/d85abd3f76c8f115802becc9e520cffc3f538e26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d85abd3f76c8f115802becc9e520cffc3f538e26..pull/594010/head))
+Merge: [`965f002addef8ecdfc2ffd23d87cd7208a7834c7`](https://github.com/NixOS/nixpkgs/commit/965f002addef8ecdfc2ffd23d87cd7208a7834c7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45994992667/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45994703880/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/xli3bqddh6hazypk7idmmchmd2j8vm4v-python3.13-python-xmp-toolkit-2.1.0-dist \
-  /nix/store/m0ffzfgxvf6jj2bxrnd2fc7nq7q7m11c-python3.13-python-xmp-toolkit-2.1.0 \
-  /nix/store/dzgp1v73dbr2x5q3gzwq9i44g54lyjlm-python3.14-python-xmp-toolkit-2.1.0-dist \
-  /nix/store/3gl57ncqjbdwgnzvbqq3lz42p65pa4fl-python3.14-python-xmp-toolkit-2.1.0
+  /nix/store/gj36kws28a2ylq4wnpfp71v9kxs45nvw-capnproto-rust-0.28.1
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wxsp8057flsb1jppv9fpnzkkpymkps7r-python3.13-python-xmp-toolkit-2.1.0-dist \
-  /nix/store/xd4mi931z08x4xxy51dsac4jwhfx0qkp-python3.13-python-xmp-toolkit-2.1.0 \
-  /nix/store/qyr969f0pp784yn8hjl2lf2vr5980b5v-python3.14-python-xmp-toolkit-2.1.0 \
-  /nix/store/y8mgzdmsgzvsxqvzx7by54cb6jgfgg5p-python3.14-python-xmp-toolkit-2.1.0-dist
+  /nix/store/jgq0agjrvvmsp07p3a5j3p20ykps7a7y-capnproto-rust-0.28.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,31 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/h6azmhm7aff343imqfbl3vjwwhj6jgln-python3.13-python-xmp-toolkit-2.1.0 \
-  /nix/store/lkqr858lh3w8a7zc16kyvib1wq0285am-python3.14-python-xmp-toolkit-2.1.0 \
-  /nix/store/cbnqxhjrb7abj2d0pi2zr9w2zgcvv2py-python3.14-python-xmp-toolkit-2.1.0-dist \
-  /nix/store/66bmbk7nh4bnzlyn97m88h8qcs92blmf-python3.13-python-xmp-toolkit-2.1.0-dist
+  /nix/store/l1ik0lgp3ls81hs79znqzqm1m20n8944-capnproto-rust-0.28.1
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.python-xmp-toolkit
-- python314Packages.python-xmp-toolkit
+- capnproto-rust
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.python-xmp-toolkit
-- python314Packages.python-xmp-toolkit
+- capnproto-rust
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.python-xmp-toolkit
-- python314Packages.python-xmp-toolkit
+- capnproto-rust
