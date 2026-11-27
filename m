@@ -1,55 +1,74 @@
 From: "Stephen Huan" <stephen.huan@cgdct.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] con-ron: init at 0.1.0-unstable-2026-10-05
-Date: Fri, 27 Nov 2026 10:24:54 +0000
-Message-ID: <594052.patch.1dd786a29db0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nanoda-lib: 0.3.2 -> 0.4.19
+Date: Fri, 27 Nov 2026 10:24:55 +0000
+Message-ID: <594052.patch.2e9d8cb481fd@nixpkgs.nixlore.dev>
 In-Reply-To: <594052@nixpkgs.nixlore.dev>
 References: <594052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594052/commits/1dd786a29db07f119b822d253e654c87149a6a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594052/commits/2e9d8cb481fde111df1a4f38fce76163f220ebf2
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/con-ron/package.nix | 30 +++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/co/con-ron/package.nix
+ pkgs/by-name/na/nanoda-lib/package.nix | 29 +++++++++-----------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/co/con-ron/package.nix b/pkgs/by-name/co/con-ron/package.nix
-new file mode 100644
-index 000000000000..601a89b6f7bd
---- /dev/null
-+++ b/pkgs/by-name/co/con-ron/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "con-ron";
-+  version = "0.1.0-unstable-2026-10-05";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "leanprover";
-+    repo = "con-ron";
+diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
+index 8f20e95711c8..efe06b353156 100644
+--- a/pkgs/by-name/na/nanoda-lib/package.nix
++++ b/pkgs/by-name/na/nanoda-lib/package.nix
+@@ -2,41 +2,32 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nanoda-lib";
+-  version = "0.3.2";
++  version = "0.4.19";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ammkrn";
+     repo = "nanoda_lib";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-YKoexQz/2Z+sxdNtJfNvkZRbLFff1SXaWRzTcrU9Oz4=";
 +    # https://github.com/leanprover/lean4/blob/v{version}/src/CMakeLists.txt
-+    rev = "dd8d8218892c871276b1e569d3decbb368bba1b6";
-+    hash = "sha256-zoUlAhoZeQ4rEb+hOI/kS2MV/82ytdl1lLuXHFq2ogw=";
-+  };
-+
-+  cargoHash = "sha256-cxUCIOZDmZ1F2YoNQ2+C5XRUxPowGHZdVJ7ZPhnOjUc=";
-+
-+  meta = with lib; {
-+    description = "Rust port of con-leche";
-+    homepage = "https://github.com/leanprover/con-ron";
-+    license = lib.licenses.asl20;
-+    mainProgram = "con-ron";
-+    maintainers = with maintainers; [ stephen-huan ];
-+  };
-+})
++    rev = "831ba4e661ab5af55a6b1dcf69fa86c0f81f1332";
++    hash = "sha256-gp8Aul2AyRh926mdmQbNcpqJ/FNzbTmA4DJUHjrc73s=";
+   };
+ 
+-  cargoHash = "sha256-Low43L/Yd/OLjfE+9om1gztfrdFhZptjJJEZg92m3xg=";
+-
+-  checkFlags = [
+-    # Error: "failed to open configuration file: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }"
+-    "--skip=tests::declar::aesop_goal_unsafe"
+-    "--skip=tests::declar::mutual_def"
+-    "--skip=tests::natlit::e_nat_tests"
+-    "--skip=tests::pretty_printer::pp_prelude"
+-    "--skip=tests::stringlit::string_lit_tests"
+-    "--skip=tests::util::check_prelude"
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
++  cargoHash = "sha256-BH7GdzOWBPB4cWOSQ1Dhr4XMKVqNeVmG9F9HH5UZuhk=";
+ 
+   meta = {
+     description = "Library implementing type inference/checking functionality based on the Lean theorem prover";
+     homepage = "https://github.com/ammkrn/nanoda_lib";
+-    changelog = "https://github.com/ammkrn/nanoda_lib/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/ammkrn/nanoda_lib/releases";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ drupol ];
++    maintainers = with lib.maintainers; [
++      drupol
++      stephen-huan
++    ];
+     mainProgram = "nanoda_bin";
+   };
+ })
