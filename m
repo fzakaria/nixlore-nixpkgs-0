@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libical before 4.0.7 Denial of Service via icalparser_clean() Nesting Level
-Date: Fri, 27 Nov 2026 14:01:36 +0000
-Message-ID: <594183@nixpkgs.nixlore.dev>
+Subject: GPAC through 26.07.0 Heap Out-of-Bounds Read via gf_rtp_parse_amr
+Date: Fri, 27 Nov 2026 14:01:41 +0000
+Message-ID: <594184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594184
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3718)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3719)
 
-## [CVE-2026-136199](https://tracker.security.nixos.org/suggestions/by-id/78737) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136199))
+## [CVE-2026-136194](https://tracker.security.nixos.org/suggestions/by-id/78905) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136194))
 
-**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,24 +49,31 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libical before 4.0.7 Denial of Service via icalparser_clean() Nesting Level**
-libical before 4.0.7 contains a denial of service vulnerability because icalparser_clean() does not reset the parser nesting level when reusing an icalparser. Attackers can submit a single malformed calendar with unclosed or mismatched BEGIN/END lines, causing later calendars to be silently dropped and memory to grow unbounded.
+**GPAC through 26.07.0 Heap Out-of-Bounds Read via gf_rtp_parse_amr**
+GPAC through 26.07.0 contains a heap out-of-bounds read vulnerability in gf_rtp_parse_amr that allows remote RTP senders or malicious RTSP servers to read beyond packet buffers by sending crafted AMR/AMR-WB payloads. Attackers can send short packets whose TOC entries all set the F bit, causing out-of-bounds frame data to be copied into decoder output, disclosing memory or crashing the client.
 
 ### References
 
-- https://github.com/libical/libical/issues/1442 (`issue-tracking`)
-- https://github.com/libical/libical/commit/3b537b37f2b3ead5284453b9b69d1617d8224cdf (`patch`)
-- [libical v4.0.7 Release Notes](https://github.com/libical/libical/releases/tag/v4.0.7) (`release-notes`)
-- https://github.com/libical/libical/blob/v4.0.6/src/libical/icalparser.c#L1169-L1198 (`technical-description`)
-- https://github.com/libical/libical/blob/v4.0.6/src/libical/icalparser.c#L798-L812 (`technical-description`)
-- [VulnCheck Advisory: libical before 4.0.7 Denial of Service via icalparser_clean() Nesting Level](https://www.vulncheck.com/advisories/libical-before-4.0.7-denial-of-service-via-icalparser-clean-nesting-level) (`third-party-advisory`)
+- https://github.com/gpac/gpac/pull/4069 (`issue-tracking`, `patch`)
+- https://github.com/gpac/gpac/commit/3b85d68fd82f0fd761d200f6c25ee8c4d1484144 (`patch`)
+- https://github.com/gpac/gpac/commit/a0d5502f3db890e48c6c10cc938438ad49ff4c5b (`patch`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/ietf/rtp_depacketizer.c#L364-L398 (`technical-description`)
+- [VulnCheck Advisory: GPAC through 26.07.0 Heap Out-of-Bounds Read via gf_rtp_parse_amr](https://www.vulncheck.com/advisories/gpac-through-26.07.0-heap-out-of-bounds-read-via-gf-rtp-parse-amr) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libical` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libical+in%3Atitle))
-  - 3.0.20@master
-  - 3.0.20@release-26.05
-  - 3.0.20@release-26.11
+- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
+  - 26.07.0@master
+  - 26.07.0@release-26.05
+  - 26.07.0@release-26.11
+- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
+  - 26.07.0-unstable-2026-11-18@master
+  - 26.07.0-unstable-2026-08-04@release-26.05
+  - 26.07.0-unstable-2026-11-18@release-26.11
+
+## Affected package maintainers
+
+@thesn10, @mgdelacroix
 
 # Next steps
 
@@ -74,4 +81,4 @@ libical before 4.0.7 contains a denial of service vulnerability because icalpars
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594183
+GitHub: https://github.com/NixOS/nixpkgs/issues/594184
