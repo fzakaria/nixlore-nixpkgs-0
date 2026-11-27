@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.powersensor-local: init at 2.4.1
-Date: Fri, 27 Nov 2026 08:02:43 +0000
-Message-ID: <593793.merged.1795766563@nixpkgs.nixlore.dev>
-In-Reply-To: <593793@nixpkgs.nixlore.dev>
-References: <593793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.boto3-stubs: 1.44.11 -> 1.44.12
+Date: Fri, 27 Nov 2026 08:05:51 +0000
+Message-ID: <593802.merged.1795766751@nixpkgs.nixlore.dev>
+In-Reply-To: <593802@nixpkgs.nixlore.dev>
+References: <593802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593802
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aadb32a1b683ac5e939a812393ca5b5fc156ed15.
+Merged into master as 32cd81b9cd6ab1172517c124af4064b9ef656903.
