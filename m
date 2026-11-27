@@ -1,27 +1,26 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/zfs: add exportOnShutdown option, set in installer
-Date: Thu, 19 Nov 2026 17:27:20 +0000
-Message-ID: <590221.rc4632531807@nixpkgs.nixlore.dev>
-In-Reply-To: <590221.rc4630201064@nixpkgs.nixlore.dev>
-References: <590221@nixpkgs.nixlore.dev> <590221.rc4630201064@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 03:26:40 +0000
+Message-ID: <590221.r6083061396@nixpkgs.nixlore.dev>
+In-Reply-To: <590221@nixpkgs.nixlore.dev>
+References: <590221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590221#discussion_r4632531807
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590221#pullrequestreview-6083061396
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -382,6 +386,16 @@ in
-> [...]
->  
-> +      exportOnShutdown = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
-> +        description = ''
-> +          Whether to export all imported ZFS pools on shutdown.
-> +
-> +          See `man zpool-export` for details.
+Thanks for contributing to the documentation.
 
-TIL. Amended and pushed.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
