@@ -1,41 +1,42 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rad-key: 0.2.2 -> 0.3.0
-Date: Fri, 27 Nov 2026 15:07:43 +0000
-Message-ID: <594218.patch.e808e57a73d2@nixpkgs.nixlore.dev>
-In-Reply-To: <594218@nixpkgs.nixlore.dev>
-References: <594218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.phpmd: 2.15.0 -> 3.0.0; add update script
+Date: Fri, 27 Nov 2026 15:09:05 +0000
+Message-ID: <594214.c7221690000@nixpkgs.nixlore.dev>
+In-Reply-To: <594214@nixpkgs.nixlore.dev>
+References: <594214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594218/commits/e808e57a73d2898dedf28095e9d5b50879c84fa3
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594214#issuecomment-7221690000
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.defelo.de/nodes/radicle.defelo.de/rad:zFF3JpT1VrrsDYogDPtVZMHw6P4x/tree/CHANGELOG.md
----
- pkgs/by-name/ra/rad-key/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rad-key/package.nix b/pkgs/by-name/ra/rad-key/package.nix
-index c65cd8bb9d73..d7ae170025d6 100644
---- a/pkgs/by-name/ra/rad-key/package.nix
-+++ b/pkgs/by-name/ra/rad-key/package.nix
-@@ -13,7 +13,7 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rad-key";
--  version = "0.2.2";
-+  version = "0.3.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     seed = "radicle.defelo.de";
-     repo = "zFF3JpT1VrrsDYogDPtVZMHw6P4x";
-     tag = "releases/${finalAttrs.version}";
--    hash = "sha256-tHMq0nToYLg9YbcF8p5MTTTNaJK3GWuuA+bTd3qJHoU=";
-+    hash = "sha256-0/6dc7UWV1QH1r4C1RzC/dBeJsikhq2i6o43TQnroX0=";
-   };
- 
-   nativeBuildInputs = [ zig ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594214`
+Commit: [`7efc9e28d6cd3eeca4599211f1d6ccb85b1b7e55`](https://github.com/NixOS/nixpkgs/commit/7efc9e28d6cd3eeca4599211f1d6ccb85b1b7e55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7efc9e28d6cd3eeca4599211f1d6ccb85b1b7e55..pull/594214/head))
+Merge: [`c68dfd0daf8239e8332594991b762f92ef9311e4`](https://github.com/NixOS/nixpkgs/commit/c68dfd0daf8239e8332594991b762f92ef9311e4)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/46021165575/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- phpPackages.phpmd (php85Packages.phpmd)
+- php86Packages.phpmd
+- php83Packages.phpmd
+- php84Packages.phpmd
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- php83Packages.phpmd
+- php84Packages.phpmd
+- phpPackages.phpmd (php85Packages.phpmd)
+- php86Packages.phpmd
