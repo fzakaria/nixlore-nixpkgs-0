@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp, pyarrow: 24.0.0 -> 26.0.1
-Date: Fri, 27 Nov 2026 21:50:36 +0000
-Message-ID: <592017.c7228803901@nixpkgs.nixlore.dev>
-In-Reply-To: <592017@nixpkgs.nixlore.dev>
-References: <592017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alephone-pheonix: 1.3 -> 1.4.2.3
+Date: Fri, 27 Nov 2026 22:12:54 +0000
+Message-ID: <592018.merged.1795817574@nixpkgs.nixlore.dev>
+In-Reply-To: <592018@nixpkgs.nixlore.dev>
+References: <592018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592017#issuecomment-7228803901
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592018
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8081
+Merged into master as 22f89628718638119f0dd7461cc534d5ebd24fcd.
