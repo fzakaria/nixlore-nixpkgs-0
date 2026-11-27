@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/udev: Add `rules` attrset option
-Date: Fri, 27 Nov 2026 20:42:42 +0000
-Message-ID: <589625.rc4723498276@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 22:33:49 +0000
+Message-ID: <589625.rc4724133680@nixpkgs.nixlore.dev>
 In-Reply-To: <589625.rc4646937752@nixpkgs.nixlore.dev>
 References: <589625@nixpkgs.nixlore.dev> <589625.rc4646937752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589625#discussion_r4723498276
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589625#discussion_r4724133680
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 >    nixosInitrdRules = ''
 
-This is turning out to be _much_ more complex than the original change. I have to figure out where the initrd ends up in the VM, if anywhere. There's no `/boot` directory, and `find / -name '*initrd*'` on the VM doesn't print anything. And if the initrd does not end up on the VM, how do I test the initrd contents?
+You can look at https://github.com/NixOS/nixpkgs/blob/master/nixos%2Ftests%2Fsystemd-initrd-simple.nix for example for how to test initrd stuff in a VM test.
