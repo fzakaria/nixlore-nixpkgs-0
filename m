@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNU mtools through 4.0.50 Divide-by-Zero via Sectors-per-Cluster in calc_num_clus()
-Date: Fri, 27 Nov 2026 13:49:23 +0000
-Message-ID: <594111@nixpkgs.nixlore.dev>
+Subject: wpa_supplicant 2.7 through 2.12 EAP-FAST Authentication Bypass via wolfSSL Zero Master Secret
+Date: Fri, 27 Nov 2026 13:49:26 +0000
+Message-ID: <594112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594112
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3648)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3649)
 
-## [CVE-2026-137327](https://tracker.security.nixos.org/suggestions/by-id/79946) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137327))
+## [CVE-2026-137307](https://tracker.security.nixos.org/suggestions/by-id/79985) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-137307))
 
-**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+**2.3 LOW** | CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,25 +49,21 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**GNU mtools through 4.0.50 Divide-by-Zero via Sectors-per-Cluster in calc_num_clus()**
-GNU mtools through 4.0.50 contains a divide-by-zero vulnerability that allows attackers to crash mtools commands by supplying a FAT image with a zero sectors-per-cluster byte. Attackers can craft a FAT image that, when opened with mdir, minfo or mtype, triggers a SIGFPE in calc_num_clus() on x86, causing denial of service.
+**wpa_supplicant 2.7 through 2.12 EAP-FAST Authentication Bypass via wolfSSL Zero Master Secret**
+wpa_supplicant 2.7 through 2.12 with the wolfSSL backend contains an EAP-FAST server authentication bypass in tls_sess_sec_cb() that skips master secret derivation for oversized PAC-Opaque tickets. Adjacent attackers running a rogue authenticator can complete the handshake with an all-zero master secret to capture MS-CHAPv2 responses for offline cracking and replace the stored PAC.
 
 ### References
 
-- https://lists.gnu.org/archive/html/info-mtools/2026-11/msg00000.html (`mailing-list`, `exploit`)
-- https://www.gnu.org/software/mtools/ (`product`)
-- [VulnCheck Advisory: GNU mtools through 4.0.50 Divide-by-Zero via Sectors-per-Cluster in calc_num_clus()](https://www.vulncheck.com/advisories/gnu-mtools-through-4.0.50-divide-by-zero-via-sectors-per-cluster-in-calc-num-clus) (`third-party-advisory`)
+- https://git.w1.fi/cgit/hostap/commit/?id=d8fa00ae24d729dfc5e4f7b2b012e5b5723856fc (`patch`)
+- https://git.w1.fi/cgit/hostap/tree/src/crypto/tls_wolfssl.c?h=hostap_2_12#n2559 (`technical-description`)
+- [VulnCheck Advisory: wpa_supplicant 2.7 through 2.12 EAP-FAST Authentication Bypass via wolfSSL Zero Master Secret](https://www.vulncheck.com/advisories/wpa-supplicant-2.7-through-2.12-eap-fast-authentication-bypass-via-wolfssl-zero-master-secret) (`third-party-advisory`)
 
 ## Affected packages
 
-- `mtools` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mtools+in%3Atitle))
-  - 4.0.50@master
-  - 4.0.50@release-26.05
-  - 4.0.50@release-26.11
-
-## Affected package maintainers
-
-@quantenzitrone, @kamadorueda
+- `wpa_supplicant` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wpa_supplicant+in%3Atitle))
+  - 2.12@master
+  - 2.12@release-26.05
+  - 2.12@release-26.11
 
 # Next steps
 
@@ -75,4 +71,4 @@ GNU mtools through 4.0.50 contains a divide-by-zero vulnerability that allows at
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594111
+GitHub: https://github.com/NixOS/nixpkgs/issues/594112
