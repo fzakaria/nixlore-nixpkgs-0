@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Noi0103" <Noi0103@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emote: 5.2.0 -> 5.2.1
-Date: Fri, 27 Nov 2026 13:18:43 +0000
-Message-ID: <593999.merged.1795785523@nixpkgs.nixlore.dev>
-In-Reply-To: <593999@nixpkgs.nixlore.dev>
-References: <593999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] dhcpcd: add security patches
+Date: Fri, 27 Nov 2026 13:25:01 +0000
+Message-ID: <594054.c7219450582@nixpkgs.nixlore.dev>
+In-Reply-To: <594054@nixpkgs.nixlore.dev>
+References: <594054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593999
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594054#issuecomment-7219450582
+X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1084fa8327fc5af41e9c933eb8890983d65aa9b.
+maintainer on branch master: @booxter
+previous version backport done by @LeSuisse
