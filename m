@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turborepo-remote-cache: 3.0.3 -> 3.0.4
-Date: Fri, 27 Nov 2026 09:39:19 +0000
-Message-ID: <594043.patch.9c17f17e995e@nixpkgs.nixlore.dev>
-In-Reply-To: <594043@nixpkgs.nixlore.dev>
-References: <594043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyavm: 0.9.9 -> 0.9.10
+Date: Fri, 27 Nov 2026 09:40:20 +0000
+Message-ID: <594008.merged.1795772420@nixpkgs.nixlore.dev>
+In-Reply-To: <594008@nixpkgs.nixlore.dev>
+References: <594008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594043/commits/9c17f17e995e2e438fd9b512e4acf8e053a89cbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turborepo-remote-cache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tu/turborepo-remote-cache/package.nix b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-index 69d5175d1333..dea5b76038de 100644
---- a/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-+++ b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-@@ -13,20 +13,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "turborepo-remote-cache";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "ducktors";
-     repo = "turborepo-remote-cache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4c7HfiVKfCBaFRJvR55qQvIEN+X2XGIFPKDYXlfZSmM=";
-+    hash = "sha256-6JnOc1J9IgMIoSod5+2BIO4DFvW2ZxOkZ3qgqRdnYys=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-6Qprmy+tVY+fGmVHUPJ3ylFPf/ytk1S/eufyltR68VU=";
-+    hash = "sha256-v1pU+MnWdBI73vdJfb/h31bYKlM6ZjxoDh4bSjORVSc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 679860d5d71a42830dc95596fead245f80d0960c.
