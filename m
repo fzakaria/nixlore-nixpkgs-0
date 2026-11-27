@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] jackett: 0.24.3036 -> 0.25.39
-Date: Fri, 27 Nov 2026 22:22:55 +0000
-Message-ID: <594345.merged.1795818175@nixpkgs.nixlore.dev>
-In-Reply-To: <594345@nixpkgs.nixlore.dev>
-References: <594345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport staging-26.11] fluidsynth: 2.5.6 -> 2.6.3, modernize, enable tests
+Date: Fri, 27 Nov 2026 22:23:16 +0000
+Message-ID: <594361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594361
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 4f333ce9b9e3b4660c947e459de369fa5080ce4a.
+Bot-based backport to `staging-26.11`, triggered by a label in #576152.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594361
+base-commit: 1402beccc9f0642173e91d6cb0480e2920e39d6e
