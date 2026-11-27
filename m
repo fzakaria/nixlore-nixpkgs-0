@@ -1,31 +1,24 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpf-check: fix darwin build
-Date: Fri, 27 Nov 2026 08:26:26 +0000
-Message-ID: <594013.patch.170db3e8e935@nixpkgs.nixlore.dev>
-In-Reply-To: <594013@nixpkgs.nixlore.dev>
-References: <594013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] protoc-gen-grpc-java: 1.85.1 -> 1.86.0
+Date: Fri, 27 Nov 2026 08:27:25 +0000
+Message-ID: <594014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594013/commits/170db3e8e935647d2d285ee3097cca62939501de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpf-check/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #593749.
 
-diff --git a/pkgs/by-name/mp/mpf-check/package.nix b/pkgs/by-name/mp/mpf-check/package.nix
-index 932a8ac84397..d216c4a88e92 100644
---- a/pkgs/by-name/mp/mpf-check/package.nix
-+++ b/pkgs/by-name/mp/mpf-check/package.nix
-@@ -40,6 +40,8 @@ buildDotnetModule (finalAttrs: {
-   dotnetFlags = [
-     "-p:TargetFramework=net10.0"
-     "-p:TreatWarningsAsErrors=false"
-+    "-p:PublishSingleFile=false"
-+    "-p:PublishSelfContained=false"
-   ];
- 
-   # vstest can't bind IPv6 loopback in the darwin sandbox
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594014
+base-commit: 2ced669bc364aaadc953d5891c0d3edb6f521a00
