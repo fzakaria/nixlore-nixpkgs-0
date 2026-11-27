@@ -1,31 +1,51 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prosody: remove mirror230469 from maintainers
-Date: Fri, 27 Nov 2026 05:54:32 +0000
-Message-ID: <593979.patch.10fce02ccaee@nixpkgs.nixlore.dev>
-In-Reply-To: <593979@nixpkgs.nixlore.dev>
-References: <593979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bs-manager.depotdownloader: Update dotnet to 10 #593430
+Date: Fri, 27 Nov 2026 05:54:35 +0000
+Message-ID: <593980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593979/commits/10fce02ccaee6ef0af89eaf593683dffd60e5e49
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593980
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Sandro Jäckel <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/pr/prosody/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Fix for #593430
 
-diff --git a/pkgs/by-name/pr/prosody/package.nix b/pkgs/by-name/pr/prosody/package.nix
-index ad3681b5f571..ccfa2d7e7805 100644
---- a/pkgs/by-name/pr/prosody/package.nix
-+++ b/pkgs/by-name/pr/prosody/package.nix
-@@ -108,7 +108,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "prosody";
-     maintainers = with lib.maintainers; [
-       toastal
--      mirror230469
-       SuperSandro2000
-       haansn08
-     ];
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593980
+base-commit: ebe7efa7572dcf8cac6afe2bba35317d69a76aa6
