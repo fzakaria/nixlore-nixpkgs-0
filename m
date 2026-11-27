@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt-atlantis-config: 1.26.2 -> 1.26.3
-Date: Fri, 27 Nov 2026 14:47:01 +0000
-Message-ID: <594209.patch.4837ef5345dd@nixpkgs.nixlore.dev>
-In-Reply-To: <594209@nixpkgs.nixlore.dev>
-References: <594209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tome4: switch to te4.org source tarball, fixes, add myself as maintainer
+Date: Fri, 27 Nov 2026 14:49:02 +0000
+Message-ID: <594205.c7221265289@nixpkgs.nixlore.dev>
+In-Reply-To: <594205@nixpkgs.nixlore.dev>
+References: <594205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594209/commits/4837ef5345dd7dd349fac538cc1edd4d8ea1d48a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594205#issuecomment-7221265289
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt-atlantis-config/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-index e2e79eda1e1e..836d72cdcecf 100644
---- a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-+++ b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "terragrunt-atlantis-config";
--  version = "1.26.2";
-+  version = "1.26.3";
- 
-   src = fetchFromGitHub {
-     owner = "dbccompany";
-     repo = "terragrunt-atlantis-config";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QbjofmCsKd2C1+4z5oXnK5jpD0kBafeJdPo24/HTTCs=";
-+    hash = "sha256-MR+r1FEF1805SggIanM8S9N0/L8YuU8OA9vW0S0ZfVg=";
-   };
- 
--  vendorHash = "sha256-VbrzyUaLwj0tvCdH/DZYX+fL7epZI+rv9fOBYGVNho8=";
-+  vendorHash = "sha256-K+K0PhgD+TnyNt0LkTu8DhbFlsDwb6QDzq+GU6u3bhw=";
- 
-   env.CGO_ENABLED = 0;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 594205`
+Commit: [`a0e136cf3e52bfdd3fd2ca7739fd2ed4bcd23a6c`](https://github.com/NixOS/nixpkgs/commit/a0e136cf3e52bfdd3fd2ca7739fd2ed4bcd23a6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0e136cf3e52bfdd3fd2ca7739fd2ed4bcd23a6c..pull/594205/head))
+Merge: [`f1d40df803b7b47e972166c1adea5be09ac12faf`](https://github.com/NixOS/nixpkgs/commit/f1d40df803b7b47e972166c1adea5be09ac12faf)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46018158599/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tome4
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
