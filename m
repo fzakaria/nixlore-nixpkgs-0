@@ -1,47 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-matter-hub: 2.0.60 -> 2.1.0
-Date: Fri, 27 Nov 2026 08:33:38 +0000
-Message-ID: <594017.patch.b17959d55b47@nixpkgs.nixlore.dev>
-In-Reply-To: <594017@nixpkgs.nixlore.dev>
-References: <594017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING: Use master to speedup fetch
+Date: Fri, 27 Nov 2026 08:34:21 +0000
+Message-ID: <594018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594017/commits/b17959d55b47a6159f3efd2f03283b9ad514c19f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594018
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-assistant-matter-hub/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Small PR that helps users get onboarded, I had an outdated clone and I thought it was stuck, there was nothing. By using `master` to git fetch, this becomes faster, and `--progress` gives feedback to the user
 
-diff --git a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-index 36ea89c0faeb..e65dfb22012e 100644
---- a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-+++ b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-assistant-matter-hub";
--  version = "2.0.60";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "RiDDiX";
-     repo = "home-assistant-matter-hub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A1E0OJ0BWx2BWHYnaom094dfUHoy+HFzunZXRBfQ0DU=";
-+    hash = "sha256-VLrs0UJEUY/xLfvf6jnV/IKtFVRDe/8HpZ37CUmDaCo=";
-   };
- 
-   # The bundled cli.js imports transitive dependencies (e.g. @noble/curves)
-@@ -38,7 +38,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-CqmG+XqAbPev1uLm4M5ywFygQN4Focir0Gdt0GKPyRw=";
-+    hash = "sha256-Zm24Iwp7jTuwlIXWGg0FeKSKAcjl5glduFAsZ8Pw8dk=";
-   };
- 
-   __structuredAttrs = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594018
+base-commit: 36dc9679cf26b0feecd4eef8776f30a4ff19e429
