@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] neverest: fix build issue with dependency
-Date: Fri, 27 Nov 2026 14:35:15 +0000
-Message-ID: <593906.merged.1795790115@nixpkgs.nixlore.dev>
-In-Reply-To: <593906@nixpkgs.nixlore.dev>
-References: <593906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: provide XKB data for the PCSX2 AppImage
+Date: Fri, 27 Nov 2026 14:36:18 +0000
+Message-ID: <593890.c7220994217@nixpkgs.nixlore.dev>
+In-Reply-To: <593890@nixpkgs.nixlore.dev>
+References: <593890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593906
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593890#issuecomment-7220994217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 5822d24a6c2ec1815826704f38c91c9d96b5e6a9.
+Successfully created backport PR for `release-26.05`:
+- #594200
