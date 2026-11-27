@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] pngoptimizer: Fix build, ignore warning
-Date: Fri, 27 Nov 2026 20:24:37 +0000
-Message-ID: <593794.merged.1795811077@nixpkgs.nixlore.dev>
-In-Reply-To: <593794@nixpkgs.nixlore.dev>
-References: <593794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tkmm: 2.0.0-beta3 -> 2.2.2, modernize, use .NET 10
+Date: Fri, 27 Nov 2026 20:36:45 +0000
+Message-ID: <593813.merged.1795811805@nixpkgs.nixlore.dev>
+In-Reply-To: <593813@nixpkgs.nixlore.dev>
+References: <593813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593813
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 983a49c2bb657f77b0b7a09dcc52b69e88db66f9.
+Merged into master as dbd7c2ee81a2f941f05a989cde58b9854df5abe0.
