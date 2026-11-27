@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_zulip:_5.13.2_?= =?utf-8?q?=E2=86=92_5.14.2?=
-Date: Fri, 27 Nov 2026 19:27:14 +0000
-Message-ID: <590525.merged.1795807634@nixpkgs.nixlore.dev>
-In-Reply-To: <590525@nixpkgs.nixlore.dev>
-References: <590525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigeons: 0.2.1 -> 0.2.4
+Date: Fri, 27 Nov 2026 23:18:53 +0000
+Message-ID: <590543.c7230044483@nixpkgs.nixlore.dev>
+In-Reply-To: <590543@nixpkgs.nixlore.dev>
+References: <590543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590525
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590543#issuecomment-7230044483
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 912e8b45ce665542b4bcbc4710b69480f8b5aa7c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590543`
+Commit: `a5d6d6b6bc17489db3b3bef993e67ae1d0e7ff79`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pigeons
