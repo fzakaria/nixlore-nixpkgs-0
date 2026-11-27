@@ -1,35 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tome4: add iedame to maintainers
-Date: Fri, 27 Nov 2026 14:40:56 +0000
-Message-ID: <594205.patch.a0e136cf3e52@nixpkgs.nixlore.dev>
-In-Reply-To: <594205@nixpkgs.nixlore.dev>
-References: <594205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paseo: 0.17.5 -> 0.18.0
+Date: Fri, 27 Nov 2026 14:42:09 +0000
+Message-ID: <594194.merged.1795790529@nixpkgs.nixlore.dev>
+In-Reply-To: <594194@nixpkgs.nixlore.dev>
+References: <594194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594205/commits/a0e136cf3e52bfdd3fd2ca7739fd2ed4bcd23a6c
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594194
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/to/tome4/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/to/tome4/package.nix b/pkgs/by-name/to/tome4/package.nix
-index ff56756a3d75..ef54373858b1 100644
---- a/pkgs/by-name/to/tome4/package.nix
-+++ b/pkgs/by-name/to/tome4/package.nix
-@@ -133,7 +133,10 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "tome4";
-     homepage = "https://te4.org/";
-     license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ peterhoeg ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      peterhoeg
-+    ];
-     platforms = [
-       "i686-linux"
-       "x86_64-linux"
+Merged into master as 2233d16cbfee2b87a3c62c32bd582c5d5b8d574a.
