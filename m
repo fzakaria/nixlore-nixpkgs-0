@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] clementine: 1.4.1-60-g1a3e8b56f -> 1.4.7
-Date: Fri, 27 Nov 2026 06:35:54 +0000
-Message-ID: <593988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clementine: add phanirithvij as maintainer
+Date: Fri, 27 Nov 2026 06:35:55 +0000
+Message-ID: <593988.patch.7bb1eedeadff@nixpkgs.nixlore.dev>
+In-Reply-To: <593988@nixpkgs.nixlore.dev>
+References: <593988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593988/commits/7bb1eedeadff9ecbed286a2e108a68e5c0ab286e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593637.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 4d0a80b6d1b4eb45674c2de8e3c8e8971bc4d460)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593988
-base-commit: 1dbf39b7cc977c7aa240ff7220fa076f7b0346f0
+ pkgs/by-name/cl/clementine/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cl/clementine/package.nix b/pkgs/by-name/cl/clementine/package.nix
+index f4fdb5535478..950aceced27f 100644
+--- a/pkgs/by-name/cl/clementine/package.nix
++++ b/pkgs/by-name/cl/clementine/package.nix
+@@ -150,6 +150,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     mainProgram = "clementine";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ phanirithvij ];
+   };
+ })
