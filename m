@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaggle: 2.2.4 -> 2.2.5
-Date: Fri, 27 Nov 2026 23:02:47 +0000
-Message-ID: <594203.c7229826980@nixpkgs.nixlore.dev>
-In-Reply-To: <594203@nixpkgs.nixlore.dev>
-References: <594203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.berkeleydb: 18.1.18 -> 18.1.20
+Date: Fri, 27 Nov 2026 23:09:08 +0000
+Message-ID: <594094.c7229912614@nixpkgs.nixlore.dev>
+In-Reply-To: <594094@nixpkgs.nixlore.dev>
+References: <594094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594203#issuecomment-7229826980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594094#issuecomment-7229912614
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594203`
-Commit: [`f166e8ab6186c23abeb40b38fc1ffead90b78c1c`](https://github.com/NixOS/nixpkgs/commit/f166e8ab6186c23abeb40b38fc1ffead90b78c1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f166e8ab6186c23abeb40b38fc1ffead90b78c1c..pull/594203/head))
-Merge: [`c116d57d5a90829304cc8a1840b67aa6538a53ef`](https://github.com/NixOS/nixpkgs/commit/c116d57d5a90829304cc8a1840b67aa6538a53ef)
+Command: `nixpkgs-review pr 594094`
+Commit: [`8a6b2b01aec8f3542cdbf51b2e039bb221478bd4`](https://github.com/NixOS/nixpkgs/commit/8a6b2b01aec8f3542cdbf51b2e039bb221478bd4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a6b2b01aec8f3542cdbf51b2e039bb221478bd4..pull/594094/head))
+Merge: [`0cf5405b17e9248d33bcfd4b499121b8efb15228`](https://github.com/NixOS/nixpkgs/commit/0cf5405b17e9248d33bcfd4b499121b8efb15228)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46079210608/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46079524960/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7z6ps5vccc1d0j7jhbs06r7i40zhlbjx-python3.14-kaggle-2.2.5 \
-  /nix/store/b0ys2q8mj5v5vlwbn14la6ypw1j6ivrc-python3.14-kaggle-2.2.5 \
-  /nix/store/x4fbirm0913nl74mrh437axmmpnzqc16-python3.13-kaggle-2.2.5 \
-  /nix/store/kvsxh8i3lk0nk18lzcsl72hlqs530x6p-python3.14-kaggle-2.2.5-dist \
-  /nix/store/3b9iih9dw9l7zyzl4f4npq0gn63ybnx7-python3.13-kaggle-2.2.5-dist \
-  /nix/store/f9dnqqgfhw5wsf4010p16h67rxy79n5p-python3.14-kaggle-2.2.5-dist
+  /nix/store/0nmbcasg18hfk1n2ific2vx7mj2bqns7-python3.13-pymilter-1.0.6 \
+  /nix/store/2bv3kipgff1kskfmsqi77zhf3gksf7h0-python3.14-pymilter-1.0.6-dist \
+  /nix/store/8gl48rrpj75r9l3fjg9rlcyla6m3dgrn-gramps-6.0.8-dist \
+  /nix/store/9vbq8n4k54wq1hjcg5rq2j461mpgw87c-python3.14-pymilter-1.0.6 \
+  /nix/store/hrskk5fh0krk7szjw1csc772j8f53na4-python3.13-berkeleydb-18.1.19-dist \
+  /nix/store/ikr4k5lfm4h0mwfqkyk6czpbidy5pkrw-python3.14-berkeleydb-18.1.19-dist \
+  /nix/store/3f70s7wpcrlv3g0ydf191hpwp8ikh8q2-spf-engine-3.1.0 \
+  /nix/store/4qd58ii1dc9i9k4577x7x3wjgfwhxmgw-python3.13-berkeleydb-18.1.19 \
+  /nix/store/mrz0rp14z575q5rm0k1j2il19r79xn4k-exaile-4.2.2 \
+  /nix/store/gl19fm0dakn4wgky3vsawwrhqhl4d1rv-python3.14-berkeleydb-18.1.19 \
+  /nix/store/xkcfr9j2hybb046p9ygxjflx9j951wh9-gramps-6.0.8 \
+  /nix/store/x9yihi690j9xw1rym75h3n2p7h57vvrx-spf-engine-3.1.0-dist \
+  /nix/store/7dpp16j5ib445nmfr1bk29y897312zrg-python3.13-pymilter-1.0.6-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +54,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j4d5mv8m5nymgk5gfpfwvhv6x1g60kib-python3.13-kaggle-2.2.5 \
-  /nix/store/iznrh3prb3sv5ilbda24y674331jz7ff-python3.14-kaggle-2.2.5 \
-  /nix/store/ys2dfdyj2b0k0f6vrdf9rswsx445636p-python3.14-kaggle-2.2.5 \
-  /nix/store/fi8g9wn68g55x8v7928qlz95412vq0s3-python3.14-kaggle-2.2.5-dist \
-  /nix/store/3spmqf5c71jbzh3c94fxx3ac1vcrjcg2-python3.13-kaggle-2.2.5-dist \
-  /nix/store/wjpzliiqankhlq6bnlkmdmx7r34anqfr-python3.14-kaggle-2.2.5-dist
+  /nix/store/s8zgk1v90f1p76n0ygzi6d26q20kyr4g-python3.14-pymilter-1.0.6 \
+  /nix/store/s3dn52i3yhjswxi8kbx13vj91h2hln25-spf-engine-3.1.0 \
+  /nix/store/ja41lihrppxgl52gmw0mcw9r2pd95s4w-spf-engine-3.1.0-dist \
+  /nix/store/z62q2pyllhj9jkcm13s32phi4wwbzq8n-python3.13-berkeleydb-18.1.19-dist \
+  /nix/store/94zsn9q8a3i4lszm005imjf7bhwlmqds-python3.14-pymilter-1.0.6-dist \
+  /nix/store/zv2ddw52cxxlihazbx3nwyj59w1lpzg5-exaile-4.2.2 \
+  /nix/store/q8gqi05gl3rfrjvx6zd7jjyix1svsk0p-gramps-6.0.8 \
+  /nix/store/j6fdz53syzd1xjdkxdv2gwyrr8cay932-python3.14-berkeleydb-18.1.19-dist \
+  /nix/store/by2fqnw191v6d19kibzs9gk84r529y3j-python3.13-pymilter-1.0.6-dist \
+  /nix/store/jabiyj2bjssq7nq31n6vj69hlbinbw81-gramps-6.0.8-dist \
+  /nix/store/7c2v3bdr5670c8rhm7q53s45xr5wj8ri-python3.13-berkeleydb-18.1.19 \
+  /nix/store/4n6ff3qmxcali5smc9l1wyz47l5wfpfm-python3.13-pymilter-1.0.6 \
+  /nix/store/zryfkz3a1hf8jb7yjwy0rz5bj916ihvw-python3.14-berkeleydb-18.1.19
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,36 +76,53 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/amk2hy9dfrx75rc16yqgmipqkf7jc4gj-python3.13-kaggle-2.2.5-dist \
-  /nix/store/irjl1yq18l88syhzgza9ijpgz5ykv7s1-python3.13-kaggle-2.2.5 \
-  /nix/store/zylyyfs97zx7a394iayg6glxmiyazzk7-python3.14-kaggle-2.2.5-dist \
-  /nix/store/sxlbb8w0qfv7wciyxaqfzvzk0qpkcn9n-python3.14-kaggle-2.2.5 \
-  /nix/store/q1lcv8w23jidy3ragcvg7lmcchgnj52f-python3.14-kaggle-2.2.5 \
-  /nix/store/qg6yml4zhjap2dkd33s5zlcs51z3f8c8-python3.14-kaggle-2.2.5-dist
+  /nix/store/54d8ic1z699dwin0wa6sg0lniz3nrxc9-python3.14-pymilter-1.0.6 \
+  /nix/store/dnjbqg04gwpr9ybzb04rc3f7lgw8njzh-gramps-6.0.8-dist \
+  /nix/store/chz6fqpr1qaxw685amcx6njdq7byhgjc-spf-engine-3.1.0-dist \
+  /nix/store/ybsmgym1qnn8q7nn8pbq3bis7c32v7dz-gramps-6.0.8 \
+  /nix/store/7kwfjrfczfr9ds0qswr03i1xybfvy5rd-python3.14-berkeleydb-18.1.19-dist \
+  /nix/store/zn125lqb71xw9hwgh018xxxz3yscyma4-python3.14-berkeleydb-18.1.19 \
+  /nix/store/ldsc69yqi13d0f3k65s9i23ph5s9im0r-python3.14-pymilter-1.0.6-dist \
+  /nix/store/905nxfk8nazcxgrnrvd6x3izalzsxq89-python3.13-pymilter-1.0.6-dist \
+  /nix/store/wbg24m1v1xr3fjn5n4rqilzncfqm07ck-python3.13-berkeleydb-18.1.19-dist \
+  /nix/store/8dnmspn254ln6ac0mdaj6v2p9pcz2a27-python3.13-pymilter-1.0.6 \
+  /nix/store/bjplh4z15bxhapv3d2rx93bd68242927-python3.13-berkeleydb-18.1.19 \
+  /nix/store/5aj09bci5jqbx77x53v4s7741x9qygrr-spf-engine-3.1.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 7 packages built:
 
-- kaggle
-- python313Packages.kaggle
-- python314Packages.kaggle
+- python313Packages.berkeleydb
+- python313Packages.pymilter
+- python314Packages.berkeleydb
+- python314Packages.pymilter
+- spf-engine
+- gramps
+- exaile
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 7 packages built:
 
-- kaggle
-- python313Packages.kaggle
-- python314Packages.kaggle
+- python313Packages.berkeleydb
+- python313Packages.pymilter
+- python314Packages.berkeleydb
+- python314Packages.pymilter
+- spf-engine
+- gramps
+- exaile
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 6 packages built:
 
-- kaggle
-- python313Packages.kaggle
-- python314Packages.kaggle
+- gramps
+- python313Packages.berkeleydb
+- python313Packages.pymilter
+- python314Packages.berkeleydb
+- python314Packages.pymilter
+- spf-engine
