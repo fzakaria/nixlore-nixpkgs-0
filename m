@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] hydra: 0-unstable-2026-11-17 -> 0-unstable-2026-11-24
-Date: Fri, 27 Nov 2026 22:01:09 +0000
-Message-ID: <594236.merged.1795816869@nixpkgs.nixlore.dev>
-In-Reply-To: <594236@nixpkgs.nixlore.dev>
-References: <594236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: use finalAttrs
+Date: Fri, 27 Nov 2026 22:23:36 +0000
+Message-ID: <594252.merged.1795818216@nixpkgs.nixlore.dev>
+In-Reply-To: <594252@nixpkgs.nixlore.dev>
+References: <594252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594236
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594252
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 298c615e8ccc5a9360d99bbdddda8b0e7ca32c2a.
+Merged into master as c1c6216f98579461b22645f6814f7e574839d708.
