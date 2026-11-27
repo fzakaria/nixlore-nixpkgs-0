@@ -1,15 +1,15 @@
-From: "Diax170" <Diax170@users.noreply.github.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epsonscan2: can't scan over WiFi
-Date: Mon, 23 Nov 2026 19:33:07 +0000
-Message-ID: <537459.c7111765135@nixpkgs.nixlore.dev>
-In-Reply-To: <537459@nixpkgs.nixlore.dev>
-References: <537459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.jollycv: init at 0-unstable-2026-04-02
+Date: Fri, 27 Nov 2026 06:08:13 +0000
+Message-ID: <537221.c7211248642@nixpkgs.nixlore.dev>
+In-Reply-To: <537221@nixpkgs.nixlore.dev>
+References: <537221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537459#issuecomment-7111765135
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537221#issuecomment-7211248642
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Merikel maybe simple-scan/SANE did some additional config (like pairing the scanner) and it works now?
+Thanks, I’ve moved the comment above `postPatch`.
