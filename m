@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.psptool: 3.7 -> 3.8
-Date: Fri, 27 Nov 2026 05:46:15 +0000
-Message-ID: <593977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.psptool: 3.7 -> 3.8
+Date: Fri, 27 Nov 2026 05:46:16 +0000
+Message-ID: <593977.patch.016723500fc4@nixpkgs.nixlore.dev>
+In-Reply-To: <593977@nixpkgs.nixlore.dev>
+References: <593977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593977/commits/016723500fc49b06811dacb794e32419b307e0dc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593531.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7ae78f92d3875d30a5e37441b1a1410a2c4bddc2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593977
-base-commit: 1dbf39b7cc977c7aa240ff7220fa076f7b0346f0
+ pkgs/development/python-modules/psptool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psptool/default.nix b/pkgs/development/python-modules/psptool/default.nix
+index fd41245d1418..889dd6d6333a 100644
+--- a/pkgs/development/python-modules/psptool/default.nix
++++ b/pkgs/development/python-modules/psptool/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "psptool";
+-  version = "3.7";
++  version = "3.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PSPReverse";
+     repo = "PSPTool";
+     tag = finalAttrs.version;
+-    hash = "sha256-S5pBgaHlepyq0xqwO+LSBqbihN9DSnyxEhrkPaL4BDE=";
++    hash = "sha256-Lw1YZ6gjq9fPRo4btjcJaa3yC8/LSmjvmpXiw29m1as=";
+   };
+ 
+   build-system = [
