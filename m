@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jackett: 0.24.3036 -> 0.25.39
-Date: Fri, 27 Nov 2026 21:34:21 +0000
-Message-ID: <593445.merged.1795815261@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 21:34:44 +0000
+Message-ID: <593445.c7228570205@nixpkgs.nixlore.dev>
 In-Reply-To: <593445@nixpkgs.nixlore.dev>
 References: <593445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593445
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593445#issuecomment-7228570205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad7e72c210c524ffadf0bdb95910f68ef6014a0a.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-593445-to-release-26.05 origin/release-26.05
+cd .worktree/backport-593445-to-release-26.05
+git switch --create backport-593445-to-release-26.05
+git cherry-pick -x b15f4a7ec88c4109ea2bdca375cbb9c826f7434c
+```
