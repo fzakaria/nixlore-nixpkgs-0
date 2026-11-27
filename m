@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] landrun: 0.1.17 -> 0.2.0
-Date: Fri, 27 Nov 2026 16:21:36 +0000
-Message-ID: <594199.merged.1795796496@nixpkgs.nixlore.dev>
-In-Reply-To: <594199@nixpkgs.nixlore.dev>
-References: <594199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.14.30833 -> 3.15.14
+Date: Fri, 27 Nov 2026 16:21:51 +0000
+Message-ID: <594191.r6090922406@nixpkgs.nixlore.dev>
+In-Reply-To: <594191@nixpkgs.nixlore.dev>
+References: <594191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594199
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594191#pullrequestreview-6090922406
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa40c9cba8ca77d2f8c6f130a2e60d829bb063a9.
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
