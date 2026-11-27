@@ -1,51 +1,44 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] why3: remove spurious dependencies
-Date: Fri, 27 Nov 2026 20:00:34 +0000
-Message-ID: <594327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] why3: remove spurious dependencies
+Date: Fri, 27 Nov 2026 20:00:35 +0000
+Message-ID: <594327.patch.ba8cfcbe308a@nixpkgs.nixlore.dev>
+In-Reply-To: <594327@nixpkgs.nixlore.dev>
+References: <594327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594327/commits/ba8cfcbe308ab3fdcf702e32c5d8bea5ec9b3502
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These inputs are not used during the build.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594327
-base-commit: 8e70e027fd466bc1b2cc32cce74712f9d2033d90
+ pkgs/applications/science/logic/why3/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 8e5b54b3cd1e..09b5027832b6 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -5,9 +5,6 @@
+   stdenv,
+   ocamlPackages,
+   coqPackages,
+-  rubber,
+-  hevea,
+-  emacs,
+   version ? "1.8.2",
+   ideSupport ? true,
+   wrapGAppsHook3,
+@@ -50,11 +47,6 @@ stdenv.mkDerivation rec {
+     [
+       ocamlgraph
+       zarith
+-      # Emacs compilation of why3.el
+-      emacs
+-      # Documentation
+-      rubber
+-      hevea
+     ]
+     ++
+       lib.optional ideSupport
