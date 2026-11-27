@@ -1,39 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.sel:_0.8.0_=E2=86=92_0.10.0?=
-Date: Fri, 27 Nov 2026 15:46:06 +0000
-Message-ID: <594234.patch.40ff8941d556@nixpkgs.nixlore.dev>
-In-Reply-To: <594234@nixpkgs.nixlore.dev>
-References: <594234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] or-tools, openroad: fix build with swig 4.5
+Date: Fri, 27 Nov 2026 15:46:23 +0000
+Message-ID: <594235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594234/commits/40ff8941d556718579e829c478ca7abee99eed41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/sel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592185.
 
-diff --git a/pkgs/development/ocaml-modules/sel/default.nix b/pkgs/development/ocaml-modules/sel/default.nix
-index 85c456bb6173..27e6ea4969dc 100644
---- a/pkgs/development/ocaml-modules/sel/default.nix
-+++ b/pkgs/development/ocaml-modules/sel/default.nix
-@@ -8,13 +8,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "sel";
--  version = "0.8.0";
-+  version = "0.10.0";
- 
--  minimalOCamlVersion = "4.07";
-+  minimalOCamlVersion = "4.12";
- 
-   src = fetchurl {
-     url = "https://github.com/gares/sel/releases/download/v${finalAttrs.version}/sel-${finalAttrs.version}.tbz";
--    hash = "sha256-jTAjWdaoioR5+G96qoOY+JXrJY00eF7y7WhGSiFwfqg=";
-+    hash = "sha256-kVFDGrrsMK65Ok9WGFh1FgI/mUWt6EVV1ulsxRdhbNo=";
-   };
- 
-   buildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594235
+base-commit: b9e393bf98be75af5f855c7ca5f0cb51a393d3cb
