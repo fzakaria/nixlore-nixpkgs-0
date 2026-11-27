@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ettercap: 0.8.4 release
-Date: Sun, 15 Nov 2026 09:41:57 +0000
-Message-ID: <492005.closed.1794735717@nixpkgs.nixlore.dev>
-In-Reply-To: <492005@nixpkgs.nixlore.dev>
-References: <492005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio-headless: set pname and version
+Date: Fri, 27 Nov 2026 00:04:54 +0000
+Message-ID: <491679.c7206153254@nixpkgs.nixlore.dev>
+In-Reply-To: <491679@nixpkgs.nixlore.dev>
+References: <491679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492005
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491679#issuecomment-7206153254
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Wouldn't `pname` be `drawio-headless` for this package? also, do we still need `name` at all if we set those fields?
