@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.maxminddb: 1.14.0 -> 1.15.0
-Date: Fri, 27 Nov 2026 17:56:47 +0000
-Message-ID: <594280.patch.81d2d07ef07b@nixpkgs.nixlore.dev>
-In-Reply-To: <594280@nixpkgs.nixlore.dev>
-References: <594280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] azure-static-sites-client: 0-unstable-2025-07-21 -> 0-unstable-2026-10-29
+Date: Fri, 27 Nov 2026 17:57:36 +0000
+Message-ID: <594281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594280/commits/81d2d07ef07b48454b83a86fa9f62caf39ee057b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/maxminddb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591491.
 
-diff --git a/pkgs/development/php-packages/maxminddb/default.nix b/pkgs/development/php-packages/maxminddb/default.nix
-index e673e3b8ee95..d918df93bb5d 100644
---- a/pkgs/development/php-packages/maxminddb/default.nix
-+++ b/pkgs/development/php-packages/maxminddb/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPecl (finalAttrs: {
-   pname = "maxminddb";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "maxmind";
-     repo = "MaxMind-DB-Reader-php";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2ooq36ylpS+RchgyLc1N+q20ona+j8Rsg27vGSRni5I=";
-+    hash = "sha256-JkdtBKpxxaynAlQ9g0/unQ4w1RbLFuR8c6qQyOZV2Rg=";
-   };
- 
-   prePatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594281
+base-commit: 15a7874178c5708ee442d92d48fc0b27b571fc55
