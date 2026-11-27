@@ -1,51 +1,53 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio-aotearoa@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimp: fix darwin build
-Date: Fri, 27 Nov 2026 05:16:57 +0000
-Message-ID: <593972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimp: fix darwin build
+Date: Fri, 27 Nov 2026 05:16:58 +0000
+Message-ID: <593972.patch.d0ad4f9f25b0@nixpkgs.nixlore.dev>
+In-Reply-To: <593972@nixpkgs.nixlore.dev>
+References: <593972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593972/commits/d0ad4f9f25b00da611a306be9d92e0387f0ef897
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternative: https://github.com/NixOS/nixpkgs/pull/513484
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593972
-base-commit: 94133c8e76ddaa21925cb3811cb417bdecf7a8ee
+ pkgs/applications/graphics/gimp/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index e7553dda0610..65aec164be79 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -241,6 +241,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-Dalsa=disabled"
+     "-Djavascript=disabled"
++    # XCursor is only used by the X11 input backend.
++    "-Dxcursor=disabled"
+   ];
+ 
+   doCheck = true;
+@@ -315,6 +317,12 @@ stdenv.mkDerivation (finalAttrs: {
+       ]
+     }"
+     --suffix XDG_DATA_DIRS : "${adwaita-icon-theme}/share")
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # GIMP's macOS relocation support overwrites the wrapper's GDK pixbuf
++    # loader cache with a path that does not exist in the split Nix output.
++    # Without SVG icon support this aborts while initializing the status bar.
++    gappsWrapperArgs+=(--set GIMP_NO_WRAPPER 1)
+   '';
+ 
+   postFixup = ''
+@@ -351,7 +359,7 @@ stdenv.mkDerivation (finalAttrs: {
+       bddvlpr
+     ];
+     license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     # Build invokes built binary to convert assets, binary hangs during plugin loading on big-endian platforms (s390x, ppc64)
+     # https://gitlab.gnome.org/GNOME/gimp/-/issues/12522
+     broken = stdenv.hostPlatform.isBigEndian;
