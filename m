@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stac-valid: 4.6.1 -> 4.6.4
-Date: Fri, 27 Nov 2026 05:28:47 +0000
-Message-ID: <593507.c7210668628@nixpkgs.nixlore.dev>
-In-Reply-To: <593507@nixpkgs.nixlore.dev>
-References: <593507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-spy: 0.5.0 -> 0.5.1
+Date: Fri, 27 Nov 2026 05:29:46 +0000
+Message-ID: <593506.c7210682291@nixpkgs.nixlore.dev>
+In-Reply-To: <593506@nixpkgs.nixlore.dev>
+References: <593506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593507#issuecomment-7210668628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593506#issuecomment-7210682291
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593507`
-Commit: [`38078bc65da6fd78d937912723fe33c226b9d65e`](https://github.com/NixOS/nixpkgs/commit/38078bc65da6fd78d937912723fe33c226b9d65e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38078bc65da6fd78d937912723fe33c226b9d65e..pull/593507/head))
-Merge: [`231085ac5da31813e9267c76cb44ad4e73bf3ce0`](https://github.com/NixOS/nixpkgs/commit/231085ac5da31813e9267c76cb44ad4e73bf3ce0)
+Command: `nixpkgs-review pr 593506`
+Commit: [`2d6603d3ea40d3121d68544f38057643359a531f`](https://github.com/NixOS/nixpkgs/commit/2d6603d3ea40d3121d68544f38057643359a531f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d6603d3ea40d3121d68544f38057643359a531f..pull/593506/head))
+Merge: [`177feb22fbc4871e93dfe445ead3bca5ffaf0bd7`](https://github.com/NixOS/nixpkgs/commit/177feb22fbc4871e93dfe445ead3bca5ffaf0bd7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45945603462/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45945666982/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/qj0k0bkvsd3kswiycbbbip9n3i01l4hc-python3.14-stac-valid-4.6.4 \
-  /nix/store/3rqsg8ywlbgaby6v7yksjc4fniz15d2g-python3.13-stac-valid-4.6.4 \
-  /nix/store/34i61xbyvv9wx0clr1zjs69lkwxr65la-python3.14-stac-valid-4.6.4-dist \
-  /nix/store/4x2pzjidczcpl75vcsg09wg6fqz25icr-python3.14-stac-valid-4.6.4 \
-  /nix/store/755sixwh24iby2fc7l8ajnk17lv1jdj5-python3.14-stac-valid-4.6.4-dist \
-  /nix/store/dgj772xmnm8qr2sfilgvqcfdh98h6xhb-python3.13-stac-valid-4.6.4-dist
+  /nix/store/8iiq15jdgyr07n020lv2f0w2grgnxl4a-python3.14-shopify-spy-0.5.1-dist \
+  /nix/store/304hvkdsa6af80w5l9nfzifwgkkr7cfb-python3.13-shopify-spy-0.5.1-dist \
+  /nix/store/byamd4pgb4jngg4skc7ixfc3mmxkhlvd-python3.14-shopify-spy-0.5.1-dist \
+  /nix/store/p8wiwmlrqsy2n04vlr3gya33v4dfml2a-python3.13-shopify-spy-0.5.1 \
+  /nix/store/fvh8yhid0zcpgvd3z967g5cc2hh4wq0l-python3.14-shopify-spy-0.5.1 \
+  /nix/store/nhgsxsjm8j6a9w3cbss8dw7q0xa2a7yn-python3.14-shopify-spy-0.5.1
 ```
 - `aarch64-linux`
 ```shell
@@ -47,51 +47,36 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/63v7p5gphnv29f8vwdkfp3sc3pwxc1jx-python3.14-stac-valid-4.6.4 \
-  /nix/store/4hz1a5kk350ch3j689wyns99qilkjp0w-python3.14-stac-valid-4.6.4 \
-  /nix/store/jrb1x34q73dn1vvmsmf92rs6fbgcvzyn-python3.13-stac-valid-4.6.4 \
-  /nix/store/pp73bqxab0vai6g8h2glv4iw8mqiz1n6-python3.14-stac-valid-4.6.4-dist \
-  /nix/store/pgyjs09zij722ylgy3xs5w10zi1nclgw-python3.14-stac-valid-4.6.4-dist \
-  /nix/store/y3xbddzsjqv07awcr2k84nj2438xcf4l-python3.13-stac-valid-4.6.4-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/wvaw3n6xljd23000ppzn4bk1rwir9f9m-python3.14-stac-valid-4.6.4 \
-  /nix/store/6g10v8apzwl6r34lnqh0khr5vwbd0ccr-python3.13-stac-valid-4.6.4-dist \
-  /nix/store/i655mdc0bf7hdsadfpqxqbbzshb9lmcq-python3.14-stac-valid-4.6.4 \
-  /nix/store/412dblgpw30wx8hfknkr3jfsa6ggvhm3-python3.14-stac-valid-4.6.4-dist \
-  /nix/store/0ya10f7aly7jvilc0g33pphxbz23pv2n-python3.13-stac-valid-4.6.4 \
-  /nix/store/z7hfs2zqf7bhcilxwk0767h0si91dzzb-python3.14-stac-valid-4.6.4-dist
+  /nix/store/hbm968s89bmgikqd950nkwk0cv01qsbl-python3.13-shopify-spy-0.5.1-dist \
+  /nix/store/3g11m7cnqiyxjb1v8nq0qcm9ivjdvg5x-python3.14-shopify-spy-0.5.1-dist \
+  /nix/store/y7a8641z9dc1rfryl8dqwl62cz1fpzy0-python3.14-shopify-spy-0.5.1-dist \
+  /nix/store/lk8z1fzkzbaxxvr5bs7fx554frhx0w1z-python3.14-shopify-spy-0.5.1 \
+  /nix/store/70avw8916b8ih3zspf908x8k0r3l3irl-python3.13-shopify-spy-0.5.1 \
+  /nix/store/y96iczq4qmyfjw6lar11psg7inj3sm71-python3.14-shopify-spy-0.5.1
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 3 packages built:
 
-- stac-valid
-- python314Packages.stac-valid
-- python313Packages.stac-valid
+- python314Packages.shopify-spy
+- shopify-spy
+- python313Packages.shopify-spy
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 3 packages built:
 
-- python313Packages.stac-valid
-- stac-valid
-- python314Packages.stac-valid
+- python313Packages.shopify-spy
+- python314Packages.shopify-spy
+- shopify-spy
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :x: 3 packages failed to build:
 
-- python313Packages.stac-valid
-- python314Packages.stac-valid
-- stac-valid
+- python313Packages.shopify-spy
+- python314Packages.shopify-spy
+- shopify-spy
