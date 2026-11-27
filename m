@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonshine: 0.19.0 -> 0.19.2
-Date: Fri, 27 Nov 2026 15:47:08 +0000
-Message-ID: <593990.merged.1795794428@nixpkgs.nixlore.dev>
-In-Reply-To: <593990@nixpkgs.nixlore.dev>
-References: <593990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.mbp2018-bridge-drv: drop
+Date: Fri, 27 Nov 2026 16:06:12 +0000
+Message-ID: <593962.r6090764322@nixpkgs.nixlore.dev>
+In-Reply-To: <593962@nixpkgs.nixlore.dev>
+References: <593962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593990
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593962#pullrequestreview-6090764322
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5cbaf362e0a629bea1addcec9d9fe16ee514832.
+Approved.
+
+Reviewed-by: hlolli <hlolli@users.noreply.github.com>
