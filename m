@@ -1,31 +1,76 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.164.0 -> 0.166.0
-Date: Fri, 27 Nov 2026 04:04:54 +0000
-Message-ID: <593958.c7209503789@nixpkgs.nixlore.dev>
-In-Reply-To: <593958@nixpkgs.nixlore.dev>
-References: <593958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assh: 2.17.3 -> 2.17.4
+Date: Fri, 27 Nov 2026 04:05:30 +0000
+Message-ID: <593915.c7209511834@nixpkgs.nixlore.dev>
+In-Reply-To: <593915@nixpkgs.nixlore.dev>
+References: <593915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593958#issuecomment-7209503789
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593915#issuecomment-7209511834
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593958`
-Commit: `dcf1eeed5a7f72fa48593be12f3d18c262dfd35a`
+Command: `nixpkgs-review pr 593915`
+Commit: [`06e9f94faa6c5f69b8fd890777a3b77c2562fcbe`](https://github.com/NixOS/nixpkgs/commit/06e9f94faa6c5f69b8fd890777a3b77c2562fcbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06e9f94faa6c5f69b8fd890777a3b77c2562fcbe..pull/593915/head))
+Merge: [`83fa8a0dfb33594eeebbb9deb03fa40bc91fcac6`](https://github.com/NixOS/nixpkgs/commit/83fa8a0dfb33594eeebbb9deb03fa40bc91fcac6)
 
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45936973981/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9apbqypsrphh9hjbpi74fc9xiz02qkra-assh-2.17.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/igp9yc38x88gj6y83yb2irbyvlh1h1fr-assh-2.17.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3k23b04m9nx0awz9q01k1nvq53w15zy4-assh-2.17.4
+```
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  :white_check_mark: 1 package built:
 
-- opentelemetry-collector-builder
-- opentelemetry-collector (opentelemetry-collector-releases.otelcol)
-- opentelemetry-collector-contrib (opentelemetry-collector-releases.otelcol-contrib)
-- opentelemetry-collector-releases.otelcol-k8s
-- opentelemetry-collector-releases.otelcol-otlp
+- assh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- assh
