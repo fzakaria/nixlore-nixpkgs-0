@@ -1,38 +1,30 @@
-From: "Gliczy" <gliczy.h@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.15.17 -> 1.15.20
-Date: Fri, 27 Nov 2026 16:50:46 +0000
-Message-ID: <594260.patch.f54d64f0a017@nixpkgs.nixlore.dev>
-In-Reply-To: <594260@nixpkgs.nixlore.dev>
-References: <594260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: 1.26.2 -> 1.26.3
+Date: Fri, 27 Nov 2026 16:52:08 +0000
+Message-ID: <594209.c7223762859@nixpkgs.nixlore.dev>
+In-Reply-To: <594209@nixpkgs.nixlore.dev>
+References: <594209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594260/commits/f54d64f0a0177ffcc2bceceacb7ddb82ab4ee3dd
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594209#issuecomment-7223762859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Yethal wants to merge this PR.
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 4c7239645b0c..3c94f4d07253 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.15.17";
-+  version = "1.15.20";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+dN4wAFNmYVDiEe0QStqrFBRFHBBRkApqbmhuvsLZZM=";
-+    hash = "sha256-zvXwcq08Sjf0GoG+1/s+Pmn+hF41ZkP5wFjdFaCIa6w=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Yethal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Yethal is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
