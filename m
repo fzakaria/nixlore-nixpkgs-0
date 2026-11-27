@@ -1,17 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ant: restore JDK detection in launcher
-Date: Fri, 27 Nov 2026 21:34:36 +0000
-Message-ID: <593503.c7228568478@nixpkgs.nixlore.dev>
-In-Reply-To: <593503@nixpkgs.nixlore.dev>
-References: <593503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopeed: 1.9.3 -> 2.0.0
+Date: Fri, 27 Nov 2026 21:34:39 +0000
+Message-ID: <593469.merged.1795815279@nixpkgs.nixlore.dev>
+In-Reply-To: <593469@nixpkgs.nixlore.dev>
+References: <593469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593503#issuecomment-7228568478
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593469
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Code looks good, so would be fine merging, but any idea why textidote failed to build?
-
-CI builds so it's *probably* fine, but just in case
+Merged into master as 7e5928e477931ad42b42713cc8a86da63ee9e030.
