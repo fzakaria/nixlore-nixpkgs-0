@@ -1,54 +1,40 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] coder: 2.29.1 -> 2.29.30
-Date: Fri, 27 Nov 2026 16:01:35 +0000
-Message-ID: <594240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] [26.05] coder (mainline): 2.29.1 -> 2.29.30
+Date: Fri, 27 Nov 2026 16:01:36 +0000
+Message-ID: <594240.patch.e667bb042183@nixpkgs.nixlore.dev>
+In-Reply-To: <594240@nixpkgs.nixlore.dev>
+References: <594240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594240/commits/e667bb0421834064cbd04a29eac5c5e9e0a5d077
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport security update for https://github.com/coder/coder/security/advisories/GHSA-w4m3-qhx8-c649
-We cannot update coder stable from `2.28` to `2.29` since it includes breaking changes.
-
-Closes #594125.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594240
-base-commit: 4885e92892ec3da2044f0d9e97f54ad283fd609b
+ pkgs/by-name/co/coder/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/co/coder/package.nix b/pkgs/by-name/co/coder/package.nix
+index f27e0b8ada55..1e739feacadb 100644
+--- a/pkgs/by-name/co/coder/package.nix
++++ b/pkgs/by-name/co/coder/package.nix
+@@ -24,12 +24,12 @@ let
+       };
+     };
+     mainline = {
+-      version = "2.29.1";
++      version = "2.29.30";
+       hash = {
+-        x86_64-linux = "sha256-LxYADRdkiIsvHBaMy+MtJuUo8p5MLDKDL6pMtHaqokw=";
+-        x86_64-darwin = "sha256-OwZpCTjEVzTu4M9jf0vOuTuiyn66qRc/pEO/DLD8pvg=";
+-        aarch64-linux = "sha256-hNPimwzopC2Hj8i0I6KJAtvKXANACpmcN+onGvAaMvc=";
+-        aarch64-darwin = "sha256-AuNFtvnG40Toll/hmEXeGuV6ZcxfuVuUTFqdtTLXRn8=";
++        x86_64-linux = "sha256-dEV5CMw0LYNKC6QfEOrbzOIeMSHSTdoaMekTXAhIzEE=";
++        x86_64-darwin = "sha256-iXvAycXpiMkdDgTJu4nLEoKWSro4XrD5rBQcqvT4h9E=";
++        aarch64-linux = "sha256-f01pi47SgnLhQd3Seupg5PU5I5Ht0jtxKD1oV4NKaBU=";
++        aarch64-darwin = "sha256-m8S9KL9B4KtyYsinXxsO8FYQaF43oEz3jxIHo8xs50c=";
+       };
+     };
+   };
