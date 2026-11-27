@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: 1.8.1 -> 1.8.4
-Date: Fri, 27 Nov 2026 03:51:59 +0000
-Message-ID: <593932.c7209333068@nixpkgs.nixlore.dev>
-In-Reply-To: <593932@nixpkgs.nixlore.dev>
-References: <593932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanomsg: 1.0-unstable-2018-05-28 -> 1.0
+Date: Fri, 27 Nov 2026 03:53:11 +0000
+Message-ID: <593929.c7209348641@nixpkgs.nixlore.dev>
+In-Reply-To: <593929@nixpkgs.nixlore.dev>
+References: <593929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593932#issuecomment-7209333068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593929#issuecomment-7209348641
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593932`
-Commit: [`ad80a0c60b09e95567825ca8a32cb63e277289d3`](https://github.com/NixOS/nixpkgs/commit/ad80a0c60b09e95567825ca8a32cb63e277289d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad80a0c60b09e95567825ca8a32cb63e277289d3..pull/593932/head))
-Merge: [`1eae956f85d35d98cf208f3ad70e5f1614ef610a`](https://github.com/NixOS/nixpkgs/commit/1eae956f85d35d98cf208f3ad70e5f1614ef610a)
+Command: `nixpkgs-review pr 593929`
+Commit: [`84dedbc736bf917d8a4c6f951599c16367bca130`](https://github.com/NixOS/nixpkgs/commit/84dedbc736bf917d8a4c6f951599c16367bca130) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84dedbc736bf917d8a4c6f951599c16367bca130..pull/593929/head))
+Merge: [`acf05772fcbee51a3a79165dcb0a3c3f5d2dab22`](https://github.com/NixOS/nixpkgs/commit/acf05772fcbee51a3a79165dcb0a3c3f5d2dab22)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45935568702/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45935984543/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5x444y1fa952kpbgivs6i22m5qxdb1ac-python3.14-bump-my-version-1.8.4 \
-  /nix/store/9yx47c7c05z8g45g54lskwxiv8l7a1b5-python3.14-bump-my-version-1.8.4-dist \
-  /nix/store/1h51rsa2zb0130af2cwnx0f6si15l4qw-python3.14-bump-my-version-1.8.4-dist \
-  /nix/store/9q6p6xlvpmn0cf47k7jsxjaw9xhkp151-python3.13-bump-my-version-1.8.4-dist \
-  /nix/store/jilj6w0wdl5j5xx89dvb9mpyr84l4ipm-python3.13-bump-my-version-1.8.4 \
-  /nix/store/flms9kkwwrs2s6m5ypi0lhssyg2bgyqp-python3.14-bump-my-version-1.8.4
+  /nix/store/4d6k9mchjdi5hvqw916v38zff2zndqxv-python3.13-nanomsg-1.0 \
+  /nix/store/cfq1aq57261xr5s8d5mnrv50vlfq3yni-python3.13-nanomsg-1.0-dist \
+  /nix/store/1jblb6x39m4glzgry18jn11v42s1ng8f-python3.14-nanomsg-1.0 \
+  /nix/store/bx9b2yan35y2qwfmkc730l3aj7gr52kl-python3.14-nanomsg-1.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ws0khkck1bz0ipi2lahx41058h3dn6a0-python3.14-bump-my-version-1.8.4-dist \
-  /nix/store/sf5xm3c9sk1d69dispkn6vac1l560ly4-python3.13-bump-my-version-1.8.4-dist \
-  /nix/store/z3q56p0difkxjvbc3gakrb501ggv95a7-python3.14-bump-my-version-1.8.4 \
-  /nix/store/952la3k634cgc3n2j0zfmkklk1dvlx6c-python3.13-bump-my-version-1.8.4 \
-  /nix/store/jhxxsib5c83vnjcymlzwrbph9ap9ndnw-python3.14-bump-my-version-1.8.4-dist \
-  /nix/store/1bhzk8bc3y3allg4svghp20z4744azci-python3.14-bump-my-version-1.8.4
+  /nix/store/hl1cy6rc21p3qjzzz84g1d3w4bj38kxn-python3.14-nanomsg-1.0-dist \
+  /nix/store/m20cvm9arcr2wswjvxysfxddr4v2b146-python3.13-nanomsg-1.0 \
+  /nix/store/y8rk3xivf3x2011yfzcwr2ps76my0yfi-python3.14-nanomsg-1.0 \
+  /nix/store/d6ics24dqd06fqb52ipjbngpmsd27xa7-python3.13-nanomsg-1.0-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,36 +58,31 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fma76q3fvclclyw82r3z67576c76i79a-python3.13-bump-my-version-1.8.4-dist \
-  /nix/store/8j3yhj5cw2l79jhlr4h5h0y5a2icxn3g-python3.14-bump-my-version-1.8.4 \
-  /nix/store/z4nwfykgzjjva0akj28b84csajb3jsfc-python3.13-bump-my-version-1.8.4 \
-  /nix/store/9p2vfyr1bzj7r420rll44wpjy0rs4kkp-python3.14-bump-my-version-1.8.4-dist \
-  /nix/store/pabm1q2447ihaqiyr2i6j8wv2jshs9pl-python3.14-bump-my-version-1.8.4 \
-  /nix/store/p3lgbmf9ixhgszjlnmxp3w4qx8qmh1pv-python3.14-bump-my-version-1.8.4-dist
+  /nix/store/pvp1gl4la1p7hqg29689dhv3jcj2cqgx-python3.14-nanomsg-1.0-dist \
+  /nix/store/86xhph0m9v471caxda7qki9dxblgacr0-python3.13-nanomsg-1.0 \
+  /nix/store/dgblc329jgg6kpj78f17pd1s447003c1-python3.13-nanomsg-1.0-dist \
+  /nix/store/cl9jzg2v070fbs5fnfvnxzsjc7bi8wnz-python3.14-nanomsg-1.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python314Packages.bump-my-version
-- bump-my-version
-- python313Packages.bump-my-version
+- python313Packages.nanomsg
+- python314Packages.nanomsg
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python314Packages.bump-my-version
-- bump-my-version
-- python313Packages.bump-my-version
+- python314Packages.nanomsg
+- python313Packages.nanomsg
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- bump-my-version
-- python313Packages.bump-my-version
-- python314Packages.bump-my-version
+- python313Packages.nanomsg
+- python314Packages.nanomsg
