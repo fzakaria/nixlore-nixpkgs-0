@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-10-29 -> 0.0.1-unstable-2026-11-25
-Date: Fri, 27 Nov 2026 05:04:13 +0000
-Message-ID: <593680.c7210323086@nixpkgs.nixlore.dev>
-In-Reply-To: <593680@nixpkgs.nixlore.dev>
-References: <593680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: 3.18.1 -> 3.19.0
+Date: Fri, 27 Nov 2026 05:07:05 +0000
+Message-ID: <593657.c7210363165@nixpkgs.nixlore.dev>
+In-Reply-To: <593657@nixpkgs.nixlore.dev>
+References: <593657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593680#issuecomment-7210323086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593657#issuecomment-7210363165
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593680`
-Commit: [`1edf946fbdc9adf3e608d87f222a9d258eb27969`](https://github.com/NixOS/nixpkgs/commit/1edf946fbdc9adf3e608d87f222a9d258eb27969) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1edf946fbdc9adf3e608d87f222a9d258eb27969..pull/593680/head))
-Merge: [`d3146e98bee6dcb4fbe7b6c86a0a92f05aa896a5`](https://github.com/NixOS/nixpkgs/commit/d3146e98bee6dcb4fbe7b6c86a0a92f05aa896a5)
+Command: `nixpkgs-review pr 593657`
+Commit: [`d7c44cdd2a3d86615d4bd5b3d0c4215508a384f6`](https://github.com/NixOS/nixpkgs/commit/d7c44cdd2a3d86615d4bd5b3d0c4215508a384f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7c44cdd2a3d86615d4bd5b3d0c4215508a384f6..pull/593657/head))
+Merge: [`aab884f090aefaf2ddeadd955b13d4a40b997445`](https://github.com/NixOS/nixpkgs/commit/aab884f090aefaf2ddeadd955b13d4a40b997445)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45942742004/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45942927292/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,17 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/h1w775h5r95awxrfap5m1n7vhvjwcp8a-uutils-procps-0.0.1-unstable-2026-11-25
+  /nix/store/g8akayvb7wsb0dpw01fpigd6gfijq5dp-vscode-extension-vscjava-vscode-gradle-3.19.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ik7arawjbrx3831gd43b2dmcsflc3zlq-vscode-extension-vscjava-vscode-gradle-3.19.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -42,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wc3mnhqcy4nas9p22izi49bd5brv6icq-uutils-procps-0.0.1-unstable-2026-11-25
+  /nix/store/d5wpjqkw49nrzmjgw5lqbkdbhq88rv3h-vscode-extension-vscjava-vscode-gradle-3.19.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- uutils-procps
+- vscode-extensions.vscjava.vscode-gradle
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- uutils-procps
+- vscode-extensions.vscjava.vscode-gradle
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- uutils-procps
+- vscode-extensions.vscjava.vscode-gradle
