@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.sonos-card: 10.10.3 -> 10.11.0
-Date: Fri, 27 Nov 2026 14:30:55 +0000
-Message-ID: <594195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.sonos-card: 10.10.3 -> 10.11.0
+Date: Fri, 27 Nov 2026 14:30:56 +0000
+Message-ID: <594195.patch.28b87db7e1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <594195@nixpkgs.nixlore.dev>
+References: <594195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594195/commits/28b87db7e1c24a07725f28a43f70a96a9a1e03c9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/punxaphil/custom-sonos-card/compare/v10.10.3...v10.11.0
 
 Changelog: https://github.com/punxaphil/custom-sonos-card/releases/tag/v10.11.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594195
-base-commit: 724c54227948e1eeff4ac2185a7a0c5414366b46
+ .../custom-lovelace-modules/sonos-card/package.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
+index 775ee93e2550..da2066139545 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "sonos-card";
+-  version = "10.10.3";
++  version = "10.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "punxaphil";
+     repo = "custom-sonos-card";
+     tag = "v${version}";
+-    hash = "sha256-CowekCBpX7mVsRvmkGUKcFd0SNkY8Gxa0SOcqiavnBI=";
++    hash = "sha256-sd0hZ6qY4XuVBkJfN8lt0U9SHEuWwYdaTkrZ2pxE75A=";
+   };
+ 
+   postPatch = ''
+@@ -21,7 +21,7 @@ buildNpmPackage rec {
+       --replace-fail "&& bash create-dist-maxi-media-player.sh" ""
+   '';
+ 
+-  npmDepsHash = "sha256-m89DTxKRMjLtExVe+MX2BZ6VUw0Bq4kBSpcekavLp7M=";
++  npmDepsHash = "sha256-5n4qO9jdN1mZ7yoDAKHyvtXgntaSKv+PBmDL8vZcfCo=";
+ 
+   installPhase = ''
+     runHook preInstall
