@@ -1,109 +1,58 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dprint: 0.64.3 -> 0.65.0, skip failing test in darwin sandbox
-Date: Fri, 27 Nov 2026 05:06:11 +0000
-Message-ID: <593965.c7210350493@nixpkgs.nixlore.dev>
-In-Reply-To: <593965@nixpkgs.nixlore.dev>
-References: <593965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] matio: 1.5.30 -> 1.6.0
+Date: Fri, 27 Nov 2026 05:08:02 +0000
+Message-ID: <593969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593965#issuecomment-7210350493
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593969
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update bot log: https://nixpkgs-update-logs.nixos.org/matio/2026-11-22.log
 
-## `nixpkgs-review` result
+Release: https://github.com/tbeu/matio/releases/tag/v1.6.0
+Diff: https://github.com/tbeu/matio/compare/v1.5.30...v1.6.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It seems upstream stopped updating its SourceForge, so let's switch to the GitHub tarball as Debian and Homebrew did: https://repology.org/project/matio/versions
 
-Command: `nixpkgs-review pr 593965`
-Commit: `8359b5a893fcff107bba33c7eed5fd887e27b21f`
+Assisted-by: Claude Code (claude-opus-5-5)
 
----
-### `x86_64-linux`
+## Things done
 
-  ✅ 15 packages built:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- dprint
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-json
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox=true)
-
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-### `aarch64-darwin` (sandbox=false)
-
-  ✅ 15 packages built:
-
-- dprint
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-mago
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-oxc
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
-
----
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/45941114080) (nixpkgs-review 4.0.0)
+GitHub: https://github.com/NixOS/nixpkgs/pull/593969
+base-commit: 3f4591152433c6a86b4fa2ec32d50e099986136b
