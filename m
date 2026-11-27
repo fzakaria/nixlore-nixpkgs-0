@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyscraper: 3.21.1 -> 3.21.2
-Date: Fri, 27 Nov 2026 03:59:07 +0000
-Message-ID: <593747.c7209425605@nixpkgs.nixlore.dev>
-In-Reply-To: <593747@nixpkgs.nixlore.dev>
-References: <593747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-11-05 -> 0.99.0-unstable-2026-11-24
+Date: Fri, 27 Nov 2026 03:59:52 +0000
+Message-ID: <593730.c7209435292@nixpkgs.nixlore.dev>
+In-Reply-To: <593730@nixpkgs.nixlore.dev>
+References: <593730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593747#issuecomment-7209425605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593730#issuecomment-7209435292
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593747`
-Commit: [`f4f1b164cef3eeaf3e6f6e724423a01046cd818b`](https://github.com/NixOS/nixpkgs/commit/f4f1b164cef3eeaf3e6f6e724423a01046cd818b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4f1b164cef3eeaf3e6f6e724423a01046cd818b..pull/593747/head))
-Merge: [`3125f138e00481ba799997799c804f744f380e9e`](https://github.com/NixOS/nixpkgs/commit/3125f138e00481ba799997799c804f744f380e9e)
+Command: `nixpkgs-review pr 593730`
+Commit: [`ff23f7525c1128d70764675e70a5c5d4922063c7`](https://github.com/NixOS/nixpkgs/commit/ff23f7525c1128d70764675e70a5c5d4922063c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff23f7525c1128d70764675e70a5c5d4922063c7..pull/593730/head))
+Merge: [`4c21fe4cea0471eae90f110d46373483ae3d2b8b`](https://github.com/NixOS/nixpkgs/commit/4c21fe4cea0471eae90f110d46373483ae3d2b8b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45936905240/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45937096302/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6xmxs3636mbc3p4d90nq3c3nvc1fizzy-skyscraper-3.21.2
+  /nix/store/asd2l9knsmf1a8r6ykbl0rj6kpz3lf8k-systemdgenie-0.99.0-unstable-2026-11-24
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3pm3pfv996wcrbk4wx7ck9y1r6sypgyf-skyscraper-3.21.2
+  /nix/store/6dv4l2r5vnb5jlrciii3ddkblxrzllgl-systemdgenie-0.99.0-unstable-2026-11-24
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- skyscraper
+- systemdgenie
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- skyscraper
+- systemdgenie
