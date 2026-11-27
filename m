@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pythonocc-core: enable swig 4.5 in cmake
-Date: Fri, 27 Nov 2026 20:15:25 +0000
-Message-ID: <593823.merged.1795810525@nixpkgs.nixlore.dev>
-In-Reply-To: <593823@nixpkgs.nixlore.dev>
-References: <593823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pngoptimizer: Fix build, ignore warning
+Date: Fri, 27 Nov 2026 20:24:37 +0000
+Message-ID: <593794.merged.1795811077@nixpkgs.nixlore.dev>
+In-Reply-To: <593794@nixpkgs.nixlore.dev>
+References: <593794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593794
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ddd21e8429d2534b2f917d70e3dacf06650b86e9.
+Merged into release-26.11 as 983a49c2bb657f77b0b7a09dcc52b69e88db66f9.
