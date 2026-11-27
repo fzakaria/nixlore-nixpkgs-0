@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/firefox: update policies reference documentation URL
-Date: Fri, 27 Nov 2026 14:45:47 +0000
-Message-ID: <594207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/firefox: update policies reference documentation URL
+Date: Fri, 27 Nov 2026 14:45:48 +0000
+Message-ID: <594207.patch.8ba163fc2de2@nixpkgs.nixlore.dev>
+In-Reply-To: <594207@nixpkgs.nixlore.dev>
+References: <594207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594207/commits/8ba163fc2de29079b9e6c51fdddaceddc3f6419f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594037.
+The current link leads to a page that explicitly claims not to be the current reference documentation anymore. Update to the currently authoritative documentation.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Copied commit message from https://github.com/nix-community/home-manager/commit/5b76c5b8eec25fdbce4f43309b3ee10584374a26 out of laziness.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0d1dcc4fc17c3754517ce37f73ed271c765ca1d9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594207
-base-commit: 5822d24a6c2ec1815826704f38c91c9d96b5e6a9
+ nixos/modules/programs/firefox.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index 243231e51470..3e78af791557 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -78,7 +78,7 @@ in
+       description = ''
+         Group policies to install.
+ 
+-        See [Mozilla's documentation](https://mozilla.github.io/policy-templates/)
++        See [Mozilla's documentation](https://firefox-admin-docs.mozilla.org/reference/policies/)
+         for a list of available options.
+ 
+         This can be used to install extensions declaratively! Check out the
