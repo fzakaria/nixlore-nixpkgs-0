@@ -1,78 +1,46 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AppStream 0.14.5 before 1.2.3 Infinite Loop via Qt .qm Translation Parser
-Date: Fri, 27 Nov 2026 13:59:31 +0000
-Message-ID: <594160@nixpkgs.nixlore.dev>
+Subject: Apache BuildStream: symlink following via plugin API
+Date: Fri, 27 Nov 2026 13:59:33 +0000
+Message-ID: <594161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594161
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3696)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3697)
 
-## [CVE-2026-136413](https://tracker.security.nixos.org/suggestions/by-id/78203) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136413))
+## [CVE-2026-111600](https://tracker.security.nixos.org/suggestions/by-id/78207) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111600))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+**Apache BuildStream: symlink following via plugin API**
+UNIX symbolic link (symlink) following vulnerability in Apache BuildStream allows source plugins to inadvertently read or write files on the host, with the privileges of the user running BuildStream, via symlinks from malicious or compromised source archives or respositories, as part of source fetching.
 
-**AppStream 0.14.5 before 1.2.3 Infinite Loop via Qt .qm Translation Parser**
-AppStream 0.14.5 before 1.2.3 contains an infinite loop vulnerability in asc_l10n_parse_data_qt() that allows attackers to hang compose runs by supplying unchecked tag lengths in Qt .qm files. Attackers can place a crafted .qm file with a 0xFFFFFFFB tag length, referenced by a component's qt translation element, to wrap the read offset and hang appstreamcli compose indefinitely.
+The impact of this issue is mitigated by:
+
+  *  BuildStream projects should only use trusted sources in their elements as otherwise the build output can also not be trusted
+  *  None of the source plugins in the buildstream, buildstream-plugins or buildstream-plugins-community repositories use the vulnerable `open_file` method
+
+This issue affects Apache BuildStream: through 2.8.1.
+
+Users are recommended to upgrade to version 2.8.2, which fixes the issue.
 
 ### References
 
-- https://github.com/ximion/appstream/commit/aad790e555dd94f2463ef9eda5225f0397d3ecf8 (`patch`)
-- https://github.com/ximion/appstream/tree/v1.2.3 (`release-notes`)
-- https://github.com/ximion/appstream/blob/61fc6124f15e8cd1eb101806245ce657317feb4a/compose/asc-utils-l10n.c#L238-L275 (`technical-description`)
-- [VulnCheck Advisory: AppStream 0.14.5 before 1.2.3 Infinite Loop via Qt .qm Translation Parser](https://www.vulncheck.com/advisories/appstream-0.14.5-before-1.2.3-infinite-loop-via-qt-qm-translation-parser) (`third-party-advisory`)
+- https://lists.apache.org/thread.html/ogklnxxl2toqx75o7y0ccqxmt8lxkf01 (`vendor-advisory`)
+- http://www.openwall.com/lists/oss-security/2026/11/24/10
 
-### Additional comment
-```
-Needs something for stable.
-```
 ## Affected packages
 
-- `appstream` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+appstream+in%3Atitle))
-  - 1.2.3@master
-  - 1.1.2@release-26.05
-  - 1.2.3@release-26.11
+- `buildstream` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+buildstream+in%3Atitle))
+  - 2.8.1@master
+  - 2.8.1@release-26.05
+  - 2.8.1@release-26.11
 
 ## Affected package maintainers
 
-@eclairevoyant
+@shymega
 
 # Next steps
 
@@ -80,4 +48,4 @@ Needs something for stable.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594160
+GitHub: https://github.com/NixOS/nixpkgs/issues/594161
