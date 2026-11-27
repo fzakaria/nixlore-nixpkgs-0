@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] limine-full: 12.11.1 -> 12.11.2
-Date: Fri, 27 Nov 2026 23:30:53 +0000
-Message-ID: <594385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limine-full: 12.11.1 -> 12.11.2
+Date: Fri, 27 Nov 2026 23:30:54 +0000
+Message-ID: <594385.patch.3fd1900a620f@nixpkgs.nixlore.dev>
+In-Reply-To: <594385@nixpkgs.nixlore.dev>
+References: <594385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594385/commits/3fd1900a620f55c70462466f9e161dac3e33b898
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594287.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9a4eb305af125bf010f77431f3acc645338d402d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594385
-base-commit: d605063115129a012418f712ddbb6e7d938af797
+ pkgs/by-name/li/limine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index 4741944453b2..3bbda6482495 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -47,14 +47,14 @@ in
+ # as bootloader for various platforms and corresponding binary and helper files.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "limine";
+-  version = "12.11.1";
++  version = "12.11.2";
+ 
+   # We don't use the Git source but the release tarball, as the source has a
+   # `./bootstrap` script performing network access to download resources.
+   # Packaging that in Nix is very cumbersome.
+   src = fetchurl {
+     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-lbS1L7r+660U1fr55zv5dNpY9o1B0XE7zEUnErrd670=";
++    hash = "sha256-mFNB3sLlHpHlwOqHF6cFtR7SpPaUCRu61Ptkcx1SKq8=";
+   };
+ 
+   enableParallelBuilding = true;
