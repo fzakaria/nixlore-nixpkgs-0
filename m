@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycast: v0.11.13-beta.111 -> v0.12.15
-Date: Thu, 26 Nov 2026 21:51:25 +0000
-Message-ID: <592443.merged.1795729885@nixpkgs.nixlore.dev>
-In-Reply-To: <592443@nixpkgs.nixlore.dev>
-References: <592443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.6.2 -> 2.6.3
+Date: Fri, 27 Nov 2026 10:26:37 +0000
+Message-ID: <592401.c7215891054@nixpkgs.nixlore.dev>
+In-Reply-To: <592401@nixpkgs.nixlore.dev>
+References: <592401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592443
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592401#issuecomment-7215891054
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d9a5521626791ea4f53fdc56f0219338f1a76b6.
+Closing, as #592718 has been merged
