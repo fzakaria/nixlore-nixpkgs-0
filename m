@@ -1,19 +1,36 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] incus-lts: 7.0.2 -> 7.0.2-unstable-2026-11-27
-Date: Fri, 27 Nov 2026 15:36:24 +0000
-Message-ID: <594215.r6090444553@nixpkgs.nixlore.dev>
-In-Reply-To: <594215@nixpkgs.nixlore.dev>
-References: <594215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] app-manager: init at 4.0.0-beta7
+Date: Fri, 27 Nov 2026 15:39:28 +0000
+Message-ID: <594228.c7222324056@nixpkgs.nixlore.dev>
+In-Reply-To: <594228@nixpkgs.nixlore.dev>
+References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594215#pullrequestreview-6090444553
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7222324056
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Command: `nixpkgs-review pr 594228 --tests`
+Commit: [`c96b806902a8914758f7572388a86a9b378e68de`](https://github.com/NixOS/nixpkgs/commit/c96b806902a8914758f7572388a86a9b378e68de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c96b806902a8914758f7572388a86a9b378e68de..pull/594228/head))
+Merge: [`00f43aace54d6ff4a8196e93439b6ea2953746c5`](https://github.com/NixOS/nixpkgs/commit/00f43aace54d6ff4a8196e93439b6ea2953746c5)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/46026052130/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- app-manager
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- app-manager
