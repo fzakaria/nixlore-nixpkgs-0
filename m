@@ -1,59 +1,50 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "tingerrr" <tingerrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.sonos-card: 10.10.3 -> 10.11.0
-Date: Fri, 27 Nov 2026 15:04:33 +0000
-Message-ID: <594195.c7221591943@nixpkgs.nixlore.dev>
-In-Reply-To: <594195@nixpkgs.nixlore.dev>
-References: <594195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix evaluation error and test failure in `nixosTests.brscan5`
+Date: Fri, 27 Nov 2026 15:05:08 +0000
+Message-ID: <594217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594195#issuecomment-7221591943
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594217
+X-GitHub-Login: tingerrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
+Fixes the rpath for brscan5 libraries and adds the backend name to passthru. I tested this with `NIXPKGS_ALLOW_UNFREE=1 nix-build -A nixosTests.brscan5 --no-out-link`, I'm not entirely sure what other test I may have to run here. Just let me know if I forgot something.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 594195`
-Commit: [`28b87db7e1c24a07725f28a43f70a96a9a1e03c9`](https://github.com/NixOS/nixpkgs/commit/28b87db7e1c24a07725f28a43f70a96a9a1e03c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28b87db7e1c24a07725f28a43f70a96a9a1e03c9..pull/594195/head))
-Merge: [`223a7ff774761375ba925e149dfb2f9b4a9f73c9`](https://github.com/NixOS/nixpkgs/commit/223a7ff774761375ba925e149dfb2f9b4a9f73c9)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46021256233/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/q3p4wx04jvjakrzibzm7r52v80mdx1lr-sonos-card-10.11.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/pv67n23yg8xdlab2wyh3hv8njz3vvy83-sonos-card-10.11.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.sonos-card
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.sonos-card
+GitHub: https://github.com/NixOS/nixpkgs/pull/594217
+base-commit: 77fbb9bd3e38a36b71b34da9b37bf8f52cd5b116
