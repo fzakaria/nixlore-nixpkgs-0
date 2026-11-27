@@ -1,34 +1,73 @@
-From: "Anton Tetov" <anton@tetov.se>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firefox: update policies reference documentation URL
-Date: Fri, 27 Nov 2026 09:26:45 +0000
-Message-ID: <594037.patch.0d1dcc4fc17c@nixpkgs.nixlore.dev>
-In-Reply-To: <594037@nixpkgs.nixlore.dev>
-References: <594037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feishu: 7.66.11 -> 7.72.23
+Date: Fri, 27 Nov 2026 09:26:58 +0000
+Message-ID: <594038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594037/commits/0d1dcc4fc17c3754517ce37f73ed271c765ca1d9
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594038
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current link leads to a page that explicitly claims not to be the current reference documentation anymore. Update to the currently authoritative documentation.
+Updates the Feishu desktop client from 7.66.11 to 7.72.23 for both
+x86_64-linux and aarch64-linux.
 
-Copied commit message from https://github.com/nix-community/home-manager/commit/5b76c5b8eec25fdbce4f43309b3ee10584374a26 out of laziness.
+7.72.23 no longer ships the bundled Vulcan browser
+(`opt/bytedance/feishu/vulcan/vulcan`), which makes the unconditional
+`wrapProgram` in `installPhase` fail with:
+```
+Cannot wrap '.../opt/bytedance/feishu/vulcan/vulcan' because it does not exist
+```
+Only the main `feishu` executable is wrapped now, since Vulcan is no longer
+part of the package. Also replace the deprecated `substituteInPlace --replace`
+with `--replace-fail`.
+
+The automated updater has not produced a PR for 7.72.23: every run since
+2026-08-23 rewrites the version and both hashes correctly, then fails to build
+at this wrapper step (<https://nixpkgs-update-logs.nixos.org/feishu/>). Its
+2026-08-14 run failed earlier, in `update-source-version`.
+
+Upstream download page: https://www.feishu.cn/download
+
+Prepared with Codex CLI 0.171.0 (model deepseek-v4.1-flash); reviewed by the
+submitter before submission.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR, on both platforms (see the
+        `nixpkgs-review-gha` comment). See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/programs/firefox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
-index 243231e51470..3e78af791557 100644
---- a/nixos/modules/programs/firefox.nix
-+++ b/nixos/modules/programs/firefox.nix
-@@ -78,7 +78,7 @@ in
-       description = ''
-         Group policies to install.
- 
--        See [Mozilla's documentation](https://mozilla.github.io/policy-templates/)
-+        See [Mozilla's documentation](https://firefox-admin-docs.mozilla.org/reference/policies/)
-         for a list of available options.
- 
-         This can be used to install extensions declaratively! Check out the
+GitHub: https://github.com/NixOS/nixpkgs/pull/594038
+base-commit: 724c54227948e1eeff4ac2185a7a0c5414366b46
