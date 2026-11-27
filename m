@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: add missing FHS dependencies for Snes9x
-Date: Fri, 27 Nov 2026 19:50:55 +0000
-Message-ID: <594308.merged.1795809055@nixpkgs.nixlore.dev>
-In-Reply-To: <594308@nixpkgs.nixlore.dev>
-References: <594308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] aurral: 3.0.1 -> 3.1.0
+Date: Fri, 27 Nov 2026 19:51:14 +0000
+Message-ID: <594303.r6092794964@nixpkgs.nixlore.dev>
+In-Reply-To: <594303@nixpkgs.nixlore.dev>
+References: <594303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594308
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594303#pullrequestreview-6092794964
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1928db59284c36eeefa025c67b28b66db99101bd.
+Approved.
+
+Reviewed-by: staticdev <staticdev@users.noreply.github.com>
