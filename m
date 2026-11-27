@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns: 5.1.5 -> 5.1.7
-Date: Fri, 27 Nov 2026 03:54:36 +0000
-Message-ID: <593930.c7209367095@nixpkgs.nixlore.dev>
-In-Reply-To: <593930@nixpkgs.nixlore.dev>
-References: <593930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.101.0 -> 0.103.0
+Date: Fri, 27 Nov 2026 03:54:50 +0000
+Message-ID: <593938.c7209370240@nixpkgs.nixlore.dev>
+In-Reply-To: <593938@nixpkgs.nixlore.dev>
+References: <593938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593930#issuecomment-7209367095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593938#issuecomment-7209370240
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593930`
-Commit: [`ca8d18aa9a2dc24a0e9448db67833522154f79a7`](https://github.com/NixOS/nixpkgs/commit/ca8d18aa9a2dc24a0e9448db67833522154f79a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca8d18aa9a2dc24a0e9448db67833522154f79a7..pull/593930/head))
-Merge: [`ed9836aed072f05a583e4c519c41b9814d920046`](https://github.com/NixOS/nixpkgs/commit/ed9836aed072f05a583e4c519c41b9814d920046)
+Command: `nixpkgs-review pr 593938`
+Commit: [`dd88f1a1c0d89d9bea25c806a832b8416ce55f0d`](https://github.com/NixOS/nixpkgs/commit/dd88f1a1c0d89d9bea25c806a832b8416ce55f0d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd88f1a1c0d89d9bea25c806a832b8416ce55f0d..pull/593938/head))
+Merge: [`9395b62046e4db4015f4be29a441e8d4807c293b`](https://github.com/NixOS/nixpkgs/commit/9395b62046e4db4015f4be29a441e8d4807c293b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45935689518/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45935372741/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3zc85cwhxg3hyn6qvh4gm4lrbacn3xjb-pdns-5.1.7
+  /nix/store/akd14sv0kk2498g5szbcy675lv5jjlyq-crush-0.103.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/a7r6645czs7mzj00qpcgjl7wcpkwcran-pdns-5.1.7
+  /nix/store/c6fhkymkim5mks0xx6xwlczq0hgk6n6v-crush-0.103.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- pdns
+- crush
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- pdns
+- crush
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- crush
