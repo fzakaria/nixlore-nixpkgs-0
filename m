@@ -1,75 +1,141 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.11.5 to 32.1.0
-Date: Fri, 27 Nov 2026 11:24:36 +0000
-Message-ID: <594065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: Bump cachix/install-nix-action from 31.11.5 to 32.1.0
+Date: Fri, 27 Nov 2026 11:24:37 +0000
+Message-ID: <594065.patch.cb7b36274795@nixpkgs.nixlore.dev>
+In-Reply-To: <594065@nixpkgs.nixlore.dev>
+References: <594065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594065/commits/cb7b3627479581f0f808899f801e6b35438456e1
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.11.5 to 32.1.0.
-
-Release notes
-*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
-<blockquote>
-<h2>v32.1.0</h2>
-<h2>What's Changed</h2>
-
-- feat: add `install_sha256` to allow validating the installer's hash by `@​Fumesover` <https://github.com/Fumesover> in cachix/install-nix-action#287 <https://redirect.github.com/cachix/install-nix-action/pull/287>
-The action can now verify the SHA-256 hash of the installer before it runs it. This is already enabled for the default installer.
-When using a custom `install_url`, set `install_sha256` to the hash of that installer to have it verified. This step is optional, but recommended.
-
-**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v32.0.0...v32.1.0 <https://github.com/cachix/install-nix-action/compare/v32.0.0...v32.1.0>
-<h2>v32.0.0</h2>
-<h2>Breaking changes</h2>
-
-- Drop support for `x86_64-darwin` (Intel Macs).
-Nix no longer provides installers and binaries for this platform.
-Older Nix releases (&lt; 2.36) can still be installed by setting `install_url`, but this action no longer tests against the platform.
-
-<h2>What's Changed</h2>
-
-- nix: 2.35.6 -&gt; 2.36.0 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#288 <https://redirect.github.com/cachix/install-nix-action/pull/288>
-Release notes: https://discourse.nixos.org/t/nix-2-36-0-released/81345 <https://discourse.nixos.org/t/nix-2-36-0-released/81345>
-https://github.com/NixOS/nix/compare/2.35.6...2.36.0 <https://github.com/NixOS/nix/compare/2.35.6...2.36.0>
-
-**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31.11.5...v32.0.0 <https://github.com/cachix/install-nix-action/compare/v31.11.5...v32.0.0>
-<h2>v32</h2>
-<h2>Breaking changes</h2>
-
-- Drop support for `x86_64-darwin` (Intel Macs).
-Nix no longer provides installers and binaries for this platform.
-Older Nix releases (&lt; 2.36) can still be installed by setting `install_url`, but this action no longer tests against the platform.
-
-<h2>What's Changed</h2>
-
-- nix: 2.35.6 -&gt; 2.36.0 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#288 <https://redirect.github.com/cachix/install-nix-action/pull/288>
-Release notes: https://discourse.nixos.org/t/nix-2-36-0-released/81345 <https://discourse.nixos.org/t/nix-2-36-0-released/81345>
-https://github.com/NixOS/nix/compare/2.35.6...2.36.0 <https://github.com/NixOS/nix/compare/2.35.6...2.36.0>
-- feat: add `install_sha256` to allow validating the installer's hash by `@​Fumesover` <https://github.com/Fumesover> in cachix/install-nix-action#287 <https://redirect.github.com/cachix/install-nix-action/pull/287>
-The action can now verify the SHA-256 hash of the installer before it runs it. This is already enabled for the default installer.
-When using a custom `install_url`, set `install_sha256` to the hash of that installer to have it verified. This step is optional, but recommended.
-
-**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31...v32 <https://github.com/cachix/install-nix-action/compare/v31...v32>
-</blockquote>
-
-Commits
-
-- `382a9ed` <https://github.com/cachix/install-nix-action/commit/382a9ed9481c7c1f94f68b72ef105b3417c73877> refact: simplify the install_sha256 option handling
-- `e19f202` <https://github.com/cachix/install-nix-action/commit/e19f2024ad696b1d492050eeccb646839d3f00c9> docs: reword comments and docs
-- `73a9ecf` <https://github.com/cachix/install-nix-action/commit/73a9ecf65956d9fd71e10717a92f7c6060cb9b04> Merge pull request #287 <https://redirect.github.com/cachix/install-nix-action/issues/287> from Fumesover/master
-- `3affbe4` <https://github.com/cachix/install-nix-action/commit/3affbe43c94284c01f1c04cd010dc56a5982b3e2> docs: recommend install_sha256 and explain what it does
-- `a7bc07b` <https://github.com/cachix/install-nix-action/commit/a7bc07bff241dda491476cd64104318d61552869> ci: test that a SHA-256 mismatch aborts the install
-- `788d88a` <https://github.com/cachix/install-nix-action/commit/788d88a082f294f8a32334ef386308cd4458c784> install-nix: rename install_hash to install_sha256
-- `1616c9a` <https://github.com/cachix/install-nix-action/commit/1616c9a22c95a0a54ff91c98d2642eb8c13df1f5> install-nix: make install_hash optional
-- `f4c8156` <https://github.com/cachix/install-nix-action/commit/f4c81564be6a9591afc5e4de78481282819419b2> install-nix: validate installer's hash
-- `bb0495a` <https://github.com/cachix/install-nix-action/commit/bb0495a1086c46893eee56f32fd192dfe4a15bb9> docs: bump v31 -&gt; v32
-- `48ee3e5` <https://github.com/cachix/install-nix-action/commit/48ee3e5ae067ae2bb929cce004084bc74e1edfc7> ci: bump pinned actions
-- Additional commits viewable in compare view <https://github.com/cachix/install-nix-action/compare/3dc140bfc76c49fbd4dd958429132e3746bcb086...382a9ed9481c7c1f94f68b72ef105b3417c73877>
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/3dc140bfc76c49fbd4dd958429132e3746bcb086...382a9ed9481c7c1f94f68b72ef105b3417c73877)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594065
-base-commit: 6285f4c69c03207cf01a2e02918714c5caf4aefb
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 32.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+---
+ .github/workflows/build.yml | 2 +-
+ .github/workflows/check.yml | 2 +-
+ .github/workflows/eval.yml  | 8 ++++----
+ .github/workflows/lint.yml  | 8 ++++----
+ 4 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 5245efd5406b..7da90b79b6fc 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -55,7 +55,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+         with:
+           # Sandbox is disabled on MacOS by default.
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 9bbf1e12fd41..8f7a4d67541a 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -224,7 +224,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
+         continue-on-error: true
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index fd1765e208fd..d87be92247f1 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -142,7 +142,7 @@ jobs:
+             core.info(`Found pinned.json commit: ${ciPinBumpCommit}`)
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - name: Load supported versions
+         id: versions
+@@ -186,7 +186,7 @@ jobs:
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
+         continue-on-error: true
+@@ -272,7 +272,7 @@ jobs:
+           merge-multiple: true
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - name: Combine all output paths and eval stats
+         run: |
+@@ -478,7 +478,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - name: Ensure flake outputs on all systems still evaluate
+         run: nix flake check --all-systems --no-build './nixpkgs/untrusted?shallow=1'
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 6b9f0667397b..174a5654c692 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -31,7 +31,7 @@ jobs:
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       # TODO: Figure out how to best enable caching for the treefmt job. Cachix won't work well,
+       # because the cache would be invalidated on every commit - treefmt checks every file.
+@@ -62,7 +62,7 @@ jobs:
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
+         continue-on-error: true
+@@ -88,7 +88,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
+         continue-on-error: true
+@@ -118,7 +118,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
++      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+ 
+       - uses: cachix/cachix-action@ae1cbf444b9889291590b7d87f4b676406df16aa # v17
+         continue-on-error: true
