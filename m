@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fava-dashboards: 2.0.2 -> 2.0.3
-Date: Fri, 27 Nov 2026 18:32:37 +0000
-Message-ID: <594302.patch.f37f21d745ba@nixpkgs.nixlore.dev>
-In-Reply-To: <594302@nixpkgs.nixlore.dev>
-References: <594302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] aurral: 3.0.1 -> 3.1.0
+Date: Fri, 27 Nov 2026 18:34:29 +0000
+Message-ID: <594303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594302/commits/f37f21d745bab76fe9a086df77e867267871defc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fava-dashboards/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594081.
 
-diff --git a/pkgs/development/python-modules/fava-dashboards/default.nix b/pkgs/development/python-modules/fava-dashboards/default.nix
-index 1057f487bcb8..f8ba161c4754 100644
---- a/pkgs/development/python-modules/fava-dashboards/default.nix
-+++ b/pkgs/development/python-modules/fava-dashboards/default.nix
-@@ -12,14 +12,14 @@
- }:
- buildPythonPackage rec {
-   pname = "fava-dashboards";
--  version = "2.0.2";
-+  version = "2.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "andreasgerstmayr";
-     repo = "fava-dashboards";
-     tag = "v${version}";
--    hash = "sha256-1NJBV12/OIbJau2Z4RAp+QgV0jVlkznyDI/tWlfw2Bk=";
-+    hash = "sha256-6Z4PRYful7FFCEWm5uQX0EiVZfpm8qpOiKR9cho2rB0=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594303
+base-commit: 889509979a2d2277ad9370c5608e566b42d0a69d
