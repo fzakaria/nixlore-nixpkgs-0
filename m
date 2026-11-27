@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] tart: 2.37.0 -> 2.42.0
-Date: Fri, 27 Nov 2026 08:30:16 +0000
-Message-ID: <594016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tart: 2.37.0 -> 2.42.0
+Date: Fri, 27 Nov 2026 08:30:17 +0000
+Message-ID: <594016.patch.38ac8f3559fe@nixpkgs.nixlore.dev>
+In-Reply-To: <594016@nixpkgs.nixlore.dev>
+References: <594016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594016/commits/38ac8f3559fe6ffa8a3fa9b2d0670ad1594e56b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593976.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/openai/tart/compare/2.37.0...2.42.0
+(cherry picked from commit 7ab65af0898288fdcfbf7e3923fc147e746e8c54)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594016
-base-commit: 2289992d5d1e9aba2836f694017a31f7e0c26327
+ pkgs/by-name/ta/tart/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tart/package.nix b/pkgs/by-name/ta/tart/package.nix
+index fe20a3ec15cc..fb4828e30f49 100644
+--- a/pkgs/by-name/ta/tart/package.nix
++++ b/pkgs/by-name/ta/tart/package.nix
+@@ -14,11 +14,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tart";
+-  version = "2.37.0";
++  version = "2.42.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/openai/tart/releases/download/${finalAttrs.version}/tart.tar.gz";
+-    hash = "sha256-1TF1LE2tXUIUrH/1QM78JkffH8ojONQT08AXVPVLNWs=";
++    hash = "sha256-qV3aIUtfZ2KYQw1mWoF0mS5rMA3SDGUzhbYEga6Bnd8=";
+   };
+   sourceRoot = ".";
+ 
