@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roomarranger: 11.1.0 -> 11.3.0, fix build
-Date: Fri, 27 Nov 2026 17:53:29 +0000
-Message-ID: <591475.c7224896115@nixpkgs.nixlore.dev>
-In-Reply-To: <591475@nixpkgs.nixlore.dev>
-References: <591475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-static-sites-client: 0-unstable-2025-07-21 -> 0-unstable-2026-10-29
+Date: Fri, 27 Nov 2026 17:57:12 +0000
+Message-ID: <591491.merged.1795802232@nixpkgs.nixlore.dev>
+In-Reply-To: <591491@nixpkgs.nixlore.dev>
+References: <591491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591475#issuecomment-7224896115
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591491
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 591475`
-Commit: `8db74e21f5ce14d63c30c32264d21d55d8d4c942`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- roomarranger
+Merged into master as e5338da88e2f2f41f100d79ea3954391281a5d59.
