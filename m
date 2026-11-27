@@ -1,10 +1,12 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brush: 0.4.0 -> 0.5.0
-Date: Fri, 27 Nov 2026 10:30:37 +0000
-Message-ID: <594055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brush: 0.4.0 -> 0.5.0
+Date: Fri, 27 Nov 2026 10:30:38 +0000
+Message-ID: <594055.patch.9494c7ba40ee@nixpkgs.nixlore.dev>
+In-Reply-To: <594055@nixpkgs.nixlore.dev>
+References: <594055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594055/commits/9494c7ba40ee23d721c15d754d150056424a403e
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/reubeno/brush/releases/tag/brush-shell-v0.5.0
 Diff: https://github.com/reubeno/brush/compare/brush-shell-v0.4.0...brush-shell-v0.5.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594055
-base-commit: 56e7decacc105f24f928cfb8447535caf51a5400
+ pkgs/by-name/br/brush/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/br/brush/package.nix b/pkgs/by-name/br/brush/package.nix
+index ff9a4ccf2326..265cbd60d150 100644
+--- a/pkgs/by-name/br/brush/package.nix
++++ b/pkgs/by-name/br/brush/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "brush";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "reubeno";
+     repo = "brush";
+     tag = "brush-shell-v${finalAttrs.version}";
+-    hash = "sha256-zG6ho/QECzLC/evOUdo9mYXoh4xA2PF+BQvnCsLZiNg=";
++    hash = "sha256-Tse+X4b6rIDRtuOTszoZv4GbOJtK5VBNpRg2IBQtPq4=";
+   };
+ 
+-  cargoHash = "sha256-NSvlLiLp0kdnWNUSIateGkscL5as+b00d54CP3sEakI=";
++  cargoHash = "sha256-Alp3lXnUEteqYxq/8LXI6RPfpBiC8kfTeOufSFkAYF8=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
