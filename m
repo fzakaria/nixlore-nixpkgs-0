@@ -1,46 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache BuildStream: symlink following via plugin API
-Date: Fri, 27 Nov 2026 13:59:33 +0000
-Message-ID: <594161@nixpkgs.nixlore.dev>
+Subject: Gimp: heap-based buffer overflow in the psd merged-image lab path
+Date: Fri, 27 Nov 2026 13:59:36 +0000
+Message-ID: <594162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594162
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3697)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3698)
 
-## [CVE-2026-111600](https://tracker.security.nixos.org/suggestions/by-id/78207) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111600))
+## [CVE-2026-136328](https://tracker.security.nixos.org/suggestions/by-id/78225) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136328))
 
-**Apache BuildStream: symlink following via plugin API**
-UNIX symbolic link (symlink) following vulnerability in Apache BuildStream allows source plugins to inadvertently read or write files on the host, with the privileges of the user running BuildStream, via symlinks from malicious or compromised source archives or respositories, as part of source fetching.
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-The impact of this issue is mitigated by:
-
-  *  BuildStream projects should only use trusted sources in their elements as otherwise the build output can also not be trusted
-  *  None of the source plugins in the buildstream, buildstream-plugins or buildstream-plugins-community repositories use the vulnerable `open_file` method
-
-This issue affects Apache BuildStream: through 2.8.1.
-
-Users are recommended to upgrade to version 2.8.2, which fixes the issue.
+**Gimp: heap-based buffer overflow in the psd merged-image lab path**
+A flaw was found in the file-psd plugin in GIMP. When processing a specially crafted PSD (Photoshop Document) image file in LAB color mode, the plugin does not properly validate that a fourth channel is present when the transparency flag is set. This mismatch causes the merged-image path to allocate buffers for three components while performing color conversion with four-component formats, resulting in a heap-based buffer overflow. This issue can result in an application crash, leading to a denial of service, or potentially allow for arbitrary code execution.
 
 ### References
 
-- https://lists.apache.org/thread.html/ogklnxxl2toqx75o7y0ccqxmt8lxkf01 (`vendor-advisory`)
-- http://www.openwall.com/lists/oss-security/2026/11/24/10
+- https://access.redhat.com/security/cve/CVE-2026-136328 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2583381](https://bugzilla.redhat.com/show_bug.cgi?id=2583381) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://gitlab.gnome.org/GNOME/gimp/-/work_items/17002
 
+### Additional comment
+```
+Patch: https://gitlab.gnome.org/GNOME/gimp/-/commit/b04e602e67a4e49874958182275bd79341151e01
+```
 ## Affected packages
 
-- `buildstream` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+buildstream+in%3Atitle))
-  - 2.8.1@master
-  - 2.8.1@release-26.05
-  - 2.8.1@release-26.11
+- `gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp+in%3Atitle))
+  - 3.2.8@master
+  - 3.0.8@release-26.05
+  - 3.2.8@release-26.11
+- `gimp3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3+in%3Atitle))
+  - 3.2.8@master
+  - 3.0.8@release-26.05
+  - 3.2.8@release-26.11
 
 ## Affected package maintainers
 
-@shymega
+@jtojnar, @bddvlpr
 
 # Next steps
 
@@ -48,4 +67,4 @@ Users are recommended to upgrade to version 2.8.2, which fixes the issue.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594161
+GitHub: https://github.com/NixOS/nixpkgs/issues/594162
