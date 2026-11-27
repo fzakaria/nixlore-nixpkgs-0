@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.services: export only the public functions
-Date: Fri, 27 Nov 2026 16:32:33 +0000
-Message-ID: <593237.merged.1795797153@nixpkgs.nixlore.dev>
-In-Reply-To: <593237@nixpkgs.nixlore.dev>
-References: <593237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gto: disable two tests that fail on cli output changes
+Date: Fri, 27 Nov 2026 17:53:37 +0000
+Message-ID: <593251.merged.1795802017@nixpkgs.nixlore.dev>
+In-Reply-To: <593251@nixpkgs.nixlore.dev>
+References: <593251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593237
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593251
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cfc104c5769f1b6e4421d4e4c2c6e5954662487.
+Merged into master as 0e835c18bd617e6651ac24f5bb6452f2c393af2a.
