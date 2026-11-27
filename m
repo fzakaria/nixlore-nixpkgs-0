@@ -1,27 +1,27 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 17:09:51 +0000
-Message-ID: <591796.rc4722031619@nixpkgs.nixlore.dev>
-In-Reply-To: <591796.rc4720746223@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev> <591796.rc4720746223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yopass: 16.0.1 -> 16.2.0
+Date: Fri, 27 Nov 2026 18:00:00 +0000
+Message-ID: <591761.c7225010021@nixpkgs.nixlore.dev>
+In-Reply-To: <591761@nixpkgs.nixlore.dev>
+References: <591761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4722031619
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591761#issuecomment-7225010021
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lean4lean/package.nix b/pkgs/by-name/le/lean4lean/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  isLibrary = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "digama0";
-> +    repo = "lean4lean";
-> +    rev = "23fd0341e823a332ce5df21a1897c8afcbf34471";
-> +    hash = "sha256-uxhqjvkFDP+LCtczFqiiTqFQPfA1Q+V/O6p6xr3F2QI=";
+## `nixpkgs-review` result
 
-Initially I did this (with some patching like you say), but the latest ref on digama0's repo is specifically about Lean 4.36.0 compatibility so why not use that?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591761`
+Commit: `27c1feb485993c1ba5a329cf2c37a1be7c52ff4e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yopass
