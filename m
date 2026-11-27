@@ -1,19 +1,38 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Use master to speedup fetch
-Date: Fri, 27 Nov 2026 15:29:22 +0000
-Message-ID: <594018.r6090368945@nixpkgs.nixlore.dev>
-In-Reply-To: <594018@nixpkgs.nixlore.dev>
-References: <594018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 2.1.24 -> 2.1.25
+Date: Fri, 27 Nov 2026 17:35:45 +0000
+Message-ID: <594022.c7224579721@nixpkgs.nixlore.dev>
+In-Reply-To: <594022@nixpkgs.nixlore.dev>
+References: <594022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594018#pullrequestreview-6090368945
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594022#issuecomment-7224579721
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Yeah that makes sense :). Thanks for this improvement.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: friedow <friedow@users.noreply.github.com>
+Command: `nixpkgs-review pr 594022`
+Commit: `94d1eaf71dae20eef41aead36f5cfd30f21fb7f2`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- factorio-headless (factorio-headless-experimental)
+- factorio (factorio-experimental)
+- factorio-space-age (factorio-space-age-experimental)
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- factorio-headless (factorio-headless-experimental)
+- factorio-space-age (factorio-space-age-experimental)
+- factorio (factorio-experimental)
