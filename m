@@ -1,15 +1,17 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firefox: update policies reference documentation URL
-Date: Fri, 27 Nov 2026 09:21:44 +0000
-Message-ID: <594034.closed.1795771304@nixpkgs.nixlore.dev>
-In-Reply-To: <594034@nixpkgs.nixlore.dev>
-References: <594034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 2.1.24 -> 2.1.25
+Date: Fri, 27 Nov 2026 09:22:18 +0000
+Message-ID: <594022.r6085970369@nixpkgs.nixlore.dev>
+In-Reply-To: <594022@nixpkgs.nixlore.dev>
+References: <594022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594034
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594022#pullrequestreview-6085970369
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
