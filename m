@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetBird client userspace firewall allows IP-fragmented packets without evaluating ACL rules
-Date: Fri, 27 Nov 2026 14:01:03 +0000
-Message-ID: <594177@nixpkgs.nixlore.dev>
+Subject: NetBird client netstack SOCKS5 proxy binds to all interfaces and exposes an unauthenticated proxy into the overlay network
+Date: Fri, 27 Nov 2026 14:01:12 +0000
+Message-ID: <594178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594178
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3712)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3713)
 
-## [CVE-2026-105431](https://tracker.security.nixos.org/suggestions/by-id/78638) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105431))
+## [CVE-2026-105428](https://tracker.security.nixos.org/suggestions/by-id/78663) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105428))
 
-**2.1 LOW** | CVSS:4.0/AV:A/AC:L/AT:P/PR:L/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:L
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): Low (L)
 - Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
+- Subsequent System Impact Availability (SA): Low (L)
 - Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Low (L)
 - Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Low (L)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,13 +49,13 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**NetBird client userspace firewall allows IP-fragmented packets without evaluating ACL rules**
-A protection mechanism failure in the userspace firewall of the NetBird client (client/firewall/uspfilter) in NetBird versions 0.55.0 through 0.74.6 allows an attacker who controls an enrolled peer to bypass the access control rules of another peer by sending IP-fragmented packets. The packet filter returned an allow verdict for any IPv4 fragment, and for any IPv6 packet carrying a Fragment extension header, before evaluating the ACL rules. This applied to the leading fragment as well as to continuation fragments, so no part of a fragmented datagram was filtered and ports denied by policy could be reached. The userspace filter is the packet filter wherever the client does not program the kernel firewall, which includes the Android and iOS apps. The issue is fixed in version 0.74.7, in the Android app from version 0.6.0 and in the iOS app from version 0.3.3, which evaluate fragments against the same ACL rules as unfragmented packets.
+**NetBird client netstack SOCKS5 proxy binds to all interfaces and exposes an unauthenticated proxy into the overlay network**
+Binding to an unrestricted IP address in the netstack SOCKS5 proxy of the NetBird client (client/iface/netstack) in NetBird versions before 0.74.7 allows an unauthenticated attacker on the same network as the client to relay traffic through the client into its NetBird overlay network. When the client runs in netstack mode (NB_USE_NETSTACK_MODE=true), it starts a SOCKS5 proxy, without authentication, that is meant to bridge applications on the local host into the userspace WireGuard stack. The listener was bound to 0.0.0.0 instead of the loopback address, so any host that can reach the proxy port (1080 by default) can connect and reach peers and internal resources with the network position of the affected client. Netstack mode is not enabled by default. The issue is fixed in version 0.74.7, which binds the proxy to 127.0.0.1 by default.
 
 ### References
 
-- [GHSA-48m5-pfp4-gcm9](https://github.com/netbirdio/netbird/security/advisories/GHSA-48m5-pfp4-gcm9) (`vendor-advisory`)
-- [Fix pull request #6781](https://github.com/netbirdio/netbird/pull/6781) (`patch`)
+- [GHSA-7wwh-vfq4-v488](https://github.com/netbirdio/netbird/security/advisories/GHSA-7wwh-vfq4-v488) (`vendor-advisory`)
+- [Fix pull request #6812](https://github.com/netbirdio/netbird/pull/6812) (`patch`)
 - [NetBird v0.74.7 release](https://github.com/netbirdio/netbird/releases/tag/v0.74.7) (`release-notes`)
 
 ### Additional comment
@@ -79,4 +79,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594177
+GitHub: https://github.com/NixOS/nixpkgs/issues/594178
