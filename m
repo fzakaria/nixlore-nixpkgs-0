@@ -1,8 +1,8 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] leshade: init at 2.5.0
-Date: Fri, 27 Nov 2026 22:38:00 +0000
-Message-ID: <514067.closed.1795819080@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 22:38:04 +0000
+Message-ID: <514067.reopened.1795819084@nixpkgs.nixlore.dev>
 In-Reply-To: <514067@nixpkgs.nixlore.dev>
 References: <514067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
