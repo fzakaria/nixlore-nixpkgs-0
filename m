@@ -1,17 +1,27 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] brscan5: 1.3.1-0 -> 1.8.1-0
-Date: Fri, 27 Nov 2026 18:19:08 +0000
-Message-ID: <594251.r6092016839@nixpkgs.nixlore.dev>
-In-Reply-To: <594251@nixpkgs.nixlore.dev>
-References: <594251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: replace prebuilt maplibre-native
+Date: Fri, 27 Nov 2026 18:21:45 +0000
+Message-ID: <594241.c7225408630@nixpkgs.nixlore.dev>
+In-Reply-To: <594241@nixpkgs.nixlore.dev>
+References: <594241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594251#pullrequestreview-6092016839
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594241#issuecomment-7225408630
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594241`
+Commit: `48b4a6eede6506e23cc5b627a631b89ff242c406`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- martin
