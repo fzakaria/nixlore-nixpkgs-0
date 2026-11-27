@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] aws-ofi-nccl: 1.21.1 -> 1.22.0
-Date: Sat, 14 Nov 2026 13:33:06 +0000
-Message-ID: <579809.merged.1794663186@nixpkgs.nixlore.dev>
-In-Reply-To: <579809@nixpkgs.nixlore.dev>
-References: <579809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Fri, 27 Nov 2026 18:40:31 +0000
+Message-ID: <579760.c7225744540@nixpkgs.nixlore.dev>
+In-Reply-To: <579760@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579809
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#issuecomment-7225744540
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ce0ad52eca5b754d0cfcc22e448a256fe891dc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/modular-services-meeting-13-2026-11-27/81474/1
