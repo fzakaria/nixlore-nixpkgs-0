@@ -1,19 +1,39 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matio: 1.5.30 -> 1.6.0
-Date: Fri, 27 Nov 2026 06:13:05 +0000
-Message-ID: <593969.c7211324061@nixpkgs.nixlore.dev>
-In-Reply-To: <593969@nixpkgs.nixlore.dev>
-References: <593969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2Python: drop
+Date: Fri, 27 Nov 2026 06:14:31 +0000
+Message-ID: <593983.c7211346843@nixpkgs.nixlore.dev>
+In-Reply-To: <593983@nixpkgs.nixlore.dev>
+References: <593983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593969#issuecomment-7211324061
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593983#issuecomment-7211346843
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwillikers I noticed you made a change in #357235 to fix cross builds. Could you please test with this PR's changes? I tested an aarch64 cross build and it worked as expected.
+## `nixpkgs-review` result
 
-I am asking because with `ac_cv_va_copy=1`, matio falls back to a memcpy copy of va_list, and on x86_64-linux matdump segfaults whenever it prints a message, even when just listing a file. Upstream's test suite had 145 failures with 1.5.30 and 175 with 1.6.0. With `ac_cv_va_copy=C99`, all 3021 tests pass on x86_64-linux, aarch64-linux and aarch64-darwin.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reference: https://github.com/tbeu/matio/blob/86c18781e268fb96c57f5eeb4fd1ec4113f91c4c/config/matio_va_copy.m4#L89-L90
+Command: `nixpkgs-review pr 593983`
+Commit: `8b76bd174e6f0d60f22f33d338c7a5e8156f4eee`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- libxml2Python
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 4 packages built:
+
+- system-config-printer
+- ocrodjvu
+- tests.pkgs-lib.formats
+- tests.pkgs-lib.formats-tests
