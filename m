@@ -1,51 +1,55 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svix-cli: use finalAttrs
-Date: Fri, 27 Nov 2026 16:02:22 +0000
-Message-ID: <594242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svix-cli: use finalAttrs
+Date: Fri, 27 Nov 2026 16:02:23 +0000
+Message-ID: <594242.patch.1af947a83b23@nixpkgs.nixlore.dev>
+In-Reply-To: <594242@nixpkgs.nixlore.dev>
+References: <594242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594242/commits/1af947a83b233fd3b0219947270a9347a791bc0c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs in `svix-cli`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594242
-base-commit: 1eb11bb1e8b58b3de37332a744665ec5b9fc023e
+ pkgs/by-name/sv/svix-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sv/svix-cli/package.nix b/pkgs/by-name/sv/svix-cli/package.nix
+index c398e7b2852d..19dd888805d5 100644
+--- a/pkgs/by-name/sv/svix-cli/package.nix
++++ b/pkgs/by-name/sv/svix-cli/package.nix
+@@ -6,18 +6,18 @@
+   aws-lc,
+   cacert,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "svix-cli";
+   version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "svix";
+     repo = "svix-webhooks";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-uMqutf42/clBgDKb67FnSlyexH3SAe7rE1MJAKkZWZg=";
+   };
+ 
+-  sourceRoot = "${src.name}/svix-cli";
++  sourceRoot = "${finalAttrs.src.name}/svix-cli";
+ 
+   cargoHash = "sha256-hDRHsKMAs/5+giGJZcbgeHY2gnA8NoZZKFCcbHmz++4=";
+ 
+@@ -37,8 +37,8 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "svix";
+     description = "CLI for interacting with the Svix API";
+     homepage = "https://github.com/svix/svix-webhooks";
+-    changelog = "https://github.com/svix/svix-webhooks/releases/tag/v${version}";
++    changelog = "https://github.com/svix/svix-webhooks/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ techknowlogick ];
+   };
+-}
++})
