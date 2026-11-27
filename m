@@ -1,34 +1,15 @@
-From: "tinger" <tinger@tinger.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brscan5: add Brother library directory to rpath
-Date: Fri, 27 Nov 2026 15:05:10 +0000
-Message-ID: <594217.patch.056e878500a6@nixpkgs.nixlore.dev>
-In-Reply-To: <594217@nixpkgs.nixlore.dev>
-References: <594217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 1.26.0 -> 1.28.0
+Date: Fri, 27 Nov 2026 15:07:32 +0000
+Message-ID: <594096.merged.1795792052@nixpkgs.nixlore.dev>
+In-Reply-To: <594096@nixpkgs.nixlore.dev>
+References: <594096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594217/commits/056e878500a6473e8a6a44c0cdd1a143a23623f2
-X-GitHub-Login: tingerrr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Brother libraries dlopen each other by soname. They were previously
-found by accident, because they were linked into /etc/sane-libs, which
-was on LD_LIBRARY_PATH until 290c529d6514178e3e23cea880922fbbae70fa71.
----
- pkgs/by-name/br/brscan5/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/br/brscan5/package.nix b/pkgs/by-name/br/brscan5/package.nix
-index 71bcbc74268d..64eb23743a3d 100644
---- a/pkgs/by-name/br/brscan5/package.nix
-+++ b/pkgs/by-name/br/brscan5/package.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
- 
-       for file in opt/brother/scanner/brscan5/*.so.* opt/brother/scanner/brscan5/brscan_[cg]netconfig; do
-         if ! test -L $file; then
--          patchelf --set-rpath ${lib.makeLibraryPath buildInputs} $file
-+          patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/opt/brother/scanner/brscan5 $file
-         fi
-       done
- 
+Merged into master as 63af6144e3332eda12319d890d0e3d31bef4846b.
