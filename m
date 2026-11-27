@@ -1,72 +1,57 @@
 From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] electron-source.electron_43: 43.8.12 -> 43.8.13
-Date: Fri, 27 Nov 2026 09:30:36 +0000
-Message-ID: <594040.patch.016d8208ec02@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] electron-source.electron_44: 44.11.5 -> 44.11.6
+Date: Fri, 27 Nov 2026 09:30:37 +0000
+Message-ID: <594040.patch.ef2174eb2723@nixpkgs.nixlore.dev>
 In-Reply-To: <594040@nixpkgs.nixlore.dev>
 References: <594040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594040/commits/016d8208ec029a1334ded7a6910bf2dae064f179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594040/commits/ef2174eb272339b79e514c1f4f9144d7af7eb7c2
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v43.8.13
-- Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.12...v43.8.13
+- Changelog: https://github.com/electron/electron/releases/tag/v44.11.6
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.11.5...v44.11.6
 ---
- pkgs/development/tools/electron/info.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/tools/electron/info.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 703e627d02f1..24050eed29ef 100644
+index 24050eed29ef..8a59fc0ade07 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -15,8 +15,8 @@
+@@ -1462,8 +1462,8 @@
          "deps": {
              "src": {
                  "args": {
--                    "hash": "sha256-VCmbtrMoJbbfu8/YYAgyIuxQLJBjW4aPBx34VKu+LOU=",
+-                    "hash": "sha256-//r8o/F25Pea3vr8QwQBOJHmZ4/f1VeXxffMx0amy5E=",
 -                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $(find $out/media/test/data -mindepth 1 -maxdepth 1 ! -name README.md ! -name trun_overflow.mp4); ",
-+                    "hash": "sha256-S1dNeHATdNesZCAskUoDpeTByyK3ha1Bp2st0h5t95M=",
++                    "hash": "sha256-7xHMDW7T9U1mxXzulkreT+nnYa/S6oR0DUCWWXd0iKE=",
 +                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
-                     "tag": "150.0.7871.250",
+                     "tag": "152.0.7977.169",
                      "url": "https://chromium.googlesource.com/chromium/src.git"
                  },
-@@ -64,10 +64,10 @@
+@@ -1511,10 +1511,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-3NL8pjkPZNLHbACpeDmMd9fDcXdAlH/f1pSG32WLxqY=",
-+                    "hash": "sha256-RGOnzHQJLpknqQRFNXGYh/CEH0MZdjS7u/M0Cwusnpw=",
+-                    "hash": "sha256-IJXQfTVX2MZKl53A+/2jUGPt6soJcXrBw2UCH0uYzCQ=",
++                    "hash": "sha256-BF+5d2rciSvU/j1XJSN6oOcxs43lW1pW3I9XGYscFpo=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v43.8.12"
-+                    "tag": "v43.8.13"
+-                    "tag": "v44.11.5"
++                    "tag": "v44.11.6"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -409,10 +409,10 @@
-             },
-             "src/third_party/electron_node": {
-                 "args": {
--                    "hash": "sha256-I+ArwuoobibS6JxQ1tTP63B8e7yrv6xqp+R+GXs7NOE=",
-+                    "hash": "sha256-+UMKDBSfUVFo1pn/Twf6Q7POeC+nEGmuTmeIS2DWj7E=",
-                     "owner": "nodejs",
-                     "repo": "node",
--                    "tag": "v24.22.1"
-+                    "tag": "v24.22.3"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -1443,8 +1443,8 @@
-             }
+@@ -2924,7 +2924,7 @@
          },
-         "modules": "148",
--        "node": "24.22.1",
--        "version": "43.8.12"
-+        "node": "24.22.3",
-+        "version": "43.8.13"
+         "modules": "149",
+         "node": "24.22.3",
+-        "version": "44.11.5"
++        "version": "44.11.6"
      },
-     "44": {
-         "chrome": "152.0.7977.169",
+     "45": {
+         "chrome": "156.0.8078.100",
