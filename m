@@ -1,51 +1,24 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] groestlcoin: 29.0 -> 32.1
-Date: Fri, 27 Nov 2026 13:12:17 +0000
-Message-ID: <594059.r6088673306@nixpkgs.nixlore.dev>
-In-Reply-To: <594059@nixpkgs.nixlore.dev>
-References: <594059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] incus: 7.6.0 -> 7.7.0
+Date: Fri, 27 Nov 2026 13:15:22 +0000
+Message-ID: <594090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594059#pullrequestreview-6088673306
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #594047.
 
-## :white_check_mark: `nixpkgs-review` result for [#594059](https://github.com/NixOS/nixpkgs/pull/594059)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 594059`
-Commit: [`2b2712336f1b11429a1ee198e3c839a828a7ba86`](https://github.com/NixOS/nixpkgs/commit/2b2712336f1b11429a1ee198e3c839a828a7ba86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b2712336f1b11429a1ee198e3c839a828a7ba86..pull/594059/head))
-Merge: [`28de8dc6402b11b826d63d62772336ef998350a9`](https://github.com/NixOS/nixpkgs/commit/28de8dc6402b11b826d63d62772336ef998350a9)
-
-Logs: https://github.com/diogotcorreia/nixpkgs-review-gha/actions/runs/45990126072/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- groestlcoind
-- groestlcoin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- groestlcoind
-- groestlcoin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- groestlcoin
-- groestlcoind
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/594090
+base-commit: 4cc4983f4b2e4722b56b917a207ed6db0266c593
