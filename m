@@ -1,23 +1,17 @@
-From: "b0inbot" <b0inbot@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: make applications a folder (#592785)
-Date: Thu, 26 Nov 2026 23:43:18 +0000
-Message-ID: <592791.rc4714254220@nixpkgs.nixlore.dev>
-In-Reply-To: <592791.rc4709369856@nixpkgs.nixlore.dev>
-References: <592791@nixpkgs.nixlore.dev> <592791.rc4709369856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: 0.1.10 -> 0.1.11
+Date: Fri, 27 Nov 2026 04:29:30 +0000
+Message-ID: <592742.r6083497028@nixpkgs.nixlore.dev>
+In-Reply-To: <592742@nixpkgs.nixlore.dev>
+References: <592742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592791#discussion_r4714254220
-X-GitHub-Login: b0inbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592742#pullrequestreview-6083497028
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
-> @@ -255,7 +255,8 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      ln -s $out/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
->  
-> -    ln -s "$desktopItem/share/applications" $out/share/
-> +    mkdir -p "$out/share/applications"
+Approved.
 
-neat! Will change, thank you.
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
