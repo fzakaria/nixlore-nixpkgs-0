@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.11] magic-wormhole: 0.24.0 -> 0.25.0
-Date: Fri, 27 Nov 2026 20:37:47 +0000
-Message-ID: <594039.merged.1795811867@nixpkgs.nixlore.dev>
-In-Reply-To: <594039@nixpkgs.nixlore.dev>
-References: <594039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adscan: 14.0.0 -> 15.0.0
+Date: Fri, 27 Nov 2026 23:45:18 +0000
+Message-ID: <594049.r6094388579@nixpkgs.nixlore.dev>
+In-Reply-To: <594049@nixpkgs.nixlore.dev>
+References: <594049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594039
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594049#pullrequestreview-6094388579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 2fbcfc1bf2648cf28cd4511bad4a2a5643d2f1d9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
