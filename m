@@ -1,17 +1,34 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "berquist" <berquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomelcloudhome: 0.3.1 -> 0.3.2
-Date: Fri, 27 Nov 2026 23:33:26 +0000
-Message-ID: <594381.r6094291814@nixpkgs.nixlore.dev>
-In-Reply-To: <594381@nixpkgs.nixlore.dev>
-References: <594381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/xpra: 7.0 fixes
+Date: Fri, 27 Nov 2026 23:33:45 +0000
+Message-ID: <594383.c7230235514@nixpkgs.nixlore.dev>
+In-Reply-To: <594383@nixpkgs.nixlore.dev>
+References: <594383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594381#pullrequestreview-6094291814
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594383#issuecomment-7230235514
+X-GitHub-Login: berquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594383`
+Commit: `4ba72f09ef4de9041f3aa11fd5a8409a0a472384`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 3 packages built:
+
+- xpra
+- x11docker
+- xpraWithNvenc
