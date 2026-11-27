@@ -1,54 +1,62 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komikku: 51.4.0 -> 51.5.0
-Date: Fri, 27 Nov 2026 16:45:50 +0000
-Message-ID: <594257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komikku: 51.4.0 -> 51.5.0
+Date: Fri, 27 Nov 2026 16:45:51 +0000
+Message-ID: <594257.patch.0074d27d5f56@nixpkgs.nixlore.dev>
+In-Reply-To: <594257@nixpkgs.nixlore.dev>
+References: <594257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594257/commits/0074d27d5f56d497c8bdf11d715e44c3ab9dc849
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/valos/Komikku/compare/v51.4.0...v51.5.0
-Changelog: https://codeberg.org/valos/Komikku/releases/tag/v51.5.0
-
-Added `appstream` since it is no longer optional.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594257
-base-commit: bf4a2fbcf99430001a9178c031f24ff1d7a97816
+ pkgs/by-name/ko/komikku/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 9eb514b232b5..fbd2780cd492 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromCodeberg,
++  appstream,
+   blueprint-compiler,
+   desktop-file-utils,
+   gettext,
+@@ -15,27 +16,28 @@
+   librsvg,
+   meson,
+   ninja,
++  nix-update-script,
+   pkg-config,
+   python3,
+   webkitgtk_6_0,
+   webp-pixbuf-loader,
+   wrapGAppsHook4,
+-  nix-update-script,
+ }:
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "komikku";
+-  version = "51.4.0";
++  version = "51.5.0";
+   pyproject = false;
+ 
+   src = fetchFromCodeberg {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mvEuw/13ahIqxggZkFWQ05EOl3zDGVnMznrr3ORTQ5k=";
++    hash = "sha256-eivAkMSalFGP7OpQUblG/0CT4bUszYcvwMwuz5PCF60=";
+   };
+ 
+   nativeBuildInputs = [
++    appstream
+     blueprint-compiler
+     desktop-file-utils
+     gettext
