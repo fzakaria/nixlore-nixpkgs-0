@@ -1,35 +1,30 @@
 From: "Andre (Kay)" <kaayzouee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kaayzouee
-Date: Fri, 27 Nov 2026 03:38:29 +0000
-Message-ID: <593955.patch.d2273918c3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] antlr3_5: add kaayzouee as maintainer
+Date: Fri, 27 Nov 2026 03:38:30 +0000
+Message-ID: <593955.patch.9ce84ebd85a1@nixpkgs.nixlore.dev>
 In-Reply-To: <593955@nixpkgs.nixlore.dev>
 References: <593955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593955/commits/d2273918c3d78bd8e42cdaec010eb1bdbf2977bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593955/commits/9ce84ebd85a1a2af162349a349e1926a40ea1e5d
 X-GitHub-Login: kaayzouee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/an/antlr3_5/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d52fd61f7eac..cb3b62680fe5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15004,6 +15004,12 @@
-     githubId = 168290368;
-     email = "luuk.machielse@gmail.com";
+diff --git a/pkgs/by-name/an/antlr3_5/package.nix b/pkgs/by-name/an/antlr3_5/package.nix
+index 390c03f9c32b..678910f093ab 100644
+--- a/pkgs/by-name/an/antlr3_5/package.nix
++++ b/pkgs/by-name/an/antlr3_5/package.nix
+@@ -55,6 +55,6 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = [ lib.maintainers.workflow ];
++    maintainers = [ lib.maintainers.kaayzouee ];
    };
-+  kaayzouee = {
-+    name = "Andre";
-+    email = "kaayzouee@gmail.com";
-+    github = "kaayzouee";
-+    githubId = 193052566;
-+  };
-   kachick = {
-     email = "kachick1@gmail.com";
-     github = "kachick";
+ }
