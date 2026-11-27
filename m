@@ -1,17 +1,17 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/run0: persistentAuth does not seem to work
-Date: Fri, 27 Nov 2026 17:58:08 +0000
-Message-ID: <594271.c7224977674@nixpkgs.nixlore.dev>
-In-Reply-To: <594271@nixpkgs.nixlore.dev>
-References: <594271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: 4.4.0 -> 4.5.0
+Date: Fri, 27 Nov 2026 17:58:56 +0000
+Message-ID: <594267.r6091818115@nixpkgs.nixlore.dev>
+In-Reply-To: <594267@nixpkgs.nixlore.dev>
+References: <594267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594271#issuecomment-7224977674
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594267#pullrequestreview-6091818115
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-here is my flake and more specifically my run0 module if it helps
+Approved.
 
-https://github.com/fxzzi/NixOhEss/blob/main/modules/programs/run0.nix
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
