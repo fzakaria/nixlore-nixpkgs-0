@@ -1,54 +1,41 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: drop obsolete async_posix.h musl patch
-Date: Fri, 27 Nov 2026 01:12:04 +0000
-Message-ID: <593934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: drop obsolete async_posix.h musl patch
+Date: Fri, 27 Nov 2026 01:12:05 +0000
+Message-ID: <593934.patch.454d558ac851@nixpkgs.nixlore.dev>
+In-Reply-To: <593934@nixpkgs.nixlore.dev>
+References: <593934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593934/commits/454d558ac8513cfa3f80557ce2e9eb332dcf119b
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the `substituteInPlace crypto/async/arch/async_posix.h` musl workaround from `openssl`:
-
-- OpenSSL 3.0+ (including `openssl_3_5`) already gates `ASYNC_POSIX` on `_POSIX_VERSION < 200809L || defined(__GLIBC__) || defined(__FreeBSD__)` in `crypto/async/arch/async_posix.h`. Since musl defines `_POSIX_VERSION` as `200809L`, `ASYNC_POSIX` is already disabled on musl and falls back to `ASYNC_NULL`.
-- OpenSSL 4.0+ (`openssl_4_1`) removed `crypto/async/arch/async_posix.h` (merging it into `crypto/async/async_local.h` with the same guard), which caused `postPatch` to fail on musl.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+OpenSSL 3.0+ already gates ASYNC_POSIX on _POSIX_VERSION < 200809L ||
+defined(__GLIBC__) (later also || defined(__FreeBSD__)), and OpenSSL
+4.0+ merged async_posix.h into crypto/async/async_local.h with the
+same guard. Since musl defines _POSIX_VERSION as 200809L, ASYNC_POSIX
+is already disabled on musl without this substituteInPlace workaround,
+which broke OpenSSL 4.x builds when crypto/async/arch/async_posix.h was
+removed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593934
-base-commit: 3b75a5418b336401942dd1551a02d161cd1b9a56
+ pkgs/development/libraries/openssl/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index c96e3f014f7c..1d6e584b2f1e 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -66,11 +66,6 @@ let
+       + ''
+         substituteInPlace config --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
+       ''
+-      + lib.optionalString stdenv.hostPlatform.isMusl ''
+-        substituteInPlace crypto/async/arch/async_posix.h \
+-          --replace '!defined(__ANDROID__) && !defined(__OpenBSD__)' \
+-                    '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
+-      ''
+       # Move ENGINESDIR into OPENSSLDIR for static builds, in order to move
+       # it to the separate etc output.
+       + lib.optionalString static ''
