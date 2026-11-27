@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-oss: 2.28.2 -> 2.28.3
-Date: Fri, 27 Nov 2026 04:09:20 +0000
-Message-ID: <593909.c7209565049@nixpkgs.nixlore.dev>
-In-Reply-To: <593909@nixpkgs.nixlore.dev>
-References: <593909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone: 2.28.2 -> 2.28.3
+Date: Fri, 27 Nov 2026 04:09:47 +0000
+Message-ID: <593912.c7209571332@nixpkgs.nixlore.dev>
+In-Reply-To: <593912@nixpkgs.nixlore.dev>
+References: <593912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593909#issuecomment-7209565049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593912#issuecomment-7209571332
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593909`
-Commit: [`a52a60078c18ee56061c5c3ae70b9dd5a59decf9`](https://github.com/NixOS/nixpkgs/commit/a52a60078c18ee56061c5c3ae70b9dd5a59decf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a52a60078c18ee56061c5c3ae70b9dd5a59decf9..pull/593909/head))
-Merge: [`04693b399b39539dc6458180ee1ba872f8497eea`](https://github.com/NixOS/nixpkgs/commit/04693b399b39539dc6458180ee1ba872f8497eea)
+Command: `nixpkgs-review pr 593912`
+Commit: [`2c5c130438a0de18bccfd6c1f37fee77376a5fca`](https://github.com/NixOS/nixpkgs/commit/2c5c130438a0de18bccfd6c1f37fee77376a5fca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c5c130438a0de18bccfd6c1f37fee77376a5fca..pull/593912/head))
+Merge: [`28838bafcf278d22e081bcd5d48809925fb822c1`](https://github.com/NixOS/nixpkgs/commit/28838bafcf278d22e081bcd5d48809925fb822c1)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45937263045/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45937204797/attempts/1
 
 Download packages from cache:
 
@@ -70,8 +70,8 @@ nix-store -r \
 
   :white_check_mark: 2 packages built:
 
-- drone-oss
 - drone
+- drone-oss
 
 ---
 ### `aarch64-darwin` (sandbox = true)
