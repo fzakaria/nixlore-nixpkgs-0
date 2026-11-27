@@ -1,52 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff, ty: add passthru.test for run-nspawn
-Date: Fri, 27 Nov 2026 06:12:38 +0000
-Message-ID: <593984.patch.70324dae4380@nixpkgs.nixlore.dev>
-In-Reply-To: <593984@nixpkgs.nixlore.dev>
-References: <593984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matio: 1.5.30 -> 1.6.0
+Date: Fri, 27 Nov 2026 06:13:05 +0000
+Message-ID: <593969.c7211324061@nixpkgs.nixlore.dev>
+In-Reply-To: <593969@nixpkgs.nixlore.dev>
+References: <593969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593984/commits/70324dae4380ef3766e5b3f82db5bfde8e194a94
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593969#issuecomment-7211324061
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also mention run-virtiofsd-qemu
----
- pkgs/by-name/ru/ruff/package.nix | 3 +++
- pkgs/by-name/ty/ty/package.nix   | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+@jwillikers I noticed you made a change in #357235 to fix cross builds. Could you please test with this PR's changes? I tested an aarch64 cross build and it worked as expected.
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 069b5c7c62fa..7f3cd9d43877 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -87,7 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru = {
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
-       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+      # ensure that an update doesn't break run-nspawn.
-+      nixos-test-simple-container = nixosTests.simple-container;
-     };
-     # Updating `ruff` needs to be done on staging due to NixOS tests. Disabling r-ryantm update bot:
-     # nixpkgs-update: no auto update
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index e6028b5cbf66..949937010a90 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -106,9 +106,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru = {
-     updateScript = nix-update-script { };
- 
--    # ensure that an update doesn't break the test-driver.
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      # ensure that an update doesn't break run-virtiofsd-qemu or the test-driver.
-       nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+      # ensure that an update doesn't break run-nspawn.
-+      nixos-test-simple-container = nixosTests.simple-container;
-     };
-   };
- 
+I am asking because with `ac_cv_va_copy=1`, matio falls back to a memcpy copy of va_list, and on x86_64-linux matdump segfaults whenever it prints a message, even when just listing a file. Upstream's test suite had 145 failures with 1.5.30 and 175 with 1.6.0. With `ac_cv_va_copy=C99`, all 3021 tests pass on x86_64-linux, aarch64-linux and aarch64-darwin.
+
+Reference: https://github.com/tbeu/matio/blob/86c18781e268fb96c57f5eeb4fd1ec4113f91c4c/config/matio_va_copy.m4#L89-L90
