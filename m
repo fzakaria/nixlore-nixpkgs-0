@@ -1,44 +1,34 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.15.0 -> 10.16.0
-Date: Fri, 27 Nov 2026 20:51:09 +0000
-Message-ID: <594336.c7227901504@nixpkgs.nixlore.dev>
-In-Reply-To: <594336@nixpkgs.nixlore.dev>
-References: <594336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] mautrix-gmessages: 26.10 -> 26.11, use finalAttrs
+Date: Fri, 27 Nov 2026 20:52:26 +0000
+Message-ID: <594337.c7227920659@nixpkgs.nixlore.dev>
+In-Reply-To: <594337@nixpkgs.nixlore.dev>
+References: <594337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594336#issuecomment-7227901504
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594337#issuecomment-7227920659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@thetayloredman wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1ddd5dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/1ddd5dd011c4e70d5a16e53d7237e39b1ca3491a))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thetayloredman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: thetayloredman is a maintainer of all touched packages on the release-26.11 branch.
 
-Command: `nixpkgs-review pr 594336 --tests`
-Commit: [`3ef1823397ddbf44987a758973236cc13cbf78bd`](https://github.com/NixOS/nixpkgs/commit/3ef1823397ddbf44987a758973236cc13cbf78bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ef1823397ddbf44987a758973236cc13cbf78bd..pull/594336/head))
-Merge: [`c53ae74cbc9d8be49ccacb6378a7c672b57bf0b4`](https://github.com/NixOS/nixpkgs/commit/c53ae74cbc9d8be49ccacb6378a7c672b57bf0b4)
+> [!TIP]
+> Maintainers eligible to merge are:
+> - sumnerevans
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/46065610921/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eslint
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eslint
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- eslint
+:x: Pull Request could not be merged (#305350)
