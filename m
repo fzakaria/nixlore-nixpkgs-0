@@ -1,52 +1,30 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
-Date: Fri, 27 Nov 2026 23:24:04 +0000
-Message-ID: <594350.c7230111408@nixpkgs.nixlore.dev>
-In-Reply-To: <594350@nixpkgs.nixlore.dev>
-References: <594350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine-full: 12.11.1 -> 12.11.2
+Date: Fri, 27 Nov 2026 23:24:33 +0000
+Message-ID: <594287.c7230117683@nixpkgs.nixlore.dev>
+In-Reply-To: <594287@nixpkgs.nixlore.dev>
+References: <594287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594350#issuecomment-7230111408
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594287#issuecomment-7230117683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@ryand56 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8925f21`](https://github.com/Defelo/nixpkgs-review-gha/commit/8925f21a4e4d590f5e8521c7b62ca684719ade7d))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 594350`
-Commit: [`86c016fda68038fc1a81264120bcf4246f75dbf6`](https://github.com/NixOS/nixpkgs/commit/86c016fda68038fc1a81264120bcf4246f75dbf6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86c016fda68038fc1a81264120bcf4246f75dbf6..pull/594350/head))
-Merge: [`c969b2b0988be5afbef1d4317e7a9c536fb84894`](https://github.com/NixOS/nixpkgs/commit/c969b2b0988be5afbef1d4317e7a9c536fb84894)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/46081783678/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- frr
-
-  :white_check_mark: 1 package built:
-
-- libyang
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- frr
-
-  :white_check_mark: 1 package built:
-
-- libyang
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- libyang
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
