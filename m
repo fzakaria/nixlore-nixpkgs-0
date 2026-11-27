@@ -1,17 +1,50 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 18:23:22 +0000
-Message-ID: <591796.rc4722608886@nixpkgs.nixlore.dev>
-In-Reply-To: <591796.rc4720820357@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev> <591796.rc4720820357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprise: 2.2.0 -> 2.3.0
+Date: Fri, 27 Nov 2026 18:31:46 +0000
+Message-ID: <591769.c7225581205@nixpkgs.nixlore.dev>
+In-Reply-To: <591769@nixpkgs.nixlore.dev>
+References: <591769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4722608886
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591769#issuecomment-7225581205
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
+## `nixpkgs-review` result
 
-Thanks! I think you added it in between me creating this PR and now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591769`
+Commit: `fd78a4cd178533e55b27bd238bc78e011297a6f2`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- pinchflat
+
+  ✅ 20 packages built:
+
+- apprise
+- moonraker
+- nemorosa
+- borgmatic
+- prometheus-borgmatic-exporter
+- healthchecks
+- prefect
+- python314Packages.apprise
+- python314Packages.prefect
+- python313Packages.apprise
+- changedetection-io
+- romm
+- sabnzbd
+- mealie
+- shelfmark
+- pinchflat-ngx
+- unifi-protect-backup
+- tests.home-assistant-components.apprise
+- python313Packages.prefect
+- tdarr
