@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlsx2csv: 0.8.6 -> 0.8.7
-Date: Fri, 27 Nov 2026 05:17:42 +0000
-Message-ID: <593596.c7210514351@nixpkgs.nixlore.dev>
-In-Reply-To: <593596@nixpkgs.nixlore.dev>
-References: <593596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykmtronic: 0.3.0 -> 0.4.0
+Date: Fri, 27 Nov 2026 05:20:36 +0000
+Message-ID: <593592.c7210554835@nixpkgs.nixlore.dev>
+In-Reply-To: <593592@nixpkgs.nixlore.dev>
+References: <593592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593596#issuecomment-7210514351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593592#issuecomment-7210554835
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593596`
-Commit: [`10e5e82144f1bf08cc3f90279c9af5cda6e8cd08`](https://github.com/NixOS/nixpkgs/commit/10e5e82144f1bf08cc3f90279c9af5cda6e8cd08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10e5e82144f1bf08cc3f90279c9af5cda6e8cd08..pull/593596/head))
-Merge: [`228485248e4db43cf9e3471cb6b079621a755bee`](https://github.com/NixOS/nixpkgs/commit/228485248e4db43cf9e3471cb6b079621a755bee)
+Command: `nixpkgs-review pr 593592`
+Commit: [`611036baf1ca13f827cefedafa18bbbe5168e461`](https://github.com/NixOS/nixpkgs/commit/611036baf1ca13f827cefedafa18bbbe5168e461) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/611036baf1ca13f827cefedafa18bbbe5168e461..pull/593592/head))
+Merge: [`80e2cc4cd32239aad8b318f7ea3572eebc4c41c2`](https://github.com/NixOS/nixpkgs/commit/80e2cc4cd32239aad8b318f7ea3572eebc4c41c2)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45944304108/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45944515047/attempts/1
 
 Download packages from cache:
 
@@ -32,13 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/k854myba8xlvp9hrsdbr2rrdmr3gjd3q-rlama-0.1.39 \
-  /nix/store/2qhzswh1kw0cm6zxdqs3qd32kcnz3lxs-python3.14-xlsx2csv-0.8.7-dist \
-  /nix/store/rv84hjarjijhzcrmiqfyvglj07c9b7qg-python3.14-xlsx2csv-0.8.7-dist \
-  /nix/store/aljqm930vziibikj4xja6ydq5wqmsz3s-python3.13-xlsx2csv-0.8.7-dist \
-  /nix/store/f8yzlr7v1p44z35qskv6mi4r28z3q9zj-python3.13-xlsx2csv-0.8.7 \
-  /nix/store/j1v3pvfglllch3vxmd0rk9j9l5whj3ds-python3.14-xlsx2csv-0.8.7 \
-  /nix/store/z90nbxicsmxlrna6ngq15zmg6sf6rrwh-python3.14-xlsx2csv-0.8.7
+  /nix/store/h29djz538mzn11jasi5brkrkqqclyaz4-python3.14-pykmtronic-0.4.0-dist \
+  /nix/store/wxb4mmcaapclyvv8jzyqmqbnw3c1bll6-python3.14-pykmtronic-0.4.0 \
+  /nix/store/sw2v2zp7sndscbq9x6jxfjxlqqimn67m-python3.13-pykmtronic-0.4.0-dist \
+  /nix/store/n4hckrv7m9cmrz0x4zv7wllk4ham959c-python3.13-pykmtronic-0.4.0
 ```
 - `aarch64-linux`
 ```shell
@@ -48,13 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nj71l488bw4myn73m47lv45h5g9an6vf-python3.14-xlsx2csv-0.8.7 \
-  /nix/store/n1r2qz6fkyjl109x2ky9wlzwcff04nhd-python3.14-xlsx2csv-0.8.7 \
-  /nix/store/zv7ljf5yi1xnwmqpkjygbfcl7k0c71yl-python3.14-xlsx2csv-0.8.7-dist \
-  /nix/store/341ilrslj1k6ihd3ihqw1g3mn13pfisv-python3.14-xlsx2csv-0.8.7-dist \
-  /nix/store/nxk3nfink9zz0hb4gkm5p2whcvpi9gla-python3.13-xlsx2csv-0.8.7-dist \
-  /nix/store/assvgk8ha0a89rm071s4ill2gqh996fr-rlama-0.1.39 \
-  /nix/store/a20hhi2n8bp2va9kqf5w9i6kr5w405px-python3.13-xlsx2csv-0.8.7
+  /nix/store/pxff3yqkdhbvhzwj4ag1488mcysafdbd-python3.14-pykmtronic-0.4.0-dist \
+  /nix/store/w7bcvcgd8lfxr7bf3rydxr25xm35lhx9-python3.13-pykmtronic-0.4.0-dist \
+  /nix/store/gw0rlp2ddq6l5rf2gf61xqr2khkpab7l-python3.14-pykmtronic-0.4.0 \
+  /nix/store/8dx0isxsbi7h52n2k7g6ldpj672qggk9-python3.13-pykmtronic-0.4.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -64,40 +58,39 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3506bpj86x58y7c77j6gp4whpc76ndn8-python3.14-xlsx2csv-0.8.7 \
-  /nix/store/22f7m8sxwqdb1il0525bdhbxibp2nhqk-rlama-0.1.39 \
-  /nix/store/c5fsbhjbmd2ll7v59xhacf37vi7vbyib-python3.14-xlsx2csv-0.8.7-dist \
-  /nix/store/rp1663v5vrhrpirf19cn27sssc0gq92p-python3.13-xlsx2csv-0.8.7-dist \
-  /nix/store/2b598p6zh1mdf1yn2xi4k0lix4crn5lj-python3.14-xlsx2csv-0.8.7-dist \
-  /nix/store/kj0d9shlndvkikzvz3b1lk99gacrg178-python3.13-xlsx2csv-0.8.7 \
-  /nix/store/vv11ndp2k5s28vfcg9ilnbsy4v66ipvx-python3.14-xlsx2csv-0.8.7
+  /nix/store/d1wn94ba0ijxsz3mqj12wnz5vh2wmrlr-python3.14-pykmtronic-0.4.0 \
+  /nix/store/3pvl2713bc07g1b9p80gq0dbhciry2fg-python3.13-pykmtronic-0.4.0-dist \
+  /nix/store/b9ypmgmvcir49x4x8zk91zd2aarkdkqj-python3.14-pykmtronic-0.4.0-dist \
+  /nix/store/rbsvm2qbg16frqnpiws8aiq7y8blfsxw-python3.13-pykmtronic-0.4.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python314Packages.xlsx2csv
-- xlsx2csv
-- python313Packages.xlsx2csv
-- rlama
+- tests.home-assistant-components.kmtronic
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.pykmtronic
+- python313Packages.pykmtronic
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.xlsx2csv
-- xlsx2csv
-- python314Packages.xlsx2csv
-- rlama
+- tests.home-assistant-components.kmtronic
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pykmtronic
+- python314Packages.pykmtronic
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.xlsx2csv
-- python314Packages.xlsx2csv
-- rlama
-- xlsx2csv
+- python313Packages.pykmtronic
+- python314Packages.pykmtronic
