@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] ncmpcpp: fix darwin build
-Date: Fri, 27 Nov 2026 02:36:52 +0000
-Message-ID: <593944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncmpcpp: fix darwin build
+Date: Fri, 27 Nov 2026 02:36:53 +0000
+Message-ID: <593944.patch.8ea3691b4953@nixpkgs.nixlore.dev>
+In-Reply-To: <593944@nixpkgs.nixlore.dev>
+References: <593944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593944/commits/8ea3691b495371a4718429f0ba36cc03f3b85e64
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593543.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f0c7ee72a5e10e9cad82349eeb0c84dfe4fc2a23)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593944
-base-commit: 05bd5f4faa9db1c25f474a4e67c78f755d047d47
+ pkgs/by-name/nc/ncmpcpp/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/nc/ncmpcpp/package.nix b/pkgs/by-name/nc/ncmpcpp/package.nix
+index 275e95f68bcc..816e6d96c6ee 100644
+--- a/pkgs/by-name/nc/ncmpcpp/package.nix
++++ b/pkgs/by-name/nc/ncmpcpp/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   boost187,
+   libmpdclient,
+   ncurses,
+@@ -32,6 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-w3deSy71SWWD2kZKREowZh3KMNCBfBJbrjM0vW4/GrI=";
+   };
+ 
++  # fix darwin build
++  # https://github.com/ncmpcpp/ncmpcpp/issues/663
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/ncmpcpp/ncmpcpp/commit/10718bbfb69ad54d54324d3e4e86514815d4245c.patch";
++      excludes = [ "CHANGELOG.md" ];
++      hash = "sha256-aG+zGGpe0hUVUaBfMiPrcCeM1O7iIIgIs+50c3N1rYo=";
++    })
++  ];
++
+   enableParallelBuilding = true;
+ 
+   strictDeps = true;
