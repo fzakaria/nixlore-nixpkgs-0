@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-huggingface: 1.2.3 -> 1.3.0
-Date: Fri, 27 Nov 2026 12:00:00 +0000
-Message-ID: <594044.c7217718189@nixpkgs.nixlore.dev>
-In-Reply-To: <594044@nixpkgs.nixlore.dev>
-References: <594044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobgen: 0.50.0 -> 0.51.0
+Date: Fri, 27 Nov 2026 12:01:10 +0000
+Message-ID: <594045.c7217740905@nixpkgs.nixlore.dev>
+In-Reply-To: <594045@nixpkgs.nixlore.dev>
+References: <594045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594044#issuecomment-7217718189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594045#issuecomment-7217740905
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594044`
-Commit: [`2dcab2b24032c763d08687542556ef54f2e6bca7`](https://github.com/NixOS/nixpkgs/commit/2dcab2b24032c763d08687542556ef54f2e6bca7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2dcab2b24032c763d08687542556ef54f2e6bca7..pull/594044/head))
-Merge: [`19b94b34e597a7e3abd09e78460a1acc54e938c9`](https://github.com/NixOS/nixpkgs/commit/19b94b34e597a7e3abd09e78460a1acc54e938c9)
+Command: `nixpkgs-review pr 594045`
+Commit: [`301e99647b6ab05a38c3efc0e811315f93a38e1b`](https://github.com/NixOS/nixpkgs/commit/301e99647b6ab05a38c3efc0e811315f93a38e1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/301e99647b6ab05a38c3efc0e811315f93a38e1b..pull/594045/head))
+Merge: [`fa259c00d05e63ff975ad464f258407f4b6e9889`](https://github.com/NixOS/nixpkgs/commit/fa259c00d05e63ff975ad464f258407f4b6e9889)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45994178144/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45994068623/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6hlcilhpgqb89xq5vljakk1mxcz4xq8b-python3.14-langchain-huggingface-1.3.0 \
-  /nix/store/25s8najqxjwdhy2h191w8isv77wmcghp-python3.14-langchain-huggingface-1.3.0-dist \
-  /nix/store/lg1w60wjqf0q6111zl09czv7r4phbjhm-python3.13-langchain-huggingface-1.3.0-dist \
-  /nix/store/0bk6hzki01v2ppjc53mqrgq0313vssdi-python3.13-langchain-huggingface-1.3.0
+  /nix/store/i6gfqjy67dlhxlszdnh806qxiyk833dq-bobgen-0.51.0
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vmcbc6v0msz24qdnn3lqms09cr1qq0b4-python3.13-langchain-huggingface-1.3.0 \
-  /nix/store/ckgz6b8za9vxc5p0jxq6394l6mzr7c34-python3.13-langchain-huggingface-1.3.0-dist \
-  /nix/store/6mdbzkv1ms2dj8p2f1ij7nh7wllbf01r-python3.14-langchain-huggingface-1.3.0 \
-  /nix/store/khwqg6np66yxlscqghz0j3ppml8w2gmw-python3.14-langchain-huggingface-1.3.0-dist
+  /nix/store/c9g897m2pnalajy2h5fy012rdfdvw3n2-bobgen-0.51.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,31 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nycdac2zxasamq27yk8ckzks8yklrk1g-python3.14-langchain-huggingface-1.3.0-dist \
-  /nix/store/f998r1100d5x5wicqy0ld4sslqrwj073-python3.13-langchain-huggingface-1.3.0-dist \
-  /nix/store/y1lkrw79sikkic3b5byifyzf0mzpvb56-python3.13-langchain-huggingface-1.3.0 \
-  /nix/store/kr62jn04mn7jxswng83f8c5351p48k4s-python3.14-langchain-huggingface-1.3.0
+  /nix/store/vj3r144x98csnnhp6kax85hs1ka016h9-bobgen-0.51.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langchain-huggingface
-- python314Packages.langchain-huggingface
+- bobgen
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.langchain-huggingface
-- python313Packages.langchain-huggingface
+- bobgen
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langchain-huggingface
-- python314Packages.langchain-huggingface
+- bobgen
