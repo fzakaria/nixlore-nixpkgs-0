@@ -1,15 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.10.13 -> 0.10.14
-Date: Thu, 26 Nov 2026 23:49:50 +0000
-Message-ID: <593864.merged.1795736990@nixpkgs.nixlore.dev>
-In-Reply-To: <593864@nixpkgs.nixlore.dev>
-References: <593864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.boto3-stubs: 1.44.11 -> 1.44.12
+Date: Fri, 27 Nov 2026 00:04:30 +0000
+Message-ID: <593802.c7206147784@nixpkgs.nixlore.dev>
+In-Reply-To: <593802@nixpkgs.nixlore.dev>
+References: <593802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593864
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593802#issuecomment-7206147784
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4af5ea36a3778c7cc50f2b61f7d9761e12407e8f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593802`
+Commit: `c7fa1837fabec581214ac343684a15f5abaea9ab`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.boto3-stubs
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-wafv2
+- python313Packages.mypy-boto3-wafv2
+- aws-sam-cli
