@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-fonts: 0-unstable-2026-11-08 -> 0-unstable-2026-11-26
-Date: Fri, 27 Nov 2026 01:01:35 +0000
-Message-ID: <593931.patch.d2b41a979045@nixpkgs.nixlore.dev>
-In-Reply-To: <593931@nixpkgs.nixlore.dev>
-References: <593931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.3.1 -> 1.3.2
+Date: Fri, 27 Nov 2026 01:02:12 +0000
+Message-ID: <593921.c7206957201@nixpkgs.nixlore.dev>
+In-Reply-To: <593921@nixpkgs.nixlore.dev>
+References: <593921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593931/commits/d2b41a979045989df92d99a7b4fd91a353b5ce3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593921#issuecomment-7206957201
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-fonts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-fonts/package.nix b/pkgs/by-name/go/google-fonts/package.nix
-index ae64427c4082..937024768294 100644
---- a/pkgs/by-name/go/google-fonts/package.nix
-+++ b/pkgs/by-name/go/google-fonts/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "google-fonts";
--  version = "0-unstable-2026-11-08";
-+  version = "0-unstable-2026-11-26";
- 
-   # Adobe Blank is split out in a separate output,
-   # because it causes crashes with `libfontconfig`.
-@@ -21,8 +21,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "fonts";
--    rev = "5bb28733cec313b63fbd415b574b5ae35c8aa8b8";
--    hash = "sha256-jhJHGJNm3pPqDDcGr7y2oc9esVmCmBrS0xxY9KMfhuM=";
-+    rev = "5026800714d07231937d92eb4cceabf06e05d74e";
-+    hash = "sha256-fSyJ+yJOQbN+bW3sxWRtFACe7zv6nPUobrFof6KEoYo=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 593921`
+Commit: [`443048dd90bd14838a7effe46e36ce16b518520a`](https://github.com/NixOS/nixpkgs/commit/443048dd90bd14838a7effe46e36ce16b518520a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/443048dd90bd14838a7effe46e36ce16b518520a..pull/593921/head))
+Merge: [`6a3f8154c47fd48fa84bd2840e7744dbe37299f6`](https://github.com/NixOS/nixpkgs/commit/6a3f8154c47fd48fa84bd2840e7744dbe37299f6)
+
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/45919660590/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- meshcentral
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- meshcentral
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- meshcentral
