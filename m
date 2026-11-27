@@ -1,63 +1,76 @@
-From: "Noi0103" <noi0103@proton.me>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dhcpcd: add security patches
-Date: Fri, 27 Nov 2026 10:27:56 +0000
-Message-ID: <594054.patch.7277aec76dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <594054@nixpkgs.nixlore.dev>
-References: <594054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2026-08-07 -> 0-unstable-2026-11-26
+Date: Fri, 27 Nov 2026 10:28:30 +0000
+Message-ID: <593995.c7215927226@nixpkgs.nixlore.dev>
+In-Reply-To: <593995@nixpkgs.nixlore.dev>
+References: <593995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594054/commits/7277aec76dbeebb5160bd9719c5cba5faa44b3ae
-X-GitHub-Login: Noi0103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593995#issuecomment-7215927226
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These patches are included in the 10.5.0 release.
+## :white_check_mark: `nixpkgs-review` result
 
-Not-cherry-picked-because: unstable accepted potentially breaking changes
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 593995`
+Commit: [`fea9ae457f95307cec48717b049a2b1d38195ab4`](https://github.com/NixOS/nixpkgs/commit/fea9ae457f95307cec48717b049a2b1d38195ab4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fea9ae457f95307cec48717b049a2b1d38195ab4..pull/593995/head))
+Merge: [`1926264c4006d67adf47ff58ea8ccf032cd022b9`](https://github.com/NixOS/nixpkgs/commit/1926264c4006d67adf47ff58ea8ccf032cd022b9)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45980684608/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vwjpprg40wpzcdwp5rq5x063wbr6m0sc-eduke32-0-unstable-2026-11-26
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/kkcrzyzhxdjm59g9syc6l0sv720y5kk1-eduke32-0-unstable-2026-11-26
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6a43h35rksdh9fkfxnmai3jbgskr96pv-eduke32-0-unstable-2026-11-26
+```
 ---
- pkgs/by-name/dh/dhcpcd/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index 713b0342bbfa..9cdfe3c5fa0d 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   pkg-config,
-   udev,
-   freebsd,
-@@ -36,6 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
-     freebsd.libcasper
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2026-56113.patch";
-+      url = "https://github.com/NetworkConfiguration/dhcpcd/commit/5733d3c59a5651f64357ac11c98b4f39895c8d25.patch";
-+      hash = "sha256-vDqx5t51SaZnfcumvG0DKMj0XfcGAtQHRyBBlSuBtEg=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-56114.patch";
-+      url = "https://github.com/NetworkConfiguration/dhcpcd/commit/2f00c7bfc408b6582d331932dfa47829c4819029.patch";
-+      hash = "sha256-3T6rvq2bD9GksO5dmSlILWd/3p6EmIrRAiX5UNPpX90=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-56116.patch";
-+      url = "https://github.com/NetworkConfiguration/dhcpcd/commit/708b4a56bae080a5b18c2e0c4c6fbe103131a2b0.patch";
-+      hash = "sha256-c9z1HWMBTFCelo6QXuNssG1ltps3GESuQXH1dW+BHXk=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-56117.patch";
-+      url = "https://github.com/NetworkConfiguration/dhcpcd/commit/78ea09ed1633a583dbcde6e7bab9df4639ec8a34.patch";
-+      hash = "sha256-BS6JhYZN6VL5xh27VlW8BnmlTiRyUmv4gM6L0uLoGBo=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace hooks/dhcpcd-run-hooks.in --replace /bin/sh ${runtimeShell}
-   '';
+  :white_check_mark: 1 package built:
+
+- eduke32
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eduke32
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- eduke32
