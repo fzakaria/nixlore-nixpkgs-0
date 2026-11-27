@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Assimp 6.0.0 through 6.0.6 Out-of-Bounds Access via glTF2Exporter::ExportMeshes
-Date: Fri, 27 Nov 2026 14:01:22 +0000
-Message-ID: <594181@nixpkgs.nixlore.dev>
+Subject: Open5GS WebUI through 2.8.0 Privilege Escalation via /api/db/Account
+Date: Fri, 27 Nov 2026 14:01:32 +0000
+Message-ID: <594182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594182
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3716)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3717)
 
-## [CVE-2026-136198](https://tracker.security.nixos.org/suggestions/by-id/78680) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136198))
+## [CVE-2026-135691](https://tracker.security.nixos.org/suggestions/by-id/78719) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135691))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,23 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Assimp 6.0.0 through 6.0.6 Out-of-Bounds Access via glTF2Exporter::ExportMeshes**
-Assimp 6.0.0 through 6.0.6 contains an invalid mesh reference vulnerability in glTF2Exporter::ExportMeshes that causes out-of-bounds access when meshes without faces are skipped during export. Attackers can supply a PLY point cloud or degenerate glTF 2.0 TRIANGLE_STRIP model exported to gltf2 or glb2 to crash the application or trigger out-of-bounds memory reads and writes.
+**Open5GS WebUI through 2.8.0 Privilege Escalation via /api/db/Account**
+Open5GS WebUI through 2.8.0 contains an incorrect authorization vulnerability in webui/server/routes/db.js that allows authenticated user-role accounts to modify the Account model. Attackers can send PATCH /api/db/Account/<username> setting roles to admin, overwrite password hashes, delete accounts, and read hashes to gain full administrative control.
 
 ### References
 
-- https://github.com/assimp/assimp/issues/7059 (`issue-tracking`)
-- https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Exporter.cpp#L1215-L1219 (`technical-description`)
-- https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Exporter.cpp#L1553 (`technical-description`)
-- https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Exporter.cpp#L1486-L1505 (`technical-description`)
-- [VulnCheck Advisory: Assimp 6.0.0 through 6.0.6 Out-of-Bounds Access via glTF2Exporter::ExportMeshes](https://www.vulncheck.com/advisories/assimp-6.0.0-through-6.0.6-out-of-bounds-access-via-gltf2exporter-exportmeshes) (`third-party-advisory`)
+- [Pull Request #5034](https://github.com/open5gs/open5gs/pull/5034) (`patch`, `issue-tracking`)
+- [Patch Commit](https://github.com/open5gs/open5gs/commit/fe001033625a74cd23e8d78d234f8b76c8697c70) (`patch`)
+- https://github.com/open5gs/open5gs (`product`)
+- https://github.com/open5gs/open5gs/commit/78cb3cb004d798f226ead87f3600a31387c36975 (`patch`)
+- https://github.com/open5gs/open5gs/blob/v2.8.0/webui/server/routes/db.js#L19-L24 (`technical-description`)
+- [VulnCheck Advisory: Open5GS WebUI through 2.8.0 Privilege Escalation via /api/db/Account](https://www.vulncheck.com/advisories/open5gs-webui-through-2.8.0-privilege-escalation-via-api-db-account) (`third-party-advisory`)
 
 ## Affected packages
 
-- `assimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+assimp+in%3Atitle))
-  - 6.0.5@master
-  - 6.0.5@release-26.05
-  - 6.0.5@release-26.11
+- `open5gs-webui` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open5gs-webui+in%3Atitle))
+  - 2.8.0@master
+  - 2.8.0@release-26.05
+  - 2.8.0@release-26.11
+
+## Affected package maintainers
+
+@xddxdd, @Bot-wxt1221
 
 # Next steps
 
@@ -73,4 +78,4 @@ Assimp 6.0.0 through 6.0.6 contains an invalid mesh reference vulnerability in g
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594181
+GitHub: https://github.com/NixOS/nixpkgs/issues/594182
