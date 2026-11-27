@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 5.0.0 -> 5.0.3
-Date: Fri, 27 Nov 2026 23:47:33 +0000
-Message-ID: <594377.merged.1795823253@nixpkgs.nixlore.dev>
-In-Reply-To: <594377@nixpkgs.nixlore.dev>
-References: <594377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.43-unstable-2026-11-15 -> 0.0.43-unstable-2026-11-25
+Date: Fri, 27 Nov 2026 23:53:06 +0000
+Message-ID: <594320.merged.1795823586@nixpkgs.nixlore.dev>
+In-Reply-To: <594320@nixpkgs.nixlore.dev>
+References: <594320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594377
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594320
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8e5a87b8a44660bcc10a9c90dc7dbe4e44b9ad3.
+Merged into master as b1f300d34af0ba16d0882695989b8198791da60a.
