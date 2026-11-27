@@ -1,43 +1,30 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.triton.gpuCheck: fix build
-Date: Fri, 27 Nov 2026 16:29:00 +0000
-Message-ID: <594253.patch.57c4cfe00247@nixpkgs.nixlore.dev>
-In-Reply-To: <594253@nixpkgs.nixlore.dev>
-References: <594253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.14.30833 -> 3.15.14
+Date: Fri, 27 Nov 2026 16:32:03 +0000
+Message-ID: <594191.c7223372115@nixpkgs.nixlore.dev>
+In-Reply-To: <594191@nixpkgs.nixlore.dev>
+References: <594191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594253/commits/57c4cfe00247c5ed0f097626a9d6f6538a931205
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594191#issuecomment-7223372115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/development/python-modules/triton/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@sarahec wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index b01072c8e220..70b22145bebd 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -269,6 +269,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
- 
-       nativeBuildInputs = [
-         (python.withPackages (ps: [
-+          ps.cloudpickle
-           ps.expecttest
-           ps.scipy
-           ps.torchWithCuda
-@@ -353,6 +354,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-         "python/test/unit/language/test_core.py::test_scaled_dot[64-128-128-True-False-True-e4m3-fp16-4-16-1]"
-       ];
- 
-+      # import path conflict
-+      preCheck = ''
-+        rm -r python/triton
-+      '';
-+
-       enabledTestPaths = [
-         "python/test/unit"
-       ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sarahec is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
