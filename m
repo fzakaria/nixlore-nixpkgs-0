@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dialog: 1.3-20260107 -> 1.3-20260721
-Date: Fri, 27 Nov 2026 07:56:55 +0000
-Message-ID: <593124.merged.1795766215@nixpkgs.nixlore.dev>
-In-Reply-To: <593124@nixpkgs.nixlore.dev>
-References: <593124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_25: bump docker-containerd version
+Date: Fri, 27 Nov 2026 13:29:29 +0000
+Message-ID: <593071.c7219541294@nixpkgs.nixlore.dev>
+In-Reply-To: <593071@nixpkgs.nixlore.dev>
+References: <593071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593124
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593071#issuecomment-7219541294
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bb30f6b2f157f2c0680d91cb1419d4ae764c50e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593071`
+Commit: `3ed41e8fae4afbd9a88a8dfc2e9b921945f9526e`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- docker_25
