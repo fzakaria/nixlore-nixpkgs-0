@@ -1,75 +1,90 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] fluidsynth: add updateScript
-Date: Fri, 27 Nov 2026 22:23:20 +0000
-Message-ID: <594361.patch.d027570f94a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] fluidsynth: enable LADSPA, D-Bus, PipeWire and systemd support
+Date: Fri, 27 Nov 2026 22:23:21 +0000
+Message-ID: <594361.patch.fd57f01cd532@nixpkgs.nixlore.dev>
 In-Reply-To: <594361@nixpkgs.nixlore.dev>
 References: <594361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594361/commits/d027570f94a8efff8fe14e7ac6ea193cc3a89010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594361/commits/fd57f01cd53279397acb2b54c17a437f1caed335
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 7d36ee3fe8c93a6330ba319dd09ed70b33942e9d)
+(cherry picked from commit 79f07ee0d78b92a407e89e722511f1e8bfdc9982)
 ---
- pkgs/by-name/fl/fluidsynth/package.nix         |  6 ++++++
- .../fl/fluidsynth/update-signalsmith.sh        | 18 ++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100755 pkgs/by-name/fl/fluidsynth/update-signalsmith.sh
+ pkgs/by-name/fl/fluidsynth/package.nix | 41 ++++++++++++++++++++++----
+ 1 file changed, 36 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-index 1fa233e6557d..9bd11ac0cbff 100644
+index 9bd11ac0cbff..e557480dd5c2 100644
 --- a/pkgs/by-name/fl/fluidsynth/package.nix
 +++ b/pkgs/by-name/fl/fluidsynth/package.nix
-@@ -2,11 +2,13 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  _experimental-update-script-combinators,
+@@ -5,14 +5,30 @@
+   _experimental-update-script-combinators,
    alsa-lib,
    cmake,
++  dbus,
++  ladspa-header,
    libjack2,
    libpulseaudio,
    libsndfile,
-+  nix-update-script,
++  llvmPackages,
+   nix-update-script,
++  pipewire,
    pkg-config,
++  readline,
++  sdl3,
++  systemdLibs,
    testers,
    validatePkgConfig,
-@@ -93,6 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
-         versionCheck = true;
-       };
-     };
-+    updateScript = _experimental-update-script-combinators.sequence [
-+      (nix-update-script { })
-+      ./update-signalsmith.sh
-+    ];
-   };
+   versionCheckHook,
++  alsaSupport ? stdenv.hostPlatform.isLinux,
++  dbusSupport ? stdenv.hostPlatform.isLinux,
++  jackSupport ? true,
++  pipewireSupport ? stdenv.hostPlatform.isLinux,
++  pulseaudioSupport ? stdenv.hostPlatform.isLinux,
++  # GPL, and linked into libfluidsynth rather than just the CLI
++  readlineSupport ? false,
++  sdl3Support ? false,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+ }:
  
-   meta = {
-diff --git a/pkgs/by-name/fl/fluidsynth/update-signalsmith.sh b/pkgs/by-name/fl/fluidsynth/update-signalsmith.sh
-new file mode 100755
-index 000000000000..0176ac72985c
---- /dev/null
-+++ b/pkgs/by-name/fl/fluidsynth/update-signalsmith.sh
-@@ -0,0 +1,18 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=./. -i bash -p jq nix
-+
-+set -euo pipefail
-+
-+package_file="$(dirname "$0")/package.nix"
-+src=$(nix-build -A fluidsynth.src --no-out-link)
-+
-+awk '$1 == "GIT_REPOSITORY" { n = split($2, p, "/"); repo = p[n]; sub(/\.git$/, "", repo) }
-+     $1 == "GIT_TAG" { print repo, $2 }' "$src/signalsmith-audio-basics/CMakeLists.txt" |
-+  while read -r repo tag; do
-+    if ! grep -q "repo = \"$repo\";" "$package_file"; then
-+      echo "error: new signalsmith dependency $repo $tag, add it to $package_file" >&2
-+      exit 1
-+    fi
-+    hash=$(nix store prefetch-file --json --unpack "https://github.com/Signalsmith-Audio/$repo/archive/refs/tags/$tag.tar.gz" | jq -r .hash)
-+    sed -i "/repo = \"$repo\";/,/};/ { s|tag = \"[^\"]*\"|tag = \"$tag\"|; s|hash = \"[^\"]*\"|hash = \"$hash\"|; }" "$package_file"
-+  done
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,15 +59,30 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    libjack2
++    ladspa-header
+     libsndfile
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-    libpulseaudio
+-  ];
++  ++ lib.optional alsaSupport alsa-lib
++  ++ lib.optional dbusSupport dbus
++  ++ lib.optional jackSupport libjack2
++  ++ lib.optional pipewireSupport pipewire
++  ++ lib.optional pulseaudioSupport libpulseaudio
++  ++ lib.optional readlineSupport readline
++  ++ lib.optional sdl3Support sdl3
++  ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ]
++  ++ lib.optional systemdSupport systemdLibs;
+ 
+   cmakeFlags = [
++    (lib.cmakeBool "enable-alsa" alsaSupport)
++    (lib.cmakeBool "enable-dbus" dbusSupport)
++    (lib.cmakeBool "enable-jack" jackSupport)
++    (lib.cmakeBool "enable-ladspa" true)
++    (lib.cmakeBool "enable-openmp" true)
++    (lib.cmakeBool "enable-pipewire" pipewireSupport)
++    (lib.cmakeBool "enable-pulseaudio" pulseaudioSupport)
++    (lib.cmakeBool "enable-readline" readlineSupport)
++    (lib.cmakeBool "enable-sdl3" sdl3Support)
++    (lib.cmakeBool "enable-systemd" systemdSupport)
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SIGNALSMITH-LINEAR" finalAttrs.passthru.signalsmith.linear.outPath)
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SIGNALSMITH-DSP" finalAttrs.passthru.signalsmith.dsp.outPath)
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SIGNALSMITH-HILBERT" finalAttrs.passthru.signalsmith.hilbert.outPath)
