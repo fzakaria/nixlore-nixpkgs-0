@@ -1,10 +1,12 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/firefox: update policies reference documentation URL
-Date: Fri, 27 Nov 2026 09:26:44 +0000
-Message-ID: <594037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/firefox: update policies reference documentation URL
+Date: Fri, 27 Nov 2026 09:26:45 +0000
+Message-ID: <594037.patch.0d1dcc4fc17c@nixpkgs.nixlore.dev>
+In-Reply-To: <594037@nixpkgs.nixlore.dev>
+References: <594037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594037/commits/0d1dcc4fc17c3754517ce37f73ed271c765ca1d9
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,20 @@ Content-Transfer-Encoding: 8bit
 The current link leads to a page that explicitly claims not to be the current reference documentation anymore. Update to the currently authoritative documentation.
 
 Copied commit message from https://github.com/nix-community/home-manager/commit/5b76c5b8eec25fdbce4f43309b3ee10584374a26 out of laziness.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594037
-base-commit: 176f744b692ac142f30c836070ef17639875a7d2
+ nixos/modules/programs/firefox.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index 243231e51470..3e78af791557 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -78,7 +78,7 @@ in
+       description = ''
+         Group policies to install.
+ 
+-        See [Mozilla's documentation](https://mozilla.github.io/policy-templates/)
++        See [Mozilla's documentation](https://firefox-admin-docs.mozilla.org/reference/policies/)
+         for a list of available options.
+ 
+         This can be used to install extensions declaratively! Check out the
