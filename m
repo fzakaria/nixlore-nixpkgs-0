@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripwire: 0.6.10 -> 0.7.0
-Date: Fri, 27 Nov 2026 04:45:02 +0000
-Message-ID: <593782.c7210064127@nixpkgs.nixlore.dev>
-In-Reply-To: <593782@nixpkgs.nixlore.dev>
-References: <593782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.mypy-type-checker: 2026.6.0 -> 2026.8.0
+Date: Fri, 27 Nov 2026 04:48:18 +0000
+Message-ID: <593756.c7210108027@nixpkgs.nixlore.dev>
+In-Reply-To: <593756@nixpkgs.nixlore.dev>
+References: <593756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593782#issuecomment-7210064127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593756#issuecomment-7210108027
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 593782`
-Commit: [`27ad6af477766067d5c020721b2e537ac38fa38e`](https://github.com/NixOS/nixpkgs/commit/27ad6af477766067d5c020721b2e537ac38fa38e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27ad6af477766067d5c020721b2e537ac38fa38e..pull/593782/head))
-Merge: [`d51bb5be7494c100ca74f583740570e0cf760d4e`](https://github.com/NixOS/nixpkgs/commit/d51bb5be7494c100ca74f583740570e0cf760d4e)
+Command: `nixpkgs-review pr 593756`
+Commit: [`6494c3130764ca24bac646b961be0465ce015b90`](https://github.com/NixOS/nixpkgs/commit/6494c3130764ca24bac646b961be0465ce015b90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6494c3130764ca24bac646b961be0465ce015b90..pull/593756/head))
+Merge: [`65c8e936453174aa1a34b42262ae963c77baaec4`](https://github.com/NixOS/nixpkgs/commit/65c8e936453174aa1a34b42262ae963c77baaec4)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45939924985/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45940698583/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/c5582175x1qijq10sqmjgjq8cxxrld3f-ripwire-0.7.0
+  /nix/store/l433yh85l6snpmyfzwhhm6imy0177707-vscode-extension-ms-python-mypy-type-checker-2026.8.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kxxq3ppb8pd3ilqw6p535pddnr461vsd-ripwire-0.7.0
+  /nix/store/4kd6l75h9mfz3vvs8dy7vaiicgz8jddq-vscode-extension-ms-python-mypy-type-checker-2026.8.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1nqii5gj60mh97bfp8g64wcgzmg364wf-ripwire-0.7.0
+  /nix/store/5lbqjyfkaqfscvvgadclqwjkc6n5nvyr-vscode-extension-ms-python-mypy-type-checker-2026.8.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ripwire
+- vscode-extensions.ms-python.mypy-type-checker
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- ripwire
+- vscode-extensions.ms-python.mypy-type-checker
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- ripwire
+- vscode-extensions.ms-python.mypy-type-checker
