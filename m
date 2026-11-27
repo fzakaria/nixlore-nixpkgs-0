@@ -1,51 +1,43 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.snowflake-cli: allow building in the sandbox on Darwin
-Date: Fri, 27 Nov 2026 18:02:20 +0000
-Message-ID: <594284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.snowflake-cli: allow building in the sandbox on Darwin
+Date: Fri, 27 Nov 2026 18:02:21 +0000
+Message-ID: <594284.patch.2b9f8fb5a850@nixpkgs.nixlore.dev>
+In-Reply-To: <594284@nixpkgs.nixlore.dev>
+References: <594284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594284/commits/2b9f8fb5a8503394dfcb4d91dcc87dd02fb0089f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `__allowDarwinLocalNetworking = true` and disabled one test to allow building in the sandbox (as in when people run `gha-nixpkgs-review` that uses the sandbox by default).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594284
-base-commit: aa08d4231997e33ca5f51f9429447f7a5d19ab58
+ pkgs/by-name/sn/snowflake-cli/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+index 4ec8f6aaeeac..3aebd0a5b591 100644
+--- a/pkgs/by-name/sn/snowflake-cli/package.nix
++++ b/pkgs/by-name/sn/snowflake-cli/package.nix
+@@ -137,6 +137,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Long macOS tmpdir path gets wrapped mid-assertion
+     "test_output_file_missing_parent_raises"
++
++    # AssertionError: assert 'None' == '2'
++    # (it's a race)
++    "test_executing_command_sends_project_definition_in_telemetry_data"
+   ];
+ 
+   disabledTestPaths = [
+@@ -183,6 +187,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --zsh <($out/bin/snow --show-completion zsh)
+   '';
+ 
++  # Required for testing in the sandbox
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     changelog = "https://github.com/snowflakedb/snowflake-cli/blob/${finalAttrs.src.tag}/RELEASE-NOTES.md";
+     homepage = "https://docs.snowflake.com/en/developer-guide/snowflake-cli-v2/index";
