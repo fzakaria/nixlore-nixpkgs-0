@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mattkang" <mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone: 0.3.54 -> 0.3.55
-Date: Fri, 27 Nov 2026 20:42:24 +0000
-Message-ID: <594233.merged.1795812144@nixpkgs.nixlore.dev>
-In-Reply-To: <594233@nixpkgs.nixlore.dev>
-References: <594233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.10.2 -> 0.11.0
+Date: Fri, 27 Nov 2026 20:56:34 +0000
+Message-ID: <594222.r6093276916@nixpkgs.nixlore.dev>
+In-Reply-To: <594222@nixpkgs.nixlore.dev>
+References: <594222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594233
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594222#pullrequestreview-6093276916
+X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee9de64bff7a3888d2b834eda15f8bba73bc31f8.
+Approved.
+
+Reviewed-by: mattkang <mattkang@users.noreply.github.com>
