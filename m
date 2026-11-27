@@ -1,34 +1,24 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gengetopt: enable parallel builds
-Date: Fri, 27 Nov 2026 18:19:57 +0000
-Message-ID: <594290.patch.ff8b3eeb41b3@nixpkgs.nixlore.dev>
-In-Reply-To: <594290@nixpkgs.nixlore.dev>
-References: <594290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.real-ladybug: fix build with GCC 16
+Date: Fri, 27 Nov 2026 18:21:31 +0000
+Message-ID: <594291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594290/commits/ff8b3eeb41b3d33e52d09a3dc5538605d3cbbfca
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gengetopt/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591051.
 
-diff --git a/pkgs/by-name/ge/gengetopt/package.nix b/pkgs/by-name/ge/gengetopt/package.nix
-index c8c2fd52839b..4746fb3d02cf 100644
---- a/pkgs/by-name/ge/gengetopt/package.nix
-+++ b/pkgs/by-name/ge/gengetopt/package.nix
-@@ -21,8 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
-     rm tests/test_conf_parser_save.sh
-   '';
- 
-+  enableParallelBuilding = true;
-   # test suite is not thread safe
--  enableParallelBuilding = false;
-+  enableParallelChecking = false;
-+  enableParallelInstalling = false;
- 
-   nativeBuildInputs = [
-     texinfo
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594291
+base-commit: 889509979a2d2277ad9370c5608e566b42d0a69d
