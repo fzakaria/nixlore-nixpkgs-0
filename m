@@ -1,42 +1,34 @@
 From: "Alessandro Suha" <plarpoon@zandark.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tutanota-desktop: 361.261006.0 -> 371.261123.0
-Date: Fri, 27 Nov 2026 13:31:39 +0000
-Message-ID: <594095.patch.8c655b4a981b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tutanota-desktop: add Plarpoon to maintainers
+Date: Fri, 27 Nov 2026 13:31:40 +0000
+Message-ID: <594095.patch.2931dfa40335@nixpkgs.nixlore.dev>
 In-Reply-To: <594095@nixpkgs.nixlore.dev>
 References: <594095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594095/commits/8c655b4a981b029affaa2c8274b6570e421d2dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594095/commits/2931dfa403356e2fa78c952c18df7ab8a44ec7b0
 X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tu/tutanota-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tu/tutanota-desktop/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index d0fba1dd0d6a..f44e52240769 100644
+index f44e52240769..7ce89e3743ac 100644
 --- a/pkgs/by-name/tu/tutanota-desktop/package.nix
 +++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -9,16 +9,16 @@
- 
- let
-   pname = "tutanota-desktop";
--  version = "361.261006.0";
-+  version = "371.261123.0";
- 
-   linuxSrc = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-QkBFjoX9Dcc1Gr6UAmMX4GmM0HMNwW9kK5y+xyOqFGg=";
-+    hash = "sha256-amk1qmbgkv9QebEwxtDpW7ploFF+ldvr2YXsXyrViWI=";
+@@ -29,7 +29,10 @@ let
+     changelog = "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-${version}";
+     license = lib.licenses.gpl3Only;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ s0ssh ];
++    maintainers = with lib.maintainers; [
++      s0ssh
++      Plarpoon
++    ];
+     mainProgram = "tutanota-desktop";
+     platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
    };
- 
-   darwinSrc = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-mac.dmg";
--    hash = "sha256-Mejw445xMxG+5Y+AFizy2JwGFdkxrKsPCchcB1Rrb74=";
-+    hash = "sha256-gFXs01HKMHh7njWT2FeB0JuIUZLEPam9mYKqRSWEKO0=";
-   };
- 
-   passthru.updateScript = ./update.sh;
