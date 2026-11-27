@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/manyfold: init; manyfold: init at 0.153.4
-Date: Thu, 26 Nov 2026 19:01:51 +0000
-Message-ID: <587670.r6079279405@nixpkgs.nixlore.dev>
-In-Reply-To: <587670@nixpkgs.nixlore.dev>
-References: <587670@nixpkgs.nixlore.dev>
+Subject: Re: tree-sitter-grammars.tree-sitter-markdown{,-inline}: update scripts update wrong hashes
+Date: Fri, 27 Nov 2026 09:14:49 +0000
+Message-ID: <587680.c7214453281@nixpkgs.nixlore.dev>
+In-Reply-To: <587680@nixpkgs.nixlore.dev>
+References: <587680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587670#pullrequestreview-6079279405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587680#issuecomment-7214453281
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> I think the core issue here is resolved by [#590959](https://github.com/NixOS/nixpkgs/pull/590959), does that look right?
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I've not reviewed it thoroughly, but yes, I think so!
