@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC through 26.07.0 Heap Out-of-Bounds Read via gf_rtp_parse_h264 STAP-A
-Date: Fri, 27 Nov 2026 14:01:50 +0000
-Message-ID: <594187@nixpkgs.nixlore.dev>
+Subject: Wallabag 2.0.0-beta.1 before 2.6.16 Missing Authorization via Annotation Creation
+Date: Fri, 27 Nov 2026 14:01:52 +0000
+Message-ID: <594188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594188
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3722)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3723)
 
-## [CVE-2026-136193](https://tracker.security.nixos.org/suggestions/by-id/78936) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136193))
+## [CVE-2026-136166](https://tracker.security.nixos.org/suggestions/by-id/78734) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-136166))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,31 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**GPAC through 26.07.0 Heap Out-of-Bounds Read via gf_rtp_parse_h264 STAP-A**
-GPAC through 26.07.0 contains a heap out-of-bounds read vulnerability in the STAP-A handling of gf_rtp_parse_h264 in rtp_depacketizer.c due to unchecked aggregation unit sizes. A malicious RTP sender or RTSP server can send STAP-A packets with oversized NAL unit lengths to disclose adjacent heap memory or crash the client.
+**Wallabag 2.0.0-beta.1 before 2.6.16 Missing Authorization via Annotation Creation**
+Wallabag from 2.0.0-beta.1 before 2.6.16 contains a missing authorization vulnerability that allows authenticated users to annotate other users' entries by referencing global entry IDs. Attackers can send requests to the /annotations/{entry} or /api/annotations/{entry} routes to inject annotations into victims' private entries, API output, and exports, and enumerate existing entry IDs.
 
 ### References
 
-- https://github.com/gpac/gpac/pull/4069 (`issue-tracking`, `patch`)
-- https://github.com/gpac/gpac/commit/3b85d68fd82f0fd761d200f6c25ee8c4d1484144 (`patch`)
-- https://github.com/gpac/gpac/commit/a86b27d198b91e61f5281f31875fb07b31595922 (`patch`)
-- https://github.com/gpac/gpac/blob/v26.07.0/src/ietf/rtp_depacketizer.c#L693-L727 (`technical-description`)
-- [VulnCheck Advisory: GPAC through 26.07.0 Heap Out-of-Bounds Read via gf_rtp_parse_h264 STAP-A](https://www.vulncheck.com/advisories/gpac-through-26.07.0-heap-out-of-bounds-read-via-gf-rtp-parse-h264-stap-a) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-q2r9-jqp3-5f26)](https://github.com/wallabag/wallabag/security/advisories/GHSA-q2r9-jqp3-5f26) (`vendor-advisory`)
+- https://github.com/wallabag/wallabag/commit/59a2e8043d867e5227d97abcf852958cebc491bd (`patch`)
+- [wallabag 2.6.16 Release Notes](https://github.com/wallabag/wallabag/releases/tag/2.6.16) (`release-notes`)
+- https://github.com/wallabag/wallabag/blob/2.6.15/src/Wallabag/AnnotationBundle/Controller/WallabagAnnotationController.php#L62-L67 (`technical-description`)
+- [VulnCheck Advisory: Wallabag 2.0.0-beta.1 before 2.6.16 Missing Authorization via Annotation Creation](https://www.vulncheck.com/advisories/wallabag-2.0.0-beta.1-before-2.6.16-missing-authorization-via-annotation-creation) (`third-party-advisory`)
 
 ## Affected packages
 
-- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
-  - 26.07.0@master
-  - 26.07.0@release-26.05
-  - 26.07.0@release-26.11
-- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
-  - 26.07.0-unstable-2026-11-18@master
-  - 26.07.0-unstable-2026-08-04@release-26.05
-  - 26.07.0-unstable-2026-11-18@release-26.11
-
-## Affected package maintainers
-
-@thesn10, @mgdelacroix
+- `wallabag` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wallabag+in%3Atitle))
+  - 2.6.14@master
+  - 2.6.14@release-26.05
+  - 2.6.14@release-26.11
 
 # Next steps
 
@@ -81,4 +73,4 @@ GPAC through 26.07.0 contains a heap out-of-bounds read vulnerability in the STA
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/594187
+GitHub: https://github.com/NixOS/nixpkgs/issues/594188
