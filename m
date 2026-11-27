@@ -1,23 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: fix loongarch64-linux build
-Date: Fri, 27 Nov 2026 07:46:32 +0000
-Message-ID: <591044.rc4716836509@nixpkgs.nixlore.dev>
-In-Reply-To: <591044.patch.d9300dd352d3@nixpkgs.nixlore.dev>
-References: <591044@nixpkgs.nixlore.dev> <591044.patch.d9300dd352d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dohq-artifactory: 1.0.1 -> 1.0.2
+Date: Fri, 27 Nov 2026 17:35:02 +0000
+Message-ID: <591033.c7224566536@nixpkgs.nixlore.dev>
+In-Reply-To: <591033@nixpkgs.nixlore.dev>
+References: <591033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591044#discussion_r4716836509
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591033#issuecomment-7224566536
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -59,9 +59,16 @@
->    enableRelocatedStaticLibs ?
->      stdenv.targetPlatform != stdenv.hostPlatform && !stdenv.targetPlatform.isWindows,
->  
-> +  # If enabled, use Hadrian's quick flavour.
-> +  enableQuickFlavour ?
+## `nixpkgs-review` result
 
-I'm not a big fan of building with the quick flavor (which is supposed to be for development only, I believe) in the first place - but exposing this as a separate argument to the builder feels even more wrong.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591033`
+Commit: `3c5494862926e730b068edb5466b4c1ed3243bfd`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.dohq-artifactory
+- python313Packages.dohq-artifactory
