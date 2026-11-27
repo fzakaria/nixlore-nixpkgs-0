@@ -1,29 +1,24 @@
-From: "Drew Davis" <drew@typeparameter.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oh-my-zsh: add typeparameter as maintainer
-Date: Fri, 27 Nov 2026 02:02:31 +0000
-Message-ID: <593940.patch.53ad050c6b71@nixpkgs.nixlore.dev>
-In-Reply-To: <593940@nixpkgs.nixlore.dev>
-References: <593940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] podman-desktop: 1.30.5 -> 1.30.7
+Date: Fri, 27 Nov 2026 02:11:08 +0000
+Message-ID: <593941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593940/commits/53ad050c6b71712ef7e16fde667d00865c7c0fb5
-X-GitHub-Login: typeparameter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oh/oh-my-zsh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.11`, triggered by a label in #591740.
 
-diff --git a/pkgs/by-name/oh/oh-my-zsh/package.nix b/pkgs/by-name/oh/oh-my-zsh/package.nix
-index 259211525c66..e353fa7628c6 100644
---- a/pkgs/by-name/oh/oh-my-zsh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-zsh/package.nix
-@@ -130,5 +130,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://ohmyz.sh/";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ typeparameter ];
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593941
+base-commit: 19adececdf981fc20d1013465f35b6d65f4c6a7a
