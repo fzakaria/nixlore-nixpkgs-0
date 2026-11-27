@@ -1,76 +1,61 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Noi0103" <Noi0103@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.16.2 -> 1.16.3
-Date: Fri, 27 Nov 2026 10:27:33 +0000
-Message-ID: <594002.c7215908941@nixpkgs.nixlore.dev>
-In-Reply-To: <594002@nixpkgs.nixlore.dev>
-References: <594002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.05] dhcpcd: add security patches
+Date: Fri, 27 Nov 2026 10:27:54 +0000
+Message-ID: <594054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594002#issuecomment-7215908941
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594054
+X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The unstable PR has not been backported https://github.com/NixOS/nixpkgs/pull/591315.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+This backport includes:
+- partial: https://github.com/NixOS/nixpkgs/pull/578179
+~~- full (except git conflicts): https://github.com/NixOS/nixpkgs/pull/591315~~
 
-Command: `nixpkgs-review pr 594002`
-Commit: [`a5e8c4621f2532d30e233635f08db377df51e662`](https://github.com/NixOS/nixpkgs/commit/a5e8c4621f2532d30e233635f08db377df51e662) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5e8c4621f2532d30e233635f08db377df51e662..pull/594002/head))
-Merge: [`eff9348f0eef9103ed71d195f38ae67cd302cee1`](https://github.com/NixOS/nixpkgs/commit/eff9348f0eef9103ed71d195f38ae67cd302cee1)
+The following is fixed in 10.5.0:
+- CVE-2026-56117
+- CVE-2026-56116
+- CVE-2026-56114
+- CVE-2026-56113
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45980423830/attempts/1
+## Things done
 
-Download packages from cache:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/x0qn2zc4amlsjsh9jdfif6bn3296vd9b-packer-1.16.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/qr2hpzvkj4a2wrkbhfa4zba619cvfz7c-packer-1.16.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/76xc5p66r5mzanvhmnl53jp0bl96gwqv-packer-1.16.3
-```
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- packer
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- packer
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- packer
+GitHub: https://github.com/NixOS/nixpkgs/pull/594054
+base-commit: 20d311ba58abef253d86c209e6ed8813e6f16a74
