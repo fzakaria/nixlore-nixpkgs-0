@@ -1,15 +1,52 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.27.0 -> 1.28.0
-Date: Fri, 27 Nov 2026 02:11:29 +0000
-Message-ID: <593413.merged.1795745489@nixpkgs.nixlore.dev>
-In-Reply-To: <593413@nixpkgs.nixlore.dev>
-References: <593413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4-qt: skip gui tests on darwin
+Date: Fri, 27 Nov 2026 02:43:41 +0000
+Message-ID: <593399.c7208378332@nixpkgs.nixlore.dev>
+In-Reply-To: <593399@nixpkgs.nixlore.dev>
+References: <593399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593413
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593399#issuecomment-7208378332
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2ced669bc364aaadc953d5891c0d3edb6f521a00.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593399`
+Commit: `5f96e243b95bcca9f48e804433e4e0dd0f4ab564`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- libtransmission_4
+- transmission_4
+- fragments
+- transmission_4-qt
+- transmission_4-gtk
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- fragments
+- libtransmission_4
+- transmission_4
+- transmission_4-gtk
+- transmission_4-qt
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- libtransmission_4
+- transmission_4
+- transmission_4-mac
+- transmission_4-qt
