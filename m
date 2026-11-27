@@ -1,17 +1,31 @@
-From: "kylemanna" <kylemanna@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ouster-sdk: 1.0.1 -> 2.0.0
-Date: Fri, 27 Nov 2026 15:28:39 +0000
-Message-ID: <594143.c7222104673@nixpkgs.nixlore.dev>
-In-Reply-To: <594143@nixpkgs.nixlore.dev>
-References: <594143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] incus-lts: 7.0.2 -> 7.0.2-unstable-2026-11-27
+Date: Fri, 27 Nov 2026 15:30:13 +0000
+Message-ID: <594215.c7222135989@nixpkgs.nixlore.dev>
+In-Reply-To: <594215@nixpkgs.nixlore.dev>
+References: <594215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594143#issuecomment-7222104673
-X-GitHub-Login: kylemanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594215#issuecomment-7222135989
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would prefer to merge the test fixes and patch clean-up here: https://github.com/NixOS/nixpkgs/pull/591646
+## `nixpkgs-review` result
 
-PTAL
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594215 --additional-package incus.tests`
+Commit: `41fa3c562d1d145700f803f8263ba45ac0d34013`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- incus.tests
+
+  ✅ 1 package built:
+
+- incus-lts
