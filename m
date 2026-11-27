@@ -1,15 +1,520 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozcdic-ut-personal-names: 0-unstable-2026-10-02 -> 0-unstable-2026-11-03
-Date: Fri, 27 Nov 2026 18:37:05 +0000
-Message-ID: <593951.merged.1795804625@nixpkgs.nixlore.dev>
-In-Reply-To: <593951@nixpkgs.nixlore.dev>
-References: <593951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matio: 1.5.30 -> 1.6.0
+Date: Fri, 27 Nov 2026 20:03:52 +0000
+Message-ID: <593969.c7227138615@nixpkgs.nixlore.dev>
+In-Reply-To: <593969@nixpkgs.nixlore.dev>
+References: <593969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593969#issuecomment-7227138615
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e00b239a6525703508d5cc811c9439a31ba0f64.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593969`
+Commit: `a1fbf083748ff48e33a88828404344e377342468`
+
+---
+### `x86_64-linux`
+
+  ⏩ 7 packages marked as broken and skipped:
+
+- haskellPackages.casadi-bindings-control
+- haskellPackages.casadi-bindings-core
+- haskellPackages.casadi-bindings-ipopt-interface
+- haskellPackages.casadi-bindings-snopt-interface
+- hqplayer-desktop
+- haskellPackages.dynobud
+- haskellPackages.casadi-bindings
+
+  ❌ 5 packages failed to build:
+
+- mathematica
+- mathematica-webdoc
+- mathematica-webdoc-cuda
+- mathematica-cuda
+- rayforge
+
+  ✅ 452 packages built:
+
+- appstream
+- btc-rpc-explorer
+- bluesky-pds
+- addwater
+- binary
+- cartridges
+- boatswain
+- bookworm
+- chatd
+- calls
+- autenticacao-gov-pt-bin
+- carburetor
+- chipass
+- commit
+- apx-gui
+- cemu
+- azahar
+- bazaar
+- cosmic-store
+- cine
+- daikhan
+- decibels
+- delfin
+- delineate
+- ctpv
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-user-indicator-redux
+- budgie-gsettings-overrides
+- budgie-systemmonitor-applet
+- budgie-analogue-clock-applet
+- budgie-control-center
+- dnf5
+- drum-machine
+- documenso
+- eartag
+- eloquent
+- devtoolbox
+- copyparty-most
+- bottles-unwrapped
+- copyparty-full-buggy
+- eden
+- epic-games-launcher
+- faugus-launcher
+- evince
+- flatpak
+- field-monitor
+- fotema
+- flare-signal
+- gamemode
+- gamepad-mirror
+- gancio
+- fractal
+- gdm-settings
+- errands
+- bambuddy
+- giara
+- flatpak-builder
+- bottles
+- gimp (gimpPlugins.gimp)
+- gimpPlugins.resynthesizer
+- gnome-calculator
+- gnome-console
+- gimpPlugins.lightning
+- gimpPlugins.gmic
+- gimp-with-plugins
+- gnome-extension-manager
+- gnome-logs
+- gitte
+- example-robot-data
+- coal
+- gnonograms
+- eiquadprog
+- dia
+- ente-desktop
+- gradia
+- hashes
+- gnome-feeds
+- gnome-builder
+- gnome-manuals
+- gnome-software
+- hieroglyphic
+- hydrapaper
+- identity
+- ignition
+- haruna
+- goverlay
+- imaginary
+- imgproxy
+- jrl-cmakemodules
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
+- kdePackages.appstream-qt (qt6Packages.appstream-qt)
+- iio-oscilloscope
+- haskellPackages.gi-vips
+- kdePackages.breeze
+- kdePackages.breeze-gtk
+- handbrake
+- kdePackages.dynamic-workspaces
+- kdePackages.frameworkintegration
+- kdePackages.karousel
+- kdePackages.discover
+- kde-rounded-corners
+- kdePackages.flatpak-kcm
+- kdePackages.krohnkite
+- kdePackages.kwin
+- kdePackages.kzones
+- kdePackages.oxygen
+- gnss-sdr
+- docuseal
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-integration
+- kara
+- denemo
+- kdePackages.plasma-login-manager
+- kdePackages.koi
+- kdePackages.plasma-welcome
+- kdePackages.plasma-workspace
+- kdePackages.powerdevil
+- kdePackages.kinfocenter
+- kdePackages.sierra-breeze-enhanced (qt6Packages.sierra-breeze-enhanced)
+- kdePackages.xdg-desktop-portal-kde
+- kdePackages.plasma-desktop
+- keypunch
+- kdePackages.plasma-bigscreen
+- kdePackages.plasma-pa
+- kdePackages.bluedevil
+- kdePackages.print-manager
+- kdePackages.kdeplasma-addons
+- klassy
+- casadi
+- crocoddyl
+- haskellPackages.casadi-bindings-internal
+- immich
+- kdePackages.plasma-mobile
+- letterpress
+- kodiPackages.libretro-gw
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- aligator
+- kodiPackages.libretro-genplus
+- libretro.beetle-saturn
+- kdePackages.plasma-setup
+- libretro.beetle-supafaust
+- lemmy-ui
+- kodiPackages.libretro-2048
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.beetle-psx
+- kwin-script-geometry-change
+- libretro.beetle-wswan
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.citra
+- libretro.bsnes-mercury-performance
+- librechat
+- kodiPackages.libretro-fuse
+- libfoundry
+- koito
+- libretro.beetle-vb
+- libretro.eightyone
+- libretro.dosbox
+- libretro.fbneo
+- libretro.cap32
+- libretro.flycast
+- libretro.fmsx
+- libretro.freechaf
+- kodiPackages.libretro-mgba
+- libretro.fuse
+- libretro.dosbox-pure
+- libretro.gearcoleco
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.irogb
+- libretro.jaxe
+- libretro.m2000
+- libretro.mame
+- libretro.fceumm
+- libretro.desmume2015
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.desmume
+- libretro.melonds
+- greenlight
+- libretro.mame2003
+- libretro.beetle-psx-hw
+- libretro.meteor
+- libretro.mgba
+- libretro.mrboom
+- labplot
+- libretro.beetle-supergrafx
+- libretro.nestopia
+- kodiPackages.libretro-snes9x
+- libretro.neocd
+- libretro.o2em
+- libretro.bsnes-mercury-balanced
+- libretro.fbalpha2012
+- kodiPackages.libretro-nestopia
+- libretro.pcsx2
+- libretro.mame2000
+- libretro.pd777
+- libretro.gambatte
+- libretro.mesen-s
+- libretro.pokemini
+- libretro.ppsspp
+- libretro.picodrive
+- libretro.prosystem
+- libretro.puae
+- libretro.puae2021
+- libretro.quicknes
+- libretro.same_cdi
+- libretro.sameboy
+- libretro.parallel-n64
+- libretro.freeintv
+- libretro.mame2016
+- libretro.snes9x
+- libretro.sameduck
+- libretro.snes9x2005
+- libretro.smsplus-gx
+- libretro.snes9x2010
+- libretro.prboom
+- libretro.pcsx-rearmed (libretro.pcsx_rearmed)
+- libretro.tgbdual
+- libretro.theodore
+- libretro.thepowdertoy
+- libretro.opera
+- libretro.twenty-fortyeight
+- libretro.uzem
+- libretro.stella2014
+- libretro.tic80
+- libretro.vecx
+- libretro.vice-x128
+- libretro.vice-x64
+- libretro.mesen
+- libretro.snes9x2002
+- libretro.vice-xcbm2
+- libretro.vice-xcbm5x0
+- libretro.vice-xpet
+- libretro.vice-xplus4
+- libretro.vice-xscpu64
+- libretro.nxengine
+- libretro.vba-next
+- libretro.x1
+- libretro.yabause
+- libretro.vice-x64sc
+- libretro.vice-x64dtv
+- libretro.stella
+- libretro.scummvm
+- libretro.virtualjaguar
+- libretro.snes9x2005-plus
+- libretro.vba-m
+- mangojuice
+- libretro.swanstation
+- libretro.dolphin
+- libretro.play
+- mangohud
+- matio
+- libretro.vice-xvic
+- mendingwall
+- lock
+- malcontent-ui
+- libretro.mupen64plus
+- livi
+- mmex
+- libretro.np2kai
+- maintainerr
+- netlify-cli
+- libretro.melondsds
+- chuckya
+- mim-solvers
+- metadata-cleaner
+- netpeek
+- palette
+- nero-umu
+- musicfree-desktop
+- ndcurves
+- pantheon.elementary-feedback
+- packet
+- opencloud-production
+- libretro.easyrpg
+- morphosis
+- pantheon.sideload
+- opencloud
+- pantheon.switchboard-plug-applications
+- discourse
+- pantheon.appcenter
+- oversteer
+- nocturne
+- pantheon.switchboard-plug-parental-controls
+- pantheon.elementary-onboarding
+- pantheon.switchboard-plug-about
+- nordic
+- pandora-launcher
+- papra
+- pineconemc-unwrapped
+- pinocchio
+- pineconemc
+- papers
+- plasma-panel-spacer-extended
+- plasma-panel-colorizer
+- atlauncher
+- manga-cli
+- prismlauncher-unwrapped
+- protonplus
+- proxsuite
+- previewqt
+- psitransfer
+- pantheon.elementary-monitor
+- discourseAllPlugins
+- millisecond
+- phosh
+- phosh-mobile-settings
+- parallel-launcher
+- pipeline
+- phrog
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- prismlauncher
+- pantheon.wingpanel-with-indicators
+- pantheon.elementary-greeter
+- python313Packages.casadi
+- python313Packages.eigenpy
+- python313Packages.coal
+- python313Packages.pinocchio
+- python313Packages.example-robot-data
+- python313Packages.ndcurves
+- python313Packages.pyvips
+- python313Packages.scooby
+- python313Packages.tsid
+- python314Packages.aerosandbox
+- python314Packages.aligator
+- python314Packages.casadi
+- python314Packages.coal
+- python314Packages.crocoddyl
+- python314Packages.eigenpy
+- python314Packages.emerge
+- python313Packages.proxsuite
+- python313Packages.nanoeigenpy
+- python314Packages.example-robot-data
+- python313Packages.piqp
+- python314Packages.emsutil
+- python314Packages.fast-simplification
+- python314Packages.nanoeigenpy
+- python314Packages.emmiai-noether
+- python314Packages.neuralfoil
+- python314Packages.pinocchio
+- python314Packages.piqp
+- python314Packages.proxsuite
+- python314Packages.gstools
+- python314Packages.pyvips
+- python314Packages.pyvista
+- python314Packages.ndcurves
+- python314Packages.scooby
+- python314Packages.tsid
+- python314Packages.mim-solvers
+- qgv
+- python314Packages.pykrige
+- raider
+- python314Packages.qpsolvers
+- refine
+- photoprism
+- retroarch
+- retroarch-bare
+- retroarch-free
+- retroarch-full
+- rnote
+- rocketchat-desktop
+- lanraragi
+- rubyPackages.ruby-vips (rubyPackages_3_4.ruby-vips)
+- rubyPackages_4_0.ruby-vips
+- mastodon
+- showtime
+- snippetpixie
+- snapweb
+- python313Packages.qpsolvers
+- stevia
+- python313Packages.aligator
+- python313Packages.crocoddyl
+- python313Packages.aerosandbox
+- python313Packages.neuralfoil
+- saldo
+- sushi
+- python313Packages.mim-solvers
+- setzer
+- tsid
+- tauno-monitor
+- typography
+- ueberzugpp
+- taisei
+- tsukimi
+- vala-language-server
+- vips
+- vipsdisp
+- ticketbooth
+- toppra
+- python313Packages.pyvista
+- warehouse
+- upscaler
+- tilix
+- python313Packages.emsutil
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- vscode-extensions.prince781.vala
+- utterly-nord-plasma
+- python313Packages.emmiai-noether
+- xdg-desktop-portal-termfilechooser
+- python313Packages.fast-simplification
+- xdg-desktop-portal-phosh
+- xapp-thumbnailers
+- zathura (zathuraPkgs.zathuraWrapper, zathura_mupdf)
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_core
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
+- python313Packages.gstools
+- zathura_poppler
+- zipline
+- wemeet
+- xdg-desktop-portal-shana
+- python313Packages.emerge
+- xdg-desktop-portal-xapp
+- waytrogen
+- superlight
+- ytfzf
+- waydroid-helper
+- xiphos
+- repath-studio
+- xdg-desktop-portal-luminous
+- tdarr
+- zrythm
+- streamcontroller
+- quiver-launcher-unwrapped
+- quiver-launcher
+- pleroma
+- python313Packages.pykrige
+- whisparr_3
+- alpaca
+- sure
+- convertx
+
+---
+
+rayforge
+<pre>        scan_state = ops.state(flipped_scan_idx)
+        assert scan_state is not None
+        assert scan_state.power == pytest.approx(0.66)
+        assert scan_state.feed_rate == pytest.approx(2000)
+
+        # Verify the geometry and power values were flipped correctly
+&gt;       assert ops.endpoint(move_idx) == pytest.approx(end_pt_overscan)
+E       assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
+E
+E         comparison failed. Mismatched elements: 1 / 3:
+E         Max absolute difference: 20.0
+E         Max relative difference: 0.5714285714285714
+E         Index | Obtained | Expected
+E         0     | 35.0     | 15.0 ± 1.5e-05
+
+rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py:750: AssertionError
+=========================== short test summary info ============================
+FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_unsplit_scanline - assert 10.0 == 0.0 ± 1.0e-12
+FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_overscan_and_flip_preserves_state - assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
+========== 2 failed, 6699 passed, 877 deselected in 232.52s (0:03:52) ==========</pre>
