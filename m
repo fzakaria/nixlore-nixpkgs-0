@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
-Date: Fri, 27 Nov 2026 21:41:32 +0000
-Message-ID: <594350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libyang: 3.13.6 -> 6.4.13
+Date: Fri, 27 Nov 2026 21:41:33 +0000
+Message-ID: <594350.patch.692198983fe8@nixpkgs.nixlore.dev>
+In-Reply-To: <594350@nixpkgs.nixlore.dev>
+References: <594350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594350/commits/692198983fe8939b3b7994d54bd267db020c2ea1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #585507.
+Changelog:
+https://github.com/CESNET/libyang/compare/v3.13.6...v6.4.13
+https://github.com/CESNET/libyang/releases/tag/v6.4.13
+https://github.com/CESNET/libyang/releases/tag/v5.8.6
+https://github.com/CESNET/libyang/releases/tag/v5.4.9
+https://github.com/CESNET/libyang/releases/tag/v4.2.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes CVE-2026-41401.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 71f0b838dd78e9199b0f82002cb43188ac1cf11e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594350
-base-commit: d4d7f15aabab969e900be44ac98d25f171951d2d
+ pkgs/by-name/li/libyang/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libyang/package.nix b/pkgs/by-name/li/libyang/package.nix
+index 1838497f1208..225d4a9ff0dc 100644
+--- a/pkgs/by-name/li/libyang/package.nix
++++ b/pkgs/by-name/li/libyang/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libyang";
+-  version = "3.13.6";
++  version = "6.4.13";
+ 
+   src = fetchFromGitHub {
+     owner = "CESNET";
+     repo = "libyang";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-rc/WdBCVZDwensqnVMrQXCPevLg0INidzN9Qwhqw2Mk=";
++    hash = "sha256-kykfPU7tGkPY2nYKGDDiOwKpheNvsnDST9bX7nCpKzM=";
+   };
+ 
+   outputs = [
