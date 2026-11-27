@@ -1,17 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-lts: 7.0.2 -> 7.0.2-unstable-2026-11-27
-Date: Fri, 27 Nov 2026 13:54:00 +0000
-Message-ID: <594056.c7220081385@nixpkgs.nixlore.dev>
-In-Reply-To: <594056@nixpkgs.nixlore.dev>
-References: <594056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] incus: 7.6.0 -> 7.7.0
+Date: Fri, 27 Nov 2026 13:57:37 +0000
+Message-ID: <594090.c7220156857@nixpkgs.nixlore.dev>
+In-Reply-To: <594090@nixpkgs.nixlore.dev>
+References: <594090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594056#issuecomment-7220081385
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594090#issuecomment-7220156857
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm ok with this, but I'll mention that stgraber gave me the impression using the branch wasn't recommended since it includes other changes that are staged for next release and not just security fixes.
+## `nixpkgs-review` result
 
-The alternative is this mess: https://github.com/zabbly/incus/commit/a72fd6337181d214c378ac1f888ab9dfc0fe28b7
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594090 --tests`
+Commit: `6c3d62f87c6870cb710d5427741a1f79ee4598a4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- incus.tests
+
+  ✅ 1 package built:
+
+- incus
