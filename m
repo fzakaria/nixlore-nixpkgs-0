@@ -1,53 +1,47 @@
-From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
+From: "evolve" <evolve@imp-network.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_yaziPlugins.relative-motions:_0-unstable-2025-07-09?= =?utf-8?q?_=E2=86=92_0-unstable-2026=E2=80=A6?=
-Date: Fri, 27 Nov 2026 22:05:42 +0000
-Message-ID: <594356@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_yaziPlugins.relative-motions:_0-unstable-2025-07-09?= =?utf-8?q?_=E2=86=92_0-unstable-2026-04-05?=
+Date: Fri, 27 Nov 2026 22:05:43 +0000
+Message-ID: <594356.patch.a662d33bede9@nixpkgs.nixlore.dev>
+In-Reply-To: <594356@nixpkgs.nixlore.dev>
+References: <594356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594356/commits/a662d33bede969825955f61bbb72c90a120aabdf
 X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…-04-05
-
 Upstream moved from dedukun/relative-motions.yazi to jormala/relative-motions.yazi because the owner didn't merge the PR.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594356
-base-commit: fc1935994266f49a3f0de0ff075e479d747ee63e
+ .../ya/yazi/plugins/relative-motions/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix b/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix
+index b426adadeb74..58312d322a9c 100644
+--- a/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix
+@@ -5,18 +5,18 @@
+ }:
+ mkYaziPlugin {
+   pname = "relative-motions.yazi";
+-  version = "0-unstable-2025-07-09";
++  version = "0-unstable-2026-04-05";
+ 
+   src = fetchFromGitHub {
+-    owner = "dedukun";
++    owner = "jormala";
+     repo = "relative-motions.yazi";
+-    rev = "a603d9ea924dfc0610bcf9d3129e7cba605d4501";
+-    hash = "sha256-9i6x/VxGOA3bB3FPieB7mQ1zGaMK5wnMhYqsq4CvaM4=";
++    rev = "d4f2003b90a6129847e17107df76ba43091c7755";
++    hash = "sha256-lyzwbs1u4qXuIamE31QAD6e22RPJxROs7Q/tuTkz12Q=";
+   };
+ 
+   meta = {
+     description = "Yazi plugin based about vim motions";
+-    homepage = "https://github.com/dedukun/relative-motions.yazi";
++    homepage = "https://github.com/jormala/relative-motions.yazi";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ khaneliman ];
+   };
