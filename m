@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openur-ffmpeg: 9.0.2.508 -> 9.1.0.534
-Date: Fri, 27 Nov 2026 08:56:29 +0000
-Message-ID: <590896.closed.1795769789@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 08:56:30 +0000
+Message-ID: <590896.reopened.1795769790@nixpkgs.nixlore.dev>
 In-Reply-To: <590896@nixpkgs.nixlore.dev>
 References: <590896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
