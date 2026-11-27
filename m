@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txtpbfmt: 0-unstable-2026-10-13 -> 0-unstable-2026-11-16
-Date: Fri, 27 Nov 2026 13:11:10 +0000
-Message-ID: <594089.patch.d14e1a17b7b2@nixpkgs.nixlore.dev>
-In-Reply-To: <594089@nixpkgs.nixlore.dev>
-References: <594089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.24.8 -> 18.25.1
+Date: Fri, 27 Nov 2026 13:11:59 +0000
+Message-ID: <594086.rc4719803330@nixpkgs.nixlore.dev>
+In-Reply-To: <594086.patch.bd19f13dd5c9@nixpkgs.nixlore.dev>
+References: <594086@nixpkgs.nixlore.dev> <594086.patch.bd19f13dd5c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594089/commits/d14e1a17b7b26c0a15f70652ae60e7a226d82557
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594086#discussion_r4719803330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tx/txtpbfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+> @@ -103,6 +107,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "--skip=operator_creates_resets_and_deletes_a_user"
+>      # timing-dependent: fails when the index reload is too fast to measure
+>      "--skip=end_history_is_not_starved_by_an_index_reload"
+> +    # the shim runs with PATH=/usr/bin:/bin, where the sandbox has no sleep
+> +    "--skip=a_shim_that_hangs_is_killed_with_its_children"
 
-diff --git a/pkgs/by-name/tx/txtpbfmt/package.nix b/pkgs/by-name/tx/txtpbfmt/package.nix
-index 71c3836ba823..616985f13da0 100644
---- a/pkgs/by-name/tx/txtpbfmt/package.nix
-+++ b/pkgs/by-name/tx/txtpbfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "txtpbfmt";
--  version = "0-unstable-2026-10-13";
-+  version = "0-unstable-2026-11-16";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "txtpbfmt";
--    rev = "7c8a61a7a736d9960cbc1142c7c0f6f4495dd323";
--    hash = "sha256-zisMN/RcMkv/GUkG4TLlC+5v9PLcnu/Wd6W3ZdlDXQw=";
-+    rev = "f6f26894e7692737e6cdcb6cd08c84c1a10664e1";
-+    hash = "sha256-VwdARtSU2o2d/LJZfl/yxYGACzkGHc0gXvxyw3liQnc=";
-   };
- 
-   vendorHash = "sha256-aeYa7a/oKH2dxXHRkkqyh7f04citRDGQxAaKQTJst4o=";
+I don't think that is the point, we could patch that but sleep usually means it is racy
