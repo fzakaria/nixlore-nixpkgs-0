@@ -1,51 +1,35 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mame: only wrap the emulator with Qt
-Date: Fri, 27 Nov 2026 19:22:40 +0000
-Message-ID: <594312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mame: wrap `mame` only
+Date: Fri, 27 Nov 2026 19:22:41 +0000
+Message-ID: <594312.patch.48e344f7c107@nixpkgs.nixlore.dev>
+In-Reply-To: <594312@nixpkgs.nixlore.dev>
+References: <594312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594312/commits/48e344f7c1076a29631d65b3469ae6c3d92f9e2b
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should decrease the closure size for `mame-tools`. None of the tools should need Qt at all.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594312
-base-commit: 0c08d75a1e6735054cfad1a121a4a7083dfe9034
+ pkgs/by-name/ma/mame/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mame/package.nix b/pkgs/by-name/ma/mame/package.nix
+index 0a9ee77cbe0c..bffc46c95d8d 100644
+--- a/pkgs/by-name/ma/mame/package.nix
++++ b/pkgs/by-name/ma/mame/package.nix
+@@ -193,6 +193,12 @@ stdenv.mkDerivation (finalAttrs: {
+       runHook postInstall
+     '';
+ 
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    wrapQtApp $out/bin/mame
++  '';
++
+   # man1 is the tools documentation, man6 is the emulator documentation
+   # Need to be done in postFixup otherwise multi-output hook will move it back to $out
+   postFixup = ''
