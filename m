@@ -1,95 +1,59 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.mbp2018-bridge-drv: drop
-Date: Fri, 27 Nov 2026 04:23:19 +0000
-Message-ID: <593962.patch.7bfb082fa691@nixpkgs.nixlore.dev>
-In-Reply-To: <593962@nixpkgs.nixlore.dev>
-References: <593962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crush: 0.101.0 -> 0.104.0
+Date: Fri, 27 Nov 2026 04:25:47 +0000
+Message-ID: <593963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593962/commits/7bfb082fa691771120c8e60582a59657637d596d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593963
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has not built since early 2024 (https://hydra.nixos.org/build/250954252).
----
- .../mbp2018-bridge-drv/default.nix            | 47 -------------------
- pkgs/top-level/linux-kernels.nix              |  3 +-
- 2 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
+Supersedes https://github.com/NixOS/nixpkgs/pull/593938
 
-diff --git a/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix b/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
-deleted file mode 100644
-index f0fe4fe13261..000000000000
---- a/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  stdenv,
--  kernel,
--  kernelModuleMakeFlags,
--  fetchFromGitHub,
--}:
--
--stdenv.mkDerivation {
--  pname = "mbp2018-bridge-drv";
--  version = "2020-01-31";
--
--  src = fetchFromGitHub {
--    owner = "MCMrARM";
--    repo = "mbp2018-bridge-drv";
--    rev = "b43fcc069da73e051072fde24af4014c9c487286";
--    sha256 = "sha256-o6yGiR+Y5SnX1johdi7fQWP5ts7HdDMqeju75UOhgik=";
--  };
--
--  nativeBuildInputs = kernel.moduleBuildDependencies;
--  makeFlags = kernelModuleMakeFlags;
--
--  buildPhase = ''
--    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
--      -j$NIX_BUILD_CORES M=$(pwd) modules $makeFlags
--  '';
--
--  installPhase = ''
--    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build  \
--      INSTALL_MOD_PATH=$out M=$(pwd) modules_install $makeFlags
--  '';
--
--  meta = {
--    description = "Driver for MacBook models 2018 and newer, which makes the keyboard, mouse and audio output work";
--    longDescription = ''
--      A driver for MacBook models 2018 and newer, implementing the VHCI (required for mouse/keyboard/etc.) and audio functionality.
--    '';
--    homepage = "https://github.com/MCMrARM/mbp2018-bridge-drv";
--    license = lib.licenses.gpl2Only;
--    platforms = [
--      "i686-linux"
--      "x86_64-linux"
--    ];
--    maintainers = [ lib.maintainers.hlolli ];
--    broken = kernel.kernelOlder "5.4";
--  };
--}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d5968afa402d..9c29bb14f34f 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -365,8 +365,6 @@ in
- 
-         tbs = callPackage ../os-specific/linux/tbs { };
- 
--        mbp2018-bridge-drv = callPackage ../os-specific/linux/mbp-modules/mbp2018-bridge-drv { };
--
-         nct6687d = callPackage ../os-specific/linux/nct6687d { };
- 
-         hid-fanatecff = callPackage ../os-specific/linux/hid-fanatecff { };
-@@ -597,6 +595,7 @@ in
-         deepin-anything-module = throw "the Deepin desktop environment and associated tools have been removed from nixpkgs due to lack of maintenance";
-         exfat-nofuse = throw "exfat-nofuse has been removed, all kernels > 5.8 come with built-in exfat support"; # added 2025-10-07
-         hid-nintendo = throw "hid-nintendo was added in mainline kernel version 5.16"; # Added 2023-07-30
-+        mbp2018-bridge-drv = throw "linuxPackages.mbp2018-bridge-drv was removed because it had been broken for years."; # Added 2026-11-26
-         sch_cake = throw "sch_cake was added in mainline kernel version 4.19"; # Added 2023-06-14
-         rtl8723bs = throw "rtl8723bs was added in mainline kernel version 4.12"; # Added 2023-06-14
-         rtl8821ce = throw "rtl8821ce has been removed due to lack of maintenance"; # Added 2026-07-22
+Changelog: https://github.com/charmbracelet/crush/releases/tag/v0.104.0
+Diff: https://github.com/charmbracelet/crush/compare/v0.101.0...v0.104.0
+
+- switch nativeCheckInputs from git to gitMinimal
+- skip TestKill_ShebangScriptChild on Darwin platform
+
+Assisted-by: Crush (copilot/gemini-4-neon)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593963
+base-commit: ed37ef6eb254bcdb958f4a3cbc5a51555736c177
