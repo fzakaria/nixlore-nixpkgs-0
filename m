@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gav: 0.9.0 -> 0.9.1, adopt
-Date: Fri, 27 Nov 2026 17:33:57 +0000
-Message-ID: <591064.merged.1795800837@nixpkgs.nixlore.dev>
-In-Reply-To: <591064@nixpkgs.nixlore.dev>
-References: <591064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.63.5 -> 0.65.6
+Date: Fri, 27 Nov 2026 17:34:51 +0000
+Message-ID: <591091.c7224563327@nixpkgs.nixlore.dev>
+In-Reply-To: <591091@nixpkgs.nixlore.dev>
+References: <591091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591064
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591091#issuecomment-7224563327
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57bcedefac272a15e01b9270a87fb91202f96f8e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591091`
+Commit: `c5c77ed64e319daec634823d06f3cd8ef9ced3b3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- metabase
