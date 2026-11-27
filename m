@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "telometto" <telometto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.testo: 0.4.0 -> 0.5.0
-Date: Tue, 24 Nov 2026 15:53:27 +0000
-Message-ID: <517122.merged.1795535607@nixpkgs.nixlore.dev>
-In-Reply-To: <517122@nixpkgs.nixlore.dev>
-References: <517122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qmk_hid, qmk-udev-rules: update versions, add telometto as maintainer
+Date: Fri, 27 Nov 2026 18:15:53 +0000
+Message-ID: <517243.c7225305635@nixpkgs.nixlore.dev>
+In-Reply-To: <517243@nixpkgs.nixlore.dev>
+References: <517243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517122
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517243#issuecomment-7225305635
+X-GitHub-Login: telometto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45950a9e7bc774c56e62d669af27c3e14ef8f68a.
+I don't understand why bother applying as maintainer if one doesn't have the time to follow-up.
