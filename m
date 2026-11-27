@@ -1,17 +1,29 @@
-From: "zax71" <zax71@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 19678 -> 19700
-Date: Fri, 27 Nov 2026 11:46:49 +0000
-Message-ID: <592346.c7217465658@nixpkgs.nixlore.dev>
-In-Reply-To: <592346@nixpkgs.nixlore.dev>
-References: <592346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.graphql-core: 3.2.13 -> 3.3.2; python3Packages.gql: 4.0.0 -> 4.4.0
+Date: Fri, 27 Nov 2026 14:51:45 +0000
+Message-ID: <592278.rc4720802645@nixpkgs.nixlore.dev>
+In-Reply-To: <592278.rc4699969550@nixpkgs.nixlore.dev>
+References: <592278@nixpkgs.nixlore.dev> <592278.rc4699969550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592346#issuecomment-7217465658
-X-GitHub-Login: zax71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592278#discussion_r4720802645
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice :) That’s my first merged PR <3
+> diff --git a/pkgs/development/python-modules/graphql-core/default.nix b/pkgs/development/python-modules/graphql-core/default.nix
+> @@ -2,38 +2,37 @@
+> [...]
+> -    substituteInPlace pyproject.toml \
+> -      --replace-fail ', "setuptools>=59,<85"' ""
+> -
+>      # avoid big pytest-benchmark dependency
+> -    substituteInPlace setup.cfg \
+> -      --replace-fail "addopts = --benchmark-disable" ""
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "addopts = \"--benchmark-disable\"" ""
 
-it’s amazing that stuff actually gets merged when it’s simpler, who would’ve guessed… on all my other PRs, people have pointed out issues that I don’t know enough about Nix to solve… Hey, maybe another year of learning 🤣
+I did! Unless I really misunderstood the assignment.
+
+https://github.com/user-attachments/assets/c659f5b2-a833-42c3-a2ee-9ea85adff453
