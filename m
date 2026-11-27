@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvproxy: 0.9.0 -> 0.9.1
-Date: Fri, 27 Nov 2026 18:32:02 +0000
-Message-ID: <594300.patch.88edbd200634@nixpkgs.nixlore.dev>
-In-Reply-To: <594300@nixpkgs.nixlore.dev>
-References: <594300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python314Packages.dicomweb-client: unbreak by patching for pillow 13 compatibility
+Date: Fri, 27 Nov 2026 18:32:35 +0000
+Message-ID: <594301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594300/commits/88edbd200634254b304fe79bd5d3d0ed329791b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gv/gvproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #591520.
 
-diff --git a/pkgs/by-name/gv/gvproxy/package.nix b/pkgs/by-name/gv/gvproxy/package.nix
-index 27db7f6adac5..cddbcbc72fa8 100644
---- a/pkgs/by-name/gv/gvproxy/package.nix
-+++ b/pkgs/by-name/gv/gvproxy/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gvproxy";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "gvisor-tap-vsock";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3vOREfNONdfpu/7QEOfBP/2jsjV4Fi+yesD1UD9I3ZU=";
-+    hash = "sha256-yc8kGAN0NWIY1xE4eWihJ0coPsXaNI7cswYYTGmJ5Hk=";
-   };
- 
-   vendorHash = null;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594301
+base-commit: 889509979a2d2277ad9370c5608e566b42d0a69d
