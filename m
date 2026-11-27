@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_25: bump docker-containerd version
-Date: Fri, 27 Nov 2026 13:58:57 +0000
-Message-ID: <593071.c7220184032@nixpkgs.nixlore.dev>
-In-Reply-To: <593071@nixpkgs.nixlore.dev>
-References: <593071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: enable structuredAttrs
+Date: Fri, 27 Nov 2026 15:39:28 +0000
+Message-ID: <593128.c7222324033@nixpkgs.nixlore.dev>
+In-Reply-To: <593128@nixpkgs.nixlore.dev>
+References: <593128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593071#issuecomment-7220184032
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593128#issuecomment-7222324033
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created https://github.com/moby/moby/pull/54300 to bump the containerd version in upstream, let's see if anyone bites.
+Thanks!
