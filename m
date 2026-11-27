@@ -1,13 +1,13 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "henkkuli" <henkkuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cc-wrapper: Fix response file escaping
-Date: Wed, 25 Nov 2026 22:01:07 +0000
-Message-ID: <516579.rc4701378835@nixpkgs.nixlore.dev>
-In-Reply-To: <516579.patch.a0f43a02ddbf@nixpkgs.nixlore.dev>
-References: <516579@nixpkgs.nixlore.dev> <516579.patch.a0f43a02ddbf@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 22:41:29 +0000
+Message-ID: <516579.rc4724168675@nixpkgs.nixlore.dev>
+In-Reply-To: <516579.rc4701378835@nixpkgs.nixlore.dev>
+References: <516579@nixpkgs.nixlore.dev> <516579.rc4701378835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516579#discussion_r4701378835
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516579#discussion_r4724168675
+X-GitHub-Login: henkkuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        echo '"'"${i//[\\\"]/\\&}"'"'
 > +    done
 
-We need `local LC_ALL=C` to prevent a multibyte character ending in 0x5C (backslash), like 許 = 0xB3 0x5C in `zh_TW.BIG5`, from evading the substitution.
-
-Could also be optimized using [array substitution](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html#:~:text=the%20substitution%20operation%20is%20applied%20to%20each%20member%20of%20the%20array%20in%20turn).
-
-```suggestion
-    local LC_ALL=C
-    (( $# == 0 )) || printf '"%s"\n' "${@//[\\\"]/\\&}"
-```
+I agree that array substitution is nicer here. I also forced the locale to be `LC_ALL=C` and updated the comment a little.
