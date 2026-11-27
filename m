@@ -1,17 +1,35 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable R8169_LEDS
-Date: Fri, 27 Nov 2026 19:42:31 +0000
-Message-ID: <594318.r6092724770@nixpkgs.nixlore.dev>
-In-Reply-To: <594318@nixpkgs.nixlore.dev>
-References: <594318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: add missing FHS dependencies for Snes9x
+Date: Fri, 27 Nov 2026 19:42:37 +0000
+Message-ID: <594308.c7226794233@nixpkgs.nixlore.dev>
+In-Reply-To: <594308@nixpkgs.nixlore.dev>
+References: <594308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594318#pullrequestreview-6092724770
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594308#issuecomment-7226794233
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1516 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594308`
+Commit: [`c594286b9322aa1bfda0a2b3a0c32b802088c36a`](https://github.com/NixOS/nixpkgs/commit/c594286b9322aa1bfda0a2b3a0c32b802088c36a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c594286b9322aa1bfda0a2b3a0c32b802088c36a..pull/594308/head))
+Merge: [`10f06f253eb6b242ec4a5a66d90c785cb4f94e56`](https://github.com/NixOS/nixpkgs/commit/10f06f253eb6b242ec4a5a66d90c785cb4f94e56)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46058285283/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- lutris-free
+- lutris
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
