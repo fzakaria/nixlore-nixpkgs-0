@@ -1,15 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.0
-Date: Fri, 27 Nov 2026 13:54:11 +0000
-Message-ID: <584562.c7220085065@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.3.13 -> 3.3.14
+Date: Sat, 28 Nov 2026 09:13:37 +0000
+Message-ID: <584560.merged.1795857217@nixpkgs.nixlore.dev>
+In-Reply-To: <584560@nixpkgs.nixlore.dev>
+References: <584560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7220085065
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584560
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 do you think this can be merged now?
+Merged into master as 826b39aadff56a3c06c8c0d88f8a1e875f6319c0.
