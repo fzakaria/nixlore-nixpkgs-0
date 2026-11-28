@@ -1,52 +1,55 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/{initrd-openvpn,incus}: guard glibc-specific paths
-Date: Sat, 28 Nov 2026 14:14:44 +0000
-Message-ID: <594581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/{initrd-openvpn,incus}: guard glibc-specific paths
+Date: Sat, 28 Nov 2026 14:14:45 +0000
+Message-ID: <594581.patch.c44c318d63d8@nixpkgs.nixlore.dev>
+In-Reply-To: <594581@nixpkgs.nixlore.dev>
+References: <594581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594581/commits/c44c318d63d8e83e5cb0d210e7f81fefd17cb79d
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `nixos/modules/system/boot/initrd-openvpn.nix`: only include `${pkgs.glibc}/lib/libresolv.so.2` and `libnss_dns.so.2` in `boot.initrd.systemd.storePaths` on glibc.
-- `nixos/modules/virtualisation/incus.nix`: guard `${pkgs.stdenv.cc.libc}/lib/gconv/*` apparmor rules on glibc.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594581
-base-commit: d0ba270a59050d3ba02a2032923d151aafd26c12
+ nixos/modules/system/boot/initrd-openvpn.nix | 4 +++-
+ nixos/modules/virtualisation/incus.nix       | 4 ++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/initrd-openvpn.nix b/nixos/modules/system/boot/initrd-openvpn.nix
+index d221a2c85827..8ff1f3e3c48f 100644
+--- a/nixos/modules/system/boot/initrd-openvpn.nix
++++ b/nixos/modules/system/boot/initrd-openvpn.nix
+@@ -58,10 +58,12 @@ in
+     ];
+ 
+     # Add openvpn and ip binaries to the initrd
+-    # The shared libraries are required for DNS resolution
++    # On glibc, the shared libraries are required for DNS resolution
+     boot.initrd.systemd.storePaths = [
+       "${pkgs.openvpn}/bin/openvpn"
+       "${pkgs.iproute2}/bin/ip"
++    ]
++    ++ optionals (pkgs.stdenv.hostPlatform.libc == "glibc") [
+       "${pkgs.glibc}/lib/libresolv.so.2"
+       "${pkgs.glibc}/lib/libnss_dns.so.2"
+     ];
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index e66f6ad87bd2..dcd8ad79bc53 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -403,9 +403,13 @@ in
+         # Allow incusd's various AA profiles to load dynamic libraries from Nix store
+         # https://discuss.linuxcontainers.org/t/creating-new-containers-vms-blocked-by-apparmor-on-nixos/21908/6
+         mr /nix/store/*/lib/**.so*,
++      ''
++      + lib.optionalString (pkgs.stdenv.hostPlatform.libc == "glibc") ''
+         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules,
+         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/,
+         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/gconv-modules-extra.conf,
++      ''
++      + ''
+ 
+         r /nix/store/*-etc-os-release,
+ 
