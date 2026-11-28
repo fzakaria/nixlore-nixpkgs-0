@@ -1,19 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: 14.5.1 -> 15.2.0
-Date: Thu, 26 Nov 2026 22:02:15 +0000
-Message-ID: <584393.r6080951760@nixpkgs.nixlore.dev>
-In-Reply-To: <584393@nixpkgs.nixlore.dev>
-References: <584393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/asterisk: allow merging confFiles definitions
+Date: Sat, 28 Nov 2026 08:17:14 +0000
+Message-ID: <584388.c7236484768@nixpkgs.nixlore.dev>
+In-Reply-To: <584388@nixpkgs.nixlore.dev>
+References: <584388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584393#pullrequestreview-6080951760
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584388#issuecomment-7236484768
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+Hmm, I think this is might not be right because the order for the config files definitely matters. and a section header might affect what comes later. Ideally we'd have a structured format (with lib.writers).
