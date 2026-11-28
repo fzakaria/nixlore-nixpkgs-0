@@ -1,40 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pharo: 10.3.4+3.884643b -> 10.3.13
-Date: Sat, 28 Nov 2026 11:43:14 +0000
-Message-ID: <584815.c7238737943@nixpkgs.nixlore.dev>
-In-Reply-To: <584815@nixpkgs.nixlore.dev>
-References: <584815@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 11:44:36 +0000
+Message-ID: <584815.rc4726829521@nixpkgs.nixlore.dev>
+In-Reply-To: <584815.patch.bc715caffe61@nixpkgs.nixlore.dev>
+References: <584815@nixpkgs.nixlore.dev> <584815.patch.bc715caffe61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584815#issuecomment-7238737943
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584815#discussion_r4726829521
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ph/pharo/package.nix b/pkgs/by-name/ph/pharo/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
+> The package only builds the vm (the pharo binary), not the pharo image or ide, so the version here is the vm version and not the pharo 14.0.0 that repology/wikidata reports. that mismatch is why nixpkgs-update kept failing: it tried to bump to 14.0.0, the url never existed and the source fetch failed.
 
-Command: `nixpkgs-review pr 584815`
-Commit: [`269b4e94b90c5e5960c2a3ced83c9a6125f076d1`](https://github.com/NixOS/nixpkgs/commit/269b4e94b90c5e5960c2a3ced83c9a6125f076d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/269b4e94b90c5e5960c2a3ced83c9a6125f076d1..pull/584815/head))
-Merge: [`4df972fa63760e66455888b1b5458c3b369fa631`](https://github.com/NixOS/nixpkgs/commit/4df972fa63760e66455888b1b5458c3b369fa631)
+would you mind fixing the update script to not run into this issue again in the future? maybe via the [git-updater](https://wiki.nixos.org/wiki/Nixpkgs/Automatic_Updates#Git_Updater)?
 
-Triggered by @jackrosenberg (56937175)
-Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/46140888853/attempts/1
+```suggestion
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+passthru.updateScript = ....;
 
-- pharo
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pharo
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```
