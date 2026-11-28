@@ -1,31 +1,30 @@
-From: "Percy Ma" <kecrily@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinycast: 0.12.15 -> 0.17.0
-Date: Sat, 28 Nov 2026 14:49:51 +0000
-Message-ID: <594592.patch.94299b3fa945@nixpkgs.nixlore.dev>
-In-Reply-To: <594592@nixpkgs.nixlore.dev>
-References: <594592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] teams-for-linux: 2.32.1 -> 2.33.1
+Date: Sat, 28 Nov 2026 14:50:07 +0000
+Message-ID: <594590.c7240968011@nixpkgs.nixlore.dev>
+In-Reply-To: <594590@nixpkgs.nixlore.dev>
+References: <594590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594592/commits/94299b3fa9458f6a4ce4cb67abd072a7a54af920
-X-GitHub-Login: kecrily
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594590#issuecomment-7240968011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinycast/sources.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@chvp wants to merge this PR.
 
-diff --git a/pkgs/by-name/ti/tinycast/sources.json b/pkgs/by-name/ti/tinycast/sources.json
-index 8c6e6ca1a4ea..54ce7c572761 100644
---- a/pkgs/by-name/ti/tinycast/sources.json
-+++ b/pkgs/by-name/ti/tinycast/sources.json
-@@ -1,5 +1,5 @@
- {
--  "version": "0.12.15",
--  "tag": "v0.12.15",
--  "hash": "sha256-Y46e+oJ1U+w4lb+GgKXcRDyUvBq/z8cjtwmN1vVIF24="
-+  "version": "0.17.0",
-+  "tag": "v0.17.0",
-+  "hash": "sha256-Wdq8L1fY/s/mdnyPKMHJpFUrlwBI+UVLM8Rrf30Fowk="
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chvp is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
