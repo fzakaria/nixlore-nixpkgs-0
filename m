@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc: "Failed to authenticate with Quick Unlock: Polkit authorisation failed"
-Date: Sat, 28 Nov 2026 20:30:05 +0000
-Message-ID: <591817.closed.1795897805@nixpkgs.nixlore.dev>
-In-Reply-To: <591817@nixpkgs.nixlore.dev>
-References: <591817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.24.0 -> 0.24.1
+Date: Sat, 28 Nov 2026 22:20:33 +0000
+Message-ID: <591821.c7246668148@nixpkgs.nixlore.dev>
+In-Reply-To: <591821@nixpkgs.nixlore.dev>
+References: <591821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591817
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591821#issuecomment-7246668148
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@NixOS/nixpkgs-merge-bot merge
