@@ -1,88 +1,50 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] edk2: 202608 -> 202611
-Date: Sat, 28 Nov 2026 23:13:31 +0000
-Message-ID: <594740.r6100494162@nixpkgs.nixlore.dev>
-In-Reply-To: <594740@nixpkgs.nixlore.dev>
-References: <594740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctranslate2: fix __structuredAttrs typo
+Date: Sat, 28 Nov 2026 23:13:38 +0000
+Message-ID: <594776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594740#pullrequestreview-6100494162
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594776
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 594740`
-Commit: `c2df9ed74ed312de7a4afa9e8b6660d64e5e593b`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  ✅ 45 packages built:
-
-- OVMF-amdsev
-- OVMF
-- OVMF-cloud-hypervisor
-- OVMF-inteltdx
-- OVMF-xen
-- edk2
-- edk2-uefi-shell
-- OVMFFull
-- appvm
-- goldboot
-- kraft
-- libguestfs (python314Packages.guestfs)
-- gnome-boxes
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- libvmi
-- mgmt
-- collectd
-- minikube
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- librenms
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- podman-bootc
-- prometheus-libvirt-exporter
-- python313Packages.guestfs
-- python313Packages.libvirt-python
-- python313Packages.xen
-- python314Packages.libvirt-python
-- xen (python314Packages.xen)
-- qemu_xen
-- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- quickemu
-- rubyPackages_4_0.ruby-libvirt
-- virt-manager
-- virt-top
-- vagrant
-- virt-viewer
-- virtnbdbackup
-- xen-guest-agent
-- field-monitor
-- virt-v2v
-- quickgui
-- diffoscope
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ✅ 7 packages built:
-
-- OVMF
-- OVMF-cloud-hypervisor
-- edk2-uefi-shell
-- edk2
-- goldboot
-- quickemu
-- OVMFFull
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/594776
+base-commit: 3dfa7671a72b844032057c977345b2bd24c4372e
