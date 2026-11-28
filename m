@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
-Date: Fri, 27 Nov 2026 05:47:55 +0000
-Message-ID: <550225.c7210954820@nixpkgs.nixlore.dev>
-In-Reply-To: <550225@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtsam: init at 4.3.0
+Date: Sat, 28 Nov 2026 19:31:25 +0000
+Message-ID: <550188.c7244607985@nixpkgs.nixlore.dev>
+In-Reply-To: <550188@nixpkgs.nixlore.dev>
+References: <550188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#issuecomment-7210954820
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550188#issuecomment-7244607985
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3544
+Dropped `enableParallelBuilding = true;` line, since https://github.com/NixOS/nixpkgs/pull/591426 is merged.
