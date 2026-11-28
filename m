@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sand4rt" <sand4rt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protolens: 0.3.6 -> 0.4.0
-Date: Sat, 28 Nov 2026 10:15:01 +0000
-Message-ID: <594396.c7237772665@nixpkgs.nixlore.dev>
-In-Reply-To: <594396@nixpkgs.nixlore.dev>
-References: <594396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimalender: init at 1.0.1
+Date: Sat, 28 Nov 2026 10:19:17 +0000
+Message-ID: <594293.rc4726553637@nixpkgs.nixlore.dev>
+In-Reply-To: <594293.rc4726203766@nixpkgs.nixlore.dev>
+References: <594293@nixpkgs.nixlore.dev> <594293.rc4726203766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594396#issuecomment-7237772665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594293#discussion_r4726553637
+X-GitHub-Login: sand4rt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@douzebis wants to merge this PR.
+> diff --git a/pkgs/by-name/vi/vimalender/package.nix b/pkgs/by-name/vi/vimalender/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "vimalender";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-6gg0M7zVe+b00ECstvetYBQfAF3SoS9H7cNrGJSU/bQ=";
+> +  };
+> +
+> +  vendorHash = "sha256-uwBJAqN4sIepiiJf9lCDumLqfKJEowQO2tOiSWD3Fig=";
+> +
+> +  ldflags = [
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: douzebis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: douzebis is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+fixed
