@@ -1,83 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvtop: 3.3.2 -> 3.4.0, merge nvtopPackages into a single package
-Date: Sat, 28 Nov 2026 06:30:20 +0000
-Message-ID: <586196.c7235336653@nixpkgs.nixlore.dev>
-In-Reply-To: <586196@nixpkgs.nixlore.dev>
-References: <586196@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 06:51:03 +0000
+Message-ID: <586196.rc4725905116@nixpkgs.nixlore.dev>
+In-Reply-To: <586196.rc4722560424@nixpkgs.nixlore.dev>
+References: <586196@nixpkgs.nixlore.dev> <586196.rc4722560424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196#issuecomment-7235336653
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196#discussion_r4725905116
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/nv/nvtop/package.nix b/pkgs/by-name/nv/nvtop/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    (lib.cmakeBool "V3D_SUPPORT" v3d)
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ]
+> +  ++ lib.optional nvidia autoAddDriverRunpath;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Done, I agree `lib.optionals` is less error-prone :)
 
-Command: `nixpkgs-review pr 586196`
-Commit: [`d6db0f3f1a0110a060a99e335e6c3e1786b97d59`](https://github.com/NixOS/nixpkgs/commit/d6db0f3f1a0110a060a99e335e6c3e1786b97d59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6db0f3f1a0110a060a99e335e6c3e1786b97d59..pull/586196/head))
-Merge: [`02c456466917907a6b2d44f36bc0c8550051a5d7`](https://github.com/NixOS/nixpkgs/commit/02c456466917907a6b2d44f36bc0c8550051a5d7)
-
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/46116472542/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 11 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- nvtopPackages.amd
-- nvtopPackages.enflame
-- nvtopPackages.full
-- nvtopPackages.intel
-- nvtopPackages.metax
-- nvtopPackages.msm
-- nvtopPackages.nvidia
-- nvtopPackages.panfrost
-- nvtopPackages.panthor
-- nvtopPackages.rockchip
-- nvtopPackages.v3d
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- nvtop
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-:fast_forward: 11 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- nvtopPackages.amd
-- nvtopPackages.enflame
-- nvtopPackages.full
-- nvtopPackages.intel
-- nvtopPackages.metax
-- nvtopPackages.msm
-- nvtopPackages.nvidia
-- nvtopPackages.panfrost
-- nvtopPackages.panthor
-- nvtopPackages.rockchip
-- nvtopPackages.v3d
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- nvtop
-- nixpkgs-manual
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- nvtopPackages.apple
-- nvtopPackages.full
-:white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- nvtop
+I usually don't touch these without a agreed guideline, though. Some people prefer `lib.optional`, and we end up undoing each other's changes (#206963).
