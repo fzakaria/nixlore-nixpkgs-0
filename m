@@ -1,27 +1,22 @@
 From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netexec: refactored code
-Date: Sat, 28 Nov 2026 14:30:03 +0000
-Message-ID: <509598.rc4727424186@nixpkgs.nixlore.dev>
-In-Reply-To: <509598.patch.a725c6a8268f@nixpkgs.nixlore.dev>
-References: <509598@nixpkgs.nixlore.dev> <509598.patch.a725c6a8268f@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 14:31:09 +0000
+Message-ID: <509598.r6098337220@nixpkgs.nixlore.dev>
+In-Reply-To: <509598@nixpkgs.nixlore.dev>
+References: <509598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509598#discussion_r4727424186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509598#pullrequestreview-6098337220
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
-> @@ -101,14 +81,25 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-> [...]
->      changelog = "https://github.com/Pennyw0rth/NetExec/releases/tag/v${finalAttrs.version}";
->      license = lib.licenses.bsd2;
-> -    maintainers = with lib.maintainers; [ vncsb ];
-> +    maintainers = with lib.maintainers; [
-> +      vncsb
-> +      letgamer
-> +    ];
->      mainProgram = "nxc";
+- Builds
+- Diffs look good to me
+- I tried to run it, but only very basic things
 
-This should probably also be it's own commit.
+As a summary and extension to what i have written below, maybe this could be cut in commits (since you worked on it maybe you have a better idea/overview what logical units are present):
+- maintainer changes
+- One for the dependencies, here we have refactoring when we move stuff from postPatch, but also changes that are not refactoring like unpinning, removing and adding dependencies, so this could not just one commit
+- One for enabling the tests.
