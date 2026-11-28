@@ -1,15 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] teams-for-linux: 2.32.1 -> 2.33.1
-Date: Sat, 28 Nov 2026 14:46:06 +0000
-Message-ID: <594590.c7240915952@nixpkgs.nixlore.dev>
-In-Reply-To: <594590@nixpkgs.nixlore.dev>
-References: <594590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arris: init at 2.002
+Date: Sat, 28 Nov 2026 14:47:09 +0000
+Message-ID: <594577.r6098454351@nixpkgs.nixlore.dev>
+In-Reply-To: <594577@nixpkgs.nixlore.dev>
+References: <594577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594590#issuecomment-7240915952
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594577#pullrequestreview-6098454351
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I must say i would unfortunately doubt that this meets our standards for inclusion: https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+
+Also i am at least skeptical whether our Automation/AI policy is actually followed: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency
