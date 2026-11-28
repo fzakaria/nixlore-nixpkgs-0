@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.odfdo: 3.27.3 -> 3.28.0
-Date: Sat, 28 Nov 2026 20:05:22 +0000
-Message-ID: <594693.patch.a33bd6a81e59@nixpkgs.nixlore.dev>
-In-Reply-To: <594693@nixpkgs.nixlore.dev>
-References: <594693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers: update vavakado
+Date: Sat, 28 Nov 2026 20:07:40 +0000
+Message-ID: <594694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594693/commits/a33bd6a81e5904afed81b937b9cf5c4984ed1248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/odfdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #594687.
 
-diff --git a/pkgs/development/python-modules/odfdo/default.nix b/pkgs/development/python-modules/odfdo/default.nix
-index feb2d1c69d90..d89d04321e08 100644
---- a/pkgs/development/python-modules/odfdo/default.nix
-+++ b/pkgs/development/python-modules/odfdo/default.nix
-@@ -10,14 +10,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "odfdo";
--  version = "3.27.3";
-+  version = "3.28.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jdum";
-     repo = "odfdo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iqxDbsmuIhM1cwhM36irCPWAPCc4rf0CDFg0A6JlCwQ=";
-+    hash = "sha256-CsG11r8dwUcNaW6n2QshyecygfQyajDZRxbk5pX5sS8=";
-   };
- 
-   build-system = [ uv-build ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594694
+base-commit: 8997d95141ecf422b7a37159bb473b688fe6f0f0
