@@ -1,19 +1,17 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.qc71_laptop: install module through modules_install
-Date: Fri, 27 Nov 2026 23:52:16 +0000
-Message-ID: <588440.c7230470782@nixpkgs.nixlore.dev>
-In-Reply-To: <588440@nixpkgs.nixlore.dev>
-References: <588440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: `__structuredAttrs` and split outputs
+Date: Sat, 28 Nov 2026 17:58:22 +0000
+Message-ID: <588426.c7243429347@nixpkgs.nixlore.dev>
+In-Reply-To: <588426@nixpkgs.nixlore.dev>
+References: <588426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440#issuecomment-7230470782
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588426#issuecomment-7243429347
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the new 6.1.193 kernel the module is still failing to build.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Since in theory it should be very easy with NixOS to switch from 6.1 LTS to 6.6, 6.12 or 6.18 LTS and the fact the module isn't maintained upstream, would we mark this module as broken for 6.1?
-
-As 6.1 and 6.6 have will be EOL in 2027-12, should users of this module be encourage to move to a newer LTS kernel (6.12 & 6.18 will be EOL in 2028-12)?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8086
