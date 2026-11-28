@@ -1,27 +1,65 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calver: New package
-Date: Sat, 28 Nov 2026 06:36:09 +0000
-Message-ID: <594457.c7235401105@nixpkgs.nixlore.dev>
-In-Reply-To: <594457@nixpkgs.nixlore.dev>
-References: <594457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.3
+Date: Sat, 28 Nov 2026 06:37:39 +0000
+Message-ID: <594460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594457#issuecomment-7235401105
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates `sherpa-onnx` to 2.0.3, the first 2.x release.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Upstream dropped the bundled espeak-ng and piper-phonemize TTS frontends
+(k2-fsa/sherpa-onnx#4055), so the patch that only silenced
+`-Werror=format-security` in espeak's build script is no longer needed, and
+the set of archives fetched by CMake changes with it: kaldi-hmm-gmm,
+kaldi-native-io and utf8proc are new, kaldi-native-fbank, kaldifst and
+kaldi-decoder moved, and cargs only came in through espeak-ng. Piper models
+now take phonemes from outside the library, which the release note records.
 
-Command: `nixpkgs-review pr 594457`
-Commit: `7cb97b073676fa80183f4b468e65ed0865e3d7a9`
+The Python output layout is unchanged and the existing offline recognition
+test still passes.
+
+Prepared with Codex CLI 0.171.0 (model auto/deepseek-v4.1-flash); reviewed
+before submission.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- calver
+GitHub: https://github.com/NixOS/nixpkgs/pull/594460
+base-commit: 2d649e0e2ea406cff0f3e12cf6b4cfdb56c441ff
