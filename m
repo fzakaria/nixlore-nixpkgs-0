@@ -1,36 +1,24 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lumafly: register scarab:// URL handler
-Date: Sat, 28 Nov 2026 19:11:26 +0000
-Message-ID: <594677.patch.f757c4e2a4e9@nixpkgs.nixlore.dev>
-In-Reply-To: <594677@nixpkgs.nixlore.dev>
-References: <594677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] procps{,-ng}: migrate package and wrapper to by-name
+Date: Sat, 28 Nov 2026 19:11:41 +0000
+Message-ID: <594678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594677/commits/f757c4e2a4e90047c4fd13e1d3068b43f3179f94
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lumafly/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592271.
 
-diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
-index d282f26257ad..e82a64d959f1 100644
---- a/pkgs/by-name/lu/lumafly/package.nix
-+++ b/pkgs/by-name/lu/lumafly/package.nix
-@@ -88,11 +88,12 @@ buildDotnetModule (finalAttrs: {
-     (makeDesktopItem {
-       desktopName = "Lumafly";
-       name = "lumafly";
--      exec = "Lumafly";
-+      exec = "Lumafly %U";
-       icon = "lumafly";
-       comment = "Cross platform mod manager for Hollow Knight written in Avalonia";
-       type = "Application";
-       categories = [ "Game" ];
-+      mimeTypes = [ "x-scheme-handler/scarab" ];
-     })
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594678
+base-commit: c9c8645e3b8ffaead3358c8c73ce9f8be08a5cc9
