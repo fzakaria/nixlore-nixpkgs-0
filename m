@@ -1,19 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive: avoid infinite recursion when overlaying binary packages
-Date: Fri, 27 Nov 2026 20:08:43 +0000
-Message-ID: <582310.r6092929447@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 04:39:25 +0000
+Message-ID: <582310.merged.1795840765@nixpkgs.nixlore.dev>
 In-Reply-To: <582310@nixpkgs.nixlore.dev>
 References: <582310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582310#pullrequestreview-6092929447
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582310
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Ah, sorry, I forgot about this... it's very sensible and it evaluates correctly. I suppose it now needs backporting to 26.11. My bad.
-
-Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
+Merged into master as 0a991ea7b132e93ba419179e2830e043a6bd4de5.
