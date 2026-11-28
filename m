@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
-Date: Sat, 28 Nov 2026 00:39:57 +0000
-Message-ID: <591727.c7231096049@nixpkgs.nixlore.dev>
-In-Reply-To: <591727@nixpkgs.nixlore.dev>
-References: <591727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supertux: 0.7.0 -> 0.7.0.2
+Date: Sat, 28 Nov 2026 19:54:04 +0000
+Message-ID: <591737.c7244887376@nixpkgs.nixlore.dev>
+In-Reply-To: <591737@nixpkgs.nixlore.dev>
+References: <591737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#issuecomment-7231096049
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591737#issuecomment-7244887376
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8082
+Huh? https://github.com/SuperTux/supertux/releases lists https://github.com/SuperTux/supertux/releases/tag/v0.7.0.1 as its newest release (at the time of this writing). Maybe they published `v0.7.0.2`, but removed it later?  Should we close this one so @r-ryantm can evaluate again and update to `v0.7.0.1`?
