@@ -1,54 +1,44 @@
-From: "daimond113" <daimond113@users.noreply.github.com>
+From: "daimond113" <contact@daimond113.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pesde: 0.7.4 -> 0.7.6, modernise
-Date: Sat, 28 Nov 2026 23:14:34 +0000
-Message-ID: <594778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pesde: 0.7.4 -> 0.7.6
+Date: Sat, 28 Nov 2026 23:14:35 +0000
+Message-ID: <594778.patch.679c80bb209f@nixpkgs.nixlore.dev>
+In-Reply-To: <594778@nixpkgs.nixlore.dev>
+References: <594778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594778/commits/679c80bb209fdf619f4d2cc368cbf3323fc2d3ef
 X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pesde-pkg/pesde/releases/tag/v0.7.5%2Bregistry.0.2.3
-https://github.com/pesde-pkg/pesde/releases/tag/v0.7.6%2Bregistry.0.2.4
-
-Most notably, fixes [GHSA-872f-xmg5-r9qw](https://github.com/pesde-pkg/pesde/security/advisories/GHSA-872f-xmg5-r9qw).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594778
-base-commit: c67007dcdae679c0986ec9485976d5c10d6edc69
+ pkgs/by-name/pe/pesde/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pe/pesde/package.nix b/pkgs/by-name/pe/pesde/package.nix
+index e4c6ba13d984..22618d7e8574 100644
+--- a/pkgs/by-name/pe/pesde/package.nix
++++ b/pkgs/by-name/pe/pesde/package.nix
+@@ -10,17 +10,17 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "pesde";
+-  version = "0.7.4";
++  version = "0.7.6";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pesde-pkg";
+     repo = "pesde";
+-    rev = "611c484ed26aa6a7151d5f2c85e5048012eefdac";
+-    hash = "sha256-4SF+k14QQGrkrJ0qYGY1khjQmm9gA6aLQjv5bAIe9gY=";
++    rev = "889d673a76b310abd2cc2e3eaf8a1571caabeb8e";
++    hash = "sha256-qwCdoAP6axC+ZH4WXX+4xy0+9oHFY4Irbj9xzcnh2iw=";
+   };
+ 
+-  cargoHash = "sha256-/jQmlkgWY6tqenwi/ceavGkz8BPwvx+DCzBjKA0w5ZU=";
++  cargoHash = "sha256-ELIXmphp+7lvWQsuUz2iyxhjQs0N3gzepQ4H8g13xg0=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
