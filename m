@@ -1,17 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] remind: 06.03.06 -> 06.03.09
-Date: Sat, 28 Nov 2026 06:52:08 +0000
-Message-ID: <594458.r6096348902@nixpkgs.nixlore.dev>
-In-Reply-To: <594458@nixpkgs.nixlore.dev>
-References: <594458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin: drop
+Date: Sat, 28 Nov 2026 06:56:23 +0000
+Message-ID: <594421.rc4725922395@nixpkgs.nixlore.dev>
+In-Reply-To: <594421.patch.aed803369ae8@nixpkgs.nixlore.dev>
+References: <594421@nixpkgs.nixlore.dev> <594421.patch.aed803369ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594458#pullrequestreview-6096348902
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594421#discussion_r4725922395
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -929,8 +928,10 @@ mapAliases {
+>    flattenReferencesGraph = warnAlias "'flattenReferencesGraph' has been renamed to 'flatten-references-graph'" flatten-references-graph; # Added 2026-02-08
+>    flclash = throw "'flclash' has been removed due to low number of users and lack of maintenance."; # Added 2026-08-17
+>    flint3 = flint; # Added 2025-09-21
+> -  floorp = throw "floorp has been replaced with floorp-bin, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
+> -  floorp-unwrapped = throw "floorp-unwrapped has been replaced with floorp-bin-unwrapped, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
+> +  floorp = throw "'floorp' has been removed, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
+> +  floorp-bin = throw "'floorp-bin' has been removed due to limited maintainer capacity to keep up with updates, as well as no committer beeing listed as maintainer."; # Added 2026-11-27
 
-Reviewed-by: afh <afh@users.noreply.github.com>
+```suggestion
+  floorp-bin = throw "'floorp-bin' has been removed due to limited maintainer capacity to keep up with updates, as well as no committer being listed as maintainer."; # Added 2026-11-27
+```
