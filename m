@@ -1,22 +1,28 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Fri, 27 Nov 2026 13:37:14 +0000
-Message-ID: <573943.rc4720053864@nixpkgs.nixlore.dev>
-In-Reply-To: <573943.rc4719670115@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev> <573943.rc4719670115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
+Date: Sat, 28 Nov 2026 13:37:33 +0000
+Message-ID: <573809.rc4727225808@nixpkgs.nixlore.dev>
+In-Reply-To: <573809.patch.ac4c597e2812@nixpkgs.nixlore.dev>
+References: <573809@nixpkgs.nixlore.dev> <573809.patch.ac4c597e2812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r4720053864
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#discussion_r4727225808
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -769,6 +769,8 @@ The above example can be migrated via the following structured code block:
->    It previously followed the global `security.pam.u2f.enable` and `security.pam.yubico.enable`.
->    The per-service options default to the global ones, so only configurations that disable them for `polkit-1` see a change.
->  
-> +- The D-Bus message buses no longer log "Ignoring duplicate name" warnings for most services. The buses now only read the system profile, and the packages in {option}`services.dbus.packages` are linked into it without their binaries. The session bus finds session services only through `XDG_DATA_DIRS`. Packages in {option}`environment.systemPackages` work as before. A session service is still found twice when the same package is installed in more than one profile, for example in {option}`environment.systemPackages` and a Home Manager profile.
+> diff --git a/pkgs/by-name/so/solidcraft/package.nix b/pkgs/by-name/so/solidcraft/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +
+> +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    wrapProgram $out/bin/solidcraft \
+> +      --suffix PATH : "${lib.makeBinPath [ zenity ]}"
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
 
-Done.
+nativeInstallCheckInputs = [ versionCheckHook ];
+doInstallCheck = true;
