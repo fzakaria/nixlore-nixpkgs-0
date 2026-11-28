@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.40.04 -> 6.42.00
-Date: Sat, 28 Nov 2026 04:39:09 +0000
-Message-ID: <584038.merged.1795840749@nixpkgs.nixlore.dev>
-In-Reply-To: <584038@nixpkgs.nixlore.dev>
-References: <584038@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.pyqt6
+Date: Sat, 28 Nov 2026 05:11:40 +0000
+Message-ID: <584033.c7234516454@nixpkgs.nixlore.dev>
+In-Reply-To: <584033@nixpkgs.nixlore.dev>
+References: <584033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584038
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584033#issuecomment-7234516454
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 966649f6f68943dbc7ca52a606d264618b20e250.
+Resolved by: https://github.com/NixOS/nixpkgs/pull/584657
+Hydra build: https://hydra.nixos.org/job/nixpkgs/unstable/python314Packages.pyqt6.aarch64-darwin
