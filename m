@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/routinator: After/Want network-online.target
-Date: Thu, 26 Nov 2026 17:33:25 +0000
-Message-ID: <544745.closed.1795714405@nixpkgs.nixlore.dev>
-In-Reply-To: <544745@nixpkgs.nixlore.dev>
-References: <544745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.21
+Date: Sat, 28 Nov 2026 11:14:14 +0000
+Message-ID: <544657.c7238417418@nixpkgs.nixlore.dev>
+In-Reply-To: <544657@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544745
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-7238417418
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've just learned about `.overrideAttrs` and `.override`, I'll make use of them later. Converting to draft for now
