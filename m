@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dawarich: use systemd socket activation for the web service
-Date: Sun, 22 Nov 2026 22:08:26 +0000
-Message-ID: <583807.merged.1795385306@nixpkgs.nixlore.dev>
-In-Reply-To: <583807@nixpkgs.nixlore.dev>
-References: <583807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubberband: `__structuredAttrs`, `strictDeps`, `dev` output
+Date: Sat, 28 Nov 2026 17:58:25 +0000
+Message-ID: <583792.c7243429917@nixpkgs.nixlore.dev>
+In-Reply-To: <583792@nixpkgs.nixlore.dev>
+References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583807
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792#issuecomment-7243429917
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86076dbdea24505327adce8486a35ad7b77329a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8086
