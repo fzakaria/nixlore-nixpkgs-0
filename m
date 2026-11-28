@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgedit-gfls: 0.5.0 -> 0.5.1
-Date: Sat, 28 Nov 2026 02:50:42 +0000
-Message-ID: <594051.merged.1795834242@nixpkgs.nixlore.dev>
-In-Reply-To: <594051@nixpkgs.nixlore.dev>
-References: <594051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clairvoyant: 3.1.12 -> 3.1.14
+Date: Sat, 28 Nov 2026 14:46:31 +0000
+Message-ID: <594026.closed.1795877191@nixpkgs.nixlore.dev>
+In-Reply-To: <594026@nixpkgs.nixlore.dev>
+References: <594026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594051
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594026
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b28390c75d9e526c6788080175890fb8d297ac6.
+Closed without merging.
