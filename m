@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake.setupHook: make parallel checking and installing follow parallel building
-Date: Sat, 28 Nov 2026 19:14:24 +0000
-Message-ID: <591426.merged.1795893264@nixpkgs.nixlore.dev>
-In-Reply-To: <591426@nixpkgs.nixlore.dev>
-References: <591426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: fix loongarch64-linux build
+Date: Sat, 28 Nov 2026 22:01:34 +0000
+Message-ID: <591421.c7246442533@nixpkgs.nixlore.dev>
+In-Reply-To: <591421@nixpkgs.nixlore.dev>
+References: <591421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591426
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591421#issuecomment-7246442533
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as df563b600c5b2170eca9fbf008f970cf8e0fd615.
+Maybe this is related to LoongArch Electron builds having [`link_pulseaudio = true`](https://github.com/darkyzhou/electron/blob/a6e85a3c0e9ff8fd4508a9b6f31d1cd47d006aa0/build/args/release.gn#L40)?
