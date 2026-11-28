@@ -1,52 +1,50 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.pyytlounge: 3.4.0 -> 3.6.0
-Date: Sat, 28 Nov 2026 17:19:14 +0000
-Message-ID: <594645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.pyytlounge: 3.4.0 -> 3.6.0
+Date: Sat, 28 Nov 2026 17:19:15 +0000
+Message-ID: <594645.patch.0bc1b1d5c8a3@nixpkgs.nixlore.dev>
+In-Reply-To: <594645@nixpkgs.nixlore.dev>
+References: <594645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594645/commits/0bc1b1d5c8a39d240104ecd69e52832eaabb0fa5
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* 3.5.0: Generate unique device ID for each connection to allow simultaneous connections (@GlintsCraft)
-* 3.6.0: Video ID is now optional in SubtitlesTrackEvent as some 3rd party clients do not send it
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594645
-base-commit: 7d2e6e98eeead09f01649627a5643d5f2f717e57
+ pkgs/development/python-modules/pyytlounge/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyytlounge/default.nix b/pkgs/development/python-modules/pyytlounge/default.nix
+index 18d83566cf2a..7c274de5e002 100644
+--- a/pkgs/development/python-modules/pyytlounge/default.nix
++++ b/pkgs/development/python-modules/pyytlounge/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyytlounge";
+-  version = "3.4.0";
++  version = "3.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "FabioGNR";
+     repo = "pyytlounge";
+     tag = "v${version}";
+-    hash = "sha256-61RHCpkn5HLV3P5ZWQBXQOIsC3CdL33wHW1ga7WM4FI=";
++    hash = "sha256-3svUxE3WK07VZww5T5R8DLjY6/LYlIpL2NPNN7lgDbI=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -33,6 +33,10 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
++  pytestFlags = [
++    "tests/"
++  ];
++
+   meta = {
+     description = "Python YouTube Lounge API";
+     homepage = "https://github.com/FabioGNR/pyytlounge";
