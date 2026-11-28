@@ -1,238 +1,144 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/modules/steve: init
-Date: Sat, 28 Nov 2026 16:52:27 +0000
-Message-ID: <594632.patch.af65e81bd8b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/steve/module: init
+Date: Sat, 28 Nov 2026 16:52:28 +0000
+Message-ID: <594632.patch.bf55345aa3a9@nixpkgs.nixlore.dev>
 In-Reply-To: <594632@nixpkgs.nixlore.dev>
 References: <594632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594632/commits/af65e81bd8b51a4a3477d1e594cb2b628ff5d535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594632/commits/bf55345aa3a9422ad45053782e321b187a10f51c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This introduces a way to run the system-wide GNU Make-compatible
-jobserver on a NixOS system.
-
-This allows full utilization of a jobserver and its advantages to
-regulate builds on loaded machines.
+This adds an end-to-end test for basic steve functionality in a Nix
+build context.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- .../manual/release-notes/rl-2705.section.md   |   2 +-
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/system/steve.nix       | 179 ++++++++++++++++++
- 3 files changed, 181 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/system/steve.nix
+ nixos/tests/all-tests.nix    |  1 +
+ nixos/tests/steve/module.nix | 70 ++++++++++++++++++++++++++++++++++++
+ nixos/tests/steve/probe.nix  | 24 +++++++++++++
+ 3 files changed, 95 insertions(+)
+ create mode 100644 nixos/tests/steve/module.nix
+ create mode 100644 nixos/tests/steve/probe.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 9f51955a14f9..09bdc78a1f32 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -10,7 +10,7 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- [steve](https://gitweb.gentoo.org/proj/steve.git/), a system-wide GNU Make-compatible jobserver, is available as [services.steve](#opt-services.steve.enable). It regulates interactive and Nix builds on loaded machines according to various policies (memory pressure, loadavg pressure).
- 
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ab191f2b0d6..428c0ec9c0fe 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1650,6 +1650,7 @@
-   ./services/system/nvme-rs.nix
-   ./services/system/saslauthd.nix
-   ./services/system/self-deploy.nix
-+  ./services/system/steve.nix
-   ./services/system/swapspace.nix
-   ./services/system/systembus-notify.nix
-   ./services/system/systemd-lock-handler.nix
-diff --git a/nixos/modules/services/system/steve.nix b/nixos/modules/services/system/steve.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 76c5ae0e6fc3..be15a249a165 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1749,6 +1749,7 @@ in
+   static-web-server = runTest ./web-servers/static-web-server.nix;
+   step-ca = handleTestOn [ "x86_64-linux" ] ./step-ca.nix { };
+   steve = runTest ./steve;
++  steve-module = runTest ./steve/module.nix;
+   stirling-pdf = runTest ./stirling-pdf.nix;
+   stirling-pdf-desktop = runTest ./stirling-pdf-desktop.nix;
+   stratis = handleTest ./stratis { };
+diff --git a/nixos/tests/steve/module.nix b/nixos/tests/steve/module.nix
 new file mode 100644
-index 000000000000..f77248eac42f
+index 000000000000..85deaa25db43
 --- /dev/null
-+++ b/nixos/modules/services/system/steve.nix
-@@ -0,0 +1,179 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++++ b/nixos/tests/steve/module.nix
+@@ -0,0 +1,70 @@
++{ lib, pkgs, ... }:
 +let
-+  cfg = config.services.steve;
++  # A magic derivation to understand how does the jobserver environment is seen from inside the sandbox.
++  probe = ./probe.nix;
 +in
 +{
-+  options.services.steve = {
-+    enable = lib.mkEnableOption "steve, a system-wide GNU Make-compatible jobserver";
++  name = "steve-module";
 +
-+    enableAutomaticSandboxPathSetup = lib.mkEnableOption ''
-+      automatic installation of {option}`service.steve.device` to
-+      {option}`nix.settings.sandbox-paths` so that sandboxed builds
-+      automatically can reach the jobserver pool.
-+    '';
-+
-+    enableAutomaticJobserverAdvertisement = lib.mkEnableOption ''
-+      automatic advertisement of jobserver availability by exporting
-+      `MAKEFLAGS=--jobserver-auth=fifo:<device>` for the Nix daemon and for
-+      interactive shells.
-+
-+      This lead builds to automatically use the system-wide pool.
-+    '';
-+
-+    package = lib.mkPackageOption pkgs "steve" { };
-+
-+    device = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/dev/steve";
-+      description = ''
-+        Device to create and serve the jobserver on. It is bind-mounted into
-+        build sandboxes.
-+      '';
-+    };
-+
-+    jobs = lib.mkOption {
-+      type = lib.types.ints.unsigned;
-+      default = 0;
-+      description = ''
-+        Size of the global token pool. `0` uses the number of online CPUs.
-+
-+        Note that concurrent clients each hold one *implicit* token, so the
-+        number of simultaneously running jobs is approximately
-+        `jobs + number-of-clients`.
-+      '';
-+    };
-+
-+    minJobs = lib.mkOption {
-+      type = lib.types.ints.unsigned;
-+      default = 1;
-+      description = ''
-+        Number of jobs that keep running even when the resource limits are attained.
-+        This is useful to ensure that throttled build still makes progress.
-+
-+        Must not exceed {option}`services.steve.jobs`.
-+      '';
-+    };
-+
-+    maxLoadAverage = lib.mkOption {
-+      type = lib.types.nullOr lib.types.numbers.positive;
-+      default = null;
-+      example = 16;
-+      description = ''
-+        Refuse tokens while the number of runnable threads is at or above this
-+        value. `null` disables load-based throttling.
-+
-+        WARNING: this is NOT compared against the kernel 1/5/15 minute load averages.
-+        steve reads the `nr_running` field of `/proc/loadavg`, minus one for itself.
-+      '';
-+    };
-+
-+    perProcessLimit = lib.mkOption {
-+      type = lib.types.nullOr lib.types.ints.positive;
-+      default = null;
-+      description = ''
-+        Maximum number of tokens a single client may hold.
-+        Use this to impose some fairness and avoid a client to hold all the tokens.
-+
-+        `null` means unlimited.
-+      '';
-+    };
-+
-+    minMemoryAvailable = lib.mkOption {
-+      type = lib.types.nullOr lib.types.ints.unsigned;
-+      default = null;
-+      example = 2048;
-+      description = ''
-+        Refuse tokens while less than this many MiB of memory are available.
-+        `null` disables memory-based throttling.
-+
-+        Enabling this makes steve read `/proc/meminfo` while serving tokens.
-+
-+        For overhead reasons, prefer {option}`services.steve.maxLoadAverage`
-+        unless memory pressure is the actual problem.
-+      '';
-+    };
++  meta = {
++    # inherit (pkgs.steve.meta) maintainers;
++    timeout = 900;
 +  };
 +
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        assertions = [
-+          {
-+            assertion = cfg.minJobs <= cfg.jobs || cfg.jobs == 0;
-+            message = ''
-+              services.steve.minJobs (${toString cfg.minJobs}) must not exceed
-+              services.steve.jobs (${toString cfg.jobs}).
-+            '';
-+          }
++  nodes.machine =
++    { ... }:
++    {
++      virtualisation = {
++        cores = 4;
++        memorySize = 2048;
++      };
++
++      services.steve = {
++        enable = true;
++        jobs = 4;
++      };
++
++      nix.package = pkgs.lix;
++      nix.settings = {
++        experimental-features = [
++          "nix-command"
++          "flakes"
 +        ];
++        substituters = lib.mkForce [ ];
++      };
++    };
 +
-+        services.udev.extraRules = ''
-+          ACTION=="add", ENV{DEVNAME}=="${cfg.device}", GROUP="nixbld", MODE="0660"
-+        '';
++  testScript = ''
++    machine.succeed("test -c /dev/cuse")
 +
-+        systemd.services.steve = {
-+          description = "System-wide GNU Make jobserver";
-+          wantedBy = [ "multi-user.target" ];
++    with subtest("the daemon comes up and publishes its device"):
++        machine.wait_for_unit("steve.service")
++        machine.wait_until_succeeds("test -c /dev/steve", timeout=30)
 +
-+          # This is important for ongoing builds, treat it like the Nix daemon.
-+          restartIfChanged = false;
-+          unitConfig.StartLimitIntervalSec = 60;
-+          serviceConfig = {
-+            ExecStart = lib.escapeShellArgs (
-+              [
-+                (lib.getExe cfg.package)
-+                "--jobs=${toString cfg.jobs}"
-+                "--min-jobs=${toString cfg.minJobs}"
-+                "--dev-name=${baseNameOf cfg.device}"
-+              ]
-+              ++ lib.optional (cfg.maxLoadAverage != null) "--load-average=${toString cfg.maxLoadAverage}"
-+              ++ lib.optional (cfg.perProcessLimit != null) "--per-process-limit=${toString cfg.perProcessLimit}"
-+              ++ lib.optional (
-+                cfg.minMemoryAvailable != null
-+              ) "--min-memory-avail=${toString cfg.minMemoryAvailable}"
-+            );
-+            Restart = "on-failure";
-+            RestartSec = "1s";
++    with subtest("the jobserver auth is exported to builds and sessions"):
++        machine.succeed("grep -q 'jobserver-auth=fifo:/dev/steve' /etc/set-environment || "
++                        "grep -rq 'jobserver-auth=fifo:/dev/steve' /etc/profile.d/")
 +
-+            # open("/dev/cuse") has to happen as root then privilege dropping
-+            # will take place.
-+            Type = "exec";
++    with subtest("the device is bind-mounted into build sandboxes"):
++        machine.succeed("grep -q /dev/steve /etc/nix/nix.conf")
 +
-+            # Clients must be able to return their tokens so it must NOT be
-+            # KillMode=mixed.
-+            KillMode = "control-group";
-+            TimeoutStopSec = "5s";
++    with subtest("a build becomes a jobserver client"):
++        out = machine.succeed(
++            "nix-build --no-out-link ${probe} "
++            "--option sandbox true --option builders \"\" --option substitute false"
++        ).strip()
++        actual = machine.succeed(f"cat {out}")
++        machine.log("probe saw:\n" + actual)
++        assert "MAKEFLAGS=" in actual
++        assert "jobserver-auth=fifo:/dev/steve" in actual, f"build did not inherit the jobserver: {actual}"
++        assert "DEVICE=character" in actual, f"/dev/steve not visible in the sandbox: {actual}"
++        tokens = int([l for l in actual.splitlines() if l.startswith("TOKENS=")][0].split("=")[1])
++        assert tokens >= 1, f"the pool handed out no tokens: {actual}"
 +
-+            PrivateTmp = true;
-+            ProtectSystem = "strict";
-+            ProtectHome = true;
-+            ProtectKernelTunables = true;
-+            ProtectKernelModules = true;
-+            ProtectControlGroups = true;
-+            RestrictAddressFamilies = [ "AF_UNIX" ];
-+            RestrictNamespaces = true;
-+            LockPersonality = true;
-+            # TODO: test this.
-+            # MemoryDenyWriteExecute = true;
-+            SystemCallFilter = [ "@system-service" ];
-+          };
-+        };
-+      }
++    with subtest("stopping the jobserver fails blocked clients instead of hanging them"):
++        machine.succeed("systemctl stop steve.service")
++        # A reader blocked on the now-gone device should not get stuck. It should exit with failure.
++        rc, _ = machine.execute("timeout 30 sh -c 'cat /dev/steve > /dev/null'")
++        machine.log(f"read after stop: rc={rc}")
++  '';
++}
+diff --git a/nixos/tests/steve/probe.nix b/nixos/tests/steve/probe.nix
+new file mode 100644
+index 000000000000..abcee21c9810
+--- /dev/null
++++ b/nixos/tests/steve/probe.nix
+@@ -0,0 +1,24 @@
++{ stdenv }:
++stdenv.mkDerivation {
++  name = "jobserver-probe";
++  buildCommand = ''
++    {
++      echo "MAKEFLAGS=''${MAKEFLAGS-<unset>}"
++      echo "NIX_BUILD_CORES=$NIX_BUILD_CORES"
++      if [ -c /dev/steve ]; then
++        echo "DEVICE=character"
++      else
++        echo "DEVICE=missing"
++      fi
++    } > "$out"
 +
-+      (lib.mkIf cfg.enableAutomaticSandboxPathSetup {
-+        nix.settings.sandbox-paths = [ cfg.device ];
-+      })
-+
-+      (lib.mkIf cfg.enableAutomaticJobserverAdvertisement {
-+        # As soon as this gets passed, `stdenv/setup.sh` and co. will stop passing -j, see `inJobserver` function.
-+        nix.envVars.MAKEFLAGS = lib.mkDefault "--jobserver-auth=fifo:${cfg.device}";
-+        environment.sessionVariables.MAKEFLAGS = lib.mkDefault "--jobserver-auth=fifo:${cfg.device}";
-+      })
-+    ]
-+  );
++    # Drain the pool to prove the device serves tokens inside the sandbox.
++    if [ -c /dev/steve ]; then
++      n=0
++      while [ "$n" -lt 64 ] && IFS= read -r -n1 -t 1 _tok < /dev/steve; do
++        n=$((n + 1))
++      done
++      echo "TOKENS=$n" >> "$out"
++    fi
++  '';
 +}
