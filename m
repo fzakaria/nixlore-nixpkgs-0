@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Andre (Kay)" <kaayzouee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] antlr3_5: add kaayzouee as maintainer
-Date: Sat, 28 Nov 2026 20:17:56 +0000
-Message-ID: <594697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kaayzouee
+Date: Sat, 28 Nov 2026 20:17:57 +0000
+Message-ID: <594697.patch.4d275825fd4e@nixpkgs.nixlore.dev>
+In-Reply-To: <594697@nixpkgs.nixlore.dev>
+References: <594697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594697/commits/4d275825fd4e1bac0004e3694b9a27c312b8a6d7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593955.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d2273918c3d78bd8e42cdaec010eb1bdbf2977bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594697
-base-commit: da7a0a7bfe8e952586d41cce493602c3f3dbf211
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index af688190b8e4..930735c0bf5a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14987,6 +14987,12 @@
+     githubId = 168290368;
+     email = "luuk.machielse@gmail.com";
+   };
++  kaayzouee = {
++    name = "Andre";
++    email = "kaayzouee@gmail.com";
++    github = "kaayzouee";
++    githubId = 193052566;
++  };
+   kachick = {
+     email = "kachick1@gmail.com";
+     github = "kachick";
