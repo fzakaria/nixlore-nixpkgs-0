@@ -1,30 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 158.0.4370.33 -> 158.0.4370.45
-Date: Sat, 28 Nov 2026 21:33:16 +0000
-Message-ID: <594669.c7246102014@nixpkgs.nixlore.dev>
-In-Reply-To: <594669@nixpkgs.nixlore.dev>
-References: <594669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lumafly: 3.3.0.0 -> 3.3.0.0-unstable-2026-10-15, modernize
+Date: Sat, 28 Nov 2026 21:33:18 +0000
+Message-ID: <594677.c7246102414@nixpkgs.nixlore.dev>
+In-Reply-To: <594677@nixpkgs.nixlore.dev>
+References: <594677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594669#issuecomment-7246102014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594677#issuecomment-7246102414
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+@rohanssrao wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: rohanssrao is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rohanssrao is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
