@@ -1,19 +1,19 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-artwork.wallpapers: render simple-blue and simple-dark-gray at 5120x2880
-Date: Sat, 28 Nov 2026 20:19:54 +0000
-Message-ID: <573404.r6099931039@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 20:50:12 +0000
+Message-ID: <573404.c7245576411@nixpkgs.nixlore.dev>
 In-Reply-To: <573404@nixpkgs.nixlore.dev>
 References: <573404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573404#pullrequestreview-6099931039
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573404#issuecomment-7245576411
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Awesome! Can we fetch the SVG wallpapers from the branding repo then?
 
-@louwers and I just had a really nice chat. We have some ideas that could make improvements on what they have already done but I am recommending moving forward with what they have submitted as it is an all around positive improvement. When @louwers or I have time to make improvements we can come back and do so without holding up this PR.
+> Edit: when I add `width="5120" height="2880"` to the SVG, I can add it as a wallpaper without bluriness. So that's an option as well. Although ideally GNOME would render SVG screenshots at the resolution of the screen, not at some resolution embedded in the SVG.
 
-Reviewed-by: djacu <djacu@users.noreply.github.com>
+Has anyone looked into why this happens? This might be something worth reporting upstream if it's not already known.
