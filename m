@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: replace `aarch64-darwin` with `lib.platforms.darwin`
-Date: Thu, 26 Nov 2026 18:23:36 +0000
-Message-ID: <587726.rc4712180539@nixpkgs.nixlore.dev>
-In-Reply-To: <587726.patch.966bcd42c015@nixpkgs.nixlore.dev>
-References: <587726@nixpkgs.nixlore.dev> <587726.patch.966bcd42c015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morphe-desktop: init at 2.5.0
+Date: Sat, 28 Nov 2026 01:01:29 +0000
+Message-ID: <587727.r6094790678@nixpkgs.nixlore.dev>
+In-Reply-To: <587727@nixpkgs.nixlore.dev>
+References: <587727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587726#discussion_r4712180539
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587727#pullrequestreview-6094790678
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut-bin/build-from-dmg.nix b/pkgs/by-name/lo/losslesscut-bin/build-from-dmg.nix
+Approved.
 
-this file seems to have more related dead code
+Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
