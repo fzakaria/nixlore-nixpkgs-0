@@ -1,20 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.234.1 -> 1.235.0
-Date: Sat, 28 Nov 2026 13:08:42 +0000
-Message-ID: <593493.r6097942048@nixpkgs.nixlore.dev>
-In-Reply-To: <593493@nixpkgs.nixlore.dev>
-References: <593493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ant: restore JDK detection in launcher
+Date: Sat, 28 Nov 2026 14:56:16 +0000
+Message-ID: <593503.merged.1795877776@nixpkgs.nixlore.dev>
+In-Reply-To: <593503@nixpkgs.nixlore.dev>
+References: <593503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593493#pullrequestreview-6097942048
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593503
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested working.
-Though unless it's super urgent we may have a better chance at getting trivial version bumps merged by just waiting for r-ryantm, since we don't need to wait for a committer for r-ryantm PRs.
-
-Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
+Merged into master as 6e458c6702550725e348d0357c1fb88b66f296c0.
