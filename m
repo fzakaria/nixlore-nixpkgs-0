@@ -1,31 +1,15 @@
-From: "Peter Retzlaff" <pe.retzlaff@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hey-mail: remove peret as maintainer
-Date: Sat, 28 Nov 2026 16:53:38 +0000
-Message-ID: <594633.patch.be6894dfe009@nixpkgs.nixlore.dev>
-In-Reply-To: <594633@nixpkgs.nixlore.dev>
-References: <594633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable CUSE by default
+Date: Sat, 28 Nov 2026 16:53:57 +0000
+Message-ID: <594625.merged.1795884837@nixpkgs.nixlore.dev>
+In-Reply-To: <594625@nixpkgs.nixlore.dev>
+References: <594625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594633/commits/be6894dfe009a817457365827eb3a44f4fe1c421
-X-GitHub-Login: peret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594625
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hey-mail/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-index db13c4d9a51a..50145d7c21ce 100644
---- a/pkgs/by-name/he/hey-mail/package.nix
-+++ b/pkgs/by-name/he/hey-mail/package.nix
-@@ -175,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Desktop client for HEY email";
-     license = lib.licenses.unfree;
-     mainProgram = "hey-mail";
--    maintainers = [ lib.maintainers.peret ];
-+    maintainers = [ ];
-     platforms = [ "x86_64-linux" ];
-   };
- })
+Merged into staging-nixos as 4fe76a96263c42177f5c5acee62995b6ccccf1dd.
