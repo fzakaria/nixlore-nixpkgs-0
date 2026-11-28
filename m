@@ -1,49 +1,34 @@
-From: "Dan Kortschak" <dan@kortschak.io>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backintime-qt: don't bake the build PATH into the wrapper
-Date: Sat, 28 Nov 2026 20:55:08 +0000
-Message-ID: <594713.patch.ec670f827fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <594713@nixpkgs.nixlore.dev>
-References: <594713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] tutanota-desktop: 361.261006.0 -> 371.261123.0 + new maintainer
+Date: Sat, 28 Nov 2026 20:55:23 +0000
+Message-ID: <594703.c7245642574@nixpkgs.nixlore.dev>
+In-Reply-To: <594703@nixpkgs.nixlore.dev>
+References: <594703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594713/commits/ec670f827fcd06f28a502fd8655f939d8d132f6a
-X-GitHub-Login: kortschak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594703#issuecomment-7245642574
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The three "--prefix PATH" values in preFixup each ended in ":$PATH"
-inside double quotes and unescaped. preFixup runs in the builder, so
-bash expanded it there and the whole stdenv build PATH was baked into
-the wrapper. Mentioning $PATH was redundant anyway, because makeWrapper
---prefix already prepends to the PATH the process inherits at runtime.
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/issues/594461
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594703 --tests`
+Commit: `6724ad6f9ebbf92178717ceaa8b2824a884c9021`
+
 ---
- pkgs/by-name/ba/backintime-qt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ba/backintime-qt/package.nix b/pkgs/by-name/ba/backintime-qt/package.nix
-index d3336c2183c6..d47db8b6fa4a 100644
---- a/pkgs/by-name/ba/backintime-qt/package.nix
-+++ b/pkgs/by-name/ba/backintime-qt/package.nix
-@@ -79,8 +79,8 @@ stdenv.mkDerivation {
- 
-   preFixup = ''
-     wrapQtApp "$out/bin/backintime-qt" \
--      --prefix PATH : "${lib.getBin backintime-common}/bin:$PATH" \
--      --prefix PATH : "${diffProgram}:$PATH"
-+      --prefix PATH : "${lib.getBin backintime-common}/bin" \
-+      --prefix PATH : "${diffProgram}"
- 
-     substituteInPlace "$out/share/polkit-1/actions/net.launchpad.backintime.policy" \
-       --replace-fail "/usr/bin/backintime-qt" "$out/bin/backintime-qt"
-@@ -102,7 +102,7 @@ stdenv.mkDerivation {
-       --replace-fail "/usr/bin/backintime-qt" "$out/bin/backintime-qt"
- 
-     wrapProgram "$out/bin/backintime-qt_polkit" \
--      --prefix PATH : "${lib.getBin polkit}/bin:$PATH"
-+      --prefix PATH : "${lib.getBin polkit}/bin"
-   '';
- 
-   meta = {
+  ✅ 1 package built:
+
+- tutanota-desktop
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tutanota-desktop
