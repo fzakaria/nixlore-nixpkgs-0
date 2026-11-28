@@ -1,37 +1,30 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/headplane: use string default for settings.headscale.config_path
-Date: Sat, 28 Nov 2026 11:18:01 +0000
-Message-ID: <594540.patch.2f691875bd44@nixpkgs.nixlore.dev>
-In-Reply-To: <594540@nixpkgs.nixlore.dev>
-References: <594540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] fex: fix build with CMake 4.5
+Date: Sat, 28 Nov 2026 11:22:05 +0000
+Message-ID: <594538.c7238504152@nixpkgs.nixlore.dev>
+In-Reply-To: <594538@nixpkgs.nixlore.dev>
+References: <594538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594540/commits/2f691875bd44f1a90500953e4bc4e17f7a777555
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594538#issuecomment-7238504152
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default was a derivation, which filterAttrsRecursive descends into
-when cleaning the settings, forcing stdenv.is* and emitting a dozen
-deprecation warnings. Interpolate it to a store path string instead;
-the generated config is unchanged.
+Identical to unstable as branch off only just occured
+## `nixpkgs-review` result
 
-Assisted-by: claude-opus-5-5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594538`
+Commit: `aad9cdc863f5da72c59f5da96b1e2fa8cd5cf779`
+
 ---
- nixos/modules/services/networking/headplane.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-linux`
 
-diff --git a/nixos/modules/services/networking/headplane.nix b/nixos/modules/services/networking/headplane.nix
-index 90167b22cb50..0de9b56c0963 100644
---- a/nixos/modules/services/networking/headplane.nix
-+++ b/nixos/modules/services/networking/headplane.nix
-@@ -258,7 +258,7 @@ in
- 
-                 config_path = mkOption {
-                   type = types.nullOr types.path;
--                  default = config.services.headscale.configFile;
-+                  default = "${config.services.headscale.configFile}";
-                   defaultText = lib.literalExpression "config.services.headscale.configFile";
-                   description = ''
-                     Path to the Headscale configuration file.
+  ✅ 3 packages built:
+
+- fex
+- fex-headless
+- muvm
