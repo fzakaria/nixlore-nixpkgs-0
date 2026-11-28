@@ -1,43 +1,64 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] routinator: 0.16.1 -> 0.16.2
-Date: Sat, 28 Nov 2026 11:53:37 +0000
-Message-ID: <594548.patch.84d4b01d469b@nixpkgs.nixlore.dev>
-In-Reply-To: <594548@nixpkgs.nixlore.dev>
-References: <594548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykcs11: 1.5.18 -> 1.5.21
+Date: Sat, 28 Nov 2026 11:54:14 +0000
+Message-ID: <594513.c7238858734@nixpkgs.nixlore.dev>
+In-Reply-To: <594513@nixpkgs.nixlore.dev>
+References: <594513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594548/commits/84d4b01d469bacec1e714ab4b695f962e9ea48e5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594513#issuecomment-7238858734
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67ac22df54f879975b624b9e74aecae41d2c42a0)
----
- pkgs/by-name/ro/routinator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/routinator/package.nix b/pkgs/by-name/ro/routinator/package.nix
-index eebff2cbbb5f..546b5b9038e1 100644
---- a/pkgs/by-name/ro/routinator/package.nix
-+++ b/pkgs/by-name/ro/routinator/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "routinator";
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "routinator";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6X4hQDvFSxht2ehEk5h5n+gV5C+UqOyYFVccgmFwEro=";
-+    hash = "sha256-ypdbZgIJDP+VX9iKPYUck4eJvw066N8X0GRjPrHjuX0=";
-   };
- 
--  cargoHash = "sha256-A4DbwsJrWBsHQqR3xteR974lui61c0OWBkj/d3I2ApI=";
-+  cargoHash = "sha256-ljIe4O2D66wUDTR/hZO+8OFR7qeF5D/qVaZSlf3BZ1g=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ aws-lc ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594513`
+Commit: [`b89a427730aca27db2de286b12a490d58be7ec6d`](https://github.com/NixOS/nixpkgs/commit/b89a427730aca27db2de286b12a490d58be7ec6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b89a427730aca27db2de286b12a490d58be7ec6d..pull/594513/head))
+Merge: [`aa92ca9fb73395eead58e27da2fd3cb3b4d0f8d8`](https://github.com/NixOS/nixpkgs/commit/aa92ca9fb73395eead58e27da2fd3cb3b4d0f8d8)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/46141589476/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.model-signing
+- python313Packages.pykcs11
+- python313Packages.kagglehub
+- gnome-secrets
+- python314Packages.pykcs11
+- python314Packages.model-signing
+- python314Packages.kagglehub
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- gnome-secrets
+- python313Packages.pykcs11
+- python313Packages.model-signing
+- python313Packages.kagglehub
+- python314Packages.pykcs11
+- python314Packages.model-signing
+- python314Packages.kagglehub
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.kagglehub
+- python314Packages.kagglehub
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.model-signing
+- python313Packages.pykcs11
+- python314Packages.model-signing
+- python314Packages.pykcs11
