@@ -1,43 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] niks3: 1.18.0 -> 1.19.0
-Date: Sat, 28 Nov 2026 20:35:25 +0000
-Message-ID: <594704.patch.ec37553f8ad5@nixpkgs.nixlore.dev>
-In-Reply-To: <594704@nixpkgs.nixlore.dev>
-References: <594704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.11] uvloop: fix build
+Date: Sat, 28 Nov 2026 20:39:05 +0000
+Message-ID: <594705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594704/commits/ec37553f8ad5e4ad8bda1cb95ef242dcb8081c88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/niks3/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #587140.
 
-diff --git a/pkgs/by-name/ni/niks3/package.nix b/pkgs/by-name/ni/niks3/package.nix
-index 58b97f467a23..937196a1ca7e 100644
---- a/pkgs/by-name/ni/niks3/package.nix
-+++ b/pkgs/by-name/ni/niks3/package.nix
-@@ -9,17 +9,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "niks3";
--  version = "1.18.0";
-+  version = "1.19.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "niks3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QVyM2INwcmj9pEenKVBFGs19n34hKzfw+A6QeFaHPNk=";
-+    hash = "sha256-shQ1apGK+oPUvQhTaMXkTlSKyFWSy34iyisqTqQPvaQ=";
-   };
- 
--  vendorHash = "sha256-rwmSuiEkrLe7N81FdVQkq70tZWlR9bETdT8s5Qw9Mhc=";
-+  vendorHash = "sha256-9o8GjSe18J5kMXMin4Nb5TfdGlzVptp0PNoWbMdVowg=";
- 
-   subPackages = [
-     "cmd/niks3"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594705
+base-commit: 168d88328537facb27774afaa66b69fc4e339d9e
