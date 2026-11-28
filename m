@@ -1,17 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keyguard: 2.3.4 -> 3.10.0
-Date: Sat, 28 Nov 2026 08:54:44 +0000
-Message-ID: <594072.r6096846807@nixpkgs.nixlore.dev>
-In-Reply-To: <594072@nixpkgs.nixlore.dev>
-References: <594072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tutanota-desktop: 361.261006.0 -> 371.261123.0 + new maintainer
+Date: Sat, 28 Nov 2026 10:04:43 +0000
+Message-ID: <594095.c7237656361@nixpkgs.nixlore.dev>
+In-Reply-To: <594095@nixpkgs.nixlore.dev>
+References: <594095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072#pullrequestreview-6096846807
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594095#issuecomment-7237656361
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested on aarch64-linux, builds and runs correctly. I noticed something when testing the update script, see my comment.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8083
