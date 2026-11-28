@@ -1,40 +1,36 @@
-From: "K900" <me@0upti.me>
+From: "FrdrCkII" <FrdrCkII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xyce: run tests in parallel
-Date: Sat, 28 Nov 2026 15:19:32 +0000
-Message-ID: <594605.patch.10d1d7bff3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <594605@nixpkgs.nixlore.dev>
-References: <594605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sjmcl: init at 1.5.0
+Date: Sat, 28 Nov 2026 15:26:46 +0000
+Message-ID: <594593.c7241472196@nixpkgs.nixlore.dev>
+In-Reply-To: <594593@nixpkgs.nixlore.dev>
+References: <594593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594605/commits/10d1d7bff3effcea8eba46a5dbf14566541f48fa
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594593#issuecomment-7241472196
+X-GitHub-Login: FrdrCkII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one is often a holdout in nixos-unstable rebuilds, so speed it up a bunch.
+This PR is a continuation of these two PRs:
+  - https://github.com/NixOS/nixpkgs/pull/522416 (My early rough implementation)
+  - https://github.com/NixOS/nixpkgs/pull/522416 (From @mx6436, much better than mine. Thanks to him for the great work)
 
-Very rough wall times on 7950X3D (checkPhase only):
-- before - 10m39s
-- after - 1m24s
+https://github.com/NixOS/nixpkgs/pull/522416#issuecomment-6294227453
+> This was closed because I no longer maintain this package.
+>
+> FYI:
+>
+>     * They have migrated to pnpm
+>
+>     * curseforge integration will fail without a curseforge API key at build time
 
-The rest of the build takes roughly 3 minutes, combined, so we cut test times
-by about 8x, and total build times by about 3x.
----
- pkgs/by-name/xy/xyce/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This PR fixes these two issues.
+  - moving to pnpm
+  - using `SJMCL_CURSEFORGE_API_KEY` environment variable to override the curseforge api key
+    https://github.com/UNIkeEN/SJMCL/pull/1492
 
-diff --git a/pkgs/by-name/xy/xyce/package.nix b/pkgs/by-name/xy/xyce/package.nix
-index b3008b48cdca..fe3e46d9b630 100644
---- a/pkgs/by-name/xy/xyce/package.nix
-+++ b/pkgs/by-name/xy/xyce/package.nix
-@@ -155,7 +155,8 @@ stdenv.mkDerivation rec {
-     # This test makes Xyce access /sys/class/net when run with MPI
-     ${lib.optionalString withMPI "echo \"CommandLine/command_line.cir\" >> $EXCLUDE_TESTS_FILE"}
- 
--    $TEST_ROOT/TestScripts/run_xyce_regression \
-+    $TEST_ROOT/TestScripts/run_xyce_regressionMP \
-+      --numproc=$NIX_BUILD_CORES \
-       --output="$(pwd)/Xyce_Test" \
-       --xyce_test="''${TEST_ROOT}" \
-       --taglist="$($TEST_ROOT/TestScripts/suggestXyceTagList.sh "$XYCE_BINARY" | sed -E -e 's/TAGLIST=([^ ]+).*/\1/' -e '2,$d')" \
+@mx6436 @kilyanni @Hythera @Moraxyc Are you still interested in this package?
+
+details
+After I contributed that PR to sjmcl, because of a stupid mistake of my own, I completely lost all my git repositories. So I had to spend a long time rebuilding my NixOS configuration and didn't get a chance to put this explanation in the old PR. I only recently found the time to get back to this PR.
