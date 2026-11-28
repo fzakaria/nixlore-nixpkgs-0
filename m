@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] qutebrowser: fix python path for userscripts (for structuredAttrs)
-Date: Sat, 28 Nov 2026 17:16:36 +0000
-Message-ID: <594644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: fix python path for userscripts (for structuredAttrs)
+Date: Sat, 28 Nov 2026 17:16:37 +0000
+Message-ID: <594644.patch.13368192ce37@nixpkgs.nixlore.dev>
+In-Reply-To: <594644@nixpkgs.nixlore.dev>
+References: <594644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594644/commits/13368192ce3785fa0883e4a7f4234764b9f04048
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #590637.
+buildPythonApplication now defaults to __structuredAttrs=true, which
+turns propagatedBuildInputs into a bash array, now requiring expansion.
+Otherwise, userscripts fail to import their dependencies:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+    qute-pass: ModuleNotFoundError: No module named 'idna'
+    qute-bitwarden: ModuleNotFoundError: No module named 'tldextract'
+    qute-keepassxc: ModuleNotFoundError: No module named 'nacl'
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ad80de254ca2edeea35caa090e25ca7f06a8b692)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594644
-base-commit: 55afc3317d9fbba9546e5f37709a9b3c2d4da31f
+ pkgs/by-name/qu/qutebrowser/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
+index eef51c059173..1a4cb4670049 100644
+--- a/pkgs/by-name/qu/qutebrowser/package.nix
++++ b/pkgs/by-name/qu/qutebrowser/package.nix
+@@ -124,7 +124,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   postInstall = ''
+     # Patch python scripts
+-    buildPythonPath "$out $propagatedBuildInputs"
++    buildPythonPath "$out ''${propagatedBuildInputs[*]}"
+     scripts=$(grep -rl python "$out"/share/qutebrowser/{user,}scripts/)
+     for i in $scripts; do
+       patchPythonScript "$i"
