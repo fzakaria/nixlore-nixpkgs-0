@@ -1,15 +1,19 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
-Date: Sat, 28 Nov 2026 02:37:39 +0000
-Message-ID: <593936.r6095196403@nixpkgs.nixlore.dev>
-In-Reply-To: <593936@nixpkgs.nixlore.dev>
-References: <593936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblake3: 1.8.7 -> 1.8.8
+Date: Sat, 28 Nov 2026 04:01:31 +0000
+Message-ID: <593889.r6095642686@nixpkgs.nixlore.dev>
+In-Reply-To: <593889@nixpkgs.nixlore.dev>
+References: <593889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#pullrequestreview-6095196403
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593889#pullrequestreview-6095642686
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+read through the upstream diff, looks tiny and unlikely to cause problems. on merge-base(master, staging), built `libblake3` on all three major platforms and built all direct dependents on x86_64-linux.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
