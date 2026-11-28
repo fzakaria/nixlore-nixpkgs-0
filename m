@@ -1,49 +1,51 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "Eric Berquist" <eric.berquist@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.SemVer: init at 0.10.0
-Date: Sat, 28 Nov 2026 00:40:17 +0000
-Message-ID: <594406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.SemVer: init at 0.10.0
+Date: Sat, 28 Nov 2026 00:40:18 +0000
+Message-ID: <594406.patch.7a20ec8d08ee@nixpkgs.nixlore.dev>
+In-Reply-To: <594406@nixpkgs.nixlore.dev>
+References: <594406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594406/commits/7a20ec8d08eeb19f902bce4f152ca900b9869223
 X-GitHub-Login: berquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594406
-base-commit: 469dbb90c30584d8953a11d8469c1000b2b0083e
+ pkgs/top-level/perl-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2d6f9753fc33..494250ad5898 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -30823,6 +30823,27 @@ with self;
+     };
+   };
+ 
++  SemVer = buildPerlModule {
++    pname = "SemVer";
++    version = "0.10.0";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/D/DW/DWHEELER/SemVer-v0.10.0.tar.gz";
++      hash = "sha256-jAriCFuniobqefYl5+UcotGs4SfPiM28UkPRudFTEBY=";
++    };
++    buildInputs = [
++      TestPod
++      TestPodCoverage
++    ];
++    meta = {
++      description = "Use semantic version numbers";
++      homepage = "https://metacpan.org/dist/SemVer";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++    };
++  };
++
+   SerealDecoder = buildPerlPackage {
+     pname = "Sereal-Decoder";
+     version = "5.006";
