@@ -1,52 +1,24 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomlplusplus: 3.4.0 -> 3.5.1
-Date: Sat, 28 Nov 2026 11:51:48 +0000
-Message-ID: <594547.patch.f8d31f5b1008@nixpkgs.nixlore.dev>
-In-Reply-To: <594547@nixpkgs.nixlore.dev>
-References: <594547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] routinator: 0.15.3 -> 0.16.2
+Date: Sat, 28 Nov 2026 11:53:35 +0000
+Message-ID: <594548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594547/commits/f8d31f5b1008cba7ae03f536d89e34d2d4b17817
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tomlplusplus/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #590500.
 
-diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
-index 61f2adad6191..93e52112000e 100644
---- a/pkgs/by-name/to/tomlplusplus/package.nix
-+++ b/pkgs/by-name/to/tomlplusplus/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tomlplusplus";
--  version = "3.4.0";
-+  version = "3.5.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -23,19 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "marzer";
-     repo = "tomlplusplus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h5tbO0Rv2tZezY58yUbyRVpsfRjY3i+5TPkkxr6La8M=";
-+    hash = "sha256-I10kkBxE5h052ZN2MfZVguk23XCxO/vQCeDkEXAcpto=";
-   };
- 
--  patches = [
--    # TODO: Remove this patch at the next update
--    # https://github.com/marzer/tomlplusplus/pull/233
--    (fetchpatch2 {
--      name = "tomlplusplus-install-example-programs.patch";
--      url = "https://github.com/marzer/tomlplusplus/commit/8128eb632325d1820f4d17dd8250dcda6ab07743.patch";
--      hash = "sha256-7m2P+e1/OASHrzm9LSy6RnayS/kGxFC82xOyGBGXeG0=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     meson
-     cmake
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594548
+base-commit: 897ca02a896bce7ad34e56d52a397c8f4e2da933
