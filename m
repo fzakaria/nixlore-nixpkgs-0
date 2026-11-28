@@ -1,45 +1,112 @@
-From: "lennart" <lennart@cope.cool>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] iocaine: 3.5.1 -> 3.6.0
-Date: Sat, 28 Nov 2026 19:07:10 +0000
-Message-ID: <594673.patch.191d2c532e74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nam-shub-of-enki: 0-unstable-2026-08-16 -> 0-unstable-2026-11-13
+Date: Sat, 28 Nov 2026 19:07:11 +0000
+Message-ID: <594673.patch.6d785ad1d0a1@nixpkgs.nixlore.dev>
 In-Reply-To: <594673@nixpkgs.nixlore.dev>
 References: <594673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673/commits/191d2c532e7434567a9b165a396763a77a652bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673/commits/6d785ad1d0a1426caaaa91d354a5a41d1e28fa3a
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.madhouse-project.org/iocaine/iocaine/src/tag/iocaine-3.6.0/CHANGELOG.md
-Diff: https://git.madhouse-project.org/iocaine/iocaine/compare/iocaine-3.5.1...iocaine-3.6.0
+Diff: https://git.madhouse-project.org/iocaine/nam-shub-of-enki/compare/951fd3d6f9700bc87639f82551d0c2c1e6b7e8b3...e520001663ac99fc7ec2d37c7da9193d95e5c3f4
 ---
- pkgs/by-name/io/iocaine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/na/nam-shub-of-enki/package.nix | 47 +++++++++++++++-----
+ 1 file changed, 36 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
-index 05bb6ce7800a..b4c3b380ac2d 100644
---- a/pkgs/by-name/io/iocaine/package.nix
-+++ b/pkgs/by-name/io/iocaine/package.nix
-@@ -9,17 +9,17 @@
+diff --git a/pkgs/by-name/na/nam-shub-of-enki/package.nix b/pkgs/by-name/na/nam-shub-of-enki/package.nix
+index 4d9c7f134852..7e8f27523b94 100644
+--- a/pkgs/by-name/na/nam-shub-of-enki/package.nix
++++ b/pkgs/by-name/na/nam-shub-of-enki/package.nix
+@@ -1,27 +1,47 @@
+ {
+   lib,
+   stdenvNoCC,
+-  fetchFromGitea,
++  fetchFromForgejo,
++  rustPlatform,
+   emacs,
+   emacsPackagesFor,
+   iocaine,
+   just,
++  _experimental-update-script-combinators,
+   unstableGitUpdater,
++  nix-update-script,
  }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iocaine";
--  version = "3.5.1";
-+  version = "3.6.0";
  
-   src = fetchFromGitea {
-     domain = "git.madhouse-project.org";
-     owner = "iocaine";
-     repo = "iocaine";
-     tag = "iocaine-${finalAttrs.version}";
--    hash = "sha256-FkIgrptTiYZwHBa6blFeB4HrgTpMREbW004hKpcAKx0=";
-+    hash = "sha256-3tjk6yKeWS2dP0mFkIL3NbxiNkiGMY41IQA+x0ZHxW4=";
-   };
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "nam-shub-of-enki";
+-  version = "0-unstable-2026-08-16";
++  version = "0-unstable-2026-11-13";
  
--  cargoHash = "sha256-GHveoZ19VaQie9D9i+yoKevB/cnxKd7GLnNOZcAqtJ0=";
-+  cargoHash = "sha256-YGQ+y/LSkd2O5AodqWZeMiVLEz0ymDqTJOEyaLvgG+M=";
- 
+   strictDeps = true;
    __structuredAttrs = true;
  
+-  src = fetchFromGitea {
++  src = fetchFromForgejo {
+     domain = "git.madhouse-project.org";
+     owner = "iocaine";
+     repo = "nam-shub-of-enki";
+-    rev = "951fd3d6f9700bc87639f82551d0c2c1e6b7e8b3";
+-    hash = "sha256-cJkmtIsSz/pxNkqgjUUjfbUcxZ9OV2EIRKpukEC8sFc=";
++    rev = "e520001663ac99fc7ec2d37c7da9193d95e5c3f4";
++    hash = "sha256-BPBE1FukoVNE5fCvYS54qMSBvtRvpt3Kuq2L+yOiJPs=";
++  };
++
++  pgpgpg = rustPlatform.buildRustPackage {
++    pname = "pgpgpg";
++    version = "0-unstable-2026-05-27";
++
++    __structuredAttrs = true;
++
++    src = fetchFromForgejo {
++      domain = "git.madhouse-project.org";
++      owner = "algernon";
++      repo = "pgpgpg";
++      rev = "84da504e55c4860a7d72b2c121b7a0ecc5b118ca";
++      hash = "sha256-FSbxmuFerb6hs24Ety1/YCQd876oDe4wo3Fbjh3Mcoo=";
++    };
++
++    cargoHash = "sha256-Askh1l/tt32JoWuwjE3vKy1/5q20v/5B/PlPQTTX2pA=";
+   };
+ 
+   nativeBuildInputs =
+@@ -38,11 +58,10 @@ stdenvNoCC.mkDerivation {
+     [
+       just
+       emacs'
++      finalAttrs.pgpgpg
+     ];
+ 
+-  nativeCheckInputs = [
+-    iocaine
+-  ];
++  nativeCheckInputs = [ iocaine ];
+ 
+   doCheck = true;
+ 
+@@ -55,7 +74,13 @@ stdenvNoCC.mkDerivation {
+     cp -prd out/* $out/
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (unstableGitUpdater { hardcodeZeroVersion = true; })
++    (nix-update-script {
++      attrPath = "nam-shub-of-enki.pgpgpg";
++      extraArgs = [ "--version=branch" ];
++    })
++  ];
+ 
+   meta = {
+     description = "Bot detection and classification module for Iocaine";
+@@ -79,4 +104,4 @@ stdenvNoCC.mkDerivation {
+     inherit (iocaine.meta) platforms;
+     homepage = "https://git.madhouse-project.org/iocaine/nam-shub-of-enki";
+   };
+-}
++})
