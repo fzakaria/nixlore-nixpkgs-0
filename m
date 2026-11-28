@@ -1,40 +1,46 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-loader: use KosmicKrisp instead of MoltenVK
-Date: Sat, 28 Nov 2026 04:20:06 +0000
-Message-ID: <594450.patch.3c56ca5bb05e@nixpkgs.nixlore.dev>
-In-Reply-To: <594450@nixpkgs.nixlore.dev>
-References: <594450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fireperf: init at 0.3.0
+Date: Sat, 28 Nov 2026 04:20:27 +0000
+Message-ID: <594448.c7233943647@nixpkgs.nixlore.dev>
+In-Reply-To: <594448@nixpkgs.nixlore.dev>
+References: <594448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594450/commits/3c56ca5bb05e86a2ce50da5fc4cbc9e24297e771
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594448#issuecomment-7233943647
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vulkan-loader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vu/vulkan-loader/package.nix b/pkgs/by-name/vu/vulkan-loader/package.nix
-index eccec548310f..2fda53f70c7f 100644
---- a/pkgs/by-name/vu/vulkan-loader/package.nix
-+++ b/pkgs/by-name/vu/vulkan-loader/package.nix
-@@ -8,7 +8,7 @@
-   libxcb,
-   libxrandr,
-   wayland,
--  moltenvk,
-+  mesa,
-   vulkan-headers,
-   addDriverRunpath,
-   enableX11 ? stdenv.hostPlatform.isLinux,
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_WSI_XCB_SUPPORT" enableX11)
-     (lib.cmakeBool "BUILD_WSI_XLIB_SUPPORT" enableX11)
-   ]
--  ++ lib.optional stdenv.hostPlatform.isDarwin "-DSYSCONFDIR=${moltenvk}/share"
-+  ++ lib.optional stdenv.hostPlatform.isDarwin "-DSYSCONFDIR=${mesa}/share"
-   ++ lib.optional stdenv.hostPlatform.isLinux "-DSYSCONFDIR=${addDriverRunpath.driverLink}/share"
-   ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "-DUSE_GAS=OFF";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594448`
+Commit: [`f706024a863ba91a8e887454b0b4ba9d10033ad7`](https://github.com/NixOS/nixpkgs/commit/f706024a863ba91a8e887454b0b4ba9d10033ad7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f706024a863ba91a8e887454b0b4ba9d10033ad7..pull/594448/head))
+Merge: [`69a63c02d58a40e55eacca87102535ebcbd1b084`](https://github.com/NixOS/nixpkgs/commit/69a63c02d58a40e55eacca87102535ebcbd1b084)
+
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/46106472548/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fireperf
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fireperf
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- fireperf
