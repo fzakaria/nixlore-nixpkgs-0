@@ -1,104 +1,76 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] minimal-bootstrap.{gcc,libgcc,libstdcxx}: avoid references to src derivation
-Date: Sat, 28 Nov 2026 08:30:06 +0000
-Message-ID: <594495.patch.fc33698751e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] minimal-bootstrap.linux-headers: build for the correct host platform
+Date: Sat, 28 Nov 2026 08:30:07 +0000
+Message-ID: <594495.patch.6edeb250e607@nixpkgs.nixlore.dev>
 In-Reply-To: <594495@nixpkgs.nixlore.dev>
 References: <594495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594495/commits/fc33698751e035215c43d7c3e4f6aad035528176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594495/commits/6edeb250e6071d6ed09ce8e549ad7bd65221c18e
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages share a src derivation to save on unpack time and to
-ensure a single source of truth for patches. Directly addressing the src
-derivation's output path to invoke configure scripts caused a
-reference to the src derivation to be retained in build outputs. For
-better hygiene, we now use a symlink.
----
- pkgs/os-specific/linux/minimal-bootstrap/gcc/libgcc.nix    | 7 +++++--
- pkgs/os-specific/linux/minimal-bootstrap/gcc/libstdcxx.nix | 6 ++++--
- pkgs/os-specific/linux/minimal-bootstrap/gcc/ng.nix        | 5 ++++-
- 3 files changed, 13 insertions(+), 5 deletions(-)
+Set the correct ARCH for building linux-headers, rather than hardcoding
+32-bit x86. Use build platform gcc; that's the only gcc we use. It also
+doesn't need to be specifically the musl-wrapped gcc, and it couldn't be
+the musl-wrapped gcc for platforms that musl doesn't support.
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/libgcc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/libgcc.nix
-index 5b946a2b5b6f..e233fa674718 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/libgcc.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/libgcc.nix
-@@ -66,6 +66,9 @@ bash.runCommand "${pname}-${common.version}"
-     ];
-   }
-   ''
-+    # Unpack
-+    ln -s ${common.monorepoSrc} src
-+
-     # Configure
-     mkdir -p build-${buildPlatform.config}/libiberty/
-     ln -s ${libiberty}/lib/libiberty.a build-${buildPlatform.config}/libiberty/
-@@ -95,7 +98,7 @@ bash.runCommand "${pname}-${common.version}"
-     export OBJDUMP_FOR_TARGET=${lib.getExe' binutils "${binutilsTargetPrefix}objdump"}
+Use GCC 10. Later, we will want to use musl-headers as a dependency for
+gcc-latest, and musl-headers depends on linux-headers.
+
+This build doesn't use make use of the hostPlatform-targeting CC, so
+drop that variable.
+---
+ pkgs/os-specific/linux/minimal-bootstrap/default.nix     | 2 +-
+ .../linux/minimal-bootstrap/linux-headers/default.nix    | 9 ++++-----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index c9011ffb225f..acc6d488d583 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -343,7 +343,7 @@ lib.makeScope
+         };
  
-     export CFLAGS_FOR_BUILD="-DGENERATOR_FILE=1"
--    ${common.monorepoSrc}/gcc/configure \
-+    ../src/gcc/configure \
-       --build=${buildPlatform.config} \
-       --host=${buildPlatform.config} \
-       --target=${hostPlatform.config} \
-@@ -150,7 +153,7 @@ bash.runCommand "${pname}-${common.version}"
+         linux-headers = callPackage ./linux-headers {
+-          gcc = gcc-latest;
++          gcc-buildbuild = gcc10;
+           gnumake = gnumake-musl;
+           gnutar = gnutar-latest;
+         };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix
+index 7fa036e53b2c..ee09eee08e84 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix
+@@ -2,8 +2,8 @@
+   lib,
+   fetchurl,
+   bash,
+-  gcc,
+-  musl,
++  hostPlatform,
++  gcc-buildbuild,
+   binutils,
+   gnumake,
+   gnused,
+@@ -28,8 +28,7 @@ bash.runCommand "${pname}-${version}"
+     inherit pname version;
  
-     export CFLAGS="-O0 ${lib.optionalString hostPlatform.isMusl "-isystem ${gcc}/lib/gcc/${hostPlatform.config}/${common.version}/include-fixed"}"
+     nativeBuildInputs = [
+-      gcc
+-      musl
++      gcc-buildbuild
+       binutils
+       gnumake
+       gnused
+@@ -54,7 +53,7 @@ bash.runCommand "${pname}-${version}"
+     cd linux-${version}
  
--    ${common.monorepoSrc}/libgcc/configure --disable-dependency-tracking \
-+    ../../../src/libgcc/configure --disable-dependency-tracking \
-      --prefix="$out" \
-      --build=${buildPlatform.config} \
-      --host=${hostPlatform.config} \
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/libstdcxx.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/libstdcxx.nix
-index 7253d888d6f3..73c7bb43d58e 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/libstdcxx.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/libstdcxx.nix
-@@ -66,7 +66,8 @@ bash.runCommand "${pname}-${common.version}"
-   }
-   ''
-     # Unpack
--    pushd ${common.monorepoSrc}
-+    ln -s ${common.monorepoSrc} src
-+    pushd src/
+     # Build
+-    make -j $NIX_BUILD_CORES CC=musl-gcc HOSTCC=musl-gcc ARCH=x86 headers
++    make -j $NIX_BUILD_CORES HOSTCC=gcc ARCH=${hostPlatform.linuxArch} headers
  
-     mkdir -p "$out/gcc" "$out/libgcc"
-     cp gcc/BASE-VER gcc/DATESTAMP "$out/gcc"
-@@ -115,7 +116,8 @@ bash.runCommand "${pname}-${common.version}"
-     export LD="${binutilsTargetPrefix}ld"
-     export NM="${binutilsTargetPrefix}nm"
-     export OBJCOPY="${binutilsTargetPrefix}objcopy"
--    ${common.monorepoSrc}/libstdc++-v3/configure \
-+
-+    ../src/libstdc++-v3/configure \
-       --build=${fakeBuildPlatform} \
-       --host=${fakeHostPlatform} \
-       --prefix="$out" \
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/ng.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/ng.nix
-index 6957de683048..cb72b14123a5 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/ng.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/ng.nix
-@@ -69,6 +69,9 @@ bash.runCommand "${pname}-${common.version}"
-   }
-   (
-     ''
-+      # Unpack
-+      ln -s ${common.monorepoSrc} src
-+
-       # Configure
-       mkdir -p build
-       cd build
-@@ -103,7 +106,7 @@ bash.runCommand "${pname}-${common.version}"
- 
-       export CFLAGS="-O1"
-       export CXXFLAGS="-O1"
--      bash ${common.monorepoSrc}/configure \
-+      bash ../src/configure \
-         --prefix=$out \
-         --build=${buildPlatform.config} \
-         --host=${hostPlatform.config} \
+     # Install
+     find usr/include -name '.*' -exec rm {} +
