@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add ECH options and config gen support
-Date: Thu, 26 Nov 2026 18:40:32 +0000
-Message-ID: <573085.c7200727884@nixpkgs.nixlore.dev>
-In-Reply-To: <573085@nixpkgs.nixlore.dev>
-References: <573085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Sat, 28 Nov 2026 03:38:13 +0000
+Message-ID: <573087.c7233236447@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573085#issuecomment-7200727884
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-7233236447
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafted multiple configurations here https://github.com/NixOS/nixpkgs/pull/593758
+cc: @LashaKamadadze are you there? Also instead of ``makeWrapper`` it should be ``makeBinaryWrapper`` since this doesn't need runtime shell expansion.
