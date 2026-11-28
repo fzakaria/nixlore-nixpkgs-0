@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghdl-mcode: 6.0.0 -> 6.1.0
+Subject: [PATCH 1/1] ghdl-llvm: 6.0.0 -> 6.1.0
 Date: Sat, 28 Nov 2026 19:32:24 +0000
-Message-ID: <594683.patch.078303d51ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <594683@nixpkgs.nixlore.dev>
-References: <594683@nixpkgs.nixlore.dev>
+Message-ID: <594684.patch.2226c9757330@nixpkgs.nixlore.dev>
+In-Reply-To: <594684@nixpkgs.nixlore.dev>
+References: <594684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594683/commits/078303d51ebdaeca15f03bca7f4cb7c51144ef74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594684/commits/2226c975733050cb575a90dc02135bd1a728459d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
