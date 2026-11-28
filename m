@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cubeb: 0-unstable-2026-10-22 -> 0-unstable-2026-11-25
-Date: Sat, 28 Nov 2026 09:49:15 +0000
-Message-ID: <594522.patch.6cfb98e39686@nixpkgs.nixlore.dev>
-In-Reply-To: <594522@nixpkgs.nixlore.dev>
-References: <594522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.youless-api: 2.2.0 -> 2.2.1
+Date: Sat, 28 Nov 2026 09:50:36 +0000
+Message-ID: <594523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594522/commits/6cfb98e396869013f9d1dbfa7de170f92e99c9ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594523
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cubeb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/gjong/youless-python-bridge/compare/2.2.0...2.2.1
 
-diff --git a/pkgs/by-name/cu/cubeb/package.nix b/pkgs/by-name/cu/cubeb/package.nix
-index 18e0964be060..f087586f10df 100644
---- a/pkgs/by-name/cu/cubeb/package.nix
-+++ b/pkgs/by-name/cu/cubeb/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cubeb";
--  version = "0-unstable-2026-10-22";
-+  version = "0-unstable-2026-11-25";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "cubeb";
--    rev = "dcd7cddafa4b95776cf5d117549ad58e17f23764";
--    hash = "sha256-1eFKin4K8pPeiTz0VfuGfCB8OQCmBFJ4oF47vRl9btE=";
-+    rev = "b98ab8959f8906e0facb717dc7eb55c9244075d8";
-+    hash = "sha256-JNpB9a2mRdDJWndyRrErcYCgm3B1FX96yYmaZDFoP94=";
-   };
- 
-   outputs = [
+Changelog: https://github.com/gjong/youless-python-bridge/releases/tag/2.2.1
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594523
+base-commit: f6039bc61aebd5d0ca5b8254e14277e7d75398dd
