@@ -1,40 +1,42 @@
-From: "mirdukkkkk" <karmulav@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openvpn: fix systemd-ask-password detection
-Date: Sat, 28 Nov 2026 17:06:44 +0000
-Message-ID: <594638.patch.51c05c12aa91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openvpn: use env. for SYSTEMD_ASK_PASSWORD
+Date: Sat, 28 Nov 2026 17:06:45 +0000
+Message-ID: <594638.patch.16686afb01d8@nixpkgs.nixlore.dev>
 In-Reply-To: <594638@nixpkgs.nixlore.dev>
 References: <594638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594638/commits/51c05c12aa91d1e568771220eb1879e58b8c5a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594638/commits/16686afb01d8b6ff8543e0ad429fb9adc9183fe3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3f03e4d6c9e58a10abee4ef76aa52875b5593c9)
+This is a partial backport of 528d2cba91523a53
+for better compatibility.
 ---
- pkgs/tools/networking/openvpn/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/networking/openvpn/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index f188f79be11f..a455c79dd231 100644
+index a455c79dd231..3da403a61810 100644
 --- a/pkgs/tools/networking/openvpn/default.nix
 +++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -10,6 +10,7 @@
-   openssl,
-   pam,
-   useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-+  systemd,
-   systemdLibs,
-   update-systemd-resolved,
-   pkcs11Support ? false,
-@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -20,13 +20,15 @@
+ }:
+ 
+ let
+-  inherit (lib) optional optionals optionalString;
++  inherit (lib) optional optionals optionalString optionalAttrs;
+ in
+ stdenv.mkDerivation (finalAttrs: {
    pname = "openvpn";
    version = "2.6.23";
  
-+  SYSTEMD_ASK_PASSWORD = optionalString useSystemd "${systemd}/bin/systemd-ask-password";
-+
+-  SYSTEMD_ASK_PASSWORD = optionalString useSystemd "${systemd}/bin/systemd-ask-password";
++  env = optionalAttrs useSystemd {
++    SYSTEMD_ASK_PASSWORD = "${systemd}/bin/systemd-ask-password";
++  };
+ 
    src = fetchurl {
      url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
-     hash = "sha256-QEHHCRYr7BMlq/WqjPJ6JVzEd8Y0sV7jEEEccB/ECpY=";
