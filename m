@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch-dashboards: 3.9.0 -> 3.10.0
-Date: Sat, 28 Nov 2026 18:06:28 +0000
-Message-ID: <593242.merged.1795889188@nixpkgs.nixlore.dev>
-In-Reply-To: <593242@nixpkgs.nixlore.dev>
-References: <593242@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualbox: evaluation error
+Date: Sat, 28 Nov 2026 18:11:58 +0000
+Message-ID: <593243.c7243606617@nixpkgs.nixlore.dev>
+In-Reply-To: <593243@nixpkgs.nixlore.dev>
+References: <593243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593242
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593243#issuecomment-7243606617
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ea12d5cea021ddcdc0df03dd6b0a29ac8b7209c.
+#594659 fixes eval error
