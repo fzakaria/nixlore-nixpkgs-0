@@ -1,15 +1,17 @@
-From: "dudebout" <dudebout@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gforth: fix build
-Date: Sat, 28 Nov 2026 19:52:10 +0000
-Message-ID: <591772.c7244864168@nixpkgs.nixlore.dev>
-In-Reply-To: <591772@nixpkgs.nixlore.dev>
-References: <591772@nixpkgs.nixlore.dev>
+Subject: Re: keepassxc: "Failed to authenticate with Quick Unlock: Polkit authorisation failed"
+Date: Sat, 28 Nov 2026 20:29:50 +0000
+Message-ID: <591817.c7245328172@nixpkgs.nixlore.dev>
+In-Reply-To: <591817@nixpkgs.nixlore.dev>
+References: <591817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591772#issuecomment-7244864168
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591817#issuecomment-7245328172
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds do you think we could backport this fix to 26.11? [The package was marked as broken](https://github.com/NixOS/nixpkgs/pull/578893) in late October and the current fix came 3 days after the branch off.
+> A workaround I used was installing the polkit policy system-wide while keeping the app installed per-user.
+
+I suspect the fix, then, is to have the Home Manager module suggest (a) disabling quick unlock, (b) installing KeePassXC as a system package *as well*, or (c) enabling the polkit policy in system config.
