@@ -1,15 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: capitalize NixOS correctly in doc header
-Date: Sat, 28 Nov 2026 17:01:49 +0000
-Message-ID: <594614.merged.1795885309@nixpkgs.nixlore.dev>
-In-Reply-To: <594614@nixpkgs.nixlore.dev>
-References: <594614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/doc: capitalize NixOS correctly in doc header
+Date: Sat, 28 Nov 2026 17:02:09 +0000
+Message-ID: <594635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594614
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acb39507726ec0cedd471b35506746975109c7c7.
+Bot-based backport to `release-26.11`, triggered by a label in #594614.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594635
+base-commit: 0c79b6963d7ca9a0cd16760dcab7603b3324b8bb
