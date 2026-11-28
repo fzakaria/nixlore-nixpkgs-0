@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Bump cachix/cachix-action from 0203c83b2290520cb3784590a1283885371d5907 to ae1cbf444b9889291590b7d87f4b676406df16aa
-Date: Sat, 28 Nov 2026 02:18:48 +0000
-Message-ID: <594064.c7232277588@nixpkgs.nixlore.dev>
-In-Reply-To: <594064@nixpkgs.nixlore.dev>
-References: <594064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.11.5 to 32.1.0
+Date: Sat, 28 Nov 2026 03:11:11 +0000
+Message-ID: <594065.r6095352670@nixpkgs.nixlore.dev>
+In-Reply-To: <594065@nixpkgs.nixlore.dev>
+References: <594065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594064#issuecomment-7232277588
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594065#pullrequestreview-6095352670
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594431
+Changes requested.
+
+Needs to wait until the new year because of the x86_64-darwin drop.
