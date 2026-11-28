@@ -1,109 +1,80 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ninja/setup-hook: pass -j only if we are not in jobserver mode
-Date: Sat, 28 Nov 2026 15:58:08 +0000
-Message-ID: <594615.patch.b074dacae537@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rust/hooks: support jobserver mode
+Date: Sat, 28 Nov 2026 15:58:09 +0000
+Message-ID: <594615.patch.612f83f776e6@nixpkgs.nixlore.dev>
 In-Reply-To: <594615@nixpkgs.nixlore.dev>
 References: <594615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594615/commits/b074dacae5373ae17986888a4aaad92b884938eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594615/commits/612f83f776e65eabe3c285fc2b157ad205392466
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ninja in jobserver mode requires that invocations are not passed -j
-otherwise this will disable jobserver.
+In jobserver mode, we should not pass -j otherwise this can lead to
+rejection.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/by-name/me/meson/setup-hook.sh |  7 ++++++-
- pkgs/by-name/ni/ninja/setup-hook.sh | 29 ++++++++++++++++-------------
- 2 files changed, 22 insertions(+), 14 deletions(-)
+ pkgs/build-support/rust/hooks/cargo-build-hook.sh   | 6 +++++-
+ pkgs/build-support/rust/hooks/cargo-check-hook.sh   | 6 +++++-
+ pkgs/build-support/rust/hooks/cargo-nextest-hook.sh | 6 +++---
+ 3 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
-index 6548008d6662..5c78b179edf4 100644
---- a/pkgs/by-name/me/meson/setup-hook.sh
-+++ b/pkgs/by-name/me/meson/setup-hook.sh
-@@ -75,7 +75,12 @@ mesonCheckPhase() {
-         buildCores="$NIX_BUILD_CORES"
+diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+index ff752cd7b05f..b227597ee376 100644
+--- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+@@ -18,11 +18,15 @@ cargoBuildHook() {
      fi
  
--    TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
-+    # -j will disable jobserver mode, so do not pass it if we are in a jobserver mode.
-+    if inJobserver; then
-+      TERM=dumb ninja $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
-+    else
-+      TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
+     local flagsArray=(
+-        "-j" "$NIX_BUILD_CORES"
+         "--target" "@rustcTargetSpec@"
+         "--offline"
+     )
+ 
++    # cargo will reject -j when it's in jobserver mode.
++    if ! inJobserver; then
++      flagsArray+=("-j" "$NIX_BUILD_CORES")
++    fi
++
+     if [ "${cargoBuildType}" != "debug" ]; then
+         flagsArray+=("--profile" "${cargoBuildType}")
+     fi
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 55caa8eb796d..2fd06178bf21 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -9,7 +9,11 @@ cargoCheckHook() {
+         pushd "${buildAndTestSubdir}"
+     fi
+ 
+-    local flagsArray=("-j" "$NIX_BUILD_CORES")
++    local flagsArray=()
++
++    if ! inJobserver; then
++      flagsArray+=("-j" "$NIX_BUILD_CORES")
 +    fi
  
-     # Parallel checking is enabled by default.
-     local testCores=1
-diff --git a/pkgs/by-name/ni/ninja/setup-hook.sh b/pkgs/by-name/ni/ninja/setup-hook.sh
-index 4573aceea3c6..e89a6e910c9e 100644
---- a/pkgs/by-name/ni/ninja/setup-hook.sh
-+++ b/pkgs/by-name/ni/ninja/setup-hook.sh
-@@ -4,15 +4,17 @@ ninjaBuildPhase() {
-     runHook preBuild
+     export RUST_TEST_THREADS=$NIX_BUILD_CORES
+     if [[ ! -z ${dontUseCargoParallelTests-} ]]; then
+diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+index a0ac1df9d3c1..1d3fae372996 100644
+--- a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+@@ -15,10 +15,10 @@ cargoNextestHook() {
+         "--show-progress=none"
+     )
  
-     local buildCores=1
-+    local flagsArray=()
- 
-     # Parallel building is enabled by default.
--    if [ "${enableParallelBuilding-1}" ]; then
-+    # NOTE: -j disables ninja's client jobserver mode.
-+    if [ "${enableParallelBuilding-1}" ] && ! inJobserver; then
-         buildCores="$NIX_BUILD_CORES"
-+        flagsArray+=("-j$buildCores")
-+    elif [ -z "${enableParallelBuilding-1}" ]; then
-+        flagsArray+=("-j1")
+-    if [[ -z ${dontUseCargoParallelTests-} ]]; then
+-        flagsArray+=("-j" "$NIX_BUILD_CORES")
+-    else
++    if [[ -n ${dontUseCargoParallelTests-} ]]; then
+         flagsArray+=("-j" "1")
++    elif ! inJobserver; then
++        flagsArray+=("-j" "$NIX_BUILD_CORES")
      fi
  
--    local flagsArray=(
--        "-j$buildCores"
--    )
-     concatTo flagsArray ninjaFlags ninjaFlagsArray
- 
-     echoCmd 'build flags' "${flagsArray[@]}"
-@@ -34,14 +36,15 @@ ninjaCheckPhase() {
-         echo "no test target found in ninja, doing nothing"
-     else
-         local buildCores=1
-+        local flagsArray=()
- 
--        if [ "${enableParallelChecking-1}" ]; then
-+        if [ "${enableParallelChecking-1}" ] && ! inJobserver; then
-             buildCores="$NIX_BUILD_CORES"
-+            flagsArray+=("-j$buildCores")
-+        elif [ -z "${enableParallelChecking-1}" ]; then
-+          flagsArray+=("-j1")
-         fi
- 
--        local flagsArray=(
--            "-j$buildCores"
--        )
-         concatTo flagsArray ninjaFlags ninjaFlagsArray checkTarget
- 
-         echoCmd 'check flags' "${flagsArray[@]}"
-@@ -55,16 +58,16 @@ ninjaInstallPhase() {
-     runHook preInstall
- 
-     local buildCores=1
-+    local flagsArray=()
- 
-     # Parallel building is enabled by default.
--    if [ "${enableParallelInstalling-1}" ]; then
-+    if [ "${enableParallelInstalling-1}" ] && ! inJobserver; then
-         buildCores="$NIX_BUILD_CORES"
-+        flagsArray+=("-j$buildCores")
-+    elif [ -z "${enableParallelInstalling-1}" ]; then
-+        flagsArray+=("-j1")
-     fi
- 
--    # shellcheck disable=SC2086
--    local flagsArray=(
--        "-j$buildCores"
--    )
-     concatTo flagsArray ninjaFlags ninjaFlagsArray installTargets=install
- 
-     echoCmd 'install flags' "${flagsArray[@]}"
+     if [ "${cargoCheckType}" != "debug" ]; then
