@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-rime: 5.1.16 -> 5.1.17
-Date: Sat, 28 Nov 2026 13:19:31 +0000
-Message-ID: <594571.patch.bc4a7e10a80f@nixpkgs.nixlore.dev>
-In-Reply-To: <594571@nixpkgs.nixlore.dev>
-References: <594571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.union: Backport fix for systemsettings crash
+Date: Sat, 28 Nov 2026 13:20:47 +0000
+Message-ID: <594566.c7239870309@nixpkgs.nixlore.dev>
+In-Reply-To: <594566@nixpkgs.nixlore.dev>
+References: <594566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594571/commits/bc4a7e10a80fa0a5286845f672d4948d33208535
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594566#issuecomment-7239870309
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-rime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fc/fcitx5-rime/package.nix b/pkgs/by-name/fc/fcitx5-rime/package.nix
-index f0955e23c4a1..782f54cd7987 100644
---- a/pkgs/by-name/fc/fcitx5-rime/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-rime/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-rime";
--  version = "5.1.16";
-+  version = "5.1.17";
- 
-   src = fetchurl {
-     url = "https://download.fcitx-im.org/fcitx5/${pname}/${pname}-${version}.tar.zst";
--    hash = "sha256-MlGoRCHE8ou69BZU108jgKUt4O3RuoAt5ZQMK/O/ps8=";
-+    hash = "sha256-VktTwAeEIUVQ+IwKbX6Q6Ah+hCI8JnxzL8LZayAfOA0=";
-   };
- 
-   cmakeFlags = [
+Made this without checking when its due (and accepting the risk of rejection by extension). Thanks for letting me know.
