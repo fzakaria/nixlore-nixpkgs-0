@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanbound-firewall: 0.3.4 -> 0.3.5
-Date: Sat, 28 Nov 2026 02:52:38 +0000
-Message-ID: <594412.c7232650497@nixpkgs.nixlore.dev>
-In-Reply-To: <594412@nixpkgs.nixlore.dev>
-References: <594412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioproxmox: 0.1.5 -> 0.2.1
+Date: Sat, 28 Nov 2026 02:54:38 +0000
+Message-ID: <594407.c7232672026@nixpkgs.nixlore.dev>
+In-Reply-To: <594407@nixpkgs.nixlore.dev>
+References: <594407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594412#issuecomment-7232650497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594407#issuecomment-7232672026
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594412`
-Commit: [`e4223cdccd682cb053386f065289af481b21eb2d`](https://github.com/NixOS/nixpkgs/commit/e4223cdccd682cb053386f065289af481b21eb2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4223cdccd682cb053386f065289af481b21eb2d..pull/594412/head))
-Merge: [`64932fdd0f363d2b0dd584bfb10e821c431165c9`](https://github.com/NixOS/nixpkgs/commit/64932fdd0f363d2b0dd584bfb10e821c431165c9)
+Command: `nixpkgs-review pr 594407`
+Commit: [`12f5532aa0dfea9de1fe068352205629519ce30c`](https://github.com/NixOS/nixpkgs/commit/12f5532aa0dfea9de1fe068352205629519ce30c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12f5532aa0dfea9de1fe068352205629519ce30c..pull/594407/head))
+Merge: [`de1e03770d71681bd91a6f9fecf4e226c9a9a301`](https://github.com/NixOS/nixpkgs/commit/de1e03770d71681bd91a6f9fecf4e226c9a9a301)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46099095081/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46099625899/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4r41wjwi2z30lwcxi107mi6h9i2layvj-python3.13-humanbound-firewall-0.3.5 \
-  /nix/store/sw6pz6m5b5rpr62f2pdhc50di1xs8jwf-python3.13-humanbound-firewall-0.3.5-dist \
-  /nix/store/45fann0hyqzb44bmxzflxsjq0avhnyvf-python3.14-humanbound-firewall-0.3.5-dist \
-  /nix/store/3ya1dcidhs93vss1bi14dg89b5k9fbib-python3.14-humanbound-firewall-0.3.5 \
-  /nix/store/qfjny4p8q9ba5j5ldl4464lrim1r7iq0-python3.14-humanbound-2.15.0 \
-  /nix/store/sgg1s9scl98396bbfnr76x3wz68sjf0z-python3.14-humanbound-2.15.0-dist
+  /nix/store/96ikfv12627nhslfh8dn2f345v5l0s3s-python3.14-aioproxmox-0.1.7 \
+  /nix/store/qs79mnv89yr40zc8jpi3v28q2lyx6iyk-python3.14-aioproxmox-0.1.7-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1d24a58ssysf1bcbfv20dxc372f3z12f-python3.13-humanbound-firewall-0.3.5-dist \
-  /nix/store/3icr5zgh2435hmllx8rq7ai492xskhi8-python3.14-humanbound-firewall-0.3.5-dist \
-  /nix/store/4c12fcmn82nadma9nxaf9bbszmg1pbsf-python3.13-humanbound-firewall-0.3.5 \
-  /nix/store/gw6w2vwyk2lki034yqd27ck2y5nrkxhs-python3.14-humanbound-2.15.0-dist \
-  /nix/store/hq9sjlwzsf0yz8ang63lmn6xirhdlxbx-python3.14-humanbound-2.15.0 \
-  /nix/store/3f0jxm5xmcz58j38vvkh2jdbspqnw6q4-python3.14-humanbound-firewall-0.3.5
+  /nix/store/rwch5nsy199ayhli3kc2sbf6rd6jyy66-python3.14-aioproxmox-0.1.7-dist \
+  /nix/store/7qgjardxb93wi4kpcpriwqir5hlxc74m-python3.14-aioproxmox-0.1.7
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,37 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1rk4qv9ls6x6xrrx2czv3k1rwp12yq7h-python3.14-humanbound-firewall-0.3.5-dist \
-  /nix/store/x6k8kygmi819kkld2s32kb29c2lygxaj-python3.13-humanbound-firewall-0.3.5 \
-  /nix/store/lr5pbd613rjsqb92ddsrvglw95pvp4pw-python3.13-humanbound-firewall-0.3.5-dist \
-  /nix/store/ki113nyk4mn00dg4plrnbh3626qppajj-python3.14-humanbound-firewall-0.3.5
+  /nix/store/k01lyhihkvqmr60dbc9ndk37dk9rgylf-python3.14-aioproxmox-0.1.7 \
+  /nix/store/rbsnwn22idzi6b0h72c2hmi2am7ybq4v-python3.14-aioproxmox-0.1.7-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.humanbound-firewall
-- python314Packages.humanbound-firewall
-- humanbound
+- python314Packages.aioproxmox
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.humanbound-firewall
-- python314Packages.humanbound-firewall
-- humanbound
+- python314Packages.aioproxmox
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- humanbound
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.humanbound-firewall
-- python314Packages.humanbound-firewall
+- python314Packages.aioproxmox
