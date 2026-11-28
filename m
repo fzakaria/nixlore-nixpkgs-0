@@ -1,21 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages_10 init
-Date: Sat, 28 Nov 2026 16:07:32 +0000
-Message-ID: <578136.c7241992731@nixpkgs.nixlore.dev>
-In-Reply-To: <578136@nixpkgs.nixlore.dev>
-References: <578136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 361.261006.0 -> 368.261109.0
+Date: Sat, 28 Nov 2026 20:25:33 +0000
+Message-ID: <578432.closed.1795897533@nixpkgs.nixlore.dev>
+In-Reply-To: <578432@nixpkgs.nixlore.dev>
+References: <578432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136#issuecomment-7241992731
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578432
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aotriton` change rebased.
-
-```
-diff -qr 7/ 10/
-Files 7/default.nix and 10/default.nix differ
-Files 7/update.nix and 10/update.nix differ
-```
+Closed without merging.
