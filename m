@@ -1,51 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvino-intel-npu-compiler: mark big-parallel
-Date: Sat, 28 Nov 2026 12:54:24 +0000
-Message-ID: <594561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvino-intel-npu-compiler: mark big-parallel
+Date: Sat, 28 Nov 2026 12:54:25 +0000
+Message-ID: <594561.patch.79a43f0edec6@nixpkgs.nixlore.dev>
+In-Reply-To: <594561@nixpkgs.nixlore.dev>
+References: <594561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594561/commits/79a43f0edec6e0fb3b326ccd897c228ed73a9543
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Takes 5+ hours to build in a small slot.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594561
-base-commit: eb477848b18c1376153a351fb087dd886213b889
+ pkgs/by-name/op/openvino-intel-npu-compiler/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix b/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
+index a9cb408d10ad..908d64dc9b59 100644
+--- a/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
++++ b/pkgs/by-name/op/openvino-intel-npu-compiler/package.nix
+@@ -111,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = ./update.sh;
+ 
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   meta = {
+     description = "OpenVINO Intel NPU Compiler (VPUXCompilerL0)";
+     homepage = "https://github.com/openvinotoolkit/npu_compiler";
