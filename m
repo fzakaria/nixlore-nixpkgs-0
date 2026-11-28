@@ -1,54 +1,125 @@
-From: "lukaswrz" <lukaswrz@users.noreply.github.com>
+From: "Lukas Wurzinger" <lukas@wrz.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] realrtcw: init at 5.44c
-Date: Sat, 28 Nov 2026 15:43:27 +0000
-Message-ID: <594611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] realrtcw: init at 5.44c
+Date: Sat, 28 Nov 2026 15:43:28 +0000
+Message-ID: <594611.patch.80c15ae78c93@nixpkgs.nixlore.dev>
+In-Reply-To: <594611@nixpkgs.nixlore.dev>
+References: <594611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594611/commits/80c15ae78c930219a07db6095db177b24c3594d3
 X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RealRTCW is an overhaul mod for Return to Castle Wolfenstein. This PR packages the fork of iortcw that is required by RealRTCW.
-
-Project GitHub page: [wolfetplayer/RealRTCW](https://github.com/wolfetplayer/RealRTCW)
-Package request: #189622
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594611
-base-commit: 89588e9b575cf915f99537b2be2353b3b64890a2
+ pkgs/by-name/re/realrtcw/package.nix | 100 +++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/re/realrtcw/package.nix
+
+diff --git a/pkgs/by-name/re/realrtcw/package.nix b/pkgs/by-name/re/realrtcw/package.nix
+new file mode 100644
+index 000000000000..bc5cf642df6a
+--- /dev/null
++++ b/pkgs/by-name/re/realrtcw/package.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++  nix-update-script,
++
++  ffmpeg,
++  sdl3,
++  opusfile,
++  libvorbis,
++  zlib,
++  openal-soft,
++  freetype,
++  libjpeg,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "realrtcw";
++  version = "5.44c";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "wolfetplayer";
++    repo = "RealRTCW";
++    tag = finalAttrs.version;
++    hash = "sha256-L1/Fk8AHoGNvrOJrMASHztm2SwOFpq2LPRR0lPBO+0c=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    ffmpeg
++    sdl3
++    opusfile
++    libvorbis
++    zlib
++    openal-soft
++    freetype
++    libjpeg
++  ];
++
++  NIX_LDFLAGS = "-lSDL3";
++
++  makeFlags = [
++    "USE_INTERNAL_LIBS=0"
++    "COPYDIR=$(out)/lib/realrtcw"
++  ];
++
++  installTargets = [ "copyfiles" ];
++
++  preInstall = ''
++    mkdir -p "$out/lib/realrtcw" "$out/bin"
++  '';
++
++  postInstall = ''
++    bins=("$out/lib/realrtcw/RealRTCW."*)
++    if [[ ''${#bins[@]} -eq 0 ]]; then
++      echo "fatal: no executables found" >&2
++      exit 1
++    fi
++    if [[ ''${#bins[@]} -gt 1 ]]; then
++      echo "fatal: multiple executables found: ''${bins[*]}" >&2
++      exit 1
++    fi
++    makeWrapper "''${bins[0]}" "$out/bin/realrtcw" --argv0 "''${bins[0]}"
++
++    install -Dm644 misc/iortcw.svg "$out/share/icons/hicolor/scalable/apps/realrtcw.svg"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "realrtcw";
++      exec = "realrtcw";
++      icon = "realrtcw";
++      desktopName = "RealRTCW";
++      comment = finalAttrs.meta.description;
++      categories = [ "Game" ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "RealRTCW mod based on ioRTCW engine";
++    homepage = "https://github.com/wolfetplayer/RealRTCW";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "realrtcw";
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.lukaswrz ];
++  };
++})
