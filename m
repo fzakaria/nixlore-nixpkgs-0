@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-import-export: 4.4.5 -> 4.4.6
-Date: Sat, 28 Nov 2026 23:41:33 +0000
-Message-ID: <594788.patch.3aa069a49491@nixpkgs.nixlore.dev>
-In-Reply-To: <594788@nixpkgs.nixlore.dev>
-References: <594788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsonSchemaCatalogs.tests: hide from search
+Date: Sat, 28 Nov 2026 23:42:16 +0000
+Message-ID: <594789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594788/commits/3aa069a494917aef2c6b8cfa0825c00b4eb68ac3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594789
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-import-export/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/django-import-export/default.nix b/pkgs/development/python-modules/django-import-export/default.nix
-index d21df45aa1b7..9c26fd0b0252 100644
---- a/pkgs/development/python-modules/django-import-export/default.nix
-+++ b/pkgs/development/python-modules/django-import-export/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-import-export";
--  version = "4.4.5";
-+  version = "4.4.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django-import-export";
-     repo = "django-import-export";
-     tag = version;
--    hash = "sha256-8BuKnHCosvuzSZjqiLPnQ1Ff3bzSxD6xUL7Q7IfG30g=";
-+    hash = "sha256-tQZxeDbZ3lphK2V619Nl1c8QUYB5m80HNf+0j9JQIVc=";
-   };
- 
-   pythonRelaxDeps = [ "tablib" ];
+Hide `jsonSchemaCatalogs.tests` from search which was listed in #485742. This seems to be the proper helper, unsure how to test this
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594789
+base-commit: 473a7fd3e98ec5390a35767de37d606b2918e144
