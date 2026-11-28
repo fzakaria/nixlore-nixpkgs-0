@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 6.3.0 -> 6.3.3
-Date: Sat, 28 Nov 2026 15:50:02 +0000
-Message-ID: <594608.c7241770388@nixpkgs.nixlore.dev>
-In-Reply-To: <594608@nixpkgs.nixlore.dev>
-References: <594608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realrtcw: init at 5.44c
+Date: Sat, 28 Nov 2026 15:51:30 +0000
+Message-ID: <594611.c7241789067@nixpkgs.nixlore.dev>
+In-Reply-To: <594611@nixpkgs.nixlore.dev>
+References: <594611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594608#issuecomment-7241770388
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594611#issuecomment-7241789067
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 594611`
+Commit: [`80c15ae78c930219a07db6095db177b24c3594d3`](https://github.com/NixOS/nixpkgs/commit/80c15ae78c930219a07db6095db177b24c3594d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80c15ae78c930219a07db6095db177b24c3594d3..pull/594611/head))
+Merge: [`768723e8fe23f53ea5286c22d0fd862cfa80fa29`](https://github.com/NixOS/nixpkgs/commit/768723e8fe23f53ea5286c22d0fd862cfa80fa29)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46161627802/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- realrtcw
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- realrtcw
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
