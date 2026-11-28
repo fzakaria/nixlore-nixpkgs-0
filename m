@@ -1,76 +1,83 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] minimal-bootstrap.linux-headers: build for the correct host platform
-Date: Sat, 28 Nov 2026 08:30:07 +0000
-Message-ID: <594495.patch.6edeb250e607@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] minimal-bootstrap.glibc: prepare for cross-compilation
+Date: Sat, 28 Nov 2026 08:30:08 +0000
+Message-ID: <594495.patch.8dc9fbd6aee9@nixpkgs.nixlore.dev>
 In-Reply-To: <594495@nixpkgs.nixlore.dev>
 References: <594495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594495/commits/6edeb250e6071d6ed09ce8e549ad7bd65221c18e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594495/commits/8dc9fbd6aee9ca4e37be297ab996459b4fee832b
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set the correct ARCH for building linux-headers, rather than hardcoding
-32-bit x86. Use build platform gcc; that's the only gcc we use. It also
-doesn't need to be specifically the musl-wrapped gcc, and it couldn't be
-the musl-wrapped gcc for platforms that musl doesn't support.
-
-Use GCC 10. Later, we will want to use musl-headers as a dependency for
-gcc-latest, and musl-headers depends on linux-headers.
-
-This build doesn't use make use of the hostPlatform-targeting CC, so
-drop that variable.
+In my previous PR #507836, I seem to have missed glibc. Let's deal with
+it now.
 ---
- pkgs/os-specific/linux/minimal-bootstrap/default.nix     | 2 +-
- .../linux/minimal-bootstrap/linux-headers/default.nix    | 9 ++++-----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ .../linux/minimal-bootstrap/glibc/default.nix | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index c9011ffb225f..acc6d488d583 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -343,7 +343,7 @@ lib.makeScope
-         };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+index 8722f353726f..77143d16a10f 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+@@ -28,13 +28,10 @@ let
+     hash = "sha256-N/YA8r7zxegwAUcFlWiyouQKetbMxlzpQlVtSUKcxmc=";
+   };
  
-         linux-headers = callPackage ./linux-headers {
--          gcc = gcc-latest;
-+          gcc-buildbuild = gcc10;
-           gnumake = gnumake-musl;
-           gnutar = gnutar-latest;
-         };
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix
-index 7fa036e53b2c..ee09eee08e84 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/linux-headers/default.nix
-@@ -2,8 +2,8 @@
-   lib,
-   fetchurl,
-   bash,
--  gcc,
--  musl,
-+  hostPlatform,
-+  gcc-buildbuild,
-   binutils,
-   gnumake,
-   gnused,
-@@ -28,8 +28,7 @@ bash.runCommand "${pname}-${version}"
-     inherit pname version;
- 
-     nativeBuildInputs = [
--      gcc
--      musl
-+      gcc-buildbuild
-       binutils
-       gnumake
-       gnused
-@@ -54,7 +53,7 @@ bash.runCommand "${pname}-${version}"
-     cd linux-${version}
+-  linkerFile =
+-    {
+-      x86_64-linux = "ld-linux-x86-64";
+-      i686-linux = "ld-linux";
+-    }
+-    .${buildPlatform.system};
+-
++  # FIXME: eventually, prefix unconditionally
++  binutilsTargetPrefix = lib.optionalString (
++    hostPlatform.config != buildPlatform.config
++  ) "${hostPlatform.config}-";
+ in
+ bash.runCommand "${pname}-${version}"
+   {
+@@ -71,11 +68,18 @@ bash.runCommand "${pname}-${version}"
+     # Configure
+     mkdir build
+     cd build
++
++    LIBGCC_LIB="${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}"
++    export CFLAGS="-B$LIBGCC_LIB -Wl,-rpath,$LIBGCC_LIB -O1 -Wno-error=attribute-alias -Wno-error=maybe-uninitialized -fexceptions"
++    export AR=${binutils}/bin/${binutilsTargetPrefix}ar
++    export OBJCOPY=${binutils}/bin/${binutilsTargetPrefix}objcopy
++    export OBJDUMP=${binutils}/bin/${binutilsTargetPrefix}objdump
++    export NM=${binutils}/bin/${binutilsTargetPrefix}nm
++    export READELF=${binutils}/bin/${binutilsTargetPrefix}readelf
++    export STRIP=${binutils}/bin/${binutilsTargetPrefix}strip
++    export LDFLAGS="-B$LIBGCC_LIB"
+     # libstdc++.so is built against musl and fails to link
+-    LIBGCC_PATH="${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}"
+     export CXX=false
+-    export CFLAGS="-B$LIBGCC_PATH -Wl,-rpath,$LIBGCC_PATH -O1 -Wno-error=attribute-alias -Wno-error=maybe-uninitialized -fexceptions"
+-    export LDFLAGS="-B$LIBGCC_PATH"
+     bash ../configure \
+       --prefix=$out \
+       --build=${buildPlatform.config} \
+@@ -86,7 +90,8 @@ bash.runCommand "${pname}-${version}"
+       --disable-build-nscd \
+       --disable-profile \
+       --disable-timezone-tools \
+-      --disable-mathvec
++      --disable-mathvec \
++      --with-binutils=${binutils}/bin
  
      # Build
--    make -j $NIX_BUILD_CORES CC=musl-gcc HOSTCC=musl-gcc ARCH=x86 headers
-+    make -j $NIX_BUILD_CORES HOSTCC=gcc ARCH=${hostPlatform.linuxArch} headers
- 
+     make -j $NIX_BUILD_CORES sysdep-LDFLAGS="$LDFLAGS"
+@@ -94,7 +99,7 @@ bash.runCommand "${pname}-${version}"
      # Install
-     find usr/include -name '.*' -exec rm {} +
+     make -j $NIX_BUILD_CORES INSTALL_UNCOMPRESSED=yes install
+     ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
+-    find $out/{bin,sbin,lib,libexec} -type f -exec strip --strip-unneeded {} + || true
++    find $out/{bin,sbin,lib,libexec} -type f -exec ${binutilsTargetPrefix}strip --strip-unneeded {} + || true
+ 
+     # localedef + iconv() are never invoked downstream of this glibc
+     rm -rf $out/share/i18n $out/lib/gconv $out/share/locale
