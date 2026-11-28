@@ -1,27 +1,27 @@
 From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netexec: refactored code
-Date: Sat, 28 Nov 2026 14:01:31 +0000
-Message-ID: <509598.c7240358303@nixpkgs.nixlore.dev>
-In-Reply-To: <509598@nixpkgs.nixlore.dev>
-References: <509598@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 14:18:07 +0000
+Message-ID: <509598.rc4727386799@nixpkgs.nixlore.dev>
+In-Reply-To: <509598.patch.a725c6a8268f@nixpkgs.nixlore.dev>
+References: <509598@nixpkgs.nixlore.dev> <509598.patch.a725c6a8268f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509598#issuecomment-7240358303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509598#discussion_r4727386799
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
+> @@ -101,14 +81,25 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+> [...]
+> +    with python3.pkgs;
+> +    [ pytestCheckHook ]
+> +    ++ [
+> +      writableTmpDirAsHomeHook
+> +      versionCheckHook
+> +    ];
+> +  versionCheckProgramArg = "--version";
+> +  doInstallCheck = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509598`
-Commit: `26e7fa6679bdcf6bbec29b22c8a0ca0dc8612d9e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- netexec
+Is this really only refactoring? Maybe the commit title could be clearer or more commits?
