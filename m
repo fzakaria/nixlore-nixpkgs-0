@@ -1,26 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.3
-Date: Sat, 28 Nov 2026 06:38:42 +0000
-Message-ID: <594460.r6096304048@nixpkgs.nixlore.dev>
-In-Reply-To: <594460@nixpkgs.nixlore.dev>
-References: <594460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calver: New package
+Date: Sat, 28 Nov 2026 06:38:47 +0000
+Message-ID: <594457.c7235428861@nixpkgs.nixlore.dev>
+In-Reply-To: <594457@nixpkgs.nixlore.dev>
+References: <594457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#pullrequestreview-6096304048
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594457#issuecomment-7235428861
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 594457`
+Commit: `7cb97b073676fa80183f4b468e65ed0865e3d7a9`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- calver
+
+---
+
+calver
+<pre>test integration_tests::test_main_with_git_path_custom_format ... ok
+test integration_tests::test_main_with_git_path_with_matching_tags ... ok
+test integration_tests::test_main_with_git_path_tag_overflow ... ok
+test integration_tests::test_main_with_git_path_valid_repo_no_tags ... ok
+
+failures:
+
+---- integration_tests::test_main_with_git_path_mixed_date_tags stdout ----
+
+thread &#x27;integration_tests::test_main_with_git_path_mixed_date_tags&#x27; (2458) panicked at src/main.rs:941:9:
+assertion failed: stdout.contains(&amp;expected_output)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    integration_tests::test_main_with_git_path_mixed_date_tags
+
+test result: FAILED. 92 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--bin calver`</pre>
