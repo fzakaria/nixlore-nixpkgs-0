@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "HttpRafa" <HttpRafa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tack: 1.0.1 -> 2.0.0
-Date: Sat, 28 Nov 2026 15:53:07 +0000
-Message-ID: <593888.c7241810326@nixpkgs.nixlore.dev>
-In-Reply-To: <593888@nixpkgs.nixlore.dev>
-References: <593888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labymod-launcher: 3.0.14 -> 3.2.2
+Date: Sat, 28 Nov 2026 17:15:54 +0000
+Message-ID: <593961.r6099244020@nixpkgs.nixlore.dev>
+In-Reply-To: <593961@nixpkgs.nixlore.dev>
+References: <593961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593888#issuecomment-7241810326
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593961#pullrequestreview-6099244020
+X-GitHub-Login: HttpRafa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if we could squeeze 2.x into 26.11 before official release, so I requested a backport.
+Approved.
+
+LGTM
+
+Reviewed-by: HttpRafa <HttpRafa@users.noreply.github.com>
