@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protolens: 0.3.6 -> 0.4.0
-Date: Sat, 28 Nov 2026 10:21:27 +0000
-Message-ID: <594396.merged.1795861287@nixpkgs.nixlore.dev>
-In-Reply-To: <594396@nixpkgs.nixlore.dev>
-References: <594396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat10: 10.1.61 -> 10.1.62
+Date: Sat, 28 Nov 2026 10:35:48 +0000
+Message-ID: <594325.merged.1795862148@nixpkgs.nixlore.dev>
+In-Reply-To: <594325@nixpkgs.nixlore.dev>
+References: <594325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594325
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1620d3e7a2e253cac753b78983ead7f7ef2a286.
+Merged into master as f3cc326137afdcac9baa3dbc367ea994aa9e24e6.
