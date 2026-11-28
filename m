@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openhomedevice: 2.7 -> 2.8
-Date: Sat, 28 Nov 2026 22:21:40 +0000
-Message-ID: <594749.patch.12a8cbae04db@nixpkgs.nixlore.dev>
-In-Reply-To: <594749@nixpkgs.nixlore.dev>
-References: <594749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] keyguard: 2.3.4 -> 3.10.0
+Date: Sat, 28 Nov 2026 22:21:57 +0000
+Message-ID: <594729.r6100330545@nixpkgs.nixlore.dev>
+In-Reply-To: <594729@nixpkgs.nixlore.dev>
+References: <594729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594749/commits/12a8cbae04dbb1b7a8a408715b51164bf21056e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594729#pullrequestreview-6100330545
+X-GitHub-Login: DarkGuibrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openhomedevice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/openhomedevice/default.nix b/pkgs/development/python-modules/openhomedevice/default.nix
-index ad3ab542b4c0..43787e202f23 100644
---- a/pkgs/development/python-modules/openhomedevice/default.nix
-+++ b/pkgs/development/python-modules/openhomedevice/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "openhomedevice";
--  version = "2.7";
-+  version = "2.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bazwilliams";
-     repo = "openhomedevice";
-     tag = finalAttrs.version;
--    hash = "sha256-Nz9xGB/ugcVy97HN8QIks0bpN+27d5Jv3yHq39OW9x0=";
-+    hash = "sha256-MaBUfzh6YF9lJ0cWrSykSvcixcK/CPn5w8rugSRdgms=";
-   };
- 
-   build-system = [ setuptools ];
+All commits from #594072 are present; nothing was rewritten or adapted. The current version 2.3.4, which is in release-26.11, does not build and is broken (issue #568449); this version fixes that and updates the package.
+
+Build tested OK on x86_64 and aarch64 against release-26.11.
+
+LGTM for release-26.11.
+
+Reviewed-by: DarkGuibrine <DarkGuibrine@users.noreply.github.com>
