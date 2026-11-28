@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: add meta.identifiers.cpeParts
-Date: Sat, 28 Nov 2026 18:05:26 +0000
-Message-ID: <594653.c7243521423@nixpkgs.nixlore.dev>
-In-Reply-To: <594653@nixpkgs.nixlore.dev>
-References: <594653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] opengist: 1.15.3 -> 1.16.0
+Date: Sat, 28 Nov 2026 18:07:51 +0000
+Message-ID: <594663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594653#issuecomment-7243521423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594663
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594662
+Bot-based backport to `release-26.11`, triggered by a label in #594379.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594663
+base-commit: e1a89e153f4242eaf2e9c6cbd7bd42674a63d942
