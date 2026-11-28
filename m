@@ -1,51 +1,82 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {atf,lutok,kyua}: update to latest versions
-Date: Sat, 28 Nov 2026 04:13:32 +0000
-Message-ID: <594449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] atf: 0.23 -> 0.26.1
+Date: Sat, 28 Nov 2026 04:13:33 +0000
+Message-ID: <594449.patch.23b62dbe65ba@nixpkgs.nixlore.dev>
+In-Reply-To: <594449@nixpkgs.nixlore.dev>
+References: <594449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594449/commits/23b62dbe65ba1f8f116151cd488474039b439ade
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m doing these together because the Lutok check phase is broken by the ATF update, and Kyua needs a newer Lutok. While Lutok could be fixed to use an install check phase (as this PR does), Kyua still depends on updating Lutok first. It’s easier to do everything together.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/freebsd/atf/releases/tag/atf-0.24
+https://github.com/freebsd/atf/releases/tag/atf-0.25
+https://github.com/freebsd/atf/releases/tag/atf-0.26
+https://github.com/freebsd/atf/releases/tag/atf-0.26.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594449
-base-commit: a7d9cda44667742f4a535c9c1bc05fd7b18927f4
+ pkgs/by-name/at/atf/package.nix | 21 ++++++---------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
+index 4a9a0e178292..961943a731b9 100644
+--- a/pkgs/by-name/at/atf/package.nix
++++ b/pkgs/by-name/at/atf/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   darwin,
+   fetchFromGitHub,
+-  fetchpatch,
+   autoreconfHook,
+   kyua,
+   gitUpdater,
+@@ -15,13 +14,13 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "atf";
+-  version = "0.23";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "freebsd";
+     repo = "atf";
+     tag = "atf-${finalAttrs.version}";
+-    hash = "sha256-g9cXeiCaiyGQXtg6eyrbRQpqk4VLGSFuhfPB+ynbDIo=";
++    hash = "sha256-YdxmkrJIQpOd48RSgQwPgLD76KzKFONc5vlqOaNKIcU=";
+   };
+ 
+   postPatch =
+@@ -59,27 +58,19 @@ stdenv'.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [
+-    # ATF isn’t compatible with C++17, which is the default on current clang and GCC.
+-    "CXXFLAGS=-std=c++14"
+-  ];
+-
+   doInstallCheck = true;
+ 
+   nativeInstallCheckInputs = [
+     kyua
+   ];
+ 
+-  # Don’t install the test programs for ATF itself; they’re useless
+-  # other than as part of the `installCheckPhase`, and they contain
+-  # non‐reproducible references to the build directory.
+-  postInstall = ''
+-    rm -r $out/tests
+-  '';
+-
++  # ATF expects to run the installed tests. Run them as part of check phase then delete them to avoid creating
++  # references to the ATF build products.
+   installCheckPhase = ''
+     runHook preInstallCheck
++    cd $out/tests/atf
+     HOME=$TMPDIR PATH=$out/bin:$PATH kyua test
++    rm -rf $out/tests
+     runHook postInstallCheck
+   '';
+ 
