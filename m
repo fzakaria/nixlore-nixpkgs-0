@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: 6.6.30 -> 7.0.02
-Date: Thu, 26 Nov 2026 18:29:48 +0000
-Message-ID: <559013.closed.1795717788@nixpkgs.nixlore.dev>
-In-Reply-To: <559013@nixpkgs.nixlore.dev>
-References: <559013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/printers: collect provisioning into CUPS' `ExecStartPost`
+Date: Sat, 28 Nov 2026 16:55:25 +0000
+Message-ID: <558981.c7242617123@nixpkgs.nixlore.dev>
+In-Reply-To: <558981@nixpkgs.nixlore.dev>
+References: <558981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559013
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558981#issuecomment-7242617123
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe the changes from this PR are causing desktop notifications to show for printers added through `ensurePrinters` which is rather annoying.
