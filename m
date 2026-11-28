@@ -1,51 +1,48 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcast-receiver: {2.2.1 -> 2.2.4, cleanup}
-Date: Sat, 28 Nov 2026 14:24:58 +0000
-Message-ID: <594584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcast-receiver: 2.2.1 -> 2.2.4
+Date: Sat, 28 Nov 2026 14:24:59 +0000
+Message-ID: <594584.patch.02cd48e48cb6@nixpkgs.nixlore.dev>
+In-Reply-To: <594584@nixpkgs.nixlore.dev>
+References: <594584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594584/commits/02cd48e48cb68b2b1c2c6b6591bf8a3b940e695b
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-related to: #594446
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594584
-base-commit: 887fec62916029ec1d251dc5fc8a3586a67e4b05
+ pkgs/by-name/fc/fcast-receiver/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcast-receiver/package.nix b/pkgs/by-name/fc/fcast-receiver/package.nix
+index 5052598e32c7..d650f8a5ebcb 100644
+--- a/pkgs/by-name/fc/fcast-receiver/package.nix
++++ b/pkgs/by-name/fc/fcast-receiver/package.nix
+@@ -11,21 +11,21 @@
+ 
+ buildNpmPackage rec {
+   pname = "fcast-receiver";
+-  version = "2.2.1";
++  version = "2.2.4";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.futo.org";
+     owner = "videostreaming";
+     repo = "fcast";
+-    rev = "520907fbb8e3103d7eab9d925e572a966f4e74f3";
+-    hash = "sha256-5ERnlX4Jw6kv0BSNNA2mnJCYoIQJDuUrZVoKIYuWBYA=";
++    tag = "electron-v${version}";
++    hash = "sha256-pbptK8LvdN2b/3SpRyTXKmMX9bN4mOmOiUsys67Syew=";
+   };
+ 
+   sourceRoot = "${src.name}/receivers/electron";
+ 
+   makeCacheWritable = true;
+ 
+-  npmDepsHash = "sha256-EgNpKOjpv7QMsmcVGEpU81UIi/z4vA1S8xXmespx6Ew=";
++  npmDepsHash = "sha256-H05I4gDCZq+pkmynEg88Na7oxuK04G284+G7G1J7HVM=";
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
