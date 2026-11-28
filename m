@@ -1,51 +1,49 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nh: 4.5.1 -> 4.5.2
-Date: Sat, 28 Nov 2026 22:44:27 +0000
-Message-ID: <594762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nh: 4.5.1 -> 4.5.2
+Date: Sat, 28 Nov 2026 22:44:28 +0000
+Message-ID: <594762.patch.c1743ddb480f@nixpkgs.nixlore.dev>
+In-Reply-To: <594762@nixpkgs.nixlore.dev>
+References: <594762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594762/commits/c1743ddb480f47f8e330815a94fe9a29b0e0f1e1
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tiny changelog this time: https://github.com/nix-community/nh/compare/v4.5.1...v4.5.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: I4a7b80c7e1e228ec92b62d13d037b7156a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594762
-base-commit: c646b6aaa93bc4d60e044a7903452f89def8675b
+ pkgs/by-name/nh/nh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index f8de20c9ec96..e2ba329c44f6 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -15,13 +15,13 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nh";
+-  version = "4.5.1";
++  version = "4.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OMbnPuFzKXbkzn4mHXH+ILLHcmerzMC0dKeG4cxbtlE=";
++    hash = "sha256-pcukQMZ+dkuwoH5hC7hcU6wPYeHFxd5tjyoZXUYR/WQ=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -115,7 +115,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       rm $out/bin/xtask
+     '';
+ 
+-  cargoHash = "sha256-JSPuhEEFRVvnCG+Zb35BIb7ANB9z/H3KhdNky7Roc5Q=";
++  cargoHash = "sha256-+DhqaVhtXY+/0jJdDUMkni/Wq9tAjQHVmnGf5NQWUTk=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
