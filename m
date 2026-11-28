@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tesseract5: 5.5.4 -> 5.5.5
-Date: Sat, 28 Nov 2026 14:26:16 +0000
-Message-ID: <594586.patch.30372d44a5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <594586@nixpkgs.nixlore.dev>
-References: <594586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.32.1 -> 2.33.1
+Date: Sat, 28 Nov 2026 14:26:19 +0000
+Message-ID: <594583.c7240670031@nixpkgs.nixlore.dev>
+In-Reply-To: <594583@nixpkgs.nixlore.dev>
+References: <594583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594586/commits/30372d44a5cbfa1d9576f13d45ff4c37d890edaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594583#issuecomment-7240670031
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/tesseract/tesseract5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
-index 54006c1d55b3..30bc221c40a2 100644
---- a/pkgs/applications/graphics/tesseract/tesseract5.nix
-+++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tesseract";
--  version = "5.5.4";
-+  version = "5.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "tesseract-ocr";
-     repo = "tesseract";
-     rev = finalAttrs.version;
--    sha256 = "sha256-ZeQD4jipvKiiqgG3p9KWjl1QbTP0IEv8VMU1jVtBwA8=";
-+    sha256 = "sha256-eK+BDUcwEay7Irev35Byl3YdDuGoYbyRHTe3hulT0H8=";
-   };
- 
-   enableParallelBuilding = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594583`
+Commit: [`b79b367e9c4da647bd6c36020a997cef3ca64500`](https://github.com/NixOS/nixpkgs/commit/b79b367e9c4da647bd6c36020a997cef3ca64500) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b79b367e9c4da647bd6c36020a997cef3ca64500..pull/594583/head))
+Merge: [`349aabd1b7013885c21f4a5b39b3f33325101647`](https://github.com/NixOS/nixpkgs/commit/349aabd1b7013885c21f4a5b39b3f33325101647)
+
+Triggered by @chvp (42220376)
+Logs: https://github.com/chvp/nixpkgs-review-gha/actions/runs/46154276079/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- teams-for-linux
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- teams-for-linux
