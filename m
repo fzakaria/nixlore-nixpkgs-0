@@ -1,31 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.virtualbox: move to pkgs/by-name/vi/virtualbox/kernel.nix and fix override
-Date: Sat, 28 Nov 2026 23:03:41 +0000
-Message-ID: <594659.rc4729164579@nixpkgs.nixlore.dev>
-In-Reply-To: <594659.patch.0ef46068eaf7@nixpkgs.nixlore.dev>
-References: <594659@nixpkgs.nixlore.dev> <594659.patch.0ef46068eaf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyeconet: 0.3.1 -> 0.3.2
+Date: Sat, 28 Nov 2026 23:04:50 +0000
+Message-ID: <594597.merged.1795907090@nixpkgs.nixlore.dev>
+In-Reply-To: <594597@nixpkgs.nixlore.dev>
+References: <594597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594659#discussion_r4729164579
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594597
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-> @@ -14,11 +14,17 @@ let
-> [...]
-> -    extensionPack = if cfg.enableExtensionPack then pkgs.virtualboxExtpack else null;
-> +    extensionPack =
-> +      if cfg.enableExtensionPack then
-> +        pkgs.virtualboxExtpack.override {
-> +          virtualboxHardened = cfg.package;
-> +        }
-> +      else
-> +        null;
-
-After my previous comment, there's no `virtualboxHardened` argument to override so this diff can be reverted:
-
-```suggestion
-    extensionPack = if cfg.enableExtensionPack then pkgs.virtualboxExtpack else null;
-```
+Merged into master as 7b4c530071b0be875a35106a316556e4809dd475.
