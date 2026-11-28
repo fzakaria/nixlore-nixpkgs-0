@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: make shared directory writeback caching opt-in
-Date: Sat, 28 Nov 2026 13:53:51 +0000
-Message-ID: <573600.c7240263035@nixpkgs.nixlore.dev>
-In-Reply-To: <573600@nixpkgs.nixlore.dev>
-References: <573600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
+Date: Sat, 28 Nov 2026 17:01:53 +0000
+Message-ID: <573809.r6099172494@nixpkgs.nixlore.dev>
+In-Reply-To: <573809@nixpkgs.nixlore.dev>
+References: <573809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573600#issuecomment-7240263035
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#pullrequestreview-6099172494
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk pls fix CI and your commits and this is good to go.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
