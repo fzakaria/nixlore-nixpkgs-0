@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2026-11-11 -> 0-unstable-2026-11-25
-Date: Sat, 28 Nov 2026 07:25:35 +0000
-Message-ID: <594372.merged.1795850735@nixpkgs.nixlore.dev>
-In-Reply-To: <594372@nixpkgs.nixlore.dev>
-References: <594372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faust2: add update script, 2.85.9 -> 2.88.0
+Date: Sat, 28 Nov 2026 07:36:10 +0000
+Message-ID: <594326.rc4726044274@nixpkgs.nixlore.dev>
+In-Reply-To: <594326.patch.267e8cc47ee9@nixpkgs.nixlore.dev>
+References: <594326@nixpkgs.nixlore.dev> <594326.patch.267e8cc47ee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594326#discussion_r4726044274
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e47055abf2488f2f3c4c2469e3178b31a63384d.
+> diff --git a/pkgs/by-name/fa/faust2/package.nix b/pkgs/by-name/fa/faust2/package.nix
+> @@ -19,17 +19,18 @@
+>    which,
+>    ncurses,
+>    fetchpatch,
+
+```suggestion
+
+```
