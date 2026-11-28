@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tock: 2.1.0 -> 2.3.0
-Date: Sat, 28 Nov 2026 22:15:10 +0000
-Message-ID: <594745.patch.b15d04f552f9@nixpkgs.nixlore.dev>
-In-Reply-To: <594745@nixpkgs.nixlore.dev>
-References: <594745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 5.14.0 -> 5.15.0
+Date: Sat, 28 Nov 2026 22:15:16 +0000
+Message-ID: <594734.merged.1795904116@nixpkgs.nixlore.dev>
+In-Reply-To: <594734@nixpkgs.nixlore.dev>
+References: <594734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594745/commits/b15d04f552f99124eadfe71ccdab5511eea0059d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594734
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tock/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/to/tock/package.nix b/pkgs/by-name/to/tock/package.nix
-index fe3132988e00..ec94aa32a294 100644
---- a/pkgs/by-name/to/tock/package.nix
-+++ b/pkgs/by-name/to/tock/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tock";
--  version = "2.1.0";
-+  version = "2.3.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "kriuchkov";
-     repo = "tock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RGgBsuB169NbFj+neqyX/OJU872V4X65+wE+B73lfj4=";
-+    hash = "sha256-orAZsoG61ezhnCl7WFeDMOWTnbW4Pt0lVwN17BAoRRI=";
-   };
- 
--  vendorHash = "sha256-D7753Yu4NGE4AdTyDtLCM+nCZJHj9Eb5aP1STehARQo=";
-+  vendorHash = "sha256-GqqZgFNYbU/nwRkZX6BRuD2rKvXQLLi8GfpW2zb1ps8=";
- 
-   ldflags = [
-     "-s"
+Merged into master as cbaa8ed2a97a1bb4edb09eb7cb8e8ddd13637307.
