@@ -1,52 +1,48 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: enable structuredAttrs for k3s-{cni-plugins,containerd,bin}
-Date: Sat, 28 Nov 2026 22:48:50 +0000
-Message-ID: <594764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: enable structuredAttrs for k3s-{cni-plugins,containerd,bin}
+Date: Sat, 28 Nov 2026 22:48:51 +0000
+Message-ID: <594764.patch.309d927c242f@nixpkgs.nixlore.dev>
+In-Reply-To: <594764@nixpkgs.nixlore.dev>
+References: <594764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594764/commits/309d927c242f27250b13fb5f26555eb004f11cbe
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no change in CA hashes for all of `k3s_1_3{4,5,6,7}.{k3sCNIPlugins,k3sContainerd,k3sBundle}`
-main derivation already enables structuredAttrs since https://github.com/NixOS/nixpkgs/pull/558147
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594764
-base-commit: c646b6aaa93bc4d60e044a7903452f89def8675b
+ pkgs/applications/networking/cluster/k3s/builder.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+index 9ca056a19d54..3508e78453e4 100644
+--- a/pkgs/applications/networking/cluster/k3s/builder.nix
++++ b/pkgs/applications/networking/cluster/k3s/builder.nix
+@@ -215,6 +215,8 @@ let
+       version = k3sCNIVersion;
+       vendorHash = null;
+ 
++      __structuredAttrs = true;
++
+       subPackages = [ "." ];
+ 
+       src = fetchFromGitHub {
+@@ -300,6 +302,8 @@ let
+       pname = "k3s-bin";
+       version = k3sVersion;
+ 
++      __structuredAttrs = true;
++
+       src = k3sRepo;
+       vendorHash = k3sVendorHash;
+ 
+@@ -360,6 +364,7 @@ let
+     (buildGoModule {
+       pname = "k3s-containerd";
+       version = containerdVersion;
++      __structuredAttrs = true;
+       src = fetchFromGitHub {
+         owner = "k3s-io";
+         repo = "containerd";
