@@ -1,33 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spral: modernize
-Date: Sat, 28 Nov 2026 20:50:30 +0000
-Message-ID: <594711.patch.4007825d7f93@nixpkgs.nixlore.dev>
-In-Reply-To: <594711@nixpkgs.nixlore.dev>
-References: <594711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] peacock: 8.10.2 -> 8.11.0
+Date: Sat, 28 Nov 2026 20:50:36 +0000
+Message-ID: <594712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594711/commits/4007825d7f9374b1b35ccff0b4c1bb836e82cb71
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/sp/spral/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #594652.
 
-diff --git a/pkgs/by-name/sp/spral/package.nix b/pkgs/by-name/sp/spral/package.nix
-index bbe93f52aec5..06de08a9ecd1 100644
---- a/pkgs/by-name/sp/spral/package.nix
-+++ b/pkgs/by-name/sp/spral/package.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "spral";
-   version = "2025.09.18";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "ralna";
-     repo = "spral";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594712
+base-commit: cbfbc70610a2cc1a4d47d4c3575a9752522c711d
