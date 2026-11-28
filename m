@@ -1,50 +1,52 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monado: modernize
-Date: Sat, 28 Nov 2026 21:58:43 +0000
-Message-ID: <594737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monado: modernize
+Date: Sat, 28 Nov 2026 21:58:44 +0000
+Message-ID: <594737.patch.4b21f8e201b2@nixpkgs.nixlore.dev>
+In-Reply-To: <594737@nixpkgs.nixlore.dev>
+References: <594737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594737/commits/4b21f8e201b239990f53885a21aa8b94d6cce4c2
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594737
-base-commit: e81bf3c12f101fc514dc29612d1c148436cb2bf4
+ pkgs/by-name/mo/monado/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+index 4f5cced5162d..4803acdee4d3 100644
+--- a/pkgs/by-name/mo/monado/package.nix
++++ b/pkgs/by-name/mo/monado/package.nix
+@@ -66,6 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "monado";
+   version = "25.1.0";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "monado";
+@@ -90,6 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
+     glslang
+     pkg-config
+     python3
++    wayland-scanner
++  ]
++  ++ lib.optionals enableCuda [
++    cudaPackages.cuda_nvcc
+   ];
+ 
+   # known disabled drivers/features:
+@@ -144,7 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
+     tracy
+   ]
+   ++ lib.optionals enableCuda [
+-    cudaPackages.cuda_nvcc
+     cudaPackages.cuda_cudart
+   ];
+ 
