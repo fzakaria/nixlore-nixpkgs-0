@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maptool: 1.18.8 -> 1.18.9
-Date: Sat, 28 Nov 2026 15:18:46 +0000
-Message-ID: <594604.patch.f15e52b6d621@nixpkgs.nixlore.dev>
-In-Reply-To: <594604@nixpkgs.nixlore.dev>
-References: <594604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xyce: run tests in parallel
+Date: Sat, 28 Nov 2026 15:19:31 +0000
+Message-ID: <594605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594604/commits/f15e52b6d6213b1283ba4c42d0ff0c92b9427b09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594605
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maptool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This one is often a holdout in nixos-unstable rebuilds, so speed it up a bunch.
 
-diff --git a/pkgs/by-name/ma/maptool/package.nix b/pkgs/by-name/ma/maptool/package.nix
-index c46ac2b07305..b6782279b86d 100644
---- a/pkgs/by-name/ma/maptool/package.nix
-+++ b/pkgs/by-name/ma/maptool/package.nix
-@@ -12,11 +12,11 @@
- }:
- let
-   pname = "maptool";
--  version = "1.18.8";
-+  version = "1.18.9";
-   repoBase = "https://github.com/RPTools/maptool";
-   src = fetchurl {
-     url = "${repoBase}/releases/download/${version}/maptool-${version}-x86_64.pkg.tar.zst";
--    hash = "sha256-2Hg6ISjjV+wt5VA2qmB+4ZsYEOJVv2DlDAtM6qsnLtY=";
-+    hash = "sha256-k7M2m1y+8zPzf3mrong8JCBv4S8B7PRz1lE5bu/ebk8=";
-   };
- 
-   meta = {
+Very rough wall times on 7950X3D (checkPhase only):
+- before - 10m39s
+- after - 1m24s
+
+The rest of the build takes roughly 3 minutes, combined, so we cut test times by about 8x, and total build times by about 3x.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594605
+base-commit: f504cdda41760b967517173b90393a1e08d1ed06
