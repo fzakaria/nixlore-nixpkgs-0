@@ -1,33 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: fix __structuredAttrs typo
-Date: Sat, 28 Nov 2026 23:52:38 +0000
-Message-ID: <594793.patch.c5ad919e4113@nixpkgs.nixlore.dev>
-In-Reply-To: <594793@nixpkgs.nixlore.dev>
-References: <594793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] quarto: remove patch to fix build
+Date: Sat, 28 Nov 2026 23:53:20 +0000
+Message-ID: <594794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594793/commits/c5ad919e411380e3c8a7bced586d8e31f121daac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594794
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 7db0fa23cb6cc3253cff9fe66f71f74300c5f6dc)
----
- pkgs/by-name/ct/ctranslate2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #593339.
 
-diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
-index 8da48378b547..ddd4bb90f2f1 100644
---- a/pkgs/by-name/ct/ctranslate2/package.nix
-+++ b/pkgs/by-name/ct/ctranslate2/package.nix
-@@ -54,7 +54,7 @@ stdenv'.mkDerivation (finalAttrs: {
-   pname = "ctranslate2";
-   version = "4.8.5";
- 
--  __strutcturedAttrs = true;
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchFromGitHub {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594794
+base-commit: 67546f1fb922bb1bdbe82c40495234f48b35f04c
