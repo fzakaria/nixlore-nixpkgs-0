@@ -1,40 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pysigma-backend-loki: 0.15.1 -> 0.17.0
-Date: Sat, 28 Nov 2026 08:43:04 +0000
-Message-ID: <594503.patch.10be0bb56ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pysigma-backend-sqlite: 2.1.1 -> 2.3.0
+Date: Sat, 28 Nov 2026 08:43:05 +0000
+Message-ID: <594503.patch.242c0c66b604@nixpkgs.nixlore.dev>
 In-Reply-To: <594503@nixpkgs.nixlore.dev>
 References: <594503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594503/commits/10be0bb56ad62388cd8f9adc0b3e57552b5d3fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594503/commits/242c0c66b60492db3d8eac897ad8a34139b79392
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/grafana/pySigma-backend-loki/compare/v0.15.1...v0.17.0
+Diff: https://github.com/SigmaHQ/pySigma-backend-sqlite/compare/v2.1.1...v2.3.0
+
+Changelog: https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v2.3.0
 ---
- .../python-modules/pysigma-backend-loki/default.nix           | 4 ++--
+ .../python-modules/pysigma-backend-sqlite/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-loki/default.nix b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-index dd4b8bfcff7d..8221bc15fda7 100644
---- a/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
+index 51f95623e26f..93e7779bc15b 100644
+--- a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pysigma-backend-loki";
--  version = "0.15.1";
-+  version = "0.17.0";
+   pname = "pysigma-backend-sqlite";
+-  version = "2.1.1";
++  version = "2.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "pySigma-backend-loki";
+     owner = "SigmaHQ";
+     repo = "pySigma-backend-sqlite";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-/xci4LKDCbT9vDG/ldFUL32y3r4tXUM0g6dSE0TVHpw=";
-+    hash = "sha256-/Q5XyHpvHJdX88IsAKBRj2grIKb7YXFpT6USgbPdOow=";
+-    hash = "sha256-oeZd1nla+wFz/GcXbCIxbHON0npYsPKyxjHXs0ztaP4=";
++    hash = "sha256-xTQwyrqGyDE3e6M3sBvrbn1Q6tNhq2cZ/iHoQ0pbWmE=";
    };
  
-   build-system = [ poetry-core ];
+   pythonRelaxDeps = [ "pysigma" ];
