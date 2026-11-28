@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-control-center: OS build is not displayed
-Date: Sun, 22 Nov 2026 20:36:15 +0000
-Message-ID: <480818.c7085403765@nixpkgs.nixlore.dev>
-In-Reply-To: <480818@nixpkgs.nixlore.dev>
-References: <480818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kea: add option to include database CLI tools in PATH
+Date: Sat, 28 Nov 2026 14:35:08 +0000
+Message-ID: <480768.c7240779642@nixpkgs.nixlore.dev>
+In-Reply-To: <480768@nixpkgs.nixlore.dev>
+References: <480768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480818#issuecomment-7085403765
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768#issuecomment-7240779642
+X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, it can be set https://github.com/NixOS/nixpkgs/blob/2e3c185146783fc4081c6c631b7039e43c291e4f/nixos/modules/misc/version.nix#L57
+I realised that this PR still has some issues which need an upstream to fix in a cleaner way. I'll close this PR and open a new one if I can get that fix merged.
