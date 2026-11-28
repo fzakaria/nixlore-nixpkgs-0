@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611271 -> 0.1.202611281
-Date: Sat, 28 Nov 2026 08:39:27 +0000
-Message-ID: <594488.c7236724160@nixpkgs.nixlore.dev>
-In-Reply-To: <594488@nixpkgs.nixlore.dev>
-References: <594488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.mypy-boto3-*: updates
+Date: Sat, 28 Nov 2026 08:40:24 +0000
+Message-ID: <594489.c7236734555@nixpkgs.nixlore.dev>
+In-Reply-To: <594489@nixpkgs.nixlore.dev>
+References: <594489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594488#issuecomment-7236724160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594489#issuecomment-7236734555
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594488`
-Commit: `f1dd3060d5f61f4fee92eb44a410fdf103324ef6`
+Command: `nixpkgs-review pr 594489`
+Commit: `f3d058c23fbce113c8e2b4e469a5488aba69ec20`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  ✅ 11 packages built:
 
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- prowler
+- python314Packages.mypy-boto3-es
+- python314Packages.mypy-boto3-rds
+- python314Packages.mypy-boto3-cloudwatch
+- python313Packages.boto3-stubs
+- python314Packages.mypy-boto3-opensearch
+- python314Packages.boto3-stubs
+- aws-sam-cli
+- python313Packages.mypy-boto3-rds
+- python313Packages.mypy-boto3-opensearch
+- python313Packages.mypy-boto3-cloudwatch
+- python313Packages.mypy-boto3-es
