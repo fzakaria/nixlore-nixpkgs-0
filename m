@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vampire: 5.1.0 -> 5.1.2
-Date: Sat, 28 Nov 2026 10:08:08 +0000
-Message-ID: <594526.patch.0fb8fc2c2fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <594526@nixpkgs.nixlore.dev>
-References: <594526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttp-templates: 0.6.21 -> 0.6.22
+Date: Sat, 28 Nov 2026 10:08:09 +0000
+Message-ID: <594518.merged.1795860489@nixpkgs.nixlore.dev>
+In-Reply-To: <594518@nixpkgs.nixlore.dev>
+References: <594518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594526/commits/0fb8fc2c2fb17bff8ff838f1251a0501f1b096eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vampire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/va/vampire/package.nix b/pkgs/by-name/va/vampire/package.nix
-index 55601ae57f04..6bb1ce27ec27 100644
---- a/pkgs/by-name/va/vampire/package.nix
-+++ b/pkgs/by-name/va/vampire/package.nix
-@@ -20,7 +20,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vampire";
--  version = "5.1.0";
-+  version = "5.1.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "vprover";
-     repo = "vampire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zPE2GmaHupBhyPEZFcoRADzClPKYydlJ74dNkyQpJa8=";
-+    hash = "sha256-ct8frl086sa7RzrywA5RlqyYlTxKEZoQ9lzREOS3NtE=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as f6039bc61aebd5d0ca5b8254e14277e7d75398dd.
