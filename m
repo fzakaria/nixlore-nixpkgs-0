@@ -1,48 +1,24 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: enable structuredAttrs for k3s-{cni-plugins,containerd,bin}
-Date: Sat, 28 Nov 2026 22:48:51 +0000
-Message-ID: <594764.patch.309d927c242f@nixpkgs.nixlore.dev>
-In-Reply-To: <594764@nixpkgs.nixlore.dev>
-References: <594764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nh: 4.5.0 -> 4.5.1
+Date: Sat, 28 Nov 2026 22:48:55 +0000
+Message-ID: <594765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594764/commits/309d927c242f27250b13fb5f26555eb004f11cbe
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k3s/builder.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #594269.
 
-diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index 9ca056a19d54..3508e78453e4 100644
---- a/pkgs/applications/networking/cluster/k3s/builder.nix
-+++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -215,6 +215,8 @@ let
-       version = k3sCNIVersion;
-       vendorHash = null;
- 
-+      __structuredAttrs = true;
-+
-       subPackages = [ "." ];
- 
-       src = fetchFromGitHub {
-@@ -300,6 +302,8 @@ let
-       pname = "k3s-bin";
-       version = k3sVersion;
- 
-+      __structuredAttrs = true;
-+
-       src = k3sRepo;
-       vendorHash = k3sVendorHash;
- 
-@@ -360,6 +364,7 @@ let
-     (buildGoModule {
-       pname = "k3s-containerd";
-       version = containerdVersion;
-+      __structuredAttrs = true;
-       src = fetchFromGitHub {
-         owner = "k3s-io";
-         repo = "containerd";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594765
+base-commit: 7ca8953b5d79d77648134f1bb32c05da0f8270b4
