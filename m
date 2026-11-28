@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] remind: 06.03.06 -> 06.03.09
-Date: Sat, 28 Nov 2026 06:59:11 +0000
-Message-ID: <594458.merged.1795849151@nixpkgs.nixlore.dev>
-In-Reply-To: <594458@nixpkgs.nixlore.dev>
-References: <594458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.fix: 20250919 -> 20261126
+Date: Sat, 28 Nov 2026 07:02:30 +0000
+Message-ID: <594415.merged.1795849350@nixpkgs.nixlore.dev>
+In-Reply-To: <594415@nixpkgs.nixlore.dev>
+References: <594415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594458
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594415
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as fd33cbc554eea069c5fbd63c3019c03cabfcdd44.
+Merged into master as 713f6fa58afe7fc75e68f9884260748e7c84f637.
