@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xknxproject: 3.10.0 -> 3.12.0
-Date: Sat, 28 Nov 2026 10:02:12 +0000
-Message-ID: <594493.merged.1795860132@nixpkgs.nixlore.dev>
-In-Reply-To: <594493@nixpkgs.nixlore.dev>
-References: <594493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspec: 2.0.0 -> 2.2.0
+Date: Sat, 28 Nov 2026 10:06:04 +0000
+Message-ID: <594432.merged.1795860364@nixpkgs.nixlore.dev>
+In-Reply-To: <594432@nixpkgs.nixlore.dev>
+References: <594432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594493
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594432
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2615c04a6f14cf5f8760005829eb23bc28c6b2c.
+Merged into master as 6256b8bcef9b8aacb2ae667db3366bfd41573a3d.
