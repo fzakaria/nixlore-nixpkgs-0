@@ -1,27 +1,36 @@
-From: "DarkGuibrine" <DarkGuibrine@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] keyguard: 2.3.4 -> 3.10.0
-Date: Sat, 28 Nov 2026 13:54:22 +0000
-Message-ID: <594072.rc4727278769@nixpkgs.nixlore.dev>
-In-Reply-To: <594072.rc4726283645@nixpkgs.nixlore.dev>
-References: <594072@nixpkgs.nixlore.dev> <594072.rc4726283645@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 14:29:07 +0000
+Message-ID: <594072.c7240704819@nixpkgs.nixlore.dev>
+In-Reply-To: <594072@nixpkgs.nixlore.dev>
+References: <594072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072#discussion_r4727278769
-X-GitHub-Login: DarkGuibrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072#issuecomment-7240704819
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
-> @@ -1,64 +1,139 @@
-> [...]
-> -    hash = "sha256-7n6/YgRzte2qsgQEfqppdpp5t8+xBjfOKjvNotAgJB0=";
-> +    tag = "r20261127";
-> +    hash = "sha256-08FlSRJv8ewDHOF0ZXGTlxBGpDhlo56UBPRPrOEcAmw=";
->    };
->  
-> +  # the helpers are built by gradle, so their crates are vendored
-> +  # (util/crypto has its own lockfile)
-> +  rootCargoVendor = rustPlatform.fetchCargoVendor {
+## :white_check_mark: `nixpkgs-review` result
 
-Fixed, update.sh now refreshes both hashes before regenerating deps.json. I tested by resetting to 3.9.0 and running update.sh; it updated correctly. Fix in commit 2e6c93db5.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594072`
+Commit: [`2e6c93db5c66917b2e473e38c601b99e9d7934b5`](https://github.com/NixOS/nixpkgs/commit/2e6c93db5c66917b2e473e38c601b99e9d7934b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e6c93db5c66917b2e473e38c601b99e9d7934b5..pull/594072/head))
+Merge: [`a7c5e7ab9b373cd3e79fa1462e1ad147de737c34`](https://github.com/NixOS/nixpkgs/commit/a7c5e7ab9b373cd3e79fa1462e1ad147de737c34)
+
+Triggered by @DarkGuibrine (112888817)
+Logs: https://github.com/DarkGuibrine/nixpkgs-review-gha/actions/runs/46151239145/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- keyguard
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- keyguard
