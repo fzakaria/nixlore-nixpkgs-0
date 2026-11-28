@@ -1,17 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfmm: add kaikundrat as maintainer
-Date: Fri, 27 Nov 2026 22:24:31 +0000
-Message-ID: <592603.r6093935900@nixpkgs.nixlore.dev>
-In-Reply-To: <592603@nixpkgs.nixlore.dev>
-References: <592603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlojet: Fix outdated source and homepage URL
+Date: Sat, 28 Nov 2026 04:38:07 +0000
+Message-ID: <592620.c7234163417@nixpkgs.nixlore.dev>
+In-Reply-To: <592620@nixpkgs.nixlore.dev>
+References: <592620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592603#pullrequestreview-6093935900
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592620#issuecomment-7234163417
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Please squash `[maintainers: fix formatting](https://github.com/NixOS/nixpkgs/pull/592603/commits/7d9c4b5053deaa584436777282fefcbbc97b6743)` into `[pdfmm: add kaikundrat as maintainer](https://github.com/NixOS/nixpkgs/pull/592603/commits/dea9da2143723eaea8669ae2489e65454c52f682)`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592620`
+Commit: `1dc36069287e901083672698769998eddcf28fc2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nlojet
