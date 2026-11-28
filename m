@@ -1,85 +1,60 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-client: drop
-Date: Sat, 28 Nov 2026 16:19:03 +0000
-Message-ID: <594622.patch.e819742cd6e5@nixpkgs.nixlore.dev>
-In-Reply-To: <594622@nixpkgs.nixlore.dev>
-References: <594622@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sbcl_2.6.9_=E2=86=92_2.6.10?=
+Date: Sat, 28 Nov 2026 16:20:20 +0000
+Message-ID: <594623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594622/commits/e819742cd6e5dba5b91840e3dee37411215f6c7d
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594623
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-client/package.nix | 47 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- 2 files changed, 1 insertion(+), 47 deletions(-)
- delete mode 100644 pkgs/by-name/mi/minio-client/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
-deleted file mode 100644
-index 85393499af43..000000000000
---- a/pkgs/by-name/mi/minio-client/package.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--  nixosTests,
--}:
--
--buildGoModule (finalAttrs: {
--  pname = "minio-client";
--  version = "2025-08-13T08-35-41Z";
--
--  src = fetchFromGitHub {
--    owner = "minio";
--    repo = "mc";
--    rev = "RELEASE.${finalAttrs.version}";
--    hash = "sha256-X4SNccBm+Fr1wiiElDFCCXwcPc6xVTGx+xIBL2nsbnE=";
--  };
--
--  vendorHash = "sha256-0ERiUx114EyoooPIVMCjiDkPb4/D0ZC/YuG14+30NPw=";
--
--  subPackages = [ "." ];
--
--  patchPhase = ''
--    sed -i "s/Version.*/Version = \"${finalAttrs.version}\"/g" cmd/build-constants.go
--    sed -i "s/ReleaseTag.*/ReleaseTag = \"RELEASE.${finalAttrs.version}\"/g" cmd/build-constants.go
--    sed -i "s/CommitID.*/CommitID = \"${finalAttrs.src.rev}\"/g" cmd/build-constants.go
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    $out/bin/mc --version | grep ${finalAttrs.version} > /dev/null
--  '';
--
--  meta = {
--    homepage = "https://github.com/minio/mc";
--    description = "Replacement for ls, cp, mkdir, diff and rsync commands for filesystems and object storage";
--    maintainers = with lib.maintainers; [
--      bachp
--      ryan4yin
--    ];
--    mainProgram = "mc";
--    license = lib.licenses.asl20;
--    knownVulnerabilities = [
--      "minio-client has been abandoned by upstream and security issues won't be fixed. Users should migrate to alternatives such as awscli2 or rclone."
--    ];
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ff461299e2a4..6e5a0fa6766e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1864,6 +1864,7 @@ mapAliases {
-   minetestserver = throw "'minetestserver' has been renamed to/replaced by 'luanti-server'"; # Converted to throw 2025-10-27
-   miniHttpd = mini-httpd; # Added 2026-02-08
-   minio = throw "'minio' has been removed since it was abandoned upstream. Use alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data."; # Added 2026-10-11
-+  minio-client = throw "`minio-client` has been removed as it was abandoned by upstream and security issues won't be fixed. Users should migrate to alternatives such as awscli2 or rclone."; # Added 2026-11-28
-   minio_legacy_fs = throw "'minio_legacy_fs' has been removed. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data."; # Added 2026-02-02
-   minizincide = warnAlias "'minizincide' has been renamed to 'minizinc-ide'" minizinc-ide; # Added 2026-01-03
-   minizip2 = throw "'minizip2' has been renamed to/replaced by 'minizip-ng'"; # Converted to throw 2025-10-27
+- Unstable (27.05)
+
+### Package name
+
+sbcl
+
+### Upstream version
+
+2.6.10
+
+### Nixpkgs version
+
+2.6.9
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+https://sbcl.org/platform-table.html
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/594623
