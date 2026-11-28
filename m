@@ -1,49 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-swap: 268 -> 276
-Date: Thu, 26 Nov 2026 21:23:59 +0000
-Message-ID: <584989.c7203688199@nixpkgs.nixlore.dev>
-In-Reply-To: <584989@nixpkgs.nixlore.dev>
-References: <584989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icon-library: 0.0.22 -> 0.0.23
+Date: Sat, 28 Nov 2026 20:07:18 +0000
+Message-ID: <584987.c7245051062@nixpkgs.nixlore.dev>
+In-Reply-To: <584987@nixpkgs.nixlore.dev>
+References: <584987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584989#issuecomment-7203688199
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584987#issuecomment-7245051062
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 584989`
-Commit: [`c3a53baec2854993aa9e1b1ed59d8012b910cd4c`](https://github.com/NixOS/nixpkgs/commit/c3a53baec2854993aa9e1b1ed59d8012b910cd4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3a53baec2854993aa9e1b1ed59d8012b910cd4c..pull/584989/head))
-Merge: [`b9abedb12c069778a5c4f00a25b064d0c96e46e8`](https://github.com/NixOS/nixpkgs/commit/b9abedb12c069778a5c4f00a25b064d0c96e46e8)
-
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/45896242738/attempts/1
+Command: `nixpkgs-review pr 584987 --tests`
+Commit: `c314a5148478ce031c35157fc344b7b7cd3bb3fe`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- llama-swap-minimal
-- llama-swap
+  ✅ 1 package built:
+
+- icon-library
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- llama-swap-minimal
-- llama-swap
+  ✅ 1 package built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- icon-library
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
+### `aarch64-darwin`
 
-- llama-swap
-- llama-swap-minimal
+  ✅ 1 package built:
+
+- icon-library
