@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "visadaking" <visadaking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticktick: 8.0.11 -> 8.0.30
-Date: Wed, 25 Nov 2026 02:39:17 +0000
-Message-ID: <586499.merged.1795574357@nixpkgs.nixlore.dev>
-In-Reply-To: <586499@nixpkgs.nixlore.dev>
-References: <586499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.48 -> 1.54.2
+Date: Sat, 28 Nov 2026 18:55:29 +0000
+Message-ID: <586518.c7244156139@nixpkgs.nixlore.dev>
+In-Reply-To: <586518@nixpkgs.nixlore.dev>
+References: <586518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586518#issuecomment-7244156139
+X-GitHub-Login: visadaking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f62e8a5633f22092ebcea5dd05b56ab5c39c14b.
+happy to help update this to 1.56.4. I have a tested Linux build and darwin hashes for Nuclear_1.56.4_x64.app.tar.gz / Nuclear_1.56.4_aarch64.app.tar.gz (untested on macOS).
