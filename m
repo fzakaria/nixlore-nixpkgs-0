@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glci: init at 0.7.0
-Date: Thu, 26 Nov 2026 21:33:42 +0000
-Message-ID: <550828.c7203843754@nixpkgs.nixlore.dev>
-In-Reply-To: <550828@nixpkgs.nixlore.dev>
-References: <550828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
+Date: Sat, 28 Nov 2026 18:31:46 +0000
+Message-ID: <550761.c7243858909@nixpkgs.nixlore.dev>
+In-Reply-To: <550761@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#issuecomment-7203843754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7243858909
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3542
+Without further objection, I intend to merge this On Monday.
