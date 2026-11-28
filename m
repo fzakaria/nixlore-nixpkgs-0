@@ -1,15 +1,19 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.11] pkgs/meta: unregister myself as maintainer for some packages
-Date: Sat, 28 Nov 2026 23:19:34 +0000
-Message-ID: <594756.merged.1795907974@nixpkgs.nixlore.dev>
-In-Reply-To: <594756@nixpkgs.nixlore.dev>
-References: <594756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvas-scanner: 23.52.12 -> 23.52.13
+Date: Sat, 28 Nov 2026 23:20:24 +0000
+Message-ID: <594770.r6100515259@nixpkgs.nixlore.dev>
+In-Reply-To: <594770@nixpkgs.nixlore.dev>
+References: <594770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594756
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594770#pullrequestreview-6100515259
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 59bd01937e99558dcb35f9b8a43d1c71c3eaf247.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
