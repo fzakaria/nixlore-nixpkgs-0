@@ -1,52 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shattered-pixel-dungeon: 4.0.2 -> 4.0.3, fix darwin sandbox build
-Date: Sat, 28 Nov 2026 22:50:56 +0000
-Message-ID: <594760.c7247024901@nixpkgs.nixlore.dev>
-In-Reply-To: <594760@nixpkgs.nixlore.dev>
-References: <594760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocryptfs: enable structuredAttrs
+Date: Sat, 28 Nov 2026 22:51:43 +0000
+Message-ID: <594766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594760#issuecomment-7247024901
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594766
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+no change in CA hashes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 594760`
-Commit: [`9f6218fdf0527c697e7a3a14c07d077d41e6b1dc`](https://github.com/NixOS/nixpkgs/commit/9f6218fdf0527c697e7a3a14c07d077d41e6b1dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f6218fdf0527c697e7a3a14c07d077d41e6b1dc..pull/594760/head))
-Merge: [`4d2e3cff18e5ccb0030a0ae4f822e9c197c872e0`](https://github.com/NixOS/nixpkgs/commit/4d2e3cff18e5ccb0030a0ae4f822e9c197c872e0)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46197849783/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- shattered-pixel-dungeon
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- shattered-pixel-dungeon
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 7 packages built:
-
-- experienced-pixel-dungeon
-- rat-king-adventure
-- rkpd2
-- shattered-pixel-dungeon
-- shorter-pixel-dungeon
-- summoning-pixel-dungeon
-- tower-pixel-dungeon
+GitHub: https://github.com/NixOS/nixpkgs/pull/594766
+base-commit: c646b6aaa93bc4d60e044a7903452f89def8675b
