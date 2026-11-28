@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/refind: remove module and package
-Date: Sat, 28 Nov 2026 07:06:21 +0000
-Message-ID: <593150.merged.1795849581@nixpkgs.nixlore.dev>
-In-Reply-To: <593150@nixpkgs.nixlore.dev>
-References: <593150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigdoc: drop
+Date: Sat, 28 Nov 2026 11:20:48 +0000
+Message-ID: <593255.r6097446489@nixpkgs.nixlore.dev>
+In-Reply-To: <593255@nixpkgs.nixlore.dev>
+References: <593255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593150
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593255#pullrequestreview-6097446489
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd2beac9e88c448a04b6eb32842c42af4443f8d4.
+Approved.
+
+Yes, seems like it's quite outdated and never even got any changes after the init.
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
