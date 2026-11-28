@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.philips-sonicare-ble: 0.36.0 -> 0.37.0b1
-Date: Sat, 28 Nov 2026 16:47:10 +0000
-Message-ID: <594630.patch.0ac4f8daf796@nixpkgs.nixlore.dev>
-In-Reply-To: <594630@nixpkgs.nixlore.dev>
-References: <594630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fuse-t: init at 1.2.9
+Date: Sat, 28 Nov 2026 16:47:13 +0000
+Message-ID: <594631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594630/commits/0ac4f8daf796a12ca5727fd64db9844c05c9c297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594631
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/philips-sonicare-ble/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+An attempt at reviving https://github.com/NixOS/nixpkgs/pull/348804.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index 9e2fccf0000b..8160ead7cae1 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.36.0";
-+  version = "0.37.0b1";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l/O0e8EyfCwSwTGzl14v0GlMksDera0uiHTyJcrzMqs=";
-+    hash = "sha256-Cgojw5DYZgUPHWvaS9L/EcPTRblpSkJZ5zSrKD9wYMY=";
-   };
- 
-   nativeCheckInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594631
+base-commit: 1d93d4fc25053bdd62ed9cdda2ccbff1735867af
