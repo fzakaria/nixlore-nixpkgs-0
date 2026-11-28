@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "C4N-6" <patetoooman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] maintainers: add C4N-6
-Date: Sat, 28 Nov 2026 20:29:37 +0000
-Message-ID: <594702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: added C4N-6
+Date: Sat, 28 Nov 2026 20:29:38 +0000
+Message-ID: <594702.patch.e96136b6b5e2@nixpkgs.nixlore.dev>
+In-Reply-To: <594702@nixpkgs.nixlore.dev>
+References: <594702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594702/commits/e96136b6b5e223f896a71426f78b6c28f3af251f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #577555.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 42eae0621380efb42e6ac39b4fda04baf75702d5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594702
-base-commit: 02a25b8e945128c1a748516adee14143a16abe8f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bbc45e32c8d5..961b05334322 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4666,6 +4666,12 @@
+     github = "c4f3z1n";
+     githubId = 22820003;
+   };
++  C4N-6 = {
++    name = "Can Pekkan";
++    email = "pekkan.ct@gmail.com";
++    github = "C4N-6";
++    githubId = 82795828;
++  };
+   c4patino = {
+     name = "Ceferino Patino";
+     email = "c4patino@gmail.com";
