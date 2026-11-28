@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: 0.1.10 -> 0.1.11
-Date: Fri, 27 Nov 2026 04:38:52 +0000
-Message-ID: <592742.merged.1795754332@nixpkgs.nixlore.dev>
-In-Reply-To: <592742@nixpkgs.nixlore.dev>
-References: <592742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] fladder: 0.11.1 -> 0.12.1
+Date: Sat, 28 Nov 2026 17:41:49 +0000
+Message-ID: <592765.merged.1795887709@nixpkgs.nixlore.dev>
+In-Reply-To: <592765@nixpkgs.nixlore.dev>
+References: <592765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592765
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 798b2b76925eebb6df44ab323168faafa6733327.
+Merged into release-26.11 as e1a89e153f4242eaf2e9c6cbd7bd42674a63d942.
