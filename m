@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] nixos/doc: capitalize NixOS correctly in doc header
-Date: Sat, 28 Nov 2026 17:02:09 +0000
-Message-ID: <594635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: capitalize NixOS correctly in doc header
+Date: Sat, 28 Nov 2026 17:02:10 +0000
+Message-ID: <594635.patch.5224805020e2@nixpkgs.nixlore.dev>
+In-Reply-To: <594635@nixpkgs.nixlore.dev>
+References: <594635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594635/commits/5224805020e21ca6d5ffa659b82ae94c91096f83
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594614.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3daeae12527e22c797631875fb6686bb45ee7fc2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594635
-base-commit: 0c79b6963d7ca9a0cd16760dcab7603b3324b8bb
+ nixos/doc/manual/header.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/header.html b/nixos/doc/manual/header.html
+index acc029f5c3e4..d306c46848c4 100644
+--- a/nixos/doc/manual/header.html
++++ b/nixos/doc/manual/header.html
+@@ -3,5 +3,5 @@
+         <a class="manual-header--tab" href="https://nixos.org/manual/nixos/stable/">Nixpkgs</a>
+         <a class="manual-header--tab manual-header--tab-active" href="#">NixOS</a>
+     </nav>
+-    <span class="manual-header--title">Nixos Manual</span>
++    <span class="manual-header--title">NixOS Manual</span>
+ </div>
