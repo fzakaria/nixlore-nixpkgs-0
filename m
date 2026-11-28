@@ -1,17 +1,24 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mautrix: unify bridge modules
-Date: Sat, 28 Nov 2026 12:31:33 +0000
-Message-ID: <581772.c7239287141@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] open-webui: 0.13.3 -> 0.13.4
+Date: Sat, 28 Nov 2026 15:52:24 +0000
+Message-ID: <594612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7239287141
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main reason I went with `bridges.<name>` + `type` at first was `mautrix-meta`, because it has multiple modes (`facebook`, `instagram`, `messenger`, `facebook-tor`) and multiple instances, so the instance name doesn't always match the bridge type.
+Bot-based backport to `release-26.11`, triggered by a label in #591493.
 
-After looking at how `servarr` is structured, I agree there's a much cleaner way to do this. Having a `mautrix/` directory with a shared helper and keeping one separate NixOS module file per bridge (`discord.nix`, `signal.nix`, `whatsapp.nix`, `telegram.nix`, `meta.nix`) would be way cleaner
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594612
+base-commit: ad10a41e0664264709fef3a8bafe1289ecfc2800
