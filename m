@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aptakube: 1.22.3 -> 1.23.0
-Date: Sat, 28 Nov 2026 07:21:09 +0000
-Message-ID: <592456.merged.1795850469@nixpkgs.nixlore.dev>
-In-Reply-To: <592456@nixpkgs.nixlore.dev>
-References: <592456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fex: fix build with CMake 4.5
+Date: Sat, 28 Nov 2026 11:05:03 +0000
+Message-ID: <592455.c7238316187@nixpkgs.nixlore.dev>
+In-Reply-To: <592455@nixpkgs.nixlore.dev>
+References: <592455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592455#issuecomment-7238316187
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7e470435453d69d4b12fc4309c6052a959ee621.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592455`
+Commit: `5b862472077d6c7229a29bafb2af2996d73693fe`
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- fex-headless
+- fex
+- muvm
