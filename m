@@ -1,31 +1,49 @@
-From: "Sachin Sankar" <mail.sachinsankar@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] localsend-cli: enable __darwinAllowLocalNetworking
-Date: Sat, 28 Nov 2026 21:53:59 +0000
-Message-ID: <594735.patch.496440edd821@nixpkgs.nixlore.dev>
-In-Reply-To: <594735@nixpkgs.nixlore.dev>
-References: <594735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.efa: add entry to linux-kernels
+Date: Sat, 28 Nov 2026 21:56:00 +0000
+Message-ID: <594718.c7246377293@nixpkgs.nixlore.dev>
+In-Reply-To: <594718@nixpkgs.nixlore.dev>
+References: <594718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594735/commits/496440edd8214dec2e8db787b4e95825d27dd29a
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594718#issuecomment-7246377293
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes test failures in darwin sandboxes
----
- pkgs/by-name/lo/localsend-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/localsend-cli/package.nix b/pkgs/by-name/lo/localsend-cli/package.nix
-index 444ad745ad83..6c4d63764c0c 100644
---- a/pkgs/by-name/lo/localsend-cli/package.nix
-+++ b/pkgs/by-name/lo/localsend-cli/package.nix
-@@ -8,6 +8,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "localsend-cli";
-   version = "1.19.0";
-   __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "localsend";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594718 --tests`
+Commit: `8dfc7bf36f009c6380067b666a4cfdce50c84b29`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- linuxKernel.packages.linux_6_1.efa
+- linuxPackages_xanmod.efa (linuxKernel.packages.linux_xanmod.efa)
+- linuxPackages_zen.efa (linuxKernel.packages.linux_zen.efa)
+- linuxPackages_xanmod_stable.efa (linuxKernel.packages.linux_xanmod_latest.efa, linuxKernel.packages.linux_xanmod_stable.efa, linuxPackages_xanmod_latest.efa)
+- linuxPackages.efa (linuxKernel.packages.linux_6_18.efa)
+- linuxKernel.packages.linux_5_15.efa
+- linuxPackages_latest.efa (linuxKernel.packages.linux_7_3.efa)
+- linuxKernel.packages.linux_5_10.efa
+- linuxKernel.packages.linux_6_12.efa
+- linuxKernel.packages.linux_6_6.efa
+
+---
+### `aarch64-linux`
+
+  ✅ 7 packages built:
+
+- linuxKernel.packages.linux_5_10.efa
+- linuxKernel.packages.linux_5_15.efa
+- linuxKernel.packages.linux_6_6.efa
+- linuxPackages.efa (linuxKernel.packages.linux_6_18.efa)
+- linuxPackages_latest.efa (linuxKernel.packages.linux_7_3.efa)
+- linuxKernel.packages.linux_6_1.efa
+- linuxKernel.packages.linux_6_12.efa
