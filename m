@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaggle: 2.2.4 -> 2.2.5
-Date: Sat, 28 Nov 2026 20:54:38 +0000
-Message-ID: <594203.merged.1795899278@nixpkgs.nixlore.dev>
-In-Reply-To: <594203@nixpkgs.nixlore.dev>
-References: <594203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surface-control: use finalAttrs
+Date: Sat, 28 Nov 2026 22:32:51 +0000
+Message-ID: <594248.r6100364434@nixpkgs.nixlore.dev>
+In-Reply-To: <594248@nixpkgs.nixlore.dev>
+References: <594248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594203
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594248#pullrequestreview-6100364434
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bff777012fb80f29aebbe2eb5fd71efab6f95fa8.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
