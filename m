@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordcraft: 0.18.1 -> 0.19.1
-Date: Sat, 28 Nov 2026 22:34:35 +0000
-Message-ID: <594758.patch.f73356903dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <594758@nixpkgs.nixlore.dev>
-References: <594758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] localsend-cli: init at 1.19.0
+Date: Sat, 28 Nov 2026 22:37:49 +0000
+Message-ID: <594735.c7246870129@nixpkgs.nixlore.dev>
+In-Reply-To: <594735@nixpkgs.nixlore.dev>
+References: <594735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594758/commits/f73356903dc02042fa5126489c42cbbc404c4e3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594735#issuecomment-7246870129
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wordcraft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
-index 50b9c3c4012a..346afa77da63 100644
---- a/pkgs/by-name/wo/wordcraft/package.nix
-+++ b/pkgs/by-name/wo/wordcraft/package.nix
-@@ -39,7 +39,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wordcraft";
--  version = "0.18.1";
-+  version = "0.19.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -55,10 +55,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "storytold";
-     repo = "wordcraft";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n8BQIiX6C3D8pd8pil/reM/ffSW+cPEsI/OuQSUrYus=";
-+    hash = "sha256-3WNMejMynXJE6fDwZvVeYX43/bhpYUmTSE5t5ugbODI=";
-   };
- 
--  cargoHash = "sha256-gsiSbjdpjKKtWfYr2xcyLiGWamy7qGGSKOraRvnaVAM=";
-+  cargoHash = "sha256-L/BZueDHcwEeEzmbqC+Ekk1bWTrLGrKueIin4/OeoY4=";
- 
-   postPatch = ''
-     sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594735`
+Commit: [`496440edd8214dec2e8db787b4e95825d27dd29a`](https://github.com/NixOS/nixpkgs/commit/496440edd8214dec2e8db787b4e95825d27dd29a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/496440edd8214dec2e8db787b4e95825d27dd29a..pull/594735/head))
+Merge: [`82978dc9d52c9c4f23ef837093208f06f891ae1e`](https://github.com/NixOS/nixpkgs/commit/82978dc9d52c9c4f23ef837093208f06f891ae1e)
+
+Triggered by @sachin-sankar (73470743)
+Logs: https://github.com/sachin-sankar/nixpkgs-review-gha/actions/runs/46195356956/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- localsend-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- localsend-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- localsend-cli
