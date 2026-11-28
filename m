@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] coder: 2.29.1 -> 2.29.30
-Date: Sat, 28 Nov 2026 18:50:16 +0000
-Message-ID: <594240.merged.1795891816@nixpkgs.nixlore.dev>
-In-Reply-To: <594240@nixpkgs.nixlore.dev>
-References: <594240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kaggle: 2.2.4 -> 2.2.5
+Date: Sat, 28 Nov 2026 18:51:29 +0000
+Message-ID: <594203.r6099630692@nixpkgs.nixlore.dev>
+In-Reply-To: <594203@nixpkgs.nixlore.dev>
+References: <594203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594240
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594203#pullrequestreview-6099630692
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8997d95141ecf422b7a37159bb473b688fe6f0f0.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>
