@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] fish: add meta.identifiers.cpeParts
-Date: Sat, 28 Nov 2026 18:05:23 +0000
-Message-ID: <594662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: add meta.identifiers.cpeParts
+Date: Sat, 28 Nov 2026 18:05:24 +0000
+Message-ID: <594662.patch.a6a08e46739f@nixpkgs.nixlore.dev>
+In-Reply-To: <594662@nixpkgs.nixlore.dev>
+References: <594662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594662/commits/a6a08e46739f2aa42ea4eed1325ebb1f282cf5a4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594653.
+Was setting up vulnerability tracking software, noticed this is
+mis-identified, as there is another product named "fish" with no
+connection. Sets the vendor here so that it can be auto-ingested into
+tracking systems
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cdbe1e2fb7d3f911daa9c622d5b4262a09ce403c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594662
-base-commit: e1a89e153f4242eaf2e9c6cbd7bd42674a63d942
+ pkgs/by-name/fi/fish/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+index 827f835ed525..b50da6f5ca99 100644
+--- a/pkgs/by-name/fi/fish/package.nix
++++ b/pkgs/by-name/fi/fish/package.nix
+@@ -402,6 +402,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lonerOrz
+     ];
+     mainProgram = "fish";
++    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "fishshell" finalAttrs.version;
+   };
+ 
+   passthru = {
