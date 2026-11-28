@@ -1,13 +1,13 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.12
-Date: Sat, 28 Nov 2026 09:11:03 +0000
-Message-ID: <594509.c7237071029@nixpkgs.nixlore.dev>
-In-Reply-To: <594509@nixpkgs.nixlore.dev>
-References: <594509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.66.0 -> 2.67.0
+Date: Sat, 28 Nov 2026 09:12:05 +0000
+Message-ID: <594500.c7237082853@nixpkgs.nixlore.dev>
+In-Reply-To: <594500@nixpkgs.nixlore.dev>
+References: <594500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#issuecomment-7237071029
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594500#issuecomment-7237082853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594509`
-Commit: `a5efdceef13a16c06d3b54156c4e6adf65a05ab5`
+Command: `nixpkgs-review pr 594500`
+Commit: `a512092c9d9144f14850b9727fd205dbd3921243`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- bisq1
+- python313Packages.pyvicare
+- python314Packages.pyvicare
+- tests.home-assistant-components.vicare
