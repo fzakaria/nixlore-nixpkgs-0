@@ -1,44 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crates-tui: 0.1.25 -> 0.1.26
-Date: Sat, 28 Nov 2026 22:48:43 +0000
-Message-ID: <594763.patch.fdd6d8333b73@nixpkgs.nixlore.dev>
-In-Reply-To: <594763@nixpkgs.nixlore.dev>
-References: <594763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: enable structuredAttrs for k3s-{cni-plugins,containerd,bin}
+Date: Sat, 28 Nov 2026 22:48:50 +0000
+Message-ID: <594764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594763/commits/fdd6d8333b73562796c6ab1e38ccc72650835052
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594764
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crates-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+no change in CA hashes for all of `k3s_1_3{4,5,6,7}.{k3sCNIPlugins,k3sContainerd,k3sBundle}`
+main derivation already enables structuredAttrs since https://github.com/NixOS/nixpkgs/pull/558147
 
-diff --git a/pkgs/by-name/cr/crates-tui/package.nix b/pkgs/by-name/cr/crates-tui/package.nix
-index db4a25e6cbbc..0f1758dd9f88 100644
---- a/pkgs/by-name/cr/crates-tui/package.nix
-+++ b/pkgs/by-name/cr/crates-tui/package.nix
-@@ -8,7 +8,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.1.25";
-+  version = "0.1.26";
- in
- rustPlatform.buildRustPackage {
-   pname = "crates-tui";
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage {
-     owner = "ratatui";
-     repo = "crates-tui";
-     tag = "v${version}";
--    hash = "sha256-XQ19hfaCm7Ib9gPqu9mlmf3b8HgoyxLuBApaPeW53pI=";
-+    hash = "sha256-XbFB2PYDfdLQEaAbtPCW/isT21HJ4l17Vmb8GxQBH6g=";
-   };
- 
--  cargoHash = "sha256-cGpmiUtMP/rM+712Un8GEQ51gb12maopKn0o0GTQf7M=";
-+  cargoHash = "sha256-8EJ/lHE8Y9+TX8ne6bRmJEEcubjaQsZ8VsBklTv/B/Y=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594764
+base-commit: c646b6aaa93bc4d60e044a7903452f89def8675b
