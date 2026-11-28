@@ -1,45 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libva: migrate override to by-name
-Date: Sat, 28 Nov 2026 15:03:51 +0000
-Message-ID: <594598.patch.adc126fedaf1@nixpkgs.nixlore.dev>
-In-Reply-To: <594598@nixpkgs.nixlore.dev>
-References: <594598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rust_1_100: 1.100.0 -> 1.100.1
+Date: Sat, 28 Nov 2026 15:04:47 +0000
+Message-ID: <594599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594598/commits/adc126fedaf1c06b1f8854ee955e744ce16edb79
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libva/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix   | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/li/libva/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #594328.
 
-diff --git a/pkgs/by-name/li/libva/package.nix b/pkgs/by-name/li/libva/package.nix
-new file mode 100644
-index 000000000000..2a0e273ae95e
---- /dev/null
-+++ b/pkgs/by-name/li/libva/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  libva-minimal,
-+}:
-+
-+libva-minimal.override {
-+  minimal = false;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b4a26d12084..d6e11fd6a7ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5628,7 +5628,6 @@ with pkgs;
-     }
-   );
- 
--  libva = libva-minimal.override { minimal = false; };
-   libwpd = callPackage ../development/libraries/libwpd { };
- 
-   libwpd_08 = callPackage ../development/libraries/libwpd/0.8.nix { };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594599
+base-commit: b9888df5728b266fb82d1d25b13f2630c91d3936
