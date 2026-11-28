@@ -1,43 +1,40 @@
 From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rayburst: 4.1.2 -> 4.1.3
-Date: Sat, 28 Nov 2026 01:37:14 +0000
-Message-ID: <594419.patch.16b21bb75407@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rayburst: give aria2-next a CA bundle
+Date: Sat, 28 Nov 2026 01:37:15 +0000
+Message-ID: <594419.patch.3f71da066bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <594419@nixpkgs.nixlore.dev>
 References: <594419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594419/commits/16b21bb7540766a79e15376cc4b50d0d0d0cdde4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594419/commits/3f71da066bdfbd2ccb6774818173ff34a7986f16
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/AnInsomniacy/rayburst/releases/tag/v4.1.3
 ---
- pkgs/by-name/ra/rayburst/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ra/rayburst/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/ra/rayburst/package.nix b/pkgs/by-name/ra/rayburst/package.nix
-index 717397a74e0a..671bd25f1bda 100644
+index 671bd25f1bda..18f9ae3d4844 100644
 --- a/pkgs/by-name/ra/rayburst/package.nix
 +++ b/pkgs/by-name/ra/rayburst/package.nix
-@@ -28,16 +28,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rayburst";
--  version = "4.1.2";
-+  version = "4.1.3";
+@@ -21,6 +21,7 @@
+   wrapGAppsHook4,
+   desktop-file-utils,
+   xdg-utils,
++  cacert,
+   nix-update-script,
+ }:
+ let
+@@ -119,6 +120,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --set APPIMAGE "$out/bin/rayburst"
+     )
+     wrapGApp $out/bin/rayburst
++
++    wrapProgram $out/bin/aria2-next \
++      --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
+   '';
  
-   src = fetchFromGitHub {
-     owner = "AnInsomniacy";
-     repo = "rayburst";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bU1MQZM4oxt1iwUs/XwjeMjNNMm3VUKQyeVtMLFrZzo=";
-+    hash = "sha256-Md0NOlT0cNcY0pToEaXVpHa/DdhcjbTwhYJB432Geyw=";
-   };
- 
--  cargoHash = "sha256-BeQV6B3ESNLjj3ZNnSl1UCHTly0zI6d2gJnwVRGsFpY=";
-+  cargoHash = "sha256-NJnlI/Br4h/ch0+qU7Ei2xHUtxrKQt+Kq3CjaIfW7Nw=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
+   passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
