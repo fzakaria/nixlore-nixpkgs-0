@@ -1,42 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tagoio-sdk: 5.1.8 -> 5.1.9
-Date: Sat, 28 Nov 2026 08:38:16 +0000
-Message-ID: <594499.patch.5901cb752387@nixpkgs.nixlore.dev>
-In-Reply-To: <594499@nixpkgs.nixlore.dev>
-References: <594499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvicare: 2.66.0 -> 2.67.0
+Date: Sat, 28 Nov 2026 08:38:27 +0000
+Message-ID: <594500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594499/commits/5901cb7523879a7b2a18eef8e65b853b2bc46fe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tago-io/sdk-python/compare/v5.1.8...v5.1.9
+Diff: https://github.com/openviess/PyViCare/compare/2.66.0...2.67.0
 
-Changelog: https://github.com/tago-io/sdk-python/releases/tag/v5.1.9
+Changelog: https://github.com/openviess/PyViCare/releases/tag/2.67.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/tagoio-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tagoio-sdk/default.nix b/pkgs/development/python-modules/tagoio-sdk/default.nix
-index 7b227b98a9fd..15a56960e626 100644
---- a/pkgs/development/python-modules/tagoio-sdk/default.nix
-+++ b/pkgs/development/python-modules/tagoio-sdk/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tagoio-sdk";
--  version = "5.1.8";
-+  version = "5.1.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tago-io";
-     repo = "sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zfKm9nFWaSLfYOCzq2IOfDkDuG8N9ZTUuzaUt/Je2ro=";
-+    hash = "sha256-iU1NtZSCRNUeyz4gevmc2J8e/bdVdd96Vv/YivIBi70=";
-   };
- 
-   pythonRelaxDeps = [ "requests" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/594500
+base-commit: 6c8c20d7094118a7f4d4841ca1b1da9678ebf730
