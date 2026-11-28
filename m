@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 262.2 -> 263
-Date: Sat, 28 Nov 2026 19:50:47 +0000
-Message-ID: <594575.c7244847440@nixpkgs.nixlore.dev>
-In-Reply-To: <594575@nixpkgs.nixlore.dev>
-References: <594575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.576 -> 1.4.585
+Date: Sat, 28 Nov 2026 20:00:07 +0000
+Message-ID: <594624.c7244961067@nixpkgs.nixlore.dev>
+In-Reply-To: <594624@nixpkgs.nixlore.dev>
+References: <594624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#issuecomment-7244847440
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594624#issuecomment-7244961067
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a bunch of other options. Special thanks to @Skyb0rg007 who did all the hard work so I just had to copy the changes!
+@NixOS/nixpkgs-merge-bot merge
