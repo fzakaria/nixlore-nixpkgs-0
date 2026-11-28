@@ -1,27 +1,26 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tvheadend: re-add package and NixOS module
-Date: Thu, 26 Nov 2026 19:53:40 +0000
-Message-ID: <495752.rc4712853684@nixpkgs.nixlore.dev>
-In-Reply-To: <495752.patch.eba34aca09bd@nixpkgs.nixlore.dev>
-References: <495752@nixpkgs.nixlore.dev> <495752.patch.eba34aca09bd@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 14:24:14 +0000
+Message-ID: <495752.r6098357734@nixpkgs.nixlore.dev>
+In-Reply-To: <495752@nixpkgs.nixlore.dev>
+References: <495752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495752#discussion_r4712853684
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495752#pullrequestreview-6098357734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tv/tvheadend/package.nix b/pkgs/by-name/tv/tvheadend/package.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    echo ${finalAttrs.version} > rpm/version
-> +  '';
-> +
-> +  postInstall = ''
-> +    # Fix scripts shipped by upstream to not rely on a host-provided python3.
-> +    for f in $out/bin/tvhmeta $out/bin/tv_meta_tmdb.py $out/bin/tv_meta_tvdb.py; do
-> +      substituteInPlace "$f" \
-> +        --replace-fail '#! /usr/bin/env python3' '#!${pythonEnv}/bin/python3'
+Thanks for contributing to the documentation.
 
-Is this really necessary? Shouldn't this be dealt with in `fixupPhase`?
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
