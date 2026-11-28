@@ -1,12 +1,12 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sqlite: fix cross-musl testrunner
-Date: Sat, 28 Nov 2026 10:11:00 +0000
-Message-ID: <592996.rc4726530384@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 12:49:51 +0000
+Message-ID: <592996.rc4727054120@nixpkgs.nixlore.dev>
 In-Reply-To: <592996.rc4726511603@nixpkgs.nixlore.dev>
 References: <592996@nixpkgs.nixlore.dev> <592996.rc4726511603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996#discussion_r4726530384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996#discussion_r4727054120
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [
 > +    "TSTRNNR_OPTS=~fuzzcheck-%san ~%notify2.test"
 
-Ah, I ran into this issue in the context of musl and didn't notice there was already a PR trying to backport a fix. Yeah, I think that way is better.
+I rebased onto `staging` and pulled in the fix commit from #580124.
+
+So this should supersede #580124 since it's currently conflicting on `staging`, or if that one ends up getting merged first I'm happy to drop that commit here.
