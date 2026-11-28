@@ -1,53 +1,30 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pkgs/meta: unregister myself as maintainer for some packages
-Date: Sat, 28 Nov 2026 21:08:01 +0000
-Message-ID: <594717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pure-prompt: remove euxane from its maintainers
+Date: Sat, 28 Nov 2026 21:08:02 +0000
+Message-ID: <594717.patch.87c8a7cfaeb8@nixpkgs.nixlore.dev>
+In-Reply-To: <594717@nixpkgs.nixlore.dev>
+References: <594717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594717/commits/87c8a7cfaeb802e85507671e6e23cc0e8a405c7c
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I'm stepping down from maintaining some packages,
-due to lack of time and no longer personally using those.
-3 of those packages (`fishPlugins.{fishtape,fishtape_3,pure}`) are now orphan and open for adoption for maintainership.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594717
-base-commit: 56b5196a7e7a7c992ba022a8f88f91cc0c7d5254
+ pkgs/by-name/pu/pure-prompt/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/pu/pure-prompt/package.nix b/pkgs/by-name/pu/pure-prompt/package.nix
+index 29bfb9d0b67a..42bbfa6cfa73 100644
+--- a/pkgs/by-name/pu/pure-prompt/package.nix
++++ b/pkgs/by-name/pu/pure-prompt/package.nix
+@@ -29,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+-      euxane
+       pablovsky
+     ];
+   };
