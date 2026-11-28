@@ -1,34 +1,22 @@
 From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libraw: add patch for CVE-2026-135167
-Date: Sat, 28 Nov 2026 02:28:01 +0000
-Message-ID: <593437.c7232380899@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 02:52:34 +0000
+Message-ID: <593437.r6095274055@nixpkgs.nixlore.dev>
 In-Reply-To: <593437@nixpkgs.nixlore.dev>
 References: <593437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437#issuecomment-7232380899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437#pullrequestreview-6095274055
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Builds
+- Patch seems to be the one mentioned upstream and in the tracker
+- Diffs look good to me
+- I tried to run some test on a dng (Fancy name for TIFFs with extesions) image specifically containing lossless jpeg compression libraw provided programs and couldn't see something wrong. This should run the patched code though I did not confirm it further.
 
-Command: `nixpkgs-review pr 593437 --package libraw --package libraw.tests`
-Commit: `585dfeded17d0b615cd6a51205f2bcfb46d1d219`
-
----
-### `x86_64-linux`
-
-  ✅ 4 tests built:
-
-- libraw.tests.pkg-config
-- libraw.tests.rawkit
-- libraw.tests.imagemagick
-- libraw.tests.hdrmerge
-
-  ✅ 1 package built:
-
-- libraw
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
