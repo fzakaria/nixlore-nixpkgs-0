@@ -1,64 +1,53 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.aioharmony: fix compatibility with slixmpp-1.18.0
-Date: Sat, 28 Nov 2026 16:18:58 +0000
-Message-ID: <594621.patch.53d06c0f6f36@nixpkgs.nixlore.dev>
-In-Reply-To: <594621@nixpkgs.nixlore.dev>
-References: <594621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minio-client: drop
+Date: Sat, 28 Nov 2026 16:19:02 +0000
+Message-ID: <594622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594621/commits/53d06c0f6f3622a352a764c17f8b9b61499e3842
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594622
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: Claude Opus 5.5
----
- .../python-modules/aioharmony/default.nix     |  4 ++++
- .../aioharmony/slixmpp-1.18.0-compat.patch    | 22 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioharmony/slixmpp-1.18.0-compat.patch
+`minio-client` was marked with knownVulnerabilities in #572974
 
-diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
-index 2b95c52b143a..eae80579f586 100644
---- a/pkgs/development/python-modules/aioharmony/default.nix
-+++ b/pkgs/development/python-modules/aioharmony/default.nix
-@@ -24,6 +24,10 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-Ry42MfXRII3mSXqpVekTdaUFPmk93rwlOXey8DZMARY=";
-   };
- 
-+  patches = [
-+    ./slixmpp-1.18.0-compat.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-diff --git a/pkgs/development/python-modules/aioharmony/slixmpp-1.18.0-compat.patch b/pkgs/development/python-modules/aioharmony/slixmpp-1.18.0-compat.patch
-new file mode 100644
-index 000000000000..51f26624de22
---- /dev/null
-+++ b/pkgs/development/python-modules/aioharmony/slixmpp-1.18.0-compat.patch
-@@ -0,0 +1,22 @@
-+diff --git a/src/aioharmony/hubconnector_xmpp.py b/src/aioharmony/hubconnector_xmpp.py
-+index 4c67362..0118c2b 100644
-+--- a/src/aioharmony/hubconnector_xmpp.py
-++++ b/src/aioharmony/hubconnector_xmpp.py
-+@@ -454,7 +454,7 @@ def message_received(event):
-+         # Register our callback.
-+         self.register_handler(
-+             Callback(
-+-                "Listener",
-++                "ListenerIq",
-+                 MatchXPath(f"{{{self.default_ns}}}iq/{{{DEFAULT_NS}}}oa"),
-+                 message_received,
-+             )
-+@@ -462,7 +462,7 @@ def message_received(event):
-+ 
-+         self.register_handler(
-+             Callback(
-+-                "Listener",
-++                "ListenerEvent",
-+                 MatchXPath(f"{{{self.default_ns}}}message/{{{DEFAULT_NS}}}event"),
-+                 message_received,
-+             )
+Now that 26.11 has been branched off it seems time to drop it to fulfill the promise that it will be gone with 27.05.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594622
+base-commit: 13a28c787301acaff630ac7e7e0a2fa7f4ce2add
