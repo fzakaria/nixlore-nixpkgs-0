@@ -1,33 +1,24 @@
-From: "TheToddLuci0" <26094248+TheToddLuci0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.djangorestframework_3_17: mark insecure
-Date: Sat, 28 Nov 2026 16:00:33 +0000
-Message-ID: <594616.patch.9f82aa8781ed@nixpkgs.nixlore.dev>
-In-Reply-To: <594616@nixpkgs.nixlore.dev>
-References: <594616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] libffiReal: fix loongarch64-linux build
+Date: Sat, 28 Nov 2026 16:00:55 +0000
+Message-ID: <594617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594616/commits/9f82aa8781ed1f2872737cf83e6f14f25e14b025
-X-GitHub-Login: TheToddLuci0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/djangorestframework/3_17.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `staging-26.11`, triggered by a label in #594392.
 
-diff --git a/pkgs/development/python-modules/djangorestframework/3_17.nix b/pkgs/development/python-modules/djangorestframework/3_17.nix
-index b13cf798cd5c..cdcb6be92afe 100644
---- a/pkgs/development/python-modules/djangorestframework/3_17.nix
-+++ b/pkgs/development/python-modules/djangorestframework/3_17.nix
-@@ -79,5 +79,10 @@ buildPythonPackage (finalAttrs: {
-     description = "Web APIs for Django, made easy";
-     homepage = "https://www.django-rest-framework.org/";
-     license = lib.licenses.bsd2;
-+    knownVulnerabilities = [
-+      "CVE-2026-114138"
-+      "CVE-2026-114136"
-+      "CVE-2026-114137"
-+    ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594617
+base-commit: 168d88328537facb27774afaa66b69fc4e339d9e
