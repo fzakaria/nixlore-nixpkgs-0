@@ -1,17 +1,15 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaraco-path: unbreak on darwin
-Date: Sat, 28 Nov 2026 01:01:27 +0000
-Message-ID: <585954.r6094790573@nixpkgs.nixlore.dev>
-In-Reply-To: <585954@nixpkgs.nixlore.dev>
-References: <585954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound: 0.40.3 -> 0.56.0, upbound-main: 0.41.0-0.rc.0.152.g4da0ccab -> 0.57.0-9-g82577d52
+Date: Sat, 28 Nov 2026 03:03:23 +0000
+Message-ID: <585961.c7232764726@nixpkgs.nixlore.dev>
+In-Reply-To: <585961@nixpkgs.nixlore.dev>
+References: <585961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585954#pullrequestreview-6094790573
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585961#issuecomment-7232764726
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+@pbsds That makes sense. I've removed the release notes entry.
