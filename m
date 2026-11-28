@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rasdaemon: 1.0.0 -> 1.0.1
-Date: Sat, 28 Nov 2026 23:40:43 +0000
-Message-ID: <594787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rasdaemon: 1.0.0 -> 1.0.1
+Date: Sat, 28 Nov 2026 23:40:44 +0000
+Message-ID: <594787.patch.24df0327816d@nixpkgs.nixlore.dev>
+In-Reply-To: <594787@nixpkgs.nixlore.dev>
+References: <594787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594787/commits/24df0327816d564a7f96f524b82cea25367c9725
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mchehab/rasdaemon/compare/v1.0.0...v1.0.1
 
 Changelog: https://github.com/mchehab/rasdaemon/releases/tag/v1.0.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594787
-base-commit: 473a7fd3e98ec5390a35767de37d606b2918e144
+ pkgs/by-name/ra/rasdaemon/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rasdaemon/package.nix b/pkgs/by-name/ra/rasdaemon/package.nix
+index aea919dbe368..03123b9cfd92 100644
+--- a/pkgs/by-name/ra/rasdaemon/package.nix
++++ b/pkgs/by-name/ra/rasdaemon/package.nix
+@@ -16,13 +16,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rasdaemon";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mchehab";
+     repo = "rasdaemon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fSrGE6Y21+yGb8pYid+As3YHJ3g3820UmFU9rnxj5WU=";
++    hash = "sha256-vRzn7PKmXXHKLpwaqlgwzZ+iE6s3+RacUAhzGFJoLaw=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -73,8 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   postInstall = ''
+-    # remove incorrectly installed meson file
+-    rm $out/etc/ras/dimm_labels.d/meson.build
+     install -Dm 0755 ../contrib/edac-fake-inject $inject/bin/edac-fake-inject
+     install -Dm 0755 ../contrib/edac-tests $inject/bin/edac-tests
+   '';
