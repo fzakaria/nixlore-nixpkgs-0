@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] edk2: 202608 -> 202611
-Date: Sat, 28 Nov 2026 22:06:14 +0000
-Message-ID: <594740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: 202608 -> 202611
+Date: Sat, 28 Nov 2026 22:06:15 +0000
+Message-ID: <594740.patch.c2df9ed74ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <594740@nixpkgs.nixlore.dev>
+References: <594740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594740/commits/c2df9ed74ed312de7a4afa9e8b6660d64e5e593b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591940.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/tianocore/edk2/releases/tag/edk2-stable202611
+(cherry picked from commit 041e348120bae65458ff11afa7c569245b9a78f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594740
-base-commit: 9574dd14055e62dfc145a2b3881f94dda06be70c
+ pkgs/by-name/ed/edk2/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+index cbfe3428390e..698bcce5870e 100644
+--- a/pkgs/by-name/ed/edk2/package.nix
++++ b/pkgs/by-name/ed/edk2/package.nix
+@@ -38,14 +38,14 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edk2";
+-  version = "202608";
++  version = "202611";
+ 
+   srcWithVendoring = fetchFromGitHub {
+     owner = "tianocore";
+     repo = "edk2";
+     tag = "edk2-stable${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-LRq5SGAcqMl9PlSaV/Q2qE1HLMXHghozwgZP4A3FCts=";
++    hash = "sha256-hPjDKOz02DYNYTAxA4qkTVQDK1wztn67e0fkj0tjE+g=";
+   };
+ 
+   src = applyPatches {
+@@ -54,11 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     patches = [
+       ./fix-cross-compilation-antlr-dlg.patch
+-      (fetchpatch {
+-        url = "https://github.com/tianocore/edk2/pull/13302.patch";
+-        name = "GHSA-99cj-7hg9-mp4m_CVE-2026-97631.patch";
+-        hash = "sha256-Hec2ei9mFOYXuleeoOYahv7ibbaTOD5LdW2V53lacQc=";
+-      })
+     ];
+ 
+     postPatch = ''
