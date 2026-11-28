@@ -1,31 +1,24 @@
-From: "highghlow" <highghlow@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.uvloop: add myself as maintainer
-Date: Sat, 28 Nov 2026 20:39:08 +0000
-Message-ID: <594705.patch.57a3882a022d@nixpkgs.nixlore.dev>
-In-Reply-To: <594705@nixpkgs.nixlore.dev>
-References: <594705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] Maintainers/add mishowhd
+Date: Sat, 28 Nov 2026 20:40:18 +0000
+Message-ID: <594706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594705/commits/57a3882a022db10db3e769e5c35052eaeffa7aa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594706
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 017671ceb186208143b488bc5701634b3f1aca4d)
----
- pkgs/development/python-modules/uvloop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592640.
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 25925a699a08..d2bee60ffa5d 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -115,6 +115,6 @@ buildPythonPackage rec {
-     description = "Fast implementation of asyncio event loop on top of libuv";
-     homepage = "https://github.com/MagicStack/uvloop";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ highghlow ];
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594706
+base-commit: 47cd219f2ff16512f82ab828b63877c55044298d
