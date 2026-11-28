@@ -1,33 +1,15 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apriltag: enable strictDeps, __structuredAttrs
-Date: Sat, 28 Nov 2026 20:40:57 +0000
-Message-ID: <594707.patch.9a464a8e85f9@nixpkgs.nixlore.dev>
-In-Reply-To: <594707@nixpkgs.nixlore.dev>
-References: <594707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: add C4N-6
+Date: Sat, 28 Nov 2026 20:44:02 +0000
+Message-ID: <594701.merged.1795898642@nixpkgs.nixlore.dev>
+In-Reply-To: <594701@nixpkgs.nixlore.dev>
+References: <594701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594707/commits/9a464a8e85f9fffb562bc89e51fef7b17feb031e
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594701
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ap/apriltag/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ap/apriltag/package.nix b/pkgs/by-name/ap/apriltag/package.nix
-index 1313b61889e1..5fc6d8ac719b 100644
---- a/pkgs/by-name/ap/apriltag/package.nix
-+++ b/pkgs/by-name/ap/apriltag/package.nix
-@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "apriltags";
-   version = "3.4.5";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "AprilRobotics";
-     repo = "apriltag";
+Merged into release-26.05 as 00b7cc7347c3ab4116ea7fac75fae645d7e1d27e.
