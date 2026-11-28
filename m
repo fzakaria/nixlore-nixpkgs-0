@@ -1,48 +1,63 @@
-From: "Moraxyc" <i@qaq.li>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nezha: 2.7.0 -> 2.8.2
-Date: Sat, 28 Nov 2026 07:10:40 +0000
-Message-ID: <594464.patch.b59d05650165@nixpkgs.nixlore.dev>
-In-Reply-To: <594464@nixpkgs.nixlore.dev>
-References: <594464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xl2tpd: 1.3.20 -> 1.3.21
+Date: Sat, 28 Nov 2026 07:18:23 +0000
+Message-ID: <594442.c7235849125@nixpkgs.nixlore.dev>
+In-Reply-To: <594442@nixpkgs.nixlore.dev>
+References: <594442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594464/commits/b59d056501653a045f10270dc48d704ba8360b3d
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594442#issuecomment-7235849125
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nezhahq/nezha/releases/tag/v2.8.2
----
- pkgs/by-name/ne/nezha/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
-index 73fc42ed64ce..67e91c51fc0e 100644
---- a/pkgs/by-name/ne/nezha/package.nix
-+++ b/pkgs/by-name/ne/nezha/package.nix
-@@ -49,13 +49,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "nezha";
--  version = "2.7.0";
-+  version = "2.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "nezha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8rN4wf8bvDCQ6GsEW2QSPw1OKcDbvfp4E3BYjJCJjjI=";
-+    hash = "sha256-m8krCSFvsP24UXPvNvRpylbfogRr6Bc+4qmk32b5Tb0=";
-   };
- 
-   proxyVendor = true;
-@@ -95,7 +95,7 @@ buildGoModule (finalAttrs: {
-     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
-   '';
- 
--  vendorHash = "sha256-NpGdVymENUkxW1N3BQGdVPGbp/snMOf22khQ6xEsNuk=";
-+  vendorHash = "sha256-eZshu/Q9kyqlPrwA+y0ixaWerBl3JbgqQPmEbsSErZM=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 594442`
+Commit: [`9f3c610531c2c70a1a2a7899546db68c148c6e65`](https://github.com/NixOS/nixpkgs/commit/9f3c610531c2c70a1a2a7899546db68c148c6e65) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f3c610531c2c70a1a2a7899546db68c148c6e65..pull/594442/head))
+Merge: [`f8a10c5ca52857164f1bf142224bb6799926dc99`](https://github.com/NixOS/nixpkgs/commit/f8a10c5ca52857164f1bf142224bb6799926dc99)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46120405323/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/n1iarbc6npaysm8lnx8c0vksgbq3g5kp-NetworkManager-l2tp-gnome-1.52.0 \
+  /nix/store/gvif52q1fbgjh9r6nx2a8zmwm9szqck4-xl2tpd-1.3.21
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/p76gcj8bi2k6laxcw03rcmk0hz6nnmsv-xl2tpd-1.3.21 \
+  /nix/store/ik1vb71v0m81gkqdrx33191bjia9dd5k-NetworkManager-l2tp-gnome-1.52.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xl2tpd
+- networkmanager-l2tp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xl2tpd
+- networkmanager-l2tp
