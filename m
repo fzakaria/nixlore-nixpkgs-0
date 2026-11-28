@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libffiReal: fix loongarch64-linux build
-Date: Sat, 28 Nov 2026 15:29:24 +0000
-Message-ID: <594392.rc4727671353@nixpkgs.nixlore.dev>
-In-Reply-To: <594392.rc4726270863@nixpkgs.nixlore.dev>
-References: <594392@nixpkgs.nixlore.dev> <594392.rc4726270863@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 15:42:13 +0000
+Message-ID: <594392.r6098810756@nixpkgs.nixlore.dev>
+In-Reply-To: <594392@nixpkgs.nixlore.dev>
+References: <594392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594392#discussion_r4727671353
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594392#pullrequestreview-6098810756
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch b/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> +   ffi_call_asm ((void *) alloc_base, cb.aregs, fn, closure);
-> +
-> +   cb.used_float = cb.used_integer = 0;
-> +-  if (!return_by_ref && rvalue)
-> ++  if (!return_by_ref && rvalue && cif->rtype->type != FFI_TYPE_VOID)
-> +     unmarshal (&cb, cif->rtype, 0, rvalue);
-> + }
-> +
+Approved.
 
-Ah indeed! I've added the trailing EOL. Thanks a lot!
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
