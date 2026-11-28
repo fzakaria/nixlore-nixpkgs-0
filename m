@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-pages: 0.9.1 -> 0.10.2
-Date: Mon, 23 Nov 2026 08:07:11 +0000
-Message-ID: <582216.merged.1795421231@nixpkgs.nixlore.dev>
-In-Reply-To: <582216@nixpkgs.nixlore.dev>
-References: <582216@nixpkgs.nixlore.dev>
+Subject: Re: openvpn: fails to use systemd-ask-password
+Date: Sat, 28 Nov 2026 17:06:24 +0000
+Message-ID: <582202.closed.1795885584@nixpkgs.nixlore.dev>
+In-Reply-To: <582202@nixpkgs.nixlore.dev>
+References: <582202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582216
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582202
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49d33026dfb32264fd37e23383bd03b400313caa.
+Closed.
