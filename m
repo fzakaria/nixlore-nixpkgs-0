@@ -1,34 +1,30 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] isponsorblocktv: add patch for new pyytlounge unique device IDs
-Date: Sat, 28 Nov 2026 17:19:16 +0000
-Message-ID: <594645.patch.dc66da133d06@nixpkgs.nixlore.dev>
-In-Reply-To: <594645@nixpkgs.nixlore.dev>
-References: <594645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.1.4 -> 8.1.8
+Date: Sat, 28 Nov 2026 17:22:08 +0000
+Message-ID: <594637.c7242962229@nixpkgs.nixlore.dev>
+In-Reply-To: <594637@nixpkgs.nixlore.dev>
+References: <594637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594645/commits/dc66da133d06de8a27fbd3aee1003778698b02a0
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594637#issuecomment-7242962229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isponsorblocktv/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/is/isponsorblocktv/package.nix b/pkgs/by-name/is/isponsorblocktv/package.nix
-index 541520b16b54..88184e2576c3 100644
---- a/pkgs/by-name/is/isponsorblocktv/package.nix
-+++ b/pkgs/by-name/is/isponsorblocktv/package.nix
-@@ -23,6 +23,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       url = "https://github.com/lukegb/iSponsorBlockTV/commit/110ce5de788ccb262a323f743543e37af914f7fa.patch";
-       hash = "sha256-AW9VwFBMDKo3pJCNc/r5b8vrqpcL1bV8jUl/z85x+jE=";
-     })
-+    # Use unique device_id for iSponsorBlockTV with pyytlounge 3.6.0
-+    (fetchpatch {
-+      url = "https://github.com/dmunozv04/iSponsorBlockTV/commit/76626e0e3a6603040542f2584cdb7b067d51cb4a.patch";
-+      hash = "sha256-fWLlHsP3oYRWTRmt1UFBenmJNwfJR4GwTawUDdssT3g=";
-+    })
-   ];
- 
-   build-system = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
