@@ -1,36 +1,31 @@
 From: "Andre (Kay)" <kaayzouee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kaayzouee
-Date: Sat, 28 Nov 2026 20:17:49 +0000
-Message-ID: <594696.patch.a6663f5a1bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] antlr3_5: add kaayzouee as maintainer
+Date: Sat, 28 Nov 2026 20:17:50 +0000
+Message-ID: <594696.patch.a77dd59e1479@nixpkgs.nixlore.dev>
 In-Reply-To: <594696@nixpkgs.nixlore.dev>
 References: <594696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594696/commits/a6663f5a1bac9cb1b7de044d678b881d3b686f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594696/commits/a77dd59e1479585549bf4767d6e6975fbcb4edcc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d2273918c3d78bd8e42cdaec010eb1bdbf2977bd)
+(cherry picked from commit 9ce84ebd85a1a2af162349a349e1926a40ea1e5d)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/tools/parsing/antlr/3.5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d73505b97276..e9c677363fdc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13938,6 +13938,12 @@
-     githubId = 168290368;
-     email = "luuk.machielse@gmail.com";
+diff --git a/pkgs/development/tools/parsing/antlr/3.5.nix b/pkgs/development/tools/parsing/antlr/3.5.nix
+index 390c03f9c32b..678910f093ab 100644
+--- a/pkgs/development/tools/parsing/antlr/3.5.nix
++++ b/pkgs/development/tools/parsing/antlr/3.5.nix
+@@ -55,6 +55,6 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = [ lib.maintainers.workflow ];
++    maintainers = [ lib.maintainers.kaayzouee ];
    };
-+  kaayzouee = {
-+    name = "Andre";
-+    email = "kaayzouee@gmail.com";
-+    github = "kaayzouee";
-+    githubId = 193052566;
-+  };
-   kachick = {
-     email = "kachick1@gmail.com";
-     github = "kachick";
+ }
