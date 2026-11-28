@@ -1,40 +1,15 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icloudpd: 1.34.0 -> 1.35.0
-Date: Sat, 28 Nov 2026 20:20:17 +0000
-Message-ID: <594698.patch.bab3c29e3b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <594698@nixpkgs.nixlore.dev>
-References: <594698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] maintainers: update vavakado
+Date: Sat, 28 Nov 2026 20:20:35 +0000
+Message-ID: <594695.merged.1795897235@nixpkgs.nixlore.dev>
+In-Reply-To: <594695@nixpkgs.nixlore.dev>
+References: <594695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594698/commits/bab3c29e3b5da8ffb59219e92ef417cd9d27353a
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594695
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream changelog: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.35.0
----
- pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index a5b9a42947ca..b1cf539bbe89 100644
---- a/pkgs/by-name/ic/icloudpd/package.nix
-+++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -9,14 +9,14 @@
- 
- python314Packages.buildPythonApplication (finalAttrs: {
-   pname = "icloudpd";
--  version = "1.34.0";
-+  version = "1.35.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "icloud-photos-downloader";
-     repo = "icloud_photos_downloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wMexR4222bsmZH058uyKngYCORAfgpzU6xBB5i/1FDU=";
-+    hash = "sha256-rhX+8RdiwhnwSUEwXBOiABDv67t44PAIcYhlTVLd8Mw=";
-   };
- 
-   pythonRelaxDeps = true;
+Merged into release-26.11 as 02a25b8e945128c1a748516adee14143a16abe8f.
