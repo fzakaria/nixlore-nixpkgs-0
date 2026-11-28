@@ -1,18 +1,17 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] magicq: 1.9.7.3 -> 1.9.9.0
-Date: Sat, 28 Nov 2026 09:50:15 +0000
-Message-ID: <572437.c7237498780@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 11:35:49 +0000
+Message-ID: <572437.c7238656454@nixpkgs.nixlore.dev>
 In-Reply-To: <572437@nixpkgs.nixlore.dev>
 References: <572437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572437#issuecomment-7237498780
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572437#issuecomment-7238656454
+X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have very limited wayland knowledge but the protocol explicitly states that "The client must acknowledge it and is then allowed to attach a buffer to map the surface."
-https://docs.rs/wayland-protocols/latest/wayland_protocols/xdg/shell/server/xdg_surface/index.html
+I presume you’re meaning Nixpkgs stable 26.11, how would that help?
 
-I would propose waiting for 26.11 and then also trying it on hyprland before reporting anything
+Although it does seem like a very basic thing for a Wayland compositor to miss… It makes me suspect that it’s not that…
