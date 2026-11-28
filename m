@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-judge: 1.14.1 -> 1.14.2
-Date: Sat, 28 Nov 2026 11:08:59 +0000
-Message-ID: <594537.patch.ab0987d34550@nixpkgs.nixlore.dev>
-In-Reply-To: <594537@nixpkgs.nixlore.dev>
-References: <594537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] fex: fix build with CMake 4.5
+Date: Sat, 28 Nov 2026 11:13:51 +0000
+Message-ID: <594538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594537/commits/ab0987d34550463f6128e216a828eefbc472982d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-judge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592455.
 
-diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
-index 26b2a19cc7b7..631670ff5fd0 100644
---- a/pkgs/by-name/go/go-judge/package.nix
-+++ b/pkgs/by-name/go/go-judge/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-judge";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "criyle";
-     repo = "go-judge";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jRgjM+sPrAbJvVMoll8IGrnmIcmbhB0EMdgMruvsy3M=";
-+    hash = "sha256-69qYe7nhSWI9x2hScjuW7Meu6jsDoPF9pqM3I9CQq9Y=";
-   };
- 
--  vendorHash = "sha256-E1F/D4xZ0XZr8z3Hkjuxzj6s6iIlENjwvkzZyGEJ6wU=";
-+  vendorHash = "sha256-/bJ6oEhsFWJmQublC+Bwy5267Rvhi6A/jW+2sTJTrFc=";
- 
-   tags = [
-     "nomsgpack"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594538
+base-commit: 79eaa558c9550ee26d9d455f07fb725994e5e95f
