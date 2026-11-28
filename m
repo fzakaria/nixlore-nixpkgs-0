@@ -1,32 +1,53 @@
-From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: add meta.mainDarwinApp
-Date: Sat, 28 Nov 2026 07:51:51 +0000
-Message-ID: <594469.patch.0915e4d95b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <594469@nixpkgs.nixlore.dev>
-References: <594469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-cursor: add meta.mainDarwinApp
+Date: Sat, 28 Nov 2026 07:51:53 +0000
+Message-ID: <594470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594469/commits/0915e4d95b0ab0f5d9ec3adb9ff892b11342423a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594470
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6.2-sol)
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
----
- pkgs/by-name/go/google-chrome/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Adding Darwin meta data.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 5b126b87baa2..1f3e95319ad9 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -368,6 +368,7 @@ let
-     ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     mainProgram = "google-chrome-stable";
-+    mainDarwinApp = "Google Chrome.app";
-   };
- in
- if stdenvNoCC.hostPlatform.isDarwin then
+Assisted-by: Codex (gpt-6.2-sol)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594470
+base-commit: 6c8c20d7094118a7f4d4841ca1b1da9678ebf730
