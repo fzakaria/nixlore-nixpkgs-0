@@ -1,105 +1,53 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cronet-go: 150.0.7871.63-3 -> 154.0.8037.49-2
-Date: Sat, 28 Nov 2026 07:41:48 +0000
-Message-ID: <594466.patch.907b01982fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sing-box: 1.14.4 -> 1.14.5
+Date: Sat, 28 Nov 2026 07:41:49 +0000
+Message-ID: <594466.patch.82190cd45e41@nixpkgs.nixlore.dev>
 In-Reply-To: <594466@nixpkgs.nixlore.dev>
 References: <594466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594466/commits/907b01982fb3af70acd80c1a829ebc18a5c632dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594466/commits/82190cd45e41c25a9ee263ba35b0d0acb6aa0b53
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 1389775d1c3eb1f0514ceb77a839a447b03cdf37)
----
- pkgs/by-name/cr/cronet-go/cflags.patch | 20 ++++++++++----------
- pkgs/by-name/cr/cronet-go/package.nix  | 13 ++++++++-----
- 2 files changed, 18 insertions(+), 15 deletions(-)
+https://github.com/SagerNet/sing-box/releases/tag/v1.14.5
 
-diff --git a/pkgs/by-name/cr/cronet-go/cflags.patch b/pkgs/by-name/cr/cronet-go/cflags.patch
-index 14d8ee267e4c..e875f7b51e6b 100644
---- a/pkgs/by-name/cr/cronet-go/cflags.patch
-+++ b/pkgs/by-name/cr/cronet-go/cflags.patch
-@@ -1,15 +1,15 @@
- --- a/naiveproxy/src/build/config/compiler/BUILD.gn
- +++ b/naiveproxy/src/build/config/compiler/BUILD.gn
--@@ -580,7 +580,7 @@
--     # Flags for diagnostics.
-+@@ -593,7 +593,7 @@
-      cflags += [ "-fcolor-diagnostics" ]
--     if (!is_win) {
---      cflags += [ "-fdiagnostics-show-inlining-chain" ]
--+      # cflags += [ "-fdiagnostics-show-inlining-chain" ]
--     } else {
--       # Combine after https://github.com/llvm/llvm-project/pull/192241
--       cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
--@@ -618,9 +618,9 @@
-+     if (!is_wasm) {
-+       if (!is_win) {
-+-        cflags += [ "-fdiagnostics-show-inlining-chain" ]
-++        # cflags += [ "-fdiagnostics-show-inlining-chain" ]
-+       } else {
-+         # Combine after https://github.com/llvm/llvm-project/pull/192241
-+         cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
-+@@ -632,9 +632,9 @@
-      # The performance improvement does not seem worth the risk. See
-      # https://crbug.com/484082200 for background and https://crrev.com/c/7593035
-      # for discussion.
-@@ -24,7 +24,7 @@
-      # by default. https://crbug.com/765793
- --- a/naiveproxy/src/build/config/sanitizers/sanitizers.gni
- +++ b/naiveproxy/src/build/config/sanitizers/sanitizers.gni
--@@ -541,7 +541,7 @@
-+@@ -549,7 +549,7 @@
-          # be usable even in release builds, i.e. as widely as possible.
-          # It's important not to have full-on UBSan workarounds activate
-          # just because we built support for a specific sanitizer.
-diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
-index 17478694f4d3..122184f18c1a 100644
---- a/pkgs/by-name/cr/cronet-go/package.nix
-+++ b/pkgs/by-name/cr/cronet-go/package.nix
-@@ -13,8 +13,10 @@
-   python3,
-   xcbuild,
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit c17616089189b2e6e6911d646a6a84ba91efc07f)
+---
+ pkgs/by-name/si/sing-box/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 46bd8a367379..0637c07a80d2 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -19,7 +19,7 @@ assert lib.assertMsg (
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+   # NOTE: also update cronet-go
+-  version = "1.14.4";
++  version = "1.14.5";
  
-+  # propagatedBuildInputs
-+  apple-sdk_26,
-+
-   # buildInputs
--  apple-sdk_15,
-   darwin,
- }:
- let
-@@ -29,16 +31,16 @@ in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cronet-go";
-   # NOTE: https://github.com/SagerNet/sing-box/blob/stable/.github/CRONET_GO_VERSION
--  version = "150.0.7871.63-3";
-+  version = "154.0.8037.49-2";
+   __structuredAttrs = true;
  
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
      owner = "SagerNet";
-     repo = "cronet-go";
-     # NOTE: keep rev for easier overriding
--    rev = "049f2909701ca088c9569f6b303bba5376a2b2ff";
-+    rev = "e265295f7be0bc2209ec36078028667e6b9c217e";
-     fetchSubmodules = true;
--    hash = "sha256-705cctVHseRSJuEPFxlTRJJUWsNgZ4y5ZQ9nwhyTqFY=";
-+    hash = "sha256-3rxR8bRsh0EJQJ6fqVOS/7E+OO001b9BvQM1Q7QdIyM=";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1tP0gXUTLGVR32c11nypsZSx2FtBOmKMTJkt+7j/fJU=";
++    hash = "sha256-BID9YMyyqkx4itqzzBU48DFp3ndXU/J5x5kEss3GK4k=";
    };
  
-   patches = [
-@@ -71,7 +73,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional stdenvNoCC.hostPlatform.isDarwin xcbuild;
+   # Remove distrusted CA certificates from the embedded root stores.
+@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
+       common/certificate/{mozilla,chrome}.go
+   '';
  
--  buildInputs = lib.optional stdenvNoCC.hostPlatform.isDarwin apple-sdk_15;
-+  # for statically linking to libcronet.a
-+  propagatedBuildInputs = lib.optional stdenvNoCC.hostPlatform.isDarwin apple-sdk_26;
+-  vendorHash = "sha256-xZWWzvyTrbaxqHG1UdKOVLOd5dPf9z6JfPJf3WeTm5Y=";
++  vendorHash = "sha256-oq5JCK4Y6p1YeRDAtPrSC/KcsaN6ioKoYk9k2W5ehNQ=";
  
-   buildPhase = ''
-     runHook preBuild
+   tags = [
+     "with_gvisor"
