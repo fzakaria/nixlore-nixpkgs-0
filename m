@@ -1,12 +1,12 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpgframework: init at 5.6.1; commlink6: init at 1.14.0
-Date: Sat, 28 Nov 2026 11:26:47 +0000
-Message-ID: <589177.rc4726772780@nixpkgs.nixlore.dev>
-In-Reply-To: <589177.rc4720920229@nixpkgs.nixlore.dev>
-References: <589177@nixpkgs.nixlore.dev> <589177.rc4720920229@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 11:26:59 +0000
+Message-ID: <589177.rc4726773321@nixpkgs.nixlore.dev>
+In-Reply-To: <589177.rc4720886144@nixpkgs.nixlore.dev>
+References: <589177@nixpkgs.nixlore.dev> <589177.rc4720886144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4726772780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4726773321
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/rp/rpgframework/package.nix b/pkgs/by-name/rp/rpgframework/package.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +  strictDeps = true;
 > +
-> +  meta = {
-> +    description = "Build Framework";
-> +    homepage = "https://www.rpgframework.de";
-> +    downloadPage = "https://bitbucket.org/rpgframework-cloud/rpgframework/src/master/";
-> +    license = lib.licenses.gpl2Only;
+> +  checkMeta = true;
+> +
+> +  src = fetchFromBitbucket {
+> +    owner = "rpgframework-cloud";
+> +    repo = "rpgframework";
+> +    rev = "${finalAttrs.version}";
 
 done
