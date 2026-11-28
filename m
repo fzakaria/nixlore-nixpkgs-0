@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envdiff: init at 0.2.1
-Date: Thu, 19 Nov 2026 12:28:35 +0000
-Message-ID: <481387.merged.1795091315@nixpkgs.nixlore.dev>
-In-Reply-To: <481387@nixpkgs.nixlore.dev>
-References: <481387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: use config.nix.package
+Date: Sat, 28 Nov 2026 10:50:47 +0000
+Message-ID: <481114.c7238160090@nixpkgs.nixlore.dev>
+In-Reply-To: <481114@nixpkgs.nixlore.dev>
+References: <481114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481114#issuecomment-7238160090
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd4e053e90f5f1eab2cab3354ee132b280eae117.
+Rebased.
