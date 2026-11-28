@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tagoio-sdk: 5.1.8 -> 5.1.9
-Date: Sat, 28 Nov 2026 09:10:48 +0000
-Message-ID: <594499.c7237068287@nixpkgs.nixlore.dev>
-In-Reply-To: <594499@nixpkgs.nixlore.dev>
-References: <594499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.10 -> 1.10.12
+Date: Sat, 28 Nov 2026 09:11:03 +0000
+Message-ID: <594509.c7237071029@nixpkgs.nixlore.dev>
+In-Reply-To: <594509@nixpkgs.nixlore.dev>
+References: <594509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594499#issuecomment-7237068287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594509#issuecomment-7237071029
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594499`
-Commit: `5901cb7523879a7b2a18eef8e65b853b2bc46fe6`
+Command: `nixpkgs-review pr 594509`
+Commit: `a5efdceef13a16c06d3b54156c4e6adf65a05ab5`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- python314Packages.tagoio-sdk
-- python313Packages.tagoio-sdk
+- bisq1
