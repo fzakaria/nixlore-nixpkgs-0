@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghdl-gcc: 6.0.0 -> 6.1.0
-Date: Sat, 28 Nov 2026 19:40:03 +0000
-Message-ID: <594688.patch.6a3c02c8563d@nixpkgs.nixlore.dev>
-In-Reply-To: <594688@nixpkgs.nixlore.dev>
-References: <594688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly: 0.5.44 -> 0.5.49
+Date: Sat, 28 Nov 2026 19:43:11 +0000
+Message-ID: <594671.r6099802011@nixpkgs.nixlore.dev>
+In-Reply-To: <594671@nixpkgs.nixlore.dev>
+References: <594671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594688/commits/6a3c02c8563dd19afab0b5296f298d4ec60c8de7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594671#pullrequestreview-6099802011
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gh/ghdl/package.nix b/pkgs/by-name/gh/ghdl/package.nix
-index b56327e67e8b..e5bc23bfe4b3 100644
---- a/pkgs/by-name/gh/ghdl/package.nix
-+++ b/pkgs/by-name/gh/ghdl/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghdl-${backend}";
--  version = "6.0.0";
-+  version = "6.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghdl";
-     repo = "ghdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q5lAWMa1SFjoIJTdWlHSbS4Cg5RYWiej8F05Xrz9ArY=";
-+    hash = "sha256-B9uh9offcL/EIDdXok597DtomO1HemvoazA7KRDIheg=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
