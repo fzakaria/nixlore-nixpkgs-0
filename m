@@ -1,51 +1,47 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbgate: use finalAttrs
-Date: Sat, 28 Nov 2026 13:54:25 +0000
-Message-ID: <594576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbgate: use finalAttrs
+Date: Sat, 28 Nov 2026 13:54:26 +0000
+Message-ID: <594576.patch.d76731dbe5a5@nixpkgs.nixlore.dev>
+In-Reply-To: <594576@nixpkgs.nixlore.dev>
+References: <594576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594576/commits/d76731dbe5a5241e1c2acb9e5a1cf9015b6185bb
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs in `dbgate`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594576
-base-commit: c5d35ad1fc405f843870eb76d901864a8332d9e6
+ pkgs/by-name/db/dbgate/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
+index 83724d22158b..9b658837188d 100644
+--- a/pkgs/by-name/db/dbgate/package.nix
++++ b/pkgs/by-name/db/dbgate/package.nix
+@@ -70,10 +70,7 @@ if stdenv.hostPlatform.isDarwin then
+     '';
+   }
+ else
+-  let
+-    appimageContents = appimageTools.extract { inherit pname src version; };
+-  in
+-  appimageTools.wrapType2 {
++  appimageTools.wrapType2 (finalAttrs: {
+     inherit
+       pname
+       version
+@@ -83,9 +80,9 @@ else
+       ;
+ 
+     extraInstallCommands = ''
+-      install -Dm644 ${appimageContents}/dbgate.desktop -t $out/share/applications
++      install -Dm644 ${finalAttrs.contents}/dbgate.desktop -t $out/share/applications
+       substituteInPlace $out/share/applications/dbgate.desktop \
+         --replace-warn "Exec=AppRun --no-sandbox" "Exec=dbgate"
+-      cp -r ${appimageContents}/usr/share/icons $out/share
++      cp -r ${finalAttrs.contents}/usr/share/icons $out/share
+     '';
+-  }
++  })
