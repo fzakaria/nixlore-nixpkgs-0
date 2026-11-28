@@ -1,50 +1,34 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pyytlounge: 3.4.0 -> 3.6.0
-Date: Sat, 28 Nov 2026 17:19:15 +0000
-Message-ID: <594645.patch.0bc1b1d5c8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] isponsorblocktv: add patch for new pyytlounge unique device IDs
+Date: Sat, 28 Nov 2026 17:19:16 +0000
+Message-ID: <594645.patch.dc66da133d06@nixpkgs.nixlore.dev>
 In-Reply-To: <594645@nixpkgs.nixlore.dev>
 References: <594645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594645/commits/0bc1b1d5c8a39d240104ecd69e52832eaabb0fa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594645/commits/dc66da133d06de8a27fbd3aee1003778698b02a0
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyytlounge/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/is/isponsorblocktv/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyytlounge/default.nix b/pkgs/development/python-modules/pyytlounge/default.nix
-index 18d83566cf2a..7c274de5e002 100644
---- a/pkgs/development/python-modules/pyytlounge/default.nix
-+++ b/pkgs/development/python-modules/pyytlounge/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyytlounge";
--  version = "3.4.0";
-+  version = "3.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "FabioGNR";
-     repo = "pyytlounge";
-     tag = "v${version}";
--    hash = "sha256-61RHCpkn5HLV3P5ZWQBXQOIsC3CdL33wHW1ga7WM4FI=";
-+    hash = "sha256-3svUxE3WK07VZww5T5R8DLjY6/LYlIpL2NPNN7lgDbI=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -33,6 +33,10 @@ buildPythonPackage rec {
-     pytest-asyncio
+diff --git a/pkgs/by-name/is/isponsorblocktv/package.nix b/pkgs/by-name/is/isponsorblocktv/package.nix
+index 541520b16b54..88184e2576c3 100644
+--- a/pkgs/by-name/is/isponsorblocktv/package.nix
++++ b/pkgs/by-name/is/isponsorblocktv/package.nix
+@@ -23,6 +23,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       url = "https://github.com/lukegb/iSponsorBlockTV/commit/110ce5de788ccb262a323f743543e37af914f7fa.patch";
+       hash = "sha256-AW9VwFBMDKo3pJCNc/r5b8vrqpcL1bV8jUl/z85x+jE=";
+     })
++    # Use unique device_id for iSponsorBlockTV with pyytlounge 3.6.0
++    (fetchpatch {
++      url = "https://github.com/dmunozv04/iSponsorBlockTV/commit/76626e0e3a6603040542f2584cdb7b067d51cb4a.patch";
++      hash = "sha256-fWLlHsP3oYRWTRmt1UFBenmJNwfJR4GwTawUDdssT3g=";
++    })
    ];
  
-+  pytestFlags = [
-+    "tests/"
-+  ];
-+
-   meta = {
-     description = "Python YouTube Lounge API";
-     homepage = "https://github.com/FabioGNR/pyytlounge";
+   build-system = with python3Packages; [
