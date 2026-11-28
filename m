@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.velbus-aio: 2026.11.3 -> 2026.11.4
-Date: Sat, 28 Nov 2026 09:37:27 +0000
-Message-ID: <594517.c7237359988@nixpkgs.nixlore.dev>
-In-Reply-To: <594517@nixpkgs.nixlore.dev>
-References: <594517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-fsutil: 0.18.0 -> 0.19.0
+Date: Sat, 28 Nov 2026 09:37:28 +0000
+Message-ID: <594514.c7237360234@nixpkgs.nixlore.dev>
+In-Reply-To: <594514@nixpkgs.nixlore.dev>
+References: <594514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594517#issuecomment-7237359988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594514#issuecomment-7237360234
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594517`
-Commit: `1fc0dfb549648973b0aef415c69477b85cf84704`
+Command: `nixpkgs-review pr 594514`
+Commit: `33bf638f9b0c197546c48b7a137bb94c7239c0d8`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 7 packages built:
 
-- python314Packages.velbus-aio
-- python313Packages.velbus-aio
-- tests.home-assistant-components.velbus
+- python314Packages.python-fsutil
+- python313Packages.python-fsutil
+- python314Packages.django-maintenance-mode
+- python313Packages.django-maintenance-mode
+- python314Packages.python-benedict
+- python313Packages.python-benedict
+- inventree
