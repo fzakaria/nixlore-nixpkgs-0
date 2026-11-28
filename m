@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] iocaine: 3.5.1 -> 3.6.0; nam-shub-of-enki: 0-unstable-2026-08-16 -> 0-unstable-2026-11-13
-Date: Sat, 28 Nov 2026 19:07:09 +0000
-Message-ID: <594673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] iocaine: 3.5.1 -> 3.6.0
+Date: Sat, 28 Nov 2026 19:07:10 +0000
+Message-ID: <594673.patch.191d2c532e74@nixpkgs.nixlore.dev>
+In-Reply-To: <594673@nixpkgs.nixlore.dev>
+References: <594673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673/commits/191d2c532e7434567a9b165a396763a77a652bf2
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://git.madhouse-project.org/iocaine/iocaine/src/tag/iocaine-3.6.0/CHANGELOG.md
 Diff: https://git.madhouse-project.org/iocaine/iocaine/compare/iocaine-3.5.1...iocaine-3.6.0
-
-Diff: https://git.madhouse-project.org/iocaine/nam-shub-of-enki/compare/951fd3d6f9700bc87639f82551d0c2c1e6b7e8b3...860cce14be108a452715a819aea2b691318e48e9
-
-Supersedes and closes #594543
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594673
-base-commit: c1e61a34e29cf306c2cd1081ffeed30afc2e34fd
+ pkgs/by-name/io/iocaine/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
+index 05bb6ce7800a..b4c3b380ac2d 100644
+--- a/pkgs/by-name/io/iocaine/package.nix
++++ b/pkgs/by-name/io/iocaine/package.nix
+@@ -9,17 +9,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iocaine";
+-  version = "3.5.1";
++  version = "3.6.0";
+ 
+   src = fetchFromGitea {
+     domain = "git.madhouse-project.org";
+     owner = "iocaine";
+     repo = "iocaine";
+     tag = "iocaine-${finalAttrs.version}";
+-    hash = "sha256-FkIgrptTiYZwHBa6blFeB4HrgTpMREbW004hKpcAKx0=";
++    hash = "sha256-3tjk6yKeWS2dP0mFkIL3NbxiNkiGMY41IQA+x0ZHxW4=";
+   };
+ 
+-  cargoHash = "sha256-GHveoZ19VaQie9D9i+yoKevB/cnxKd7GLnNOZcAqtJ0=";
++  cargoHash = "sha256-YGQ+y/LSkd2O5AodqWZeMiVLEz0ymDqTJOEyaLvgG+M=";
+ 
+   __structuredAttrs = true;
+ 
