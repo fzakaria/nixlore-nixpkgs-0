@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-11-01 -> 0-unstable-2026-11-27
-Date: Sat, 28 Nov 2026 15:50:01 +0000
-Message-ID: <594574.c7241770150@nixpkgs.nixlore.dev>
-In-Reply-To: <594574@nixpkgs.nixlore.dev>
-References: <594574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 6.3.0 -> 6.3.3
+Date: Sat, 28 Nov 2026 15:50:02 +0000
+Message-ID: <594608.c7241770388@nixpkgs.nixlore.dev>
+In-Reply-To: <594608@nixpkgs.nixlore.dev>
+References: <594608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594574#issuecomment-7241770150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594608#issuecomment-7241770388
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
