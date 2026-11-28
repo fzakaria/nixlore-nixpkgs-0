@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.26.1 -> 0.27.0
-Date: Sat, 28 Nov 2026 19:56:55 +0000
-Message-ID: <594536.r6099856594@nixpkgs.nixlore.dev>
-In-Reply-To: <594536@nixpkgs.nixlore.dev>
-References: <594536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iocaine: 3.5.1 -> 3.6.0
+Date: Sat, 28 Nov 2026 20:07:48 +0000
+Message-ID: <594543.c7245057059@nixpkgs.nixlore.dev>
+In-Reply-To: <594543@nixpkgs.nixlore.dev>
+References: <594543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594536#pullrequestreview-6099856594
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594543#issuecomment-7245057059
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Updating nsoe in #594673, perhaps we should combine this into one PR
