@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.maxminddb: 1.14.0 -> 1.15.0
-Date: Sat, 28 Nov 2026 12:03:10 +0000
-Message-ID: <594552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.maxminddb: 1.14.0 -> 1.15.0
+Date: Sat, 28 Nov 2026 12:03:11 +0000
+Message-ID: <594552.patch.c1cb797ea5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <594552@nixpkgs.nixlore.dev>
+References: <594552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594552/commits/c1cb797ea5eef846c71097bb9e73ed892838eb68
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594280.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 81d2d07ef07b48454b83a86fa9f62caf39ee057b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594552
-base-commit: 897ca02a896bce7ad34e56d52a397c8f4e2da933
+ pkgs/development/php-packages/maxminddb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/maxminddb/default.nix b/pkgs/development/php-packages/maxminddb/default.nix
+index e673e3b8ee95..d918df93bb5d 100644
+--- a/pkgs/development/php-packages/maxminddb/default.nix
++++ b/pkgs/development/php-packages/maxminddb/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPecl (finalAttrs: {
+   pname = "maxminddb";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maxmind";
+     repo = "MaxMind-DB-Reader-php";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2ooq36ylpS+RchgyLc1N+q20ona+j8Rsg27vGSRni5I=";
++    hash = "sha256-JkdtBKpxxaynAlQ9g0/unQ4w1RbLFuR8c6qQyOZV2Rg=";
+   };
+ 
+   prePatch = ''
