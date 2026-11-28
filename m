@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munin: 2.0.78 -> 2.0.79
-Date: Sat, 28 Nov 2026 02:16:00 +0000
-Message-ID: <594428.patch.edea898204fe@nixpkgs.nixlore.dev>
-In-Reply-To: <594428@nixpkgs.nixlore.dev>
-References: <594428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] .github: Bump actions/create-github-app-token from 3.3.0 to 3.4.0
+Date: Sat, 28 Nov 2026 02:16:13 +0000
+Message-ID: <594414.merged.1795832173@nixpkgs.nixlore.dev>
+In-Reply-To: <594414@nixpkgs.nixlore.dev>
+References: <594414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594428/commits/edea898204fe7f7e1f2a6c86fdf4794fabd74c84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594414
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/munin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mu/munin/package.nix b/pkgs/by-name/mu/munin/package.nix
-index fa807a998d3b..588ce337c30f 100644
---- a/pkgs/by-name/mu/munin/package.nix
-+++ b/pkgs/by-name/mu/munin/package.nix
-@@ -16,14 +16,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.0.78";
-+  version = "2.0.79";
-   pname = "munin";
- 
-   src = fetchFromGitHub {
-     owner = "munin-monitoring";
-     repo = "munin";
-     rev = finalAttrs.version;
--    sha256 = "sha256-Ydp5A0mBkyNBIqVpRUt15e0TINXw9xChkPWzQ0AcfqA=";
-+    sha256 = "sha256-44092VWR2NLqmStC7sPd9OhMLuhmr2w+oeICnhZXQRc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-26.05 as 8142be6c9ebd35f148c56251ac7c2f8ca635b03d.
