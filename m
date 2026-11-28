@@ -1,88 +1,84 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.succulent: 0.5.1 -> 0.6.0
-Date: Sat, 28 Nov 2026 12:19:01 +0000
-Message-ID: <594529.c7239142459@nixpkgs.nixlore.dev>
-In-Reply-To: <594529@nixpkgs.nixlore.dev>
-References: <594529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] routinator: 0.15.3 -> 0.16.2
+Date: Sat, 28 Nov 2026 12:19:25 +0000
+Message-ID: <594548.c7239147211@nixpkgs.nixlore.dev>
+In-Reply-To: <594548@nixpkgs.nixlore.dev>
+References: <594548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594529#issuecomment-7239142459
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594548#issuecomment-7239147211
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 594529`
-Commit: [`489022c60f2beb9455ae0344fe75fdf269a3bdb2`](https://github.com/NixOS/nixpkgs/commit/489022c60f2beb9455ae0344fe75fdf269a3bdb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/489022c60f2beb9455ae0344fe75fdf269a3bdb2..pull/594529/head))
-Merge: [`79a702d20efdae217705be8c3988778f0436ec5b`](https://github.com/NixOS/nixpkgs/commit/79a702d20efdae217705be8c3988778f0436ec5b)
+Command: `nixpkgs-review pr 594548 --tests`
+Commit: [`84d4b01d469bacec1e714ab4b695f962e9ea48e5`](https://github.com/NixOS/nixpkgs/commit/84d4b01d469bacec1e714ab4b695f962e9ea48e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84d4b01d469bacec1e714ab4b695f962e9ea48e5..pull/594548/head))
+Merge: [`a00d50d7356d401d326d94dbf85ce20923c9936d`](https://github.com/NixOS/nixpkgs/commit/a00d50d7356d401d326d94dbf85ce20923c9936d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46143679586/attempts/1
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/46142656967/attempts/2
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
   ' \
-  /nix/store/yb2c9jzfcpknn68f0yamcfx9w3f58ra9-python3.14-succulent-0.6.0-dist \
-  /nix/store/9mqdlwqjv8f28cmgy1ysyhffx8i9mmf7-python3.13-succulent-0.6.0-dist \
-  /nix/store/zss95qymqm1hbryq21pbl1iqlfsmfms1-python3.13-succulent-0.6.0 \
-  /nix/store/00zslhik67dspnhszrkgv74pi9gba1y8-python3.14-succulent-0.6.0
+  /nix/store/7xawjr2lwr1viciwp5yk2gpbfa3p6n8a-routinator-0.16.2 \
+  /nix/store/m15wnqx9syf3c1pk7a7fxiksagjp5lgi-vm-test-run-routinator
 ```
 - `aarch64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
   ' \
-  /nix/store/p6g9hdyh6jxpbnyf2i612xi7np1626yy-python3.13-succulent-0.6.0 \
-  /nix/store/80s40kwli6sjwxrq1kli0bv0maadda5i-python3.13-succulent-0.6.0-dist \
-  /nix/store/c9mbwyppy6df82xk4iiv184hylaij6g9-python3.14-succulent-0.6.0-dist \
-  /nix/store/k152m7llys76pdafqfqzpxf5fhldindi-python3.14-succulent-0.6.0
+  /nix/store/vkrjfz45h472x6dksdw6gmk08skv612s-routinator-0.16.2
 ```
 - `aarch64-darwin`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
   ' \
-  /nix/store/mflc7bdy3bcc521qyfxdl71bbxzicgvv-python3.13-succulent-0.6.0-dist \
-  /nix/store/5y3vl5ga22cn8s3czcf8m064kipvn41y-python3.14-succulent-0.6.0-dist \
-  /nix/store/x1vb7qni5j07mq0h891i4l4ad875vacb-python3.14-succulent-0.6.0 \
-  /nix/store/gnfay7g0dh34zdrcd61hn75lm54h2hn2-python3.13-succulent-0.6.0
+  /nix/store/g0ddi7nhvbd0bf6cppld7vi2fmhcxcw5-routinator-0.16.2
 ```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 test built:
 
-  :white_check_mark: 2 packages built:
+- routinator.tests.basic-functioniality
+:white_check_mark: 1 package built:
 
-- python314Packages.succulent
-- python313Packages.succulent
+- routinator
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
+- routinator
+:grey_question: 1 package not supported on this runner:
 
-- python313Packages.succulent
-- python314Packages.succulent
+- routinator.tests.basic-functioniality
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
+- routinator
+:grey_question: 1 package not supported on this runner:
 
-- python313Packages.succulent
-- python314Packages.succulent
+- routinator.tests.basic-functioniality
