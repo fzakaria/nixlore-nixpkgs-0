@@ -1,43 +1,30 @@
-From: "daimond113" <contact@daimond113.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pesde: modernise
-Date: Sat, 28 Nov 2026 23:14:36 +0000
-Message-ID: <594778.patch.9e151f144946@nixpkgs.nixlore.dev>
-In-Reply-To: <594778@nixpkgs.nixlore.dev>
-References: <594778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nh: 4.5.0 -> 4.5.1
+Date: Sat, 28 Nov 2026 23:15:06 +0000
+Message-ID: <594765.c7247303161@nixpkgs.nixlore.dev>
+In-Reply-To: <594765@nixpkgs.nixlore.dev>
+References: <594765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594778/commits/9e151f1449465ee2c08b5e69b01173886ea18b4a
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594765#issuecomment-7247303161
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pesde/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/pe/pesde/package.nix b/pkgs/by-name/pe/pesde/package.nix
-index 22618d7e8574..36df4f07a8b7 100644
---- a/pkgs/by-name/pe/pesde/package.nix
-+++ b/pkgs/by-name/pe/pesde/package.nix
-@@ -6,6 +6,7 @@
-   openssl,
-   dbus,
-   libgit2,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage {
-@@ -30,8 +31,11 @@ rustPlatform.buildRustPackage {
-   ];
-   buildFeatures = [ "bin" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
--    description = "Package manager for the Luau programming language, supporting multiple runtimes including Roblox and Lune.";
-+    description = "Package manager for the Luau programming language, supporting multiple runtimes including Roblox and Lune";
-     homepage = "https://github.com/pesde-pkg/pesde";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: qweered is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
