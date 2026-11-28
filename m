@@ -1,13 +1,13 @@
-From: "KitsuneDev" <KitsuneDev@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steamvr-linux-fixes: 0.1.4 -> 0.2.1
-Date: Sat, 28 Nov 2026 01:17:45 +0000
-Message-ID: <590353.rc4724826542@nixpkgs.nixlore.dev>
-In-Reply-To: <590353.patch.c55a2db36ff8@nixpkgs.nixlore.dev>
-References: <590353@nixpkgs.nixlore.dev> <590353.patch.c55a2db36ff8@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 07:08:40 +0000
+Message-ID: <590353.rc4725960448@nixpkgs.nixlore.dev>
+In-Reply-To: <590353.rc4724826542@nixpkgs.nixlore.dev>
+References: <590353@nixpkgs.nixlore.dev> <590353.rc4724826542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590353#discussion_r4724826542
-X-GitHub-Login: KitsuneDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590353#discussion_r4725960448
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  env.NIX_CFLAGS_LINK = "-Wl,-z,noexecstack";
 
-@iedame this here is my biggest concern so far - without these two flags, the Vulkan layer refuses to load on my end. In the [official changelog](https://github.com/BnuuySolutions/SteamVRLinuxFixes/releases/tag/v0.2.1), "Potentially fix an issue with executable stack being enabled when built on some distros" is listed, therefore I assume "Noexecstack" is needed?
-
-In your testing, did you manage to get the later to load & log without those flags?
+Upstream now adds the noexecstack flags itself, see: https://github.com/BnuuySolutions/SteamVRLinuxFixes/commit/b95aa0d558ffece98362ca2ff1607307d817b2dd
