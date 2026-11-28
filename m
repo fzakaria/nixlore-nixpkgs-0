@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytt: 0.55.4 -> 0.56.0
-Date: Sat, 28 Nov 2026 07:32:13 +0000
-Message-ID: <594441.merged.1795851133@nixpkgs.nixlore.dev>
-In-Reply-To: <594441@nixpkgs.nixlore.dev>
-References: <594441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 6.1.1 -> 7.1.0
+Date: Sat, 28 Nov 2026 07:36:36 +0000
+Message-ID: <594423.r6096563489@nixpkgs.nixlore.dev>
+In-Reply-To: <594423@nixpkgs.nixlore.dev>
+References: <594423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594441
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594423#pullrequestreview-6096563489
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f1f592c3d4ffe1657baff17e4677ed6713d3a55.
+Approved.
+
+Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
