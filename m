@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbd: 2.9.0 -> 2.10.0
-Date: Sat, 28 Nov 2026 19:05:06 +0000
-Message-ID: <594672.patch.5e369a4586f0@nixpkgs.nixlore.dev>
-In-Reply-To: <594672@nixpkgs.nixlore.dev>
-References: <594672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] iocaine: 3.5.1 -> 3.6.0; nam-shub-of-enki: 0-unstable-2026-08-16 -> 0-unstable-2026-11-13
+Date: Sat, 28 Nov 2026 19:07:09 +0000
+Message-ID: <594673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594672/commits/5e369a4586f04ddc6540cae8cebc8947c656ee8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kb/kbd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://git.madhouse-project.org/iocaine/iocaine/src/tag/iocaine-3.6.0/CHANGELOG.md
+Diff: https://git.madhouse-project.org/iocaine/iocaine/compare/iocaine-3.5.1...iocaine-3.6.0
 
-diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-index 4b0d29ed563e..61e3cc77736e 100644
---- a/pkgs/by-name/kb/kbd/package.nix
-+++ b/pkgs/by-name/kb/kbd/package.nix
-@@ -26,14 +26,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kbd" + lib.optionalString withVlock "-vlock";
--  version = "2.9.0";
-+  version = "2.10.0";
- 
-   __structuredAttrs = true;
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uUECxFdm/UhoHKLHLFe6/ygCQ+4mrQOZExKl+ReaTNw=";
-+    hash = "sha256-Ebhbki12Gm0glO6HNOAc511XqmEcsDKjFjsannLp4lY=";
-   };
- 
-   outputs = [
+Diff: https://git.madhouse-project.org/iocaine/nam-shub-of-enki/compare/951fd3d6f9700bc87639f82551d0c2c1e6b7e8b3...860cce14be108a452715a819aea2b691318e48e9
+
+Supersedes and closes #594543
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594673
+base-commit: c1e61a34e29cf306c2cd1081ffeed30afc2e34fd
