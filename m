@@ -1,50 +1,31 @@
-From: "kecrily" <kecrily@users.noreply.github.com>
+From: "Percy Ma" <kecrily@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinycast: 0.12.15 -> 0.17.0
-Date: Sat, 28 Nov 2026 14:49:50 +0000
-Message-ID: <594592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinycast: 0.12.15 -> 0.17.0
+Date: Sat, 28 Nov 2026 14:49:51 +0000
+Message-ID: <594592.patch.94299b3fa945@nixpkgs.nixlore.dev>
+In-Reply-To: <594592@nixpkgs.nixlore.dev>
+References: <594592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594592/commits/94299b3fa9458f6a4ce4cb67abd072a7a54af920
 X-GitHub-Login: kecrily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594592
-base-commit: c9bb9d93572b4d919f2162b42a17f47390c630c9
+ pkgs/by-name/ti/tinycast/sources.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinycast/sources.json b/pkgs/by-name/ti/tinycast/sources.json
+index 8c6e6ca1a4ea..54ce7c572761 100644
+--- a/pkgs/by-name/ti/tinycast/sources.json
++++ b/pkgs/by-name/ti/tinycast/sources.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "0.12.15",
+-  "tag": "v0.12.15",
+-  "hash": "sha256-Y46e+oJ1U+w4lb+GgKXcRDyUvBq/z8cjtwmN1vVIF24="
++  "version": "0.17.0",
++  "tag": "v0.17.0",
++  "hash": "sha256-Wdq8L1fY/s/mdnyPKMHJpFUrlwBI+UVLM8Rrf30Fowk="
+ }
