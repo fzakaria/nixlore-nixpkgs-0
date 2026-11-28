@@ -1,50 +1,34 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cuda-cccl.gpuCheck: fix build
-Date: Sat, 28 Nov 2026 22:59:35 +0000
-Message-ID: <594769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cuda-cccl.gpuCheck: fix build
+Date: Sat, 28 Nov 2026 22:59:36 +0000
+Message-ID: <594769.patch.7588f4288c90@nixpkgs.nixlore.dev>
+In-Reply-To: <594769@nixpkgs.nixlore.dev>
+References: <594769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594769/commits/7588f4288c909232c2c5a0b868d01ea3da5c6ec6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594769
-base-commit: 24a5e64f79679522320dd6afb399f1548071c9dd
+ pkgs/development/python-modules/cuda-cccl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cuda-cccl/default.nix b/pkgs/development/python-modules/cuda-cccl/default.nix
+index c5c00d2169d8..451aa60e53ae 100644
+--- a/pkgs/development/python-modules/cuda-cccl/default.nix
++++ b/pkgs/development/python-modules/cuda-cccl/default.nix
+@@ -125,6 +125,10 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+     #   ModuleNotFoundError: No module named 'numba_cuda_mlir'
+     "tests/compute/test_jit_backend.py"
+     "tests/compute/test_void_ptr_wrapper_validation.py"
++
++    # Looks up the version of the unpackaged `numba-cuda-mlir` at import time
++    #   importlib.metadata.PackageNotFoundError: No package metadata was found for numba-cuda-mlir
++    "tests/compute/test_transform.py"
+   ];
+ 
+   # Tests require access to a GPU
