@@ -1,53 +1,61 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Luna Borowska" <luna@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove sugar700
-Date: Sat, 28 Nov 2026 04:25:19 +0000
-Message-ID: <594451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove sugar700
+Date: Sat, 28 Nov 2026 04:25:20 +0000
+Message-ID: <594451.patch.6f6dbe9a6e62@nixpkgs.nixlore.dev>
+In-Reply-To: <594451@nixpkgs.nixlore.dev>
+References: <594451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594451/commits/6f6dbe9a6e622e9d5a09712f3ca6bfd573ac0c51
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I planned to do this a year ago, I pretty much quit Nixpkgs development without informing anyone due to AI policy permitting slop, but eh, figured I may as well actually remove myself from the code so I wouldn't get notifications about pull requests in snes9x.
-
-I hate slop, I don't contribute to projects that permit it. I'm not going to go into detail about issues with LLMs (there are plenty), but there is a pretty good website describing them: https://whynoai.info/.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594451
-base-commit: 0a991ea7b132e93ba419179e2830e043a6bd4de5
+ maintainers/maintainer-list.nix     | 6 ------
+ pkgs/by-name/io/iocaine/package.nix | 1 -
+ pkgs/by-name/sn/snes9x/package.nix  | 1 -
+ 3 files changed, 8 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4db7a7ed2242..6e41c321003e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28844,12 +28844,6 @@
+     githubId = 32478597;
+     name = "Subin Kim";
+   };
+-  sugar700 = {
+-    email = "sugar@sugar.lgbt";
+-    github = "sugar700";
+-    githubId = 1297598;
+-    name = "sugar";
+-  };
+   suhr = {
+     email = "suhr@i2pmail.org";
+     github = "suhr";
+diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
+index 506a33ce60a8..05bb6ce7800a 100644
+--- a/pkgs/by-name/io/iocaine/package.nix
++++ b/pkgs/by-name/io/iocaine/package.nix
+@@ -43,7 +43,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://git.madhouse-project.org/iocaine/iocaine/src/tag/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ sugar700 ];
+     mainProgram = "iocaine";
+   };
+ })
+diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
+index 5539a8e62f20..5b16691a90aa 100644
+--- a/pkgs/by-name/sn/snes9x/package.nix
++++ b/pkgs/by-name/sn/snes9x/package.nix
+@@ -155,7 +155,6 @@ stdenv.mkDerivation (finalAttrs: {
+       maintainers = with lib.maintainers; [
+         qknight
+         thiagokokada
+-        sugar700
+       ];
+       platforms = lib.platforms.unix;
+       broken = (withGtk && stdenv.hostPlatform.isDarwin);
