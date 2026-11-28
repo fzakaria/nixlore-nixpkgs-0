@@ -1,27 +1,27 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhythia: init at 0.2.0
-Date: Fri, 27 Nov 2026 22:02:39 +0000
-Message-ID: <562711.rc4723948884@nixpkgs.nixlore.dev>
-In-Reply-To: <562711.rc4715982960@nixpkgs.nixlore.dev>
-References: <562711@nixpkgs.nixlore.dev> <562711.rc4715982960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xray: add extraSettingsFiles option
+Date: Sat, 28 Nov 2026 06:00:54 +0000
+Message-ID: <562600.rc4725762688@nixpkgs.nixlore.dev>
+In-Reply-To: <562600.rc4719594483@nixpkgs.nixlore.dev>
+References: <562600@nixpkgs.nixlore.dev> <562600.rc4719594483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562711#discussion_r4723948884
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562600#discussion_r4725762688
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rh/rhythia/package.nix b/pkgs/by-name/rh/rhythia/package.nix
-> @@ -0,0 +1,190 @@
+> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+> @@ -7,6 +7,76 @@
 > [...]
-> +
-> +  meta = {
-> +    homepage = "https://wiki.rhythia.net/";
-> +    description = "Aim-based rhythm game client built in Godot 4";
-> +    license = lib.licenses.agpl3Only;
-> +    platforms = [
-> +      "aarch64-linux"
-> +      "x86_64-linux"
+>  
+> +let
+> +  validFormats = [
+> +    "json"
+> +    "yaml"
+> +    "yml"
+> +    "toml"
+> +  ];
 
-an example of the package being potentially broken on a not officially supported platform was actually `aarch64-linux`, I had to make this https://github.com/Rhythia/Client/pull/179 to get it working there
+I agree that Xray supports this config format, though in reality it seems to be very rarely used.
