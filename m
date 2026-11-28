@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyemoncms: 0.1.3 -> 0.1.4
-Date: Sat, 28 Nov 2026 11:45:55 +0000
-Message-ID: <594546.patch.9bea3741c2ec@nixpkgs.nixlore.dev>
-In-Reply-To: <594546@nixpkgs.nixlore.dev>
-References: <594546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vampire: 5.1.0 -> 5.1.2
+Date: Sat, 28 Nov 2026 11:50:57 +0000
+Message-ID: <594526.c7238822624@nixpkgs.nixlore.dev>
+In-Reply-To: <594526@nixpkgs.nixlore.dev>
+References: <594526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594546/commits/9bea3741c2ec54e73cbfe6f10a7b0b6473afb6e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594526#issuecomment-7238822624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyemoncms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sempiternal-aurora wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyemoncms/default.nix b/pkgs/development/python-modules/pyemoncms/default.nix
-index d1faa4e4863f..9c94737e9342 100644
---- a/pkgs/development/python-modules/pyemoncms/default.nix
-+++ b/pkgs/development/python-modules/pyemoncms/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyemoncms";
--  version = "0.1.3";
-+  version = "0.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Open-Building-Management";
-     repo = "pyemoncms";
-     tag = "v${version}";
--    hash = "sha256-Bvcnl3av9SF0CNUjg/QDdvENIEgPg26fAJ522jBrL7Q=";
-+    hash = "sha256-5y8Ip9SuWxRctOFHUmf9Y6uwRMlcVI7JPFKmix+47HY=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sempiternal-aurora is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sempiternal-aurora is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
