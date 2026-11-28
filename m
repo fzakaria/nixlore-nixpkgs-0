@@ -1,29 +1,26 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: capitalize NixOS correctly in doc header
-Date: Sat, 28 Nov 2026 15:55:49 +0000
-Message-ID: <594614.patch.3daeae12527e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: capitalize NixOS correctly in doc header
+Date: Sat, 28 Nov 2026 15:56:33 +0000
+Message-ID: <594614.r6098897985@nixpkgs.nixlore.dev>
 In-Reply-To: <594614@nixpkgs.nixlore.dev>
 References: <594614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594614/commits/3daeae12527e22c797631875fb6686bb45ee7fc2
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594614#pullrequestreview-6098897985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/header.html | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/header.html b/nixos/doc/manual/header.html
-index acc029f5c3e4..d306c46848c4 100644
---- a/nixos/doc/manual/header.html
-+++ b/nixos/doc/manual/header.html
-@@ -3,5 +3,5 @@
-         <a class="manual-header--tab" href="https://nixos.org/manual/nixos/stable/">Nixpkgs</a>
-         <a class="manual-header--tab manual-header--tab-active" href="#">NixOS</a>
-     </nav>
--    <span class="manual-header--title">Nixos Manual</span>
-+    <span class="manual-header--title">NixOS Manual</span>
- </div>
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
