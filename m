@@ -1,69 +1,274 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] floorp-bin: drop
-Date: Sat, 28 Nov 2026 01:47:04 +0000
-Message-ID: <594421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] floorp-bin: drop
+Date: Sat, 28 Nov 2026 01:47:05 +0000
+Message-ID: <594421.patch.aed803369ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <594421@nixpkgs.nixlore.dev>
+References: <594421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594421/commits/aed803369ae808b62f8c0376083abd45201bd3c2
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our floorp-bin package has currently two problems (as far as i see it):
-
-1. We have [a rule](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) that all browsers must have at least one committer among the maintainers, who actively reviews, merges and backports updates. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
-  This requirement is not met here.
-2. Updates have only been happening intermittently.
-   That is fine for non critical packages, but browsers, with their constant security issues, unfortunately require more attention.
-   Some examples can be seen here:
-    - #539905 (update PR, open for 30 days)
-    - #556346 (17 days until a backport happened)
-    - #564266 (bot pr, two weeks until someone took care of it)
-    - #575715 (good that it happened, but bad that it occurred in the first place)
-    - #592735 (still open, update was 11 days old when the bot opened it)
-
-Dropping this package doesn't mean nobody can use the package. It just means we currently don't seem to have the capacity to take care of it in an appropriate way and don't want to endanger unsuspecting users.
-NixOS offers many great ways not to be reliant on a central package database and building a bin package locally isn't resource intensive.
-
-I'm review-requesting @misuzu here because they have merged many of the floorp updates in the past.
-
-Closes: #592735
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594421
-base-commit: 9d7102a8cdbb9bdfe126b940d03b79a7c93ab22d
+ .../fl/floorp-bin-unwrapped/package.nix       | 139 ------------------
+ .../fl/floorp-bin-unwrapped/sources.json      |  17 ---
+ .../by-name/fl/floorp-bin-unwrapped/update.sh |  43 ------
+ pkgs/top-level/aliases.nix                    |   6 +-
+ pkgs/top-level/all-packages.nix               |   4 -
+ 5 files changed, 4 insertions(+), 205 deletions(-)
+ delete mode 100644 pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
+ delete mode 100644 pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+ delete mode 100755 pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
+
+diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix b/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
+deleted file mode 100644
+index bc45d19ea164..000000000000
+--- a/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
++++ /dev/null
+@@ -1,139 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  wrapGAppsHook3,
+-  autoPatchelfHook,
+-  alsa-lib,
+-  curl,
+-  dbus-glib,
+-  gtk3,
+-  libxtst,
+-  libva,
+-  pciutils,
+-  pipewire,
+-  adwaita-icon-theme,
+-  patchelfUnstable, # have to use patchelfUnstable to support --no-clobber-old-sections
+-  undmg,
+-  writeText,
+-}:
+-
+-let
+-  inherit (lib.importJSON ./sources.json) version sources;
+-
+-  binaryName = "floorp";
+-  policies = {
+-    DisableAppUpdate = true;
+-  };
+-
+-  policiesJson = writeText "floorp-policies.json" (builtins.toJSON { inherit policies; });
+-
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "floorp-bin-unwrapped";
+-  inherit version;
+-
+-  src = fetchurl {
+-    inherit (sources.${stdenv.hostPlatform.system}) url sha256;
+-  };
+-
+-  sourceRoot = lib.optional stdenv.hostPlatform.isDarwin ".";
+-
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    autoPatchelfHook
+-    patchelfUnstable
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    undmg
+-  ];
+-
+-  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    gtk3
+-    adwaita-icon-theme
+-    alsa-lib
+-    dbus-glib
+-    libxtst
+-  ];
+-
+-  runtimeDependencies = [
+-    curl
+-    pciutils
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    libva.out
+-  ];
+-
+-  appendRunpaths = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    "${pipewire}/lib"
+-  ];
+-
+-  # Firefox uses "relrhack" to manually process relocations from a fixed offset
+-  patchelfFlags = [ "--no-clobber-old-sections" ];
+-
+-  # don't break code signing
+-  dontFixup = stdenv.hostPlatform.isDarwin;
+-
+-  installPhase = ''
+-    runHook preInstall
+-  ''
+-  + (
+-    if stdenv.hostPlatform.isDarwin then
+-      ''
+-        # it's disabled, so remove these unused files
+-        rm -v \
+-          Floorp.app/Contents/Resources/updater.ini \
+-          Floorp.app/Contents/Library/LaunchServices/org.mozilla.updater
+-        rm -rvf Floorp.app/Contents/MacOS/updater.app
+-
+-        mkdir -p $out/Applications
+-        mv Floorp.app $out/Applications/
+-      ''
+-    else
+-      ''
+-        # it's disabled, so remove these unused files
+-        rm -v updater icons/updater.png updater.ini update-settings.ini
+-
+-        mkdir -p "$prefix/lib" "$prefix/bin"
+-        cp -r . "$prefix/lib/floorp-bin-${finalAttrs.version}"
+-        ln -s "$prefix/lib/floorp-bin-${finalAttrs.version}/floorp" "$out/bin/${binaryName}"
+-
+-        # See: https://github.com/mozilla/policy-templates/blob/master/README.md
+-        mkdir -p "$out/lib/floorp-bin-${finalAttrs.version}/distribution";
+-        ln -s ${policiesJson} "$out/lib/floorp-bin-${finalAttrs.version}/distribution/policies.json";
+-      ''
+-  )
+-  + ''
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    inherit binaryName;
+-    applicationName = "Floorp";
+-    libName = "floorp-bin-${finalAttrs.version}";
+-    withFFmpeg = true;
+-    withGSSAPI = true;
+-    gtk3 = gtk3;
+-    updateScript = ./update.sh;
+-  };
+-
+-  meta = {
+-    changelog = "https://blog.floorp.app/en/release/${finalAttrs.version}/";
+-    description = "Fork of Firefox that seeks balance between versatility, privacy and web openness";
+-    homepage = "https://floorp.app/";
+-    # https://github.com/Floorp-Projects/Floorp#-floorp-license-notices-
+-    license = with lib.licenses; [
+-      mpl20
+-      mit
+-    ];
+-    platforms = builtins.attrNames sources;
+-    hydraPlatforms = [ ];
+-    maintainers = with lib.maintainers; [
+-      christoph-heiss
+-    ];
+-    mainProgram = "floorp";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-  };
+-})
+diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+deleted file mode 100644
+index 4eafd3872cc0..000000000000
+--- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{
+-  "version": "12.21.1",
+-  "sources": {
+-    "aarch64-linux": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.21.1/floorp-linux-aarch64.tar.xz",
+-      "sha256": "e199206a5bc662dbfa05e0abeda1ad3a8d256681950b91ccef1e397a30bb46dc"
+-    },
+-    "x86_64-linux": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.21.1/floorp-linux-x86_64.tar.xz",
+-      "sha256": "7dcedcbfef747819153b0b9c541a9c1f4f4965b0720f16d5d237d39b0c30d613"
+-    },
+-    "aarch64-darwin": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.21.1/floorp-macOS-universal.dmg",
+-      "sha256": "e3520c1f553319ff704a821cbcc72dae49e544459843ba2e8fadaff8ce370629"
+-    }
+-  }
+-}
+diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh b/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
+deleted file mode 100755
+index f912437dd84b..000000000000
+--- a/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
++++ /dev/null
+@@ -1,43 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq gnused gawk
+-
+-set -e
+-
+-dirname="$(dirname "$0")"
+-currentVersion=$(nix eval --raw -f . floorp-bin-unwrapped.version)
+-
+-owner=Floorp-Projects
+-repo=Floorp
+-
+-release=$(curl -s "https://api.github.com/repos/$owner/$repo/releases/latest")
+-
+-latestTag=$(jq -r ".tag_name" <<<"$release")
+-latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
+-
+-if [[ "$currentVersion" == "$latestVersion" ]]; then
+-    echo "Floorp is up-to-date: ${currentVersion}"
+-    exit 0
+-fi
+-
+-jq '
+-  {
+-    version: .tag_name[1:],
+-    sources: (
+-      .assets
+-      | map(
+-          select(.name | (endswith(".tar.xz") or endswith(".dmg")))
+-            | {url: .browser_download_url, sha256: (.digest | split(":").[1])}
+-        )
+-      | map(
+-          if .url | contains("linux-aarch64") then
+-            {key: "aarch64-linux", value: .}
+-          elif .url | contains("linux-x86_64") then
+-            {key: "x86_64-linux", value: .}
+-          elif .url | contains("macOS-universal") then
+-            {key: "aarch64-darwin", value: .}
+-          else null end
+-        )
+-      | from_entries
+-    )
+-  }
+-' <<<"$release" > "$dirname/sources.json"
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 47818725c470..035c31cbf1c0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -928,8 +928,10 @@ mapAliases {
+   flattenReferencesGraph = warnAlias "'flattenReferencesGraph' has been renamed to 'flatten-references-graph'" flatten-references-graph; # Added 2026-02-08
+   flclash = throw "'flclash' has been removed due to low number of users and lack of maintenance."; # Added 2026-08-17
+   flint3 = flint; # Added 2025-09-21
+-  floorp = throw "floorp has been replaced with floorp-bin, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
+-  floorp-unwrapped = throw "floorp-unwrapped has been replaced with floorp-bin-unwrapped, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
++  floorp = throw "'floorp' has been removed, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
++  floorp-bin = throw "'floorp-bin' has been removed due to limited maintainer capacity to keep up with updates, as well as no committer being listed as maintainer."; # Added 2026-11-27
++  floorp-bin-unwrapped = throw "'floorp-bin-unwrapped' has been removed due to limited maintainer capacity to keep up with updates, as well as no committer being listed as maintainer."; # Added 2026-11-27
++  floorp-unwrapped = throw "'floorp-unwrapped' has been removed, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
+   flow-editor = throw "'flow-editor' has been renamed to/replaced by 'flow-control'"; # Converted to throw 2025-10-27
+   fltk13 = warnAlias "'fltk13' has been renamed to 'fltk_1_3'" fltk_1_3; # Added 2026-01-14
+   fltk13-minimal = warnAlias "'fltk13-minimal' has been renamed to 'fltk_1_3-minimal'" fltk_1_3-minimal; # Added 2026-01-14
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7aff3bab81ca..36f9a4aa04ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7893,10 +7893,6 @@ with pkgs;
+     ];
+   };
+ 
+-  floorp-bin = wrapFirefox floorp-bin-unwrapped {
+-    pname = "floorp-bin";
+-  };
+-
+   inherit
+     ({
+       freeoffice = callPackage ../applications/office/softmaker/freeoffice.nix { };
