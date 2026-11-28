@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ijhttp: 261.25134.95 -> 263.7307.353
-Date: Sat, 28 Nov 2026 01:02:52 +0000
-Message-ID: <594413.patch.b7f7b46064f9@nixpkgs.nixlore.dev>
-In-Reply-To: <594413@nixpkgs.nixlore.dev>
-References: <594413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] .github: Bump actions/create-github-app-token from 3.3.0 to 3.4.0
+Date: Sat, 28 Nov 2026 01:11:01 +0000
+Message-ID: <594414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594413/commits/b7f7b46064f9a96e49398e70287de270e600558e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ij/ijhttp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #594063.
 
-diff --git a/pkgs/by-name/ij/ijhttp/package.nix b/pkgs/by-name/ij/ijhttp/package.nix
-index a91020516d1f..93f1501b6ff8 100644
---- a/pkgs/by-name/ij/ijhttp/package.nix
-+++ b/pkgs/by-name/ij/ijhttp/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ijhttp";
--  version = "261.25134.95";
-+  version = "263.7307.353";
- 
-   src = fetchurl {
-     url = "https://download.jetbrains.com/resources/intellij/http-client/${finalAttrs.version}/intellij-http-client.zip";
--    hash = "sha256-RlbpweLHmPvn/Xjtj8EkvAceu0bgJ3DhmKViaJ2jLJ0=";
-+    hash = "sha256-cZTAQJzRt0jqq6qkbxHc7w82bQP7kXX+hVaoapH9IqQ=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594414
+base-commit: da3240a82aa706f164fa57b65904b554193fb676
