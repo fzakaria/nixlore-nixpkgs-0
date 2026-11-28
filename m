@@ -1,26 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "botahamec" <botahamec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: add patch for CVE-2026-135167
-Date: Sat, 28 Nov 2026 00:44:36 +0000
-Message-ID: <593437.rc4724710451@nixpkgs.nixlore.dev>
-In-Reply-To: <593437.rc4724444006@nixpkgs.nixlore.dev>
-References: <593437@nixpkgs.nixlore.dev> <593437.rc4724444006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/airsonic: fix user setting
+Date: Sat, 28 Nov 2026 02:06:32 +0000
+Message-ID: <593401.rc4724991501@nixpkgs.nixlore.dev>
+In-Reply-To: <593401.rc4724145220@nixpkgs.nixlore.dev>
+References: <593401@nixpkgs.nixlore.dev> <593401.rc4724145220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437#discussion_r4724710451
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593401#discussion_r4724991501
+X-GitHub-Login: botahamec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
-> @@ -42,6 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    enableParallelBuilding = true;
->  
-> +  patches = [
-> +    (fetchpatch2 {
-> +      name = "CVE-2026-135167";
-> +      url = "https://github.com/LibRaw/LibRaw/commit/d270dbf557ff1f68757e1b93a84b91c3c1a13ce7.patch";
-> +      hash = "sha256-pj2zKiJJcbdHmnrXIUOty+xthLTHmuMweDVFonzUVAw=";
+> diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
 
-Thx
+That seems reasonable to me. I've amended the commit and renamed it. I think I understood what you were talking about with the context you gave, but let me know if I misinterpreted it.
