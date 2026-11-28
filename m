@@ -1,15 +1,15 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clairvoyant: 3.1.12 -> 3.1.14
-Date: Sat, 28 Nov 2026 14:46:31 +0000
-Message-ID: <594026.closed.1795877191@nixpkgs.nixlore.dev>
-In-Reply-To: <594026@nixpkgs.nixlore.dev>
-References: <594026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: 1.2.22 -> 1.2.24
+Date: Sat, 28 Nov 2026 18:38:51 +0000
+Message-ID: <594042.merged.1795891131@nixpkgs.nixlore.dev>
+In-Reply-To: <594042@nixpkgs.nixlore.dev>
+References: <594042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594026
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594042
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 13ae4413b3a0ea6c27d451530a44f9fbd12a2974.
