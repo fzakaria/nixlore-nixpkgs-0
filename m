@@ -1,42 +1,51 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] check-jsonschema: 0.39.0 -> 0.40.0
-Date: Sat, 28 Nov 2026 14:55:01 +0000
-Message-ID: <594595.patch.443e41705d05@nixpkgs.nixlore.dev>
-In-Reply-To: <594595@nixpkgs.nixlore.dev>
-References: <594595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261124 -> 11.0-20261127
+Date: Sat, 28 Nov 2026 14:56:23 +0000
+Message-ID: <594596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594595/commits/443e41705d05e9bcb9d2118fa6f10861edbed138
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594596
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-jsonschema/check-jsonschema/compare/0.39.0...0.40.0
+https://github.com/nanomatters/proton-salkim/releases/tag/wineland-11.0-20261127
 
-Changelog: https://github.com/python-jsonschema/check-jsonschema/blob/0.40.0/CHANGELOG.rst
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ch/check-jsonschema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ch/check-jsonschema/package.nix b/pkgs/by-name/ch/check-jsonschema/package.nix
-index 1a983b5e18d3..0339ced5f673 100644
---- a/pkgs/by-name/ch/check-jsonschema/package.nix
-+++ b/pkgs/by-name/ch/check-jsonschema/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "check-jsonschema";
--  version = "0.39.0";
-+  version = "0.40.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-jsonschema";
-     repo = "check-jsonschema";
-     tag = finalAttrs.version;
--    hash = "sha256-sm/VOMLnlwUrHeil6FxWuU+aNLwxZGZ45FCp0e4/hHU=";
-+    hash = "sha256-bgTG5/ywosQNECkDLEr9nGLGUiMZzVUgOR+URCipMBY=";
-   };
- 
-   build-system = with python3Packages; [ flit-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/594596
+base-commit: 2ed646b1319d2058b9bd19d16362efff0178ac35
