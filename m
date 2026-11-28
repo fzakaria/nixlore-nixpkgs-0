@@ -1,31 +1,47 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "Kieran Hannigan" <overyonderstudios@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.{pd777,gearcoleco}: move build hook comments; libretro.uzem: add maintainer
-Date: Sat, 28 Nov 2026 05:07:03 +0000
-Message-ID: <594453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.{pd777,gearcoleco}: move build hook comments
+Date: Sat, 28 Nov 2026 05:07:04 +0000
+Message-ID: <594453.patch.d42ee17d27d4@nixpkgs.nixlore.dev>
+In-Reply-To: <594453@nixpkgs.nixlore.dev>
+References: <594453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594453/commits/d42ee17d27d460dd91a069cf03ec3185802620ee
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realised the request @keenanweaver made in [#537212](https://github.com/NixOS/nixpkgs/pull/537212#discussion_r4559591433) and [#537221](https://github.com/NixOS/nixpkgs/pull/537221#discussion_r4559598855) also applied to these earlier cores I submitted, updating for consistency. As part of this I tested the before-and-after derivation hashes (both changed even though the shell commands stayed the same) and realised why we want to keep comments out of anything that reaches `postPatch`.
-
-Also adding maintainer on the one core without an individual maintainer (`uzem`).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (`libretro.pd777` and `libretro.gearcoleco`)
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594453
-base-commit: 512dec56c311125529a9170930691e6a62ca4d3e
+ pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix | 2 +-
+ pkgs/by-name/li/libretroPackages/cores/pd777.nix      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
+index eb64d5dc243c..bd5cb14da151 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
+@@ -22,8 +22,8 @@ mkLibretroCore (finalAttrs: {
+ 
+   extraNativeBuildInputs = [ gitMinimal ];
+ 
++  # The libretro Makefile writes object files outside sourceRoot.
+   postPatch = ''
+-    # The libretro Makefile writes object files outside sourceRoot.
+     chmod -R u+w ../../src ../shared/dependencies/miniz
+   '';
+ 
+diff --git a/pkgs/by-name/li/libretroPackages/cores/pd777.nix b/pkgs/by-name/li/libretroPackages/cores/pd777.nix
+index 7fdd8f3a0215..0f0fc99d307b 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/pd777.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/pd777.nix
+@@ -19,8 +19,8 @@ mkLibretroCore {
+ 
+   extraNativeBuildInputs = [ gitMinimal ];
+ 
++  # The libretro Makefile writes object files outside sourceRoot.
+   postPatch = ''
+-    # The libretro Makefile writes object files outside sourceRoot.
+     chmod -R u+w ../core
+   '';
+ 
