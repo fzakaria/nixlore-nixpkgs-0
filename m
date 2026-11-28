@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] althttpd: 0-unstable-2026-10-29 -> 0-unstable-2026-11-26
-Date: Sat, 28 Nov 2026 09:32:53 +0000
-Message-ID: <594521.patch.24831bea8fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <594521@nixpkgs.nixlore.dev>
-References: <594521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.17.0 -> 1.18.0
+Date: Sat, 28 Nov 2026 09:34:13 +0000
+Message-ID: <594516.c7237325050@nixpkgs.nixlore.dev>
+In-Reply-To: <594516@nixpkgs.nixlore.dev>
+References: <594516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594521/commits/24831bea8fe08f67acea7506ec67effac5787ecd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594516#issuecomment-7237325050
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/althttpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/althttpd/package.nix b/pkgs/by-name/al/althttpd/package.nix
-index 557efb94e146..f2769f051938 100644
---- a/pkgs/by-name/al/althttpd/package.nix
-+++ b/pkgs/by-name/al/althttpd/package.nix
-@@ -8,12 +8,12 @@
- 
- stdenv.mkDerivation {
-   pname = "althttpd";
--  version = "0-unstable-2026-10-29";
-+  version = "0-unstable-2026-11-26";
- 
-   src = fetchfossil {
-     url = "https://sqlite.org/althttpd/";
--    rev = "eb0de533f4f7f663";
--    hash = "sha256-J2ul+cJ6cfI3tAOHZOPmB7fKdwYoKnjXoadBvZmqZ9s=";
-+    rev = "ca3b71c462649835";
-+    hash = "sha256-PCnsTKK0GhaKr2xUm4OTsp+nZ2E7iN0NiyWA+WpWGYg=";
-   };
- 
-   buildInputs = [ openssl ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594516`
+Commit: `c9ab760fa94912e75dd2bf6e7ddc1a09ddd0a3a1`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.plugwise
+- python313Packages.plugwise
+- tests.home-assistant-components.plugwise
