@@ -1,17 +1,20 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
-Date: Tue, 03 Nov 2026 11:28:58 +0000
-Message-ID: <581772.c6602627484@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 11:04:06 +0000
+Message-ID: <581772.c7238305439@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-6602627484
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7238305439
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261103112858.xiuJ5IifozS9zyJ_2jSRkCFRJd56m3gom6zzlaDaUK8@z>
+Message-ID: <20261128110406.NGlrUdweESzZDw1NIu3FBQ7_BEcgYmU-V7zgs70lhiM@z>
 
-After thinking with myself, Matrix-Telegram Python is not supported and should just be dropped and replaced with the Go version.
-So I use the occasion of this PR to also update it to be able to unify every module. (even if this implies migrations for the old Matrix-Telegram users if there are some)
+Why `type = <service>`. Would it not be better for the module to gather whats happening based on what services.matrix.bridges.* is? that seems more logical to me.
+
+I figure it would also be better to instead of having everything contained in one file, still have seperate files, but do something like what the arr stack does and have a mkconfig or master config that each bridge branches off of. It will make maintainabiity a lot better having the bridges stay seperated than having them all in one file like this. Unifying them into an explicit option set is a good idea, as a large file like this, I think I dislike.
+
+(annoyed at CI for not pinging me over the discord module, you should ping all the mautrix maintainers so everyone can have a say on this.)
