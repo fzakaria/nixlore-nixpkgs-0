@@ -1,47 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maa-assistant-arknights: 5.24.2 -> 6.22.0
-Date: Sat, 28 Nov 2026 02:09:53 +0000
-Message-ID: <575756.c7232174865@nixpkgs.nixlore.dev>
-In-Reply-To: <575756@nixpkgs.nixlore.dev>
-References: <575756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/oauth2-proxy-multi: init
+Date: Sat, 28 Nov 2026 05:06:49 +0000
+Message-ID: <576051.rc4725613382@nixpkgs.nixlore.dev>
+In-Reply-To: <576051.patch.9da891894dd7@nixpkgs.nixlore.dev>
+References: <576051@nixpkgs.nixlore.dev> <576051.patch.9da891894dd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#issuecomment-7232174865
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576051#discussion_r4725613382
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/oauth2-proxy-multi.nix b/nixos/modules/services/security/oauth2-proxy-multi.nix
+> @@ -0,0 +1,417 @@
+> [...]
+> +      type = lib.types.nullOr lib.types.str;
+> +      description = ''
+> +        If kanidm is used as an oauth2 provider, this can be set to the domain kanidm manages. If this is set, `settings.oidc-issuer-url` is set accordingly for every client.
+> +      '';
+> +    };
+> +
+> +    common = lib.mkOption {
+> +      description = "Settings globally applied to all oauth2-proxy clients. Overridden by per-client settings.";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 575756`
-Commit: [`c64463e669148b6c5d92a7c2fb48864415777335`](https://github.com/NixOS/nixpkgs/commit/c64463e669148b6c5d92a7c2fb48864415777335) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c64463e669148b6c5d92a7c2fb48864415777335..pull/575756/head))
-Merge: [`ed1c88cf11567b627fb0bd0d70d479958cbd4075`](https://github.com/NixOS/nixpkgs/commit/ed1c88cf11567b627fb0bd0d70d479958cbd4075)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46094941488/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- maa-assistant-arknights
-- maa-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- maa-assistant-arknights
-- maa-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- maa-cli
-:white_check_mark: 1 package built:
-
-- maa-assistant-arknights
+Globally applied settings can easily be achieved by merging attrsets in Nix. I don't think the module needs to support this.
