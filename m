@@ -1,49 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.alibabacloud-*: updates
-Date: Sat, 28 Nov 2026 08:54:28 +0000
-Message-ID: <594506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.alibabacloud-tea-openapi: 0.4.7 -> 0.4.8
+Date: Sat, 28 Nov 2026 08:54:29 +0000
+Message-ID: <594506.patch.9611b96282c0@nixpkgs.nixlore.dev>
+In-Reply-To: <594506@nixpkgs.nixlore.dev>
+References: <594506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594506/commits/9611b96282c0829bcf0d4b66cf524a4aedaadf96
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594506
-base-commit: 6c8c20d7094118a7f4d4841ca1b1da9678ebf730
+ .../python-modules/alibabacloud-tea-openapi/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+index 11bc8512ff51..609b5b3e62ec 100644
+--- a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "alibabacloud-tea-openapi";
+-  version = "0.4.7";
++  version = "0.4.8";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "alibabacloud_tea_openapi";
+     inherit (finalAttrs) version;
+-    hash = "sha256-9DIiguR5P10TqlKMoebLZh255/VB01UB1u7XPqxFRtU=";
++    hash = "sha256-B6emOfoBG1sHcTmidEHmosLQ6Uw57MF0UJbmFA9urkg=";
+   };
+ 
+   pythonRelaxDeps = [ "cryptography" ];
