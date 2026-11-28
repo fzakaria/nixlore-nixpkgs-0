@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.5.15 -> 4.5.16
-Date: Sat, 28 Nov 2026 21:08:20 +0000
-Message-ID: <593418.merged.1795900100@nixpkgs.nixlore.dev>
-In-Reply-To: <593418@nixpkgs.nixlore.dev>
-References: <593418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
+Date: Sat, 28 Nov 2026 21:53:52 +0000
+Message-ID: <593357.rc4728954093@nixpkgs.nixlore.dev>
+In-Reply-To: <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev> <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593418
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#discussion_r4728954093
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a2408614ec37d5e781be0d2b7ec2ecd08d4cb89.
+> diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
+> @@ -39,7 +38,17 @@ in
+> [...]
+> +  ];
+> +
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+> +    jetbrainsDotnetBackend = "plugins/clion-radler/DotFiles";
+> +  };
+> +
+> +  # The debugger agent runs on Android, where liblog.so is provided by the OS.
+> +  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "liblog.so" ];
+
+Can't this also go into the hook?
