@@ -1,51 +1,59 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] {alt-tab-macos,ethernet-connection-status,rectangle,stats,swipeaerospace,vzvm}: ensure the builds respect deployment target
-Date: Sat, 28 Nov 2026 04:02:59 +0000
-Message-ID: <594445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] alt-tab-macos: ensure the build respects deployment target
+Date: Sat, 28 Nov 2026 04:03:00 +0000
+Message-ID: <594445.patch.d0d09b2c7def@nixpkgs.nixlore.dev>
+In-Reply-To: <594445@nixpkgs.nixlore.dev>
+References: <594445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594445/commits/d0d09b2c7defabe4699f6f75d46257f8785ac20f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Enzime reported on Matrix that AltTab was not working for him on macOS 15. The builds are passing `-platform_version` to the linker, but that only sets the deployment target in the metadata. Passing `-target` to the Swift compiler ensures that availability checks are implemented and enforced.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Passing `-platform_version` to the linker correctly sets the metadata,
+but using `-target` is necessary to ensure that availability checks are
+implemented and enforced by the Swift compiler.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594445
-base-commit: 1f01bceb76b3a61ce718dac3d8695cc7c1fce8cf
+ pkgs/by-name/al/alt-tab-macos/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
+index 6bafe4056ecc..af4674e3197a 100644
+--- a/pkgs/by-name/al/alt-tab-macos/package.nix
++++ b/pkgs/by-name/al/alt-tab-macos/package.nix
+@@ -14,7 +14,6 @@
+ let
+   toPlist = lib.generators.toPlist { escape = true; };
+   deploymentTarget = "14.0";
+-  sdkVersion = "26.0";
+   shortcutRecorderDir = "vendor/ShortcutRecorder/Sources/ShortcutRecorder";
+ 
+   # Framework descriptors drive both the build (compilation) and the install
+@@ -88,14 +87,8 @@ let
+     "-swift-version"
+     "5"
+     "-disable-bridging-pch"
+-    "-Xlinker"
+-    "-platform_version"
+-    "-Xlinker"
+-    "macos"
+-    "-Xlinker"
+-    deploymentTarget
+-    "-Xlinker"
+-    sdkVersion
++    "-target"
++    stdenv.hostPlatform.swift.triple
+   ];
+ 
+   # These are the non-localized files in upstream's PBXResourcesBuildPhase.
+@@ -333,7 +326,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ${lib.concatMapStringsSep " " (fw: "-l${fw}") allFrameworks} \
+       -F /System/Library/PrivateFrameworks \
+       -framework SkyLight -framework Carbon -framework AppKit -framework Cocoa \
+-      -framework ScreenCaptureKit -framework ApplicationServices \
++      -Xlinker -weak_framework -Xlinker ScreenCaptureKit -framework ApplicationServices \
+       -framework CoreGraphics -framework CoreText \
+       -Xlinker -rpath -Xlinker "@executable_path/../Frameworks" \
+       "$buildDir/AppCenterApplication.o" \
