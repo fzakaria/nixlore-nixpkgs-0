@@ -1,61 +1,48 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nezha-agent: 2.4.0 -> 2.5.0
-Date: Sat, 28 Nov 2026 07:10:39 +0000
-Message-ID: <594464.patch.5cff8cfd7b69@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nezha: 2.7.0 -> 2.8.2
+Date: Sat, 28 Nov 2026 07:10:40 +0000
+Message-ID: <594464.patch.b59d05650165@nixpkgs.nixlore.dev>
 In-Reply-To: <594464@nixpkgs.nixlore.dev>
 References: <594464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594464/commits/5cff8cfd7b6916c7eedb8c48e7b3c0fcd02d1f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594464/commits/b59d056501653a045f10270dc48d704ba8360b3d
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nezhahq/agent/releases/tag/v2.5.0
+Changelog: https://github.com/nezhahq/nezha/releases/tag/v2.8.2
 ---
- pkgs/by-name/ne/nezha-agent/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ne/nezha/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
-index d1afa0a4224f..40a784c0fa56 100644
---- a/pkgs/by-name/ne/nezha-agent/package.nix
-+++ b/pkgs/by-name/ne/nezha-agent/package.nix
-@@ -8,16 +8,16 @@
- }:
+diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
+index 73fc42ed64ce..67e91c51fc0e 100644
+--- a/pkgs/by-name/ne/nezha/package.nix
++++ b/pkgs/by-name/ne/nezha/package.nix
+@@ -49,13 +49,13 @@ let
+ in
  buildGoModule (finalAttrs: {
-   pname = "nezha-agent";
--  version = "2.4.0";
-+  version = "2.5.0";
+   pname = "nezha";
+-  version = "2.7.0";
++  version = "2.8.2";
  
    src = fetchFromGitHub {
      owner = "nezhahq";
-     repo = "agent";
+     repo = "nezha";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-HiR2D+EiYB4N3HbzGz7W2v5RVq19ph22dyyBr4eCltI=";
-+    hash = "sha256-DW82DWoUTPfT/yGiim++uAwBpOdIZpgs1bo9DKKtjzY=";
+-    hash = "sha256-8rN4wf8bvDCQ6GsEW2QSPw1OKcDbvfp4E3BYjJCJjjI=";
++    hash = "sha256-m8krCSFvsP24UXPvNvRpylbfogRr6Bc+4qmk32b5Tb0=";
    };
  
--  vendorHash = "sha256-KDPTFTY8T9igj0FvDym2byzrUxQeUhbxn03ua3L8nNQ=";
-+  vendorHash = "sha256-/P2emb7AgKQz7tOnnsKm5udmxduqgdbYB97x6QkdDBU=";
+   proxyVendor = true;
+@@ -95,7 +95,7 @@ buildGoModule (finalAttrs: {
+     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
+   '';
+ 
+-  vendorHash = "sha256-NpGdVymENUkxW1N3BQGdVPGbp/snMOf22khQ6xEsNuk=";
++  vendorHash = "sha256-eZshu/Q9kyqlPrwA+y0ixaWerBl3JbgqQPmEbsSErZM=";
  
    ldflags = [
      "-s"
-@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         # os/user.Current() cannot resolve the Nix build UID
-         "TestTask_RejectsMalformedFrame_OpOnlyCommandsUseLegacyBehavior/list_falls_back_to_home_directory"
-+        # macOS system certificate verification (trustd) is unavailable in the Nix sandbox (OSStatus -26276)
-+        "TestUTLSRoundTripperRejectsUntrustedServerCertificate"
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-@@ -67,7 +69,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Agent of Nezha Monitoring";
-     homepage = "https://github.com/nezhahq/agent";
--    license = lib.licenses.asl20;
-+    license = lib.licenses.wtfpl;
-     maintainers = with lib.maintainers; [ moraxyc ];
-     mainProgram = "nezha-agent";
-   };
