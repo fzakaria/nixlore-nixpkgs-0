@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.100.0 -> 1.100.1
-Date: Sat, 28 Nov 2026 15:04:58 +0000
-Message-ID: <594328.c7241186337@nixpkgs.nixlore.dev>
-In-Reply-To: <594328@nixpkgs.nixlore.dev>
-References: <594328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffiReal: fix loongarch64-linux build
+Date: Sat, 28 Nov 2026 15:29:24 +0000
+Message-ID: <594392.rc4727671353@nixpkgs.nixlore.dev>
+In-Reply-To: <594392.rc4726270863@nixpkgs.nixlore.dev>
+References: <594392@nixpkgs.nixlore.dev> <594392.rc4726270863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594328#issuecomment-7241186337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594392#discussion_r4727671353
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594601
+> diff --git a/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch b/pkgs/by-name/li/libffiReal/loongarch-ignore-return-buffer-for-void-calls.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> +   ffi_call_asm ((void *) alloc_base, cb.aregs, fn, closure);
+> +
+> +   cb.used_float = cb.used_integer = 0;
+> +-  if (!return_by_ref && rvalue)
+> ++  if (!return_by_ref && rvalue && cif->rtype->type != FFI_TYPE_VOID)
+> +     unmarshal (&cb, cif->rtype, 0, rvalue);
+> + }
+> +
+
+Ah indeed! I've added the trailing EOL. Thanks a lot!
