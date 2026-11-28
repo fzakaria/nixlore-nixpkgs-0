@@ -1,102 +1,131 @@
-From: "DarkGuibrine" <me@darkgui.com.br>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] keyguard: refresh the vendored crate hashes in update.sh
-Date: Sat, 28 Nov 2026 21:27:04 +0000
-Message-ID: <594729.patch.dd13f6c96bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <594729@nixpkgs.nixlore.dev>
-References: <594729@nixpkgs.nixlore.dev>
+Subject: Build failure: quarto
+Date: Sat, 28 Nov 2026 21:27:13 +0000
+Message-ID: <594730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594729/commits/dd13f6c96bdd23095c9ef2de061db736ffe7f473
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594730
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
-(cherry picked from commit 2e6c93db5c66917b2e473e38c601b99e9d7934b5)
----
- pkgs/by-name/ke/keyguard/package.nix | 15 +++++++++++----
- pkgs/by-name/ke/keyguard/update.sh   | 23 +++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
-index e86e1663f261..2c4a87a0ab23 100644
---- a/pkgs/by-name/ke/keyguard/package.nix
-+++ b/pkgs/by-name/ke/keyguard/package.nix
-@@ -39,18 +39,21 @@ let
-   };
- 
-   # the helpers are built by gradle, so their crates are vendored
--  # (util/crypto has its own lockfile)
-+  # (util/crypto has its own lockfile). update.sh refreshes these hashes.
-+  rootCargoHash = "sha256-isaQJqmn5uVwTWamrxLPmaf7QEPrjYZMuAvr2RbLOWc=";
-+  cryptoCargoHash = "sha256-Xq8sPC9WL5RfLCTnvfdbr5JmqmBEB0tnal+Mfcpu7VA=";
-+
-   rootCargoVendor = rustPlatform.fetchCargoVendor {
-     pname = "keyguard-cargo-deps";
-     inherit src version;
--    hash = "sha256-isaQJqmn5uVwTWamrxLPmaf7QEPrjYZMuAvr2RbLOWc=";
-+    hash = rootCargoHash;
-   };
- 
-   cryptoCargoVendor = rustPlatform.fetchCargoVendor {
-     pname = "keyguard-crypto-cargo-deps";
-     inherit src version;
-     cargoRoot = "util/crypto/rust";
--    hash = "sha256-Xq8sPC9WL5RfLCTnvfdbr5JmqmBEB0tnal+Mfcpu7VA=";
-+    hash = cryptoCargoHash;
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -175,7 +178,11 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    # used by update.sh to refresh the hashes above
-+    inherit rootCargoVendor cryptoCargoVendor;
-+    updateScript = ./update.sh;
-+  };
- 
-   meta = {
-     description = "Third-party client for the Bitwarden platform and KeePass databases";
-diff --git a/pkgs/by-name/ke/keyguard/update.sh b/pkgs/by-name/ke/keyguard/update.sh
-index 872efbf61632..b7c6bb9a108d 100755
---- a/pkgs/by-name/ke/keyguard/update.sh
-+++ b/pkgs/by-name/ke/keyguard/update.sh
-@@ -5,6 +5,8 @@ set -eou pipefail
- 
- ROOT="$(dirname "$(readlink -f "$0")")"
- 
-+export NIXPKGS_ALLOW_UNFREE=1
-+
- latest=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/AChep/keyguard-app/releases/latest)
- latestTag=$(echo "$latest" | jq -r ".tag_name")
- latestName=$(echo "$latest" | jq -r ".name")
-@@ -25,4 +27,25 @@ update-source-version keyguard $latestVersion $hash
- 
- sed -i 's/tag = "r[0-9]\+\(\.[0-9]\+\)\?";/tag = "'"$latestTag"'";/g' "$ROOT/package.nix"
- 
-+# The vendored crates follow Cargo.lock, so their hashes change with the
-+# source. An empty hash makes Nix report the correct one.
-+refresh-cargo-hash() {
-+    local attr=$1 name=$2 found
-+
-+    sed -i "s|^  ${name} = \"sha256-[^\"]*\";|  ${name} = \"\";|" "$ROOT/package.nix"
-+
-+    found=$(nix-build --no-out-link -A "keyguard.passthru.${attr}" 2>&1 \
-+        | sed -n 's/^ *got: \(sha256-[^ ]*\)$/\1/p' | tail -n 1) || true
-+    if [[ -z "$found" ]]; then
-+        echo "error: could not determine the hash of $attr" >&2
-+        exit 1
-+    fi
-+
-+    sed -i "s|^  ${name} = \"\";|  ${name} = \"${found}\";|" "$ROOT/package.nix"
-+    echo "updated $name = $found"
-+}
-+
-+refresh-cargo-hash rootCargoVendor rootCargoHash
-+refresh-cargo-hash cryptoCargoVendor cryptoCargoHash
-+
- $(nix-build -A keyguard.mitmCache.updateScript)
+- Unstable (27.05)
+
+### Steps to reproduce
+
+Attempt to build `quarto` via `nix build .#quarto` or `nix-build -A quarto` on latest commit of `master`
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+❯ nix build .#quarto; nix build .#quarto --system x86_64-linux --max-jobs 0; nix build .#quarto --system aarch64-linux --max-jobs 0
+error:
+       … while evaluating an expression to select 'drvPath' on it
+         at «internal»:1:552:
+       … while evaluating strict
+         at «internal»:1:552:
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: assertion failed
+       at /nix/store/dibznq2lmypxba5331r50604skfb5z80-source/pkgs/by-name/qu/quarto/package.nix:65:7:
+           64|       # This patch should be dropped when pandoc updates to 3.8
+           65|       assert lib.versionOlder pandoc.version "3.8";
+             |       ^
+           66|       ./pandoc-3.7.patch
+
+       note: trace involved the following derivations:
+       derivation 'quarto-1.10.18'
+error:
+       … while evaluating an expression to select 'drvPath' on it
+         at «internal»:1:552:
+       … while evaluating strict
+         at «internal»:1:552:
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: assertion failed
+       at /nix/store/dibznq2lmypxba5331r50604skfb5z80-source/pkgs/by-name/qu/quarto/package.nix:65:7:
+           64|       # This patch should be dropped when pandoc updates to 3.8
+           65|       assert lib.versionOlder pandoc.version "3.8";
+             |       ^
+           66|       ./pandoc-3.7.patch
+
+       note: trace involved the following derivations:
+       derivation 'quarto-1.10.18'
+error:
+       … while evaluating an expression to select 'drvPath' on it
+         at «internal»:1:552:
+       … while evaluating strict
+         at «internal»:1:552:
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: assertion failed
+       at /nix/store/dibznq2lmypxba5331r50604skfb5z80-source/pkgs/by-name/qu/quarto/package.nix:65:7:
+           64|       # This patch should be dropped when pandoc updates to 3.8
+           65|       assert lib.versionOlder pandoc.version "3.8";
+             |       ^
+           66|       ./pandoc-3.7.patch
+
+       note: trace involved the following derivations:
+       derivation 'quarto-1.10.18'
+```
+
+### Additional context
+
+Appears to be a check triggering after a pandoc version bump. `bisect` points at 
+
+### System metadata
+
+```
+fetching path input 'path:/nix/store/xs6i9a5w079gvi789hnx9zy2w9rkrw1n-source'
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 27.2.0, macOS 27.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Lix, like Nix) 2.95.4
+System type: aarch64-darwin
+Additional system types: 
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /Users/etcaton/.config/nix/nix.conf:/Users/etcaton/.nix-profile/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/xnn6mpsx1vw8wgv7a53vabz63wd0gg01-lix-2.95.4/share`
+ - nixpkgs: `/nix/store/xs6i9a5w079gvi789hnx9zy2w9rkrw1n-source`
+```
+
+### Notify maintainers
+
+@MrTarantoga 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/594730
