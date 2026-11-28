@@ -1,15 +1,19 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "tpansino" <tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: add meta.mainDarwinApp
-Date: Sat, 28 Nov 2026 17:52:23 +0000
-Message-ID: <594482.c7243353147@nixpkgs.nixlore.dev>
-In-Reply-To: <594482@nixpkgs.nixlore.dev>
-References: <594482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {alt-tab-macos,ethernet-connection-status,rectangle,stats,swipeaerospace,vzvm}: ensure the builds respect deployment target
+Date: Sat, 28 Nov 2026 17:53:05 +0000
+Message-ID: <594445.r6099432668@nixpkgs.nixlore.dev>
+In-Reply-To: <594445@nixpkgs.nixlore.dev>
+References: <594445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594482#issuecomment-7243353147
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594445#pullrequestreview-6099432668
+X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot  merge
+Approved.
+
+Verified rectangle and ethernet-connection-status on macOS 26.7.3.
+
+Reviewed-by: tpansino <tpansino@users.noreply.github.com>
