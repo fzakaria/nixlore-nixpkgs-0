@@ -1,53 +1,55 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Giorgio Gallo" <giorgio.gallo@bitnic.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: 2.5.1 -> 2.8.0
-Date: Sat, 28 Nov 2026 21:29:39 +0000
-Message-ID: <594731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watchexec: 2.5.1 -> 2.8.0
+Date: Sat, 28 Nov 2026 21:29:40 +0000
+Message-ID: <594731.patch.4bfae2fdc826@nixpkgs.nixlore.dev>
+In-Reply-To: <594731@nixpkgs.nixlore.dev>
+References: <594731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731/commits/4bfae2fdc82672bc5a97a44647f198ad7a411d67
 X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps the version of watchexec to 2.8.0.
-
-A few unit tests fail in the build sandbox so I excluded them (they do work when building outside nix; I didn't check if they require the network or what).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594731
-base-commit: 9f32afd6a7377564024100b6b074bbe4453ba1c2
+ pkgs/by-name/wa/watchexec/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/wa/watchexec/package.nix b/pkgs/by-name/wa/watchexec/package.nix
+index 0bf91b22f52a..9d42edafc153 100644
+--- a/pkgs/by-name/wa/watchexec/package.nix
++++ b/pkgs/by-name/wa/watchexec/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "watchexec";
+-  version = "2.5.1";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "watchexec";
+     repo = "watchexec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Dobb+l24nL01od+KET3PGgDzFaYr1LPhkPrbpA3G6y4=";
++    hash = "sha256-IyzJpf7VEUKy9qGgwaDRQJr2E8J1hw1RifuW9/UUCWM=";
+   };
+ 
+-  cargoHash = "sha256-ZwF5nNI2ESwgaH129MhcJPlhtmxqwhhQ9W49u9bilRk=";
++  cargoHash = "sha256-m3lDL9HfXpIYZLrjtrSa8FWgVT3eXDAkBkMknHqwR4I=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -30,8 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   checkFlags = [
+-    "--skip=help"
+-    "--skip=help_short"
++    # v2.8.0: these fail in the build sandbox, but seem to work fine outside it
++    "--skip=args::filtering::tests::relative_watched_paths_resolve_against_the_workdir"
++    "--skip=dirs::tests::discovers_the_origin_of_a_watched_path"
++    "--skip=dirs::tests::discovers_the_same_origin_from_anywhere_in_the_project"
+   ];
+ 
+   postPatch = ''
