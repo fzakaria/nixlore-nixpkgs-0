@@ -1,124 +1,67 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-openai: 0.6.0 -> 0.8.0
-Date: Tue, 24 Nov 2026 07:58:26 +0000
-Message-ID: <560017.c7125578486@nixpkgs.nixlore.dev>
-In-Reply-To: <560017@nixpkgs.nixlore.dev>
-References: <560017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Initial Categories implementation
+Date: Sat, 28 Nov 2026 17:23:03 +0000
+Message-ID: <559645.rc4728088830@nixpkgs.nixlore.dev>
+In-Reply-To: <559645.rc4437714753@nixpkgs.nixlore.dev>
+References: <559645@nixpkgs.nixlore.dev> <559645.rc4437714753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560017#issuecomment-7125578486
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559645#discussion_r4728088830
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/crosswords/package.nix b/pkgs/by-name/cr/crosswords/package.nix
+> @@ -68,5 +68,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      implementedIn.c
+> +      interface.x11
+> +      role.program
+> +      scope.application
+> +      uitoolkit.gtk
+> +      use.editing
+> +      use.gameplaying
+> +      worksWith.file
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+> If a simple package like a crossword game already has **9** entries, I do not want to know what those softwares that do everything and kitchen sink have.
 
-Command: `nixpkgs-review pr 560017`
-Commit: [`3b01958f3e944805a8528082a7b498d05ad23e5d`](https://github.com/NixOS/nixpkgs/commit/3b01958f3e944805a8528082a7b498d05ad23e5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b01958f3e944805a8528082a7b498d05ad23e5d..pull/560017/head))
-Merge: [`a6471c7e544792567c0a190c64b8820954016d44`](https://github.com/NixOS/nixpkgs/commit/a6471c7e544792567c0a190c64b8820954016d44)
+Why is this number relevant? I tried to be extra careful to include everything relevant here, but the categorisation team would probably find a different balance.
+ 
+> To add some nitty gritty details:
+> 
+>     * use.gameplaying is implied by game tbh
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45350289132/attempts/1
+There are also gaming libraries, frameworks, mod managers, game managers, and probably other game-related packages. Being able to distinguish them will certainly be useful for game developers and players, at least.
 
-Download packages from cache:
+>     * workWith.file is very generic, almost everything that is not a library works with files in some way
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/lvrczabi1yj6ha1b6ynyiwx3s6vaq07v-python3.13-llama-index-embeddings-openai-0.8.0 \
-  /nix/store/lkqg0ih0k2ya0na8ahyal5s5x133pc98-python3.13-llama-index-embeddings-openai-0.8.0-dist \
-  /nix/store/296lafjhikr42h1zsqd673zh4hh4jc93-python3.14-llama-index-embeddings-openai-0.8.0-dist \
-  /nix/store/vgnk3g3yb76b6prds3rbcn9wfbz0rfyw-python3.14-llama-index-embeddings-openai-0.8.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/r9sb223rwv9bf3svvy9ffn69xdzd8y20-python3.13-llama-index-embeddings-openai-0.8.0-dist \
-  /nix/store/62zc4phh4xpqj8s52c2viakknrv45jk1-python3.14-llama-index-embeddings-openai-0.8.0 \
-  /nix/store/2gijj7lkj669vbq605qrlr7hpqhp1fwr-python3.13-llama-index-embeddings-openai-0.8.0 \
-  /nix/store/nw89rc3sy64izagvq75akxz8wqvdkd78-python3.14-llama-index-embeddings-openai-0.8.0-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/708xp12zfyvzifsv6vy11prw7nl4yiy7-python3.14-llama-index-embeddings-openai-0.8.0-dist \
-  /nix/store/bvva9kcv34af00i308ipfby9cyzhi56l-python3.14-llama-index-embeddings-openai-0.8.0 \
-  /nix/store/yrkxmi2b4zs8hcnlhhd7k7bs42hq35m0-python3.13-llama-index-embeddings-openai-0.8.0-dist \
-  /nix/store/xf077b46d7nwfm893wy6rsvm4pplqjbx-python3.13-llama-index-embeddings-openai-0.8.0
-```
----
-### `x86_64-linux`
+Being able to distinguish between packages which deal with arbitrary files seems like a useful distinction. I assume something like that is the reason the Debian project has this category.
+ 
+>     * scope.application and role.program are incredibly common, too, I would imagine they fit like 50% or more of the packages
 
-  :x: 9 packages failed to build:
+Excellent, that means it'll be that much easier to distinguish between packages.
 
-- python313Packages.llama-index-cli
-- python313Packages.llama-index
-- python313Packages.llama-index-embeddings-openai-like
-- python314Packages.llama-index
-- python314Packages.llama-index-cli
-- python314Packages.llama-index-embeddings-openai-like
-- python313Packages.llama-index-readers-s3
-- python314Packages.llama-index-readers-s3
-- paperless-ngx
+>     * x11 is deprecated, almost everything now uses xwayland or wayland
 
-  :white_check_mark: 2 packages built:
+:shrug: This was the name of the tag in Debian; it would be easy to change it to something else if we want to make it more accurate.
+ 
+>     * What do we get out if we know a program uses x11, gkt and c? Also C is used for bridging between ecosystems a lot
 
-- python313Packages.llama-index-embeddings-openai
-- python314Packages.llama-index-embeddings-openai
+Someone who regularly works with those technologies would probably be interested, if they want to take up maintainership of packages. Knowing whether a package uses GTK in particular would probably be useful to the GNOME maintainer group.
 
----
-### `aarch64-linux`
+> As you can see, this has an extreme bikes heeding potential.
 
-  :x: 9 packages failed to build:
+We don't see much bikeshedding in the package description, so why would this be very different?
 
-- python313Packages.llama-index-cli
-- python313Packages.llama-index
-- python313Packages.llama-index-embeddings-openai-like
-- python314Packages.llama-index
-- python314Packages.llama-index-cli
-- python314Packages.llama-index-embeddings-openai-like
-- python313Packages.llama-index-readers-s3
-- python314Packages.llama-index-readers-s3
-- paperless-ngx
+> Should we rather not track if things are just a game or just a library?
 
-  :white_check_mark: 2 packages built:
+Both of those are useful, but we need to start somewhere. I don't know how long Debian tags have existed ([since 1997 if the website is correct](https://packages.debian.org/about/debtags)), and I'm pretty sure they've spent a lot of time coming up with reasonable categories. We have an advantage over them in that Nixpkgs is uniquely flexible, so we can rename and restructure facets and categories if needed.
 
-- python313Packages.llama-index-embeddings-openai
-- python314Packages.llama-index-embeddings-openai
+> I think the idea I saw recently to read appstream metadata has more potential, more usage also for programs and is easier for us to maintain as we just install the upstream information like we do with dekstop files.
 
----
-### `aarch64-darwin` (sandbox = true)
+This information should live in Nixpkgs, so we don't have to build thousands of different metadata fetchers for all our packages, and keep re-fetching them on the regular.
 
-  :x: 9 packages failed to build:
+> Oh yeah, why do we not use desktop files to get desktop application information and expose them eg, in the search?
 
-- paperless-ngx
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-embeddings-openai-like
-- python313Packages.llama-index-readers-s3
-- python314Packages.llama-index
-- python314Packages.llama-index-cli
-- python314Packages.llama-index-embeddings-openai-like
-- python314Packages.llama-index-readers-s3
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.llama-index-embeddings-openai
-- python314Packages.llama-index-embeddings-openai
+That would be great. It would also only cover a fraction of our packages. The categorisation team has _already_ discussed doing this, and several other things, to easily collect a lot of categories.
