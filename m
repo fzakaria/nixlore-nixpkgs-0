@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goldendict-ng: 26.11.0 -> 26.11.1
-Date: Sat, 28 Nov 2026 19:19:30 +0000
-Message-ID: <594679.patch.085e1833a395@nixpkgs.nixlore.dev>
-In-Reply-To: <594679@nixpkgs.nixlore.dev>
-References: <594679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lumafly: 3.3.0.0 -> 3.3.0.0-unstable-2026-10-15, modernize
+Date: Sat, 28 Nov 2026 19:19:59 +0000
+Message-ID: <594677.c7244464809@nixpkgs.nixlore.dev>
+In-Reply-To: <594677@nixpkgs.nixlore.dev>
+References: <594677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594679/commits/085e1833a395f35c06fa68f088dcf9ee91aa088d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594677#issuecomment-7244464809
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goldendict-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/goldendict-ng/package.nix b/pkgs/by-name/go/goldendict-ng/package.nix
-index 3407b4663a9e..af9944aacb08 100644
---- a/pkgs/by-name/go/goldendict-ng/package.nix
-+++ b/pkgs/by-name/go/goldendict-ng/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "goldendict-ng";
--  version = "26.11.0";
-+  version = "26.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "xiaoyifang";
-     repo = "goldendict-ng";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EbG/K43OKCceU4VmFnAvim3KYQ2V+h/6xu1Mfxs1RoI=";
-+    hash = "sha256-HNunTajhr2WobMTJopEOVJ6L5B8+TWiMp+8468oMD4A=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594677`
+Commit: [`2c1ae5f9031952cc77c2f11d0d52d4628285c5af`](https://github.com/NixOS/nixpkgs/commit/2c1ae5f9031952cc77c2f11d0d52d4628285c5af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c1ae5f9031952cc77c2f11d0d52d4628285c5af..pull/594677/head))
+Merge: [`fa2aadd2d5258b114b1472404434fe5ceb124f30`](https://github.com/NixOS/nixpkgs/commit/fa2aadd2d5258b114b1472404434fe5ceb124f30)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46179897882/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lumafly
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lumafly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- lumafly
