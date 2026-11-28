@@ -1,17 +1,20 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] hey-mail: remove peret as maintainer
-Date: Sat, 28 Nov 2026 18:16:21 +0000
-Message-ID: <594640.r6099511743@nixpkgs.nixlore.dev>
-In-Reply-To: <594640@nixpkgs.nixlore.dev>
-References: <594640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.virtualbox: move to pkgs/by-name/vi/virtualbox/kernel.nix and fix override
+Date: Sat, 28 Nov 2026 18:16:53 +0000
+Message-ID: <594659.r6099513567@nixpkgs.nixlore.dev>
+In-Reply-To: <594659@nixpkgs.nixlore.dev>
+References: <594659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594640#pullrequestreview-6099511743
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594659#pullrequestreview-6099513567
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Haven't tested, but seems about right.
+Also, please tag https://github.com/NixOS/nixpkgs/issues/593243 in the pr description so that it can be closed automatically once the pr is merged.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
