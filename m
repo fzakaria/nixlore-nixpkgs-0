@@ -1,58 +1,17 @@
-From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS fails to boot
-Date: Fri, 27 Nov 2026 06:27:19 +0000
-Message-ID: <578910.c7211542244@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 18:33:35 +0000
+Message-ID: <578910.c7243882297@nixpkgs.nixlore.dev>
 In-Reply-To: <578910@nixpkgs.nixlore.dev>
 References: <578910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578910#issuecomment-7211542244
-X-GitHub-Login: Squawkykaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578910#issuecomment-7243882297
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to figure out a hacky solution for this, and it still allows you to have lockdown=confidentiality.
-```nix
-{
-  config,
-  lib,
-  pkgs,
-  ...
+Yeah, I just ran into this issue when I upgraded to 26.11. I had `lockdown=integrity` in `boot.kernelParams`, which didn't do anything on 26.05 (kernel lockdown is disabled in 26.05's kconfig afaik) but on 26.11 this became active and when autofs4 failed the integrity check the boot got stuck. Disabling integrity again fixed it for now.
 
-}:
-let
-  inherit (lib)
-    mkIf
-    mkAfter
-    mkOptionDefault
-    getExe
-    ;
-
-  finalKernel = config.boot.kernelPackages.rebuildImage {
-    target = config.system.boot.loader.kernelFile;
-    inherit (config.system) modulesTree;
-  };
-  kernelPath = "${finalKernel}/${config.system.boot.loader.kernelFile}";
-in
-{
-  system.systemBuilderCommands = mkIf config.boot.kernel.enable (mkAfter ''
-    ln -sf -- ${kernelPath} $out/kernel
-  '');
-  boot.bootspec.writer = mkIf config.boot.kernel.enable (
-    mkOptionDefault (
-      mkAfter (
-        "\n"
-        + ''
-          ${getExe pkgs.buildPackages.jq} --arg kernel "${kernelPath}" \
-            '."org.nixos.bootspec.v1".kernel = $kernel' \
-            "$out/boot.json" > "$out/boot.json.tmp"
-          mv -- "$out/boot.json.tmp" "$out/boot.json"
-        ''
-      )
-    )
-  );
-}
-```
-
-just add this module to nixos, and it should fix the problem
+EDIT: Sorry, correction. Only autofs4 was listed in the syslog, but no module is actually passing the integrity check (check `/sys/module/*/taint`)
