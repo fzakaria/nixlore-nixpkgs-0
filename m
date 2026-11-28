@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.{pd777,gearcoleco}: move build hook comments; libretro.uzem: add maintainer
-Date: Sat, 28 Nov 2026 14:20:10 +0000
-Message-ID: <594453.merged.1795875610@nixpkgs.nixlore.dev>
-In-Reply-To: <594453@nixpkgs.nixlore.dev>
-References: <594453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.54.0 -> 1.55.0
+Date: Sat, 28 Nov 2026 14:27:28 +0000
+Message-ID: <594436.r6098373523@nixpkgs.nixlore.dev>
+In-Reply-To: <594436@nixpkgs.nixlore.dev>
+References: <594436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594453
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594436#pullrequestreview-6098373523
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fd1dee73d0f34d00df2110488fb5cef3ea00761.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
