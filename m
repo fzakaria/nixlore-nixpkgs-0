@@ -1,41 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: 0.7.10 -> 0.7.11
-Date: Sat, 28 Nov 2026 01:52:19 +0000
-Message-ID: <594422.patch.1b6ac62227d2@nixpkgs.nixlore.dev>
-In-Reply-To: <594422@nixpkgs.nixlore.dev>
-References: <594422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5-lotus: 6.1.1 -> 7.1.0
+Date: Sat, 28 Nov 2026 02:03:23 +0000
+Message-ID: <594423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594422/commits/1b6ac62227d2e6542611afd182367f32f7b82617
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594423
+X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dioxus-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream rewrote the settings GUI from Python/PyQt6 to Qt Quick (QML) in 7.0.2,
+so the packaging changes accordingly:
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index 05d606f21f46..6447b5b70fc5 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -19,15 +19,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dioxus-cli";
--  version = "0.7.10";
-+  version = "0.7.11";
- 
-   src = fetchCrate {
-     pname = "dioxus-cli";
-     version = finalAttrs.version;
--    hash = "sha256-kPzo5zRSVs46SjiDRKpKxca8kPcWUgqc/LMKQsk0sC8=";
-+    hash = "sha256-7Y3scJdxV7k9/CbiNJhfPa3mmx1o1uKbxEzSmx/ayOw=";
-   };
- 
--  cargoHash = "sha256-cvBVIkIqBjXFifYNpL2DqZpQcBaX/59Xw0ZJKUvUcIs=";
-+  cargoHash = "sha256-Paxx5Huj2D43/IHUeMmnk6fIxyGDJLR1uLjj59oBuRw=";
-   buildFeatures = [
-     "no-downloads"
-   ]
+- Drop the Python environment (`dbus-python`, `pyqt6`, `qtpy`) and the
+  `patchShebangs` call for `settings-gui`, since nothing is Python anymore.
+- Add `qt6.qtdeclarative` to `buildInputs` for the QML settings GUI.
+- Set `NIXPKGS_QT6_QML_IMPORT_PATH` in `preCheck` so the QML settings tests
+  can find the Qt Quick modules.
+
+Changelog: https://github.com/LotusInputMethod/fcitx5-lotus/compare/v6.1.1...v7.1.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594423
+base-commit: 66089373da1a1861355d56d3034625042f22f885
