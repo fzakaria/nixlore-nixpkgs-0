@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytt: 0.55.4 -> 0.56.0
-Date: Sat, 28 Nov 2026 03:29:52 +0000
-Message-ID: <594441.patch.9ea8283a6213@nixpkgs.nixlore.dev>
-In-Reply-To: <594441@nixpkgs.nixlore.dev>
-References: <594441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 6.1.1 -> 7.1.0
+Date: Sat, 28 Nov 2026 03:30:03 +0000
+Message-ID: <594423.c7233122096@nixpkgs.nixlore.dev>
+In-Reply-To: <594423@nixpkgs.nixlore.dev>
+References: <594423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594441/commits/9ea8283a621313d45fe578101d123fdb7e58e649
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594423#issuecomment-7233122096
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yt/ytt/package.nix b/pkgs/by-name/yt/ytt/package.nix
-index 554fe205e82b..a95358b14840 100644
---- a/pkgs/by-name/yt/ytt/package.nix
-+++ b/pkgs/by-name/yt/ytt/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "ytt";
--  version = "0.55.4";
-+  version = "0.56.0";
- 
-   src = fetchFromGitHub {
-     owner = "carvel-dev";
-     repo = "ytt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3s0Y/1q4n1wBJPAvxXa9KE9gL6lBeSgVhOQpPLEKIj0=";
-+    hash = "sha256-e2Yy3if2KQQrMtUA1kKSDoqvCp8Rc78qnMONxAjvLyk=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594423`
+Commit: [`d4df10d81ab3463107500c6d6a77cf3ea095668f`](https://github.com/NixOS/nixpkgs/commit/d4df10d81ab3463107500c6d6a77cf3ea095668f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4df10d81ab3463107500c6d6a77cf3ea095668f..pull/594423/head))
+Merge: [`912effff2b07634fb8292f2115bc0216bf1daf04`](https://github.com/NixOS/nixpkgs/commit/912effff2b07634fb8292f2115bc0216bf1daf04)
+
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/46102818879/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
