@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omada-software-controller: 6.3.0.45 -> 6.3.0.112
-Date: Sat, 28 Nov 2026 17:04:19 +0000
-Message-ID: <594636.patch.cd643493b7c4@nixpkgs.nixlore.dev>
-In-Reply-To: <594636@nixpkgs.nixlore.dev>
-References: <594636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.90.0-beta.69 -> 0.90.0-beta.70
+Date: Sat, 28 Nov 2026 17:04:26 +0000
+Message-ID: <594628.c7242732888@nixpkgs.nixlore.dev>
+In-Reply-To: <594628@nixpkgs.nixlore.dev>
+References: <594628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594636/commits/cd643493b7c43f180a75e348dedfe38a4af7e0ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594628#issuecomment-7242732888
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omada-software-controller/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/om/omada-software-controller/package.nix b/pkgs/by-name/om/omada-software-controller/package.nix
-index 300693260264..9d356d140090 100644
---- a/pkgs/by-name/om/omada-software-controller/package.nix
-+++ b/pkgs/by-name/om/omada-software-controller/package.nix
-@@ -36,11 +36,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omada-software-controller";
--  version = "6.3.0.45";
-+  version = "6.3.0.112";
- 
-   src = fetchurl {
--    url = "https://static.tp-link.com/upload/software/2026/202609/20260904/Omada_Network_Application_v6.3.0.45_linux_x64_20260903171900.tar.gz";
--    hash = "sha256-2t9+GH+ishiSo/Jkda4VNg9B1k9XinDwgB0q4Z2p62o=";
-+    url = "https://static.tp-link.com/upload/software/2026/202611/20261125/Omada_Network_Application_v6.3.0.112_linux_x64_20261111091118.tar.gz";
-+    hash = "sha256-OdaZL4Rq7zrV9oQrocrEXQcvsmErAOHoItoNi+YGpWw=";
-   };
- 
-   __structuredAttrs = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594628`
+Commit: [`30c285737a910cf41ee671bb16a8bfa0c8c857ef`](https://github.com/NixOS/nixpkgs/commit/30c285737a910cf41ee671bb16a8bfa0c8c857ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30c285737a910cf41ee671bb16a8bfa0c8c857ef..pull/594628/head))
+Merge: [`f0bf4389f258b76933dfcf952827d4303feca6b4`](https://github.com/NixOS/nixpkgs/commit/f0bf4389f258b76933dfcf952827d4303feca6b4)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46166463156/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- recomplauncher-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- recomplauncher-unwrapped
