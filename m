@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngquant: enable structuredAttrs
-Date: Fri, 27 Nov 2026 22:50:06 +0000
-Message-ID: <593166.merged.1795819806@nixpkgs.nixlore.dev>
-In-Reply-To: <593166@nixpkgs.nixlore.dev>
-References: <593166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/refind: remove module and package
+Date: Sat, 28 Nov 2026 07:06:21 +0000
+Message-ID: <593150.merged.1795849581@nixpkgs.nixlore.dev>
+In-Reply-To: <593150@nixpkgs.nixlore.dev>
+References: <593150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593166
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593150
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52e2b4e4028fed4153e98d98191960828f8aa49.
+Merged into master as fd2beac9e88c448a04b6eb32842c42af4443f8d4.
