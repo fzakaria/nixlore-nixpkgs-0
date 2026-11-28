@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satisfactorymodmanager: 3.1.0 -> 3.2.0
-Date: Fri, 27 Nov 2026 11:05:41 +0000
-Message-ID: <590653.merged.1795777541@nixpkgs.nixlore.dev>
-In-Reply-To: <590653@nixpkgs.nixlore.dev>
-References: <590653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fix python path for userscripts (for structuredAttrs)
+Date: Sat, 28 Nov 2026 10:20:11 +0000
+Message-ID: <590637.r6097219711@nixpkgs.nixlore.dev>
+In-Reply-To: <590637@nixpkgs.nixlore.dev>
+References: <590637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590653
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590637#pullrequestreview-6097219711
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 578655891b00c24cb05fadc4bce3ae484b993394.
+Approved.
+
+Thank you!
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
