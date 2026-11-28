@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] remind: 06.03.06 -> 06.03.09
-Date: Sat, 28 Nov 2026 06:17:03 +0000
-Message-ID: <594458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remind: 06.03.06 -> 06.03.09
+Date: Sat, 28 Nov 2026 06:17:04 +0000
+Message-ID: <594458.patch.ca0fc1fb4cde@nixpkgs.nixlore.dev>
+In-Reply-To: <594458@nixpkgs.nixlore.dev>
+References: <594458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594458/commits/ca0fc1fb4cde691d108b900a377a17555a82a124
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594378.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4d993fef096aaf3020342eec44dac1b8ac3b3c06)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594458
-base-commit: 8ce6465c7afa9179ae4f6d785e1f06dc1a5a6862
+ pkgs/by-name/re/remind/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
+index 7a5283e7c96a..aeb4a7e38e18 100644
+--- a/pkgs/by-name/re/remind/package.nix
++++ b/pkgs/by-name/re/remind/package.nix
+@@ -16,11 +16,11 @@
+ 
+ tcl.mkTclDerivation (finalAttrs: {
+   pname = "remind";
+-  version = "06.03.06";
++  version = "06.03.09";
+ 
+   src = fetchzip {
+     url = "https://dianne.skoll.ca/projects/remind/download/remind-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-5x6SbABTQHAu61/Cg0PJgY5k9py/YsrN0bNxEoSSEhI=";
++    hash = "sha256-p/WyFjY1iv6aC3Az5CINBes/F7dwYRfVINqsWF2ktyE=";
+   };
+ 
+   buildInputs = [
