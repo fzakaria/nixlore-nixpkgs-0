@@ -1,51 +1,56 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tantivy-go: strip llvm sections to satisfy newer go linker
-Date: Sat, 28 Nov 2026 11:44:14 +0000
-Message-ID: <594545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tantivy-go: strip llvm sections to satisfy newer go linker
+Date: Sat, 28 Nov 2026 11:44:15 +0000
+Message-ID: <594545.patch.6488fda546a9@nixpkgs.nixlore.dev>
+In-Reply-To: <594545@nixpkgs.nixlore.dev>
+References: <594545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594545/commits/6488fda546a99bce00ac02aed9ee91c3e4bb9f75
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes failing anytype-heart/anytype build caused by new go linker behavior: https://github.com/golang/go/issues/82572
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Related: https://github.com/golang/go/issues/82572
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594545
-base-commit: 7899a669ead3050955f8450301ffe3f1618883c1
+ pkgs/by-name/ta/tantivy-go/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
+index 0f98b279bac5..d3111db09393 100644
+--- a/pkgs/by-name/ta/tantivy-go/package.nix
++++ b/pkgs/by-name/ta/tantivy-go/package.nix
+@@ -4,6 +4,7 @@
+   pkg-config,
+   rustPlatform,
+   zstd,
++  llvmPackages,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/rust";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    llvmPackages.llvm
++  ];
+ 
+   buildInputs = [ zstd ];
+ 
+@@ -37,6 +41,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     chmod +w ../bindings.h
+   '';
+ 
++  # Removes LLVM sections rejected by go linker in dependent packages (anytype-heart)
++  # github.com/anyproto/anytype-heart/pkg/lib/localstore/ftsearch: disallowed LTO section ".llvmbc" in #cgo LDFLAGS: /build/source/deps/libs/linux-arm64-musl/libtantivy_go.a
++  postInstall = ''
++    llvm-objcopy --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libtantivy_go.a
++  '';
++
+   meta = {
+     description = "Tantivy go bindings";
+     homepage = "https://github.com/anyproto/tantivy-go";
