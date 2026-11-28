@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nedit: 5.8 -> 5.8.1
-Date: Sat, 28 Nov 2026 13:08:33 +0000
-Message-ID: <594564.patch.abbd0eadc67a@nixpkgs.nixlore.dev>
-In-Reply-To: <594564@nixpkgs.nixlore.dev>
-References: <594564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mistral-vibe: 3.1.4 -> 3.1.5
+Date: Sat, 28 Nov 2026 13:10:15 +0000
+Message-ID: <594565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594564/commits/abbd0eadc67a0f6ad45232c7e46054010088b9eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nedit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nedit/package.nix b/pkgs/by-name/ne/nedit/package.nix
-index fce42db7de94..bb028a082b7e 100644
---- a/pkgs/by-name/ne/nedit/package.nix
-+++ b/pkgs/by-name/ne/nedit/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nedit";
--  version = "5.8";
-+  version = "5.8.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/nedit/nedit-source/nedit-${finalAttrs.version}-src.tar.gz";
--    sha256 = "sha256-WFGqclLa2VIIRSkXNkAjJWLexKfEQCCfGW1T1KWoB00=";
-+    sha256 = "sha256-F9TjgzxwZr6mvjrOWxVj15mp60jYYwxG2Lzvuu1J108=";
-   };
- 
-   hardeningDisable = [ "format" ];
+Diff: https://github.com/mistralai/mistral-vibe/compare/v3.1.4...v3.1.5
+Changelog: https://github.com/mistralai/mistral-vibe/blob/refs/tags/v3.1.5/CHANGELOG.md
+
+cc @shikanime @mana-byte
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594565
+base-commit: bf55ae140b7fb7478f16366c60104c13e5721d64
