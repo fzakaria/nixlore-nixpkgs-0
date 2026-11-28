@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gearcoleco: 1.8.0 -> 1.8.1
-Date: Sat, 28 Nov 2026 04:56:02 +0000
-Message-ID: <594452.patch.a5f4efe58dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <594452@nixpkgs.nixlore.dev>
-References: <594452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libretro.{pd777,gearcoleco}: move build hook comments; libretro.uzem: add maintainer
+Date: Sat, 28 Nov 2026 05:07:03 +0000
+Message-ID: <594453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594452/commits/a5f4efe58dbc9aba2bd323e5c55a0f3522a8d17e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594453
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I realised the request @keenanweaver made in [#537212](https://github.com/NixOS/nixpkgs/pull/537212#discussion_r4559591433) and [#537221](https://github.com/NixOS/nixpkgs/pull/537221#discussion_r4559598855) also applied to these earlier cores I submitted, updating for consistency. As part of this I tested the before-and-after derivation hashes (both changed even though the shell commands stayed the same) and realised why we want to keep comments out of anything that reaches `postPatch`.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
-index eb64d5dc243c..fe194261c476 100644
---- a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
-@@ -8,13 +8,13 @@
- 
- mkLibretroCore (finalAttrs: {
-   core = "gearcoleco";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "drhelius";
-     repo = "Gearcoleco";
-     tag = finalAttrs.version;
--    hash = "sha256-5ZjA0ZHqha5rubYTG2HkrAreDddeCiG+7cf62V043L0=";
-+    hash = "sha256-0/vTbf9ELoBv1A2bwAb6G0jxpx/AhNucVsA9JiKH0vA=";
-   };
- 
-   sourceRoot = "source/platforms/libretro";
+Also adding maintainer on the one core without an individual maintainer (`uzem`).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (`libretro.pd777` and `libretro.gearcoleco`)
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594453
+base-commit: 512dec56c311125529a9170930691e6a62ca4d3e
