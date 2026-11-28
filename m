@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysnooz: 0.11.0 -> 0.11.1
-Date: Sat, 28 Nov 2026 22:55:27 +0000
-Message-ID: <594560.r6100439573@nixpkgs.nixlore.dev>
-In-Reply-To: <594560@nixpkgs.nixlore.dev>
-References: <594560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.virtualbox: move to pkgs/by-name/vi/virtualbox/kernel.nix and fix override
+Date: Sat, 28 Nov 2026 22:57:09 +0000
+Message-ID: <594659.rc4729145965@nixpkgs.nixlore.dev>
+In-Reply-To: <594659.patch.0ef46068eaf7@nixpkgs.nixlore.dev>
+References: <594659@nixpkgs.nixlore.dev> <594659.patch.0ef46068eaf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594560#pullrequestreview-6100439573
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594659#discussion_r4729145965
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vi/virtualboxExtpack/package.nix b/pkgs/by-name/vi/virtualboxExtpack/package.nix
+> @@ -1,7 +1,7 @@
+>  {
+>    fetchurl,
+>    lib,
+> -  virtualbox,
+> +  virtualboxHardened,
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Unused
+```suggestion
+```
