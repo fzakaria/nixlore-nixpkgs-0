@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: fix python path for userscripts (for structuredAttrs)
-Date: Sat, 28 Nov 2026 17:16:39 +0000
-Message-ID: <590637.c7242891523@nixpkgs.nixlore.dev>
-In-Reply-To: <590637@nixpkgs.nixlore.dev>
-References: <590637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radar: 1.20.2 -> 1.21.0
+Date: Sat, 28 Nov 2026 17:42:45 +0000
+Message-ID: <590639.merged.1795887765@nixpkgs.nixlore.dev>
+In-Reply-To: <590639@nixpkgs.nixlore.dev>
+References: <590639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590637#issuecomment-7242891523
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590639
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594644
+Merged into master as 1d3a2342a191cacf3e60dec935d5b845e683622e.
