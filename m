@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] fladder: 0.11.1 -> 0.12.1
-Date: Sat, 28 Nov 2026 17:41:49 +0000
-Message-ID: <592765.merged.1795887709@nixpkgs.nixlore.dev>
-In-Reply-To: <592765@nixpkgs.nixlore.dev>
-References: <592765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/lubelogger: add listenAddress option
+Date: Sat, 28 Nov 2026 20:58:39 +0000
+Message-ID: <592759.merged.1795899519@nixpkgs.nixlore.dev>
+In-Reply-To: <592759@nixpkgs.nixlore.dev>
+References: <592759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592765
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592759
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as e1a89e153f4242eaf2e9c6cbd7bd42674a63d942.
+Merged into release-26.05 as bce87ec37070ae3f61bcc9d6051a914283001a6a.
