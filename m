@@ -1,36 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261124 -> 11.0-20261127
-Date: Sat, 28 Nov 2026 15:03:23 +0000
-Message-ID: <594596.c7241164194@nixpkgs.nixlore.dev>
-In-Reply-To: <594596@nixpkgs.nixlore.dev>
-References: <594596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libva{,-minimal}: migrate to by-name
+Date: Sat, 28 Nov 2026 15:03:49 +0000
+Message-ID: <594598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594596#issuecomment-7241164194
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594598
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+migrate `libva-minimal` derivation to by-name, migrate `libva` override wrapper to by-name to reduce merge conflicts
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 594596`
-Commit: [`98b4657fb24d4c2304fe04df5b3bdd17ba58fad9`](https://github.com/NixOS/nixpkgs/commit/98b4657fb24d4c2304fe04df5b3bdd17ba58fad9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98b4657fb24d4c2304fe04df5b3bdd17ba58fad9..pull/594596/head))
-Merge: [`93042e2e32e1cca464dfef79bd2c382536cafd87`](https://github.com/NixOS/nixpkgs/commit/93042e2e32e1cca464dfef79bd2c382536cafd87)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46157295206/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- proton-wineland-wow64-bin
-- proton-wineland-bin
-- proton-wineland-v3-bin
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/594598
+base-commit: 0f412941f14685fefbf565a36f4b5c9c8583ceae
