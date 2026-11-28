@@ -1,72 +1,61 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glooctl: 1.22.0 -> 1.22.10
-Date: Sat, 28 Nov 2026 02:59:22 +0000
-Message-ID: <594439.patch.f7c115fab8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <594439@nixpkgs.nixlore.dev>
-References: <594439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] weaviate: 1.39.2 -> 1.41.0
+Date: Sat, 28 Nov 2026 02:59:26 +0000
+Message-ID: <594440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594439/commits/f7c115fab8a0f0cfed890a0005f75040e1c77c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594440
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code
----
- pkgs/by-name/gl/glooctl/package.nix | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+Update weaviate from 1.39.2 to 1.41.0, and add myself as maintainer.
 
-diff --git a/pkgs/by-name/gl/glooctl/package.nix b/pkgs/by-name/gl/glooctl/package.nix
-index d7e867fb15c6..b70ef673d650 100644
---- a/pkgs/by-name/gl/glooctl/package.nix
-+++ b/pkgs/by-name/gl/glooctl/package.nix
-@@ -5,20 +5,22 @@
-   fetchFromGitHub,
-   installShellFiles,
-   writableTmpDirAsHomeHook,
-+  nix-update-script,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "glooctl";
--  version = "1.22.0";
-+  version = "1.22.10";
- 
-   src = fetchFromGitHub {
-     owner = "solo-io";
-     repo = "gloo";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-E7azbBC5PkvM1YBJ/O3XsbimHjhoeDQwk1s7v571nOc=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4Ew6pVsGzzf6jdDNVsw+kLZS61YPasZJeoDvT8eIB74=";
-   };
- 
--  vendorHash = "sha256-8BB1Z4TYc+PV5zIVzJTTH3MAtV0KqpcXXl4MdbBqDrc=";
-+  vendorHash = "sha256-VNq6iADn/RXzSkc8rc5wWiThHhKT5zyGVmyS5NVBRLc=";
- 
-   subPackages = [ "projects/gloo/cli/cmd" ];
- 
-@@ -40,6 +42,21 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/glooctl completion zsh)
-   '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckProgramArg = "version";
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v(1\\.[0-9]+\\.[0-9]+)"
-+    ];
-+  };
-+
-   meta = {
-     description = "Unified CLI for Gloo, the feature-rich, Kubernetes-native, next-generation API gateway built on Envoy";
-     mainProgram = "glooctl";
+Changelog: https://github.com/weaviate/weaviate/releases/tag/v1.41.0
+
+- Add `meta.changelog` and `meta.mainProgram`.
+- No `versionCheckHook`: `weaviate --version` is not a flag.
+
+  nixpkgs-review (x86_64-linux): 1 package built: weaviate
+`nixpkgs-review rev adopt-weaviate` on master 05d24ad2a82f
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594440
+base-commit: 1b28390c75d9e526c6788080175890fb8d297ac6
