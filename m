@@ -1,64 +1,53 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katago: modernize
-Date: Sat, 28 Nov 2026 21:06:35 +0000
-Message-ID: <594716.patch.816b10feb907@nixpkgs.nixlore.dev>
-In-Reply-To: <594716@nixpkgs.nixlore.dev>
-References: <594716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pkgs/meta: unregister myself as maintainer for some packages
+Date: Sat, 28 Nov 2026 21:08:01 +0000
+Message-ID: <594717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594716/commits/816b10feb9074f50a03b980de42ffd4ac33e9356
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594717
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ka/katago/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ka/katago/package.nix b/pkgs/by-name/ka/katago/package.nix
-index a4e3452116c1..d5a6491f741b 100644
---- a/pkgs/by-name/ka/katago/package.nix
-+++ b/pkgs/by-name/ka/katago/package.nix
-@@ -47,17 +47,21 @@ stdenv'.mkDerivation rec {
-   pname = "katago";
-   version = "1.16.5";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "lightvector";
-     repo = "katago";
--    rev = "v${version}";
--    sha256 = "sha256-+s4JO6+UMyeSHUqyRFEhJD2kmsdhcydanFWjTqxC1Tc=";
-+    tag = "v${version}";
-+    hash = "sha256-+s4JO6+UMyeSHUqyRFEhJD2kmsdhcydanFWjTqxC1Tc=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
-     makeWrapper
--  ];
-+  ]
-+  ++ lib.optionals (backend == "cuda") [ cudaPackages.cuda_nvcc ];
- 
-   # Included from release 1.16.2:
-   # https://github.com/lightvector/KataGo/commit/9030f72d152da42c1dd03590aa5116993ea842f6
-@@ -80,7 +84,6 @@ stdenv'.mkDerivation rec {
-     [
-       cccl
-       cuda_cudart
--      cuda_nvcc
-       cudnn
-       libcublas
-     ]
-@@ -136,6 +139,7 @@ stdenv'.mkDerivation rec {
-     description = "Go engine modeled after AlphaGo Zero";
-     mainProgram = "katago";
-     homepage = "https://github.com/lightvector/katago";
-+    changelog = "https://github.com/lightvector/KataGo/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.omnipotententity ];
-     platforms = [ "x86_64-linux" ];
+I'm stepping down from maintaining some packages,
+due to lack of time and no longer personally using those.
+3 of those packages (`fishPlugins.{fishtape,fishtape_3,pure}`) are now orphan and open for adoption for maintainership.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594717
+base-commit: 56b5196a7e7a7c992ba022a8f88f91cc0c7d5254
