@@ -1,41 +1,57 @@
-From: "Moraxyc" <i@qaq.li>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: fix statx build on musl
-Date: Sat, 28 Nov 2026 17:11:06 +0000
-Message-ID: <594641.patch.6cc5add6cc0b@nixpkgs.nixlore.dev>
-In-Reply-To: <594641@nixpkgs.nixlore.dev>
-References: <594641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pomerium: 0.33.4 -> 0.34.2
+Date: Sat, 28 Nov 2026 17:13:22 +0000
+Message-ID: <594642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594641/commits/6cc5add6cc0b1f22532b4a36ad34d7eaaac03cdd
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594642
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Update Pomerium to 0.34.2.
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 58debff2a0e1..ca3d72ea421f 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -42,12 +42,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-H8uzTohV30NU1wYhr/WXN76g1zDqGEzRE5QZcmcM7Jc=";
-   };
- 
--  # Fix build with linux-headers 7.3
-   patches = [
-+    # Fix build with linux-headers 7.3
-     (fetchpatch {
-       url = "https://github.com/koverstreet/bcachefs-tools/commit/adef3bf68249ac674ddc2cbdfe8c7d0d153e15a8.diff";
-       hash = "sha256-nQsL+1fTQ4ltVyTIwIpO9z9nS66Dtr6WTepBZQ0phL8=";
-     })
-+    # Fix build on musl
-+    (fetchpatch {
-+      url = "https://github.com/koverstreet/bcachefs-tools/commit/81ccf018e0d863447d43362e63a9be96eff081a3.diff";
-+      hash = "sha256-82/jWfLM0weBExWD9gcM9lMbMJ3gtkitBkcN20zlRrc=";
-+    })
-   ];
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+* https://github.com/pomerium/pomerium/releases/tag/v0.34.2
+* https://github.com/pomerium/pomerium/releases/tag/v0.34.1
+* https://github.com/pomerium/pomerium/releases/tag/v0.34.0
+* https://github.com/pomerium/pomerium/releases/tag/v0.33.6
+* https://github.com/pomerium/pomerium/releases/tag/v0.33.5
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594642
+base-commit: 45981ac6804d7d5831b4bc5d7a4f87541483a2cd
