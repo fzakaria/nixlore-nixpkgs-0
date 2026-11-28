@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioengiebelgium: 0.8.2 -> 0.14.0
-Date: Sat, 28 Nov 2026 18:38:34 +0000
-Message-ID: <594084.merged.1795891114@nixpkgs.nixlore.dev>
-In-Reply-To: <594084@nixpkgs.nixlore.dev>
-References: <594084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tutanota-desktop: 361.261006.0 -> 371.261123.0 + new maintainer
+Date: Sat, 28 Nov 2026 20:31:22 +0000
+Message-ID: <594095.merged.1795897882@nixpkgs.nixlore.dev>
+In-Reply-To: <594095@nixpkgs.nixlore.dev>
+References: <594095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594084
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594095
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9955bc89a77741c5b6f7f51cb18e1ea2f3a4a364.
+Merged into master as 9de57ddbd4f8f6001f08020a2db0187e2e499888.
