@@ -1,30 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs: 9.2.13 -> 9.2.14
-Date: Sat, 28 Nov 2026 10:10:00 +0000
-Message-ID: <594524.c7237714839@nixpkgs.nixlore.dev>
-In-Reply-To: <594524@nixpkgs.nixlore.dev>
-References: <594524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] juju: 4.0.15 -> 4.0.16
+Date: Sat, 28 Nov 2026 10:14:58 +0000
+Message-ID: <594528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594524#issuecomment-7237714839
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594528
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #585250.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 594524`
-Commit: `71caa3ad787577f0f3d441e6f9b7084e241332c2`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.yalexs
-- python313Packages.yalexs
-- tests.home-assistant-components.august
-- tests.home-assistant-components.yale
+GitHub: https://github.com/NixOS/nixpkgs/pull/594528
+base-commit: 9730d9052de3ce9d12b3f8b872fe834ef27746a7
