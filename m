@@ -1,47 +1,38 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "LeviLovie" <LeviLovie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbgate: use finalAttrs
-Date: Sat, 28 Nov 2026 13:54:26 +0000
-Message-ID: <594576.patch.d76731dbe5a5@nixpkgs.nixlore.dev>
-In-Reply-To: <594576@nixpkgs.nixlore.dev>
-References: <594576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arris: init at 2.002
+Date: Sat, 28 Nov 2026 13:54:56 +0000
+Message-ID: <594577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594576/commits/d76731dbe5a5241e1c2acb9e5a1cf9015b6185bb
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594577
+X-GitHub-Login: LeviLovie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbgate/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Added the [Arris font](https://github.com/huntrontrakkr/arris-type) developed by [Wade Hunter](https://github.com/huntrontrakkr).
 
-diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
-index 83724d22158b..9b658837188d 100644
---- a/pkgs/by-name/db/dbgate/package.nix
-+++ b/pkgs/by-name/db/dbgate/package.nix
-@@ -70,10 +70,7 @@ if stdenv.hostPlatform.isDarwin then
-     '';
-   }
- else
--  let
--    appimageContents = appimageTools.extract { inherit pname src version; };
--  in
--  appimageTools.wrapType2 {
-+  appimageTools.wrapType2 (finalAttrs: {
-     inherit
-       pname
-       version
-@@ -83,9 +80,9 @@ else
-       ;
- 
-     extraInstallCommands = ''
--      install -Dm644 ${appimageContents}/dbgate.desktop -t $out/share/applications
-+      install -Dm644 ${finalAttrs.contents}/dbgate.desktop -t $out/share/applications
-       substituteInPlace $out/share/applications/dbgate.desktop \
-         --replace-warn "Exec=AppRun --no-sandbox" "Exec=dbgate"
--      cp -r ${appimageContents}/usr/share/icons $out/share
-+      cp -r ${finalAttrs.contents}/usr/share/icons $out/share
-     '';
--  }
-+  })
+## Things done
+
+Added a `package.nix` for the font in `pkgs/by-name/ar/arris/`.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested:
+  - [x] Built `arris` and `arris.webfont`.
+  - [x] Formatted with `nixfmt`.
+  - [x] Ran `nixpkgs-hammering` (`no-build-output` notice only).
+  - [ ] Ran `nixpkgs-review` on this PR.
+  
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594577
+base-commit: b7ff91e6a4abdbff434fc263b02cd4ff15e7b676
