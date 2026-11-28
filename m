@@ -1,49 +1,59 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "Sachin Sankar" <mail.sachinsankar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] localsend-cli: init at 1.19.0
-Date: Sat, 28 Nov 2026 21:53:56 +0000
-Message-ID: <594735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] localsend-cli: init at 1.19.0
+Date: Sat, 28 Nov 2026 21:53:57 +0000
+Message-ID: <594735.patch.10447e50cf28@nixpkgs.nixlore.dev>
+In-Reply-To: <594735@nixpkgs.nixlore.dev>
+References: <594735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594735/commits/10447e50cf28058d0ac543341bf341edf9badfec
 X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594735
-base-commit: e81bf3c12f101fc514dc29612d1c148436cb2bf4
+ pkgs/by-name/lo/localsend-cli/package.nix | 34 +++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/lo/localsend-cli/package.nix
+
+diff --git a/pkgs/by-name/lo/localsend-cli/package.nix b/pkgs/by-name/lo/localsend-cli/package.nix
+new file mode 100644
+index 000000000000..41b5f7a47a31
+--- /dev/null
++++ b/pkgs/by-name/lo/localsend-cli/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "localsend-cli";
++  version = "1.19.0";
++
++  src = fetchFromGitHub {
++    owner = "localsend";
++    repo = "localsend";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9HDKDdYhiDow71C3xlgkBNnTFKM18QoTa3YADh6Dz88=";
++  };
++
++  cargoHash = "sha256-Wkkn+gpYcvmYTVejwuq9PfVsfFm3IwwZQpRUuC7Ir8M=";
++
++  buildAndTestSubdir = "cli";
++
++  meta = {
++    description = "Open source cross-platform alternative to AirDrop, CLI version.";
++    homepage = "https://localsend.org/";
++    donationPage = "https://localsend.org/donate";
++    downloadPage = "https://github.com/localsend/localsend/releases";
++    changelog = "https://github.com/localsend/localsend/blob/HEAD/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    mainProgram = "localsend-cli";
++    maintainers = with lib.maintainers; [
++      sachin-sankar
++    ];
++  };
++})
