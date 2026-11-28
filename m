@@ -1,49 +1,60 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] styx-cli: 1.0.1 -> 4.0.0
-Date: Sat, 28 Nov 2026 21:15:58 +0000
-Message-ID: <594722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] styx-cli: 1.0.1 -> 4.0.0
+Date: Sat, 28 Nov 2026 21:15:59 +0000
+Message-ID: <594722.patch.e52bb764b031@nixpkgs.nixlore.dev>
+In-Reply-To: <594722@nixpkgs.nixlore.dev>
+References: <594722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594722/commits/e52bb764b031043192117251527d14c315513036
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594722
-base-commit: 9f32afd6a7377564024100b6b074bbe4453ba1c2
+ pkgs/by-name/st/styx-cli/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/st/styx-cli/package.nix b/pkgs/by-name/st/styx-cli/package.nix
+index 495714be7e3f..5cccb344c4d1 100644
+--- a/pkgs/by-name/st/styx-cli/package.nix
++++ b/pkgs/by-name/st/styx-cli/package.nix
+@@ -8,29 +8,27 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "styx-cli";
+-  version = "1.0.1";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bearcove";
+     repo = "styx";
+     tag = "styx-cli-v${finalAttrs.version}";
+-    hash = "sha256-1XS1voPdqr2GJSsOdm93alknS5vwdoFi1WF9bzMCf0o=";
++    hash = "sha256-uvOUKbJUTDy9ejJI47Zl3JYi8YNISWWeC/IBjxRK47U=";
+   };
+ 
+-  cargoHash = "sha256-7eqw0Qjj2VV2KYGSOVoLl8nyuMCTMpLte2lVL7MQPpI=";
++  postPatch = ''
++    patchShebangs ./scripts
++  '';
++
++  cargoHash = "sha256-9HJ6snG4+naBa2c0j+hAXUNnaEfzTaLZ7eU/XYCiCSQ=";
+ 
+   cargoBuildFlags = [
+     "--package"
+     "styx-cli"
+   ];
+ 
+-  checkFlags = [
+-    # These tests don't like nix's build environment
+-    "--skip=error::tests::test_missing_field_diagnostic"
+-    "--skip=error::tests::test_unknown_field_diagnostic"
+-    "--skip=error::tests::test_ariadne_config_respects_no_color_env"
+-    "--skip=error::tests::test_invalid_scalar_diagnostic"
+-  ];
++  useNextest = true;
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
