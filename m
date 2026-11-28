@@ -1,42 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] superfile: 1.6.0 -> 1.6.1
-Date: Sat, 28 Nov 2026 10:38:53 +0000
-Message-ID: <591404.c7238031315@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 10:41:10 +0000
+Message-ID: <591404.c7238055425@nixpkgs.nixlore.dev>
 In-Reply-To: <591404@nixpkgs.nixlore.dev>
 References: <591404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591404#issuecomment-7238031315
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591404#issuecomment-7238055425
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+```
+  superfile> --- FAIL: TestFileDelete (1.05s)
+  superfile>     --- FAIL: TestFileDelete/Move_to_trash (1.02s)
+  superfile>         model_file_operations_test.go:314:
+  superfile>              Error Trace:    /nix/build/nix-7721-2393041378/source/src/internal/model_file_operations_test.go:314
+  superfile>              Error:          Condition never satisfied
+  superfile>              Test:           TestFileDelete/Move_to_trash
+  superfile>              Messages:       File never removed from original location
+  superfile>         model_file_operations_test.go:322:
+  superfile>              Error Trace:    /nix/build/nix-7721-2393041378/source/src/internal/model_file_operations_test.go:322
+  superfile>              Error:          Not equal:
+  superfile>                              expected: false
+  superfile>                              actual  : true
+  superfile>              Test:           TestFileDelete/Move_to_trash
+  superfile>              Messages:       Existence in trash status should be expected only of not permanently deleted
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 591404`
-Commit: [`f64495f9298454f2d5755c92a77294f08b7cfcc2`](https://github.com/NixOS/nixpkgs/commit/f64495f9298454f2d5755c92a77294f08b7cfcc2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f64495f9298454f2d5755c92a77294f08b7cfcc2..pull/591404/head))
-Merge: [`30d27ef6839f4a1d12291448c191d3be8803a75a`](https://github.com/NixOS/nixpkgs/commit/30d27ef6839f4a1d12291448c191d3be8803a75a)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/46135586202/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- superfile
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- superfile
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- superfile
+```
