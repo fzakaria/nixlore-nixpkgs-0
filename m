@@ -1,31 +1,15 @@
-From: "Andre (Kay)" <kaayzouee@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] antlr3_5: add kaayzouee as maintainer
-Date: Sat, 28 Nov 2026 20:17:58 +0000
-Message-ID: <594697.patch.f34136e68e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <594697@nixpkgs.nixlore.dev>
-References: <594697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: update vavakado
+Date: Sat, 28 Nov 2026 20:19:30 +0000
+Message-ID: <594694.merged.1795897170@nixpkgs.nixlore.dev>
+In-Reply-To: <594694@nixpkgs.nixlore.dev>
+References: <594694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594697/commits/f34136e68e3cf755ef7b042c2d34854ad841adc2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594694
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ce84ebd85a1a2af162349a349e1926a40ea1e5d)
----
- pkgs/by-name/an/antlr3_5/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/an/antlr3_5/package.nix b/pkgs/by-name/an/antlr3_5/package.nix
-index 390c03f9c32b..678910f093ab 100644
---- a/pkgs/by-name/an/antlr3_5/package.nix
-+++ b/pkgs/by-name/an/antlr3_5/package.nix
-@@ -55,6 +55,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
--    maintainers = [ lib.maintainers.workflow ];
-+    maintainers = [ lib.maintainers.kaayzouee ];
-   };
- }
+Merged into release-26.05 as 19fb5e3e15343b164a5f734d34d0730d6127ef5f.
