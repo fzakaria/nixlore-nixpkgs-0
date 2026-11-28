@@ -1,32 +1,24 @@
-From: "elysia" <3302843873@qq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netease-cloud-music: fix package checks
-Date: Sat, 28 Nov 2026 02:06:34 +0000
-Message-ID: <594425.patch.7617e65661b4@nixpkgs.nixlore.dev>
-In-Reply-To: <594425@nixpkgs.nixlore.dev>
-References: <594425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] .github: Bump actions/create-github-app-token from 3.3.0 to 3.4.0
+Date: Sat, 28 Nov 2026 02:12:44 +0000
+Message-ID: <594426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594425/commits/7617e65661b45591b3989f4c8b43ddfcd3001e2b
-X-GitHub-Login: NikoPit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.2-sol)
----
- pkgs/by-name/ne/netease-cloud-music/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #594063.
 
-diff --git a/pkgs/by-name/ne/netease-cloud-music/package.nix b/pkgs/by-name/ne/netease-cloud-music/package.nix
-index 6d6626b6d351..c32284b79199 100644
---- a/pkgs/by-name/ne/netease-cloud-music/package.nix
-+++ b/pkgs/by-name/ne/netease-cloud-music/package.nix
-@@ -22,6 +22,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   dontUnpack = true;
-   dontStrip = true;
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   nativeBuildInputs = [ _7zz ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594426
+base-commit: d605063115129a012418f712ddbb6e7d938af797
