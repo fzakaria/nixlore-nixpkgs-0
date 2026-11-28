@@ -1,58 +1,24 @@
-From: "Daniel Trnka" <daniel.trnka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] part-db: 2.20.4 -> 2.21.2
-Date: Sat, 28 Nov 2026 12:02:26 +0000
-Message-ID: <594551.patch.6099cb1363ba@nixpkgs.nixlore.dev>
-In-Reply-To: <594551@nixpkgs.nixlore.dev>
-References: <594551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.maxminddb: 1.14.0 -> 1.15.0
+Date: Sat, 28 Nov 2026 12:03:10 +0000
+Message-ID: <594552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594551/commits/6099cb1363baaeabe52eb53c16c97553dfca4df4
-X-GitHub-Login: trnila
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/part-db/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594280.
 
-diff --git a/pkgs/by-name/pa/part-db/package.nix b/pkgs/by-name/pa/part-db/package.nix
-index de30ff6b5ece..ef58d1bf4718 100644
---- a/pkgs/by-name/pa/part-db/package.nix
-+++ b/pkgs/by-name/pa/part-db/package.nix
-@@ -16,7 +16,7 @@
- }:
- let
-   pname = "part-db";
--  version = "2.20.4";
-+  version = "2.21.2";
- 
-   srcWithVendor = php.buildComposerProject2 {
-     inherit pname version;
-@@ -25,7 +25,7 @@ let
-       owner = "Part-DB";
-       repo = "Part-DB-server";
-       tag = "v${version}";
--      hash = "sha256-jy78fZPXIoXHTrN3a17GOfEjGlzks0c5sSDYBK+NJ14=";
-+      hash = "sha256-9kZcqsxQzLUSaCWKub0SKjUYQedLsRzL+9+vNQZ27rY=";
-     };
- 
-     php = php.buildEnv {
-@@ -38,7 +38,7 @@ let
-       );
-     };
- 
--    vendorHash = "sha256-k6qQZ7SnqeS0LkZBLS3SllXhLGXeI9bf+hdJjr5+5y8=";
-+    vendorHash = "sha256-iRDEy+509opV9UERuygnrlvotsXr5vTkZaUi+aaGbA4=";
- 
-     # Upstream composer.json file is missing the description field
-     composerStrictValidation = false;
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-z0bwuL9FwqE5kDRdBh12yofhQ3eaMX0HrLxlK6xQIVc=";
-+    hash = "sha256-oJwzGrT8czSVpX+8VUFUD4P9r5Udg5Fqr5QWj8AWnDQ=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594552
+base-commit: 897ca02a896bce7ad34e56d52a397c8f4e2da933
