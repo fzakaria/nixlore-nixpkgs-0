@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.11] oxidized-exporter: init at 1.1.0
-Date: Sat, 28 Nov 2026 23:20:30 +0000
-Message-ID: <594362.merged.1795908030@nixpkgs.nixlore.dev>
-In-Reply-To: <594362@nixpkgs.nixlore.dev>
-References: <594362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augustus-go: 0.14.38 -> 0.14.57
+Date: Sat, 28 Nov 2026 23:20:51 +0000
+Message-ID: <594404.r6100516645@nixpkgs.nixlore.dev>
+In-Reply-To: <594404@nixpkgs.nixlore.dev>
+References: <594404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594362
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594404#pullrequestreview-6100516645
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 9c384c8d62cb4742f20c86db7dbc1f86ef4cd012.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
