@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnused: set enableParallelBuilding
-Date: Sat, 28 Nov 2026 04:19:47 +0000
-Message-ID: <594341.merged.1795839587@nixpkgs.nixlore.dev>
-In-Reply-To: <594341@nixpkgs.nixlore.dev>
-References: <594341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 06.03.06 -> 06.03.09
+Date: Sat, 28 Nov 2026 05:57:16 +0000
+Message-ID: <594378.r6096177133@nixpkgs.nixlore.dev>
+In-Reply-To: <594378@nixpkgs.nixlore.dev>
+References: <594378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594341
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594378#pullrequestreview-6096177133
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 92ef07f46e6255b83afc048727797d436091a725.
+Approved.
+
+Reviewed-by: afh <afh@users.noreply.github.com>
