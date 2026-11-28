@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.maxminddb: 1.14.0 -> 1.15.0
-Date: Sat, 28 Nov 2026 12:03:12 +0000
-Message-ID: <594280.c7238959502@nixpkgs.nixlore.dev>
-In-Reply-To: <594280@nixpkgs.nixlore.dev>
-References: <594280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] discourse: 2026.10.2 -> 2026.10.3
+Date: Sat, 28 Nov 2026 12:44:31 +0000
+Message-ID: <594359.r6097835165@nixpkgs.nixlore.dev>
+In-Reply-To: <594359@nixpkgs.nixlore.dev>
+References: <594359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594280#issuecomment-7238959502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594359#pullrequestreview-6097835165
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594552
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
