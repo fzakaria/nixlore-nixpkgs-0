@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.alibabacloud-*: updates
-Date: Sat, 28 Nov 2026 09:22:47 +0000
-Message-ID: <594506.c7237200717@nixpkgs.nixlore.dev>
-In-Reply-To: <594506@nixpkgs.nixlore.dev>
-References: <594506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.2.49 -> 2.3.3
+Date: Sat, 28 Nov 2026 09:23:18 +0000
+Message-ID: <594507.c7237206472@nixpkgs.nixlore.dev>
+In-Reply-To: <594507@nixpkgs.nixlore.dev>
+References: <594507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594506#issuecomment-7237200717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594507#issuecomment-7237206472
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 594506`
-Commit: `6642848b9c6d0d4e8f44eb112ef97f7db4dbe543`
+Command: `nixpkgs-review pr 594507`
+Commit: `d6193f6d3350d03ce622848cf12304c36840fd10`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 25 packages built:
+  ✅ 29 packages built:
 
-- python314Packages.alibabacloud-actiontrail20200706
-- python314Packages.alibabacloud-ecs20140526
-- python314Packages.alibabacloud-gateway-pop
-- python314Packages.alibabacloud-oss20190517
-- python314Packages.alibabacloud-ram20150501
-- python314Packages.alibabacloud-rds20140815
-- python314Packages.alibabacloud-sas20181203
-- python314Packages.alibabacloud-sls20201230
-- python314Packages.alibabacloud-sts20150401
-- python314Packages.alibabacloud-tea-openapi
-- python314Packages.alibabacloud-vpc20160428
-- python314Packages.alibabacloud-cs20151215
-- python313Packages.alibabacloud-tea-openapi
-- python313Packages.alibabacloud-gateway-pop
-- python313Packages.alibabacloud-ecs20140526
-- python313Packages.alibabacloud-sas20181203
-- python313Packages.alibabacloud-rds20140815
-- python313Packages.alibabacloud-ram20150501
-- python313Packages.alibabacloud-vpc20160428
-- python313Packages.alibabacloud-sls20201230
-- python313Packages.alibabacloud-cs20151215
-- prowler
-- python313Packages.alibabacloud-actiontrail20200706
-- python313Packages.alibabacloud-oss20190517
-- python313Packages.alibabacloud-sts20150401
+- python313Packages.fastcore
+- python313Packages.fastgit
+- python313Packages.apswutils
+- python313Packages.fastlite
+- python314Packages.fastcore
+- python314Packages.apswutils
+- python314Packages.fastgit
+- python314Packages.fastlite
+- python314Packages.execnb
+- ghdorker
+- python314Packages.fasttransform
+- python314Packages.fasttransport
+- python314Packages.ghapi
+- python313Packages.fasttransform
+- python313Packages.execnb
+- python314Packages.fastspec
+- python314Packages.nbdev
+- python313Packages.python-fasthtml
+- python313Packages.fastprogress
+- python313Packages.fastdownload
+- python313Packages.fasttransport
+- python313Packages.fastspec
+- python313Packages.ghapi
+- python314Packages.python-fasthtml
+- python314Packages.fastprogress
+- python314Packages.fastdownload
+- python313Packages.nbdev
+- python313Packages.fastai
+- python314Packages.fastai
