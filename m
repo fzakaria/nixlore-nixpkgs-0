@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.looptime: disable failing time-based tests on all platforms
-Date: Sat, 28 Nov 2026 00:24:10 +0000
-Message-ID: <593891.c7230883815@nixpkgs.nixlore.dev>
-In-Reply-To: <593891@nixpkgs.nixlore.dev>
-References: <593891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
+Date: Sat, 28 Nov 2026 02:29:52 +0000
+Message-ID: <593936.rc4725067573@nixpkgs.nixlore.dev>
+In-Reply-To: <593936.patch.13a0fceda8f8@nixpkgs.nixlore.dev>
+References: <593936@nixpkgs.nixlore.dev> <593936.patch.13a0fceda8f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593891#issuecomment-7230883815
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4725067573
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disnake error is pre-existing: https://hydra.nixos.org/build/354778105
+> diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  libusb1,
+> +  qt6,
+> +  pkg-config,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "odin4";
+> +  version = "7.3.0";
+
+bump
