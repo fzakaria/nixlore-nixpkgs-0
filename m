@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-11-01 -> 0-unstable-2026-11-27
-Date: Sat, 28 Nov 2026 15:56:43 +0000
-Message-ID: <594574.merged.1795881403@nixpkgs.nixlore.dev>
-In-Reply-To: <594574@nixpkgs.nixlore.dev>
-References: <594574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-language-server: migrate to by-name
+Date: Sat, 28 Nov 2026 15:57:31 +0000
+Message-ID: <594588.merged.1795881451@nixpkgs.nixlore.dev>
+In-Reply-To: <594588@nixpkgs.nixlore.dev>
+References: <594588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594588
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e59cbc0e7cce3080da7646990ec587a26c26253.
+Merged into master as 2430845021a91e9f24e19fb5111b480c70c06cab.
