@@ -1,47 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "trnila" <trnila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: 4.3.2 -> 4.4.0
-Date: Sat, 28 Nov 2026 12:02:01 +0000
-Message-ID: <594544.c7238945869@nixpkgs.nixlore.dev>
-In-Reply-To: <594544@nixpkgs.nixlore.dev>
-References: <594544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] part-db: 2.20.4 -> 2.21.2
+Date: Sat, 28 Nov 2026 12:02:25 +0000
+Message-ID: <594551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594544#issuecomment-7238945869
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594551
+X-GitHub-Login: trnila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/Part-DB/Part-DB-server/compare/v2.20.4...v2.21.2
+Changelog: https://github.com/Part-DB/Part-DB-server/releases/tag/v2.21.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 594544`
-Commit: [`143470770a66c18efc877f3cb0a426c131e6c30e`](https://github.com/NixOS/nixpkgs/commit/143470770a66c18efc877f3cb0a426c131e6c30e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/143470770a66c18efc877f3cb0a426c131e6c30e..pull/594544/head))
-Merge: [`3a69b6320672e017c6958e353c5eb5ff895412cb`](https://github.com/NixOS/nixpkgs/commit/3a69b6320672e017c6958e353c5eb5ff895412cb)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/46140756447/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
+GitHub: https://github.com/NixOS/nixpkgs/pull/594551
+base-commit: 89db5ee865dba0736efc680a51a726e7fb4152d7
