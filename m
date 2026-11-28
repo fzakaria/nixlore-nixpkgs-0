@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] limine-install-ng: init at 0.1.0
-Date: Sat, 28 Nov 2026 08:24:36 +0000
-Message-ID: <589509.rc4726195906@nixpkgs.nixlore.dev>
-In-Reply-To: <589509.patch.4f6ad96a3f83@nixpkgs.nixlore.dev>
-References: <589509@nixpkgs.nixlore.dev> <589509.patch.4f6ad96a3f83@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 08:29:48 +0000
+Message-ID: <589509.rc4726209232@nixpkgs.nixlore.dev>
+In-Reply-To: <589509.rc4726195906@nixpkgs.nixlore.dev>
+References: <589509@nixpkgs.nixlore.dev> <589509.rc4726195906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589509#discussion_r4726195906
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589509#discussion_r4726209232
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +#[derive(Debug, Deserialize)]
 > +#[serde(rename_all = "camelCase")]
 
-```suggestion
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-```
-
-So that we don't ignore unknown JSON fields and fail.
+Since we currently need to support both py and rs implementations, I think we should adopt a "best-effort" approach here, furthermore, we must ensure compatibility with legacy generations
