@@ -1,17 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/{initrd-openvpn,incus}: guard glibc-specific paths
-Date: Sat, 28 Nov 2026 15:02:45 +0000
-Message-ID: <594581.c7241155751@nixpkgs.nixlore.dev>
-In-Reply-To: <594581@nixpkgs.nixlore.dev>
-References: <594581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: output manpages
+Date: Sat, 28 Nov 2026 15:03:00 +0000
+Message-ID: <594578.merged.1795878180@nixpkgs.nixlore.dev>
+In-Reply-To: <594578@nixpkgs.nixlore.dev>
+References: <594578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594581#issuecomment-7241155751
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594578
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are you running our incus on non-glibc?
-
-I'm just trying to get musl nixos working for routers and embedded devices, and I've hit quite a few blockers along the way (like this one).
+Merged into master as 0f412941f14685fefbf565a36f4b5c9c8583ceae.
