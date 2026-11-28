@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 17.16.0 -> 17.17.0
-Date: Sat, 28 Nov 2026 17:29:40 +0000
-Message-ID: <594649.patch.9875bf844f10@nixpkgs.nixlore.dev>
-In-Reply-To: <594649@nixpkgs.nixlore.dev>
-References: <594649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.90.0-beta.69 -> 0.90.0-beta.70
+Date: Sat, 28 Nov 2026 17:37:07 +0000
+Message-ID: <594628.c7243155129@nixpkgs.nixlore.dev>
+In-Reply-To: <594628@nixpkgs.nixlore.dev>
+References: <594628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594649/commits/9875bf844f10323a3b48904647a60f656cca8dce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594628#issuecomment-7243155129
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index 36cca3d4a467..769c9294d758 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topgrade";
--  version = "17.16.0";
-+  version = "17.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a2eeivvrjvML8e8varZa3o1xndkpnyCNUDnPim+iV2A=";
-+    hash = "sha256-0erAUiCOl2w6HUPmY1Hj9uwcXc7RAFN1dW+BPKBFnRA=";
-   };
- 
--  cargoHash = "sha256-ioSYCGt/hicvH4Z7EDXcRkrv84cWZBhblP8kBDi5qdA=";
-+  cargoHash = "sha256-FSU/o+vRDUMMjywwoRBZBXTjYDwRv4qQIjvv0HXD3zs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594628`
+Commit: [`460ccdba41d849c6f8ce2bea3d142b8579d6b451`](https://github.com/NixOS/nixpkgs/commit/460ccdba41d849c6f8ce2bea3d142b8579d6b451) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/460ccdba41d849c6f8ce2bea3d142b8579d6b451..pull/594628/head))
+Merge: [`0217905635ba6262caf834833719b78715e69307`](https://github.com/NixOS/nixpkgs/commit/0217905635ba6262caf834833719b78715e69307)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46168946538/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- recomplauncher-unwrapped
