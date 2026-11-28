@@ -1,62 +1,50 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mfaktc: modernize
-Date: Sat, 28 Nov 2026 21:16:08 +0000
-Message-ID: <594724.patch.673251380430@nixpkgs.nixlore.dev>
-In-Reply-To: <594724@nixpkgs.nixlore.dev>
-References: <594724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elpa: fix cuda build, modernize
+Date: Sat, 28 Nov 2026 21:17:32 +0000
+Message-ID: <594725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594724/commits/6732513804305fea5de4de0a3485f20bebf5a52a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594725
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/mf/mfaktc/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mf/mfaktc/package.nix b/pkgs/by-name/mf/mfaktc/package.nix
-index 976a4af5073b..101e794bee7f 100644
---- a/pkgs/by-name/mf/mfaktc/package.nix
-+++ b/pkgs/by-name/mf/mfaktc/package.nix
-@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "mfaktc";
-   version = "0.24.1";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "primesearch";
-     repo = "mfaktc";
-@@ -19,13 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-t1YaNHFndgNJ5VnUXI8cDJ62bBL7M6Q+by2XKlUleyc=";
-   };
- 
--  enableParallelBuilding = true;
--  buildInputs = [
-+  nativeBuildInputs = [
-+    autoAddDriverRunpath
-     cudaPackages.cuda_nvcc
-+  ];
-+
-+  buildInputs = [
-     cudaPackages.cuda_cudart
--    autoAddDriverRunpath
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   makeFlags = [
-     "-C"
-     "src"
-@@ -55,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/primesearch/mfaktc";
-     downloadPage = "https://github.com/primesearch/mfaktc/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/primesearch/mfaktc/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [ dstremur ];
-     license = lib.licenses.gpl3Plus;
-     platforms = [ "x86_64-linux" ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594725
+base-commit: 9f32afd6a7377564024100b6b074bbe4453ba1c2
