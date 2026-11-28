@@ -1,15 +1,17 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: Try url list if flat hash does not match
-Date: Fri, 27 Nov 2026 12:50:27 +0000
-Message-ID: <583813.c7218737509@nixpkgs.nixlore.dev>
-In-Reply-To: <583813@nixpkgs.nixlore.dev>
-References: <583813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codelite: init at 18.5.0
+Date: Sat, 28 Nov 2026 11:02:59 +0000
+Message-ID: <583836.r6097362287@nixpkgs.nixlore.dev>
+In-Reply-To: <583836@nixpkgs.nixlore.dev>
+References: <583836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583813#issuecomment-7218737509
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583836#pullrequestreview-6097362287
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I have now found out that this PR breaks mirrors entirely. I don't yet know what exactly causes this. Don't merge yet
+Changes requested.
+
+Hello, thanks for your contribution to nixpkgs. The description looks to be mostly LLM generated. You have not read the contributing guidelines, as this PR is not tagged in the correct way. Without proper disclosure, this goes against our [community guidelines](https://github.com/NixOS/nixpkgs/blob/e0962eb971d9d404dcc76c9d7875b366df969113/CONTRIBUTING.md#transparency).
