@@ -1,15 +1,27 @@
-From: "ChrisX101010" <ChrisX101010@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mcp-server-*: 2.5.0 -> 2.6.0
-Date: Sun, 29 Nov 2026 17:14:27 +0000
-Message-ID: <595112.c7259534276@nixpkgs.nixlore.dev>
-In-Reply-To: <595112@nixpkgs.nixlore.dev>
-References: <595112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] flatcc: fix CVE-2026-116734
+Date: Sun, 29 Nov 2026 17:14:44 +0000
+Message-ID: <595123.c7259538015@nixpkgs.nixlore.dev>
+In-Reply-To: <595123@nixpkgs.nixlore.dev>
+References: <595123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595112#issuecomment-7259534276
-X-GitHub-Login: ChrisX101010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595123#issuecomment-7259538015
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, and sorry for removing the PR template. I've restored it and updated all six MCP servers that share the same upstream source to 2.6.0. (Translated with Codex.)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595123`
+Commit: `2b54a2717ce115b7f3ebac23838d68de5f139447`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- flatcc
