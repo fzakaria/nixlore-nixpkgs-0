@@ -1,17 +1,17 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] wrangler: 4.156.0 -> 4.168.0
-Date: Sun, 29 Nov 2026 03:24:11 +0000
-Message-ID: <594856.r6101230049@nixpkgs.nixlore.dev>
-In-Reply-To: <594856@nixpkgs.nixlore.dev>
-References: <594856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ci: warn about merge commits in pull requests
+Date: Sun, 29 Nov 2026 03:24:35 +0000
+Message-ID: <594860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594856#pullrequestreview-6101230049
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594860
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport of #585847
 
-Reviewed-by: VlaDexa <VlaDexa@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594860
+base-commit: c1859f83d0a6562adcc8a9c636bcf85a45590289
