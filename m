@@ -1,46 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ZackaryLoevseth" <ZackaryLoevseth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nanosaur, nanosaur2: fix updateScript, update to latest, add maintainer
-Date: Sun, 29 Nov 2026 14:38:28 +0000
-Message-ID: <595057.c7257461092@nixpkgs.nixlore.dev>
-In-Reply-To: <595057@nixpkgs.nixlore.dev>
-References: <595057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] freeswitch: 1.11.1 -> 1.11.4, sofia_sip: 1.13.17 -> 1.13.19, spandsp3: 3.0.0 -> 3.1.1
+Date: Sun, 29 Nov 2026 14:40:23 +0000
+Message-ID: <595060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595057#issuecomment-7257461092
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595060
+X-GitHub-Login: ZackaryLoevseth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Closes #584399
+Closes #590384
+Closes #574383
+Depends on #590125
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 595057`
-Commit: [`e9910e246029e817dd16ad0e7835f929e6a83120`](https://github.com/NixOS/nixpkgs/commit/e9910e246029e817dd16ad0e7835f929e6a83120) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9910e246029e817dd16ad0e7835f929e6a83120..pull/595057/head))
-Merge: [`b51b4f6040c58c5e8b0928240dfd9c8bca80cb74`](https://github.com/NixOS/nixpkgs/commit/b51b4f6040c58c5e8b0928240dfd9c8bca80cb74)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46273335730/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- nanosaur2
-- nanosaur
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- nanosaur
-- nanosaur2
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/595060
+base-commit: 0f0edce4d74196c39450be072cffd6cf4e4c8e6f
