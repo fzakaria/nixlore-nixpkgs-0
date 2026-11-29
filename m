@@ -1,33 +1,52 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llrCUDA: modernize
-Date: Sun, 29 Nov 2026 01:03:56 +0000
-Message-ID: <594822.patch.8afc35f6645a@nixpkgs.nixlore.dev>
-In-Reply-To: <594822@nixpkgs.nixlore.dev>
-References: <594822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
+Date: Sun, 29 Nov 2026 01:04:04 +0000
+Message-ID: <594823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594822/commits/8afc35f6645a1d70ee3fe5a899cd139f178bf11c
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594823
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ll/llrCUDA/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
+https://github.com/NixOS/nixpkgs/pull/588411#issuecomment-6887511972
 
-diff --git a/pkgs/by-name/ll/llrCUDA/package.nix b/pkgs/by-name/ll/llrCUDA/package.nix
-index 1682362c68c0..7a09565f5b80 100644
---- a/pkgs/by-name/ll/llrCUDA/package.nix
-+++ b/pkgs/by-name/ll/llrCUDA/package.nix
-@@ -12,6 +12,9 @@ backendStdenv.mkDerivation (finalAttrs: {
-   pname = "llrCUDA";
-   version = "4.0.0";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchzip {
-     url = "http://jpenne.free.fr/llr4/llrcuda${
-       builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594823
+base-commit: 44a61c41a14ba00b73c8bbd87bad4220f9314fa6
