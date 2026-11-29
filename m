@@ -1,53 +1,45 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kronosnet: override .gitarchivever after fetch
-Date: Sun, 29 Nov 2026 23:58:01 +0000
-Message-ID: <595301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kronosnet: Override .gitarchivever after fetch
+Date: Sun, 29 Nov 2026 23:58:02 +0000
+Message-ID: <595301.patch.4b19ca135ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <595301@nixpkgs.nixlore.dev>
+References: <595301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595301/commits/4b19ca135ccff0f19a97bb4c04e41602dc794e3a
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kronosnet sets `.gitarchivever export-subst` in its `.gitattributes`, which means that our `fetchFromGitHub` hash changes when they add or remove tags from a commit.
+Kronosnet sets `.gitarchivever export-subst` in its `.gitattributes`,
+which means that our `fetchFromGitHub` hash changes when they add or
+remove tags from a commit.
 
-They removed `stable1-proposed` and `stable1` from `6b8ad8` (the v1.28 release commit), causing a FOD hash mismatch on that older version. For reproducibility, write the tag we used in after the fetch.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+They removed `stable1-proposed` and `stable1` from `6b8ad8` (the v1.28
+release commit), causing a FOD hash mismatch on that older version. For
+reproducibility, overwrite `.gitarchivever` with the tag we used to fetch
+it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595301
-base-commit: 7092679e913ace330bdedc791c04f8d7f377a31f
+ pkgs/by-name/kr/kronosnet/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/kr/kronosnet/package.nix b/pkgs/by-name/kr/kronosnet/package.nix
+index 894f45243e50..ab3e913e27fe 100644
+--- a/pkgs/by-name/kr/kronosnet/package.nix
++++ b/pkgs/by-name/kr/kronosnet/package.nix
+@@ -27,7 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "kronosnet";
+     repo = "kronosnet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mLpHV54BqYmWNjkoNt2v/lu/QfMwkHeMgMUCDEGeUPI=";
++    # Upstream uses `export-subst` to inject the ref names into
++    # `.gitarchivever`, and were previously observed removing published tags.
++    # We write our own .gitarchivever so that FODs remain stable.
++    postFetch = ''
++      echo "ref names: (tag: v${finalAttrs.version})" > "$out/.gitarchivever"
++    '';
++    hash = "sha256-lo+zM6qS+0m3Umtu3MY2hKk5kXkeEioG7fMDa6hpUog=";
+   };
+ 
+   nativeBuildInputs = [
