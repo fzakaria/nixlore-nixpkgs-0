@@ -1,67 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-11-16 -> 0-unstable-2026-11-27
-Date: Sun, 29 Nov 2026 06:16:10 +0000
-Message-ID: <594890.c7251751375@nixpkgs.nixlore.dev>
-In-Reply-To: <594890@nixpkgs.nixlore.dev>
-References: <594890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponysay: refactor; add ulysseszhan to maintainers
+Date: Sun, 29 Nov 2026 06:18:01 +0000
+Message-ID: <594908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594890#issuecomment-7251751375
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594908
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+#576945 (cc @iedame)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+## Things done
 
-Command: `nixpkgs-review pr 594890`
-Commit: [`f793a2d9c29abb8b3300bccd1ee50dda04d2f567`](https://github.com/NixOS/nixpkgs/commit/f793a2d9c29abb8b3300bccd1ee50dda04d2f567) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f793a2d9c29abb8b3300bccd1ee50dda04d2f567..pull/594890/head))
-Merge: [`c0a9e2c5d466adf1c9c14e348c49c152391b9329`](https://github.com/NixOS/nixpkgs/commit/c0a9e2c5d466adf1c9c14e348c49c152391b9329)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46229723971/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/kmppm2xdnzjpvsla11qp6fqjbxs7g7cp-retroarch-with-cores-1.22.2 \
-  /nix/store/l635v9vdhalfx1hlwvp5y4ys0bara5bk-libretro-stella-0-unstable-2026-11-27 \
-  /nix/store/5spd1k7vrppn0m04nhj6n56s1w6jd3la-retroarch-with-cores-1.22.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/lwpcsyffqpqdds1nsbd0rky12niknv1h-retroarch-with-cores-1.22.2 \
-  /nix/store/p1l7c4fr7kqjfzc4zgymsvg36dw335bm-retroarch-with-cores-1.22.2 \
-  /nix/store/b2bb2kj94dna831imns3m14f2qydyjdg-libretro-stella-0-unstable-2026-11-27
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libretro.stella
-- retroarch-free
-- retroarch-full
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libretro.stella
-- retroarch-free
-- retroarch-full
+GitHub: https://github.com/NixOS/nixpkgs/pull/594908
+base-commit: eacd4cf5374d8382807418ca268d349febc6359c
