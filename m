@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ibm-cloud_ibm: 2.9.0 -> 2.10.0
-Date: Sun, 29 Nov 2026 21:22:36 +0000
-Message-ID: <595141.merged.1795987356@nixpkgs.nixlore.dev>
-In-Reply-To: <595141@nixpkgs.nixlore.dev>
-References: <595141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jbigkit: Pin commit hashes from Arch Linux gitlab
+Date: Sun, 29 Nov 2026 21:23:32 +0000
+Message-ID: <595231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595141
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595231
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cd474d266c5d4b4abc1b6dde9ef482edf780590.
+The patches are not present on upstream's `main`, so get them from an earlier commit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595231
+base-commit: dced86f9710532f23cab659ac2730d795831bf23
