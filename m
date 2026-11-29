@@ -1,17 +1,32 @@
-From: "jennifgcrl" <jennifgcrl@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: 2.32.1 -> 2.36.0
-Date: Sun, 29 Nov 2026 04:35:03 +0000
-Message-ID: <594317.r6101416316@nixpkgs.nixlore.dev>
-In-Reply-To: <594317@nixpkgs.nixlore.dev>
-References: <594317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: enable __structuredAttrs
+Date: Sun, 29 Nov 2026 07:45:46 +0000
+Message-ID: <594289.c7252674889@nixpkgs.nixlore.dev>
+In-Reply-To: <594289@nixpkgs.nixlore.dev>
+References: <594289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594317#pullrequestreview-6101416316
-X-GitHub-Login: jennifgcrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594289#issuecomment-7252674889
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jennifgcrl <jennifgcrl@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594289`
+Commit: `7fde355a4c18e900b4f72a39b16b1367f9c39040`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-vulkan
+- ollama-rocm
+- chatd
+- alpaca
