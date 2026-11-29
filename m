@@ -1,15 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnetcdf: 1.14.1 -> 1.15.1
-Date: Tue, 24 Nov 2026 17:33:31 +0000
-Message-ID: <590001.merged.1795541611@nixpkgs.nixlore.dev>
-In-Reply-To: <590001@nixpkgs.nixlore.dev>
-References: <590001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: Allow using fallocate for swapfiles
+Date: Sun, 29 Nov 2026 12:34:56 +0000
+Message-ID: <589996.rc4731397914@nixpkgs.nixlore.dev>
+In-Reply-To: <589996.rc4642879680@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev> <589996.rc4642879680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590001
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r4731397914
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b06737e0c7f3ae3b0f1a84593ca18e12ad8e691f.
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -311,9 +322,19 @@ in
+>                      truncate --size 0 "$DEVICE"
+>                      chattr +C "$DEVICE" 2>/dev/null || true
+>  
+> -                    echo "Creating swap file using dd and mkswap."
+>                      mkdir -p "$(dirname "$DEVICE")"
+> -                    dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+> +                    ${
+> +                      if sw.isDevice || sw.zeroize then
+
+I'd missed this as well, but as it turns out, the current implementation already avoids using `dd` for devices entirely via `! -b`:
+
+```bash
+if [[ ! -b "$DEVICE" && "${toString sw.size}" != "$currentSize" ]]; then
+  # ...
+fi
+```
+
+I've removed `sw.isDevice` from the conditional and adapted the option to take an enum instead, and I've also improved the description.
