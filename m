@@ -1,33 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Sun, 29 Nov 2026 00:00:32 +0000
-Message-ID: <566470.rc4729327428@nixpkgs.nixlore.dev>
-In-Reply-To: <566470.rc4726521687@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev> <566470.rc4726521687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drumkv1: 1.4.3 -> 1.5.2
+Date: Sun, 29 Nov 2026 03:19:16 +0000
+Message-ID: <566263.merged.1795922356@nixpkgs.nixlore.dev>
+In-Reply-To: <566263@nixpkgs.nixlore.dev>
+References: <566263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4729327428
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566263
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +      }
-> +      (lib.mkIf (cfg.user == "t3code") {
-> +        isNormalUser = true;
-> +        description = "T3 Code user";
-> +      })
-> +    ];
-> +
-> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-
-> shouldn't this be a blanket rule for localhost on firefox/librewolf module if anything?
-
-It's a common pattern in Nixpkgs: <https://github.com/NixOS/nixpkgs/blob/2ced669bc364aaadc953d5891c0d3edb6f521a00/nixos/modules/programs/ente-auth.nix#L18>
-
-> this is specific to firefox, which is not the default browser (chromium based is)
-
-What do you mean by default?
+Merged into master as 6d27242726a694420509276c8cfc73e5e1120f67.
