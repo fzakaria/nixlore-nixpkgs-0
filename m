@@ -1,64 +1,76 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbw: change source to use new supported fork
-Date: Sun, 29 Nov 2026 10:01:26 +0000
-Message-ID: <594969.patch.39f72dc93dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <594969@nixpkgs.nixlore.dev>
-References: <594969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-arch-lint: 1.19.2 -> 1.19.3
+Date: Sun, 29 Nov 2026 10:01:41 +0000
+Message-ID: <594940.c7254157348@nixpkgs.nixlore.dev>
+In-Reply-To: <594940@nixpkgs.nixlore.dev>
+References: <594940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594969/commits/39f72dc93dc5a498f70266aed52ea53031485ce6
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594940#issuecomment-7254157348
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rb/rbw/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rb/rbw/package.nix b/pkgs/by-name/rb/rbw/package.nix
-index 3939bfc34165..bb84d72df1db 100644
---- a/pkgs/by-name/rb/rbw/package.nix
-+++ b/pkgs/by-name/rb/rbw/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   rustPlatform,
--  fetchzip,
-+  fetchFromGitHub,
-   openssl,
-   pkg-config,
-   installShellFiles,
-@@ -21,14 +21,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rbw";
--  version = "1.15.0";
-+  version = "1.19.0";
- 
--  src = fetchzip {
--    url = "https://git.tozt.net/rbw/snapshot/rbw-${finalAttrs.version}.tar.gz";
--    hash = "sha256-N/s1flB+s2HwEeLsf7YlJG+5TJgP8Wu7PHNPWmVfpIo=";
-+  src = fetchFromGitHub {
-+    owner = "TimotheFCN";
-+    repo = "rbw-ng";
-+    rev = finalAttrs.version;
-+    hash = "sha256-ryGeoBxPrIzU5AUZE1vrhX2kFzoD0EbQRVJsoCjAyhI=";
-   };
- 
--  cargoHash = "sha256-N4IxnAXDvD+vp3LUB9CKYM+1C5i1Flihk+Pfb2c5IWY=";
-+  cargoHash = "sha256-AgIJyAtF8UYhgbsHVuhew7qsdGJngTumx8e9xXZ6EI0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -72,8 +74,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     description = "Unofficial command line client for Bitwarden";
--    homepage = "https://crates.io/crates/rbw";
--    changelog = "https://git.tozt.net/rbw/plain/CHANGELOG.md?id=${finalAttrs.version}";
-+    homepage = "https://github.com/TimotheFCN/rbw-ng";
-+    changelog = "https://github.com/TimotheFCN/rbw-ng/blob/${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       albakham
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 594940`
+Commit: [`8c0d6b779480d4c3213e9230c68ed2c6b58e7d7b`](https://github.com/NixOS/nixpkgs/commit/8c0d6b779480d4c3213e9230c68ed2c6b58e7d7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c0d6b779480d4c3213e9230c68ed2c6b58e7d7b..pull/594940/head))
+Merge: [`47c2b499cc4130383dd48a498fedc309166f5815`](https://github.com/NixOS/nixpkgs/commit/47c2b499cc4130383dd48a498fedc309166f5815)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46249370118/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/aqphbm9nqjmnhcjznpkgzqc3bwwvnndr-go-arch-lint-1.19.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9v34pm767mq63liyjwiiikjlx7hpx35b-go-arch-lint-1.19.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/21gggcqb4mhc4c1wg6mkjh8magxh5qkz-go-arch-lint-1.19.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-arch-lint
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-arch-lint
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- go-arch-lint
