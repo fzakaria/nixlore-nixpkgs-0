@@ -1,33 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.hediet.vscode-drawio: 1.18.0 -> 1.23.0
-Date: Sun, 29 Nov 2026 20:52:27 +0000
-Message-ID: <595218.patch.5e0265cdfd3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hediet.vscode-drawio: 1.18.0 -> 1.23.0
+Date: Sun, 29 Nov 2026 23:57:13 +0000
+Message-ID: <595218.c7264850847@nixpkgs.nixlore.dev>
 In-Reply-To: <595218@nixpkgs.nixlore.dev>
 References: <595218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595218/commits/5e0265cdfd3c38f6f7d5b265c3a5ec6fcf5b12ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595218#issuecomment-7264850847
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 850b68f90162..bb7d425b9b37 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2231,8 +2231,8 @@ let
-         mktplcRef = {
-           name = "vscode-drawio";
-           publisher = "hediet";
--          version = "1.18.0";
--          hash = "sha256-vP9nr3xdBGTzm0RXWkkl50qlt0iUGIa58VCgG3l/ctc=";
-+          version = "1.23.0";
-+          hash = "sha256-la+3AhO2AKCciVR3AvVJriPTM3Hn3bQ6Nh69wMomytc=";
-         };
-         meta = {
-           description = "This unofficial extension integrates Draw.io into VS Code";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 595218`
+Commit: [`0cc923787612506f460fb5d38aee826a164f5956`](https://github.com/NixOS/nixpkgs/commit/0cc923787612506f460fb5d38aee826a164f5956) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cc923787612506f460fb5d38aee826a164f5956..pull/595218/head))
+Merge: [`116b01d95e9468661fa593a7b93e45152e317c63`](https://github.com/NixOS/nixpkgs/commit/116b01d95e9468661fa593a7b93e45152e317c63)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46325422132/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/s3p1dsnwhjv93iw8prn8crnml39vxbky-vscode-extension-hediet-vscode-drawio-1.19.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/49drinx58jv1qr5g52m8qj8r0zhvwdq7-vscode-extension-hediet-vscode-drawio-1.19.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/bpynspb6gz65zmawyn2xcfxf0rb2pv5j-vscode-extension-hediet-vscode-drawio-1.19.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hediet.vscode-drawio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hediet.vscode-drawio
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.hediet.vscode-drawio
