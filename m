@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.pktgen: 26.03.0 -> 26.11.0
-Date: Sun, 29 Nov 2026 23:49:29 +0000
-Message-ID: <595255.merged.1795996169@nixpkgs.nixlore.dev>
-In-Reply-To: <595255@nixpkgs.nixlore.dev>
-References: <595255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pg_exporter: 1.6.0 -> 1.6.1
+Date: Sun, 29 Nov 2026 23:49:56 +0000
+Message-ID: <595294.c7264759489@nixpkgs.nixlore.dev>
+In-Reply-To: <595294@nixpkgs.nixlore.dev>
+References: <595294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595255
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595294#issuecomment-7264759489
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec975bad37173c2af83e5b8aad96ef8bf2293bbd.
+@NixOS/nixpkgs-merge-bot merge
