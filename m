@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ten-garcia" <ten-garcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/filesystems: remove boot.specialFileSystems
-Date: Sun, 29 Nov 2026 22:06:17 +0000
-Message-ID: <595252.r6105048107@nixpkgs.nixlore.dev>
-In-Reply-To: <595252@nixpkgs.nixlore.dev>
-References: <595252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mcp: 0-unstable-2026-01-30 -> 0-unstable-2026-04-16
+Date: Sun, 29 Nov 2026 22:07:29 +0000
+Message-ID: <595250.c7263422370@nixpkgs.nixlore.dev>
+In-Reply-To: <595250@nixpkgs.nixlore.dev>
+References: <595250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595252#pullrequestreview-6105048107
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595250#issuecomment-7263422370
+X-GitHub-Login: ten-garcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 595250`
+Commit: `4b3553e200ebdc7488a67def9ef2e208a5e2299f`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- godot-mcp
