@@ -1,31 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "kaayzouee" <kaayzouee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
-Date: Fri, 27 Nov 2026 17:25:27 +0000
-Message-ID: <574920.rc4722149817@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.rc4721977738@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.rc4721977738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr3_5: make code generation reproducible
+Date: Sun, 29 Nov 2026 03:25:30 +0000
+Message-ID: <582738.c7250039288@nixpkgs.nixlore.dev>
+In-Reply-To: <582738@nixpkgs.nixlore.dev>
+References: <582738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4722149817
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#issuecomment-7250039288
+X-GitHub-Login: kaayzouee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+## `nixpkgs-review` result
 
-```
-            type = coercedTo path toString str;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-would be another option if you want to have it in the "type system".
+Command: `nixpkgs-review pr 582738 --tests`
+Commit: `2f48334bedf7142a7b6dd2d6436b87a237339d46`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- antlr3.tests.reproducibility (antlr3_5.tests.reproducibility)
+
+  ✅ 1 package built:
+
+- antlr3 (antlr3_5)
