@@ -1,49 +1,35 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel/common-config: switch `CONFIG_CUSE` to a module
-Date: Sun, 29 Nov 2026 11:29:59 +0000
-Message-ID: <594991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel/common-config: switch `CONFIG_CUSE` to a module
+Date: Sun, 29 Nov 2026 11:30:00 +0000
+Message-ID: <594991.patch.c34ffc71a7bb@nixpkgs.nixlore.dev>
+In-Reply-To: <594991@nixpkgs.nixlore.dev>
+References: <594991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594991/commits/c34ffc71a7bbc25d22452184d577589a18e5fc5a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+When `CONFIG_CUSE` was set to `=y`, it would fail because it has a
+dependency on `CONFIG_FUSE_FS` but that would be set to `=m`, causing
+the `configfile` sub-attribute derivation to fail. Better to just
+switch `CONFIG_CUSE` to a module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594991
-base-commit: 095e197d15e1e7a1b38491b12dd06c30f44b00e1
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 0284ebe8d551..28234dc605b5 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1284,7 +1284,7 @@ let
+         # This is unsupported on x86 due to a custom decompression mechanism.
+         EFI_ZBOOT = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
+ 
+-        CUSE = yes; # used by steve, a system wide jobserver
++        CUSE = module; # used by steve, a system wide jobserver
+         CGROUPS = yes; # used by systemd
+         FHANDLE = yes; # used by systemd
+         SECCOMP = yes; # used by systemd >= 231
