@@ -1,26 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytier: make easytier-web optional and default withQuic to true
-Date: Sun, 29 Nov 2026 13:40:38 +0000
-Message-ID: <595038.r6103123040@nixpkgs.nixlore.dev>
-In-Reply-To: <595038@nixpkgs.nixlore.dev>
-References: <595038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.rustcheds: 1.1.4 -> 1.1.5
+Date: Sun, 29 Nov 2026 13:41:09 +0000
+Message-ID: <595034.c7256724284@nixpkgs.nixlore.dev>
+In-Reply-To: <595034@nixpkgs.nixlore.dev>
+References: <595034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595038#pullrequestreview-6103123040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595034#issuecomment-7256724284
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 595034`
+Commit: [`81accb59ca7db35eeea6db15fe0911ef0b84e952`](https://github.com/NixOS/nixpkgs/commit/81accb59ca7db35eeea6db15fe0911ef0b84e952) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81accb59ca7db35eeea6db15fe0911ef0b84e952..pull/595034/head))
+Merge: [`265df4464399dc80cb91b38d9d8426c8ff077734`](https://github.com/NixOS/nixpkgs/commit/265df4464399dc80cb91b38d9d8426c8ff077734)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Triggered by @Stzx (19950702)
+Logs: https://github.com/Stzx/nixpkgs-review-gha/actions/runs/46267039403/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- scx.full
+- scx.rustscheds
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- scx.rustscheds
+- scx.full
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
