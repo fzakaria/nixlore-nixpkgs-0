@@ -1,76 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-atlas: 0.16.4 -> 0.17.1
-Date: Sun, 29 Nov 2026 06:47:26 +0000
-Message-ID: <594814.c7252070277@nixpkgs.nixlore.dev>
-In-Reply-To: <594814@nixpkgs.nixlore.dev>
-References: <594814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-custom-lovelace-modules.opensprinkler-card: 1.13.2 -> 1.14
+Date: Sun, 29 Nov 2026 06:47:33 +0000
+Message-ID: <594914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594814#issuecomment-7252070277
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594914
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Add a `passthru.updateScript`, and then use it to update the package =)
 
-Command: `nixpkgs-review pr 594814`
-Commit: [`b1d20dfbcca29b5ec26218eca06308af066b92c4`](https://github.com/NixOS/nixpkgs/commit/b1d20dfbcca29b5ec26218eca06308af066b92c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1d20dfbcca29b5ec26218eca06308af066b92c4..pull/594814/head))
-Merge: [`9992e096c56c59f208a61ee2a5743bea1972d915`](https://github.com/NixOS/nixpkgs/commit/9992e096c56c59f208a61ee2a5743bea1972d915)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46233621121/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7bd2n1scak774hfvqkg45vl094cyg3pi-atlas-0.17.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/b2ncgkmpi65rnfii3nvy9rszpcpda1wk-atlas-0.17.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mnljlns65gacd0vwv1kncngkpkb8fikb-atlas-0.17.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nim-atlas
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nim-atlas
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nim-atlas
+GitHub: https://github.com/NixOS/nixpkgs/pull/594914
+base-commit: 4e9da6bab0844b0fd140c1474f75fe0951da3740
