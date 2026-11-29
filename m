@@ -1,71 +1,70 @@
-From: "rlue" <rlue@users.noreply.github.com>
+From: "Ryan Lue" <hello@ryanlue.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] romm: Add required systemd services for scan and streaming workers
-Date: Sun, 29 Nov 2026 04:11:48 +0000
-Message-ID: <594877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] romm: add scan and streaming workers, schedule with rq cron
+Date: Sun, 29 Nov 2026 04:11:49 +0000
+Message-ID: <594877.patch.35806d1429ee@nixpkgs.nixlore.dev>
+In-Reply-To: <594877@nixpkgs.nixlore.dev>
+References: <594877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594877/commits/35806d1429ee3fd5f6c9acc09531cb71a3d70a6b
 X-GitHub-Login: rlue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!WARNING]
-> All code changes by Claude.
-
-Fixes #589196 and addresses rommapp/romm#5655.
-
-- According to Claude: RomM 5.2 used to use rqscheduler to register jobs on the redis queue; since 5.3, rqscheduler was dropped in favor of `rq cron`.
-- The existing package uses rqscheduler, which does not cause any problems but also is a no-op. Without its replacement, a check in [`backend/endpoints/sockets/scan.py`, `_enqueue_scan` → `has_live_worker(scan_queue, …)`](https://github.com/rommapp/romm/blob/5.4.1/backend/endpoints/sockets/scan.py#L1560-L1563) fails (the root cause of #589196).
-- This change is also required for #579349 (26.05 → 5.4.1); _i.e.,_ without this PR, the same issue would persist in that backport.
-- These changes are based on RomM's [`docker/init_scripts/init` (at tag 5.4.1)](https://github.com/rommapp/romm/blob/5.4.1/docker/init_scripts/init) (specifically, [`start_rq_worker()`](https://github.com/rommapp/romm/blob/5.4.1/docker/init_scripts/init#L293-L313) and [`start_bin_rq_cron()`](https://github.com/rommapp/romm/blob/5.4.1/docker/init_scripts/init#L252-L266)): Docker is the only officially supported deployment path, so the Docker init script is the appropriate reference.
-- The aforementioned Docker init script functions are configurable via `$TASK_RESULT_TTL` and `$LOGLEVEL`, and so are the systemd services introduced in this PR (via `services.romm.extraEnvironment`). This PR does not introduce any new nix options under `services.romm`.
-
-## Verification
-
-Manually tested a build, switch, and in-app scan operation:
-```
-romm-scheduler:   Scheduled 'cleanup_netplay' at '*/30 * * * *'   (+6 more)
-romm:             🔎 Scanning
-romm-scan-worker: scans: endpoints.sockets.scan.scan_platforms(… scan_type=<ScanType.COMPLETE: 'complete'> …)
-romm-scan-worker: ✔️ Scan completed
-romm-scan-worker: scans: Job OK (ca834486-5fdc-4849-9ab5-82aaaa10cef6)
-romm-scan-worker: job ca834486-… result is kept for 86400 seconds
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [s] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594877
-base-commit: 59de3888742687e1d2c2a2cbd3e07dd08ea89130
+ pkgs/by-name/ro/romm/package.nix | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
+index acb0a5c456cc..f44271623211 100644
+--- a/pkgs/by-name/ro/romm/package.nix
++++ b/pkgs/by-name/ro/romm/package.nix
+@@ -69,11 +69,26 @@ stdenvNoCC.mkDerivation (
+         --set-default ROMM_PORT 8080 \
+         --run 'export GUNICORN_CMD_ARGS="--bind=''${ROMM_HOST}:''${ROMM_PORT} --worker-class uvicorn_worker.UvicornWorker --workers ''${WEB_SERVER_CONCURRENCY:-''${WEB_CONCURRENCY:-2}} --timeout ''${WEB_SERVER_TIMEOUT:-300} ''${GUNICORN_CMD_ARGS:-}"'
+ 
+-      wrap ${pythonEnv}/bin/rq romm-worker \
+-        --add-flags "worker --path $out/share/romm/backend --worker-class handler.rq_worker.RomMWorker high default low"
++      # The RQ processes follow upstream's docker/init_scripts/init, whose
++      # worker layout changes between releases; compare it when updating.
++      # --with-scheduler releases delayed jobs, such as the watcher's rescans.
++      rqWorker() {
++        wrap ${pythonEnv}/bin/rq "$1" \
++          --add-flags "worker --path $out/share/romm/backend --worker-class handler.rq_worker.$2" \
++          --add-flags "--connection-class handler.redis_handler.RomMRedis --with-scheduler" \
++          --add-flags '--results-ttl "''${TASK_RESULT_TTL:-86400}" --logging_level "''${LOGLEVEL:-INFO}"' \
++          --add-flags "''${*:3}"
++      }
++
++      rqWorker romm-worker RomMWorker high default low
++      # RomM refuses to queue a scan unless a worker listens on `scans`.
++      rqWorker romm-scan-worker RomMWorker scans
++      rqWorker romm-streaming-worker PreloadingWorker streaming
+ 
+-      wrap ${pythonEnv}/bin/rqscheduler romm-scheduler \
+-        --add-flags "--path $out/share/romm/backend"
++      # Runs the periodic tasks registered by tasks/cron_config.py.
++      wrap ${pythonEnv}/bin/rq romm-scheduler \
++        --add-flags "cron --path $out/share/romm/backend --connection-class handler.redis_handler.RomMRedis" \
++        --add-flags '--logging-level "''${LOGLEVEL:-INFO}" tasks.cron_config'
+ 
+       cat > $out/bin/romm-watcher <<EOF
+       #!${runtimeShell}
+@@ -102,6 +117,7 @@ stdenvNoCC.mkDerivation (
+           authlib
+           bcrypt
+           colorama
++          croniter
+           cryptography
+           defusedxml
+           email-validator
+@@ -134,7 +150,6 @@ stdenvNoCC.mkDerivation (
+           pyyaml
+           redis
+           rq
+-          rq-scheduler
+           sentry-sdk
+           sqlalchemy
+           starlette
