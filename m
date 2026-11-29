@@ -1,38 +1,24 @@
-From: "evolve" <evolve@imp-network.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidromePlugin.audiomuseai: v10 -> v12
-Date: Sun, 29 Nov 2026 11:38:40 +0000
-Message-ID: <594993.patch.fac8d9720965@nixpkgs.nixlore.dev>
-In-Reply-To: <594993@nixpkgs.nixlore.dev>
-References: <594993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] agorakit: 1.12 -> 1.13
+Date: Sun, 29 Nov 2026 11:39:33 +0000
+Message-ID: <594994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594993/commits/fac8d97209652d9c1445e8f91fbfd62620d5b7e0
-X-GitHub-Login: e-v-o-l-v-e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594650.
 
-diff --git a/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix b/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
-index 118fc6790c70..c77ab498f08a 100644
---- a/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
-+++ b/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildNavidromeGoPlugin (finalAttrs: {
-   pname = "audiomuseai";
--  version = "10";
-+  version = "12";
- 
-   src = fetchFromGitHub {
-     owner = "NeptuneHub";
-     repo = "AudioMuse-AI-NV-plugin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nsutpiatfjwg3cruzz8Np6xEFm78Ea64B2e3zmaZu40=";
-+    hash = "sha256-T+41xeeX4ioz8320cM4ccdjVoORX68cKX1U7jpAB5ao=";
-   };
- 
-   vendorHash = "sha256-mXes+doBSa5kcfHp1cuzTz30wnyyPN7NLC0iOSL8FDo=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594994
+base-commit: 4d50d69dbfacd5f2d8070cffd33d7cbbccb9cdfd
