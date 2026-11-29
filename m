@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keyguard: 2.3.4 -> 3.10.0
-Date: Sat, 28 Nov 2026 21:29:50 +0000
-Message-ID: <594072.c7246060680@nixpkgs.nixlore.dev>
-In-Reply-To: <594072@nixpkgs.nixlore.dev>
-References: <594072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: 29.3 -> 29.4
+Date: Sun, 29 Nov 2026 14:14:40 +0000
+Message-ID: <594060.c7257152313@nixpkgs.nixlore.dev>
+In-Reply-To: <594060@nixpkgs.nixlore.dev>
+References: <594060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594072#issuecomment-7246060680
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594060#issuecomment-7257152313
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added backport label because the package is currently completely broken on 26.11.
+@NixOS/nixpkgs-merge-bot merge
