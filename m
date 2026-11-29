@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pg_exporter: 1.6.0 -> 1.6.1
-Date: Sun, 29 Nov 2026 23:31:02 +0000
-Message-ID: <595293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg_exporter: 1.6.0 -> 1.6.1
+Date: Sun, 29 Nov 2026 23:31:03 +0000
+Message-ID: <595293.patch.5860209c25be@nixpkgs.nixlore.dev>
+In-Reply-To: <595293@nixpkgs.nixlore.dev>
+References: <595293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595293/commits/5860209c25be0d4527a317a636312da38d2901e1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #595256.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f2281f8619ba61ccad73c2a99db852c737904404)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595293
-base-commit: 2c3977c4136ac3d5ef50a09d0124986e9e4ad2a4
+ pkgs/by-name/pg/pg_exporter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pg_exporter/package.nix b/pkgs/by-name/pg/pg_exporter/package.nix
+index 44331f83e2bd..369dbe47e3df 100644
+--- a/pkgs/by-name/pg/pg_exporter/package.nix
++++ b/pkgs/by-name/pg/pg_exporter/package.nix
+@@ -7,17 +7,17 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "pg_exporter";
+-  version = "1.6.0";
++  version = "1.6.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pgsty";
+     repo = "pg_exporter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6j8plIpBOXCb0oNSC6qyKLxtB38nlxQ4K6GzXY9APJk=";
++    hash = "sha256-yd0KYKGzp0A+KKMKK6k8O3wIIhgyyVjGzX9CZE31P+w=";
+   };
+ 
+-  vendorHash = "sha256-sncGKHs+p+btdJd8CU3q3hn4FNhMIioJxzh/O6JG3A4=";
++  vendorHash = "sha256-FM9B5Dq98TmDbt7UbWWK55DphLdw+hcMIb1QFPGN5kg=";
+ 
+   env.CGO_ENABLED = 0;
+ 
