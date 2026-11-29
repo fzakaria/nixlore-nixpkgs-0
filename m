@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algia: 0.0.139 -> 0.0.141
-Date: Sun, 29 Nov 2026 17:16:18 +0000
-Message-ID: <595137.patch.f36b75779880@nixpkgs.nixlore.dev>
-In-Reply-To: <595137@nixpkgs.nixlore.dev>
-References: <595137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.stog: fix darwin build
+Date: Sun, 29 Nov 2026 17:18:52 +0000
+Message-ID: <595138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595137/commits/f36b7577988013285b2d467c68b9619604a0b3ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595138
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/algia/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. Without `codesign` in `PATH`, `dune install` fails with `Error: Program codesign not found in the tree or in PATH`.
+2. Providing `darwin.sigtool` directly still fails on the bytecode executable `stog.byte` with `codesign: error: not a Mach-O file ... (unrecognized magic 0x6e2f2123)`, because `sigtool` only signs Mach-O binaries.
 
-diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
-index 56728c6111fb..962d0d7be2aa 100644
---- a/pkgs/by-name/al/algia/package.nix
-+++ b/pkgs/by-name/al/algia/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "algia";
--  version = "0.0.139";
-+  version = "0.0.141";
- 
-   src = fetchFromGitHub {
-     owner = "mattn";
-     repo = "algia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9cW8OEU2GI3g2XrCTo/cKzqq/BubAr67TjEWE9cx1a4=";
-+    hash = "sha256-4kC2D144DyTr+EnC6OuBC7weBfI+AIxjF1fBWFBrlms=";
-   };
- 
-   vendorHash = "sha256-mim8EImPFHF2vf1vCi9jgECbVAOB32oXxsPMgUwYDBA=";
+Hydra build: https://hydra.nixos.org/build/354556619
+
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595138
+base-commit: 070ea19c5afc1ddf81ffc6b86276502e3eb368d8
