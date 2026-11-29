@@ -1,36 +1,43 @@
-From: "dramforever" <dramforever@live.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux/common-config: Enable EFI_ZBOOT for riscv64
+Subject: [PATCH 1/1] terminus-rs: 3.8.0 -> 3.10.0
 Date: Sun, 29 Nov 2026 01:16:09 +0000
-Message-ID: <594828.patch.109fb5780c58@nixpkgs.nixlore.dev>
-In-Reply-To: <594828@nixpkgs.nixlore.dev>
-References: <594828@nixpkgs.nixlore.dev>
+Message-ID: <594829.patch.440035d84c5e@nixpkgs.nixlore.dev>
+In-Reply-To: <594829@nixpkgs.nixlore.dev>
+References: <594829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594828/commits/109fb5780c58246cc17076fec7e4f28118dda14d
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594829/commits/440035d84c5e10aa55995bb8f0b20dc16be04f0d
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow building a compressed vmlinuz.efi kernel to save space on UEFI
-systems.
-
-Note that this does *not* mean the default kernel build makes
-vmlinuz.efi. The default target is still Image.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/te/terminus-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 166f4a40403e..ca45c586648a 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1271,7 +1271,7 @@ let
-         # Generic compression support for EFI payloads
-         # Add new platforms only after they have been verified to build and boot.
-         # This is unsupported on x86 due to a custom decompression mechanism.
--        EFI_ZBOOT = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
-+        EFI_ZBOOT = lib.mkIf (with stdenv.hostPlatform; isAarch64 || isRiscV64) yes;
+diff --git a/pkgs/by-name/te/terminus-rs/package.nix b/pkgs/by-name/te/terminus-rs/package.nix
+index 731a6318629e..75f662b29342 100644
+--- a/pkgs/by-name/te/terminus-rs/package.nix
++++ b/pkgs/by-name/te/terminus-rs/package.nix
+@@ -10,17 +10,17 @@
  
-         CGROUPS = yes; # used by systemd
-         FHANDLE = yes; # used by systemd
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "terminus-rs";
+-  version = "3.8.0";
++  version = "3.10.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gbiagomba";
+     repo = "Terminus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-i0hIZUV4EryduZvs56fu1pQDs8QIy5s1zBOF1m/gmwk=";
++    hash = "sha256-CtK47sRe1txik/08r7bpSuaEDNyUcrQFCOdO9wB0iIE=";
+   };
+ 
+-  cargoHash = "sha256-bru1S9hzdrQ2XqFvBIbDMEQ6778ZmWlOrfLIdvyJWYw=";
++  cargoHash = "sha256-hBDIfTbF2VZaoyiImALL7r78i+HmEfW3Y4S29k66KLE=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
