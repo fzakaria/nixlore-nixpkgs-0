@@ -1,52 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ipoupaille" <ipoupaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxlint: 1.94.0 -> 1.95.0
-Date: Sun, 29 Nov 2026 11:17:29 +0000
-Message-ID: <594986.patch.432e21ee526f@nixpkgs.nixlore.dev>
-In-Reply-To: <594986@nixpkgs.nixlore.dev>
-References: <594986@nixpkgs.nixlore.dev>
+Subject: squeekboard: build failure
+Date: Sun, 29 Nov 2026 11:17:47 +0000
+Message-ID: <594987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594986/commits/432e21ee526f53a8ded3df0f33eab1ef6f55f09b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594987
+X-GitHub-Login: ipoupaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxlint/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index 6b788f5f5fdb..e9fb9ff1bdd2 100644
---- a/pkgs/by-name/ox/oxlint/package.nix
-+++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -31,25 +31,25 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "oxlint";
--  version = "1.94.0";
-+  version = "1.95.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxc-project";
-     repo = "oxc";
-     tag = "oxlint_v${finalAttrs.version}";
--    hash = "sha256-yhA51CwgFXFUaxIbupoDc/7oyMF46BPoJS9pJco+Sac=";
-+    hash = "sha256-eT/CO5Y276lrSIB7NzSOGlTIquOXbg3SD8Y4zHkUa8k=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-KX/eU+QgIUs8dtNnbWAjOGRGXWWRkzYb5Zppwohgwmc=";
-+    hash = "sha256-ebYn7XXWIKOTTbhEYaAMidg3NamljMvm+0z7RGq/fdA=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-7PH0zHBmcpIt4OOmG5oZA0WJzeLYPh/5axZQeUNWCWs=";
-+    hash = "sha256-PZmYvTyFoPI70/4EBifwGquT+tlUx2iEL2tlZScOCN4=";
-   };
- 
-   dontUseCmakeConfigure = true;
+- Beta (26.11)
+
+### Describe the bug
+
+The package does not build
+A similar error has been corrected here https://github.com/NixOS/nixpkgs/issues/577146, but seems not to be enough.
+Build log, see https://hydra.nixos.org/build/355681033/step/1/log
+
+### Steps to reproduce
+
+Try to build package.
+Produced here https://hydra.nixos.org/build/355681033
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+The package should be built correctly
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.65, NixOS, 26.11 (Zokor), 26.11beta285.3068c73a96a6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos-26.11"`
+ - nixpkgs: `/nix/store/7b77jpsp0pny6wpljgap07wv5ldw1qlf-nixos-26.11/nixos`
+
+### Notify maintainers
+
+@Artturin 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/594987
