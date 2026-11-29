@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdadm: resolve modprobe through its store path
-Date: Sun, 29 Nov 2026 02:51:57 +0000
-Message-ID: <594853.closed.1795920717@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 02:51:58 +0000
+Message-ID: <594853.reopened.1795920718@nixpkgs.nixlore.dev>
 In-Reply-To: <594853@nixpkgs.nixlore.dev>
 References: <594853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
