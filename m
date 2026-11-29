@@ -1,15 +1,15 @@
-From: "asimpson" <asimpson@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcx: 1.8.0 -> 1.9.1
-Date: Sun, 29 Nov 2026 13:12:44 +0000
-Message-ID: <594941.c7256370255@nixpkgs.nixlore.dev>
-In-Reply-To: <594941@nixpkgs.nixlore.dev>
-References: <594941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.connectedk8s: 1.11.0 -> 1.11.6
+Date: Sun, 29 Nov 2026 13:14:21 +0000
+Message-ID: <594958.merged.1795958061@nixpkgs.nixlore.dev>
+In-Reply-To: <594958@nixpkgs.nixlore.dev>
+References: <594958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594941#issuecomment-7256370255
-X-GitHub-Login: asimpson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594958
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3f7b3e2f8829b05975265a4dc7b3d85f602ba76e.
