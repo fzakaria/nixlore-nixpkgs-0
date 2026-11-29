@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BlitDev" <BlitDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mango: 0.18.6 -> 0.19.4
-Date: Sun, 29 Nov 2026 19:31:28 +0000
-Message-ID: <595184.patch.d3d655471fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <595184@nixpkgs.nixlore.dev>
-References: <595184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_trezor-suite_26.8.2_=E2=86=92_26.11.2?=
+Date: Sun, 29 Nov 2026 19:32:52 +0000
+Message-ID: <595185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595184/commits/d3d655471fe1b50468739b261e149315b65a64b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595185
+X-GitHub-Login: BlitDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mango/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
-index 2be0d4f07127..d1f94cdff45f 100644
---- a/pkgs/by-name/ma/mango/package.nix
-+++ b/pkgs/by-name/ma/mango/package.nix
-@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
-   pname = "mango";
--  version = "0.18.6";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "mangowm";
-     repo = "mango";
-     tag = finalAttrs.version;
--    hash = "sha256-uT+hrOc3TJgsYlzWp8eFjkEmtlqVd2fAddWEjORc2cY=";
-+    hash = "sha256-+5rVqbpXDXBmw7pcgm1+VW01U2RgDcEeewjHPBoO0qQ=";
-   };
- 
-   nativeBuildInputs = [
+- Stable (26.05)
+
+### Package name
+
+trezor-suite
+
+### Upstream version
+
+v26.11.2
+
+### Nixpkgs version
+
+26.10.3
+
+### Changelog
+
+https://github.com/trezor/trezor-suite/releases/tag/v26.11.2
+
+### Additional context
+
+Both stable and unstable ship outdated versions, with stable being even more outdated.
+
+I'd appreciate an update to the latest release at least in unstable, and ideally in stable as well. Many useful features have been added since the version currently in stable, but mixing stable NixOS options with an unstable package doesn't seem very reliable in the long run.
+
+### Notify maintainers
+
+@prusnak
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/595185
