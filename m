@@ -1,39 +1,42 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/common-config: switch `CONFIG_CUSE` to a module
-Date: Sun, 29 Nov 2026 12:15:49 +0000
-Message-ID: <594991.c7255684852@nixpkgs.nixlore.dev>
-In-Reply-To: <594991@nixpkgs.nixlore.dev>
-References: <594991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: allow local networking on darwin
+Date: Sun, 29 Nov 2026 12:16:12 +0000
+Message-ID: <594999.c7255689574@nixpkgs.nixlore.dev>
+In-Reply-To: <594999@nixpkgs.nixlore.dev>
+References: <594999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594991#issuecomment-7255684852
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594999#issuecomment-7255689574
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm it makes more sense to move a module, thanks for the PR!
-Appreciated.
+## :white_check_mark: `nixpkgs-review` result
 
---
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Ryan Lahfa
+Command: `nixpkgs-review pr 594999`
+Commit: [`3cf2bf250927d16826c8315e66ff92f04d7a623f`](https://github.com/NixOS/nixpkgs/commit/3cf2bf250927d16826c8315e66ff92f04d7a623f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cf2bf250927d16826c8315e66ff92f04d7a623f..pull/594999/head))
+Merge: [`47073ba143a809070374aafa32670e540dbcca27`](https://github.com/NixOS/nixpkgs/commit/47073ba143a809070374aafa32670e540dbcca27)
 
-Le dim. 29 nov. 2026, 13:14, Pratham Patel ***@***.***> a
-écrit :
+Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/46259260702/attempts/1
 
-> *thefossguy* left a comment (NixOS/nixpkgs#594991)
-> <https://github.com/NixOS/nixpkgs/pull/594991#issuecomment-7255669174>
->
-> I think so but I'd rather @RaitoBezarius
-> <https://github.com/RaitoBezarius> confirm it.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/594991?email_source=notifications&email_token=AACMZRF6LNHR2KKL4QWXLCD53QHL5A5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTOMRVGU3DMOJRG42KM4TFMFZW63VHNVSW45DJN5XKKZLWMVXHJLDGN5XXIZLSL5RWY2LDNM#issuecomment-7255669174>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRCWBF5L3VQ2AJRABFL53QHL5AVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GY3DOOBRGY3TKOBSUF3AE>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lux-cli
