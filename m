@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radar: init at 1.20.2
-Date: Mon, 16 Nov 2026 21:49:59 +0000
-Message-ID: <531629.merged.1794865799@nixpkgs.nixlore.dev>
-In-Reply-To: <531629@nixpkgs.nixlore.dev>
-References: <531629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qiskit: 2.5.2 -> 2.6.2
+Date: Sun, 29 Nov 2026 03:27:29 +0000
+Message-ID: <531567.merged.1795922849@nixpkgs.nixlore.dev>
+In-Reply-To: <531567@nixpkgs.nixlore.dev>
+References: <531567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531629
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531567
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c62ec1347ef3cd69d314aac93227b459461a6200.
+Merged into master as 0a65b2403b61b831eb17b826188e1a831f778618.
