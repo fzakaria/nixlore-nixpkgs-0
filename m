@@ -1,33 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hifile: 0.9.21.1 -> 0.9.22.0
-Date: Sun, 29 Nov 2026 22:33:56 +0000
-Message-ID: <595260.patch.3e2770e509ac@nixpkgs.nixlore.dev>
-In-Reply-To: <595260@nixpkgs.nixlore.dev>
-References: <595260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epgstation: enable structured attributes
+Date: Sun, 29 Nov 2026 22:38:17 +0000
+Message-ID: <595261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595260/commits/3e2770e509ac43af79f4a202554297f0fa749683
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595261
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hifile/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Enable `__structuredAttrs` for epgstation and its client.
 
-diff --git a/pkgs/by-name/hi/hifile/package.nix b/pkgs/by-name/hi/hifile/package.nix
-index 36f7bb65227b..a3d8bd29b8a3 100644
---- a/pkgs/by-name/hi/hifile/package.nix
-+++ b/pkgs/by-name/hi/hifile/package.nix
-@@ -2,8 +2,8 @@
-   lib,
-   appimageTools,
-   fetchurl,
--  version ? "0.9.21.1",
--  hash ? "sha256-aaQ/cmeXNZra9Qhq0rotX6nv9vDQ6xtgP3w95Ln6uxs=",
-+  version ? "0.9.22.0",
-+  hash ? "sha256-hQLyYRY3czwGBRszRsYuueOZfCd6j7PinYlbXQRb0Ho=",
- }:
- 
- let
+- Move `NODE_OPTIONS` to `env`. Structured attributes don't export plain attributes.
+- The custom `installPhase` passed flags as `$npmFlags`, which for an array is only its first element. Use `concatTo`, as #547948 does for the npm hooks.
+- Prune with `npmPruneFlags` instead of `npmInstallFlags`, like `npmInstallHook`. Nothing sets either.
+
+`diff -r` against the cached build shows the same files.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595261
+base-commit: 196da2b05cc76258c89fde68c8f4bc07cc5a894f
