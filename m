@@ -1,36 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dragonflydb: 1.39.0 -> 2.1.0
-Date: Sun, 29 Nov 2026 18:28:01 +0000
-Message-ID: <595159.c7260504923@nixpkgs.nixlore.dev>
-In-Reply-To: <595159@nixpkgs.nixlore.dev>
-References: <595159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mcp-server-*: 2.5.0 -> 2.6.0
+Date: Sun, 29 Nov 2026 18:28:19 +0000
+Message-ID: <595112.c7260509002@nixpkgs.nixlore.dev>
+In-Reply-To: <595112@nixpkgs.nixlore.dev>
+References: <595112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595159#issuecomment-7260504923
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595112#issuecomment-7260509002
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595159`
-Commit: `7953cb80acf8736d1df40a1199f0cac6f80904c3`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 5 packages built:
-
-- dragonflydb
-- nixos-container
-- extra-container
-- nixpkgs-manual
-- tests.lib-tests
+Thank you.
