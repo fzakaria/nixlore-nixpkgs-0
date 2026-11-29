@@ -1,18 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-c4: drop
-Date: Sun, 29 Nov 2026 17:14:18 +0000
-Message-ID: <594974.r6103921548@nixpkgs.nixlore.dev>
-In-Reply-To: <594974@nixpkgs.nixlore.dev>
-References: <594974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sshfs: 2026.8.0 -> 2026.11.0
+Date: Sun, 29 Nov 2026 17:17:45 +0000
+Message-ID: <594975.merged.1795972665@nixpkgs.nixlore.dev>
+In-Reply-To: <594975@nixpkgs.nixlore.dev>
+References: <594975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594974#pullrequestreview-6103921548
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594975
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As described in [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#steps-to-remove-a-package-from-nixpkgs), we need to add a throw to notify users and explain why the package has been removed:
-```nix
-plantuml-c4 = throw "'plantuml-c4' has been removed, as 'plantuml' already ships C4 in its stdlib: use '!include <C4/...>'"; # Added 2026-11-30
-```
+Merged into master as 070ea19c5afc1ddf81ffc6b86276502e3eb368d8.
