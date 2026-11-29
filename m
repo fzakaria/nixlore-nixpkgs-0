@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logisim-evolution: 5.0.0 -> 5.1.0
-Date: Sun, 29 Nov 2026 20:58:34 +0000
-Message-ID: <595220.patch.2ba4a1cee3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <595220@nixpkgs.nixlore.dev>
-References: <595220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newelle: 1.6.1 -> 1.6.2
+Date: Sun, 29 Nov 2026 20:58:59 +0000
+Message-ID: <595195.c7262509190@nixpkgs.nixlore.dev>
+In-Reply-To: <595195@nixpkgs.nixlore.dev>
+References: <595195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595220/commits/2ba4a1cee3f3d52a931fdfa3b99fe5f8260da71d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595195#issuecomment-7262509190
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logisim-evolution/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/logisim-evolution/package.nix b/pkgs/by-name/lo/logisim-evolution/package.nix
-index 06d7eb3bd8d4..720e85416501 100644
---- a/pkgs/by-name/lo/logisim-evolution/package.nix
-+++ b/pkgs/by-name/lo/logisim-evolution/package.nix
-@@ -20,11 +20,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "logisim-evolution";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     url = "${repourl}/releases/download/v${finalAttrs.version}/logisim-evolution-${finalAttrs.version}-all.jar";
--    hash = "sha256-azaOiUdCwEzIOqmDD4abyrAZDt5N9DrW/s24mzojpBw=";
-+    hash = "sha256-H1kWvrt5JgAjYSfY3jRw71+7Gli2aYQ+Y/S1KhbfSPU=";
-   };
-   dontUnpack = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595195`
+Commit: [`22c419af39fbbc737e2383048cacb36662441cf9`](https://github.com/NixOS/nixpkgs/commit/22c419af39fbbc737e2383048cacb36662441cf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22c419af39fbbc737e2383048cacb36662441cf9..pull/595195/head))
+Merge: [`0648e1280bf490da40480a309473c2e53a02306c`](https://github.com/NixOS/nixpkgs/commit/0648e1280bf490da40480a309473c2e53a02306c)
+
+Triggered by @That1LinuxGuy (207959559)
+Logs: https://github.com/That1LinuxGuy/nixpkgs-review-gha/actions/runs/46309196727/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- newelle
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- newelle
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
