@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quarto
-Date: Sun, 29 Nov 2026 01:34:33 +0000
-Message-ID: <594730.closed.1795916073@nixpkgs.nixlore.dev>
-In-Reply-To: <594730@nixpkgs.nixlore.dev>
-References: <594730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pdfkit: remove
+Date: Sun, 29 Nov 2026 02:42:47 +0000
+Message-ID: <594774.r6101116849@nixpkgs.nixlore.dev>
+In-Reply-To: <594774@nixpkgs.nixlore.dev>
+References: <594774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594730
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594774#pullrequestreview-6101116849
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
