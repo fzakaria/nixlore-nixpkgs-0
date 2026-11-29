@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xenia-canary: 0-unstable-2026-11-08 -> 0-unstable-2026-11-29
-Date: Sun, 29 Nov 2026 22:32:51 +0000
-Message-ID: <594998.merged.1795991571@nixpkgs.nixlore.dev>
-In-Reply-To: <594998@nixpkgs.nixlore.dev>
-References: <594998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psqlodbc: 18.00.0006 -> 18.00.0007
+Date: Sun, 29 Nov 2026 22:57:44 +0000
+Message-ID: <595028.c7264084225@nixpkgs.nixlore.dev>
+In-Reply-To: <595028@nixpkgs.nixlore.dev>
+References: <595028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594998
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595028#issuecomment-7264084225
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 196da2b05cc76258c89fde68c8f4bc07cc5a894f.
+Any reason you didn't move straight to 18.00.0008  ?
