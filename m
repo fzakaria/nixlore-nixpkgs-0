@@ -1,28 +1,24 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 1.1.2 -> 1.2.0
-Date: Sun, 29 Nov 2026 21:48:18 +0000
-Message-ID: <595234.c7263164252@nixpkgs.nixlore.dev>
-In-Reply-To: <595234@nixpkgs.nixlore.dev>
-References: <595234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstatgrab: fix license
+Date: Sun, 29 Nov 2026 21:49:15 +0000
+Message-ID: <595190.rc4733331887@nixpkgs.nixlore.dev>
+In-Reply-To: <595190.rc4733215909@nixpkgs.nixlore.dev>
+References: <595190@nixpkgs.nixlore.dev> <595190.rc4733215909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595234#issuecomment-7263164252
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595190#discussion_r4733331887
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libstatgrab/package.nix b/pkgs/by-name/li/libstatgrab/package.nix
+> @@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://www.i-scream.org/libstatgrab/";
+>      description = "Library that provides cross platforms access to statistics about the running system";
+>      maintainers = [ ];
+> -    license = lib.licenses.gpl2;
+> +    license = [
+> +      lib.licenses.lgpl2Plus
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595234`
-Commit: `6594458d160069b1b75730c34440d8ef49530b92`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- openobserve-ee
-- openobserve
+Done
