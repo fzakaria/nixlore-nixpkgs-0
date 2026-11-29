@@ -1,34 +1,32 @@
-From: "Ameer Taweel" <ameertaweel2002@gmail.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstatgrab: fix license
-Date: Sun, 29 Nov 2026 19:44:55 +0000
-Message-ID: <595190.patch.58697c8a76d7@nixpkgs.nixlore.dev>
-In-Reply-To: <595190@nixpkgs.nixlore.dev>
-References: <595190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u2c: init at 2.25
+Date: Sun, 29 Nov 2026 19:48:23 +0000
+Message-ID: <595085.rc4732889944@nixpkgs.nixlore.dev>
+In-Reply-To: <595085.patch.ec2c4f43ca6e@nixpkgs.nixlore.dev>
+References: <595085@nixpkgs.nixlore.dev> <595085.patch.ec2c4f43ca6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595190/commits/58697c8a76d7cc690c9b30ec4bc75b23cdc2cf2a
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595085#discussion_r4732889944
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libstatgrab/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/u2/u2c/package.nix b/pkgs/by-name/u2/u2c/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Upload to copyparty";
+> +    homepage = "https://github.com/9001/copyparty";
+> +    mainProgram = "u2c";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.teesh3rt ];
+> +  };
 
-diff --git a/pkgs/by-name/li/libstatgrab/package.nix b/pkgs/by-name/li/libstatgrab/package.nix
-index e887756d4a24..3ebfd4cdf2be 100644
---- a/pkgs/by-name/li/libstatgrab/package.nix
-+++ b/pkgs/by-name/li/libstatgrab/package.nix
-@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.i-scream.org/libstatgrab/";
-     description = "Library that provides cross platforms access to statistics about the running system";
-     maintainers = [ lib.maintainers.ameer ];
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.AND [
-+      lib.licenses.lgpl21Plus
-+      lib.licenses.gpl2Plus
-+    ];
-     platforms = lib.platforms.unix;
-   };
- })
+```suggestion
+    priority = 3;
+  };
+```
+
+When both `copyparty` and `u2c` packages are installed in the same system, this makes `u2c`'s version of `bin/u2c` take precedence. Docs: https://nixos.org/manual/nixpkgs/stable/#var-meta-priority
