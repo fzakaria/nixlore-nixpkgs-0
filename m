@@ -1,15 +1,15 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u2c: init at 2.25
-Date: Sun, 29 Nov 2026 21:18:57 +0000
-Message-ID: <595085.c7262777144@nixpkgs.nixlore.dev>
-In-Reply-To: <595085@nixpkgs.nixlore.dev>
-References: <595085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newelle: 1.6.1 -> 1.6.2
+Date: Sun, 29 Nov 2026 21:19:52 +0000
+Message-ID: <595195.merged.1795987192@nixpkgs.nixlore.dev>
+In-Reply-To: <595195@nixpkgs.nixlore.dev>
+References: <595195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595085#issuecomment-7262777144
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595195
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer keeping it here in this PR since it has the comments. You can force-push to fix it, and reopen
+Merged into master as 6947a23c2488014476eb70cf94227d53ebfb1c5c.
