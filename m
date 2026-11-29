@@ -1,15 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "hackeryarn" <hackeryarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: python3Packages.setuptools
-Date: Sat, 28 Nov 2026 14:00:08 +0000
-Message-ID: <455036.closed.1795874408@nixpkgs.nixlore.dev>
-In-Reply-To: <455036@nixpkgs.nixlore.dev>
-References: <455036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.darker: init at 3.0.0
+Date: Sun, 29 Nov 2026 14:59:21 +0000
+Message-ID: <454728.closed.1795964361@nixpkgs.nixlore.dev>
+In-Reply-To: <454728@nixpkgs.nixlore.dev>
+References: <454728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455036
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454728
+X-GitHub-Login: hackeryarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
