@@ -1,21 +1,17 @@
-From: "mariusknaust" <mariusknaust@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrotpm-tools: 1.1.2 -> 2.0.0
-Date: Fri, 27 Nov 2026 13:08:41 +0000
-Message-ID: <589920.c7219113126@nixpkgs.nixlore.dev>
-In-Reply-To: <589920@nixpkgs.nixlore.dev>
-References: <589920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-lumo: init at 0.5.11
+Date: Sun, 29 Nov 2026 09:22:20 +0000
+Message-ID: <589916.c7253718496@nixpkgs.nixlore.dev>
+In-Reply-To: <589916@nixpkgs.nixlore.dev>
+References: <589916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589920#issuecomment-7219113126
-X-GitHub-Login: mariusknaust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589916#issuecomment-7253718496
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's off by default as it was a breaking change in systemd but since 261 it has [#542672](https://github.com/NixOS/nixpkgs/pull/542672)
-> 
-> nitrotpm-tools does not seem to support this separator measurement yet.
-> 
-> Not a blocker but just wanted to note
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for the note! https://github.com/aws/NitroTPM-Tools/pull/48 adds an opt-in `--systemd-pcrosseparator` flag.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8090
