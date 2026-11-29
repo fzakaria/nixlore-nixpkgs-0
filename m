@@ -1,32 +1,53 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "ernestoittig" <ernestoittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legends-of-equestria: disable nixpkgs-update
-Date: Sun, 29 Nov 2026 23:27:27 +0000
-Message-ID: <595290.patch.c4cc0d3108b2@nixpkgs.nixlore.dev>
-In-Reply-To: <595290@nixpkgs.nixlore.dev>
-References: <595290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/immich: add machine-learning.{host,port} options
+Date: Sun, 29 Nov 2026 23:27:53 +0000
+Message-ID: <595291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595290/commits/c4cc0d3108b26d791782696718175e693207d833
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595291
+X-GitHub-Login: ernestoittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/le/legends-of-equestria/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Added `host` and `port` options to `services.immich.machine-learning`.
 
-diff --git a/pkgs/by-name/le/legends-of-equestria/package.nix b/pkgs/by-name/le/legends-of-equestria/package.nix
-index 0b7562473a3c..4e0372bc0c12 100644
---- a/pkgs/by-name/le/legends-of-equestria/package.nix
-+++ b/pkgs/by-name/le/legends-of-equestria/package.nix
-@@ -166,6 +166,8 @@ stdenv.mkDerivation {
-         runHook postInstall
-       '';
- 
-+  # nixpkgs-update: no auto update
-+  # meta.downloadPage is behind a Cloudflare challenge, so update.sh fails for the bot
-   passthru.updateScript = ./update.sh;
- 
-   desktopItems = [
+Hardcoding the host and port to the machine learning server is not ideal and makes it hard to configure immich on setups with complicated networking situations.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595291
+base-commit: 990c2f4aa22801783f7ff66cc69ce4bf54024f0f
