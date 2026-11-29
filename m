@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_proton-ge-bin:_GE-Proton11-14_=E2=88=92>_GE-Pro?= =?utf-8?q?ton11-15?=
-Date: Sun, 29 Nov 2026 22:20:18 +0000
-Message-ID: <595179.merged.1795990818@nixpkgs.nixlore.dev>
-In-Reply-To: <595179@nixpkgs.nixlore.dev>
-References: <595179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataform: 3.1.5 -> 3.1.8
+Date: Sun, 29 Nov 2026 22:31:58 +0000
+Message-ID: <595153.r6105146273@nixpkgs.nixlore.dev>
+In-Reply-To: <595153@nixpkgs.nixlore.dev>
+References: <595153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595179
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595153#pullrequestreview-6105146273
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ac672c98a2cd66fb464a6e85560b2b5c405aea.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
