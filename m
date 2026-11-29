@@ -1,46 +1,54 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libxcrypt: migrate override wrapper to by-name
-Date: Sun, 29 Nov 2026 17:04:51 +0000
-Message-ID: <595130.patch.985e70c27412@nixpkgs.nixlore.dev>
-In-Reply-To: <595130@nixpkgs.nixlore.dev>
-References: <595130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinx-sitemap: fix build
+Date: Sun, 29 Nov 2026 17:06:16 +0000
+Message-ID: <595131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595130/commits/985e70c274125786e8bab4b7669d51149b8fdcfe
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595131
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxcrypt-legacy/package.nix | 7 +++++++
- pkgs/top-level/all-packages.nix              | 2 --
- 2 files changed, 7 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/li/libxcrypt-legacy/package.nix
+- ZHF: https://github.com/NixOS/nixpkgs/issues/584347
+- Hydra:
+  - 26.11 https://hydra.nixos.org/build/355223314
+   - 27.05 https://hydra.nixos.org/build/354644246
 
-diff --git a/pkgs/by-name/li/libxcrypt-legacy/package.nix b/pkgs/by-name/li/libxcrypt-legacy/package.nix
-new file mode 100644
-index 000000000000..19350067a3e9
---- /dev/null
-+++ b/pkgs/by-name/li/libxcrypt-legacy/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  libxcrypt,
-+}:
-+
-+libxcrypt.override {
-+  enableHashes = "all";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06fa3da0a926..85c62f025517 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5630,8 +5630,6 @@ with pkgs;
- 
-   libwpd_08 = callPackage ../development/libraries/libwpd/0.8.nix { };
- 
--  libxcrypt-legacy = libxcrypt.override { enableHashes = "all"; };
--
-   libxkbcommon = libxkbcommon_8;
- 
-   inherit (callPackage ../development/libraries/libxml2 { })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595131
+base-commit: 8780d0b5190166b7cf96aeb89d59fd9b75f25b7b
