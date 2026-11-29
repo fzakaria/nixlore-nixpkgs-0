@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghdl: 6.0.0 -> 6.1.0
-Date: Sun, 29 Nov 2026 00:50:53 +0000
-Message-ID: <594686.c7248393344@nixpkgs.nixlore.dev>
-In-Reply-To: <594686@nixpkgs.nixlore.dev>
-References: <594686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghdl-llvm-jit: 6.0.0 -> 6.1.0
+Date: Sun, 29 Nov 2026 00:52:47 +0000
+Message-ID: <594685.c7248414224@nixpkgs.nixlore.dev>
+In-Reply-To: <594685@nixpkgs.nixlore.dev>
+References: <594685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594686#issuecomment-7248393344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594685#issuecomment-7248414224
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594686`
-Commit: [`482c740e99758fd30c39b437c5ce5e2ee87a4a8b`](https://github.com/NixOS/nixpkgs/commit/482c740e99758fd30c39b437c5ce5e2ee87a4a8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/482c740e99758fd30c39b437c5ce5e2ee87a4a8b..pull/594686/head))
-Merge: [`d0e5f3661011e6b840316a82046e2a8338161ffe`](https://github.com/NixOS/nixpkgs/commit/d0e5f3661011e6b840316a82046e2a8338161ffe)
+Command: `nixpkgs-review pr 594685`
+Commit: [`731edd25b8ae092c6c345c7e392ae169cd4682d6`](https://github.com/NixOS/nixpkgs/commit/731edd25b8ae092c6c345c7e392ae169cd4682d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/731edd25b8ae092c6c345c7e392ae169cd4682d6..pull/594685/head))
+Merge: [`f5ee709d10558746500c17cce6b06ed6b4262db4`](https://github.com/NixOS/nixpkgs/commit/f5ee709d10558746500c17cce6b06ed6b4262db4)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46206528662/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46206749086/attempts/1
 
 Download packages from cache:
 
@@ -90,12 +90,12 @@ nix-store -r \
 
 - ghdl (ghdl-mcode)
 - ghdl-llvm-jit
-- ghdl-llvm
 - ghdl-gcc
+- ghdl-llvm
 - python313Packages.myhdl
 - python314Packages.myhdl
-- python313Packages.cocotb
 - python314Packages.cocotb
+- python313Packages.cocotb
 - yosys-ghdl
 
 ---
@@ -103,13 +103,13 @@ nix-store -r \
 
   :white_check_mark: 8 packages built:
 
-- ghdl-llvm
 - ghdl (ghdl-llvm-jit)
+- ghdl-llvm
 - ghdl-gcc
 - python313Packages.myhdl
 - python314Packages.myhdl
-- python314Packages.cocotb
 - python313Packages.cocotb
+- python314Packages.cocotb
 - yosys-ghdl
 
 ---
