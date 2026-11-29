@@ -1,27 +1,49 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "lonnywong" <lonnywong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.1.4 -> 26.3
-Date: Wed, 09 Dec 2026 23:29:26 +0000
-Message-ID: <597281.rc4865251200@nixpkgs.nixlore.dev>
-In-Reply-To: <597281.rc4864040313@nixpkgs.nixlore.dev>
-References: <597281@nixpkgs.nixlore.dev> <597281.rc4864040313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tsshd: 0.1.9 -> 0.1.11
+Date: Sun, 29 Nov 2026 07:20:02 +0000
+Message-ID: <594923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597281#discussion_r4865251200
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594923
+X-GitHub-Login: lonnywong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -125,6 +119,7 @@ freecad-utils.makeCustomizable (
->        "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
->        (lib.cmakeBool "BUILD_DRAWING" true)
->        (lib.cmakeBool "BUILD_FLAT_MESH" true)
-> +      (lib.cmakeBool "ENABLE_DEVELOPER_TESTS" false)
->        (lib.cmakeBool "INSTALL_TO_SITEPACKAGES" false)
->        (lib.cmakeBool "FREECAD_USE_PYBIND11" true)
->        (lib.cmakeBool "BUILD_QT5" false)
+## Things done
 
-Looking through the coin commits on the freecad fork, we do have most of these in out coin, either by newer version or by other workarounds (or don't need them, like changes to build system, lints and ci). It is generally our practice in nixpkgs to unvendor what we can. If freecad has relevant patches to coin, I am happy to pick those up and apply them to our coin, but using pinned and censored sources isn't really desirable.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Either way, this is a change in the build recipe as compared to 1.1.4 (which afaict didn't vendor coin/pivy), so either this choice should be documented as deliberate, or coin/pivy should be unvendored again. As it stands, I can not approve this PR.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594923
+base-commit: 8bb807d9368e090e57f2c0a7ee71003c821ee6ba
