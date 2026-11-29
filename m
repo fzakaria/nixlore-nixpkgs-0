@@ -1,34 +1,24 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiredtiger: fix build
-Date: Sun, 29 Nov 2026 11:14:25 +0000
-Message-ID: <594982.patch.a3c0d48265ec@nixpkgs.nixlore.dev>
-In-Reply-To: <594982@nixpkgs.nixlore.dev>
-References: <594982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] bambu-studio: fix missing web device_page
+Date: Sun, 29 Nov 2026 11:14:52 +0000
+Message-ID: <594983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594982/commits/a3c0d48265ec5e9643231e245802f81c47fd8e27
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594983
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiredtiger/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #588571.
 
-diff --git a/pkgs/by-name/wi/wiredtiger/package.nix b/pkgs/by-name/wi/wiredtiger/package.nix
-index cf63d5449226..71f7cd2f6190 100644
---- a/pkgs/by-name/wi/wiredtiger/package.nix
-+++ b/pkgs/by-name/wi/wiredtiger/package.nix
-@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-array-bounds";
-+  env.NIX_CFLAGS_COMPILE = ''
-+    -Wno-array-bounds
-+    -Wno-implicit-function-declaration
-+  '';
- 
-   passthru.updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594983
+base-commit: 4d50d69dbfacd5f2d8070cffd33d7cbbccb9cdfd
