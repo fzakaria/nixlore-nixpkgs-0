@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: 1.21.1 -> 1.23.0
-Date: Sun, 29 Nov 2026 07:42:05 +0000
-Message-ID: <594813.merged.1795938125@nixpkgs.nixlore.dev>
-In-Reply-To: <594813@nixpkgs.nixlore.dev>
-References: <594813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rolldown: 1.3.2 -> 1.3.4
+Date: Sun, 29 Nov 2026 07:42:12 +0000
+Message-ID: <594839.r6101947052@nixpkgs.nixlore.dev>
+In-Reply-To: <594839@nixpkgs.nixlore.dev>
+References: <594839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594813
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594839#pullrequestreview-6101947052
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a574b3e2b3ba406b30f86c3e9a0490cc7b865150.
+Approved.
+
+Reviewed-by: chrisportela <chrisportela@users.noreply.github.com>
