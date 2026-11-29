@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "daef" <daef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
-Date: Fri, 27 Nov 2026 21:41:35 +0000
-Message-ID: <585507.c7228670939@nixpkgs.nixlore.dev>
-In-Reply-To: <585507@nixpkgs.nixlore.dev>
-References: <585507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_orca-slicer_2.4.2_=E2=86=92_2.5.0?=
+Date: Sun, 29 Nov 2026 11:10:05 +0000
+Message-ID: <585538.closed.1795950605@nixpkgs.nixlore.dev>
+In-Reply-To: <585538@nixpkgs.nixlore.dev>
+References: <585538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585507#issuecomment-7228670939
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585538
+X-GitHub-Login: daef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #594350
+Closed.
