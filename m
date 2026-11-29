@@ -1,60 +1,49 @@
-From: "Caco4Cake" <4749670+Caco4Cake@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: add missing XSMP runtime libraries
-Date: Sun, 29 Nov 2026 07:45:35 +0000
-Message-ID: <594933.patch.cab81b64d5e9@nixpkgs.nixlore.dev>
-In-Reply-To: <594933@nixpkgs.nixlore.dev>
-References: <594933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] muon: 0.7.0 -> 0.7.1
+Date: Sun, 29 Nov 2026 07:47:43 +0000
+Message-ID: <594934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594933/commits/cab81b64d5e9ef5e011a22110060ea120298019d
-X-GitHub-Login: Caco4Cake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594934
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When KDE session termination is triggered without the XSMP runtime libs,
-and you have more than one window open, KDE closes each window individually.
-This causes only the last of them to restore,
-when the Firefox session restoration option is enabled.
+## Things done
 
-Firefox loads libSM and libICE dynamically for XSMP support.
-Both libraries are present in the dependency closure,
-but they are missing from the wrapper's runtime library search path.
-This prevents Firefox from registering with the session manager.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Add libSM and libICE to the Linux runtime library list to enable XSMP support.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Manually adding the libraries to LD_LIBRARY_PATH resolved the session restoration issue.
-Confirmed on KDE Plasma (Wayland).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-The patched Firefox 161.0 package builds successfully.
-The libraries are automatically loaded and session manager registration was confirmed
-with MozSM debug logging.
-
-Assisted-by: ChatGPT (GPT-6.2)
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index a8c04f9f89e1..d86235547ff6 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -18,6 +18,8 @@
-   libxxf86dga,
-   libxt,
-   libxscrnsaver,
-+  libsm,
-+  libice,
-   libxext,
-   libx11,
-   alsa-lib,
-@@ -112,6 +114,8 @@ let
-             libnotify
-             libdbusmenu-gtk3
-             libxscrnsaver
-+            libsm
-+            libice
-             cups
-             pciutils
-             vulkan-loader
+GitHub: https://github.com/NixOS/nixpkgs/pull/594934
+base-commit: 31198664aec90f748806f978c6b0cb5d854b6bf0
