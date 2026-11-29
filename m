@@ -1,15 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose: 3.30.0 -> 3.30.1
-Date: Sun, 29 Nov 2026 02:14:05 +0000
-Message-ID: <591987.closed.1795918445@nixpkgs.nixlore.dev>
-In-Reply-To: <591987@nixpkgs.nixlore.dev>
-References: <591987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-rig: add updateScript
+Date: Sun, 29 Nov 2026 16:07:58 +0000
+Message-ID: <591952.merged.1795968478@nixpkgs.nixlore.dev>
+In-Reply-To: <591952@nixpkgs.nixlore.dev>
+References: <591952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591987
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591952
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f46f7287e941ca4934e5cd4ca29b9db6a04fe3f9.
