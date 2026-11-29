@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] fceux: 2.7.0 -> 2.8.0
-Date: Sun, 29 Nov 2026 15:42:41 +0000
-Message-ID: <595089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fceux: 2.7.0 -> 2.8.0
+Date: Sun, 29 Nov 2026 15:42:42 +0000
+Message-ID: <595089.patch.a97c9c5f2478@nixpkgs.nixlore.dev>
+In-Reply-To: <595089@nixpkgs.nixlore.dev>
+References: <595089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595089/commits/a97c9c5f24789deaf607837a38f7f50da88565f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591682.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 81eaefedde3ebb56d851ae3268e5e7656495a150)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595089
-base-commit: 4633e7d8d59b64fd98044c828c5746654267aadf
+ pkgs/by-name/fc/fceux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
+index 260afefbe16f..0ff4bc27e06f 100644
+--- a/pkgs/by-name/fc/fceux/package.nix
++++ b/pkgs/by-name/fc/fceux/package.nix
+@@ -31,13 +31,13 @@ assert lib.elem ___qtVersion [
+ ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fceux";
+-  version = "2.7.0";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TASEmulators";
+     repo = "fceux";
+-    rev = "fceux-${finalAttrs.version}";
+-    hash = "sha256-DZYSBLATbJSKIx3ZqR7K7H/zfVqrJLn/vFSN0Y64/xg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7zjxuR26QZKWQBuya1eglTw/e9WBsNiveGRPh0ogmes=";
+   };
+ 
+   nativeBuildInputs = [
