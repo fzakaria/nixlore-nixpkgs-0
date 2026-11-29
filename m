@@ -1,38 +1,55 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/openthread-border-router: drop --verbose flag
-Date: Sun, 29 Nov 2026 14:45:33 +0000
-Message-ID: <595064.patch.bc45c3f08ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <595064@nixpkgs.nixlore.dev>
-References: <595064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vengi-tools: 0.4.0 -> 0.7.1, unbreak on linux and add maintainer
+Date: Sun, 29 Nov 2026 14:46:26 +0000
+Message-ID: <595065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595064/commits/bc45c3f08ac2fe7db50d482f190beba0b8216e87
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595065
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all --verbose does is duplicating the syslog logs into stderr, which
-makes every log message appear twice in the journal, once via syslog
-output (at the correct level), and once at info level (regardless of the
-underlying event's level.)
----
- .../services/home-automation/openthread-border-router.nix    | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/vengi-tools/2026-11-26.log
 
-diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
-index 9e2fec915ae0..f3e4d54b6a2b 100644
---- a/nixos/modules/services/home-automation/openthread-border-router.nix
-+++ b/nixos/modules/services/home-automation/openthread-border-router.nix
-@@ -224,10 +224,7 @@ in
-           Group = "otbr";
-           ExecStart = lib.concatStringsSep " " (
-             lib.concatLists [
--              [
--                (lib.getExe' cfg.package "otbr-agent")
--                "--verbose"
--              ]
-+              [ (lib.getExe' cfg.package "otbr-agent") ]
-               (map (iface: "--backbone-ifname ${utils.escapeSystemdExecArg iface}") cfg.backboneInterfaces)
-               [
-                 "--thread-ifname ${utils.escapeSystemdExecArg cfg.interfaceName}"
+Updates to latest and turns LTO off, which unbreaks the package on linux. Tested build on x86_64-linux, aarch64-linux and aarch64-darwin and passthru.tests works as expected. add myself as maintainer.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595065
+base-commit: 3bd0c57757862f19294b365f501989d180b5cb34
