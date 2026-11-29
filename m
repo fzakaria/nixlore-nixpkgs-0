@@ -1,35 +1,244 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jasigal" <jasigal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.external-mail-warning: 1.3.1 -> 1.6.2
-Date: Sun, 29 Nov 2026 16:50:06 +0000
-Message-ID: <595118.patch.a58cdd94e5c5@nixpkgs.nixlore.dev>
-In-Reply-To: <595118@nixpkgs.nixlore.dev>
-References: <595118@nixpkgs.nixlore.dev>
+Subject: Build failure: firefox-esr-140-unwrapped
+Date: Sun, 29 Nov 2026 16:51:01 +0000
+Message-ID: <595119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595118/commits/a58cdd94e5c5b25b9acb827b28c6e85fb7bee527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595119
+X-GitHub-Login: jasigal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..20fe4f0c70af 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -96,10 +96,10 @@ in
-   });
-   external-mail-warning = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-external-mail-warning";
--    version = "1.3.1";
-+    version = "1.6.2";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/external-mail-warning/${finalAttrs.version}";
--      hash = "sha256-J0+WCqc8GGw8txZ1g/4JhnivcLA5iuZOQdlXuUSJMxA=";
-+      hash = "sha256-xDpjCp/APtH9CSQY4Je1Uaaq4Nutaj8PfTJDkhjR0to=";
-       extension = "zip";
-       stripRoot = false;
-     };
+- Stable (26.05)
+
+### Steps to reproduce
+
+Discovered through:
+- Have `zotero` in a user's `packages`
+- Run `sudo nixos-rebuild switch`
+
+Firefox 140.17.0 ESR took 50 min to build on my machine, so I don't have time to minimize, but I assume attempting to build this derivation directly will also reproduce.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/355638739
+
+### Relevant log output
+```console
+...
+In file included from Unified_cpp_certverifier0.cpp:2:
+In file included from /build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:11:
+/build/firefox-140.17.0/security/manager/ssl/AppTrustDomain.h:37:18: error: 'CheckRevocation' marked 'override' but does not override any member functions
+   37 |   virtual Result CheckRevocation(
+      |                  ^
+/build/firefox-140.17.0/security/manager/ssl/AppTrustDomain.h:73:18: error: 'NetscapeStepUpMatchesServerAuth' marked 'override' but does not override any member functions
+   73 |   virtual Result NetscapeStepUpMatchesServerAuth(
+      |                  ^
+/build/firefox-140.17.0/security/manager/ssl/AppTrustDomain.h:21:7: warning: abstract class is marked 'final' [-Wabstract-final-class]
+   21 | class AppTrustDomain final : public mozilla::pkix::TrustDomain {
+      |       ^
+/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss/mozpkix/pkixtypes.h:277:18: note: unimplemented pure virtual method 'CheckRevocation' in 'AppTrustDomain'
+  277 |   virtual Result CheckRevocation(EndEntityOrCA endEntityOrCA,
+      |                  ^
+In file included from Unified_cpp_certverifier0.cpp:2:
+In file included from /build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:11:
+/build/firefox-140.17.0/security/manager/ssl/AppTrustDomain.h:37:18: warning: 'mozilla::psm::AppTrustDomain::CheckRevocation' hides overloaded virtual function [-Woverloaded-virtual]
+   37 |   virtual Result CheckRevocation(
+      |                  ^
+/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss/mozpkix/pkixtypes.h:277:18: note: hidden overloaded virtual function 'mozilla::pkix::TrustDomain::CheckRevocation' declared here: different number of parameters (6 vs 7)
+  277 |   virtual Result CheckRevocation(EndEntityOrCA endEntityOrCA,
+      |                  ^
+In file included from Unified_cpp_certverifier0.cpp:2:
+In file included from /build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:16:
+/build/firefox-140.17.0/security/certverifier/NSSCertDBTrustDomain.h:210:18: error: 'NetscapeStepUpMatchesServerAuth' marked 'override' but does not override any member functions
+  210 |   virtual Result NetscapeStepUpMatchesServerAuth(
+      |                  ^
+/build/firefox-140.17.0/security/certverifier/NSSCertDBTrustDomain.h:214:18: error: 'CheckRevocation' marked 'override' but does not override any member functions
+  214 |   virtual Result CheckRevocation(
+      |                  ^
+/build/firefox-140.17.0/security/certverifier/NSSCertDBTrustDomain.h:214:18: warning: 'mozilla::psm::NSSCertDBTrustDomain::CheckRevocation' hides overloaded virtual function [-Woverloaded-virtual]
+/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss/mozpkix/pkixtypes.h:277:18: note: hidden overloaded virtual function 'mozilla::pkix::TrustDomain::CheckRevocation' declared here: different number of parameters (6 vs 7)
+  277 |   virtual Result CheckRevocation(EndEntityOrCA endEntityOrCA,
+      |                  ^
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/netwerk/ipc'
+make[3]: Entering directory '/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix'
+mkdir -p '.deps/'
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixbuild.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixbuild.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixbuild.cpp
+In file included from Unified_cpp_certverifier0.cpp:2:
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:568:28: error: variable type 'NSSCertDBTrustDomain' is an abstract class
+  568 |       NSSCertDBTrustDomain trustDomain(
+      |                            ^
+/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss/mozpkix/pkixtypes.h:277:18: note: unimplemented pure virtual method 'CheckRevocation' in 'NSSCertDBTrustDomain'
+  277 |   virtual Result CheckRevocation(EndEntityOrCA endEntityOrCA,
+      |                  ^
+In file included from Unified_cpp_certverifier0.cpp:2:
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:602:30: error: variable type 'NSSCertDBTrustDomain' is an abstract class
+  602 |         NSSCertDBTrustDomain trustDomain(
+      |                              ^
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:665:30: error: variable type 'NSSCertDBTrustDomain' is an abstract class
+  665 |         NSSCertDBTrustDomain trustDomain(
+      |                              ^
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:737:28: error: variable type 'NSSCertDBTrustDomain' is an abstract class
+  737 |       NSSCertDBTrustDomain trustDomain(
+      |                            ^
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:756:28: error: variable type 'NSSCertDBTrustDomain' is an abstract class
+  756 |       NSSCertDBTrustDomain trustDomain(
+      |                            ^
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:785:28: error: variable type 'NSSCertDBTrustDomain' is an abstract class
+  785 |       NSSCertDBTrustDomain trustDomain(
+      |                            ^
+/build/firefox-140.17.0/security/certverifier/CertVerifier.cpp:831:32: error: variable type 'mozilla::psm::AppTrustDomain' is an abstract class
+  831 |   mozilla::psm::AppTrustDomain trustDomain(std::move(emptyCertList));
+      |                                ^
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixc.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixc.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixc.cpp
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate xpcshell.inc .deps/xpcshell.inc.pp .deps/xpcshell.inc.stub /build/firefox-140.17.0/security/manager/ssl/tests/unit/test_signed_apps/xpcshellTestRoot.pem /build/firefox-140.17.0/security/manager/ssl/tests/unit/test_signed_apps/xpcshellTestRoot2.pem xpcshellRoots
+security/manager/ssl/addons-public.inc.stub
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/parser/prototype'
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixcert.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixcert.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixcert.cpp
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate addons-public.inc .deps/addons-public.inc.pp .deps/addons-public.inc.stub /build/firefox-140.17.0/security/manager/ssl/addons-public.pem addonsPublicRoots
+security/manager/ssl/addons-public-intermediate.inc.stub
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate addons-public-intermediate.inc .deps/addons-public-intermediate.inc.pp .deps/addons-public-intermediate.inc.stub /build/firefox-140.17.0/security/manager/ssl/addons-public-intermediate.pem /build/firefox-140.17.0/security/manager/ssl/addons-public-2018-intermediate.pem addonsPublicIntermediates
+security/manager/ssl/addons-stage.inc.stub
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/manager/pki'
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixcheck.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixcheck.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixcheck.cpp
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixder.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixder.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixder.cpp
+make[3]: Entering directory '/build/firefox-140.17.0/objdir/security/sandbox/common'
+mkdir -p '.deps/'
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o Unified_cpp_sandbox_common0.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -I/build/firefox-140.17.0/objdir/dist/system_wrappers -include /build/firefox-140.17.0/config/gcc_hidden.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG=1 -DTRIMMED=1 -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -DMOZ_SUPPORT_LEAKCHECKING -DSTATIC_EXPORTABLE_JS_API -I/build/firefox-140.17.0/security/sandbox/common -I/build/firefox-140.17.0/objdir/security/sandbox/common -I/build/firefox-140.17.0/objdir/ipc/ipdl/_ipdlheaders -I/build/firefox-140.17.0/ipc/chromium/src -I/build/firefox-140.17.0/objdir/dist/include -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/nix/store/j1f25lwh98k5pfjfs2dva1jv8pzzgcgr-libpng-apng-1.6.59-dev/include/libpng16 -I/nix/store/ssqngilym71i37kf95y5ziczrmc4kwss-zlib-1.3.2-dev/include -I/nix/store/9m83wq9455z3j214qjl03d0z6k930sy9-pixman-0.46.4/include/pixman-1 -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -fno-strict-aliasing -ffp-contract=off -DNS_FREE_PERMANENT_DATA=1 -fprofile-generate -MD -MP -MF .deps/Unified_cpp_sandbox_common0.o.pp   Unified_cpp_sandbox_common0.cpp
+make[3]: Entering directory '/build/firefox-140.17.0/objdir/security/sandbox/linux/broker'
+mkdir -p '.deps/'
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o Unified_cpp_linux_broker0.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -I/build/firefox-140.17.0/objdir/dist/system_wrappers -include /build/firefox-140.17.0/config/gcc_hidden.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG=1 -DTRIMMED=1 -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -DMOZ_SUPPORT_LEAKCHECKING -DSTATIC_EXPORTABLE_JS_API -I/build/firefox-140.17.0/security/sandbox/linux/broker -I/build/firefox-140.17.0/objdir/security/sandbox/linux/broker -I/build/firefox-140.17.0/security/sandbox/linux -I/build/firefox-140.17.0/objdir/ipc/ipdl/_ipdlheaders -I/build/firefox-140.17.0/ipc/chromium/src -I/build/firefox-140.17.0/security/sandbox/chromium -I/build/firefox-140.17.0/objdir/dist/include -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/nix/store/j1f25lwh98k5pfjfs2dva1jv8pzzgcgr-libpng-apng-1.6.59-dev/include/libpng16 -I/nix/store/ssqngilym71i37kf95y5ziczrmc4kwss-zlib-1.3.2-dev/include -I/nix/store/9m83wq9455z3j214qjl03d0z6k930sy9-pixman-0.46.4/include/pixman-1 -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/zzwaka4cnirddlhmi7p9apd1jynd70w8-glib-2.88.3-dev/include -I/nix/store/zzwaka4cnirddlhmi7p9apd1jynd70w8-glib-2.88.3-dev/include/glib-2.0 -I/nix/store/37zwxk2vpby34jj40in6ia1i5566zca9-glib-2.88.3/lib/glib-2.0/include -I/nix/store/zzwaka4cnirddlhmi7p9apd1jynd70w8-glib-2.88.3-dev/include/gio-unix-2.0 -I/nix/store/zzwaka4cnirddlhmi7p9apd1jynd70w8-glib-2.88.3-dev/include -I/nix/store/zzwaka4cnirddlhmi7p9apd1jynd70w8-glib-2.88.3-dev/include/glib-2.0 -I/nix/store/37zwxk2vpby34jj40in6ia1i5566zca9-glib-2.88.3/lib/glib-2.0/include -I/nix/store/ssqngilym71i37kf95y5ziczrmc4kwss-zlib-1.3.2-dev/include -I/nix/store/j2yrdlr9frvjydkvrxslrsph58zb8maa-gdk-pixbuf-2.44.8-dev/include/gdk-pixbuf-2.0 -I/nix/store/6axjbl2zy5zwp002nd5mgbpbih0gq2ja-cairo-1.18.4-dev/include/cairo -I/nix/store/wvj8547f271dds6p4jlil7jhh60mg170-freetype-2.14.3-dev/include/freetype2 -I/nix/store/wvj8547f271dds6p4jlil7jhh60mg170-freetype-2.14.3-dev/include -I/nix/store/xbxkypxw0ls0vws808kaclbi1ad0c1a3-gtk+3-3.24.52-dev/include/gtk-3.0/unix-print -I/nix/store/xbxkypxw0ls0vws808kaclbi1ad0c1a3-gtk+3-3.24.52-dev/include/gtk-3.0 -I/nix/store/crw16zjxfg5y57j9l9hkfcmxgfrr683m-at-spi2-core-2.60.7-dev/include/atk-1.0 -I/nix/store/vmdai29y17gjsq4sbwyxclmwz1l25clg-pango-1.57.1-dev/include/pango-1.0 -I/nix/store/brm707wrickq4jggyppzy84kwg4cz9my-harfbuzz-13.2.1-dev/include/harfbuzz -fno-strict-aliasing -ffp-contract=off -DNS_FREE_PERMANENT_DATA=1 -fprofile-generate -MD -MP -MF .deps/Unified_cpp_linux_broker0.o.pp   Unified_cpp_linux_broker0.cpp
+3 warnings and 11 errors generated.
+make[3]: *** [/build/firefox-140.17.0/config/rules.mk:676: Unified_cpp_certverifier0.o] Error 1
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/certverifier'
+make[2]: *** [/build/firefox-140.17.0/config/recurse.mk:72: security/certverifier/target-objects] Error 2
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate addons-stage.inc .deps/addons-stage.inc.pp .deps/addons-stage.inc.stub /build/firefox-140.17.0/security/manager/ssl/addons-stage.pem addonsStageRoots
+make[2]: *** Waiting for unfinished jobs....
+security/manager/ssl/addons-stage-intermediate.inc.stub
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixnames.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixnames.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixnames.cpp
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate addons-stage-intermediate.inc .deps/addons-stage-intermediate.inc.pp .deps/addons-stage-intermediate.inc.stub /build/firefox-140.17.0/security/manager/ssl/addons-stage-intermediate.pem addonsStageIntermediates
+security/manager/ssl/content-signature-prod.inc.stub
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixnss.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixnss.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixnss.cpp
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate content-signature-prod.inc .deps/content-signature-prod.inc.pp .deps/content-signature-prod.inc.stub /build/firefox-140.17.0/security/manager/ssl/content-signature-prod.pem contentSignatureProdRoots
+security/manager/ssl/content-signature-stage.inc.stub
+In file included from Unified_cpp_security_ct0.cpp:20:
+/build/firefox-140.17.0/security/ct/CTLogVerifier.cpp:46:46: error: non-virtual member function marked 'override' hides virtual member function
+   46 |                                const Input*) override {
+      |                                              ^
+/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss/mozpkix/pkixtypes.h:277:18: note: hidden overloaded virtual function 'mozilla::pkix::TrustDomain::CheckRevocation' declared here: different number of parameters (6 vs 7)
+  277 |   virtual Result CheckRevocation(EndEntityOrCA endEntityOrCA,
+      |                  ^
+In file included from Unified_cpp_security_ct0.cpp:20:
+/build/firefox-140.17.0/security/ct/CTLogVerifier.cpp:107:61: error: only virtual member functions can be marked 'override'
+  107 |   pkix::Result NetscapeStepUpMatchesServerAuth(Time, bool&) override {
+      |                                                             ^~~~~~~~
+/build/firefox-140.17.0/security/ct/CTLogVerifier.cpp:30:7: warning: abstract class is marked 'final' [-Wabstract-final-class]
+   30 | class SignatureParamsTrustDomain final : public TrustDomain {
+      |       ^
+/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss/mozpkix/pkixtypes.h:277:18: note: unimplemented pure virtual method 'CheckRevocation' in 'SignatureParamsTrustDomain'
+  277 |   virtual Result CheckRevocation(EndEntityOrCA endEntityOrCA,
+      |                  ^
+In file included from Unified_cpp_security_ct0.cpp:20:
+/build/firefox-140.17.0/security/ct/CTLogVerifier.cpp:125:30: error: variable type 'SignatureParamsTrustDomain' is an abstract class
+  125 |   SignatureParamsTrustDomain trustDomain;
+      |                              ^
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixocsp.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixocsp.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixocsp.cpp
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate content-signature-stage.inc .deps/content-signature-stage.inc.pp .deps/content-signature-stage.inc.stub /build/firefox-140.17.0/security/manager/ssl/content-signature-stage.pem contentSignatureStageRoots
+security/manager/ssl/content-signature-dev.inc.stub
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixresult.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixresult.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixresult.cpp
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixtime.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixtime.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixtime.cpp
+/nix/store/75s79bb8vpwc5yxqnr5axhsrc0l7a1b6-clang-wrapper-21.1.8/bin/clang++ -o pkixverify.o -c  -I/build/firefox-140.17.0/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_X86_OR_X64 -DNSS_X64 -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DLINUX2_1 -DLINUX -Dlinux -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_POSIX_SOURCE -DSDB_MEASURE_USE_TEMP_DIR -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/build/firefox-140.17.0/security/nss/lib/mozpkix -I/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/build/firefox-140.17.0/objdir/dist/include/private/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -I/build/firefox-140.17.0/objdir/dist/include -DMOZILLA_CLIENT -include /build/firefox-140.17.0/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -I/nix/store/nd4amhhv8rmfmxfhhhx9zs181ii5gy5m-nspr-4.40-dev/include -I/nix/store/sr5az1p8jwfypy63yhnj1245a404lzd0-nss-3.125.1-dev/include/nss -I/build/firefox-140.17.0/objdir/dist/include/nss -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixverify.o.pp   /build/firefox-140.17.0/security/nss/lib/mozpkix/lib/pkixverify.cpp
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate content-signature-dev.inc .deps/content-signature-dev.inc.pp .deps/content-signature-dev.inc.stub /build/firefox-140.17.0/security/manager/ssl/content-signature-stage.pem contentSignatureDevRoots
+security/manager/ssl/content-signature-local.inc.stub
+1 warning and 3 errors generated.
+make[3]: *** [/build/firefox-140.17.0/config/rules.mk:676: Unified_cpp_security_ct0.o] Error 1
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/ct'
+make[2]: *** [/build/firefox-140.17.0/config/recurse.mk:72: security/ct/target-objects] Error 2
+/build/mozbuild/srcdirs/firefox-140.17.0-42c70d5c227b/_virtualenvs/build/bin/python -m mozbuild.action.file_generate /build/firefox-140.17.0/security/manager/ssl/gen_cert_header.py generate content-signature-local.inc .deps/content-signature-local.inc.pp .deps/content-signature-local.inc.stub /build/firefox-140.17.0/security/manager/ssl/content-signature-local.pem contentSignatureLocalRoots
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix'
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/sandbox/common'
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/manager/ssl'
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/security/sandbox/linux/broker'
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/netwerk/protocol/http'
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/netwerk/url-classifier'
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/parser/html'
+
+    Finished `release` profile [optimized] target(s) in 52m 42s
+toolkit/library/rust/libgkrust.a
+:
+make[3]: Leaving directory '/build/firefox-140.17.0/objdir/toolkit/library/rust'
+make[2]: Leaving directory '/build/firefox-140.17.0/objdir'
+make[1]: *** [/build/firefox-140.17.0/config/recurse.mk:34: compile] Error 2
+make[1]: Leaving directory '/build/firefox-140.17.0/objdir'
+make: *** [/build/firefox-140.17.0/config/rules.mk:359: default] Error 2
+error: Cannot build '/nix/store/ycr5yq6zikqvxrka7g889g9bl9rpbkm3-firefox-unwrapped-140.17.0esr.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/4bng82wnvy460k9adzjdpp9hzlnlrl4p-firefox-unwrapped-140.17.0esr-debug
+         /nix/store/ca8sicr4n1912k3n6gh3xcf9np3zrjc2-firefox-unwrapped-140.17.0esr-symbols
+         /nix/store/hv43s8csk5jqlxv87yhfzm87ka9i0i3c-firefox-unwrapped-140.17.0esr
+error: Cannot build '/nix/store/92jjxdv5q6dsq6y9c95azz67gh4zhz7w-zotero-9.0.6.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/ajngdfdx6i5f1ngjs0qc5cbg2dxd3aqz-zotero-9.0.6
+error: Cannot build '/nix/store/4y653nvdjdckcrwb2km4chkxc95snf94-user-environment.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/qy08dz065lrj43zg866xlxpqm1k3j7fb-user-environment
+error: Cannot build '/nix/store/nn4zqryb0rapcjn30i2p4qkad4d9hhbp-etc.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/ldk820zava3zvilic6vy4biv149dn7wr-etc
+error: Cannot build '/nix/store/0cm419c4s80yfaxs4djs1wbd90fkf83l-nixos-system-<hostname>-26.05.15358.2ced669bc364.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/9h5q25faj8d38r36gm6040yi329cwqkr-nixos-system-<hostname>-26.05.15358.2ced669bc364
+Command 'nix-build '<nixpkgs/nixos>' --attr config.system.build.toplevel --no-out-link' returned non-zero exit status 10
+```
+### Additional context
+
+I have only include the tail of the build log when the errors begin. The same errors are in the Hydra build. I have redacted my hostname.
+
+This is not a duplicate of  https://github.com/NixOS/nixpkgs/issues/595059 as that is about `firefox-esr-140-unwrapped` being EOL. A solution to that issue may make this issue redundant however.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.5, NixOS, 26.05 (Yarara), 26.05.15079.0dc498bfe49b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/cdx30r6hjyrpr1bd4kcj3ifymb49nydx-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@mweinelt
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/595119
