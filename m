@@ -1,46 +1,55 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
-Date: Thu, 10 Dec 2026 17:36:33 +0000
-Message-ID: <580999.c7594799691@nixpkgs.nixlore.dev>
-In-Reply-To: <580999@nixpkgs.nixlore.dev>
-References: <580999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pob-redux: init at 0.9.2
+Date: Sun, 29 Nov 2026 14:08:34 +0000
+Message-ID: <595048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#issuecomment-7594799691
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595048
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261129140834.WeDGMsP3OrpcyU-zODOS8GtOIIjr1d05rZAORtISN0U@z>
 
-## :x: `nixpkgs-review` result
+Fetching both sources for Path of Building 1 & 2 through Nix as it does some wacky patchery internally before building.
+Sync jobs prepare the assets and lua engine files for distribution.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
+Should in theory also work on darwin but I do not know the required dependencies for that platform.
 
-Command: `nixpkgs-review pr 580999`
-Commit: [`430dd50edaeec64c4992bc789c5a6df887a939b8`](https://github.com/NixOS/nixpkgs/commit/430dd50edaeec64c4992bc789c5a6df887a939b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/430dd50edaeec64c4992bc789c5a6df887a939b8..pull/580999/head))
-Merge: [`60e75448ced7ca0da6fc10f3a102da7b5e538956`](https://github.com/NixOS/nixpkgs/commit/60e75448ced7ca0da6fc10f3a102da7b5e538956)
+## Things done
 
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/48600859499/attempts/1
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- horizon-server
-- horizon-launcher
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- horizon-server
-- horizon-launcher
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- horizon-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/595048
+base-commit: 28feef363ce7107e17674afff7262255435136df
