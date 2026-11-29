@@ -1,53 +1,54 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtirpc: Use a sourceforge tarball instead of git snapshot
-Date: Sun, 29 Nov 2026 21:01:36 +0000
-Message-ID: <595222.patch.f38f1809292f@nixpkgs.nixlore.dev>
-In-Reply-To: <595222@nixpkgs.nixlore.dev>
-References: <595222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openloco: 26.09 -> 26.11
+Date: Sun, 29 Nov 2026 21:01:41 +0000
+Message-ID: <595223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595222/commits/f38f1809292fdb11d52179ccc7b06dbc79cd5743
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595223
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream git has changed and refuses to send sources.
----
- pkgs/by-name/li/libtirpc/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Release: https://github.com/OpenLoco/OpenLoco/releases
+Diff: https://github.com/OpenLoco/OpenLoco/releases#release-v26.09
 
-diff --git a/pkgs/by-name/li/libtirpc/package.nix b/pkgs/by-name/li/libtirpc/package.nix
-index 560039ab7229..da1d83eb9808 100644
---- a/pkgs/by-name/li/libtirpc/package.nix
-+++ b/pkgs/by-name/li/libtirpc/package.nix
-@@ -2,7 +2,6 @@
-   fetchurl,
-   lib,
-   stdenv,
--  autoreconfHook,
-   libkrb5,
- }:
- 
-@@ -11,11 +10,8 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "1.3.7";
- 
-   src = fetchurl {
--    url = "https://git.linux-nfs.org/?p=steved/libtirpc.git;a=snapshot;h=refs/tags/libtirpc-${
--      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
--    };sf=tgz";
--    hash = "sha256-VGftEr3xzCp8O3oqCjIZozlq599gxN5IsHBRaG37GP4=";
--    name = "${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-+    url = "mirror://sourceforge/project/libtirpc/libtirpc/${finalAttrs.version}/libtirpc-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-tH06wZ01SeVKBdABmmxABnTacWEjhYz9ttO91wpmxwI=";
-   };
- 
-   outputs = [
-@@ -25,7 +21,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.KRB5_CONFIG = "${libkrb5.dev}/bin/krb5-config";
- 
--  nativeBuildInputs = [ autoreconfHook ];
-   propagatedBuildInputs = [ libkrb5 ];
-   strictDeps = true;
- 
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595223
+base-commit: d848f5dd2e07c82466e9faf3a96f560485d429dd
