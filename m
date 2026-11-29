@@ -1,33 +1,24 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squeekboard: fix build with rust 1.99
-Date: Sun, 29 Nov 2026 13:59:15 +0000
-Message-ID: <595041.patch.5f884ca47fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <595041@nixpkgs.nixlore.dev>
-References: <595041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] prometheus-bird-exporter: 1.7.1 -> 1.7.2
+Date: Sun, 29 Nov 2026 14:03:40 +0000
+Message-ID: <595042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595041/commits/5f884ca47fcdb4461c79053a9597c11423d78bb3
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/squeekboard/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #593868.
 
-diff --git a/pkgs/by-name/sq/squeekboard/package.nix b/pkgs/by-name/sq/squeekboard/package.nix
-index 57b73ca6d14c..6c73f6f49489 100644
---- a/pkgs/by-name/sq/squeekboard/package.nix
-+++ b/pkgs/by-name/sq/squeekboard/package.nix
-@@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/82c754a92807ffa851defd59dea99bee652a2b2b.patch";
-       hash = "sha256-JmAWpNRkLL08LiDTHHV7le9mrzzBqipDaEhgq772m+M=";
-     })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/b2904f20c036aab778c789a7465095642545d606.patch";
-+      hash = "sha256-P77c7IRrUsFSpwLg0MF+WN/Od4X08UuZ2y2lvcTRwtQ=";
-+    })
-   ];
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595042
+base-commit: c6ee1ba9f543099607eb36613774c1b05465d638
