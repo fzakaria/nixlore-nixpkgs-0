@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpls: 0.23.0 -> 0.24.0
-Date: Sun, 29 Nov 2026 16:08:36 +0000
-Message-ID: <595102.patch.b8b3780695e1@nixpkgs.nixlore.dev>
-In-Reply-To: <595102@nixpkgs.nixlore.dev>
-References: <595102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openlierox: 0.58_rc5 -> 20260717.2
+Date: Sun, 29 Nov 2026 16:09:02 +0000
+Message-ID: <595094.c7258656895@nixpkgs.nixlore.dev>
+In-Reply-To: <595094@nixpkgs.nixlore.dev>
+References: <595094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595102/commits/b8b3780695e10095bd96e8d7b26892882eb9458f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595094#issuecomment-7258656895
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
-index 2e46c0b6bbaa..2ff779ef44cc 100644
---- a/pkgs/by-name/mp/mpls/package.nix
-+++ b/pkgs/by-name/mp/mpls/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "mpls";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "mhersson";
-     repo = "mpls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3rXBQ1gvN2gesoFoQf0n/bnNG3/b94Y/jeTZDiXL+h4=";
-+    hash = "sha256-U6e5pV5qW+ECi41JF3rqTxVIKsMT++t8DLk1uJYsf0A=";
-   };
- 
--  vendorHash = "sha256-NGcl9KgdUPwWotAhRNlULF+RQXgQ2mdFctZLfGTiRkQ=";
-+  vendorHash = "sha256-frAPn093fzsKuGeRwyTYkA7c97VI6pcnbC0eHomKhqc=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 595094`
+Commit: [`950b6abd5dea6d107547254ab03fc263a3af9d1f`](https://github.com/NixOS/nixpkgs/commit/950b6abd5dea6d107547254ab03fc263a3af9d1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/950b6abd5dea6d107547254ab03fc263a3af9d1f..pull/595094/head))
+Merge: [`3235e82624eaca79fd2e05b889e0ce5e6647406b`](https://github.com/NixOS/nixpkgs/commit/3235e82624eaca79fd2e05b889e0ce5e6647406b)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46281119619/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- openlierox
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- openlierox
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
