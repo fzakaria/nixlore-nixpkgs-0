@@ -1,52 +1,90 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latexml-oxide: 0.7.6 -> 0.8.0
-Date: Sun, 29 Nov 2026 00:13:47 +0000
-Message-ID: <594802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latexml-oxide: 0.7.6 -> 0.8.0
+Date: Sun, 29 Nov 2026 00:13:48 +0000
+Message-ID: <594802.patch.af57b2ea2c26@nixpkgs.nixlore.dev>
+In-Reply-To: <594802@nixpkgs.nixlore.dev>
+References: <594802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594802/commits/af57b2ea2c26108d2aaced7b063b991dce5d4ff3
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update latexml-oxide to 0.8.0, which is already much more functional than the first public release 0.7.6.
-
-Release notes: https://github.com/dginev/latexml-oxide/releases/tag/0.8.0
-
-## Things done
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594802
-base-commit: ca74ee58867622a782d3b50e7b85a322c8c722ec
+ .../la/latexml-oxide/dumps-in-share.patch     | 28 +++++++++----------
+ pkgs/by-name/la/latexml-oxide/package.nix     |  6 ++--
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/la/latexml-oxide/dumps-in-share.patch b/pkgs/by-name/la/latexml-oxide/dumps-in-share.patch
+index f02551aebda6..dc2a098e80cd 100644
+--- a/pkgs/by-name/la/latexml-oxide/dumps-in-share.patch
++++ b/pkgs/by-name/la/latexml-oxide/dumps-in-share.patch
+@@ -1,6 +1,6 @@
+ --- a/build.rs
+ +++ b/build.rs
+-@@ -262,7 +262,7 @@ fn resolve_dump_path(prefer: Option<u32>) -> Option<(std::path::PathBuf, u32)> {
++@@ -285,7 +285,7 @@ fn resolve_dump_path(prefer: Option<u32>) -> Option<(std::path::PathBuf, u32)> {
+      }}
+    }}
+    // 2. Directory override — pick best versioned dump in that dir.
+@@ -12,22 +12,22 @@
+ --- a/src/latex.rs
+ +++ b/src/latex.rs
+ @@ -16,7 +16,7 @@ use crate::prelude::*;
+- 
+- // Process-once cached env vars (see WISDOM #56 — getenv hot-path race).
+- static DUMP_PATH: Lazy<Option<String>> = Lazy::new(|| std::env::var("LATEXML_DUMP_PATH").ok());
+--static DUMP_DIR: Lazy<Option<String>> = Lazy::new(|| std::env::var("LATEXML_DUMP_DIR").ok());
+-+static DUMP_DIR: Lazy<Option<String>> = Lazy::new(|| std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())));
+- static INI_MODE: Lazy<bool> = Lazy::new(|| std::env::var_os("LATEXML_INI_MODE").is_some());
+- static NODUMP: Lazy<bool> = Lazy::new(|| std::env::var_os("LATEXML_NODUMP").is_some());
++ static DUMP_PATH: LazyLock<Option<String>> =
++   LazyLock::new(|| std::env::var("LATEXML_DUMP_PATH").ok());
++ static DUMP_DIR: LazyLock<Option<String>> =
++-  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok());
+++  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())));
++ static INI_MODE: LazyLock<bool> = LazyLock::new(|| std::env::var_os("LATEXML_INI_MODE").is_some());
++ static NODUMP: LazyLock<bool> = LazyLock::new(|| std::env::var_os("LATEXML_NODUMP").is_some());
+  
+ --- a/src/plain_dump.rs
+ +++ b/src/plain_dump.rs
+-@@ -36,7 +36,7 @@ const DEV_DUMPS_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../resources/d
+- static NODUMP: Lazy<bool> = Lazy::new(|| std::env::var_os("LATEXML_NODUMP").is_some());
+- static PLAIN_DUMP_PATH: Lazy<Option<String>> =
+-   Lazy::new(|| std::env::var("LATEXML_PLAIN_DUMP_PATH").ok());
+--static DUMP_DIR: Lazy<Option<String>> = Lazy::new(|| std::env::var("LATEXML_DUMP_DIR").ok());
+-+static DUMP_DIR: Lazy<Option<String>> = Lazy::new(|| std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())));
++@@ -42,7 +42,7 @@ static NODUMP: LazyLock<bool> = LazyLock::new(|| std::env::var_os("LATEXML_NODUM
++ static PLAIN_DUMP_PATH: LazyLock<Option<String>> =
++   LazyLock::new(|| std::env::var("LATEXML_PLAIN_DUMP_PATH").ok());
++ static DUMP_DIR: LazyLock<Option<String>> =
++-  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok());
+++  LazyLock::new(|| std::env::var("LATEXML_DUMP_DIR").ok().or(Some(concat!(env!("out"),"/share/latexml-oxide/resources/dumps").to_owned())));
+  
+  pub fn load_definitions() -> Result<()> {
+    if *NODUMP {
+diff --git a/pkgs/by-name/la/latexml-oxide/package.nix b/pkgs/by-name/la/latexml-oxide/package.nix
+index a9f10f4725c8..38de8e49187b 100644
+--- a/pkgs/by-name/la/latexml-oxide/package.nix
++++ b/pkgs/by-name/la/latexml-oxide/package.nix
+@@ -15,15 +15,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "latexml-oxide";
+-  version = "0.7.6";
++  version = "0.8.0";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) version;
+     pname = "latexml";
+-    hash = "sha256-2OIQ8gv0wSJEk1QNKHYQOOXbzfilW45WX9bzHKOSu7c=";
++    hash = "sha256-yQfdhPfq7rdLJ8XQkEsczAcW5Kk6dJ0JT9UVMIRmpfc=";
+   };
+ 
+-  cargoHash = "sha256-1/4kIhPY03eX8stbkeDu8P7BBJ+W9k5jgx9YWG4/dx4=";
++  cargoHash = "sha256-Vx2PvAfl9//UkwMEsq3uYoBhiPFU+/3L/kYmcmkM9w8=";
+ 
+   postPatch = ''
+     patch -d "$cargoDepsCopy"/source-registry-0/latexml_engine-* -p1 < "${./dumps-in-share.patch}"
