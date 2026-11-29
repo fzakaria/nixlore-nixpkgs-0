@@ -1,42 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "libewa" <libewa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.3.6 -> 2.3.7
-Date: Sun, 29 Nov 2026 20:46:12 +0000
-Message-ID: <595204.c7262343464@nixpkgs.nixlore.dev>
-In-Reply-To: <595204@nixpkgs.nixlore.dev>
-References: <595204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stellwerksim: init at 1.0.2
+Date: Sun, 29 Nov 2026 20:47:09 +0000
+Message-ID: <595215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595204#issuecomment-7262343464
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595215
+X-GitHub-Login: libewa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+[StellwerkSim](https://www.stellwerksim.de/) is a simulation game where you control real (replica) railway signalboxes. It's (unfortunately) unfree, and online-only, but the backend infrastructure (there's multiplayer!) is run by a German nonprofit (StellwerkSim Betriebsverein e.V.).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+After PHP2Shell, a new version based on Java 25 (instead of Java 8 Applets) was released, which, instead of embedding a login token in the binary, has the user log in using a browser. This package simply wraps that Jarfile to run with OpenJDK 25.
 
-Command: `nixpkgs-review pr 595204`
-Commit: [`11816f1bf32014fc01ecf93bc452014b3f3570ee`](https://github.com/NixOS/nixpkgs/commit/11816f1bf32014fc01ecf93bc452014b3f3570ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11816f1bf32014fc01ecf93bc452014b3f3570ee..pull/595204/head))
-Merge: [`c611339b64de2d6b2d3fc4874a72439d4565b997`](https://github.com/NixOS/nixpkgs/commit/c611339b64de2d6b2d3fc4874a72439d4565b997)
+## Things done
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/46306933212/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- phpstan
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- phpstan
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- phpstan
+GitHub: https://github.com/NixOS/nixpkgs/pull/595215
+base-commit: 99d5429bf044f5fe96ba6948ae92a4dcada57fc7
