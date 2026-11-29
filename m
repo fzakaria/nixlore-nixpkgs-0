@@ -1,42 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasdaemon: 1.0.0 -> 1.0.1
-Date: Sun, 29 Nov 2026 02:46:16 +0000
-Message-ID: <594787.c7249636534@nixpkgs.nixlore.dev>
-In-Reply-To: <594787@nixpkgs.nixlore.dev>
-References: <594787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nh: 4.5.1 -> 4.5.2
+Date: Sun, 29 Nov 2026 02:47:18 +0000
+Message-ID: <594812.merged.1795920438@nixpkgs.nixlore.dev>
+In-Reply-To: <594812@nixpkgs.nixlore.dev>
+References: <594812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594787#issuecomment-7249636534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594812
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 594787 --tests`
-Commit: `24df0327816d564a7f96f524b82cea25367c9725`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- rasdaemon.tests.rasdaemon (error-inject.edac-inject.tests.rasdaemon)
-
-  ✅ 1 package built:
-
-- rasdaemon (error-inject.edac-inject)
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- rasdaemon.tests.rasdaemon (error-inject.edac-inject.tests.rasdaemon)
-
-  ✅ 1 package built:
-
-- rasdaemon (error-inject.edac-inject)
+Merged into release-26.11 as 0dfea9309f14fa4cbb559d548a52e082aeb1a0b6.
