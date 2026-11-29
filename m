@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "libewa" <libewa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-devel: 1.19.29 -> 1.19.30
-Date: Sun, 29 Nov 2026 21:00:35 +0000
-Message-ID: <595206.c7262529680@nixpkgs.nixlore.dev>
-In-Reply-To: <595206@nixpkgs.nixlore.dev>
-References: <595206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellwerksim: init at 1.0.2
+Date: Sun, 29 Nov 2026 21:01:03 +0000
+Message-ID: <595215.c7262536099@nixpkgs.nixlore.dev>
+In-Reply-To: <595215@nixpkgs.nixlore.dev>
+References: <595215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595206#issuecomment-7262529680
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595215#issuecomment-7262536099
+X-GitHub-Login: libewa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+I got a list of dependencies from the [deb file](https://www.stellwerksim.de/launcher/stellwerksim_1.0.1_amd64.deb), but the sim seems to run perfectly fine without them??? They are all related to either X11 or BSD.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+These might just be optional dependencies of Java that are never used, but I'm putting them in for now.
