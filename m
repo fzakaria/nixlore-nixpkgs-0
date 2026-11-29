@@ -1,54 +1,46 @@
-From: "Troels Henriksen" <athas@sigkill.dk>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlkit: 4.7.23 -> 4.7.27
-Date: Sun, 29 Nov 2026 14:58:49 +0000
-Message-ID: <595069.patch.1c567309406f@nixpkgs.nixlore.dev>
-In-Reply-To: <595069@nixpkgs.nixlore.dev>
-References: <595069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vengi-tools: 0.4.0 -> 0.7.1, unbreak on linux and add maintainer
+Date: Sun, 29 Nov 2026 15:00:18 +0000
+Message-ID: <595065.c7257743571@nixpkgs.nixlore.dev>
+In-Reply-To: <595065@nixpkgs.nixlore.dev>
+References: <595065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595069/commits/1c567309406f1a3bea2fa72488aea511cbd86085
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595065#issuecomment-7257743571
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ml/mlkit/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ml/mlkit/package.nix b/pkgs/by-name/ml/mlkit/package.nix
-index f88dfa2cd6fc..c12ab7b51f35 100644
---- a/pkgs/by-name/ml/mlkit/package.nix
-+++ b/pkgs/by-name/ml/mlkit/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mlkit";
--  version = "4.7.23";
-+  version = "4.7.27";
- 
-   src = fetchFromGitHub {
-     owner = "melsman";
-     repo = "mlkit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8jixqrDWlO56ec/atLzOwXJeGPJDgXCARiIwsfVpKRo=";
-+    hash = "sha256-d2i/3rReFMbruN4Bt9O5JzX1Lb9ca4IPWskzunzwCuk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,12 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # Since the test suite is available in `$out/share/mlkit/test`, we must disable this check.
-   dontCheckForBrokenSymlinks = true;
- 
-+  # Override hardcoded SHELL=/bin/bash in testing Makefile.
-   checkPhase = ''
-     runHook preCheck
-     echo ==== Running MLKit test suite: test ====
--    make -C test_dev test
-+    make -C test_dev test SHELL=${stdenv.shell}
-     echo ==== Running MLKit test suite: test_prof ====
--    make -C test_dev test_prof
-+    make -C test_dev test_prof SHELL=${stdenv.shell}
-     echo ==== Running Barry test suite ====
-     make -C test/barry
-     runHook postCheck
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 595065`
+Commit: [`f714980323f030a733717fd82b4080b0d0abb2bc`](https://github.com/NixOS/nixpkgs/commit/f714980323f030a733717fd82b4080b0d0abb2bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f714980323f030a733717fd82b4080b0d0abb2bc..pull/595065/head))
+Merge: [`857c4d43ecb9a804cd81ea18671a1bbb49281b75`](https://github.com/NixOS/nixpkgs/commit/857c4d43ecb9a804cd81ea18671a1bbb49281b75)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46274732645/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- vengi-tools
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vengi-tools
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vengi-tools
