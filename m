@@ -1,35 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.gravatar: 1.3.1 -> 1.4.1
-Date: Sun, 29 Nov 2026 16:47:49 +0000
-Message-ID: <595113.patch.8a9300cbaed3@nixpkgs.nixlore.dev>
-In-Reply-To: <595113@nixpkgs.nixlore.dev>
-References: <595113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpPackages.psalm: 7.22.1 -> 7.24.0
+Date: Sun, 29 Nov 2026 16:48:05 +0000
+Message-ID: <595114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595113/commits/8a9300cbaed3da6230eba4a59500016c4d9a1cdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595053.
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..cd59f9cf34e0 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -112,10 +112,10 @@ in
-   });
-   gravatar = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-gravatar";
--    version = "1.3.1";
-+    version = "1.4.1";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/gravatar/${finalAttrs.version}";
--      hash = "sha256-Rz+xgBw4mfQcdGvQnPLrrW5i4nDQYwMt5Y37gZ2WxyE=";
-+      hash = "sha256-6OO51npBcvOQz+w420d8dfKh3BriuQy2lJIXKjCZYfM=";
-       extension = "zip";
-       stripRoot = false;
-     };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595114
+base-commit: 398c357d4b05f64f8628127f8e49d04b785004b1
