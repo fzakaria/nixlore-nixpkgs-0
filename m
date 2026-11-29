@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "vollate" <vollate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankama-launcher: 3.15.10 -> 3.15.20
-Date: Sun, 29 Nov 2026 15:27:45 +0000
-Message-ID: <595031.merged.1795966065@nixpkgs.nixlore.dev>
-In-Reply-To: <595031@nixpkgs.nixlore.dev>
-References: <595031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gui-for-singbox: 1.28.1 -> 1.29.0
+Date: Sun, 29 Nov 2026 15:40:18 +0000
+Message-ID: <595054.r6103571387@nixpkgs.nixlore.dev>
+In-Reply-To: <595054@nixpkgs.nixlore.dev>
+References: <595054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595031
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595054#pullrequestreview-6103571387
+X-GitHub-Login: vollate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8340f75f3b23485d37cd23e7e487e18a05a75b3.
+Approved.
+
+LGTM
+
+Reviewed-by: vollate <vollate@users.noreply.github.com>
