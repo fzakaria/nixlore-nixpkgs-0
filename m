@@ -1,76 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambuddy: 1.3.1 -> 1.3.2
-Date: Sun, 29 Nov 2026 11:21:12 +0000
-Message-ID: <594927.c7255052955@nixpkgs.nixlore.dev>
-In-Reply-To: <594927@nixpkgs.nixlore.dev>
-References: <594927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiredtiger: fix build
+Date: Sun, 29 Nov 2026 11:24:23 +0000
+Message-ID: <594982.c7255089814@nixpkgs.nixlore.dev>
+In-Reply-To: <594982@nixpkgs.nixlore.dev>
+References: <594982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594927#issuecomment-7255052955
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594982#issuecomment-7255089814
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`81e4354`](https://github.com/Defelo/nixpkgs-review-gha/commit/81e4354976f6e10b2d2d20c4bbd26e1de74280fc))
 
-Command: `nixpkgs-review pr 594927`
-Commit: [`c3fe76639362cbde6d6a2650533fa8e7fd54de5f`](https://github.com/NixOS/nixpkgs/commit/c3fe76639362cbde6d6a2650533fa8e7fd54de5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3fe76639362cbde6d6a2650533fa8e7fd54de5f..pull/594927/head))
-Merge: [`bc9c6173c994e95043ad89daf185a604cbf66eac`](https://github.com/NixOS/nixpkgs/commit/bc9c6173c994e95043ad89daf185a604cbf66eac)
+Command: `nixpkgs-review pr 594982`
+Commit: [`a3c0d48265ec5e9643231e245802f81c47fd8e27`](https://github.com/NixOS/nixpkgs/commit/a3c0d48265ec5e9643231e245802f81c47fd8e27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3c0d48265ec5e9643231e245802f81c47fd8e27..pull/594982/head))
+Merge: [`522e5f838eded9560c7e1886301d0e3fafc7fba9`](https://github.com/NixOS/nixpkgs/commit/522e5f838eded9560c7e1886301d0e3fafc7fba9)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46249588850/attempts/1
+Triggered by @jackrosenberg (56937175)
+Logs: https://github.com/jackrosenberg/nixpkgs-review-gha/actions/runs/46256320038/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pp2n0bmsaj4kip3r2i5aks1di056plwf-bambuddy-1.3.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hyxc766a2pl4v2adqiayncx52il584ig-bambuddy-1.3.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/97llb31ha7vpx92d314yria65z2a2ccp-bambuddy-1.3.2
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- bambuddy
+- wiredtiger
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- bambuddy
+- wiredtiger
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
 
-  :white_check_mark: 1 package built:
-
-- bambuddy
+- wiredtiger
