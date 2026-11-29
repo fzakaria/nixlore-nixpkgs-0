@@ -1,19 +1,41 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appium-inspector: 2026.9.2 -> 2026.11.6
-Date: Sun, 29 Nov 2026 03:01:34 +0000
-Message-ID: <594708.rc4729806577@nixpkgs.nixlore.dev>
-In-Reply-To: <594708.patch.91a2b8acd8eb@nixpkgs.nixlore.dev>
-References: <594708@nixpkgs.nixlore.dev> <594708.patch.91a2b8acd8eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] styx-cli: 1.0.1 -> 4.0.0
+Date: Sun, 29 Nov 2026 03:24:11 +0000
+Message-ID: <594722.c7250025909@nixpkgs.nixlore.dev>
+In-Reply-To: <594722@nixpkgs.nixlore.dev>
+References: <594722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594708#discussion_r4729806577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594722#issuecomment-7250025909
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/appium/appium-inspector/releases/tag/${finalAttrs.src.tag}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594722 --tests`
+Commit: `e52bb764b031043192117251527d14c315513036`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- styx-cli
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- styx-cli
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- styx-cli
