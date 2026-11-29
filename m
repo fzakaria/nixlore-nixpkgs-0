@@ -1,59 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-modernclock: 0.2.0-unstable-2024-03-07 -> 0.2.0
-Date: Sun, 29 Nov 2026 05:45:36 +0000
-Message-ID: <594820.c7251443053@nixpkgs.nixlore.dev>
-In-Reply-To: <594820@nixpkgs.nixlore.dev>
-References: <594820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/blocky: add `CacheDirectory` to service config
+Date: Sun, 29 Nov 2026 05:45:37 +0000
+Message-ID: <594897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594820#issuecomment-7251443053
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594897
+X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This PR adds `CacheDirectory` to blocky's systemd service config. The directory is useful to store cached blocking list and remote host files. https://0xerr0r.github.io/blocky/latest/configuration/ uses `/var/cache/blocky` in various examples.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+## Things done
 
-Command: `nixpkgs-review pr 594820`
-Commit: [`3d6f8430d1d4021ee1317847cd1a585463b9700a`](https://github.com/NixOS/nixpkgs/commit/3d6f8430d1d4021ee1317847cd1a585463b9700a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d6f8430d1d4021ee1317847cd1a585463b9700a..pull/594820/head))
-Merge: [`cdf394f4f93ff14d163ca4310f8fca537eeeddf6`](https://github.com/NixOS/nixpkgs/commit/cdf394f4f93ff14d163ca4310f8fca537eeeddf6)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46230396756/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/6h87ff9c4rq60a4wc7f7nbhsbsn5qcc2-kde-modernclock-0.2.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/bmzjh7v607i575ws7fi4jdv6mq8jxd98-kde-modernclock-0.2.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kde-modernclock
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kde-modernclock
+GitHub: https://github.com/NixOS/nixpkgs/pull/594897
+base-commit: ebe7efa7572dcf8cac6afe2bba35317d69a76aa6
