@@ -1,101 +1,76 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.pydevccu: drop
+Subject: [PATCH 0/1] starsector: 0.98.5a-RC7 -> 0.98.5a-RC9
 Date: Sun, 29 Nov 2026 22:44:46 +0000
-Message-ID: <595263.patch.0132138f1a44@nixpkgs.nixlore.dev>
-In-Reply-To: <595263@nixpkgs.nixlore.dev>
-References: <595263@nixpkgs.nixlore.dev>
+Message-ID: <595264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595263/commits/0132138f1a4449b4598231ca98ce706ab9f68f34
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595264
+X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydevccu/default.nix       | 49 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pydevccu/default.nix
+Bumps starsector to 0.98.5a-RC9. One file, two lines: the version and the source hash.
 
-diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
-deleted file mode 100644
-index 04cb70a7b0ce..000000000000
---- a/pkgs/development/python-modules/pydevccu/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  lib,
--  aiohttp,
--  buildPythonPackage,
--  fetchFromGitHub,
--  orjson,
--  pytest-asyncio,
--  pytestCheckHook,
--  pythonOlder,
--  setuptools,
--}:
--
--buildPythonPackage (finalAttrs: {
--  pname = "pydevccu";
--  version = "0.2.6";
--  pyproject = true;
--
--  disabled = pythonOlder "3.13";
--
--  src = fetchFromGitHub {
--    owner = "SukramJ";
--    repo = "pydevccu";
--    tag = finalAttrs.version;
--    hash = "sha256-1cQcDXLRL5S57cM+JCUNy82E3KVq6hMTE27AIIWfsC8=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [ aiohttp ];
--
--  optional-dependencies = {
--    fast = [ orjson ];
--  };
--
--  nativeCheckInputs = [
--    pytest-asyncio
--    pytestCheckHook
--  ];
--
--  pythonImportsCheck = [ "pydevccu" ];
--
--  meta = {
--    description = "HomeMatic CCU XML-RPC Server with fake devices";
--    homepage = "https://github.com/SukramJ/pydevccu";
--    changelog = "https://github.com/SukramJ/pydevccu/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
--  };
--})
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 42f399f97351..e517c5c4373c 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -583,6 +583,7 @@ mapAliases {
-   PyChromecast = throw "'PyChromecast' has been renamed to/replaced by 'pychromecast'"; # Converted to throw 2025-10-29
-   pycrc = throw "'pycrc' has been removed because its source is unavailable"; # Added 2025-12-22
-   pycxx = cxx; # Added 2026-10-31
-+  pydevccu = throw "'pydevccu' has been removed because aiohomematic replaced it with 'godevccu'"; # added 2026-11-29
-   pydns = throw "'pydns' has been renamed to/replaced by 'py3dns'"; # Converted to throw 2025-10-29
-   pyechonest = throw "pyechonest was removed because it was broken and unmaintained"; # added 2025-08-26
-   pyeiscp = throw "'pyeiscp' was removed because it was an unmaintained leaf package."; # added 2026-01-22
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae933f4122a8..b85c46bd8541 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15118,8 +15118,6 @@ self: super: with self; {
- 
-   pydes = callPackage ../development/python-modules/pydes { };
- 
--  pydevccu = callPackage ../development/python-modules/pydevccu { };
--
-   pydevd = callPackage ../development/python-modules/pydevd { };
- 
-   pydevtool = callPackage ../development/python-modules/pydevtool { };
+I bumped this by hand because the update script can't see the release. It scrapes the version string out of <https://fractalsoftworks.com/preorder/>, which answers 403 to curl, with and without a browser user agent. The download host is fine and serves RC9 normally.
+
+The packaging is unchanged. All five substitutions in postPatch still matched and both paths the install phase drops are still present, so RC9 didn't move the launcher layout.
+
+## Testing
+```
+$ nix build .#starsector
+...
+$ nixpkgs-review rev HEAD
+1 package updated:
+starsector (0.98.5a-RC7 -> 0.98.5a-RC9)
+1 package built:
+starsector
+```
+The launcher starts and finds the mods installed under the XDG data directory:
+```
+Starting Starsector 0.98.5a-RC9 launcher
+Running in /nix/store/...-starsector-0.98.5a-RC9/share/starsector
+OS: Linux 6.18.64
+Java version: 17.0.21.1 (64-bit)
+Max memory: 2048MB
+Found mod: MagicLib [.../.local/share/starsector/mods/MagicLib-1.6.2]
+Found mod: lunalib [.../.local/share/starsector/mods/LunaLib-2.1.0]
+...
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595264
+base-commit: 196da2b05cc76258c89fde68c8f4bc07cc5a894f
