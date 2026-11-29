@@ -1,35 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.spam-score: 1.0.0 -> 1.1.2
-Date: Sun, 29 Nov 2026 17:11:29 +0000
-Message-ID: <595135.patch.52a6f8576d26@nixpkgs.nixlore.dev>
-In-Reply-To: <595135@nixpkgs.nixlore.dev>
-References: <595135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vips: modernize
+Date: Sun, 29 Nov 2026 17:11:34 +0000
+Message-ID: <595108.c7259496074@nixpkgs.nixlore.dev>
+In-Reply-To: <595108@nixpkgs.nixlore.dev>
+References: <595108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595135/commits/52a6f8576d26c02fdad7cea662b70c4407a9057a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595108#issuecomment-7259496074
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..7933d52f8752 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -242,10 +242,10 @@ in
-   });
-   spam-score = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-spam-score";
--    version = "1.0.0";
-+    version = "1.1.2";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/spam-score/${finalAttrs.version}";
--      hash = "sha256-JmT/r4Xhn9NiiAnPfya6EqWvpW3wpJFXjNpzmznMDcE=";
-+      hash = "sha256-1+uWAfP/zqyTsOd6xnEnhlT07mjSdsS6wUBSPyYScB8=";
-       extension = "zip";
-       stripRoot = false;
-     };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595108 -p vips -p python3Packages.pyvips -p rubyPackages.ruby-vips -p vipsdisp -p ueberzugpp -p previewqt -p imgproxy -p imaginary -p lanraragi`
+Commit: [`6fd44b884757e2531523a4238484cb4bd2992dc1`](https://github.com/NixOS/nixpkgs/commit/6fd44b884757e2531523a4238484cb4bd2992dc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fd44b884757e2531523a4238484cb4bd2992dc1..pull/595108/head))
+Merge: [`a9dac5de3518a196d17e4b2fe5c753817f371852`](https://github.com/NixOS/nixpkgs/commit/a9dac5de3518a196d17e4b2fe5c753817f371852)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/46286679962/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 9 packages built:
+
+- imaginary
+- imgproxy
+- python3Packages.pyvips
+- rubyPackages.ruby-vips
+- lanraragi
+- vips
+- ueberzugpp
+- vipsdisp
+- previewqt
+
+---
+### `aarch64-linux`
+:white_check_mark: 9 packages built:
+
+- imaginary
+- imgproxy
+- python3Packages.pyvips
+- rubyPackages.ruby-vips
+- lanraragi
+- vips
+- ueberzugpp
+- vipsdisp
+- previewqt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 8 packages built:
+
+- imaginary
+- imgproxy
+- lanraragi
+- python3Packages.pyvips
+- rubyPackages.ruby-vips
+- ueberzugpp
+- vips
+- vipsdisp
