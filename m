@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bdffont: 0.0.41 -> 0.0.42
-Date: Sun, 29 Nov 2026 17:04:10 +0000
-Message-ID: <595129.patch.02b89bf80d25@nixpkgs.nixlore.dev>
-In-Reply-To: <595129@nixpkgs.nixlore.dev>
-References: <595129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libxcrypt{,-legacy}: migrate to by-name
+Date: Sun, 29 Nov 2026 17:04:48 +0000
+Message-ID: <595130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595129/commits/02b89bf80d25ae901d535a998e866fcffeb4b173
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595130
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bdffont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+migrate `libxcrypt` to by-name, and migrate `libxcrypt-legacy` wrapper to by-name to reduce merge conflicts
 
-diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
-index de82cae40ead..b18ef48be928 100644
---- a/pkgs/development/python-modules/bdffont/default.nix
-+++ b/pkgs/development/python-modules/bdffont/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bdffont";
--  version = "0.0.41";
-+  version = "0.0.42";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TakWolf";
-     repo = "bdffont-python";
-     tag = finalAttrs.version;
--    hash = "sha256-Dwma4KvHFJd1DsdB2fAbfRipZJWkY0tjlSzgaCVD58o=";
-+    hash = "sha256-PV383Da/yAtpfoBm7nj3l+EgZ8kt9AI/XAn1aNIh0+M=";
-   };
- 
-   build-system = [ uv-build ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595130
+base-commit: 3edd948afaa2fb07a34f7c255b16c924f8b3e164
