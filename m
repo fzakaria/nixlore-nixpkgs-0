@@ -1,15 +1,15 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glocaltokens: 0.7.3 -> 2.0.0
-Date: Sun, 29 Nov 2026 14:17:34 +0000
-Message-ID: <594930.closed.1795961854@nixpkgs.nixlore.dev>
-In-Reply-To: <594930@nixpkgs.nixlore.dev>
-References: <594930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] muon: 0.7.0 -> 0.7.1
+Date: Sun, 29 Nov 2026 14:18:15 +0000
+Message-ID: <594934.c7257198450@nixpkgs.nixlore.dev>
+In-Reply-To: <594934@nixpkgs.nixlore.dev>
+References: <594934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594930
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594934#issuecomment-7257198450
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+have you tested this?
