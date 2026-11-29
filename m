@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNu: check using nushell's nu-check built-in
-Date: Tue, 17 Nov 2026 18:27:04 +0000
-Message-ID: <526412.merged.1794940024@nixpkgs.nixlore.dev>
-In-Reply-To: <526412@nixpkgs.nixlore.dev>
-References: <526412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: warn on nested lists
+Date: Sun, 29 Nov 2026 09:16:27 +0000
+Message-ID: <526354.closed.1795943787@nixpkgs.nixlore.dev>
+In-Reply-To: <526354@nixpkgs.nixlore.dev>
+References: <526354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526412
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 167b3c9e7e022525f1a61ffd46fdc8f3dc7feb91.
+Closed without merging.
