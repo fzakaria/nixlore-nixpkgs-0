@@ -1,44 +1,59 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/31] cosmic-workspaces-epoch: 1.11.0 -> 1.12.0
-Date: Sun, 29 Nov 2026 00:09:45 +0000
-Message-ID: <594799.patch.35a9209f451a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/31] xdg-desktop-portal-cosmic: 1.11.0 -> 1.12.0
+Date: Sun, 29 Nov 2026 00:09:46 +0000
+Message-ID: <594799.patch.7a0cf7fc6ffc@nixpkgs.nixlore.dev>
 In-Reply-To: <594799@nixpkgs.nixlore.dev>
 References: <594799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594799/commits/35a9209f451a805ef9e0401e2ffffea284d944e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594799/commits/7a0cf7fc6ffc5ba7a5d65d5c84b6317045a6a2af
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-workspaces-epoch/compare/epoch-1.11.0...epoch-1.12.0
+Diff: https://github.com/pop-os/xdg-desktop-portal-cosmic/compare/epoch-1.11.0...epoch-1.12.0
 ---
- pkgs/by-name/co/cosmic-workspaces-epoch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-index 73180cdc9414..a9936617594e 100644
---- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-+++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-@@ -14,17 +14,17 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index 19fd271fefeb..54fc516cf825 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -14,23 +14,24 @@
+   gst_all_1,
+   cosmic-wallpapers,
+   nix-update-script,
++  xdg-desktop-portal,
+   nixosTests,
+   enableHardwareAcceleration ? false,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-workspaces-epoch";
+   pname = "xdg-desktop-portal-cosmic";
 -  version = "1.11.0";
 +  version = "1.12.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-workspaces-epoch";
+     repo = "xdg-desktop-portal-cosmic";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-VBPuTwJ81bLN5Bj/4U0BfG0UAOrbtR86qIBvGzhBztE=";
-+    hash = "sha256-r4ZwWuKYeW8nvZXJYR6ByOVqVVzK04Nhx37U5j28Vz8=";
+-    hash = "sha256-UVrfUbUJ7wog8EkTrROKQaVeJkkhqLmKy8CT1NW+g/M=";
++    hash = "sha256-GP9IQ5U1qdLt8UJTO4F4cCwcYGS7qDCfVlfN55agzq4=";
    };
  
--  cargoHash = "sha256-0ZvnMT7wkMyZ9zHOBGZNh+DmLaoATHvpSplSnVgC/j4=";
-+  cargoHash = "sha256-U/Fl1Hg1fKIXB8wooaMG6dbXauwjzZ7twvGOIraA6BU=";
+-  cargoHash = "sha256-/ftXuX3N1wwmhSCmpJd2Ei/quH5AucOKsTbGGI4NQx8=";
++  cargoHash = "sha256-WaPa5at4IYjXa2ti4ni4kmbK8SCF59KOPsXz6RFLEJ4=";
  
    separateDebugInfo = true;
-   __structuredAttrs = true;
+ 
+@@ -48,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     glib
+     libgbm
+     pipewire
++    xdg-desktop-portal
+     zstd
+   ];
+ 
