@@ -1,53 +1,90 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.fmd: init at 1.2.2
-Date: Sun, 29 Nov 2026 05:55:14 +0000
-Message-ID: <594902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fmd-api: init at 3.2.2
+Date: Sun, 29 Nov 2026 05:55:15 +0000
+Message-ID: <594902.patch.8477e3445300@nixpkgs.nixlore.dev>
+In-Reply-To: <594902@nixpkgs.nixlore.dev>
+References: <594902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594902/commits/8477e344530013e5989a8453b5643a08c09d720b
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [home-assistant-fmd](https://github.com/devinslick/home-assistant-fmd), a Home Assistant Integration to manage Devices in FMD (Find My Device, a FOSS alternative to e.g. Google's Location History).
-
-Everything seems to work as intended when using in my config
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594902
-base-commit: 207bcd612bc977088137536fc2f4169f2ecf51a6
+ .../python-modules/fmd-api/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fmd-api/default.nix
+
+diff --git a/pkgs/development/python-modules/fmd-api/default.nix b/pkgs/development/python-modules/fmd-api/default.nix
+new file mode 100644
+index 000000000000..f624c77317db
+--- /dev/null
++++ b/pkgs/development/python-modules/fmd-api/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  aiohttp,
++  argon2-cffi,
++  cryptography,
++  aioresponses,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "fmd-api";
++  version = "3.2.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "devinslick";
++    repo = "fmd_api";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4/LfaF/j03wS5ihFgngg6veToI9q4xSskN15vDFmT1Q=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiohttp
++    argon2-cffi
++    cryptography
++  ];
++
++  nativeCheckInputs = [
++    aioresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # These need a full FMD server to run against
++  disabledTestPaths = [ "tests/functional" ];
++
++  pythonImportsCheck = [ "fmd_api" ];
++
++  meta = {
++    description = "Python client for the FMD (Find My Device) server API";
++    homepage = "https://github.com/devinslick/fmd_api";
++    changelog = "https://github.com/devinslick/fmd_api/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.kilyanni ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b8138eef604..f6a6bc77deb2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6553,6 +6553,8 @@ self: super: with self; {
+ 
+   flynt = callPackage ../development/python-modules/flynt { };
+ 
++  fmd-api = callPackage ../development/python-modules/fmd-api { };
++
+   fmpy = callPackage ../development/python-modules/fmpy { };
+ 
+   fnllm = callPackage ../development/python-modules/fnllm { };
