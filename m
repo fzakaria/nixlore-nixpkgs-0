@@ -1,29 +1,46 @@
 From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDicts.de_{DE,AT,CH}: switch source from j3e to LibreOffice
-Date: Sun, 29 Nov 2026 00:42:04 +0000
-Message-ID: <594283.r6100674444@nixpkgs.nixlore.dev>
-In-Reply-To: <594283@nixpkgs.nixlore.dev>
-References: <594283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
+Date: Sun, 29 Nov 2026 00:51:12 +0000
+Message-ID: <594350.c7248396873@nixpkgs.nixlore.dev>
+In-Reply-To: <594350@nixpkgs.nixlore.dev>
+References: <594350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594283#pullrequestreview-6100674444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594350#issuecomment-7248396873
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-These changes looks okay, one small comment.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8925f21`](https://github.com/Defelo/nixpkgs-review-gha/commit/8925f21a4e4d590f5e8521c7b62ca684719ade7d))
 
-The definition of the licenses should be updated to align with current guidance.
+Command: `nixpkgs-review pr 594350`
+Commit: [`86c016fda68038fc1a81264120bcf4246f75dbf6`](https://github.com/NixOS/nixpkgs/commit/86c016fda68038fc1a81264120bcf4246f75dbf6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86c016fda68038fc1a81264120bcf4246f75dbf6..pull/594350/head))
+Merge: [`1cc77abc3e5346dc161d377c45d29815199a9c6f`](https://github.com/NixOS/nixpkgs/commit/1cc77abc3e5346dc161d377c45d29815199a9c6f)
 
-The [upstream readme](https://github.com/LibreOffice/dictionaries/blob/79195b017e6d70151337856c59e7d13d311d6630/de/README_de_DE_frami.txt) notes that:
-> Das Wörterbuch und alle enthaltenen Wortlisten sind lizenziert unter der GNU GPL, Version 2 oder 3.
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/46081783678/attempts/2
 
-As per the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license-multiple):
-> If the package is covered under multiple licenses, use license operators to produce compound licenses. These operators model the structure of SPDX license expressions, and their semantics are defined in the [SPDX specification](https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/).
+---
+### `x86_64-linux`
 
-> If the user is able to choose between two or more licenses, use `OR`.
+  :white_check_mark: 2 packages built:
 
-Also see [this](https://discourse.nixos.org/t/compound-licenses/78532) discussion on the NixOS discourse on the same topic.
+- libyang
+- frr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libyang
+- frr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- libyang
