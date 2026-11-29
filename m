@@ -1,31 +1,17 @@
-From: "kaayzouee" <kaayzouee@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] antlr3_5: make code generation reproducible
-Date: Sun, 29 Nov 2026 03:25:30 +0000
-Message-ID: <582738.c7250039288@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 23:32:23 +0000
+Message-ID: <582738.r6105383447@nixpkgs.nixlore.dev>
 In-Reply-To: <582738@nixpkgs.nixlore.dev>
 References: <582738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#issuecomment-7250039288
-X-GitHub-Login: kaayzouee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#pullrequestreview-6105383447
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582738 --tests`
-Commit: `2f48334bedf7142a7b6dd2d6436b87a237339d46`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- antlr3.tests.reproducibility (antlr3_5.tests.reproducibility)
-
-  ✅ 1 package built:
-
-- antlr3 (antlr3_5)
+Reviewed-by: roblabla <roblabla@users.noreply.github.com>
