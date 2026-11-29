@@ -1,60 +1,52 @@
-From: "MunsMan" <MunsMan@users.noreply.github.com>
+From: "MunsMan" <munsman.github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] martin: adding darwin support
-Date: Sun, 29 Nov 2026 09:34:11 +0000
-Message-ID: <594959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maplibre-native: adding darwin support
+Date: Sun, 29 Nov 2026 09:34:12 +0000
+Message-ID: <594959.patch.3365042888d1@nixpkgs.nixlore.dev>
+In-Reply-To: <594959@nixpkgs.nixlore.dev>
+References: <594959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959/commits/3365042888d1a03c4d6685ab2cb3166b1cd45761
 X-GitHub-Login: MunsMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding aarch64-darwin support to martin by adding support for darwin to maplibre-native backend.
-
-I tried running martin.tests.withCheck on aarch64-darwin, though postgresql-test-hook is currently marked unsupported on Darwin.
-Running NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-build -A martin.tests.withCheck (with MARTIN_BIN set) passes all unit and integration tests, with 5 martin-e2e-tests (cache_control) tests failing with ReadyTimeout, likely due to the macOS build sandbox (not investigated further).
-
-Basic usage of martin on aarch64-darwin works.
-
-I used some AI for debugging the `maplibre-native`. Testing and verification are done completely manually.
-
-This PR is the update to #594311
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+removing Swift as it not required for the core build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594959
-base-commit: 0ad9fb88e1c1ce715d1b0b2ea73b02074eb3a87c
+ pkgs/by-name/ma/maplibre-native/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/maplibre-native/package.nix b/pkgs/by-name/ma/maplibre-native/package.nix
+index 09decf35c9d8..230bb2679bc3 100644
+--- a/pkgs/by-name/ma/maplibre-native/package.nix
++++ b/pkgs/by-name/ma/maplibre-native/package.nix
+@@ -91,6 +91,10 @@ stdenv.mkDerivation {
+   postPatch = ''
+     rm -r vendor/{boost,expected-lite,freetype,glslang,harfbuzz,nunicode,protozero,rapidjson,sqlite,unordered_dense,Vulkan-Headers,VulkanMemoryAllocator}
+     rm vendor/{glslang,unordered_dense,vulkan}.cmake
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace platform/darwin/darwin.cmake \
++    --replace-fail "enable_language(OBJC OBJCXX Swift)" "enable_language(OBJC OBJCXX)"
+   '';
+ 
+   strictDeps = true;
+@@ -134,7 +138,8 @@ stdenv.mkDerivation {
+   # is like upstream's `linux-vulkan` preset that it builds for its releases,
+   # except that the preset enables X11.
+   cmakeFlags = [
+-    (lib.cmakeBool "MLN_WITH_VULKAN" true)
++    (lib.cmakeBool "MLN_WITH_VULKAN" stdenv.hostPlatform.isLinux)
++    (lib.cmakeBool "MLN_WITH_METAL" stdenv.hostPlatform.isDarwin)
+     (lib.cmakeBool "MLN_WITH_X11" false)
+     (lib.cmakeBool "MLN_WITH_WAYLAND" false)
+     (lib.cmakeBool "MLN_WITH_GLFW" false)
+@@ -165,6 +170,6 @@ stdenv.mkDerivation {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ ericson2314 ];
+     teams = [ lib.teams.geospatial ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }
