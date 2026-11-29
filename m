@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] peakperf: bump, use cuda archs
-Date: Sun, 29 Nov 2026 08:36:14 +0000
-Message-ID: <594689.merged.1795941374@nixpkgs.nixlore.dev>
-In-Reply-To: <594689@nixpkgs.nixlore.dev>
-References: <594689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict-ng: 26.11.0 -> 26.11.1
+Date: Sun, 29 Nov 2026 09:58:33 +0000
+Message-ID: <594679.c7254122358@nixpkgs.nixlore.dev>
+In-Reply-To: <594679@nixpkgs.nixlore.dev>
+References: <594679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594689
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594679#issuecomment-7254122358
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eacd4cf5374d8382807418ca268d349febc6359c.
+@NixOS/nixpkgs-merge-bot merge
