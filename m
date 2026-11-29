@@ -1,30 +1,53 @@
-From: "Skye Soss" <skye@soss.website>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd: enable strictDeps
-Date: Sun, 29 Nov 2026 02:17:07 +0000
-Message-ID: <594846.patch.36ca02a249cf@nixpkgs.nixlore.dev>
-In-Reply-To: <594846@nixpkgs.nixlore.dev>
-References: <594846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nix-update: add missing yarn-berry-fetcher dependency
+Date: Sun, 29 Nov 2026 02:17:59 +0000
+Message-ID: <594841.c7249338941@nixpkgs.nixlore.dev>
+In-Reply-To: <594841@nixpkgs.nixlore.dev>
+References: <594841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594846/commits/36ca02a249cf55fb7f1f80b38c993d17357c5b3b
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594841#issuecomment-7249338941
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e1c676f60207..2373e6b60b24 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -283,6 +283,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ (lib.optional withMan "man");
-   separateDebugInfo = true;
-   __structuredAttrs = true;
-+  strictDeps = true;
- 
-   hardeningDisable = lib.optionals withLibBPF [
-     # breaks clang -target bpf; should be fixed to not use
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594841 --tests`
+Commit: `ec4969c57808fec52ef485d8c22c115d4688bb9f`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- nix-update
+- lixPackageSets.git.nix-update
+- mdbook-graphviz
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_95.nix-update, lixPackageSets.latest.nix-update)
+- lixPackageSets.lix_2_96.nix-update
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- nix-update
+- lixPackageSets.stable.nix-update (lixPackageSets.latest.nix-update, lixPackageSets.lix_2_95.nix-update)
+- lixPackageSets.git.nix-update
+- lixPackageSets.lix_2_96.nix-update
+- mdbook-graphviz
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- lixPackageSets.latest.nix-update (lixPackageSets.stable.nix-update, lixPackageSets.lix_2_95.nix-update)
+- nix-update
+- mdbook-graphviz
+- lixPackageSets.git.nix-update
+- lixPackageSets.lix_2_96.nix-update
