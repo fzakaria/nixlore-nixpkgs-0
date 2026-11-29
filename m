@@ -1,49 +1,50 @@
-From: "tioan" <mail@tioan.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.json-tricks: fix pandas 3 compatibility
-Date: Sun, 29 Nov 2026 22:53:42 +0000
-Message-ID: <595268.patch.1da2c5e7f94d@nixpkgs.nixlore.dev>
-In-Reply-To: <595268@nixpkgs.nixlore.dev>
-References: <595268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.44-79 -> 2.44-94, fixes CVE-2026-121758, CVE-2026-124024, CVE-2026-126765
+Date: Sun, 29 Nov 2026 22:54:37 +0000
+Message-ID: <595269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595268/commits/1da2c5e7f94d4c1df77a4f24bf8d48230f2ae411
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595269
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Sonnet 5.5)
-(cherry picked from commit 5be95e732db9199bfd92491d2a1939ae3d0106c0)
----
- .../python-modules/json-tricks/default.nix            | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/json-tricks/default.nix b/pkgs/development/python-modules/json-tricks/default.nix
-index d367d830ee83..da35c03a77fc 100644
---- a/pkgs/development/python-modules/json-tricks/default.nix
-+++ b/pkgs/development/python-modules/json-tricks/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   buildPythonPackage,
-   pytest7CheckHook,
-   numpy,
-@@ -20,6 +21,16 @@ buildPythonPackage rec {
-     hash = "sha256-xddMc4PvVI+mqB3eeVqECZmdeSKAURsdbOnUAXahqM0=";
-   };
- 
-+  patches = [
-+    # pandas 3 support, merged upstream but not yet released
-+    # https://github.com/mverleg/pyjson_tricks/pull/113
-+    (fetchpatch2 {
-+      name = "pandas-3-support.patch";
-+      url = "https://github.com/mverleg/pyjson_tricks/commit/490d557aadb459b931eb334298834b051cb592de.patch?full_index=1";
-+      hash = "sha256-tAIHz+bNSD9FFLr3JbNqk1aI2wrPC21+Q7yG+XvTmaI=";
-+    })
-+  ];
-+
-   nativeCheckInputs = [
-     numpy
-     pandas
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595269
+base-commit: ee18a96b29853e3e15ded86922b02124b051d921
