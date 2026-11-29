@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "kernelstub" <kernelstub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: 26.9 -> 26.11
-Date: Sun, 29 Nov 2026 13:24:29 +0000
-Message-ID: <594886.r6103063413@nixpkgs.nixlore.dev>
-In-Reply-To: <594886@nixpkgs.nixlore.dev>
-References: <594886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bigsift: init at 0.1.0
+Date: Sun, 29 Nov 2026 13:25:16 +0000
+Message-ID: <594893.c7256524667@nixpkgs.nixlore.dev>
+In-Reply-To: <594893@nixpkgs.nixlore.dev>
+References: <594893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594886#pullrequestreview-6103063413
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594893#issuecomment-7256524667
+X-GitHub-Login: kernelstub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+bump
