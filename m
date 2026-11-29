@@ -1,27 +1,30 @@
-From: "SandroHc" <SandroHc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: 26.9 -> 26.11
-Date: Sun, 29 Nov 2026 10:25:00 +0000
-Message-ID: <594886.c7254419379@nixpkgs.nixlore.dev>
-In-Reply-To: <594886@nixpkgs.nixlore.dev>
-References: <594886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-11-16 -> 0-unstable-2026-11-27
+Date: Sun, 29 Nov 2026 10:25:10 +0000
+Message-ID: <594890.c7254421138@nixpkgs.nixlore.dev>
+In-Reply-To: <594890@nixpkgs.nixlore.dev>
+References: <594890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594886#issuecomment-7254419379
-X-GitHub-Login: SandroHc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594890#issuecomment-7254421138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iedame wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 594886`
-Commit: `c413712a6f388eb9f126c4bf27e201269a1ef945`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wivrn
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
