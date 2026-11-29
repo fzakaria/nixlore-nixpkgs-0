@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] tfupdate: fix build with Go 1.27
-Date: Sun, 29 Nov 2026 09:44:36 +0000
-Message-ID: <594964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfupdate: fix build with Go 1.27
+Date: Sun, 29 Nov 2026 09:44:37 +0000
+Message-ID: <594964.patch.2bd644cb4690@nixpkgs.nixlore.dev>
+In-Reply-To: <594964@nixpkgs.nixlore.dev>
+References: <594964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594964/commits/2bd644cb4690d4f72098331cae63beed5ddeec22
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591837.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-6)
+(cherry picked from commit 46eb1820b64a30a88377e653f50f625140c0ff9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594964
-base-commit: ffa768cf5bfd6abbf2b0ee9eb4e4660d32b5fd7f
+ pkgs/by-name/tf/tfupdate/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/tf/tfupdate/package.nix b/pkgs/by-name/tf/tfupdate/package.nix
+index a3ff2bbe64fd..447fd60043cb 100644
+--- a/pkgs/by-name/tf/tfupdate/package.nix
++++ b/pkgs/by-name/tf/tfupdate/package.nix
+@@ -17,6 +17,20 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-5dz76K1/sBmms1iL7dFHXg2jJwsRmDlgstiHKExBAyU=";
+ 
++  # Go 1.27 changed DEFLATE output, breaking the hardcoded hashes of the generated ZIP fixtures.
++  # https://go.dev/doc/go1.27#compressflatepkgcompressflate
++  checkFlags =
++    let
++      skippedTests = [
++        "TestShaSumsDataToZhHash"
++        "TestProviderIndexGetOrCreateProviderVersion"
++        "TestBuildProviderVersionFromDownload"
++        "TestProviderLockClientProviderDownload"
++        "TestValidateSHA256Sum"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
+   # Tests start http servers which need to bind to local addresses:
+   # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+   __darwinAllowLocalNetworking = true;
