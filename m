@@ -1,31 +1,52 @@
-From: "rntpts" <git@rntpts.de>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: enable structuredAttrs
-Date: Sun, 29 Nov 2026 00:13:33 +0000
-Message-ID: <594801.patch.dab99c7e8fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <594801@nixpkgs.nixlore.dev>
-References: <594801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] latexml-oxide: 0.7.6 -> 0.8.0
+Date: Sun, 29 Nov 2026 00:13:47 +0000
+Message-ID: <594802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594801/commits/dab99c7e8fd9d61fb6088b382f427a22e399fa13
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594802
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rclone/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Update latexml-oxide to 0.8.0, which is already much more functional than the first public release 0.7.6.
 
-diff --git a/pkgs/by-name/rc/rclone/package.nix b/pkgs/by-name/rc/rclone/package.nix
-index a05db9ea9276..d961d756e190 100644
---- a/pkgs/by-name/rc/rclone/package.nix
-+++ b/pkgs/by-name/rc/rclone/package.nix
-@@ -18,6 +18,8 @@ buildGoModule (finalAttrs: {
-   pname = "rclone";
-   version = "1.76.0";
- 
-+  __structuredAttrs = true;
-+
-   outputs = [
-     "out"
-     "man"
+Release notes: https://github.com/dginev/latexml-oxide/releases/tag/0.8.0
+
+## Things done
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594802
+base-commit: ca74ee58867622a782d3b50e7b85a322c8c722ec
