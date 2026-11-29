@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newelle: 1.6.1 -> 1.6.2
-Date: Sun, 29 Nov 2026 21:19:52 +0000
-Message-ID: <595195.merged.1795987192@nixpkgs.nixlore.dev>
-In-Reply-To: <595195@nixpkgs.nixlore.dev>
-References: <595195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstatgrab: fix license
+Date: Sun, 29 Nov 2026 21:20:09 +0000
+Message-ID: <595190.rc4733225331@nixpkgs.nixlore.dev>
+In-Reply-To: <595190.patch.58697c8a76d7@nixpkgs.nixlore.dev>
+References: <595190@nixpkgs.nixlore.dev> <595190.patch.58697c8a76d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595190#discussion_r4733225331
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6947a23c2488014476eb70cf94227d53ebfb1c5c.
+> diff --git a/pkgs/by-name/li/libstatgrab/package.nix b/pkgs/by-name/li/libstatgrab/package.nix
+> @@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://www.i-scream.org/libstatgrab/";
+>      description = "Library that provides cross platforms access to statistics about the running system";
+>      maintainers = [ ];
+> -    license = lib.licenses.gpl2;
+> +    license = [
+
+```suggestion
+    license = lib.licenses.AND [
+```
