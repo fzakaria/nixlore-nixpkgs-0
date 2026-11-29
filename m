@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latexml-oxide: 0.7.6 -> 0.8.0
-Date: Sun, 29 Nov 2026 15:18:05 +0000
-Message-ID: <594802.c7257980177@nixpkgs.nixlore.dev>
-In-Reply-To: <594802@nixpkgs.nixlore.dev>
-References: <594802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whichllm: 0.6.8 -> 0.6.9
+Date: Sun, 29 Nov 2026 15:19:15 +0000
+Message-ID: <594792.merged.1795965555@nixpkgs.nixlore.dev>
+In-Reply-To: <594792@nixpkgs.nixlore.dev>
+References: <594792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594802#issuecomment-7257980177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594792
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595079
+Merged into master as 3c4f3654ff522492462b0d4c622b42cc0a981787.
