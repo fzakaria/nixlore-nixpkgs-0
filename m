@@ -1,17 +1,15 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neonmodem: Correct `meta.license`
-Date: Sun, 29 Nov 2026 11:32:07 +0000
-Message-ID: <594315.r6102677726@nixpkgs.nixlore.dev>
-In-Reply-To: <594315@nixpkgs.nixlore.dev>
-References: <594315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilite: 3.6.7 -> 3.6.8
+Date: Sun, 29 Nov 2026 13:55:18 +0000
+Message-ID: <594348.c7256902783@nixpkgs.nixlore.dev>
+In-Reply-To: <594348@nixpkgs.nixlore.dev>
+References: <594348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594315#pullrequestreview-6102677726
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594348#issuecomment-7256902783
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: haansn08 <haansn08@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
