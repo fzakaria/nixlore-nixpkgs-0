@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
-Date: Sun, 29 Nov 2026 09:03:59 +0000
-Message-ID: <573809.merged.1795943039@nixpkgs.nixlore.dev>
-In-Reply-To: <573809@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: make shared directory writeback caching opt-in
+Date: Sun, 29 Nov 2026 21:45:55 +0000
+Message-ID: <573600.c7263132455@nixpkgs.nixlore.dev>
+In-Reply-To: <573600@nixpkgs.nixlore.dev>
+References: <573600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573600#issuecomment-7263132455
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b83eb588009c29e0db5f9c00e87a5d5f178eabae.
+@fricklerhandwerk looks good now (modulo red CI) :)
