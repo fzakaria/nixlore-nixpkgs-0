@@ -1,17 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volanta: 1.18.1 -> 1.19.2
-Date: Sun, 29 Nov 2026 22:12:13 +0000
-Message-ID: <595149.rc4733423219@nixpkgs.nixlore.dev>
-In-Reply-To: <595149.rc4732972859@nixpkgs.nixlore.dev>
-References: <595149@nixpkgs.nixlore.dev> <595149.rc4732972859@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_proton-ge-bin:_GE-Proton11-14_=E2=88=92>_GE-Pro?= =?utf-8?q?ton11-15?=
+Date: Sun, 29 Nov 2026 22:13:36 +0000
+Message-ID: <595179.r6105076333@nixpkgs.nixlore.dev>
+In-Reply-To: <595179@nixpkgs.nixlore.dev>
+References: <595179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595149#discussion_r4733423219
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595179#pullrequestreview-6105076333
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
+Approved.
 
-good catch
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
