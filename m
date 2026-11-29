@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncrustify: 0.83.0 -> 0.84.0
-Date: Sun, 29 Nov 2026 13:54:30 +0000
-Message-ID: <595022.merged.1795960470@nixpkgs.nixlore.dev>
-In-Reply-To: <595022@nixpkgs.nixlore.dev>
-References: <595022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 12.11.2 -> 12.11.3
+Date: Sun, 29 Nov 2026 13:56:35 +0000
+Message-ID: <594946.r6103181616@nixpkgs.nixlore.dev>
+In-Reply-To: <594946@nixpkgs.nixlore.dev>
+References: <594946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595022
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594946#pullrequestreview-6103181616
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ff30b73aeb3611bf4b8240edf5821759a3cb9ba.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
