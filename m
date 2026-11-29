@@ -1,51 +1,54 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "cakeforcat" <julia@cakeforcat.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.argos: 50 -> 50-unstable-2026-10-19
-Date: Sun, 29 Nov 2026 16:18:23 +0000
-Message-ID: <595106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.argos: 50 -> 50-unstable-2026-10-19
+Date: Sun, 29 Nov 2026 16:18:24 +0000
+Message-ID: <595106.patch.b2e0863af801@nixpkgs.nixlore.dev>
+In-Reply-To: <595106@nixpkgs.nixlore.dev>
+References: <595106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595106/commits/b2e0863af801955c51ff8b78518e717d0174533b
 X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switching back to a working unstable updater since upstream doesnt update tags reliably. Enables gnome 51 support.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595106
-base-commit: 11fa62a820fe3939fcdee2e849954bb51b29c25a
+ pkgs/desktops/gnome/extensions/argos/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/argos/default.nix b/pkgs/desktops/gnome/extensions/argos/default.nix
+index e76e1b7fc90b..c863c1f9910f 100644
+--- a/pkgs/desktops/gnome/extensions/argos/default.nix
++++ b/pkgs/desktops/gnome/extensions/argos/default.nix
+@@ -2,17 +2,18 @@
+   fetchFromGitHub,
+   lib,
+   stdenvNoCC,
++  unstableGitUpdater,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "argos";
+-  version = "50";
++  version = "50-unstable-2026-10-19";
+ 
+   src = fetchFromGitHub {
+     owner = "p-e-w";
+     repo = "argos";
+-    tag = "GNOME-50";
+-    hash = "sha256-KwW4Hzp+0TqFU1ygPURNbbT+ZzQN7eocn2R4IJFmNZQ=";
++    rev = "b479bdd5858655652897b91debaf927b56df8022";
++    hash = "sha256-ZwGzts6It6D6RLlkE2GD7YZneSo53B4L2wLxmXp9vGg=";
+   };
+ 
+   installPhase = ''
+@@ -23,6 +24,9 @@ stdenvNoCC.mkDerivation {
+   passthru = {
+     extensionUuid = "argos@pew.worldwidemann.com";
+     extensionPortalSlug = "argos";
++    updateScript = unstableGitUpdater {
++      tagPrefix = "GNOME-";
++    };
+   };
+ 
+   meta = {
