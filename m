@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2rtc: 1.9.15 -> 1.10.0
-Date: Sun, 29 Nov 2026 21:09:05 +0000
-Message-ID: <595226.patch.bebf9a6d422d@nixpkgs.nixlore.dev>
-In-Reply-To: <595226@nixpkgs.nixlore.dev>
-References: <595226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtirpc: Use a sourceforge tarball instead of git snapshot
+Date: Sun, 29 Nov 2026 21:09:42 +0000
+Message-ID: <595222.r6104816170@nixpkgs.nixlore.dev>
+In-Reply-To: <595222@nixpkgs.nixlore.dev>
+References: <595222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595226/commits/bebf9a6d422d97803a82f57b26e123664febf057
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595222#pullrequestreview-6104816170
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go2rtc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/go/go2rtc/package.nix b/pkgs/by-name/go/go2rtc/package.nix
-index b00b1b521dcc..c6ffd6458811 100644
---- a/pkgs/by-name/go/go2rtc/package.nix
-+++ b/pkgs/by-name/go/go2rtc/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go2rtc";
--  version = "1.9.15";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlexxIT";
-     repo = "go2rtc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UQCTCc1kP6qQHSqm1CocqTmTDWoVBdYeGtn4mjmPhfc=";
-+    hash = "sha256-Z39GfKxBGPvcOU2Adfu+LL29eb0+z2zW5KKg1Y7edtQ=";
-   };
- 
--  vendorHash = "sha256-I8vtAQ7+NHdgghvxMrf+CGHGCtVPyP6FbGKvpbxEpgA=";
-+  vendorHash = "sha256-wnEh1w2/G+vVtc/9upayIV5EhzTQdJ2FoZp3E4hm/5M=";
- 
-   env.CGO_ENABLED = 0;
- 
+The PR's base branch is set to `master`, but this PR causes 3088 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
