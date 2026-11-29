@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MagicTINTIN" <MagicTINTIN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faust2jackrust: 2.88.0 -> 2.95.5
-Date: Sun, 29 Nov 2026 01:32:56 +0000
-Message-ID: <594835.patch.6dedf99fa06d@nixpkgs.nixlore.dev>
-In-Reply-To: <594835@nixpkgs.nixlore.dev>
-References: <594835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraria-server: 1.4.5.8 -> 1.4.6.1
+Date: Sun, 29 Nov 2026 01:35:52 +0000
+Message-ID: <594806.c7248888161@nixpkgs.nixlore.dev>
+In-Reply-To: <594806@nixpkgs.nixlore.dev>
+References: <594806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594835/commits/6dedf99fa06d5f04316974dbd7c2903656629077
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594806#issuecomment-7248888161
+X-GitHub-Login: MagicTINTIN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faust2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After testing, it seems that it effectively doesn't work, sorry for the inconvenience
 
-diff --git a/pkgs/by-name/fa/faust2/package.nix b/pkgs/by-name/fa/faust2/package.nix
-index f8d90bc272da..8a7d71f499a1 100644
---- a/pkgs/by-name/fa/faust2/package.nix
-+++ b/pkgs/by-name/fa/faust2/package.nix
-@@ -23,13 +23,13 @@
- 
- let
- 
--  version = "2.88.0";
-+  version = "2.95.5";
- 
-   src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faust";
-     tag = version;
--    hash = "sha256-S6P0WqxnCvMp7DsbAnGkBZg/wOedu4b9TggcGA2iQdw=";
-+    hash = "sha256-dkKg/Au8C6vLCucwkPQlEYnLY46x4+di5UeGFDVUSoY=";
-     fetchSubmodules = true;
-   };
- 
+https://forums.terraria.org/index.php?threads/linux-dedicated-server-crash-on-startup-dllnotfoundexception-for-gns_wrapper-v1-4-6.152689/#post-3495703
