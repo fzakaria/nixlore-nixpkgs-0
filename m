@@ -1,17 +1,19 @@
-From: "daimond113" <daimond113@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.16 -> 3.8.0
-Date: Sun, 29 Nov 2026 17:39:27 +0000
-Message-ID: <595142.r6104013401@nixpkgs.nixlore.dev>
-In-Reply-To: <595142@nixpkgs.nixlore.dev>
-References: <595142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mcp-server-*: 2.5.0 -> 2.6.0
+Date: Sun, 29 Nov 2026 17:39:52 +0000
+Message-ID: <595112.c7259867293@nixpkgs.nixlore.dev>
+In-Reply-To: <595112@nixpkgs.nixlore.dev>
+References: <595112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595142#pullrequestreview-6104013401
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595112#issuecomment-7259867293
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Why those
 
-Reviewed-by: daimond113 <daimond113@users.noreply.github.com>
+https://github.com/user-attachments/assets/682d482e-9772-4b90-aa6b-f9f8de292e0f
+
+are not ticked ?
