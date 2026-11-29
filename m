@@ -1,55 +1,51 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] volanta: 1.18.1 -> 1.19.2
-Date: Sun, 29 Nov 2026 17:53:41 +0000
-Message-ID: <595149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] volanta: 1.18.1 -> 1.19.2
+Date: Sun, 29 Nov 2026 17:53:42 +0000
+Message-ID: <595149.patch.530033600b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <595149@nixpkgs.nixlore.dev>
+References: <595149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595149/commits/530033600b0c257322cc43dfb20f42bf33a357f1
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user agent part was provided to me via chatgpt. That was the only way to get it too fetch correctly.
-
-ZHF: #584347
-
-https://nfd.1l.is/?selected=volanta
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: SirBerg <benno@boerg.co>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595149
-base-commit: 8bb807d9368e090e57f2c0a7ee71003c821ee6ba
+ pkgs/by-name/vo/volanta/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
+index 5c68778ff6f9..6e0863f161a8 100644
+--- a/pkgs/by-name/vo/volanta/package.nix
++++ b/pkgs/by-name/vo/volanta/package.nix
+@@ -9,11 +9,15 @@
+ }:
+ let
+   pname = "volanta";
+-  version = "1.18.1";
+-  build = "1dffdcab";
++  version = "1.19.2";
++  build = "edd889be";
+   src = fetchurl {
+     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
+-    hash = "sha256-sNrTus5AstRy9eHJhiXADotGpcjpARczpKX3DuYqSco=";
++    hash = "sha512-tLulnX9kZXE9OuNY5UdMNf7vPO7AfEXVuCYyFYelvdaZgXuL6PR7NHFwhXke/Qs8zY4Epg6MqXRTAV6kWpIKuA==";
++    curlOptsList = [
++      "--user-agent"
++      "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0"
++    ];
+   };
+   appImageContents = appimageTools.extract { inherit pname version src; };
+ in
+@@ -36,7 +40,7 @@ appimageTools.wrapType2 {
+   passthru = {
+     inherit src build;
+     updateScript = writeShellScript "update-volanta" ''
+-      LATEST_YML=$(curl --fail --silent https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
++      LATEST_YML=$(curl --fail --silent --user-agent "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0" https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
+       VERSION=$(echo "$LATEST_YML" | grep -E '^version:' | awk '{print $2}')
+       BUILD=$(echo "$LATEST_YML" | grep -E 'url: .*/volanta-app/' | sed -E 's/.*volanta-app\/[0-9.]+-([0-9a-f]+)\/.*/\1/' | head -n1)
+       ${lib.getExe' common-updater-scripts "update-source-version"} volanta $BUILD --version-key=build || true
