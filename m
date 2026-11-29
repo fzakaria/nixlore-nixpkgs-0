@@ -1,53 +1,33 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openresty: remove thoughtpolice and lblasc as maintainers
-Date: Sun, 29 Nov 2026 14:49:03 +0000
-Message-ID: <595067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openresty: remove thoughtpolice and lblasc as maintainers
+Date: Sun, 29 Nov 2026 14:49:04 +0000
+Message-ID: <595067.patch.f3f28de2d5e6@nixpkgs.nixlore.dev>
+In-Reply-To: <595067@nixpkgs.nixlore.dev>
+References: <595067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595067/commits/f3f28de2d5e6cd348e99f6b7111d1a1dcb85e200
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They were both asked in https://github.com/NixOS/nixpkgs/pull/580795#issuecomment-7062517351 whether they want to continue maintaining this package and there was no reply.
-
-The last interaction with the package i could find for @thoughtpolice is back in #105668 and for @lblasc it seems to be #337459.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595067
-base-commit: 2e2fcb70c7484866a1232c4eae5b88b3b0138c54
+ pkgs/servers/http/openresty/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index 438d24a43fd4..1796331b7856 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -113,9 +113,6 @@ callPackage ../nginx/generic.nix args rec {
+     homepage = "https://openresty.org";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [
+-      thoughtpolice
+-      lblasc
+-    ];
++    maintainers = [ ];
+   };
+ }
