@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: 0.123.0 -> 0.125.0
-Date: Sun, 29 Nov 2026 11:57:02 +0000
-Message-ID: <594607.merged.1795953422@nixpkgs.nixlore.dev>
-In-Reply-To: <594607@nixpkgs.nixlore.dev>
-References: <594607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwl: add XDG_CURRENT_DESKTOP
+Date: Sun, 29 Nov 2026 11:59:21 +0000
+Message-ID: <594579.r6102770728@nixpkgs.nixlore.dev>
+In-Reply-To: <594579@nixpkgs.nixlore.dev>
+References: <594579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594579#pullrequestreview-6102770728
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b67e379d047d7abaeffef8a2195d4aa01440fc9e.
+Approved.
+
+LGTM!
+
+Reviewed-by: Gurjaka <Gurjaka@users.noreply.github.com>
