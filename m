@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EntropyRoot" <280121182+EntropyRoot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] vault: fix missing PATH separator in the Linux wrapper
-Date: Sun, 29 Nov 2026 09:46:29 +0000
-Message-ID: <594965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault: fix missing PATH separator in the Linux wrapper
+Date: Sun, 29 Nov 2026 09:46:30 +0000
+Message-ID: <594965.patch.022cca29eb69@nixpkgs.nixlore.dev>
+In-Reply-To: <594965@nixpkgs.nixlore.dev>
+References: <594965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594965/commits/022cca29eb697c97ad489627c97d30aed1870173
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592838.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: OpenAI Codex (GPT-6)
+(cherry picked from commit 04ca6ba3a23a5cc4851f349534b8d28b27fe56e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594965
-base-commit: ffa768cf5bfd6abbf2b0ee9eb4e4660d32b5fd7f
+ pkgs/by-name/va/vault/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
+index b0cf5763a5ae..8e3fa927f27b 100644
+--- a/pkgs/by-name/va/vault/package.nix
++++ b/pkgs/by-name/va/vault/package.nix
+@@ -51,7 +51,7 @@ buildGoModule (finalAttrs: {
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+     wrapProgram $out/bin/vault \
+-      --prefix PATH ${
++      --prefix PATH : ${
+         lib.makeBinPath [
+           gawk
+           glibc
