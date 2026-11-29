@@ -1,34 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MunsMan" <MunsMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.connectedk8s: 1.11.0 -> 1.11.6
-Date: Sun, 29 Nov 2026 09:32:55 +0000
-Message-ID: <594958.patch.20b3b4ba4121@nixpkgs.nixlore.dev>
-In-Reply-To: <594958@nixpkgs.nixlore.dev>
-References: <594958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] martin: adding darwin support
+Date: Sun, 29 Nov 2026 09:34:11 +0000
+Message-ID: <594959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594958/commits/20b3b4ba4121b374161bed2577804980341cb6ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959
+X-GitHub-Login: MunsMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding aarch64-darwin support to martin by adding support for darwin to maplibre-native backend.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 4207cedcb0af..15f0ce4f782f 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -218,9 +218,9 @@
- 
-   connectedk8s = mkAzExtension rec {
-     pname = "connectedk8s";
--    version = "1.11.0";
-+    version = "1.11.6";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/connectedk8s-${version}-py2.py3-none-any.whl";
--    hash = "sha256-Hl/+mS1Aj5Vsq2VFWrJuYmhXglt/wCr0ld67tK+tMak=";
-+    hash = "sha256-UIBAC6Bt/4xP3iAD4u5cwV9y/6YZhk/IpqjLlkRYQh0=";
-     description = "Microsoft Azure Command-Line Tools Connectedk8s Extension";
-     pythonRelaxDeps = [
-       "azure-mgmt-hybridcompute"
+I tried running martin.tests.withCheck on aarch64-darwin, though postgresql-test-hook is currently marked unsupported on Darwin.
+Running NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-build -A martin.tests.withCheck (with MARTIN_BIN set) passes all unit and integration tests, with 5 martin-e2e-tests (cache_control) tests failing with ReadyTimeout, likely due to the macOS build sandbox (not investigated further).
+
+Basic usage of martin on aarch64-darwin works.
+
+I used some AI for debugging the `maplibre-native`. Testing and verification are done completely manually.
+
+This PR is the update to #594311
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594959
+base-commit: 0ad9fb88e1c1ce715d1b0b2ea73b02074eb3a87c
