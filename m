@@ -1,15 +1,15 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] gdm: fix CVE-2026-133445
-Date: Sun, 29 Nov 2026 00:25:12 +0000
-Message-ID: <594398.merged.1795911912@nixpkgs.nixlore.dev>
-In-Reply-To: <594398@nixpkgs.nixlore.dev>
-References: <594398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdm: 51.0 -> 51.2
+Date: Sun, 29 Nov 2026 00:25:17 +0000
+Message-ID: <594382.merged.1795911917@nixpkgs.nixlore.dev>
+In-Reply-To: <594382@nixpkgs.nixlore.dev>
+References: <594382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594382
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 033eee13695142272a8a60336aebfb1110c17133.
+Merged into master as 249c340f6990752673201aecc3df86c1a603e382.
