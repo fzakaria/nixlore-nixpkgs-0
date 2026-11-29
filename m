@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.fastly_fastly: 10.3.0 -> 10.4.0
-Date: Sun, 29 Nov 2026 11:17:16 +0000
-Message-ID: <594984.patch.192325b84e24@nixpkgs.nixlore.dev>
-In-Reply-To: <594984@nixpkgs.nixlore.dev>
-References: <594984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dusklight: fix build by pinning luau to 0.734
+Date: Sun, 29 Nov 2026 11:17:23 +0000
+Message-ID: <594985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594984/commits/192325b84e24a61c52a4c137f86bf3e4ca4ef778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594985
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hydra log: https://hydra.nixos.org/build/355689110
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0b2c620440b2..c880b15b2dd2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -399,13 +399,13 @@
-     "vendorHash": null
-   },
-   "fastly_fastly": {
--    "hash": "sha256-+ga5aZnUN1Olr4FTMZcZAwILXsbJmTN9BW1waFiyejA=",
-+    "hash": "sha256-3WdcF6ICvUITEBd4W6U/AXSBPrEJ3xwlSUSg3VcIRqw=",
-     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
-     "owner": "fastly",
-     "repo": "terraform-provider-fastly",
--    "rev": "v10.3.0",
-+    "rev": "v10.4.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-kg/n4k1nFukCwICYVqKQcoqzXBNol/5RHIOSM/7b4CI="
-+    "vendorHash": "sha256-GUs4L3vpUbCycyJJERWsFgnoaRWRHrY/hzdb6sy4gbM="
-   },
-   "flexibleenginecloud_flexibleengine": {
-     "hash": "sha256-yEZ9JiUSqFFbfqzOOD59ZBv4yFCeUBBKlp6aiUqDqiM=",
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594985
+base-commit: 276786b49f3543724c815a5129a06241fae87378
