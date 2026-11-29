@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] steam: add dependencies required for Remote Play Together to work
-Date: Sun, 29 Nov 2026 16:15:14 +0000
-Message-ID: <595105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: add dependencies required for Remote Play Together to work
+Date: Sun, 29 Nov 2026 16:15:15 +0000
+Message-ID: <595105.patch.18111a9c30ee@nixpkgs.nixlore.dev>
+In-Reply-To: <595105@nixpkgs.nixlore.dev>
+References: <595105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595105/commits/18111a9c30eee8cf3f6097e432552ee572373300
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595075.
+Fixes #595072, supersedes #582780.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 25ecf64b4b71873c00c80f0c4fc3362f6e8bbba0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595105
-base-commit: b770637345f008c2ff3ad37e6c79ae5af033b25a
+ pkgs/by-name/st/steam/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+index 7d1f16ed2ae8..0048f5a73d0a 100644
+--- a/pkgs/by-name/st/steam/package.nix
++++ b/pkgs/by-name/st/steam/package.nix
+@@ -59,6 +59,10 @@ let
+             networkmanager # not documented, used for network status things in Big Picture
+             libcap # not documented, required by srt-bwrap
+ 
++            # not documented, used by Remote Play Together client (~/.steam/bin64/streaming_client)
++            libxtst
++            libvdpau
++
+             # crashes on startup if it can't find libx11 locale files
+             (pkgs.runCommand "xorg-locale" { } ''
+               mkdir -p $out
