@@ -1,41 +1,51 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wivrn: modernize
-Date: Sun, 29 Nov 2026 04:14:52 +0000
-Message-ID: <594878.patch.4f5b04364a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <594878@nixpkgs.nixlore.dev>
-References: <594878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.goblint-cil: 2.1.1 -> 2.2.1
+Date: Sun, 29 Nov 2026 04:15:23 +0000
+Message-ID: <594879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594878/commits/4f5b04364a2d7447191a1d43e66c7b172d8b125c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594879
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit e7a3b4239293c6e5bb01752606cb91bf452d5133)
----
- pkgs/by-name/wi/wivrn/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Also fix the cilly cli tool, wrapping it and setting arguments so it properly runs
 
-diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-index 60985cce8f8f..86e5ea73915e 100644
---- a/pkgs/by-name/wi/wivrn/package.nix
-+++ b/pkgs/by-name/wi/wivrn/package.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "wivrn";
-     repo = "wivrn";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-/kXgbku/4EeYY5YTwtY71csgxOP8bRACLqOvKXolg5g=";
-   };
- 
-@@ -79,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   # Let's make sure our monado source revision matches what is used by WiVRn upstream
-   postUnpack = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594879
+base-commit: 1472d15fcf4f34550ccf3df11fbc3b402e0ca788
