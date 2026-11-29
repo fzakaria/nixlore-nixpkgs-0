@@ -1,156 +1,58 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: wait for the TAP device of each VLAN
-Date: Sun, 29 Nov 2026 20:18:12 +0000
-Message-ID: <595205.patch.0ce09eb0bc05@nixpkgs.nixlore.dev>
-In-Reply-To: <595205@nixpkgs.nixlore.dev>
-References: <595205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u2c: init at 2.25
+Date: Sun, 29 Nov 2026 20:23:15 +0000
+Message-ID: <595085.r6104450600@nixpkgs.nixlore.dev>
+In-Reply-To: <595085@nixpkgs.nixlore.dev>
+References: <595085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595205/commits/0ce09eb0bc05076723b54db06796759b3ea3926b
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595085#pullrequestreview-6104450600
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have the systemd-nspawn test driver await the VLANs' TAP device.
-Before this change, containers might start before the device became
-available, without warning it was missing.
+Changes requested.
 
-Assisted-by: Claude:claude-fable-5-2
----
- nixos/lib/test-driver/default.nix             |  1 +
- nixos/lib/test-driver/src/test_driver/vlan.py | 30 ++++++++++
- nixos/lib/test-driver/src/tests/test_vlan.py  | 57 +++++++++++++++++++
- 3 files changed, 88 insertions(+)
- create mode 100644 nixos/lib/test-driver/src/tests/test_vlan.py
+ed has made changes to `u2c.py` without bumping the version, sometimes significant changes. I asked claude to make a list:
 
-diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index 19f988ba87b4..6c63d7c73d7b 100644
---- a/nixos/lib/test-driver/default.nix
-+++ b/nixos/lib/test-driver/default.nix
-@@ -101,6 +101,7 @@ buildPythonApplication {
-     pytest
-     ruff
-     ty
-+    vde2
-   ];
- 
-   checkPhase = ''
-diff --git a/nixos/lib/test-driver/src/test_driver/vlan.py b/nixos/lib/test-driver/src/test_driver/vlan.py
-index 232749da7544..2dc1df4da28b 100644
---- a/nixos/lib/test-driver/src/test_driver/vlan.py
-+++ b/nixos/lib/test-driver/src/test_driver/vlan.py
-@@ -3,8 +3,10 @@ import fcntl
- import io
- import os
- import select
-+import socket
- import subprocess
- import threading
-+import time
- import typing
- from pathlib import Path
- 
-@@ -147,11 +149,39 @@ class VLan:
-             daemon=True,
-         )
-         self._plug_stdout_thread.start()
-+        self._wait_for_tap(timeout=dt.timedelta(seconds=30))
- 
-         assert (self.socket_dir / "ctl").exists(), "cannot start vde_switch"
- 
-         self.logger.debug(f"running vlan (pid {self.pid}; ctl {self.socket_dir})")
- 
-+    def _tap_exists(self) -> bool:
-+        try:
-+            socket.if_nametoindex(self.tap_name)
-+        except OSError:
-+            return False
-+        return True
-+
-+    def _wait_for_tap(self, timeout: dt.timedelta) -> None:
-+        """
-+        Await the TAP device, within `timeout`.
-+        """
-+        deadline = time.monotonic() + timeout.total_seconds()
-+        while not self._tap_exists():
-+            if (code := self.plug_process.poll()) is not None:
-+                self.logger.warning(
-+                    f"vde_plug2tap[{self.nr}] stopped with exit code {code}: "
-+                    f"containers on VLAN {self.nr} cannot reach the VMs"
-+                )
-+                return
-+            if time.monotonic() > deadline:
-+                self.logger.warning(
-+                    f"vde_plug2tap[{self.nr}] made no {self.tap_name} in {timeout}: "
-+                    f"containers on VLAN {self.nr} cannot reach the VMs"
-+                )
-+                return
-+            time.sleep(0.01)
-+
-     def stop(self) -> None:
-         self.logger.debug(f"kill vlan (pid {self.pid})")
-         assert self.process.stdin is not None
-diff --git a/nixos/lib/test-driver/src/tests/test_vlan.py b/nixos/lib/test-driver/src/tests/test_vlan.py
-new file mode 100644
-index 000000000000..057bcd91384c
---- /dev/null
-+++ b/nixos/lib/test-driver/src/tests/test_vlan.py
-@@ -0,0 +1,57 @@
-+import os
-+import stat
-+from collections.abc import Iterator
-+from pathlib import Path
-+from unittest.mock import Mock
-+
-+import pytest
-+
-+from test_driver.logger import AbstractLogger
-+from test_driver.vlan import VLan
-+
-+
-+@pytest.fixture
-+def fake_plug(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> Iterator[tuple[Path, Path]]:
-+    """
-+    Return an empty `vde_plug2tap` script in `PATH`, and a TAP marker file,
-+    once the VLAN's TAP device exists.
-+    """
-+    bin_dir = tmp_path / "bin"
-+    bin_dir.mkdir()
-+    script = bin_dir / "vde_plug2tap"
-+    marker = tmp_path / "tap"
-+    monkeypatch.setenv("PATH", str(bin_dir), prepend=os.pathsep)
-+    monkeypatch.setattr(VLan, "_tap_exists", lambda self: marker.exists())
-+    yield script, marker
-+
-+
-+def write_script(script: Path, body: str) -> None:
-+    script.write_text(f"#!/bin/sh\n{body}\n")
-+    script.chmod(script.stat().st_mode | stat.S_IXUSR)
-+
-+
-+def test_waits_for_tap(tmp_path: Path, fake_plug: tuple[Path, Path]) -> None:
-+    script, marker = fake_plug
-+    write_script(script, f"sleep 0.5; touch {marker}; exec sleep 60")
-+    logger = Mock(spec=AbstractLogger)
-+    vlan = VLan(1, tmp_path, logger)
-+    try:
-+        assert marker.exists()
-+        logger.warning.assert_not_called()
-+    finally:
-+        vlan.stop()
-+
-+
-+def test_plug_stops(tmp_path: Path, fake_plug: tuple[Path, Path]) -> None:
-+    script, marker = fake_plug
-+    write_script(script, "exit 3")
-+    logger = Mock(spec=AbstractLogger)
-+    vlan = VLan(1, tmp_path, logger)
-+    try:
-+        assert not marker.exists()
-+        logger.warning.assert_called_once()
-+        assert "exit code 3" in logger.warning.call_args.args[0]
-+    finally:
-+        vlan.stop()
+Changes to `u2c.py` that kept the same `S_VERSION`
+How I got this: I listed every commit that touched the file with `git log --follow -- bin/u2c.py` (it was `bin/up2k.py` before 2023-05-07). For each commit I ran the update script's `sed` on that revision of the file and listed the commits where the result was the same as the previous revision's. `S_VERSION` first appeared in v1.3 (2023-03-07), so earlier commits aren't included. Diffstats are for `u2c.py` only. Bold is changes a user would likely notice
+
+| `S_VERSION` | Date | Commit | Change | +/- |
+|---|---|---|---|---|
+| 1.4 | 2023-03-09 | 9001/copyparty@bf04e7c089 | docs | 1/1 |
+| 1.4 | 2023-03-11 | 9001/copyparty@ae463518f6 | send upload stats to server, fix py2.6 support | 28/10 |
+| 1.5 | 2023-03-23 | 9001/copyparty@4cbffec0ec | show more errors, drop `--ws` | 5/7 |
+| 1.6 | 2023-04-26 | 9001/copyparty@d11e02da49 | avoid DNS lookups while uploading | 31/1 |
+| 1.6 | 2023-04-26 | 9001/copyparty@673b4f7e23 | symlink lastmod option | 1/1 |
+| 1.8 | 2023-05-07 | 9001/copyparty@572aa4b26c, 9001/copyparty@4295923b76 | rename `up2k.py` → `u2c.py` | 2/2 |
+| 1.10 | 2023-08-25 | 9001/copyparty@14497b2425 | docs | 2/2 |
+| 1.10 | 2023-10-06 | 9001/copyparty@fcc3336760 | minor tweak (in copyparty v1.9.8 release commit) | 1/1 |
+| 1.11 | 2023-11-11 | 9001/copyparty@b9997d677d | **give up on files with bitflips** | 15/4 |
+| 1.11 | 2023-11-11 | 9001/copyparty@c6744dc483 | configurable retry delay | 7/1 |
+| 1.11 | 2023-11-30 | 9001/copyparty@8c52b88767 | linter cleanup | 6/5 |
+| 1.11 | 2023-12-08 | 9001/copyparty@2077dca66f | heed request size limit when deleting from server | 17/6 |
+| 1.12 | 2024-01-10 | 9001/copyparty@86419b8f47 | minor tweaks/safeguards | 3/4 |
+| 2.1 | 2024-10-13 | 9001/copyparty@cf1b756206 | option to list chunk hashes | 11/1 |
+| 2.1 | 2024-10-13 | 9001/copyparty@53ffd245dd | fix progress display for resumed uploads | 12/7 |
+| 2.2 | 2024-10-15 | 9001/copyparty@65a2b6a223 | **fix excessive FDs** | 27/3 |
+| 2.2 | 2024-10-15 | 9001/copyparty@a2e037d6af | **fix chunksize calculation** | 1/1 |
+| 2.2 | 2024-10-15 | 9001/copyparty@cba1878bb2 | don't get stuck on fifos | 5/1 |
+| 2.5 | 2024-11-02 | 9001/copyparty@119e88d87b | bubble filesystem errors to client | 4/1 |
+| 2.6 | 2024-11-23 | 9001/copyparty@b10843d051 | cosmetic ETA tweaks | 2/0 |
+| 2.6 | 2024-12-02 | 9001/copyparty@1a1d731043 | misc cleanup | 5/3 |
+| 2.7 | 2024-12-19 | 9001/copyparty@946a8c5baa | fix window title | 1/1 |
+| 2.10 | 2025-05-18 | 9001/copyparty@261236e302 | handle odd `st_mtime` on win64 fat16 | 1/1 |
+| 2.11 | 2025-07-31 | 9001/copyparty@9c19753546 | fix unicode file args on py2.7 | 3/1 |
+| 2.11 | 2025-08-03 | 9001/copyparty@7d3a5c1e97 | `black` reformat | 1/1 |
+| 2.17 | 2025-12-30 | 9001/copyparty@120fdfb257 | **basic-auth support (`--ba`)** | 14/7 |
+| 2.22 | 2026-07-26 | 9001/copyparty@e49f6cca17 | `from __future__ import division` | 1/1 |
+| 2.22 | 2026-07-26 | 9001/copyparty@0f2040c383 | chunk-count ceil via integer math | 2/2 |
+| 2.22 | 2026-08-15 | 9001/copyparty@47297475bf | **password from `$U2C_PW`** | 4/1 |
+
+So the `version` attr should not just be the same as `S_VERSION`.
+
+The fix is simple, just add `-unstable-YYYY-MM-DD` to the `version` attr.
+
+I consider this a blocking issue, the rest of the changes I suggested are not.
