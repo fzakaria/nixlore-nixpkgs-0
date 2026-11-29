@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] xfractint: compile with c17
-Date: Sun, 29 Nov 2026 17:03:08 +0000
-Message-ID: <595127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfractint: compile with c17
+Date: Sun, 29 Nov 2026 17:03:09 +0000
+Message-ID: <595127.patch.bdc15fb28092@nixpkgs.nixlore.dev>
+In-Reply-To: <595127@nixpkgs.nixlore.dev>
+References: <595127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595127/commits/bdc15fb2809220e0b3b5cb091c7f46397aa7657d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593748.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cbe95b2c351842db3d76eb9d96b0faa6424813d7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595127
-base-commit: 398c357d4b05f64f8628127f8e49d04b785004b1
+ pkgs/by-name/xf/xfractint/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/xf/xfractint/package.nix b/pkgs/by-name/xf/xfractint/package.nix
+index 0fc031909258..05e4f2fc040a 100644
+--- a/pkgs/by-name/xf/xfractint/package.nix
++++ b/pkgs/by-name/xf/xfractint/package.nix
+@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+     libxft
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
++
+   configurePhase = ''
+     runHook preConfigure
+ 
