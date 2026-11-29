@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] gdm: 51.0 -> 51.2
-Date: Sun, 29 Nov 2026 00:25:45 +0000
-Message-ID: <594809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdm: 51.0 -> 51.2
+Date: Sun, 29 Nov 2026 00:25:46 +0000
+Message-ID: <594809.patch.8091099f1fec@nixpkgs.nixlore.dev>
+In-Reply-To: <594809@nixpkgs.nixlore.dev>
+References: <594809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594809/commits/8091099f1fec3e2d933425ff0ca82de07269cae7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594382.
+https://gitlab.gnome.org/GNOME/gdm/-/compare/51.0...51.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This fixes the following security issues:
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+CVE-2026-132858
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+CVE-2026-133445
+https://github.com/NixOS/nixpkgs/issues/594121
+https://gitlab.gnome.org/GNOME/gdm/-/work_items/1112
 
+(cherry picked from commit c1cea80049643ff73f74835cc02aa9175f333c45)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594809
-base-commit: e71a95bb34b539511611e55d67eae4b3b25a4027
+ pkgs/by-name/gd/gdm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
+index 13d2cec855fa..2d7981d6a5a4 100644
+--- a/pkgs/by-name/gd/gdm/package.nix
++++ b/pkgs/by-name/gd/gdm/package.nix
+@@ -42,7 +42,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdm";
+-  version = "51.0";
++  version = "51.2";
+ 
+   outputs = [
+     "out"
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/gdm-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-LOWs9aQ4uPbcHRT9d3qRG+XusvermnxGABZiBbFdZTY=";
++    hash = "sha256-ueX5QLqKSipIj4T3VsG+W3nFIJMeBU6C20/pHTf+sD0=";
+   };
+ 
+   mesonFlags = [
