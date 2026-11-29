@@ -1,51 +1,36 @@
-From: "ShellWen" <ShellWen@users.noreply.github.com>
+From: "ShellWen" <me@shellwen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nagram-desktop: init at 7.4.6.1
-Date: Sun, 29 Nov 2026 23:29:48 +0000
-Message-ID: <595292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ShellWen
+Date: Sun, 29 Nov 2026 23:29:49 +0000
+Message-ID: <595292.patch.b8bcad968793@nixpkgs.nixlore.dev>
+In-Reply-To: <595292@nixpkgs.nixlore.dev>
+References: <595292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595292/commits/b8bcad968793b877e584e07234ac775b62a58869
 X-GitHub-Login: ShellWen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NextAlone/Nagram-Qt
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595292
-base-commit: 25f09f0f9e59e5529c3728d3c74d783287fb8758
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c76f61c3114f..d769dce3b7c2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27491,6 +27491,13 @@
+     githubId = 10951745;
+     name = "shellhazard";
+   };
++  ShellWen = {
++    name = "ShellWen Chen";
++    email = "me@shellwen.com";
++    github = "ShellWen";
++    githubId = 38996248;
++    keys = [ { fingerprint = "702F 4399 6B58 5D7E A231  6335 51AA 5893 5AFE 6617"; } ];
++  };
+   shelvacu = {
+     name = "Shelvacu";
+     email = "nix-maint@shelvacu.com";
