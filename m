@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.opensprinkler-card: 1.13.2 -> 1.14
-Date: Sun, 29 Nov 2026 15:19:26 +0000
-Message-ID: <594914.c7257998198@nixpkgs.nixlore.dev>
-In-Reply-To: <594914@nixpkgs.nixlore.dev>
-References: <594914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carto: 1.2.0 -> 1.3.1
+Date: Sun, 29 Nov 2026 15:22:44 +0000
+Message-ID: <594824.c7258041453@nixpkgs.nixlore.dev>
+In-Reply-To: <594824@nixpkgs.nixlore.dev>
+References: <594824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594914#issuecomment-7257998198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594824#issuecomment-7258041453
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 594914 --tests`
-Commit: [`2d7bc50b41a6553271cbf13fd6f3dae0e1134974`](https://github.com/NixOS/nixpkgs/commit/2d7bc50b41a6553271cbf13fd6f3dae0e1134974) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d7bc50b41a6553271cbf13fd6f3dae0e1134974..pull/594914/head))
-Merge: [`10ee27256e2c962ff3abd731efe2da445997afa2`](https://github.com/NixOS/nixpkgs/commit/10ee27256e2c962ff3abd731efe2da445997afa2)
+Command: `nixpkgs-review pr 594824 --tests`
+Commit: [`37e315ed3291baa1a0981ab96e05d92e0dd97ea1`](https://github.com/NixOS/nixpkgs/commit/37e315ed3291baa1a0981ab96e05d92e0dd97ea1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37e315ed3291baa1a0981ab96e05d92e0dd97ea1..pull/594824/head))
+Merge: [`1d7950060be60a19653896f244b5b30370cac25b`](https://github.com/NixOS/nixpkgs/commit/1d7950060be60a19653896f244b5b30370cac25b)
 
 Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/46277367491/attempts/1
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/46277659396/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- home-assistant-custom-lovelace-modules.opensprinkler-card
+- carto
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- home-assistant-custom-lovelace-modules.opensprinkler-card
+- carto
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 1 package built:
 
-- home-assistant-custom-lovelace-modules.opensprinkler-card
+- carto
