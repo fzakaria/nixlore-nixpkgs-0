@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-tests: 1.1.9 -> 1.2.0
-Date: Sun, 29 Nov 2026 17:07:10 +0000
-Message-ID: <594953.merged.1795972030@nixpkgs.nixlore.dev>
-In-Reply-To: <594953@nixpkgs.nixlore.dev>
-References: <594953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-c4: drop
+Date: Sun, 29 Nov 2026 17:09:44 +0000
+Message-ID: <594974.c7259471720@nixpkgs.nixlore.dev>
+In-Reply-To: <594974@nixpkgs.nixlore.dev>
+References: <594974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594953
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594974#issuecomment-7259471720
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 356a53f193bc7664c79fc6028a9d73fabea31c04.
+Indeed thanks!
+
+Looks like plantuml's stdlib has shipped C4-PlantUML since 1.2018.14 ([stdlib/c4](https://github.com/plantuml/plantuml/tree/master/src/main/resources/stdlib/c4)) along with the tupadr3 sprites, so dropping this package is fine IMHO.
+
+It still has a few users though ([GitHub search](https://github.com/search?q=lang%3Anix+plantuml-c4&type=code)), and some relative includes might break (like `!include C4_Container.puml`, which should become `!include <C4/C4_Container>`), so maybe we should mention this in a throw in `aliases.nix`.
