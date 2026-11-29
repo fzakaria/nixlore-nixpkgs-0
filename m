@@ -1,47 +1,18 @@
-From: "Moraxyc" <i@qaq.li>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.stog: fix darwin build
-Date: Sun, 29 Nov 2026 17:18:53 +0000
-Message-ID: <595138.patch.f138a954808a@nixpkgs.nixlore.dev>
-In-Reply-To: <595138@nixpkgs.nixlore.dev>
-References: <595138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mcp-server-*: 2.5.0 -> 2.6.0
+Date: Sun, 29 Nov 2026 17:18:55 +0000
+Message-ID: <595112.r6103938350@nixpkgs.nixlore.dev>
+In-Reply-To: <595112@nixpkgs.nixlore.dev>
+References: <595112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595138/commits/f138a954808ae89beaebde24a5d55eed44ddbfbc
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595112#pullrequestreview-6103938350
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/stog/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/applications/misc/stog/default.nix b/pkgs/applications/misc/stog/default.nix
-index bf36ef2e8012..ff910377b856 100644
---- a/pkgs/applications/misc/stog/default.nix
-+++ b/pkgs/applications/misc/stog/default.nix
-@@ -1,5 +1,8 @@
- {
-   lib,
-+  stdenv,
-+  darwin,
-+  writeShellScriptBin,
-   buildDunePackage,
-   fetchFromGitLab,
-   fmt,
-@@ -32,7 +35,14 @@ buildDunePackage rec {
-     hash = "sha256-seaVco5AoOxjEuw8zYsrA25vcyo1Un3eUJUU9FT57WU=";
-   };
- 
--  nativeBuildInputs = [ menhir ];
-+  nativeBuildInputs = [
-+    menhir
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.autoSignDarwinBinariesHook
-+    # sigtool rejects bytecode scripts (stog.byte) during `dune install`
-+    (writeShellScriptBin "codesign" "exit 0")
-+  ];
-   buildInputs = [
-     lwt_ppx
-     ocf_ppx
+1. Please fill-in the PR template, tick the correct boxes
+2. Please use and run [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) so I can see if it builds everywhere correctly.
