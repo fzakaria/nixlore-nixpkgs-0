@@ -1,52 +1,44 @@
-From: "asamonik" <asamonik@users.noreply.github.com>
+From: "Andreas" <asamonik@student.tugraz.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] expresslrs-configurator: add Python to runtime PATH
-Date: Sun, 29 Nov 2026 21:38:41 +0000
-Message-ID: <595239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expresslrs-configurator: add Python to runtime PATH
+Date: Sun, 29 Nov 2026 21:38:42 +0000
+Message-ID: <595239.patch.1d480e41a529@nixpkgs.nixlore.dev>
+In-Reply-To: <595239@nixpkgs.nixlore.dev>
+References: <595239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595239/commits/1d480e41a529667943c63e74c17f234fcc11b6dc
 X-GitHub-Login: asamonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds python runtime to PATH to fix flashing issue described in: #594838
-Supersedes #594950 because of a git skill issue from my side
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595239
-base-commit: 577d16ae26826f855df020cf06078ce68de82d1b
+ pkgs/by-name/ex/expresslrs-configurator/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ex/expresslrs-configurator/package.nix b/pkgs/by-name/ex/expresslrs-configurator/package.nix
+index 2074b1c224fd..d07956088e66 100644
+--- a/pkgs/by-name/ex/expresslrs-configurator/package.nix
++++ b/pkgs/by-name/ex/expresslrs-configurator/package.nix
+@@ -8,6 +8,7 @@
+   electron,
+   asar,
+   git,
++  python3,
+ }:
+ 
+ let
+@@ -65,7 +66,12 @@ stdenv.mkDerivation {
+ 
+     makeWrapper '${lib.getExe electron}' "$out/bin/${pname}" \
+       --add-flags "$out/${resourcesPath}/app.asar" \
+-      --prefix PATH : ${lib.makeBinPath [ git ]} \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          git
++          python3
++        ]
++      } \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ (lib.getLib stdenv.cc.cc) ]} \
+       --set ELECTRON_OVERRIDE_DIST_PATH "${electron}/lib/electron" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"
