@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SandroHc" <SandroHc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-rs: 3.8.0 -> 3.10.0
-Date: Sun, 29 Nov 2026 10:22:59 +0000
-Message-ID: <594829.r6102455894@nixpkgs.nixlore.dev>
-In-Reply-To: <594829@nixpkgs.nixlore.dev>
-References: <594829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: 26.9 -> 26.11
+Date: Sun, 29 Nov 2026 10:25:00 +0000
+Message-ID: <594886.c7254419379@nixpkgs.nixlore.dev>
+In-Reply-To: <594886@nixpkgs.nixlore.dev>
+References: <594886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594829#pullrequestreview-6102455894
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594886#issuecomment-7254419379
+X-GitHub-Login: SandroHc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 594886`
+Commit: `c413712a6f388eb9f126c4bf27e201269a1ef945`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wivrn
