@@ -1,32 +1,15 @@
-From: "Skye Soss" <skye@soss.website>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 7.4-rc4 -> 7.4-rc5
-Date: Sun, 29 Nov 2026 23:25:15 +0000
-Message-ID: <595288.patch.b418150977be@nixpkgs.nixlore.dev>
-In-Reply-To: <595288@nixpkgs.nixlore.dev>
-References: <595288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: fix misc packages
+Date: Sun, 29 Nov 2026 23:25:59 +0000
+Message-ID: <595236.merged.1795994759@nixpkgs.nixlore.dev>
+In-Reply-To: <595236@nixpkgs.nixlore.dev>
+References: <595236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595288/commits/b418150977be34b8dab5a97e5d79e45df633816c
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595236
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 93b413ee49f2..32980bc97718 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.4-rc4",
--        "hash": "sha256:0gy76qk797ybva26zhr1k8dskmygl5x4v4zj916nq332yanh0nvl",
-+        "version": "7.4-rc5",
-+        "hash": "sha256:0fdr9q6dgclkv6m60cnm6ili62pv2l5lfzjbbmvl73pgbshb0py9",
-         "lts": false
-     },
-     "6.1": {
+Merged into haskell-updates as e1559c2bf9fa0e9173b123e8ac9fb17215ed44be.
