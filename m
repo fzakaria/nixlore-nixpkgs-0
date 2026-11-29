@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jetjinser" <jetjinser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megasync: 6.7.0.3 -> 6.7.1.0
-Date: Sun, 29 Nov 2026 07:38:03 +0000
-Message-ID: <594931.patch.22944e14cec4@nixpkgs.nixlore.dev>
-In-Reply-To: <594931@nixpkgs.nixlore.dev>
-References: <594931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egglog: 0.4.0 -> 3.0.0
+Date: Sun, 29 Nov 2026 07:43:08 +0000
+Message-ID: <594929.c7252647037@nixpkgs.nixlore.dev>
+In-Reply-To: <594929@nixpkgs.nixlore.dev>
+References: <594929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594931/commits/22944e14cec4c8e75f4a0fc3c228ad9a3fae2ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594929#issuecomment-7252647037
+X-GitHub-Login: jetjinser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/megasync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
-index 962b47761ee6..bfb5e4b8f531 100644
---- a/pkgs/by-name/me/megasync/package.nix
-+++ b/pkgs/by-name/me/megasync/package.nix
-@@ -34,13 +34,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "megasync";
--  version = "6.7.0.3";
-+  version = "6.7.1.0";
- 
-   src = fetchFromGitHub rec {
-     owner = "meganz";
-     repo = "MEGAsync";
-     tag = "v${finalAttrs.version}_Linux";
--    hash = "sha256-LYrE/pLug6P34tko39whHi7RdMOcnTSgQVHVGvs+8Fc=";
-+    hash = "sha256-dd0XA3ro8TIlY3B6S8zTExytQchIY/KhAT8rG18WVL8=";
-     fetchSubmodules = false; # DesignTokensImporter cannot be fetched, see #1010 in github:meganz/megasync
-     leaveDotGit = true;
-     postFetch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594929`
+Commit: `d6787cac5b2f84a61068d77e8ffe247544bbd10f`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- egglog
+- nixpkgs-manual
