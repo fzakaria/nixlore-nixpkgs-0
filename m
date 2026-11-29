@@ -1,15 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lookapp: 0.7.5 -> 0.7.6
-Date: Sun, 29 Nov 2026 15:38:01 +0000
-Message-ID: <595014.merged.1795966681@nixpkgs.nixlore.dev>
-In-Reply-To: <595014@nixpkgs.nixlore.dev>
-References: <595014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egglog: 0.4.0 -> 3.0.0
+Date: Sun, 29 Nov 2026 15:48:27 +0000
+Message-ID: <594929.c7258383360@nixpkgs.nixlore.dev>
+In-Reply-To: <594929@nixpkgs.nixlore.dev>
+References: <594929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594929#issuecomment-7258383360
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b2dfcbc23535479f4dc2781a4a81d24b4baac42.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594929`
+Commit: `1cc635bbd5b27b48faa1b2c74b892df9c091af08`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- egglog
+- nixpkgs-manual
