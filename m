@@ -1,21 +1,33 @@
-From: "smaeul" <smaeul@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/rustc-wrapper: Enforce -crt-static and link-self-contained=no on dynamic musl
-Date: Sun, 29 Nov 2026 15:23:12 +0000
-Message-ID: <591914.c7258047599@nixpkgs.nixlore.dev>
-In-Reply-To: <591914@nixpkgs.nixlore.dev>
-References: <591914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcc: fix CVE-2026-116734
+Date: Sun, 29 Nov 2026 16:50:52 +0000
+Message-ID: <591898.r6103837396@nixpkgs.nixlore.dev>
+In-Reply-To: <591898@nixpkgs.nixlore.dev>
+References: <591898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591914#issuecomment-7258047599
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591898#pullrequestreview-6103837396
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we unconditionally pass `link-self-contained=no`? That doesn't seem like something we ever want to happen.
+Approved.
 
-Probably yes for musl. Even when linking statically we would want to use `libc.a` and the startfiles from `pkgs.musl` instead of the copy vendored by rustc (and those files could be deleted from the rustc package). There's some non-trivial logic in https://github.com/rust-lang/rust/blob/main/compiler/rustc_codegen_ssa/src/back/link.rs which suggests we do need the parameter even if we delete the self-contained runtime from the rustc package.
+Looks good.
 
-WASM targets also use this feature (https://github.com/rust-lang/rust/blob/1.100.0/compiler/rustc_target/src/spec/base/wasm.rs#L80-L85), so passing `link-self-contained=no` on all targets might break something there.
+## `nixpkgs-review` result
 
-Passing `link-self-contained=no` should have no effect on glibc/freebsd/darwin targets, as it is the default there already, and those targets don't ship any self-contained runtime.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 591898`
+Commit: `400cd713d32bcff996c53d189df0ad5c96f7e7e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- flatcc
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
