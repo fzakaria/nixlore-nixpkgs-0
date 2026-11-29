@@ -1,420 +1,387 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alttpr-opentracker: rename pname, modernize
-Date: Sun, 29 Nov 2026 16:49:02 +0000
-Message-ID: <595116.patch.55719c74d140@nixpkgs.nixlore.dev>
-In-Reply-To: <595116@nixpkgs.nixlore.dev>
-References: <595116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/make-disk-image, *-image: use buildPackages for image-building tools
+Date: Sun, 29 Nov 2026 16:49:51 +0000
+Message-ID: <595117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595116/commits/55719c74d14032f7e7962dd43f89c1f1e9b6f729
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595117
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alttpr-opentracker/deps.json  | 160 ++++++++++++++++++
- .../by-name/al/alttpr-opentracker/package.nix | 108 +++++++-----
- 2 files changed, 222 insertions(+), 46 deletions(-)
+`nixos/lib/make-disk-image.nix` runs image-building tools on `buildPlatform`, so taking them from target `pkgs` (and `config.system.build.nixos-install`) broke cross-compiled nixos configurations (e.g. `x86_64-linux` -> `x86_64-unknown-linux-musl` with `virtualisation.useBootLoader = true` or `disk-image.nix`).
 
-diff --git a/pkgs/by-name/al/alttpr-opentracker/deps.json b/pkgs/by-name/al/alttpr-opentracker/deps.json
-index 363e2f259ac1..bee50d2d024f 100644
---- a/pkgs/by-name/al/alttpr-opentracker/deps.json
-+++ b/pkgs/by-name/al/alttpr-opentracker/deps.json
-@@ -4,6 +4,11 @@
-     "version": "8.4.0",
-     "hash": "sha256-IxU/qfyiAqbAOMT6Fh7jDOmsYz5Jj3nyUNXgIsAxDbk="
-   },
-+  {
-+    "pname": "Avalonia",
-+    "version": "11.3.0",
-+    "hash": "sha256-Hot4dWkrP5x+JzaP2/7E1QOOiXfPGhkvK1nzBacHvzg="
-+  },
-   {
-     "pname": "Avalonia",
-     "version": "11.3.8",
-@@ -99,6 +104,11 @@
-     "version": "11.3.0.6",
-     "hash": "sha256-/OGMl4NdeiI2YmukT5lIdvdlwkr2ebKilkpM9UkBZY4="
-   },
-+  {
-+    "pname": "Castle.Core",
-+    "version": "5.1.1",
-+    "hash": "sha256-oVkQB+ON7S6Q27OhXrTLaxTL0kWB58HZaFFuiw4iTrE="
-+  },
-   {
-     "pname": "DotNet.Bundle",
-     "version": "0.9.13",
-@@ -114,6 +124,16 @@
-     "version": "8.4.1",
-     "hash": "sha256-r+haH5VlmZFJTEJ3UedsYybw+oddn/CSvfm6x7PrrQ4="
-   },
-+  {
-+    "pname": "ExpectedObjects",
-+    "version": "3.5.4",
-+    "hash": "sha256-EyFkhXTGfm1qtU9fR7Ig1BiuW8sJ3C6TUyou1Jt5dNY="
-+  },
-+  {
-+    "pname": "FluentAssertions",
-+    "version": "8.8.0",
-+    "hash": "sha256-LpYD0QthKjuZO3JrtxE3K+dAGwzc48BTdhWlBzfOLgs="
-+  },
-   {
-     "pname": "Fody",
-     "version": "6.8.0",
-@@ -184,16 +204,66 @@
-     "version": "4.14.0",
-     "hash": "sha256-BdZX5QLK6jsL99XfpeYCAtZ2VcXGVQjM6hM1YAf39/Y="
-   },
-+  {
-+    "pname": "Microsoft.CodeCoverage",
-+    "version": "18.0.1",
-+    "hash": "sha256-G6y5iyHZ3R2shlLCW/uTusio/UqcnWT79X+UAbxvDQY="
-+  },
-+  {
-+    "pname": "Microsoft.NET.Test.Sdk",
-+    "version": "18.0.1",
-+    "hash": "sha256-0c3/rp9di0w7E5UmfRh6Prrm3Aeyi8NOj5bm2i6jAh0="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "1.1.0",
-+    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "1.1.1",
-+    "hash": "sha256-8hLiUKvy/YirCWlFwzdejD2Db3DaXhHxT7GSZx/znJg="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Targets",
-+    "version": "1.1.0",
-+    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.ObjectModel",
-+    "version": "18.0.1",
-+    "hash": "sha256-oJbS7SZ46RzyOQ+gCysW7qJRy7V8RlQVa5d8uajb91M="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.TestHost",
-+    "version": "18.0.1",
-+    "hash": "sha256-OXYf5vg4piDr10ve0bZ2ZSb+nb3yOiHayJV3cu5sMV4="
-+  },
-   {
-     "pname": "Microsoft.Win32.SystemEvents",
-     "version": "10.0.0",
-     "hash": "sha256-p0rfcBwM6pkVY+G49ujVcHwwFgrEq46FGPpGFOg0H5w="
-   },
-+  {
-+    "pname": "NETStandard.Library",
-+    "version": "1.6.1",
-+    "hash": "sha256-iNan1ix7RtncGWC9AjAZ2sk70DoxOsmEOgQ10fXm4Pw="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.3",
-+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
-+  },
-   {
-     "pname": "Newtonsoft.Json",
-     "version": "13.0.4",
-     "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
-   },
-+  {
-+    "pname": "NSubstitute",
-+    "version": "5.3.0",
-+    "hash": "sha256-fa6Hn9Qmpia2labWOs1Xp2LnJBOHfrWIwxvqKRRccs0="
-+  },
-   {
-     "pname": "Packaging.Targets",
-     "version": "0.1.232",
-@@ -229,6 +299,21 @@
-     "version": "19.5.41",
-     "hash": "sha256-LfKELxAfApQLL0fDd7UJCsZML5C4MFN+Gc5ECaBXmUM="
-   },
-+  {
-+    "pname": "runtime.native.System",
-+    "version": "4.3.0",
-+    "hash": "sha256-ZBZaodnjvLXATWpXXakFgcy6P+gjhshFXmglrL5xD5Y="
-+  },
-+  {
-+    "pname": "runtime.native.System.Net.Http",
-+    "version": "4.3.0",
-+    "hash": "sha256-c556PyheRwpYhweBjSfIwEyZHnAUB8jWioyKEcp/2dg="
-+  },
-+  {
-+    "pname": "runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.2",
-+    "hash": "sha256-xqF6LbbtpzNC9n1Ua16PnYgXHU0LvblEROTfK4vIxX8="
-+  },
-   {
-     "pname": "Serilog",
-     "version": "4.0.0",
-@@ -254,11 +339,21 @@
-     "version": "7.0.0",
-     "hash": "sha256-LxZYUoUPkCjIIVarJilnXnqQiMrFNJtoRilmzTNtUjo="
-   },
-+  {
-+    "pname": "SkiaSharp",
-+    "version": "2.88.9",
-+    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
-+  },
-   {
-     "pname": "SkiaSharp",
-     "version": "3.119.1",
-     "hash": "sha256-TIVr52NpQ9cab5eJCcH/OYHjNOTKhwCqpClK2c8S4TM="
-   },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Linux",
-+    "version": "2.88.9",
-+    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
-+  },
-   {
-     "pname": "SkiaSharp.NativeAssets.Linux",
-     "version": "3.119.1",
-@@ -269,6 +364,11 @@
-     "version": "3.119.1",
-     "hash": "sha256-0QJGcO91MWLSeQpE4ZNn/KUVoHRcrPeDbKklxCVB00o="
-   },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.WebAssembly",
-+    "version": "2.88.9",
-+    "hash": "sha256-vgFL4Pdy3O1RKBp+T9N3W4nkH9yurZ0suo8u3gPmmhY="
-+  },
-   {
-     "pname": "SkiaSharp.NativeAssets.WebAssembly",
-     "version": "3.119.1",
-@@ -304,11 +404,21 @@
-     "version": "5.0.0",
-     "hash": "sha256-0pST1UHgpeE6xJrYf5R+U7AwIlH3rVC3SpguilI/MAg="
-   },
-+  {
-+    "pname": "System.Diagnostics.EventLog",
-+    "version": "6.0.0",
-+    "hash": "sha256-zUXIQtAFKbiUMKCrXzO4mOTD5EUphZzghBYKXprowSM="
-+  },
-   {
-     "pname": "System.Drawing.Common",
-     "version": "10.0.0",
-     "hash": "sha256-ZFneSifHbDj3O+IbwHSSs5YpDEunTeu9Hnz9APZKOA8="
-   },
-+  {
-+    "pname": "System.Net.Http",
-+    "version": "4.3.4",
-+    "hash": "sha256-FMoU0K7nlPLxoDju0NL21Wjlga9GpnAoQjsFhFYYt00="
-+  },
-   {
-     "pname": "System.Reactive",
-     "version": "6.0.0",
-@@ -329,6 +439,11 @@
-     "version": "6.1.0",
-     "hash": "sha256-zACYoZmKxHo0qKY8FOVa7jIsw7dN7WjdXdRRV95qY2Y="
-   },
-+  {
-+    "pname": "System.Text.RegularExpressions",
-+    "version": "4.3.1",
-+    "hash": "sha256-DxsEZ0nnPozyC1W164yrMUXwnAdHShS9En7ImD/GJMM="
-+  },
-   {
-     "pname": "Tmds.DBus.Protocol",
-     "version": "0.21.2",
-@@ -338,5 +453,50 @@
-     "pname": "WebSocketSharp-netstandard",
-     "version": "1.0.1",
-     "hash": "sha256-YJWvp68EtaYTjLVYOFABsif8d2gEKP3HGOJEenHkCWE="
-+  },
-+  {
-+    "pname": "xunit",
-+    "version": "2.9.3",
-+    "hash": "sha256-BPrpSbjlIB7PoH+ocCusqMDrMZgRQZSzeTeJzHK/I9c="
-+  },
-+  {
-+    "pname": "xunit.abstractions",
-+    "version": "2.0.3",
-+    "hash": "sha256-0D1y/C34iARI96gb3bAOG8tcGPMjx+fMabTPpydGlAM="
-+  },
-+  {
-+    "pname": "xunit.analyzers",
-+    "version": "1.18.0",
-+    "hash": "sha256-DOgamLnfi9Ua5IDm3JVm9MaOFbSSbmq5l8j2NPO3qd0="
-+  },
-+  {
-+    "pname": "xunit.assert",
-+    "version": "2.9.3",
-+    "hash": "sha256-vHYOde8bd10pOmr7iTAYNtPlqHzsJl4x3t1DDuYdDCA="
-+  },
-+  {
-+    "pname": "xunit.core",
-+    "version": "2.9.3",
-+    "hash": "sha256-qkVQ8Jw/LZWmxirkPOwiry7bvZn3IuaRzu/sp2H8anw="
-+  },
-+  {
-+    "pname": "xunit.extensibility.core",
-+    "version": "2.9.3",
-+    "hash": "sha256-mcpVX+m0R7F0ev9CaBnbai9gtu4GVcqijEuRqe89D0g="
-+  },
-+  {
-+    "pname": "xunit.extensibility.execution",
-+    "version": "2.9.3",
-+    "hash": "sha256-2rxMs2Dt4cAcmOFMwP5Yd3RpP0BnmiL8cXlKysXY0jw="
-+  },
-+  {
-+    "pname": "xunit.runner.console",
-+    "version": "2.9.3",
-+    "hash": "sha256-2Hdc4VBYPSYrigXTo4DDhRtg0Ad/IgGHftgWaMm1HeM="
-+  },
-+  {
-+    "pname": "xunit.runner.visualstudio",
-+    "version": "3.1.5",
-+    "hash": "sha256-O5657884QGldszsEWQFCDRTXViFBmZ4GGC+4iU+usSQ="
-   }
- ]
-diff --git a/pkgs/by-name/al/alttpr-opentracker/package.nix b/pkgs/by-name/al/alttpr-opentracker/package.nix
-index ea4038bb41ac..d88a61ccb262 100644
---- a/pkgs/by-name/al/alttpr-opentracker/package.nix
-+++ b/pkgs/by-name/al/alttpr-opentracker/package.nix
-@@ -1,25 +1,18 @@
- {
-   lib,
--  stdenv,
--  buildDotnetModule,
-   fetchFromGitHub,
--  autoPatchelfHook,
--  wrapGAppsHook3,
-+  buildDotnetModule,
-+  copyDesktopItems,
-   dotnetCorePackages,
--  fontconfig,
-   gtk3,
--  icu,
--  libkrb5,
--  libunwind,
--  openssl,
--  xinput,
--  libxi,
--  libx11,
--  libsm,
--  libice,
-+  icoutils,
-+  makeDesktopItem,
-+  nix-update-script,
-+  wrapGAppsHook3,
- }:
--buildDotnetModule rec {
--  pname = "opentracker";
-+
-+buildDotnetModule (finalAttrs: {
-+  pname = "alttpr-opentracker";
-   version = "1.8.7-pre-unstable-2026-02-19";
- 
-   src = fetchFromGitHub {
-@@ -29,55 +22,78 @@ buildDotnetModule rec {
-     hash = "sha256-L1DBnJa8V2W+GsnvfYui5R62UAlCC/LcREYxctMVbDQ=";
-   };
- 
--  dotnet-sdk = dotnetCorePackages.sdk_10_0;
--
--  nugetDeps = ./deps.json;
--
--  projectFile = "src/OpenTracker/OpenTracker.csproj";
--  executables = [ "OpenTracker" ];
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   nativeBuildInputs = [
--    autoPatchelfHook
-+    copyDesktopItems
-+    icoutils
-     wrapGAppsHook3
-   ];
- 
--  buildInputs = [
--    (lib.getLib stdenv.cc.cc)
--    fontconfig
--    gtk3
--    icu
--    libkrb5
--    libunwind
--    openssl
--  ];
-+  doCheck = true;
- 
--  runtimeDeps = [
--    gtk3
--    openssl
--    xinput
--    libice
--    libsm
--    libx11
--    libxi
-+  postInstall = ''
-+    icotool --icon -x src/OpenTracker/triforce.ico
-+    for size in 16 24 32 48 64; do
-+      install -Dm644 triforce_*_''${size}x''${size}x32.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/alttpr-opentracker.png
-+    done
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "alttpr-opentracker";
-+      categories = [ "Game" ];
-+      comment = finalAttrs.meta.description;
-+      desktopName = "OpenTracker";
-+      exec = "OpenTracker";
-+      icon = "alttpr-opentracker";
-+    })
-   ];
- 
--  autoPatchelfIgnoreMissingDeps = [
--    "libc.musl-x86_64.so.1"
--    "libintl.so.8"
-+  # stale upstream tests
-+  disabledTests = [
-+    "OpenTracker.UnitTests.Models.AutoTracking.SNESConnectors.Requests.GetDeviceInfoRequestTests.ProcessResponseAndReturnResults_ShouldThrowException_WhenDataDoesNotContainResults"
-+    "OpenTracker.UnitTests.Models.AutoTracking.SNESConnectors.Requests.GetDevicesRequestTests.ProcessResponseAndReturnResults_ShouldThrowException_WhenDataDoesNotContainResults"
-+    "OpenTracker.UnitTests.Models.Dungeons.Nodes.Factories.SPDungeonNodeFactoryTests.PopulateNodeConnections_ShouldCreateExpectedBossConnections"
-+    "OpenTracker.UnitTests.Models.Dungeons.Nodes.Factories.SPDungeonNodeFactoryTests.PopulateNodeConnections_ShouldCreateExpectedComplexConnections"
-+    "OpenTracker.UnitTests.Models.Dungeons.Nodes.Factories.SPDungeonNodeFactoryTests.PopulateNodeConnections_ShouldCreateExpectedItemConnections"
-+    "OpenTracker.UnitTests.Models.Dungeons.Nodes.Factories.SPDungeonNodeFactoryTests.PopulateNodeConnections_ShouldCreateExpectedKeyDoorConnections"
-+    "OpenTracker.UnitTests.Models.Dungeons.Nodes.Factories.SPDungeonNodeFactoryTests.PopulateNodeConnections_ShouldCreateExpectedNoRequirementConnections"
-+    "OpenTracker.UnitTests.Models.Nodes.Factories.SLightWorldConnectionFactoryTests.GetNodeConnections_ShouldReturnExpectedValue"
-+    "OpenTracker.UnitTests.Models.Sections.Factories.ItemSectionFactoryTests.GetItemSection_ShouldReturnExpected"
-+    "OpenTracker.UnitTests.Models.UndoRedo.Connections.AddConnectionTests.CanExecute_ShouldReturnFalse_WhenConnectionCollectionContainsConnection"
-+    "OpenTracker.UnitTests.Models.UndoRedo.Connections.AddConnectionTests.CanExecute_ShouldReturnTrue_WhenConnectionCollectionContainsReturnsFalse"
-+    "OpenTracker.UnitTests.Models.UndoRedo.Connections.AddConnectionTests.ExecuteDo_ShouldCallAddOnConnectionCollection"
-+    "OpenTracker.UnitTests.Models.UndoRedo.Connections.AddConnectionTests.ExecuteUndo_ShouldRemoveConnectionFromConnectionCollection"
-+    "OpenTracker.UnitTests.Models.UndoRedo.Connections.RemoveConnectionTests.ExecuteDo_ShouldCallRemoveOnConnectionCollection"
-+    "OpenTracker.UnitTests.Models.UndoRedo.Connections.RemoveConnectionTests.ExecuteUndo_ShouldAddConnectionFromConnectionCollection"
-   ];
- 
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  executables = [ "OpenTracker" ];
-+  nugetDeps = ./deps.json;
-+  projectFile = "src/OpenTracker/OpenTracker.csproj";
-+  # file dialog fallback
-+  runtimeDeps = [ gtk3 ];
-+  testProjectFile = "tests/OpenTracker.UnitTests/OpenTracker.UnitTests.csproj";
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-   meta = {
-     description = "Tracking application for A Link to the Past Randomizer";
-     homepage = "https://github.com/trippsc2/OpenTracker";
-+    license = lib.licenses.mit;
-+
-     sourceProvenance = with lib.sourceTypes; [
-       fromSource
-       # deps
-       binaryBytecode
-       binaryNativeCode
-     ];
--    license = lib.licenses.mit;
-+
-     maintainers = [ ];
--    mainProgram = "OpenTracker";
-     platforms = [ "x86_64-linux" ];
-+    mainProgram = "OpenTracker";
-   };
--}
-+})
+- `nixos/lib/make-disk-image.nix`:
+  - Switch build-time tools, default `OVMF`, `closureInfo`, `channelSources` (still using `pkgs.path`), `runCommand`, `vmTools.runInLinuxVM`, and `nixos-install` to `pkgs.buildPackages`.
+  - Add eval-time assertions for:
+    - `buildPlatform.isLinux` (for `lkl` and `vmTools`),
+    - `buildPlatform.canExecute hostPlatform` when `installBootLoader` is enabled or `contents` sets `user`/`group` (`nixos-enter` runs target binaries),
+    - matching CPU architectures across `buildPlatform`, `hostPlatform`, and `OVMF` when `touchEFIVars` is enabled.
+- `nixos/modules/virtualisation/{azure,digital-ocean,google-compute,hyperv,linode,proxmox,virtualbox,vmware}-image.nix`: switch `postVM` tools (and Proxmox's `cfgFile` builder) to `pkgs.buildPackages`.
+```mermaid
+---
+title: make-disk-image.nix Cross-Compilation Platform Boundaries (drawn by Gemini 4 Neon)
+---
+flowchart TD
+    G1{{"Eval assert: buildPlatform.isLinux<br/>(lkl & vmTools require Linux)"}}:::guard
+    IN["hostPlatform inputs (data only, never executed)<br/>toplevel closure · pkgs.path · additionalPaths"]:::hostData
+
+    subgraph S1["Stage 1: preVM — runs on buildPlatform"]
+        P1["pkgs.buildPackages tools<br/>closureInfo · nix · nixos-install (was config.system.build.*)<br/>parted · sgdisk · mkfs.ext4 · lkl"]:::build
+    end
+
+    G1 --> P1
+    IN -. "copied as data" .-> P1
+
+    subgraph S2["Stage 2: buildPackages.vmTools.runInLinuxVM — buildPlatform kernel"]
+        P2["Base VM ops (pkgs.buildPackages)<br/>util-linux · e2fsprogs · dosfstools · nixos-enter"]:::build
+
+        subgraph OPT["Optional cross-boundary hooks (may combine)"]
+            direction LR
+            subgraph X1["canExecute cross (e.g. x86_64-gnu → musl)"]
+                G2{{"Eval assert: buildPlatform.canExecute hostPlatform"}}:::guard
+                TB["Executes hostPlatform binaries via nixos-enter<br/>switch-to-configuration boot / chown"]:::hostExec
+                G2 --> TB
+            end
+            subgraph X2["Same-CPU UEFI (e.g. x86_64-gnu → musl)"]
+                G3{{"Eval assert: build == host == OVMF CPU"}}:::guard
+                TC["UEFI NVRAM (preVM + QEMU pflash)<br/>buildPackages.OVMF.fd → efi-vars.fd"]:::bridge
+                G3 --> TC
+            end
+        end
+
+        P2 -. "if installBootLoader<br/>or contents user/group" .-> G2
+        P2 -. "if touchEFIVars" .-> G3
+    end
+
+    subgraph S3["Stage 3: postVM — runs on buildPlatform"]
+        P3["pkgs.buildPackages converters<br/>qemu-img + 8 *-image.nix postVM tools"]:::build
+    end
+
+    P1 -- "onlyNixStore = false" --> P2
+    P1 -- "onlyNixStore = true (skips VM)<br/>✓ any cross arch, e.g. x86_64 → aarch64" --> P3
+    P2 -- "no target exec<br/>✓ any cross arch, e.g. x86_64 → aarch64" --> P3
+    TB --> P3
+    TC --> P3
+
+    classDef build fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef hostData fill:#dcfce7,stroke:#16a34a,stroke-dasharray:4 2,color:#14532d
+    classDef hostExec fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef bridge fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef guard fill:#fee2e2,stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 5,color:#7f1d1d
+```
+| Scenario | `buildPlatform` -> `hostPlatform` | Result |
+|---|---|---|
+| Native Linux (incl. `virtualisation.host.pkgs`) | `x86_64 -> x86_64`, `aarch64 -> aarch64` | Unchanged (`.drvPath` identical) |
+| Cross with `canExecute` (e.g. `musl64`, `i686` non-EFI) | `x86_64-gnu -> x86_64-musl` | Builds with native `buildPackages` |
+| Cross without `canExecute`, no target exec (`onlyNixStore` or `!installBootLoader` without `user`/`group`/`touchEFIVars`) | `x86_64 -> aarch64` | Builds with native `buildPackages` |
+| Cross without `canExecute` + `installBootLoader` / `user`/`group` / `touchEFIVars` | `x86_64 -> aarch64` | Assertion failure |
+| Non-Linux `buildPlatform` | `aarch64-darwin -> aarch64-linux` | Assertion failure |
+
+Reproducible test harness (Written by Gemini 4 Neon)
+Run negative assertions:
+```sh
+nix-instantiate --eval --strict test-make-disk-image.nix -A assertions
+```
+Build individual test groups (e.g. native / cross):
+```sh
+nix-build test-make-disk-image.nix -A native -A crossCanExecute -A crossNoExecute
+```
+```nix
+{
+  nixpkgs ? ./.,
+  buildSystem ? builtins.currentSystem,
+}:
+
+let
+  sameArchCrossSystem =
+    if buildSystem == "aarch64-linux" then
+      "aarch64-unknown-linux-musl"
+    else
+      "x86_64-unknown-linux-musl";
+
+  crossArchSystem = if buildSystem == "aarch64-linux" then "x86_64-linux" else "aarch64-linux";
+
+  evalNixos =
+    {
+      hostSystem,
+      modules ? [ ],
+    }:
+    import (nixpkgs + "/nixos/lib/eval-config.nix") {
+      system = null;
+      modules = [
+        (nixpkgs + "/nixos/modules/profiles/minimal.nix")
+        (
+          { config, ... }:
+          {
+            nixpkgs.buildPlatform = buildSystem;
+            nixpkgs.hostPlatform = hostSystem;
+            system.stateVersion = config.system.nixos.release;
+          }
+        )
+      ]
+      ++ modules;
+    };
+
+  bareRootFs = {
+    fileSystems."/" = {
+      device = "/dev/vda1";
+      fsType = "ext4";
+    };
+  };
+
+  makeDiskImage =
+    nixos: args:
+    import (nixpkgs + "/nixos/lib/make-disk-image.nix") (
+      {
+        inherit (nixos) pkgs config;
+        lib = nixos.pkgs.lib;
+      }
+      // args
+    );
+
+  nativeEfi = evalNixos {
+    hostSystem = buildSystem;
+    modules = [
+      bareRootFs
+      {
+        boot.loader.systemd-boot.enable = true;
+        boot.loader.efi.canTouchEfiVariables = true;
+      }
+    ];
+  };
+
+  crossCanExec = evalNixos {
+    hostSystem = sameArchCrossSystem;
+    modules = [
+      bareRootFs
+      {
+        boot.loader.systemd-boot.enable = true;
+        boot.loader.efi.canTouchEfiVariables = true;
+      }
+    ];
+  };
+
+  crossNoExec = evalNixos {
+    hostSystem = crossArchSystem;
+    modules = [
+      bareRootFs
+      {
+        boot.loader.grub.enable = false;
+      }
+    ];
+  };
+
+  mkCloudImage =
+    moduleName: hostSystem: extraModules:
+    (evalNixos {
+      inherit hostSystem;
+      modules = [
+        (nixpkgs + "/nixos/modules/virtualisation/${moduleName}.nix")
+      ]
+      ++ extraModules;
+    }).config.system.build.image;
+
+  cloudModules = {
+    azure = "azure-image";
+    digitalOcean = "digital-ocean-image";
+    googleCompute = "google-compute-image";
+    hyperv = "hyperv-image";
+    linode = "linode-image";
+    proxmox = "proxmox-image";
+    virtualbox = "virtualbox-image";
+    vmware = "vmware-image";
+  };
+
+in
+{
+  # 1. Native regression checks
+  native = {
+    diskImage =
+      (evalNixos {
+        hostSystem = buildSystem;
+        modules = [
+          (nixpkgs + "/nixos/modules/virtualisation/disk-image.nix")
+        ];
+      }).config.system.build.image;
+
+    efiAndContents = makeDiskImage nativeEfi {
+      partitionTableType = "efi";
+      installBootLoader = true;
+      touchEFIVars = true;
+      format = "qcow2";
+      contents = [
+        {
+          source = builtins.toFile "hello.txt" "hello";
+          target = "/etc/hello.txt";
+          user = "root";
+          group = "root";
+          mode = "0644";
+        }
+      ];
+    };
+
+    onlyNixStore = makeDiskImage nativeEfi {
+      onlyNixStore = true;
+      installBootLoader = false;
+      format = "raw";
+    };
+  };
+
+  # 2. Same-arch cross compilation (canExecute = true)
+  crossCanExecute = {
+    efiFull = makeDiskImage crossCanExec {
+      partitionTableType = "efi";
+      installBootLoader = true;
+      touchEFIVars = true;
+      format = "qcow2";
+      contents = [
+        {
+          source = builtins.toFile "cross.txt" "cross-ok";
+          target = "/etc/cross.txt";
+          user = "root";
+          group = "root";
+        }
+      ];
+    };
+
+    diskImage =
+      (evalNixos {
+        hostSystem = sameArchCrossSystem;
+        modules = [
+          (nixpkgs + "/nixos/modules/virtualisation/disk-image.nix")
+        ];
+      }).config.system.build.image;
+  };
+
+  # 3. Cross-arch compilation (canExecute = false, no target binary execution)
+  crossNoExecute = {
+    onlyNixStore = makeDiskImage crossNoExec {
+      onlyNixStore = true;
+      installBootLoader = false;
+      format = "qcow2";
+    };
+
+    noBootLoaderVm = makeDiskImage crossNoExec {
+      partitionTableType = "legacy";
+      installBootLoader = false;
+      touchEFIVars = false;
+      format = "raw";
+      contents = [
+        {
+          source = builtins.toFile "data.txt" "data-only";
+          target = "/etc/data.txt";
+          mode = "0644";
+        }
+      ];
+    };
+  };
+
+  # 4. Cloud / VM image modules
+  cloudImagesNative = builtins.mapAttrs (_: m: mkCloudImage m buildSystem [ ]) cloudModules;
+  cloudImagesCross = builtins.mapAttrs (_: m: mkCloudImage m sameArchCrossSystem [ ]) cloudModules;
+
+  # 5. Negative eval assertion tests (all should evaluate to true)
+  assertions =
+    let
+      darwinBuild = import (nixpkgs + "/nixos/lib/eval-config.nix") {
+        system = null;
+        modules = [
+          (nixpkgs + "/nixos/modules/profiles/minimal.nix")
+          bareRootFs
+          (
+            { config, ... }:
+            {
+              nixpkgs.buildPlatform = "aarch64-darwin";
+              nixpkgs.hostPlatform = "aarch64-linux";
+              system.stateVersion = config.system.nixos.release;
+            }
+          )
+        ];
+      };
+      expectFail = expr: !(builtins.tryEval expr).success;
+    in
+    {
+      rejectNonLinuxBuild = expectFail (
+        (makeDiskImage darwinBuild {
+          installBootLoader = false;
+        }).drvPath
+      );
+
+      rejectCrossInstallBootLoader = expectFail (
+        (makeDiskImage crossNoExec {
+          installBootLoader = true;
+        }).drvPath
+      );
+
+      rejectCrossContentsUserGroup = expectFail (
+        (makeDiskImage crossNoExec {
+          installBootLoader = false;
+          contents = [
+            {
+              source = builtins.toFile "x" "x";
+              target = "/etc/x";
+              user = "root";
+              group = "root";
+            }
+          ];
+        }).drvPath
+      );
+
+      # Explicitly set partitionTableType = "efi" to hit the new arch assertion
+      rejectCrossTouchEFIVars = expectFail (
+        (makeDiskImage crossNoExec {
+          partitionTableType = "efi";
+          installBootLoader = false;
+          touchEFIVars = true;
+        }).drvPath
+      );
+
+      rejectMismatchedOvmf = expectFail (
+        (makeDiskImage nativeEfi {
+          partitionTableType = "efi";
+          touchEFIVars = true;
+          OVMF = crossNoExec.pkgs.OVMF.fd;
+        }).drvPath
+      );
+    };
+}
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595117
+base-commit: 21adeff4f2273b31756f9d1023a01596402ca955
