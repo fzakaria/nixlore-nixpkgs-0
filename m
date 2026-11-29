@@ -1,55 +1,50 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.liquidhaskell-boot: fix parser tests with megaparsec 9.8
-Date: Sun, 29 Nov 2026 20:13:17 +0000
-Message-ID: <595203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.liquidhaskell-boot: fix parser tests with megaparsec 9.8
+Date: Sun, 29 Nov 2026 20:13:18 +0000
+Message-ID: <595203.patch.61cf505cd3fb@nixpkgs.nixlore.dev>
+In-Reply-To: <595203@nixpkgs.nixlore.dev>
+References: <595203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595203/commits/61cf505cd3fb5483887e3e3398ebfd81fa030123
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With megaparsec 9.8.3 from Stackage Nightly 2026-11-25, one golden test in `liquidhaskell-boot`'s parser suite fails: the expected items of the `mallocForeignPtrBytes` parse error now include `bareTyArgP`. megaparsec 9.8.0 fixed the associativity of `(<|>)` (mrkkrp/megaparsec#412), which changes the expected items a parse error lists, and 9.8.2 fixed a regression from that change.
-
-Upstream updated its test expectations for megaparsec 9.8 in ucsd-progsys/liquidhaskell@f94a5a8e3144 and reverted the "Missing |" part again for megaparsec 9.8.2 in ucsd-progsys/liquidhaskell@8f0200db38dc. Neither is released yet. This fetches the `tests/Parser.hs` changes of both commits; together they only add `bareTyArgP` to that one expected message, and all 81 parser tests pass.
-
-AI disclosure: Claude Code (Claude Opus 5.5) was used in the process.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595203
-base-commit: 99f88b703a6abdfbdecb57593ccdabab36ccdf0d
+ .../haskell-modules/configuration-common.nix  | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3dbefad962a5..2300fb23c2d6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3274,6 +3274,25 @@ with haskellLib;
+   # including the current one in nixpkgs.
+   liquid-fixpoint = dontCheck super.liquid-fixpoint;
+ 
++  # Parser test expectations for megaparsec >= 9.8.2; the second patch undoes
++  # the first one's change to the "Missing |" test
++  liquidhaskell-boot = appendPatches [
++    (fetchpatch {
++      name = "liquidhaskell-boot-megaparsec-9.8-tests.patch";
++      url = "https://github.com/ucsd-progsys/liquidhaskell/commit/f94a5a8e314409c45ca8cef8b727728b2c548047.patch";
++      relative = "liquidhaskell-boot";
++      includes = [ "tests/Parser.hs" ];
++      hash = "sha256-zz+dzDbtyni7g9ge6xho8GWIGqDxsZMm/XTopvq0zPs=";
++    })
++    (fetchpatch {
++      name = "liquidhaskell-boot-megaparsec-9.8.2-tests.patch";
++      url = "https://github.com/ucsd-progsys/liquidhaskell/commit/8f0200db38dc296850b9d146b1b634645c150317.patch";
++      relative = "liquidhaskell-boot";
++      includes = [ "tests/Parser.hs" ];
++      hash = "sha256-O2kRrm2/NQlhKEGcbMy/Xkd6hSsOKtlVD5EtdFDmPks=";
++    })
++  ] super.liquidhaskell-boot;
++
+   # 2025-8-26: Too strict bounds on containers and text, see: https://github.com/stackbuilders/inflections-hs/pull/83
+   inflections = doJailbreak super.inflections;
+ 
