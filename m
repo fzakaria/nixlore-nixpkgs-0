@@ -1,57 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst_all_1.gst-plugins-rs: Include nasm only when targeting x86 arch
-Date: Sun, 29 Nov 2026 19:54:38 +0000
-Message-ID: <595194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst_all_1.gst-plugins-rs: Include nasm only when targeting x86 arch
+Date: Sun, 29 Nov 2026 19:54:39 +0000
+Message-ID: <595194.patch.1d68891abd0b@nixpkgs.nixlore.dev>
+In-Reply-To: <595194@nixpkgs.nixlore.dev>
+References: <595194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595194/commits/1d68891abd0b123a9359d90aabd0d2ce249de736
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 NASM is an x86-targeting assembler.
-
 ---
+ pkgs/development/libraries/gstreamer/rs/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-#595230
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-    (not no-op because of order change)
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/595194
-base-commit: f08165cc7ec25ad452e67b109de747a606e9bfca
+diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+index 9beb6afa85d0..d160a4489d8d 100644
+--- a/pkgs/development/libraries/gstreamer/rs/default.nix
++++ b/pkgs/development/libraries/gstreamer/rs/default.nix
+@@ -262,13 +262,15 @@ stdenv.mkDerivation (finalAttrs: {
+     cargo
+     cargo-c
+     jq
+-    nasm
+     validatePkgConfig
+   ]
+   ++ lib.optionals requiresBindgen [
+     cmake
+     rustPlatform.bindgenHook
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isx86 [
++    nasm
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     lld
+   ]
