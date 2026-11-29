@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-builder: fix cross-compilation
-Date: Sun, 29 Nov 2026 15:24:19 +0000
-Message-ID: <592138.c7258062627@nixpkgs.nixlore.dev>
-In-Reply-To: <592138@nixpkgs.nixlore.dev>
-References: <592138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdf5: 1.14.6 -> 2.2.0
+Date: Sun, 29 Nov 2026 19:49:34 +0000
+Message-ID: <592191.c7261586449@nixpkgs.nixlore.dev>
+In-Reply-To: <592191@nixpkgs.nixlore.dev>
+References: <592191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592138#issuecomment-7258062627
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592191#issuecomment-7261586449
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595083
+@dotlambda not sure what broke the tests in xarray. See also https://github.com/NixOS/nixpkgs/pull/595176 (maybe that fixes it?).
