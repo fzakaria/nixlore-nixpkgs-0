@@ -1,120 +1,27 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-mediawiki: init at 0-unstable-2026-01-27
-Date: Sun, 29 Nov 2026 08:34:24 +0000
-Message-ID: <594943.patch.3e70353d041b@nixpkgs.nixlore.dev>
-In-Reply-To: <594943@nixpkgs.nixlore.dev>
-References: <594943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-expand: 1.0.127 -> 1.0.128
+Date: Sun, 29 Nov 2026 08:34:59 +0000
+Message-ID: <594944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594943/commits/3e70353d041be2660b39c583d661913f7a8c4cac
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594944
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- pkgs/by-name/gi/git-mediawiki/package.nix | 94 +++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-mediawiki/package.nix
+Update __cargo-expand__ from 1.0.127 to 1.0.128.
 
-diff --git a/pkgs/by-name/gi/git-mediawiki/package.nix b/pkgs/by-name/gi/git-mediawiki/package.nix
-new file mode 100644
-index 000000000000..e3cc7eba27e3
---- /dev/null
-+++ b/pkgs/by-name/gi/git-mediawiki/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
-+  perlPackages,
-+  git,
-+  nix-update-script,
-+}:
-+
-+let
-+  inherit (perlPackages) perl;
-+
-+  perlPath = perlPackages.makeFullPerlPath (
-+    with perlPackages;
-+    [
-+      DateTimeFormatISO8601
-+      HTMLTree
-+      LWP
-+      LWPProtocolHttps
-+      MediaWikiAPI
-+      URI
-+    ]
-+  );
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "git-mediawiki";
-+  version = "0-unstable-2026-01-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "Git-Mediawiki";
-+    repo = "Git-Mediawiki";
-+    rev = "c493d54bb1504d2efc02372e37b2e66c3c6e5530";
-+    hash = "sha256-s4z1BOOeNTbDCukdi5VxjFIbfLBckT0zTuIuX9YPbJY=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  buildInputs = [ perl ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D \
-+      --target-directory="$out/bin" \
-+      git-remote-mediawiki git-mw
-+    install -D --mode=644 \
-+      --target-directory="$out/${perl.libPrefix}/Git" \
-+      Git/Mediawiki.pm
-+    install -D --mode=644 \
-+      --target-directory="$out/share/doc/git-mediawiki" \
-+      README.md docs/*.md
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    for program in git-remote-mediawiki git-mw; do
-+      wrapProgram "$out/bin/$program" \
-+        --prefix PERL5LIB : "${perlPath}" \
-+        --prefix PERL5LIB : "${git}/${perl.libPrefix}" \
-+        --prefix PERL5LIB : "$out/${perl.libPrefix}" \
-+        --suffix PATH : "${lib.makeBinPath [ git ]}"
-+    done
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    "$out/bin/git-mw" help | grep --fixed-strings "git mw commands are"
-+    { "$out/bin/git-remote-mediawiki" 2>&1 || true; } |
-+      grep --fixed-strings "was not called with a correct number of"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Git remote helper for MediaWiki wikis";
-+    homepage = "https://github.com/Git-Mediawiki/Git-Mediawiki";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "git-mw";
-+    platforms = lib.platforms.all;
-+  };
-+}
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Built locally with `nix-build -A cargo-expand`.
+  - [x] Verified binary with `./result/bin/cargo-expand --version`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594944
+base-commit: cc3772453c14ee4ff1fdcb2c46c5fe95da0e8b86
