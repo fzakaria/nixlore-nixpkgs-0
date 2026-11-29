@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valeStyles.alex: 0.2.3 -> 0.3.0
-Date: Sun, 29 Nov 2026 20:27:55 +0000
-Message-ID: <595209.patch.00c3db38124c@nixpkgs.nixlore.dev>
-In-Reply-To: <595209@nixpkgs.nixlore.dev>
-References: <595209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runelite: 2.8.0 -> 2.8.1
+Date: Sun, 29 Nov 2026 20:28:05 +0000
+Message-ID: <595167.c7262103560@nixpkgs.nixlore.dev>
+In-Reply-To: <595167@nixpkgs.nixlore.dev>
+References: <595167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595209/commits/00c3db38124c36e9b3b26f2b4cb3f76d371c085e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595167#issuecomment-7262103560
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vale/styles.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vale/styles.nix b/pkgs/by-name/va/vale/styles.nix
-index 2a1858c48a35..25bcbf2d10d0 100644
---- a/pkgs/by-name/va/vale/styles.nix
-+++ b/pkgs/by-name/va/vale/styles.nix
-@@ -46,12 +46,12 @@ in
- {
-   alex = buildStyle rec {
-     name = "alex";
--    version = "0.2.3";
-+    version = "0.3.0";
-     src = fetchFromGitHub {
-       owner = "errata-ai";
-       repo = "alex";
-       rev = "v${version}";
--      hash = "sha256-p0CQg6ZLusSKr57SugwlnoDEoPNVY3UIM8rHHxOL2l0=";
-+      hash = "sha256-mCkk50GwmiI4mVClWWCSMj/e3IBKOBej5tUDi2UG6U8=";
-     };
-     meta = {
-       description = "Vale-compatible implementation of the guidelines enforced by the alex linter";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 595167`
+Commit: [`382f92b823d54ae5d28c39f9f568ec8104ec1752`](https://github.com/NixOS/nixpkgs/commit/382f92b823d54ae5d28c39f9f568ec8104ec1752) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/382f92b823d54ae5d28c39f9f568ec8104ec1752..pull/595167/head))
+Merge: [`9c222912e66ced9ecbfcd3b53a0bedac94932df7`](https://github.com/NixOS/nixpkgs/commit/9c222912e66ced9ecbfcd3b53a0bedac94932df7)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46306058280/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- runelite
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- runelite
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- runelite
