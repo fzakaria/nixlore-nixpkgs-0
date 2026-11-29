@@ -1,15 +1,15 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle-components.isabelle-linter: update to latest
-Date: Sat, 28 Nov 2026 23:40:27 +0000
-Message-ID: <577821.closed.1795909227@nixpkgs.nixlore.dev>
-In-Reply-To: <577821@nixpkgs.nixlore.dev>
-References: <577821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/58] linuxPackages: add kernelModuleInstallHook, apply hook to appropriate packages
+Date: Sun, 29 Nov 2026 04:51:33 +0000
+Message-ID: <578004.r6101460148@nixpkgs.nixlore.dev>
+In-Reply-To: <578004@nixpkgs.nixlore.dev>
+References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577821
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004#pullrequestreview-6101460148
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you make this PR about only adding the kernelModuleinstallHook and with a few migrations? So it's easier to review it here and migrate in a separate PR.
