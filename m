@@ -1,15 +1,27 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghdl-gcc: 6.0.0 -> 6.1.0
-Date: Sun, 29 Nov 2026 01:20:48 +0000
-Message-ID: <594688.closed.1795915248@nixpkgs.nixlore.dev>
-In-Reply-To: <594688@nixpkgs.nixlore.dev>
-References: <594688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 262.2 -> 263
+Date: Sun, 29 Nov 2026 01:22:29 +0000
+Message-ID: <594575.rc4729553797@nixpkgs.nixlore.dev>
+In-Reply-To: <594575.patch.a8eb07bfbf02@nixpkgs.nixlore.dev>
+References: <594575@nixpkgs.nixlore.dev> <594575.patch.a8eb07bfbf02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594688
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r4729553797
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -144,8 +152,13 @@
+> [...]
+>    withRemote ? true,
+> +  withReport ? true,
+>    withResolved ? true,
+> +  # Enable Rust components (currently systemd-keyring-setup). Upstream does not
+> +  # support Rust when cross-compiling yet.
+> +  withRust ? lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
+>    withShellCompletions ? true,
+> +  withSleep ? true,
+
+The 'hibernate' option now depends on 'sleep', so you might also want to add `withHibernate` with a `withHibernate -> withSleep` assertion. https://github.com/systemd/systemd/blob/v263-rc1/meson.build#L1832
