@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] muon: 0.7.0 -> 0.7.1
-Date: Sun, 29 Nov 2026 07:54:51 +0000
-Message-ID: <594934.c7252768329@nixpkgs.nixlore.dev>
-In-Reply-To: <594934@nixpkgs.nixlore.dev>
-References: <594934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [backport release-26.05] aws-sam-cli: 1.160.0 -> 1.172.1
+Date: Sun, 29 Nov 2026 07:55:54 +0000
+Message-ID: <594924.c7252779110@nixpkgs.nixlore.dev>
+In-Reply-To: <594924@nixpkgs.nixlore.dev>
+References: <594924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594934#issuecomment-7252768329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594924#issuecomment-7252779110
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 594934`
-Commit: [`2d457e6b5701df8825e39f459dd639446a288051`](https://github.com/NixOS/nixpkgs/commit/2d457e6b5701df8825e39f459dd639446a288051) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d457e6b5701df8825e39f459dd639446a288051..pull/594934/head))
-Merge: [`ef6ea7fe6bc8e7abc3d0865c3edd4f5092e2897e`](https://github.com/NixOS/nixpkgs/commit/ef6ea7fe6bc8e7abc3d0865c3edd4f5092e2897e)
+Command: `nixpkgs-review pr 594924`
+Commit: [`a935f0bd0632c45d77b940dbdbc08185e7e2af09`](https://github.com/NixOS/nixpkgs/commit/a935f0bd0632c45d77b940dbdbc08185e7e2af09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a935f0bd0632c45d77b940dbdbc08185e7e2af09..pull/594924/head))
+Merge: [`616d4e2d94ffdc445921d5dea8b105179f4eef3a`](https://github.com/NixOS/nixpkgs/commit/616d4e2d94ffdc445921d5dea8b105179f4eef3a)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/46239646358/attempts/1
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/46239320027/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
+:white_check_mark: 1 package built:
 
-- muonStandalone
-- muon
+- aws-sam-cli
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
+:white_check_mark: 1 package built:
 
-- muonStandalone
-- muon
+- aws-sam-cli
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- aws-sam-cli
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
+:white_check_mark: 1 package built:
 
-- muon
-- muonStandalone
+- aws-sam-cli
