@@ -1,46 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jsonschema-rs: 0.61.2 -> 0.63.2
-Date: Sun, 29 Nov 2026 06:25:34 +0000
-Message-ID: <594911.patch.90c7eb9c912c@nixpkgs.nixlore.dev>
-In-Reply-To: <594911@nixpkgs.nixlore.dev>
-References: <594911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quarto: 1.10.18 -> 1.11.9; add ulysseszhan to maintainers
+Date: Sun, 29 Nov 2026 06:26:03 +0000
+Message-ID: <594912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594911/commits/90c7eb9c912c5f2967b0b51ec3c9cbb02d7864a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594912
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonschema-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#576945 (cc @iedame)
 
-diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
-index e83746dfb656..2a3c1f9c7752 100644
---- a/pkgs/development/python-modules/jsonschema-rs/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonschema-rs";
--  version = "0.61.2";
-+  version = "0.63.2";
- 
-   pyproject = true;
- 
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "jsonschema_rs";
--    hash = "sha256-jqI2STRQwBPwldXU2dO45W+gFT+zBRB/mnE06ha89Ws=";
-+    hash = "sha256-lYJX9ISBasDCL8Git79eGfFyR7aHt+kBkRFJlZYOl2g=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-nNu8ZJGRXyQ6I0INfKDWo7u/t9O0qrb//TRk0rfr0dQ=";
-+    hash = "sha256-jRP4HoSLetcfHc2L4AQU6/cTbothoM0cJqKAhmk9U78=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594912
+base-commit: ec24abb92136f17cd325f799e08cfda6a228653f
