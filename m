@@ -1,17 +1,21 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages: set runpath on nvidia_drv.so
-Date: Sun, 29 Nov 2026 16:16:23 +0000
-Message-ID: <594882.rc4732158207@nixpkgs.nixlore.dev>
-In-Reply-To: <594882.patch.d45e45ca632d@nixpkgs.nixlore.dev>
-References: <594882@nixpkgs.nixlore.dev> <594882.patch.d45e45ca632d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gdm: 51.0 -> 51.2
+Date: Sun, 29 Nov 2026 16:56:03 +0000
+Message-ID: <594809.r6103855952@nixpkgs.nixlore.dev>
+In-Reply-To: <594809@nixpkgs.nixlore.dev>
+References: <594809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594882#discussion_r4732158207
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594809#pullrequestreview-6103855952
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+Approved.
 
-How about `-name '*.so.*' -o -name '*.so'` here, instead of the explicit patchelf above?
+- Diff LGTM
+- Verified that `gdm`, `gdm.tests`, and `nixosTests.gnome` build on `x86_64-linux`
+- Verified functionality of password, fingerprint, and smartcard authentication on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
