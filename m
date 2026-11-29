@@ -1,46 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alcom: add update script
-Date: Sun, 29 Nov 2026 00:11:07 +0000
-Message-ID: <594800.patch.81c9d44e31f5@nixpkgs.nixlore.dev>
-In-Reply-To: <594800@nixpkgs.nixlore.dev>
-References: <594800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: enable structuredAttrs
+Date: Sun, 29 Nov 2026 00:13:32 +0000
+Message-ID: <594801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594800/commits/81c9d44e31f50b5b75979264ae4d9ecd0c092116
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594801
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 785e697873806885e61f5c844f2802fbb8fbe76b)
----
- pkgs/by-name/al/alcom/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+no change in CA hashes
 
-diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index 6b90c2cc3110..92fe61c8afb1 100644
---- a/pkgs/by-name/al/alcom/package.nix
-+++ b/pkgs/by-name/al/alcom/package.nix
-@@ -8,6 +8,7 @@
-   lib,
-   libsoup_3,
-   makeBinaryWrapper,
-+  nix-update-script,
-   nodejs,
-   npmHooks,
-   openssl,
-@@ -69,6 +70,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
-   npmRoot = subdir;
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^gui-v([0-9.]+)$"
-+    ];
-+  };
-+
-   meta = {
-     description = "Experimental GUI application to manage VRChat Unity Projects";
-     homepage = "https://github.com/vrc-get/vrc-get";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594801
+base-commit: ca74ee58867622a782d3b50e7b85a322c8c722ec
