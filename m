@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioswitcher: 6.5.0 -> 6.7.0
-Date: Sun, 29 Nov 2026 09:18:52 +0000
-Message-ID: <594956.patch.c3d82e093d84@nixpkgs.nixlore.dev>
-In-Reply-To: <594956@nixpkgs.nixlore.dev>
-References: <594956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rush-lyrics: 7.5.2 -> 7.5.3
+Date: Sun, 29 Nov 2026 09:24:14 +0000
+Message-ID: <594957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594956/commits/c3d82e093d84ee51519d6d4dcb34b0c3ddaa0dec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594957
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioswitcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bump Rush [7.5.2 -> 7.5.3](https://github.com/shub39/Rush/compare/7.5.2...7.5.3), regenerate deps.json, and add `_JAVA_AWT_WM_NONREPARENTING=1` for resizing under non-reparenting WMs.
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index 8dfd3326bb82..db9736f757e8 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioswitcher";
--  version = "6.5.0";
-+  version = "6.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TomerFi";
-     repo = "aioswitcher";
-     tag = finalAttrs.version;
--    hash = "sha256-FDRbLpeOltsIEjtWr3tZuWtxySf3DMnkh8K4L8KTxDA=";
-+    hash = "sha256-4bKqqR/6qcSNz3LvowteUr/5ns1hb5Nm1/1VEF59gis=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594957
+base-commit: 05eb39572513f4d5cfa759d70dcc04483d17d149
