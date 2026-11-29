@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kvmtool: 0-unstable-2026-08-06 -> 0-unstable-2026-11-27
-Date: Sun, 29 Nov 2026 15:29:15 +0000
-Message-ID: <581013.r6103531221@nixpkgs.nixlore.dev>
-In-Reply-To: <581013@nixpkgs.nixlore.dev>
-References: <581013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: avoid locale-dependent tool variable names
+Date: Sun, 29 Nov 2026 17:33:25 +0000
+Message-ID: <581050.r6103990855@nixpkgs.nixlore.dev>
+In-Reply-To: <581050@nixpkgs.nixlore.dev>
+References: <581050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013#pullrequestreview-6103531221
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581050#pullrequestreview-6103990855
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
