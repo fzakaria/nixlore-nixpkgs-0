@@ -1,31 +1,46 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.podman: fix error message in runc test
-Date: Sun, 29 Nov 2026 14:13:51 +0000
-Message-ID: <595051.patch.b0afc3bc3a08@nixpkgs.nixlore.dev>
-In-Reply-To: <595051@nixpkgs.nixlore.dev>
-References: <595051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeekboard: fix build with rust 1.99
+Date: Sun, 29 Nov 2026 14:14:22 +0000
+Message-ID: <595041.c7257148515@nixpkgs.nixlore.dev>
+In-Reply-To: <595041@nixpkgs.nixlore.dev>
+References: <595041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595051/commits/b0afc3bc3a0865ced12cbe535a474f2e036f659e
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595041#issuecomment-7257148515
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/podman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 4ac27251f2a3..14dad1567d59 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -116,7 +116,7 @@ import ../make-test-python.nix (
-           out = rootful.fail(
-               "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10 2>&1"
-           )
--          assert "requested OCI runtime runc is not available" in out, out
-+          assert "default OCI runtime \"runc\" not found" in out, out
- 
-       with subtest("Run container as root with runc"):
-           rootful_runc.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595041 --tests`
+Commit: [`5f884ca47fcdb4461c79053a9597c11423d78bb3`](https://github.com/NixOS/nixpkgs/commit/5f884ca47fcdb4461c79053a9597c11423d78bb3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f884ca47fcdb4461c79053a9597c11423d78bb3..pull/595041/head))
+Merge: [`079d5f73499a9811027620c208eaeaf672c54923`](https://github.com/NixOS/nixpkgs/commit/079d5f73499a9811027620c208eaeaf672c54923)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/46271317582/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- squeekboard.tests.phosh
+:white_check_mark: 1 package built:
+
+- squeekboard
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 test built:
+
+- squeekboard.tests.phosh
+:white_check_mark: 1 package built:
+
+- squeekboard
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
