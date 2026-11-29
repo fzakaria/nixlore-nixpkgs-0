@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldilocks: 4.16.3 -> 4.16.5
-Date: Sun, 29 Nov 2026 19:29:37 +0000
-Message-ID: <594926.merged.1795980577@nixpkgs.nixlore.dev>
-In-Reply-To: <594926@nixpkgs.nixlore.dev>
-References: <594926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dusklight: fix build by pinning luau to 0.734
+Date: Sun, 29 Nov 2026 19:42:55 +0000
+Message-ID: <594985.r6104474271@nixpkgs.nixlore.dev>
+In-Reply-To: <594985@nixpkgs.nixlore.dev>
+References: <594985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594926
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594985#pullrequestreview-6104474271
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f08165cc7ec25ad452e67b109de747a606e9bfca.
+Approved.
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
