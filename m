@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogcli: 0.48.1 -> 0.48.2
-Date: Sun, 29 Nov 2026 00:09:17 +0000
-Message-ID: <594744.c7247913065@nixpkgs.nixlore.dev>
-In-Reply-To: <594744@nixpkgs.nixlore.dev>
-References: <594744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tock: 2.1.0 -> 2.3.0
+Date: Sun, 29 Nov 2026 00:09:37 +0000
+Message-ID: <594745.c7247916786@nixpkgs.nixlore.dev>
+In-Reply-To: <594745@nixpkgs.nixlore.dev>
+References: <594745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594744#issuecomment-7247913065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594745#issuecomment-7247916786
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594744`
-Commit: [`4588502060446d497e6128ab360196f73b940d5d`](https://github.com/NixOS/nixpkgs/commit/4588502060446d497e6128ab360196f73b940d5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4588502060446d497e6128ab360196f73b940d5d..pull/594744/head))
-Merge: [`487af54157a031846e0d24c7156397770c172091`](https://github.com/NixOS/nixpkgs/commit/487af54157a031846e0d24c7156397770c172091)
+Command: `nixpkgs-review pr 594745`
+Commit: [`b15d04f552f99124eadfe71ccdab5511eea0059d`](https://github.com/NixOS/nixpkgs/commit/b15d04f552f99124eadfe71ccdab5511eea0059d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b15d04f552f99124eadfe71ccdab5511eea0059d..pull/594745/head))
+Merge: [`f783c640ac008cddff52b6b78a1a1bab0bf3af58`](https://github.com/NixOS/nixpkgs/commit/f783c640ac008cddff52b6b78a1a1bab0bf3af58)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46204149002/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46204099046/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bcisvwrkgv4qpk0x2xyzwmb5h5dqkqf3-gogcli-0.48.2
+  /nix/store/ffjp0yrpgif5gf9pid6vy4vvk9c934m6-tock-2.3.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j3zb7z2fdbjz9kjjqg2bkvc8w9r7kx61-gogcli-0.48.2
+  /nix/store/iyp939il4ms9bk1949j6jbv0ly2kgkaq-tock-2.3.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/01yg5vb8hzmk4bcz9v2hib3r2gqd5n5z-gogcli-0.48.2
+  /nix/store/f9cr5cazjynlfvlxp1nf6iaa1hq24452-tock-2.3.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gogcli
+- tock
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- gogcli
+- tock
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- gogcli
+- tock
