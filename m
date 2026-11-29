@@ -1,12 +1,12 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nezha: 2.7.0 -> 2.8.2; nezha-agent: 2.4.0 -> 2.5.0; nezha-theme-admin: 2.6.1 -> 2.7.1
-Date: Sun, 29 Nov 2026 14:28:39 +0000
-Message-ID: <594464.r6103298098@nixpkgs.nixlore.dev>
-In-Reply-To: <594464@nixpkgs.nixlore.dev>
-References: <594464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rayburst: 4.1.2 -> 4.1.3; give aria2 a CA bundle
+Date: Sun, 29 Nov 2026 14:30:11 +0000
+Message-ID: <594419.r6103303960@nixpkgs.nixlore.dev>
+In-Reply-To: <594419@nixpkgs.nixlore.dev>
+References: <594419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594464#pullrequestreview-6103298098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594419#pullrequestreview-6103303960
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
