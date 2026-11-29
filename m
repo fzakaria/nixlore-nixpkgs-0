@@ -1,41 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] styx-cli: 1.0.1 -> 4.0.0
-Date: Sun, 29 Nov 2026 03:24:11 +0000
-Message-ID: <594722.c7250025909@nixpkgs.nixlore.dev>
-In-Reply-To: <594722@nixpkgs.nixlore.dev>
-References: <594722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] edk2: 202608 -> 202611
+Date: Sun, 29 Nov 2026 03:26:12 +0000
+Message-ID: <594740.merged.1795922772@nixpkgs.nixlore.dev>
+In-Reply-To: <594740@nixpkgs.nixlore.dev>
+References: <594740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594722#issuecomment-7250025909
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594740
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 594722 --tests`
-Commit: `e52bb764b031043192117251527d14c315513036`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- styx-cli
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- styx-cli
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- styx-cli
+Merged into release-26.11 as 913aca244588feaf0c76105f02f0b01f69a3b75d.
