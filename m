@@ -1,48 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scx-loader: 1.1.3 -> 1.2.0
-Date: Sun, 29 Nov 2026 15:48:04 +0000
-Message-ID: <595076.c7258378061@nixpkgs.nixlore.dev>
-In-Reply-To: <595076@nixpkgs.nixlore.dev>
-References: <595076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] windows.sdk: 17.14.37411.7 -> 17.14.37906.3
+Date: Sun, 29 Nov 2026 15:51:29 +0000
+Message-ID: <595092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595076#issuecomment-7258378061
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595092
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The hashes were outdated to i run the update script.
+I successfully compiled a rust out-of-tree project with this commit.
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 595076`
-Commit: [`235f840f2fd425a367fbddde83b36f6d8ed1cfce`](https://github.com/NixOS/nixpkgs/commit/235f840f2fd425a367fbddde83b36f6d8ed1cfce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/235f840f2fd425a367fbddde83b36f6d8ed1cfce..pull/595076/head))
-Merge: [`482a3678c0492eba54190cd7f74542671489bf47`](https://github.com/NixOS/nixpkgs/commit/482a3678c0492eba54190cd7f74542671489bf47)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @Stzx (19950702)
-Logs: https://github.com/Stzx/nixpkgs-review-gha/actions/runs/46278643777/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- scx.rustscheds
-- scx.full
-- scx-loader
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- scx.rustscheds
-- scx-loader
-- scx.full
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/595092
+base-commit: b31fda9e5ef1b89fff5a49a940361a3d55b7f533
