@@ -1,38 +1,27 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencsg: fix runtime loading of libGL
-Date: Sun, 29 Nov 2026 17:12:05 +0000
-Message-ID: <595136.patch.be8e9d474ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <595136@nixpkgs.nixlore.dev>
-References: <595136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] flatcc: fix CVE-2026-116734
+Date: Sun, 29 Nov 2026 17:12:18 +0000
+Message-ID: <595122.c7259506061@nixpkgs.nixlore.dev>
+In-Reply-To: <595122@nixpkgs.nixlore.dev>
+References: <595122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595136/commits/be8e9d474ea2433890483e9e729b304d6cdf68dc
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595122#issuecomment-7259506061
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/op/opencsg/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencsg/package.nix b/pkgs/by-name/op/opencsg/package.nix
-index 92c93f11d440..8c56495e92d4 100644
---- a/pkgs/by-name/op/opencsg/package.nix
-+++ b/pkgs/by-name/op/opencsg/package.nix
-@@ -24,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./opencsgexample.patch ];
- 
-+  # The bundled glad loader dlopen()s libGL at runtime, which fails unless the
-+  # application happens to have already loaded it, leaving all GL function
-+  # pointers NULL.
-+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    substituteInPlace src/glad/src/gl.cpp \
-+      --replace-fail '"libGL.so.1",' '"${lib.getLib libGL}/lib/libGL.so.1",'
-+  '';
-+
-   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595122`
+Commit: `849e18e606adf55da74cf8c99636a92ea3581aa8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- flatcc
