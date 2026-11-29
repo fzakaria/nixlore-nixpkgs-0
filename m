@@ -1,28 +1,15 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.liquidhaskell-boot: fix parser tests with megaparsec 9.8
-Date: Sun, 29 Nov 2026 20:57:58 +0000
-Message-ID: <595203.c7262496195@nixpkgs.nixlore.dev>
-In-Reply-To: <595203@nixpkgs.nixlore.dev>
-References: <595203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.3.6 -> 2.3.7
+Date: Sun, 29 Nov 2026 20:58:02 +0000
+Message-ID: <595204.merged.1795985882@nixpkgs.nixlore.dev>
+In-Reply-To: <595204@nixpkgs.nixlore.dev>
+References: <595204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595203#issuecomment-7262496195
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595203`
-Commit: `61cf505cd3fb5483887e3e3398ebfd81fa030123`
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- haskellPackages.liquidhaskell
-- haskellPackages.liquidhaskell-boot
+Merged into master as 7d90f47c816964fbcf1698975689463ac10e9fe5.
