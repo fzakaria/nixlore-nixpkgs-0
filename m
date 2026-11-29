@@ -1,51 +1,64 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rbw: change source to use new supported fork
-Date: Sun, 29 Nov 2026 10:01:25 +0000
-Message-ID: <594969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rbw: change source to use new supported fork
+Date: Sun, 29 Nov 2026 10:01:26 +0000
+Message-ID: <594969.patch.39f72dc93dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <594969@nixpkgs.nixlore.dev>
+References: <594969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594969/commits/39f72dc93dc5a498f70266aed52ea53031485ce6
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original repo is out of support for around a year, with PR's for several issues piling up, see https://github.com/doy/rbw/issues/338
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594969
-base-commit: d9157bbf66f89af87188c1e93037447cdd7e52ba
+ pkgs/by-name/rb/rbw/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/rb/rbw/package.nix b/pkgs/by-name/rb/rbw/package.nix
+index 3939bfc34165..bb84d72df1db 100644
+--- a/pkgs/by-name/rb/rbw/package.nix
++++ b/pkgs/by-name/rb/rbw/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   rustPlatform,
+-  fetchzip,
++  fetchFromGitHub,
+   openssl,
+   pkg-config,
+   installShellFiles,
+@@ -21,14 +21,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rbw";
+-  version = "1.15.0";
++  version = "1.19.0";
+ 
+-  src = fetchzip {
+-    url = "https://git.tozt.net/rbw/snapshot/rbw-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-N/s1flB+s2HwEeLsf7YlJG+5TJgP8Wu7PHNPWmVfpIo=";
++  src = fetchFromGitHub {
++    owner = "TimotheFCN";
++    repo = "rbw-ng";
++    rev = finalAttrs.version;
++    hash = "sha256-ryGeoBxPrIzU5AUZE1vrhX2kFzoD0EbQRVJsoCjAyhI=";
+   };
+ 
+-  cargoHash = "sha256-N4IxnAXDvD+vp3LUB9CKYM+1C5i1Flihk+Pfb2c5IWY=";
++  cargoHash = "sha256-AgIJyAtF8UYhgbsHVuhew7qsdGJngTumx8e9xXZ6EI0=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -72,8 +74,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Unofficial command line client for Bitwarden";
+-    homepage = "https://crates.io/crates/rbw";
+-    changelog = "https://git.tozt.net/rbw/plain/CHANGELOG.md?id=${finalAttrs.version}";
++    homepage = "https://github.com/TimotheFCN/rbw-ng";
++    changelog = "https://github.com/TimotheFCN/rbw-ng/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       albakham
