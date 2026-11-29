@@ -1,27 +1,43 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iotas: 2026.8 -> 2026.10
-Date: Sun, 29 Nov 2026 08:30:41 +0000
-Message-ID: <594942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iotas: 2026.8 -> 2026.10
+Date: Sun, 29 Nov 2026 08:30:42 +0000
+Message-ID: <594942.patch.8dffb3579cce@nixpkgs.nixlore.dev>
+In-Reply-To: <594942@nixpkgs.nixlore.dev>
+References: <594942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594942/commits/8dffb3579cce90e58c3f834334044e5044387560
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __iotas__ from 2026.8 to 2026.10.
+Diff: https://gitlab.gnome.org/World/iotas/-/compare/2026.8...2026.10
 
-### Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested:
-  - [x] Built locally with `nix-build -A iotas`.
-  - [x] Verified binary with `./result/bin/iotas --help`.
-
+Changelog: https://gitlab.gnome.org/World/iotas/-/blob/2026.10/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594942
-base-commit: af280a5b7664eaa049cc811b38564a9c7b6a4caf
+ pkgs/by-name/io/iotas/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
+index 55ecc2ce05f5..f5a0506f4820 100644
+--- a/pkgs/by-name/io/iotas/package.nix
++++ b/pkgs/by-name/io/iotas/package.nix
+@@ -21,7 +21,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "iotas";
+-  version = "2026.8";
++  version = "2026.10";
+   pyproject = false;
+ 
+   src = fetchFromGitLab {
+@@ -29,7 +29,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "World";
+     repo = "iotas";
+     tag = finalAttrs.version;
+-    hash = "sha256-qzJvo2Qi85thuzs1rbdFwAJ7VvJEN8H0lcFMro/mRI4=";
++    hash = "sha256-DrVXCBImlrCgsl6coJP8SFC0h6CKPAlL6dXKc0/F5YY=";
+   };
+ 
+   nativeBuildInputs = [
