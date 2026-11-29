@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rasdaemon: 1.0.0 -> 1.0.1
-Date: Sun, 29 Nov 2026 02:53:23 +0000
-Message-ID: <594854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rasdaemon: 1.0.0 -> 1.0.1
+Date: Sun, 29 Nov 2026 02:53:24 +0000
+Message-ID: <594854.patch.ee96e5b4510a@nixpkgs.nixlore.dev>
+In-Reply-To: <594854@nixpkgs.nixlore.dev>
+References: <594854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594854/commits/ee96e5b4510a803cab98ef2555cba0181d0618c6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594787.
+Diff: https://github.com/mchehab/rasdaemon/compare/v1.0.0...v1.0.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/mchehab/rasdaemon/releases/tag/v1.0.1
+(cherry picked from commit 24df0327816d564a7f96f524b82cea25367c9725)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594854
-base-commit: 0dfea9309f14fa4cbb559d548a52e082aeb1a0b6
+ pkgs/by-name/ra/rasdaemon/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rasdaemon/package.nix b/pkgs/by-name/ra/rasdaemon/package.nix
+index aea919dbe368..03123b9cfd92 100644
+--- a/pkgs/by-name/ra/rasdaemon/package.nix
++++ b/pkgs/by-name/ra/rasdaemon/package.nix
+@@ -16,13 +16,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rasdaemon";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mchehab";
+     repo = "rasdaemon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fSrGE6Y21+yGb8pYid+As3YHJ3g3820UmFU9rnxj5WU=";
++    hash = "sha256-vRzn7PKmXXHKLpwaqlgwzZ+iE6s3+RacUAhzGFJoLaw=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -73,8 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   postInstall = ''
+-    # remove incorrectly installed meson file
+-    rm $out/etc/ras/dimm_labels.d/meson.build
+     install -Dm 0755 ../contrib/edac-fake-inject $inject/bin/edac-fake-inject
+     install -Dm 0755 ../contrib/edac-tests $inject/bin/edac-tests
+   '';
