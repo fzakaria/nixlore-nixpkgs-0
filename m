@@ -1,49 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-10-25 -> sdk-v0.0.5-unstable-2026-11-29
-Date: Sun, 29 Nov 2026 14:33:51 +0000
-Message-ID: <595050.c7257400917@nixpkgs.nixlore.dev>
-In-Reply-To: <595050@nixpkgs.nixlore.dev>
-References: <595050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easytier: make easytier-web optional and default withQuic to true
+Date: Sun, 29 Nov 2026 14:34:01 +0000
+Message-ID: <595038.rc4731796595@nixpkgs.nixlore.dev>
+In-Reply-To: <595038.rc4731773511@nixpkgs.nixlore.dev>
+References: <595038@nixpkgs.nixlore.dev> <595038.rc4731773511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595050#issuecomment-7257400917
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595038#discussion_r4731796595
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
+> @@ -43,15 +48,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+>    buildNoDefaultFeatures = stdenv.hostPlatform.isMips;
+>    buildFeatures = [
+>      "system-certificates"
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isMips "mips"
+> -  ++ lib.optional withQuic "quic";
+> +  ++ lib.optional (stdenv.hostPlatform.isMips && withQuic) "quic";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
-
-Command: `nixpkgs-review pr 595050`
-Commit: [`557d58f4efe5b537dcb7da447b0ce545478d4af9`](https://github.com/NixOS/nixpkgs/commit/557d58f4efe5b537dcb7da447b0ce545478d4af9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/557d58f4efe5b537dcb7da447b0ce545478d4af9..pull/595050/head))
-Merge: [`c88106196f74e8b1c1cf8f990d17e6b02dbc08bd`](https://github.com/NixOS/nixpkgs/commit/c88106196f74e8b1c1cf8f990d17e6b02dbc08bd)
-
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/46272427690/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- models-dev
-- cyberstrike
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
+I didn't examine the upstream part carefully at first, and instead just reused the existing condition `buildNoDefaultFeatures = stdenv.isMips`. Upon taking a closer look, however, I found that mips is actually already using the default features upstream.
