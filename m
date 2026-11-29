@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pango: fix errors building with Clang 23
-Date: Sun, 29 Nov 2026 12:24:04 +0000
-Message-ID: <593134.merged.1795955044@nixpkgs.nixlore.dev>
-In-Reply-To: <593134@nixpkgs.nixlore.dev>
-References: <593134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] spaceship-prompt: 4.22.6 -> 4.22.7
+Date: Sun, 29 Nov 2026 23:20:10 +0000
+Message-ID: <593088.r6105333561@nixpkgs.nixlore.dev>
+In-Reply-To: <593088@nixpkgs.nixlore.dev>
+References: <593088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593134
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593088#pullrequestreview-6105333561
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a7d9cda44667742f4a535c9c1bc05fd7b18927f4.
+Approved.
+
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
