@@ -1,82 +1,17 @@
-From: "h0m1" <h0m1@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/modules/misc/version.nix: SUPPORT_END Invalid date 2027-06-31
-Date: Sun, 29 Nov 2026 21:01:05 +0000
-Message-ID: <595221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtirpc: Use a sourceforge tarball instead of git snapshot
+Date: Sun, 29 Nov 2026 21:01:35 +0000
+Message-ID: <595222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595221
-X-GitHub-Login: h0m1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595222
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-Beta (26.11)
-
-### Describe the bug
-
-SUPPORT_END in nixos-26.11 is an invalid date. The value is 2027-06-31. June only has 30 days.
-
-\"2027-06-31\": day out of range"
-
-The wrong date is in cat nixos/modules/misc/version.nix
-
-### Steps to reproduce
-
-cat /etc/os-release | grep SUPPORT_END
-
-### Expected behaviour
-
-SUPPORT_END should be 2027-06-30
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-cat /etc/os-release | grep SUPPORT_END
-SUPPORT_END="2027-06-31"
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.65, NixOS, 26.11 (Zokor), 26.11.20261129.113c616`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/66n7dgph9g9a4pfgjx79k7clpibqs7sk-source`
-
-### Notify maintainers
-
-@Scrumplex 
+The upstream git has changed and refuses to send sources. They replaced gitweb with cgit and disabled snapshot generation.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/595221
+GitHub: https://github.com/NixOS/nixpkgs/pull/595222
+base-commit: d848f5dd2e07c82466e9faf3a96f560485d429dd
