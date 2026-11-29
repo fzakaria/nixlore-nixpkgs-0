@@ -1,96 +1,30 @@
-From: "Birk Skyum" <birk.skyum@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] armpc-firmware: init at 0.1.0
-Date: Sun, 29 Nov 2026 20:51:28 +0000
-Message-ID: <595217.patch.cf0270b45bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <595217@nixpkgs.nixlore.dev>
-References: <595217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.3.6 -> 2.3.7
+Date: Sun, 29 Nov 2026 20:51:47 +0000
+Message-ID: <595204.c7262416196@nixpkgs.nixlore.dev>
+In-Reply-To: <595204@nixpkgs.nixlore.dev>
+References: <595204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595217/commits/cf0270b45bb5a3a2f8141e0992b989893249fee3
-X-GitHub-Login: birkskyum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595204#issuecomment-7262416196
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/armpc-firmware/package.nix | 71 ++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/ar/armpc-firmware/package.nix
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ar/armpc-firmware/package.nix b/pkgs/by-name/ar/armpc-firmware/package.nix
-new file mode 100644
-index 000000000000..63fcd6c43199
---- /dev/null
-+++ b/pkgs/by-name/ar/armpc-firmware/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  _7zz,
-+  innoextract,
-+  msitools,
-+  zstd,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "armpc-firmware";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "birkskyum";
-+    repo = "armpc-firmware";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Bsbol9hLYkWELhXIQtq1wMPJdFwghBz7r1268kH4RII=";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      _7zz
-+      innoextract
-+      msitools
-+      zstd
-+    ])
-+  ];
-+
-+  nativeCheckInputs = [
-+    python3Packages.unittestCheckHook
-+  ];
-+
-+  unittestFlags = [
-+    "-s"
-+    "tests"
-+    "-v"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "armpc_firmware"
-+  ];
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Install missing ARM PC firmware from OEM driver packs and Windows Update";
-+    homepage = "https://github.com/birkskyum/armpc-firmware";
-+    changelog = "https://github.com/birkskyum/armpc-firmware/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ birkskyum ];
-+    mainProgram = "armpc-firmware";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
