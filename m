@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] postgresql19Packages.repmgr: fix build
-Date: Sun, 29 Nov 2026 11:08:30 +0000
-Message-ID: <594980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql19Packages.repmgr: fix build
+Date: Sun, 29 Nov 2026 11:08:31 +0000
+Message-ID: <594980.patch.21d2a01e8b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <594980@nixpkgs.nixlore.dev>
+References: <594980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594980/commits/21d2a01e8b1db0a4d36575e149598c7a4c4a8161
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592245.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 05dc035fa97f1b43c389856f6282ecb7ceb19004)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594980
-base-commit: 4d50d69dbfacd5f2d8070cffd33d7cbbccb9cdfd
+ pkgs/servers/sql/postgresql/ext/repmgr.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+index 4369bd6b958a..43eec836a316 100644
+--- a/pkgs/servers/sql/postgresql/ext/repmgr.nix
++++ b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+@@ -26,6 +26,9 @@ postgresqlBuildExtension (finalAttrs: {
+     json_c
+   ];
+ 
++  # Remove when https://github.com/EnterpriseDB/repmgr/issues/916 is solved.
++  env.NIX_CFLAGS_COMPILE = "-std=gnu11";
++
+   meta = {
+     homepage = "https://repmgr.org/";
+     description = "Replication manager for PostgreSQL cluster";
