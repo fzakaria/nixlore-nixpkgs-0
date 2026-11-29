@@ -1,31 +1,32 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "jetjinser" <jetjinser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] muon: add maintainer evanwporter
-Date: Sun, 29 Nov 2026 07:47:45 +0000
-Message-ID: <594934.patch.2d457e6b5701@nixpkgs.nixlore.dev>
-In-Reply-To: <594934@nixpkgs.nixlore.dev>
-References: <594934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egglog: 0.4.0 -> 3.0.0
+Date: Sun, 29 Nov 2026 07:50:15 +0000
+Message-ID: <594929.c7252721880@nixpkgs.nixlore.dev>
+In-Reply-To: <594929@nixpkgs.nixlore.dev>
+References: <594929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594934/commits/2d457e6b5701df8825e39f459dd639446a288051
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594929#issuecomment-7252721880
+X-GitHub-Login: jetjinser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muon/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-index 11b389cfeb70..710441b8ca62 100644
---- a/pkgs/by-name/mu/muon/package.nix
-+++ b/pkgs/by-name/mu/muon/package.nix
-@@ -209,7 +209,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://muon.build";
-     description = "Implementation of the meson build system in C99";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ evanwporter ];
-     platforms = lib.platforms.unix;
-     mainProgram = "muon";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594929`
+Commit: `1cc635bbd5b27b48faa1b2c74b892df9c091af08`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- egglog
+- nixpkgs-manual
