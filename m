@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcx: 1.8.0 -> 1.9.1
-Date: Sun, 29 Nov 2026 08:26:00 +0000
-Message-ID: <594941.patch.11e7f30ffedf@nixpkgs.nixlore.dev>
-In-Reply-To: <594941@nixpkgs.nixlore.dev>
-References: <594941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iotas: 2026.8 -> 2026.10
+Date: Sun, 29 Nov 2026 08:30:41 +0000
+Message-ID: <594942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594941/commits/11e7f30ffedf97fee2afd5fe77655fc5faa68200
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594942
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update __iotas__ from 2026.8 to 2026.10.
 
-diff --git a/pkgs/by-name/gc/gcx/package.nix b/pkgs/by-name/gc/gcx/package.nix
-index 648740613909..a02a32e4f27d 100644
---- a/pkgs/by-name/gc/gcx/package.nix
-+++ b/pkgs/by-name/gc/gcx/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gcx";
--  version = "1.8.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "gcx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D2CfVp9RyecupO3GbPHEJ8+hJglGdrypWwHJsWfM+W8=";
-+    hash = "sha256-ehNAONaop/2Pde2C+pxx276rY0KavgrfPPRKp/RrzmU=";
-   };
- 
--  vendorHash = "sha256-dinvIeRZDlA6tIWcxPBBWaOdjw2sLuTEpQaIUJjqXUo=";
-+  vendorHash = "sha256-heXBPlfpB6oDlrIe9O4TDrIad+N8iM4oQ7/tWWNGEKw=";
- 
-   subPackages = [ "cmd/gcx" ];
- 
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Built locally with `nix-build -A iotas`.
+  - [x] Verified binary with `./result/bin/iotas --help`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594942
+base-commit: af280a5b7664eaa049cc811b38564a9c7b6a4caf
