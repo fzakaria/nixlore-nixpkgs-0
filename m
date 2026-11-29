@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-rime: 5.1.16 -> 5.1.17
-Date: Sun, 29 Nov 2026 00:17:26 +0000
-Message-ID: <594571.c7248009151@nixpkgs.nixlore.dev>
-In-Reply-To: <594571@nixpkgs.nixlore.dev>
-References: <594571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.fcitx5-configtool: 5.1.16 -> 5.1.17
+Date: Sun, 29 Nov 2026 00:17:29 +0000
+Message-ID: <594573.c7248009772@nixpkgs.nixlore.dev>
+In-Reply-To: <594573@nixpkgs.nixlore.dev>
+References: <594573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594571#issuecomment-7248009151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594573#issuecomment-7248009772
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594571`
-Commit: [`bc4a7e10a80fa0a5286845f672d4948d33208535`](https://github.com/NixOS/nixpkgs/commit/bc4a7e10a80fa0a5286845f672d4948d33208535) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc4a7e10a80fa0a5286845f672d4948d33208535..pull/594571/head))
-Merge: [`68b44033b843b8a70bb545b6c8e3e17c59608512`](https://github.com/NixOS/nixpkgs/commit/68b44033b843b8a70bb545b6c8e3e17c59608512)
+Command: `nixpkgs-review pr 594573`
+Commit: [`c013efa696842816d46590aaca4993b906e1b89c`](https://github.com/NixOS/nixpkgs/commit/c013efa696842816d46590aaca4993b906e1b89c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c013efa696842816d46590aaca4993b906e1b89c..pull/594573/head))
+Merge: [`35bc4837727c042c46fb1950ef7c8b1a04549db5`](https://github.com/NixOS/nixpkgs/commit/35bc4837727c042c46fb1950ef7c8b1a04549db5)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46205449252/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46205341912/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zfrdhw430njgvh7vwfk83wa1zaxkr5mb-fcitx5-rime-5.1.17
+  /nix/store/2w9y951473ysd0axpvry86a16jg6l2yy-fcitx5-with-addons-5.1.23 \
+  /nix/store/7y031wpxi717jgkdcm3c6fq72sjx3wwm-fcitx5-configtool-5.1.17
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +43,21 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/limfp9nl6jgh8w0fan9l3f0hr00jzjn9-fcitx5-rime-5.1.17
+  /nix/store/0nqydm85r657v63kv264j3mi5yvfs8dy-fcitx5-with-addons-5.1.23 \
+  /nix/store/0p8br9j5r93xkc9rx7b0z77ar8bs1b2q-fcitx5-configtool-5.1.17
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- fcitx5-rime
+- kdePackages.fcitx5-configtool (qt6Packages.fcitx5-configtool)
+- kdePackages.fcitx5-with-addons (qt6Packages.fcitx5-with-addons)
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- fcitx5-rime
+- qt6Packages.fcitx5-configtool (kdePackages.fcitx5-configtool)
+- kdePackages.fcitx5-with-addons (qt6Packages.fcitx5-with-addons)
