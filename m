@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] flatcc: fix CVE-2026-116734
-Date: Sun, 29 Nov 2026 16:58:56 +0000
-Message-ID: <595122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatcc: fix CVE-2026-116734
+Date: Sun, 29 Nov 2026 16:58:57 +0000
+Message-ID: <595122.patch.849e18e606ad@nixpkgs.nixlore.dev>
+In-Reply-To: <595122@nixpkgs.nixlore.dev>
+References: <595122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595122/commits/849e18e606adf55da74cf8c99636a92ea3581aa8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #591898.
+The verifier's overflow guard in check_header was guarded by a condition
+that is always true, making the check dead code. On 32-bit builds a
+crafted buffer offset could wrap the bounds check and cause an
+out-of-bounds read.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Apply the upstream fix.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 400cd713d32bcff996c53d189df0ad5c96f7e7e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595122
-base-commit: 9aa1957a97793db1ac0df0b9f6a9d1da286a24f9
+ pkgs/by-name/fl/flatcc/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/fl/flatcc/package.nix b/pkgs/by-name/fl/flatcc/package.nix
+index 7538a293e0d4..01d5199ecba5 100644
+--- a/pkgs/by-name/fl/flatcc/package.nix
++++ b/pkgs/by-name/fl/flatcc/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   versionCheckHook,
+   nix-update-script,
+@@ -23,6 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  # CVE-2026-116734: the overflow guard in check_header was dead code.
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-116734.patch";
++      url = "https://github.com/dvidelabs/flatcc/commit/0df9c097a19badc8bd22d93af8fd47bd291e5d9f.patch";
++      excludes = [ "CHANGELOG.md" ];
++      hash = "sha256-xSKzWtcgmIl91IQ78Q8diIYAzvxrh3/AhELC5hgjxHA=";
++    })
++  ];
++
+   cmakeFlags = [
+     (lib.cmakeBool "FLATCC_INSTALL" true)
+   ];
