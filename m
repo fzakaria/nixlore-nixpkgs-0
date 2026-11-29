@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpls: 0.23.0 -> 0.24.0
-Date: Sun, 29 Nov 2026 17:00:04 +0000
-Message-ID: <595102.merged.1795971604@nixpkgs.nixlore.dev>
-In-Reply-To: <595102@nixpkgs.nixlore.dev>
-References: <595102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-text-splitters: 1.1.3 -> 1.2.0
+Date: Sun, 29 Nov 2026 17:06:12 +0000
+Message-ID: <595062.merged.1795971972@nixpkgs.nixlore.dev>
+In-Reply-To: <595062@nixpkgs.nixlore.dev>
+References: <595062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595102
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595062
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 845605a556aaa3c8ce996ed14b0936f7a6faa02e.
+Merged into master as 8780d0b5190166b7cf96aeb89d59fd9b75f25b7b.
