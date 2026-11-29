@@ -1,42 +1,60 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xenia-canary: 0-unstable-2026-11-08 -> 0-unstable-2026-11-29
-Date: Sun, 29 Nov 2026 12:07:13 +0000
-Message-ID: <594998.c7255580529@nixpkgs.nixlore.dev>
-In-Reply-To: <594998@nixpkgs.nixlore.dev>
-References: <594998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sc-controller_1: init at 1.1.0
+Date: Sun, 29 Nov 2026 12:11:49 +0000
+Message-ID: <595005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594998#issuecomment-7255580529
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595005
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Edit: due to compatibility issues, it was [decided](https://github.com/NixOS/nixpkgs/pull/595005#issuecomment-7306050326) to keep both versions for now, until the remaining issues are fixed upstream.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Update bot log: https://nixpkgs-update-logs.nixos.org/sc-controller/2026-11-24.log
 
-Command: `nixpkgs-review pr 594998`
-Commit: [`7f1233b5b86f13e2cc87fbe2fb595beb2a3301e3`](https://github.com/NixOS/nixpkgs/commit/7f1233b5b86f13e2cc87fbe2fb595beb2a3301e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f1233b5b86f13e2cc87fbe2fb595beb2a3301e3..pull/594998/head))
-Merge: [`43859d2349d10982c17df9385330c12697af90c0`](https://github.com/NixOS/nixpkgs/commit/43859d2349d10982c17df9385330c12697af90c0)
+Release: https://github.com/C0rn3j/sc-controller/releases/tag/v1.1.0
+Diff: https://github.com/C0rn3j/sc-controller/compare/v0.7.6...v1.1.0
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46259022990/attempts/1
+The update bot was unable to update it due to the dependencies changes, it now uses gtk4. Add myself as maintainer.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- xenia-canary
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/595005
+base-commit: 86b0723525554204bcabfbab6403060d4d5818d5
