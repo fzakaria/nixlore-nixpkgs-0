@@ -1,32 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sm64coopdx: remove outdated comment
-Date: Sun, 29 Nov 2026 21:40:49 +0000
-Message-ID: <595240.patch.ecc08eb65625@nixpkgs.nixlore.dev>
-In-Reply-To: <595240@nixpkgs.nixlore.dev>
-References: <595240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] treewide: remove stale pkgs/games references
+Date: Sun, 29 Nov 2026 21:40:54 +0000
+Message-ID: <595241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595240/commits/ecc08eb65625901c199507a54eed873fca6b6dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595241
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 9241878cd5947e1104509a55d5bf5bbb28628b2d)
----
- pkgs/by-name/sm/sm64coopdx/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595104.
 
-diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
-index 52464a3ea7d5..6f8710930d35 100644
---- a/pkgs/by-name/sm/sm64coopdx/package.nix
-+++ b/pkgs/by-name/sm/sm64coopdx/package.nix
-@@ -37,7 +37,6 @@ let
-       showRegionMessage = false;
-     }).romPath;
- in
--# note: there is a generic builder in pkgs/games/sm64ex/generic.nix that is meant to help build sm64ex and its forks; however sm64coopdx has departed significantly enough in its build that it doesn't make sense to use that other than the baseRom derivation
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sm64coopdx";
-   version = "1.5.1";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595241
+base-commit: 388d19b15c1394456143c507ec74b3c66f16366f
