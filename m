@@ -1,19 +1,28 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytier: make easytier-web optional and default withQuic to true
-Date: Sun, 29 Nov 2026 18:00:20 +0000
-Message-ID: <595038.r6104092968@nixpkgs.nixlore.dev>
-In-Reply-To: <595038@nixpkgs.nixlore.dev>
-References: <595038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-fireworks: 1.7.3 -> 1.8.0
+Date: Sun, 29 Nov 2026 18:17:42 +0000
+Message-ID: <595033.c7260367728@nixpkgs.nixlore.dev>
+In-Reply-To: <595033@nixpkgs.nixlore.dev>
+References: <595033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595038#pullrequestreview-6104092968
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595033#issuecomment-7260367728
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
+Command: `nixpkgs-review pr 595033 --checkout commit`
+Commit: `cfb4751a249bbb02a9deb0a4279fc2ca207b1a65`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.langchain-fireworks
+- python313Packages.langchain-fireworks
