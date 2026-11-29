@@ -1,15 +1,15 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.argos: 50 -> 50-unstable-2026-10-19
-Date: Sun, 29 Nov 2026 16:19:25 +0000
-Message-ID: <595106.c7258797626@nixpkgs.nixlore.dev>
-In-Reply-To: <595106@nixpkgs.nixlore.dev>
-References: <595106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] steam: add dependencies required for Remote Play Together to work
+Date: Sun, 29 Nov 2026 16:27:52 +0000
+Message-ID: <595105.merged.1795969672@nixpkgs.nixlore.dev>
+In-Reply-To: <595105@nixpkgs.nixlore.dev>
+References: <595105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595106#issuecomment-7258797626
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595105
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk
+Merged into release-26.11 as 9db0c2c39d4a5e1d274776145ffefc7e2682d3df.
