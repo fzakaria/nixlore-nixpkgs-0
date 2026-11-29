@@ -1,12 +1,12 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.primitive-unlifted: patch for quickcheck 2.17
-Date: Sun, 29 Nov 2026 21:32:03 +0000
-Message-ID: <595236.patch.4f6f5c8b37d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskellPackages.stm-containers: patch for quickcheck-instances 0.4
+Date: Sun, 29 Nov 2026 21:32:04 +0000
+Message-ID: <595236.patch.57cf88f7dad7@nixpkgs.nixlore.dev>
 In-Reply-To: <595236@nixpkgs.nixlore.dev>
 References: <595236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595236/commits/4f6f5c8b37d18df5c6ea6f3b77c145f6f6a5b643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595236/commits/57cf88f7dad7b5f1c53adf61203e5db06563fc7d
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cfc894a2b151..1578c21774df 100644
+index 1578c21774df..aac8d95b8d5a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -347,6 +347,15 @@ with haskellLib;
-     })
-   ] super.ghc-paths;
+@@ -1118,6 +1118,15 @@ with haskellLib;
+   # https://github.com/mchav/snappy-hs/issues/2
+   snappy-hs = doJailbreak super.snappy-hs;
  
-+  primitive-unlifted = appendPatches [
-+    # https://github.com/haskell-primitive/primitive-unlifted/pull/48
++  stm-containers = appendPatches [
++    # https://github.com/nikita-volkov/stm-containers/pull/37
 +    (pkgs.fetchpatch {
-+      name = "support-quickcheck-2.17";
-+      url = "https://github.com/haskell-primitive/primitive-unlifted/commit/bb5ffc76f8e79dd225db9e14f3928edeb8ca6b2d.patch";
-+      hash = "sha256-FqN4QDjPnYKmwcfjgEq6CYLtC09iXYky6YruxGjaTj0";
++      name = "support-quickcheck-instances-0.4";
++      url = "https://github.com/nikita-volkov/stm-containers/commit/d6cd19a51f879b2a91a0dd6aa86e3c32db3cd795.patch";
++      hash = "sha256-G3me5v2CsYgu9uKzcvFzilh06M8nmDoZxW6T+XilBKw";
 +    })
-+  ] super.primitive-unlifted;
++  ] super.stm-containers;
 +
-   # Test ldap server test/ldap.js is missing from sdist
-   # https://github.com/supki/ldap-client/issues/18
-   ldap-client-og = dontCheck super.ldap-client-og;
+   # https://github.com/joeyadams/haskell-stm-delay/issues/3
+   stm-delay = dontCheck super.stm-delay;
+ 
