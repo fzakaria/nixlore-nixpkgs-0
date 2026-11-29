@@ -1,41 +1,24 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-update: add missing yarn-berry-fetcher dependency
-Date: Sun, 29 Nov 2026 00:22:04 +0000
-Message-ID: <594808.patch.c4397d606258@nixpkgs.nixlore.dev>
-In-Reply-To: <594808@nixpkgs.nixlore.dev>
-References: <594808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] gdm: 51.0 -> 51.2
+Date: Sun, 29 Nov 2026 00:25:45 +0000
+Message-ID: <594809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594808/commits/c4397d606258fa256bbd0c835d72cab52ad694f3
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594809
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v1.17.0 requires yarn-berry-fetcher to update Yarn Berry
-`missingHashes`. See
-<https://github.com/Mic92/nix-update/commit/ba0aa6cb0d8ebc90940b5f5a5654d6fc0f4e6185#diff-99edc7bc76211d3a5cb3cecd1857d0d12906ab794ba29160be7db81916c79489R184>.
----
- pkgs/by-name/ni/nix-update/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #594382.
 
-diff --git a/pkgs/by-name/ni/nix-update/package.nix b/pkgs/by-name/ni/nix-update/package.nix
-index 62862eb3d349..16f4f3eb1712 100644
---- a/pkgs/by-name/ni/nix-update/package.nix
-+++ b/pkgs/by-name/ni/nix-update/package.nix
-@@ -7,6 +7,7 @@
-   nixpkgs-review,
-   python3Packages,
-   nix-update,
-+  yarn-berry,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -33,6 +34,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       nix
-       nix-prefetch-git
-       nixpkgs-review
-+      yarn-berry.yarn-berry-fetcher
-     ])
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594809
+base-commit: e71a95bb34b539511611e55d67eae4b3b25a4027
