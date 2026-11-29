@@ -1,90 +1,66 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fmd-api: init at 3.2.2
-Date: Sun, 29 Nov 2026 05:55:15 +0000
-Message-ID: <594902.patch.8477e3445300@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.fmd: init at 1.2.2
+Date: Sun, 29 Nov 2026 05:55:16 +0000
+Message-ID: <594902.patch.047cc29e6b78@nixpkgs.nixlore.dev>
 In-Reply-To: <594902@nixpkgs.nixlore.dev>
 References: <594902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594902/commits/8477e344530013e5989a8453b5643a08c09d720b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594902/commits/047cc29e6b78cf2f1128cdc0f22c89f5a769d210
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fmd-api/default.nix        | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/fmd-api/default.nix
+ .../custom-components/fmd/package.nix         | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/fmd/package.nix
 
-diff --git a/pkgs/development/python-modules/fmd-api/default.nix b/pkgs/development/python-modules/fmd-api/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/fmd/package.nix b/pkgs/servers/home-assistant/custom-components/fmd/package.nix
 new file mode 100644
-index 000000000000..f624c77317db
+index 000000000000..0d35f747b474
 --- /dev/null
-+++ b/pkgs/development/python-modules/fmd-api/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/servers/home-assistant/custom-components/fmd/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  setuptools,
-+  aiohttp,
-+  argon2-cffi,
-+  cryptography,
-+  aioresponses,
++  fmd-api,
 +  pytest-asyncio,
++  pytest-cov-stub,
++  pytest-homeassistant-custom-component,
 +  pytestCheckHook,
 +}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "fmd-api";
-+  version = "3.2.2";
-+  pyproject = true;
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "devinslick";
++  domain = "fmd";
++  version = "1.2.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "devinslick";
-+    repo = "fmd_api";
++    repo = "home-assistant-fmd";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4/LfaF/j03wS5ihFgngg6veToI9q4xSskN15vDFmT1Q=";
++    hash = "sha256-b+8PZuZBHI/La7YNse7tFdVK1g6WTCdKJttefVp+ru0=";
 +  };
 +
-+  build-system = [ setuptools ];
++  dependencies = [ fmd-api ];
 +
-+  dependencies = [
-+    aiohttp
-+    argon2-cffi
-+    cryptography
-+  ];
++  ignoreVersionRequirement = [ "fmd-api" ];
 +
 +  nativeCheckInputs = [
-+    aioresponses
 +    pytest-asyncio
++    pytest-cov-stub
++    pytest-homeassistant-custom-component
 +    pytestCheckHook
 +  ];
 +
-+  # These need a full FMD server to run against
-+  disabledTestPaths = [ "tests/functional" ];
-+
-+  pythonImportsCheck = [ "fmd_api" ];
-+
 +  meta = {
-+    description = "Python client for the FMD (Find My Device) server API";
-+    homepage = "https://github.com/devinslick/fmd_api";
-+    changelog = "https://github.com/devinslick/fmd_api/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Home Assistant integration for managing devices on FMD (Find My Device) servers";
++    homepage = "https://github.com/devinslick/home-assistant-fmd";
++    changelog = "https://github.com/devinslick/home-assistant-fmd/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kilyanni ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b8138eef604..f6a6bc77deb2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6553,6 +6553,8 @@ self: super: with self; {
- 
-   flynt = callPackage ../development/python-modules/flynt { };
- 
-+  fmd-api = callPackage ../development/python-modules/fmd-api { };
-+
-   fmpy = callPackage ../development/python-modules/fmpy { };
- 
-   fnllm = callPackage ../development/python-modules/fnllm { };
