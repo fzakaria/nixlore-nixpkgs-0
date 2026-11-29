@@ -1,85 +1,53 @@
-From: "Igor de Beijer" <hi@idebeijer.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubert: init at 0.8.2
-Date: Sun, 29 Nov 2026 14:45:12 +0000
-Message-ID: <595063.patch.547a8e59b07b@nixpkgs.nixlore.dev>
-In-Reply-To: <595063@nixpkgs.nixlore.dev>
-References: <595063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/openthread-border-router: cleanup logging implementation
+Date: Sun, 29 Nov 2026 14:45:31 +0000
+Message-ID: <595064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595063/commits/547a8e59b07bdfb6451e8d2321ee7e3ce611f5d1
-X-GitHub-Login: idebeijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595064
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Igor de Beijer <hi@idebeijer.com>
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ku/kubert/package.nix | 58 ++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubert/package.nix
+the `openthread-border-router` module uses both syslog and stderr log outputs, resulting in duplicate logs. The commit dropping the `--verbose` flag addresses the duplication.
 
-diff --git a/pkgs/by-name/ku/kubert/package.nix b/pkgs/by-name/ku/kubert/package.nix
-new file mode 100644
-index 000000000000..072b7580b380
---- /dev/null
-+++ b/pkgs/by-name/ku/kubert/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  stdenv,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "kubert";
-+  version = "0.8.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "idebeijer";
-+    repo = "kubert";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3FrHpAU5qRZWsnyHm4yD9p64MntQ6YfCQ1UfOnCiUlc=";
-+  };
-+
-+  vendorHash = "sha256-SJneLIyrsxkgoCAwuX4LhfB73HUx/fy166TV8k8WTPE=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/idebeijer/kubert/pkg/versions.Version=${finalAttrs.version}"
-+    "-X github.com/idebeijer/kubert/pkg/versions.BuiltBy=nixpkgs"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd kubert \
-+      --bash <($out/bin/kubert completion bash) \
-+      --zsh <($out/bin/kubert completion zsh) \
-+      --fish <($out/bin/kubert completion fish)
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+
-+  meta = {
-+    description = "Alternative to kubectx and kubens with context isolation, multi-cluster execution and more";
-+    homepage = "https://github.com/idebeijer/kubert";
-+    changelog = "https://github.com/idebeijer/kubert/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ idebeijer ];
-+    mainProgram = "kubert";
-+  };
-+})
+After that `syslog` already handles the timestamps and log levels as part of the protocol, so there is no need to have otbr format them into the output by itself. This is unfortunately a compile-time option, which has been applied in the other commit.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595064
+base-commit: 3bd0c57757862f19294b365f501989d180b5cb34
