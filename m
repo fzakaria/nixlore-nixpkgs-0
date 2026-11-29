@@ -1,76 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 4.16.4 -> 4.16.9
-Date: Sun, 29 Nov 2026 07:34:49 +0000
-Message-ID: <594920.c7252560315@nixpkgs.nixlore.dev>
-In-Reply-To: <594920@nixpkgs.nixlore.dev>
-References: <594920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento: 1.21.1 -> 1.23.0
+Date: Sun, 29 Nov 2026 07:35:30 +0000
+Message-ID: <594813.c7252567449@nixpkgs.nixlore.dev>
+In-Reply-To: <594813@nixpkgs.nixlore.dev>
+References: <594813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594920#issuecomment-7252560315
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594813#issuecomment-7252567449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@genga898 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: genga898 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 594920`
-Commit: [`b35509aceae194f67f17f721f9ba4991021700af`](https://github.com/NixOS/nixpkgs/commit/b35509aceae194f67f17f721f9ba4991021700af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b35509aceae194f67f17f721f9ba4991021700af..pull/594920/head))
-Merge: [`9828edf9ee4bdbe404a3e6cae5560ba271fcafbd`](https://github.com/NixOS/nixpkgs/commit/9828edf9ee4bdbe404a3e6cae5560ba271fcafbd)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46238222307/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/y29s249rb8spbgg4kiwh08zy8mz3n5g5-tenv-4.16.9
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/niqg0ni8cd1pa5pzl10bcg9dn6kh0iv2-tenv-4.16.9
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/xxi68vi01knz7n27gld7in47azdcdgij-tenv-4.16.9
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tenv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tenv
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tenv
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
