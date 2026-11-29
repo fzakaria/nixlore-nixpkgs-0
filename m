@@ -1,15 +1,15 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runelite: 2.8.0 -> 2.8.1
-Date: Sun, 29 Nov 2026 22:18:48 +0000
-Message-ID: <595216.merged.1795990728@nixpkgs.nixlore.dev>
-In-Reply-To: <595216@nixpkgs.nixlore.dev>
-References: <595216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_proton-ge-bin:_GE-Proton11-14_=E2=88=92>_GE-Pro?= =?utf-8?q?ton11-15?=
+Date: Sun, 29 Nov 2026 22:20:18 +0000
+Message-ID: <595179.merged.1795990818@nixpkgs.nixlore.dev>
+In-Reply-To: <595179@nixpkgs.nixlore.dev>
+References: <595179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595179
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe316355a1b1b8880d39cac6fc2bf0e25fc69da9.
+Merged into master as 08ac672c98a2cd66fb464a6e85560b2b5c405aea.
