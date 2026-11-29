@@ -1,50 +1,50 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.MediaWikiAPI: init at 0.52,git-mediawiki: init at 0-unstable-2026-01-27
-Date: Sun, 29 Nov 2026 08:34:22 +0000
-Message-ID: <594943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.MediaWikiAPI: init at 0.52
+Date: Sun, 29 Nov 2026 08:34:23 +0000
+Message-ID: <594943.patch.8837a9460fba@nixpkgs.nixlore.dev>
+In-Reply-To: <594943@nixpkgs.nixlore.dev>
+References: <594943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594943/commits/8837a9460fba0c6c4cae2fc39fd7bb21715bb82f
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594943
-base-commit: b83eb588009c29e0db5f9c00e87a5d5f178eabae
+ pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2d6f9753fc33..cffbae1aa007 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21561,6 +21561,26 @@ with self;
+     };
+   };
+ 
++  MediaWikiAPI = buildPerlPackage {
++    pname = "MediaWiki-API";
++    version = "0.52";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/E/EX/EXOBUZZ/MediaWiki-API-0.52.tar.gz";
++      hash = "sha256-L1Cp2F6/bxK6yeCfUrz+rSz0GYAsFRkbFyck7i9J0MI=";
++    };
++    propagatedBuildInputs = [
++      JSON
++      LWP
++    ];
++    preCheck = "rm t/10-api.t"; # Edits a public test wiki when the network is reachable
++    meta = {
++      description = "Perl interface to the MediaWiki API";
++      homepage = "https://github.com/joolswills/mediawikiapi";
++      license = lib.licenses.gpl3Plus;
++      maintainers = with lib.maintainers; [ yiyu ];
++    };
++  };
++
+   Memoize = buildPerlPackage {
+     pname = "Memoize";
+     version = "1.16";
