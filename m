@@ -1,27 +1,19 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
-Date: Sat, 28 Nov 2026 21:53:52 +0000
-Message-ID: <593357.rc4728954093@nixpkgs.nixlore.dev>
-In-Reply-To: <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
-References: <593357@nixpkgs.nixlore.dev> <593357.patch.7de8d3249c11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge: patch CVE-2026-135295
+Date: Sun, 29 Nov 2026 07:41:04 +0000
+Message-ID: <593461.r6101943971@nixpkgs.nixlore.dev>
+In-Reply-To: <593461@nixpkgs.nixlore.dev>
+References: <593461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#discussion_r4728954093
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593461#pullrequestreview-6101943971
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
-> @@ -39,7 +38,17 @@ in
-> [...]
-> +  ];
-> +
-> +  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-> +    jetbrainsDotnetBackend = "plugins/clion-radler/DotFiles";
-> +  };
-> +
-> +  # The debugger agent runs on Android, where liblog.so is provided by the OS.
-> +  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "liblog.so" ];
+Approved.
 
-Can't this also go into the hook?
+I was `nixpkgs-review`ing it but it failed due to `glib` building failure in the staging branch. Anyway diff looks okay.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
