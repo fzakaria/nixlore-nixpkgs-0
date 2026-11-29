@@ -1,40 +1,30 @@
-From: "tenebris" <nomadapiercing@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godot-mcp: 0-unstable-2026-01-30 -> 0-unstable-2026-04-16
-Date: Sun, 29 Nov 2026 21:59:42 +0000
-Message-ID: <595250.patch.4b3553e200eb@nixpkgs.nixlore.dev>
-In-Reply-To: <595250@nixpkgs.nixlore.dev>
-References: <595250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] surge-downloader: 0.12.4 -> 0.13.0
+Date: Sun, 29 Nov 2026 21:59:59 +0000
+Message-ID: <595245.c7263321003@nixpkgs.nixlore.dev>
+In-Reply-To: <595245@nixpkgs.nixlore.dev>
+References: <595245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595250/commits/4b3553e200ebdc7488a67def9ef2e208a5e2299f
-X-GitHub-Login: ten-garcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595245#issuecomment-7263321003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
----
- pkgs/by-name/go/godot-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ErmitaVulpe wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/godot-mcp/package.nix b/pkgs/by-name/go/godot-mcp/package.nix
-index 2c079ec04153..a9096a75281f 100644
---- a/pkgs/by-name/go/godot-mcp/package.nix
-+++ b/pkgs/by-name/go/godot-mcp/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage {
-   pname = "godot-mcp";
--  version = "0-unstable-2026-01-30";
-+  version = "0-unstable-2026-04-16";
- 
-   src = fetchFromGitHub {
-     owner = "Coding-Solo";
-     repo = "godot-mcp";
--    rev = "f341234dfe44613e1d48fe4fbc8bfb9bf2e8e9eb";
--    hash = "sha256-cUGaO+6zP+3oUuB4Ni1HfBkb7QVxk9tznUkoxfQqH+s=";
-+    rev = "1209744fad78f3998f98c7394fd0f6ef50da5281";
-+    hash = "sha256-WeGckXIW2DPZ1V3FWU0b4WS2VDPJdyo/+trdoHgj1Pg=";
-   };
- 
-   npmDepsHash = "sha256-9F2QW8+IQiL+qZ4EXSq1pgk3DMmES8aAP3CAwL+fDfc=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ErmitaVulpe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ErmitaVulpe is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
