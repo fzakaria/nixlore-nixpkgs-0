@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.aiohomematic-config: 2026.10.1 -> 2026.11.1
-Date: Sun, 29 Nov 2026 22:44:43 +0000
-Message-ID: <595263.patch.6ac5abafb0ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.openccu-loom-client: 2026.11.0 -> 2026.11.15
+Date: Sun, 29 Nov 2026 22:44:44 +0000
+Message-ID: <595263.patch.9ff046a60a22@nixpkgs.nixlore.dev>
 In-Reply-To: <595263@nixpkgs.nixlore.dev>
 References: <595263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595263/commits/6ac5abafb0ab06c9b9384f020d49dab2057d831d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595263/commits/9ff046a60a2292dfed12dc98554da1aa9331587d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sukramj/aiohomematic-config/compare/2026.10.1...2026.11.1
+Diff: https://github.com/SukramJ/openccu-loom-client/compare/2026.11.0...2026.11.15
 
-Changelog: https://github.com/sukramj/aiohomematic-config/blob/2026.11.1/changelog.md
+Changelog: https://github.com/SukramJ/openccu-loom-client/blob/2026.11.15/changelog.md
 ---
- .../python-modules/aiohomematic-config/default.nix            | 4 ++--
+ .../python-modules/openccu-loom-client/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomematic-config/default.nix b/pkgs/development/python-modules/aiohomematic-config/default.nix
-index 15eb3f94558f..96e75c6a3215 100644
---- a/pkgs/development/python-modules/aiohomematic-config/default.nix
-+++ b/pkgs/development/python-modules/aiohomematic-config/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/openccu-loom-client/default.nix b/pkgs/development/python-modules/openccu-loom-client/default.nix
+index dc8e6ab3364e..7cf203821e0c 100644
+--- a/pkgs/development/python-modules/openccu-loom-client/default.nix
++++ b/pkgs/development/python-modules/openccu-loom-client/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiohomematic-config";
--  version = "2026.10.1";
-+  version = "2026.11.1";
+   pname = "openccu-loom-client";
+-  version = "2026.11.0";
++  version = "2026.11.15";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "sukramj";
-     repo = "aiohomematic-config";
+     owner = "SukramJ";
+     repo = "openccu-loom-client";
      tag = finalAttrs.version;
--    hash = "sha256-cZVq5IlVkKOaX+A5zEy1Cf78TmcUgzYIO2BzHDPJ0So=";
-+    hash = "sha256-KEEeTEz/5+QEk8IM6ZOGLuIC6MR8xrnntg3ef4mmc9M=";
+-    hash = "sha256-FHcRrzQXpJ8DDV/wsTiy6OHl0EXYA/JRSlr4PHpeBzc=";
++    hash = "sha256-+h5qZRFE0TbT0fzrl/D3G+thHmsxwkx0EtLqltiLan4=";
    };
  
    build-system = [ setuptools ];
