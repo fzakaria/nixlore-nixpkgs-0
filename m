@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.11] {alt-tab-macos,ethernet-connection-status,rectangle,stats,swipeaerospace,vzvm}: ensure the builds respect deployment target
-Date: Sun, 29 Nov 2026 16:22:54 +0000
-Message-ID: <595107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] alt-tab-macos: ensure the build respects deployment target
+Date: Sun, 29 Nov 2026 16:22:55 +0000
+Message-ID: <595107.patch.3b6d577b15ef@nixpkgs.nixlore.dev>
+In-Reply-To: <595107@nixpkgs.nixlore.dev>
+References: <595107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595107/commits/3b6d577b15ef45e9d370a6db5848809c574a2c45
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594445.
+Passing `-platform_version` to the linker correctly sets the metadata,
+but using `-target` is necessary to ensure that availability checks are
+implemented and enforced by the Swift compiler.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d0d09b2c7defabe4699f6f75d46257f8785ac20f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595107
-base-commit: b770637345f008c2ff3ad37e6c79ae5af033b25a
+ pkgs/by-name/al/alt-tab-macos/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
+index 080e1b12f4b7..3a4d5e617c7b 100644
+--- a/pkgs/by-name/al/alt-tab-macos/package.nix
++++ b/pkgs/by-name/al/alt-tab-macos/package.nix
+@@ -13,7 +13,6 @@
+ let
+   toPlist = lib.generators.toPlist { escape = true; };
+   deploymentTarget = "14.0";
+-  sdkVersion = "26.0";
+   shortcutRecorderDir = "vendor/ShortcutRecorder/Sources/ShortcutRecorder";
+ 
+   # Framework descriptors drive both the build (compilation) and the install
+@@ -87,14 +86,8 @@ let
+     "-swift-version"
+     "5"
+     "-disable-bridging-pch"
+-    "-Xlinker"
+-    "-platform_version"
+-    "-Xlinker"
+-    "macos"
+-    "-Xlinker"
+-    deploymentTarget
+-    "-Xlinker"
+-    sdkVersion
++    "-target"
++    stdenv.hostPlatform.swift.triple
+   ];
+ 
+   # These are the non-localized files in upstream's PBXResourcesBuildPhase.
+@@ -326,7 +319,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ${lib.concatMapStringsSep " " (fw: "-l${fw}") allFrameworks} \
+       -F /System/Library/PrivateFrameworks \
+       -framework SkyLight -framework Carbon -framework AppKit -framework Cocoa \
+-      -framework ScreenCaptureKit -framework ApplicationServices \
++      -Xlinker -weak_framework -Xlinker ScreenCaptureKit -framework ApplicationServices \
+       -framework CoreGraphics -framework CoreText \
+       -Xlinker -rpath -Xlinker "@executable_path/../Frameworks" \
+       "$buildDir/AppCenterApplication.o" \
