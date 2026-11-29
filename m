@@ -1,15 +1,15 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] phpantom-lsp: 0.11.1 -> 1.1.0
-Date: Sun, 29 Nov 2026 23:21:14 +0000
-Message-ID: <595145.c7264395367@nixpkgs.nixlore.dev>
-In-Reply-To: <595145@nixpkgs.nixlore.dev>
-References: <595145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.7.4 -> 0.8.0
+Date: Sun, 29 Nov 2026 23:22:33 +0000
+Message-ID: <595214.merged.1795994553@nixpkgs.nixlore.dev>
+In-Reply-To: <595214@nixpkgs.nixlore.dev>
+References: <595214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595145#issuecomment-7264395367
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7e9d5ce30a8481fbaf05a563cf48f6e10e75e638.
