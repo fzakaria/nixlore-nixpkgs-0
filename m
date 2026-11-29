@@ -1,33 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.james-yu.latex-workshop: 10.20.0 -> 10.20.1
-Date: Sun, 29 Nov 2026 23:26:20 +0000
-Message-ID: <595289.patch.a0dafa1768bd@nixpkgs.nixlore.dev>
-In-Reply-To: <595289@nixpkgs.nixlore.dev>
-References: <595289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] legends-of-equestria: disable nixpkgs-update
+Date: Sun, 29 Nov 2026 23:27:26 +0000
+Message-ID: <595290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595289/commits/a0dafa1768bd9c85138579f90ede17590daee1a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595290
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/james-yu.latex-workshop/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update bot log: https://nixpkgs-update-logs.nixos.org/legends-of-equestria/2026-11-26.log
 
-diff --git a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-index abda72abbb7e..db679c567bcd 100644
---- a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "latex-workshop";
-     publisher = "James-Yu";
--    version = "10.20.0";
--    hash = "sha256-GBl9ZY3ZglsxqW+eJd9cpo6HkAA54HerqCGMcat24fc=";
-+    version = "10.20.1";
-+    hash = "sha256-Ojl/qXmKQwIVq9e6L1km8XjbrFB9Nh7R7GD0e3D1a5A=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
+Every single update attempt by the bot fails due to Cloudflare challenge, this change disables it so the update bot can just skip it instead.
+
+Manual updates still works using the update script, please add label:`6.topic: games` to include it to the Gaming Team project board and they will be reviewed and merged as soon as possible.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595290
+base-commit: 25f09f0f9e59e5529c3728d3c74d783287fb8758
