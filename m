@@ -1,17 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango: 0.18.6 -> 0.19.4
-Date: Sun, 29 Nov 2026 22:50:09 +0000
-Message-ID: <595184.r6105216461@nixpkgs.nixlore.dev>
-In-Reply-To: <595184@nixpkgs.nixlore.dev>
-References: <595184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataform: 3.1.5 -> 3.1.8
+Date: Sun, 29 Nov 2026 22:50:31 +0000
+Message-ID: <595153.merged.1795992631@nixpkgs.nixlore.dev>
+In-Reply-To: <595153@nixpkgs.nixlore.dev>
+References: <595153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595184#pullrequestreview-6105216461
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Merged into master as 8260f44030b50dea7023de01856cffccbf84b539.
