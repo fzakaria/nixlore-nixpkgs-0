@@ -1,56 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lookapp: 0.7.5 -> 0.7.6
-Date: Sun, 29 Nov 2026 12:28:24 +0000
-Message-ID: <595014.patch.ccca6611bbd4@nixpkgs.nixlore.dev>
-In-Reply-To: <595014@nixpkgs.nixlore.dev>
-References: <595014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] harlequin: 2.17.0 -> 2.18.0
+Date: Sun, 29 Nov 2026 12:28:50 +0000
+Message-ID: <595015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595014/commits/ccca6611bbd4b9b724393ea60fc8ea2c971fe436
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595015
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lookapp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lookapp/package.nix b/pkgs/by-name/lo/lookapp/package.nix
-index dc2175d342f0..3b99896b2170 100644
---- a/pkgs/by-name/lo/lookapp/package.nix
-+++ b/pkgs/by-name/lo/lookapp/package.nix
-@@ -26,7 +26,7 @@
- }:
- 
- let
--  version = "0.7.5";
-+  version = "0.7.6";
- 
-   meta = {
-     description = "Keyboard-first, local-first desktop launcher";
-@@ -62,13 +62,13 @@ let
-       owner = "kunkka19xx";
-       repo = "look";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-5qQAsNjgBkmhFgdNh40TLBWOcywu4wnE0cE4t2XFbQQ=";
-+      hash = "sha256-aGd/+Z+e3qcTD9sj7bkSFtLNy4PoFLFhTj9nX1xNEJk=";
-     };
- 
-     cargoRoot = "apps/linows";
-     buildAndTestSubdir = "apps/linows/gpui";
- 
--    cargoHash = "sha256-HjbaMHNkbCJNNT7HTBt/Wxv8HP1kb92HwPcb82PSq7U=";
-+    cargoHash = "sha256-Cqo86OEU2nyiX9h4saaU0UZ+GShlKF+TWWy+S+PMpSQ=";
- 
-     # The workspace version lags the tag; a release takes it from here.
-     env.LOOK_VERSION = finalAttrs.version;
-@@ -133,7 +133,7 @@ let
- 
-     src = fetchurl {
-       url = "https://github.com/kunkka19xx/look/releases/download/v${finalAttrs.version}/Look-${finalAttrs.version}-macOS.zip";
--      hash = "sha256-IQOPEYVAaCvUodtKShW0CyteRTRXMxc3tEB7YcusAD0=";
-+      hash = "sha256-agECStDNpAmGRVAN6+bBRItT8Y/pTYhqtOeDgLZrnFA=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+Diff: https://github.com/tconbeer/harlequin/compare/v2.17.0...v2.18.0
+Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.18.0
+
+cc @pcboy
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595015
+base-commit: df47ffe0cc4fadb42f9c34ecee8aff053ee10b6f
