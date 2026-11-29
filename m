@@ -1,27 +1,21 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python314Packages.kicad-netlist-reader: init at 7.0.1
-Date: Sun, 29 Nov 2026 18:39:51 +0000
-Message-ID: <497957.rc4732646792@nixpkgs.nixlore.dev>
-In-Reply-To: <497957.rc4707070201@nixpkgs.nixlore.dev>
-References: <497957@nixpkgs.nixlore.dev> <497957.rc4707070201@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 18:42:18 +0000
+Message-ID: <497957.c7260692201@nixpkgs.nixlore.dev>
+In-Reply-To: <497957@nixpkgs.nixlore.dev>
+References: <497957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497957#discussion_r4732646792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497957#issuecomment-7260692201
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicad-netlist-reader/default.nix b/pkgs/development/python-modules/kicad-netlist-reader/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "build-backed" "build-backend"
-> +  '';
+> > This wouldn't make sense because `kiabom` depends on `kicost`, which depends on both the `kicost-digikey-api-v3` and `kicost-digikey-api-v4`.
+> 
+> There's no problem with a PR creating several packages as long as each new package is in its own commit. It's quite common: search the PRs of fabaff, GaetanLepage, dotlambda, etc. to see how we do it.
+> 
+> You may have worked on different projects with different rules.
 
-The Problem in this case is: Since 2 Years, nobody has committed any code to this project. There are no open prs. I simply can't fetchpatch from source, because there is no patch in the source.
+To be honest: I'm to bad at git for rewriting my git history every day for more than three commits. That's why I only add one commit to each pr.
