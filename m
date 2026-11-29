@@ -1,51 +1,113 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponysay: refactor; add ulysseszhan to maintainers
-Date: Sun, 29 Nov 2026 06:18:01 +0000
-Message-ID: <594908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ponysay: refactor; add ulysseszhan to maintainers
+Date: Sun, 29 Nov 2026 06:18:02 +0000
+Message-ID: <594908.patch.b0bf748dd97a@nixpkgs.nixlore.dev>
+In-Reply-To: <594908@nixpkgs.nixlore.dev>
+References: <594908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594908/commits/b0bf748dd97adc110404bfbde26f12637857cfa5
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#576945 (cc @iedame)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594908
-base-commit: eacd4cf5374d8382807418ca268d349febc6359c
+ pkgs/by-name/po/ponysay/package.nix | 57 ++++++++++++++++++++---------
+ 1 file changed, 39 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/po/ponysay/package.nix b/pkgs/by-name/po/ponysay/package.nix
+index b121b0c2cb2c..89454af807e4 100644
+--- a/pkgs/by-name/po/ponysay/package.nix
++++ b/pkgs/by-name/po/ponysay/package.nix
+@@ -4,50 +4,71 @@
+   fetchFromGitHub,
+   python3,
+   texinfo,
+-  makeWrapper,
++  versionCheckHook,
++  enableUnfree ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ponysay";
++  # Unstable for compatibility with new Python: https://github.com/erkin/ponysay/issues/295
+   version = "3.0.3-unstable-2021-03-27";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "erkin";
+     repo = "ponysay";
+     rev = "8a2c71416e70e4e7b0931917ebfd6479f51ddf9a";
+-    sha256 = "sha256-LNc83E+7NFYYILORElNlYC7arQKGUJHv6phu+vM5xpQ=";
++    hash = "sha256-LNc83E+7NFYYILORElNlYC7arQKGUJHv6phu+vM5xpQ=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [
++  nativeBuildInputs = [
+     python3
+     texinfo
+   ];
++  buildInputs = [ python3 ];
++
++  postPatch = ''
++    patchShebangs --build .
++    substituteInPlace src/balloon.py --replace-fail \
++        $'\'\'\'\n        Constructor' \
++        $'r\'\'\'\n        Constructor'
++  '';
++
++  setupFlags = [
++    "--prefix=${placeholder "out"}"
++    "--freedom=${if enableUnfree then "partial" else "strict"}"
++    "--with-shared-cache=${placeholder "out"}/share/ponysay"
++    "--with-bash"
++  ];
+ 
+-  inherit python3;
++  buildPhase = ''
++    runHook preBuild
++
++    python3 setup.py "''${setupFlags[@]}" build
++
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    find -type f -name "*.py" | xargs sed -i "s@/usr/bin/env python3@$python3/bin/python3@g"
+-    substituteInPlace setup.py --replace \
+-        "fileout.write(('#!/usr/bin/env %s\n' % env).encode('utf-8'))" \
+-        "fileout.write(('#!%s/bin/%s\n' % (os.environ['python3'], env)).encode('utf-8'))"
+-    substituteInPlace src/balloon.py --replace-fail \
+-        $'\'\'\'\n        Constructor' \
+-        $'r\'\'\'\n        Constructor'
+-    python3 setup.py --prefix=$out --freedom=partial install \
+-        --with-shared-cache=$out/share/ponysay \
+-        --with-bash
++    python3 setup.py "''${setupFlags[@]}" prebuilt
+ 
+     runHook postInstall
+   '';
+ 
++  doInstallCheck = false; # set to true when updated to a stable version
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   meta = {
+     description = "Cowsay reimplementation for ponies";
+-    homepage = "https://github.com/erkin/ponysay";
+-    license = lib.licenses.gpl3;
+-    maintainers = [ ];
++    homepage = "https://erkin.party/ponysay/";
++    changelog = "https://github.com/erkin/ponysay/blob/${finalAttrs.src.rev}/CHANGELOG";
++    # Some pony images restrict commercial redistribution; see COPYING.
++    license = [ lib.licenses.gpl3Plus ] ++ lib.optional enableUnfree lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ ulysseszhan ];
+     platforms = lib.platforms.unix;
+   };
+ })
