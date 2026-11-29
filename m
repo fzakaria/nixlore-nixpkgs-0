@@ -1,52 +1,42 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
-Date: Sun, 29 Nov 2026 01:04:04 +0000
-Message-ID: <594823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
+Date: Sun, 29 Nov 2026 01:04:05 +0000
+Message-ID: <594823.patch.81f405f727a5@nixpkgs.nixlore.dev>
+In-Reply-To: <594823@nixpkgs.nixlore.dev>
+References: <594823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594823/commits/81f405f727a58aa7960fcecd2d15ced917e77573
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
-https://github.com/NixOS/nixpkgs/pull/588411#issuecomment-6887511972
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594823
-base-commit: 44a61c41a14ba00b73c8bbd87bad4220f9314fa6
+ pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+index 0b021c7e8f1c..141bc2ce3c81 100644
+--- a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
++++ b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+@@ -10,14 +10,15 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "katawa-shoujo-re-engineered";
+-  version = "2.0.5";
++  # Use unstable to fix https://codeberg.org/fhs/katawa-shoujo-re-engineered/issues/238
++  version = "2.0.5-unstable-2026-11-28";
+ 
+   src = fetchFromCodeberg {
+     # GitHub mirror at fleetingheart/ksre
+     owner = "fhs";
+     repo = "katawa-shoujo-re-engineered";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-x04Hv9m50q/QCSPnMP/HHxtjvmQeS3G00kUVeqtdV2k=";
++    rev = "dc09f031ec210f69a7f88c7d1a8544fc30d02f32";
++    hash = "sha256-nxQltMiuf/+M90MdTePt3mabVAXmPvodsAf7N4wmyzc=";
+   };
+ 
+   desktopItems = [
