@@ -1,33 +1,24 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quarkdown: remove unnecessary version update postPatch step
-Date: Sun, 29 Nov 2026 17:09:27 +0000
-Message-ID: <595133.patch.ca14d584c134@nixpkgs.nixlore.dev>
-In-Reply-To: <595133@nixpkgs.nixlore.dev>
-References: <595133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] quarkdown: 2.7.0 -> 2.8.0
+Date: Sun, 29 Nov 2026 17:09:32 +0000
+Message-ID: <595134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595133/commits/ca14d584c1345f14ce3e16eee87ac79b951954cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595134
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e890f48fb06e5de599747556720ee75d4eb61d5)
----
- pkgs/by-name/qu/quarkdown/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594850.
 
-diff --git a/pkgs/by-name/qu/quarkdown/package.nix b/pkgs/by-name/qu/quarkdown/package.nix
-index 52543d4cf10a..ab8e5d531717 100644
---- a/pkgs/by-name/qu/quarkdown/package.nix
-+++ b/pkgs/by-name/qu/quarkdown/package.nix
-@@ -39,9 +39,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   };
- 
-   postPatch = ''
--    # Upstream's v2.8.0 tag still has the previous release's version
--    substituteInPlace version.txt --replace-quiet "2.6.4" "${finalAttrs.version}"
--
-     # Skip downloadSass from and "download" it ourselves
-     # due to https://github.com/EtienneMiret/sass-gradle-plugin
-     SASS_INSTALL_DIR=".gradle/sass/quarkdown-html/${dart-sass.version}/dart-sass"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595134
+base-commit: 63bc74726f485ae6af9cbfba00883ae40b0519ec
