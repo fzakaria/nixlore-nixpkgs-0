@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 262.2 -> 263
-Date: Sun, 29 Nov 2026 23:25:50 +0000
-Message-ID: <594575.c7264454010@nixpkgs.nixlore.dev>
-In-Reply-To: <594575@nixpkgs.nixlore.dev>
-References: <594575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] iocaine: 3.5.1 -> 3.6.0; nam-shub-of-enki: 0-unstable-2026-08-16 -> 0-unstable-2026-11-13
+Date: Sun, 29 Nov 2026 23:39:22 +0000
+Message-ID: <594673.rc4733731065@nixpkgs.nixlore.dev>
+In-Reply-To: <594673.r6105413059@nixpkgs.nixlore.dev>
+References: <594673@nixpkgs.nixlore.dev> <594673.r6105413059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#issuecomment-7264454010
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673#discussion_r4733731065
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that should be done in a separate PR, at least because we can then handle any possible issues before dealing with possible 263 issues. Maybe I can add it to [my systemd PR](https://github.com/NixOS/nixpkgs/pull/594846)?
+> diff --git a/pkgs/by-name/na/nam-shub-of-enki/pgpgpg.nix b/pkgs/by-name/na/nam-shub-of-enki/pgpgpg.nix
 
-Yeah, if you could, that would be great as well.
+Shouldn't this be a separate package instead? Overriding this is going to be difficult, and as far as I can tell this isn't a source build?
