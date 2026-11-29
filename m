@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoscan: 0.3.6 -> 0.4.0
-Date: Sun, 29 Nov 2026 03:42:13 +0000
-Message-ID: <594870.patch.2d5981855209@nixpkgs.nixlore.dev>
-In-Reply-To: <594870@nixpkgs.nixlore.dev>
-References: <594870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexml-oxide: 0.7.6 -> 0.8.0
+Date: Sun, 29 Nov 2026 03:44:49 +0000
+Message-ID: <594802.c7250234070@nixpkgs.nixlore.dev>
+In-Reply-To: <594802@nixpkgs.nixlore.dev>
+References: <594802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594870/commits/2d598185520995bd42193ca04655954bf21e4b5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594802#issuecomment-7250234070
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protoscan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protoscan/package.nix b/pkgs/by-name/pr/protoscan/package.nix
-index eaff9bd7ac27..b5389252c8c0 100644
---- a/pkgs/by-name/pr/protoscan/package.nix
-+++ b/pkgs/by-name/pr/protoscan/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protoscan";
--  version = "0.3.6";
-+  version = "0.4.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "douzebis";
-     repo = "prototools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PTOmgGRMhMrss2HBwgLp7ub7uNVncNVkT63W+7wqk3U=";
-+    hash = "sha256-zE8jDoPISjJg56cRjs0LJDDBQv9dWYAryg29RpZLsZU=";
-   };
- 
--  cargoHash = "sha256-aHobnBJJWsMem2oehd8pNwlrXHdjnY/it20mGK9+N2s=";
-+  cargoHash = "sha256-0r9goxXjNTPSdktSC7moIg39okYVFwEpoKwmSfQV23U=";
- 
-   cargoBuildFlags = [
-     "-p"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594802 --tests`
+Commit: `af57b2ea2c26108d2aaced7b063b991dce5d4ff3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- latexml-oxide
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- latexml-oxide
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- latexml-oxide
