@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsc: 3.4.0 -> 3.4.1
-Date: Sun, 29 Nov 2026 22:45:08 +0000
-Message-ID: <595146.r6105197430@nixpkgs.nixlore.dev>
-In-Reply-To: <595146@nixpkgs.nixlore.dev>
-References: <595146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.18.6 -> 0.19.4
+Date: Sun, 29 Nov 2026 22:50:09 +0000
+Message-ID: <595184.r6105216461@nixpkgs.nixlore.dev>
+In-Reply-To: <595184@nixpkgs.nixlore.dev>
+References: <595184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595146#pullrequestreview-6105197430
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595184#pullrequestreview-6105216461
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
