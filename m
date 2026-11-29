@@ -1,27 +1,17 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/routinator: Add support for reloading
-Date: Sun, 29 Nov 2026 14:05:00 +0000
-Message-ID: <545583.rc4731696159@nixpkgs.nixlore.dev>
-In-Reply-To: <545583.rc4731341844@nixpkgs.nixlore.dev>
-References: <545583@nixpkgs.nixlore.dev> <545583.rc4731341844@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 14:05:41 +0000
+Message-ID: <545583.r6103213971@nixpkgs.nixlore.dev>
+In-Reply-To: <545583@nixpkgs.nixlore.dev>
+References: <545583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545583#discussion_r4731696159
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545583#pullrequestreview-6103213971
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/routinator.nix b/nixos/modules/services/networking/routinator.nix
-> @@ -137,26 +140,28 @@ in
-> [...]
->    config = mkIf cfg.enable {
-> +    environment.etc."routinator/routinator.conf".source = configFile;
-> +
->      systemd.services.routinator = {
->        description = "Routinator 3000 is free, open-source RPKI Relying Party software made by NLnet Labs.";
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
-> +      reloadTriggers = [ config.environment.etc."routinator/routinator.conf".source ];
+Approved.
 
-Done.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
