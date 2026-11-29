@@ -1,17 +1,17 @@
-From: "torgeirsh" <torgeirsh@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sun, 29 Nov 2026 11:59:12 +0000
-Message-ID: <567960.c7255484908@nixpkgs.nixlore.dev>
-In-Reply-To: <567960@nixpkgs.nixlore.dev>
-References: <567960@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Release_schedule?=
+Date: Sun, 29 Nov 2026 23:04:59 +0000
+Message-ID: <567567.c7264180488@nixpkgs.nixlore.dev>
+In-Reply-To: <567567@nixpkgs.nixlore.dev>
+References: <567567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-7255484908
-X-GitHub-Login: torgeirsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567567#issuecomment-7264180488
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We are still on a release candidate (!) of GHC 9.12.5, but the proper release should not be far off and we haven't been experiencing any issues so far.
+The release is going to be delayed by a few days and is now scheduled to happen on 2026-12-03 (this Thursday). I will communicate the time frame in a follow-up post.
 
-Will 26.11 get the final 9.12.5 after release? There's also an RC5 released after RC4 was merged in #521260.
+The primary reason for the delay is the very short beta phase. Branch-off happened last Tuesday and channels just became available on Friday. This isn't really enough time until release.
