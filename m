@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.fcitx5-unikey: 5.1.12 -> 5.1.13
-Date: Sun, 29 Nov 2026 00:18:11 +0000
-Message-ID: <594570.c7248017761@nixpkgs.nixlore.dev>
-In-Reply-To: <594570@nixpkgs.nixlore.dev>
-References: <594570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-anthy: 5.1.11 -> 5.1.12
+Date: Sun, 29 Nov 2026 00:20:13 +0000
+Message-ID: <594568.c7248041378@nixpkgs.nixlore.dev>
+In-Reply-To: <594568@nixpkgs.nixlore.dev>
+References: <594568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594570#issuecomment-7248017761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594568#issuecomment-7248041378
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 594570`
-Commit: [`3ed171fd866f26ebd9fe3670b7e1576aa912c965`](https://github.com/NixOS/nixpkgs/commit/3ed171fd866f26ebd9fe3670b7e1576aa912c965) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ed171fd866f26ebd9fe3670b7e1576aa912c965..pull/594570/head))
-Merge: [`4290c4e21c7627d5f0fda3c59086699161e5f2d8`](https://github.com/NixOS/nixpkgs/commit/4290c4e21c7627d5f0fda3c59086699161e5f2d8)
+Command: `nixpkgs-review pr 594568`
+Commit: [`b667a5d0bb71a37eec870b0a9e8f5dd9f85c338f`](https://github.com/NixOS/nixpkgs/commit/b667a5d0bb71a37eec870b0a9e8f5dd9f85c338f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b667a5d0bb71a37eec870b0a9e8f5dd9f85c338f..pull/594568/head))
+Merge: [`d28fa66471d8b829bb29d3f4321f716cc0f47dc7`](https://github.com/NixOS/nixpkgs/commit/d28fa66471d8b829bb29d3f4321f716cc0f47dc7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46205504731/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46205723772/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jrq5c6rg5a2qqcvqnaixa2b4pw8lkic4-fcitx5-unikey-5.1.13
+  /nix/store/jl517ixmqghf7h9zc6p2h7jlqq07vbrq-fcitx5-anthy-5.1.12
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/v1w4z6plqc6xyxnjpgydcd9cf7018ywv-fcitx5-unikey-5.1.13
+  /nix/store/vf6y1n5hbc66595jd819mvxcvag6bvgb-fcitx5-anthy-5.1.12
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- kdePackages.fcitx5-unikey (qt6Packages.fcitx5-unikey)
+- fcitx5-anthy
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- kdePackages.fcitx5-unikey (qt6Packages.fcitx5-unikey)
+- fcitx5-anthy
