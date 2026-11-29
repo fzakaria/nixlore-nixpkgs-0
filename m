@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsc: 3.4.0 -> 3.4.1
-Date: Sun, 29 Nov 2026 22:51:37 +0000
-Message-ID: <595146.merged.1795992697@nixpkgs.nixlore.dev>
-In-Reply-To: <595146@nixpkgs.nixlore.dev>
-References: <595146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.7.4 -> 0.8.0
+Date: Sun, 29 Nov 2026 23:00:21 +0000
+Message-ID: <595214.r6105255120@nixpkgs.nixlore.dev>
+In-Reply-To: <595214@nixpkgs.nixlore.dev>
+References: <595214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595146
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595214#pullrequestreview-6105255120
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 097200f723edfe24898db37a0ac50960bd703247.
+Approved.
+
+changelog lgtm, music plays fine.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
