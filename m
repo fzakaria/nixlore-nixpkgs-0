@@ -1,19 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pesde: 0.7.4 -> 0.7.6, modernise
-Date: Sun, 29 Nov 2026 12:18:22 +0000
-Message-ID: <594778.r6102834986@nixpkgs.nixlore.dev>
-In-Reply-To: <594778@nixpkgs.nixlore.dev>
-References: <594778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crates-tui: 0.1.25 -> 0.1.26
+Date: Sun, 29 Nov 2026 12:21:35 +0000
+Message-ID: <594763.c7255754916@nixpkgs.nixlore.dev>
+In-Reply-To: <594763@nixpkgs.nixlore.dev>
+References: <594763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594778#pullrequestreview-6102834986
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594763#issuecomment-7255754916
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
