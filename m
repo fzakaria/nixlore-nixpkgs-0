@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 17.16.0 -> 18.1.0
-Date: Sun, 29 Nov 2026 02:11:03 +0000
-Message-ID: <594399.c7249262861@nixpkgs.nixlore.dev>
-In-Reply-To: <594399@nixpkgs.nixlore.dev>
-References: <594399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcsfuse: 3.11.6 -> 3.13.1
+Date: Sun, 29 Nov 2026 02:15:05 +0000
+Message-ID: <594386.closed.1795918505@nixpkgs.nixlore.dev>
+In-Reply-To: <594386@nixpkgs.nixlore.dev>
+References: <594386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594399#issuecomment-7249262861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594386
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
