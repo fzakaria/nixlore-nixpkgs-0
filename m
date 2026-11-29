@@ -1,101 +1,73 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/userborn: unmount the password files before the legacy import
-Date: Sat, 21 Nov 2026 12:05:36 +0000
-Message-ID: <591255.patch.834750d9f5db@nixpkgs.nixlore.dev>
-In-Reply-To: <591255@nixpkgs.nixlore.dev>
-References: <591255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] switch-to-configuration-ng: skip reloading mounts that have no unit
+Date: Sun, 29 Nov 2026 22:05:13 +0000
+Message-ID: <595252.patch.26c573eaf4b6@nixpkgs.nixlore.dev>
+In-Reply-To: <595252@nixpkgs.nixlore.dev>
+References: <595252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255/commits/834750d9f5db25443f6c39e2362f0617bbeac0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595252/commits/26c573eaf4b6840084614853b55fd349f042faed
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121120536.risZgJb7pff4ShEtVL0a_xv4zdEIs5JWuSx5xl6dJT8@z>
+Message-ID: <20261129220513.8cGhWBsS9Fv6hmBHPzeCIwh5fIfaCf5NqFV6PS1FdNo@z>
 
-With immutable users, userborn bind-mounts the password files
-read-only over their source in passwordFilesLocation. Moving the
-import marker makes the legacy import run once more on systems that
-already migrated, and during a switch it would then hit those
-read-only files and fail.
+systemd does not create mount units for API file systems like /run or
+/dev/shm, so changing the fstab options of such a mount made the switch
+abort.
 ---
- nixos/modules/services/system/userborn.nix | 14 ++++++++------
- nixos/tests/userborn-migration.nix         | 20 ++++++++++++++++++++
- 2 files changed, 28 insertions(+), 6 deletions(-)
+ nixos/tests/switch-test.nix                            | 6 ++++++
+ pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs | 9 +++++++--
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
-index 507da302a01d..8c8cdd959f84 100644
---- a/nixos/modules/services/system/userborn.nix
-+++ b/nixos/modules/services/system/userborn.nix
-@@ -69,6 +69,12 @@ let
-     "subuid"
-     "subgid"
-   ];
-+  # Make the source files writable, userborn bind-mounts them read-only.
-+  unmountPasswordFiles = lib.mkIf (!userCfg.mutableUsers) (
-+    lib.map (file: "-${pkgs.util-linux}/bin/umount ${cfg.passwordFilesLocation}/${file}") (
-+      passwordFiles ++ subIdFiles
-+    )
-+  );
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 0b3888ef779c..7918a79e1eb1 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -130,6 +130,8 @@ in
+               virtualisation.fileSystems."/".device = lib.mkForce "auto";
+             };
  
- in
- {
-@@ -197,6 +203,7 @@ in
-         serviceConfig = {
-           Type = "oneshot";
-           RemainAfterExit = true;
-+          ExecStartPre = unmountPasswordFiles;
-           ExecStart = "${lib.getExe pkgs.userborn-import-legacy} --nogroup-gid ${toString config.ids.gids.nogroup} ${cfg.passwordFilesLocation}";
-         };
-       };
-@@ -244,12 +251,7 @@ in
-               "${pkgs.coreutils}/bin/mkdir -p ${cfg.passwordFilesLocation}"
-             ])
- 
--            # Make the source files writable before executing userborn.
--            (lib.mkIf (!userCfg.mutableUsers) (
--              lib.map (file: "-${pkgs.util-linux}/bin/umount ${cfg.passwordFilesLocation}/${file}") (
--                passwordFiles ++ subIdFiles
--              )
--            ))
-+            unmountPasswordFiles
-           ];
- 
-           ExecStartPost =
-diff --git a/nixos/tests/userborn-migration.nix b/nixos/tests/userborn-migration.nix
-index ff90d20d3cbc..b8c49c128697 100644
---- a/nixos/tests/userborn-migration.nix
-+++ b/nixos/tests/userborn-migration.nix
-@@ -55,6 +55,14 @@
-         services.userborn.importLegacyState = false;
-         users.users.intruder.enable = true;
-       };
++            runSizeModified.configuration.boot.runSize = "64m";
 +
-+      # userborn bind-mounts the password files read-only.
-+      userborn-immutable.configuration = {
-+        services.userborn.enable = lib.mkForce true;
-+        users.mutableUsers = lib.mkForce false;
-+        users.allowNoPasswordLogin = true;
-+        users.users.intruder.enable = true;
-+      };
-     };
-   };
- 
-@@ -158,5 +166,17 @@
-       with subtest("legacy import service can be excluded"):
-           switch("userborn-without-import")
-           machine.fail("systemctl cat userborn-import-legacy.service")
-+
-+      with subtest("legacy import reruns over read-only password files"):
-+          switch("userborn-immutable")
-+          machine.succeed("findmnt --noheadings --options ro /etc/group")
-+          machine.succeed(
-+              "sed -i 's/^{/{\"phantom\":4242,/' /var/lib/nixos/gid-map",
-+              "rm /etc/previous-userborn.json",
-+          )
-+          machine.succeed("systemctl restart userborn-import-legacy.service")
-+          machine.wait_for_unit("userborn.service")
-+          t.assertEqual(machine.succeed("getent group phantom").strip(), "phantom:x:4242:")
-+          machine.succeed("findmnt --noheadings --options ro /etc/group")
-     '';
+             automount.configuration = {
+               virtualisation.fileSystems."/testauto" = {
+                 device = "tmpfs";
+@@ -1095,6 +1097,10 @@ in
+           assert_lacks(out, "\nrestarting the following units:")
+           assert_lacks(out, "\nstarting the following units:")
+           assert_lacks(out, "the following new units were started:")
++          # API file systems have no mount unit to reload
++          switch_to_specialisation("${machine}", "")
++          out = switch_to_specialisation("${machine}", "runSizeModified")
++          assert_lacks(out, "reloading the following units:")
+           # add an automount
+           out = switch_to_specialisation("${machine}", "automount")
+           assert_lacks(out, "stopping the following units:")
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+index e242ee56c796..06437e780eaf 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+@@ -1013,14 +1013,19 @@ impl MigrationAction {
  }
+ 
+ fn unit_is_active(conn: &LocalConnection, unit: &str) -> Result<bool> {
+-    let unit_object_path = conn
++    // fstab entries for API file systems like /run have no mount unit.
++    let unit_object_path = match conn
+         .with_proxy(
+             "org.freedesktop.systemd1",
+             "/org/freedesktop/systemd1",
+             Duration::from_millis(5000),
+         )
+         .get_unit(unit)
+-        .with_context(|| format!("Failed to get unit {unit}"))?;
++    {
++        Ok(path) => path,
++        Err(err) if err.name() == Some("org.freedesktop.systemd1.NoSuchUnit") => return Ok(false),
++        Err(err) => return Err(err).with_context(|| format!("Failed to get unit {unit}")),
++    };
+ 
+     let active_state: String = conn
+         .with_proxy(
