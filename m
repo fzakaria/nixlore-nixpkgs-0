@@ -1,15 +1,17 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-media-driver: allow disabling unfree code, fix license
-Date: Sat, 28 Nov 2026 08:17:40 +0000
-Message-ID: <587674.c7236489301@nixpkgs.nixlore.dev>
-In-Reply-To: <587674@nixpkgs.nixlore.dev>
-References: <587674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nuitka: 4.2.2 -> 4.4
+Date: Sun, 29 Nov 2026 18:53:34 +0000
+Message-ID: <587705.r6104292031@nixpkgs.nixlore.dev>
+In-Reply-To: <587705@nixpkgs.nixlore.dev>
+References: <587705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587674#issuecomment-7236489301
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587705#pullrequestreview-6104292031
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 We good? Or would you prefer I reword the docs?
+Approved.
+
+Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
