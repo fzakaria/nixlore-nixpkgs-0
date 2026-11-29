@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] swiftPackages.swift-asn1: 1.7.4 -> 1.7.5
-Date: Sun, 29 Nov 2026 01:10:59 +0000
-Message-ID: <594825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.swift-asn1: 1.7.4 -> 1.7.5
+Date: Sun, 29 Nov 2026 01:11:00 +0000
+Message-ID: <594825.patch.691eec68bc4d@nixpkgs.nixlore.dev>
+In-Reply-To: <594825@nixpkgs.nixlore.dev>
+References: <594825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594825/commits/691eec68bc4d7644df187bf9ab9ddf481ddf335f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593563.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 999464c8ee0185f713256fa44bbadf00fd1a7adf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594825
-base-commit: e71a95bb34b539511611e55d67eae4b3b25a4027
+ .../compilers/swift/by-name/sw/swift-asn1/package.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
+index 39b4d5aa5d0f..8888d02645b4 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
+@@ -18,7 +18,7 @@ in
+ # Swift-ASN1 is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swift-asn1";
+-  version = "1.7.4";
++  version = "1.7.5";
+ 
+   outputs = [
+     "out"
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "apple";
+     repo = "swift-asn1";
+     tag = finalAttrs.version;
+-    hash = "sha256-oCy/c6UXUgM/dLf054kvkOtVtUXMCdFDRJwWIfhdlGc=";
++    hash = "sha256-zSCZMP7uJq4M1IuM+lzUmyXHtBQms2UoaeWIUgnbVLA=";
+   };
+ 
+   postPatch = ''
