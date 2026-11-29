@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.tibber_local: 2026.11.1 -> 2026.11.3
-Date: Sun, 29 Nov 2026 18:56:37 +0000
-Message-ID: <595174.patch.48f29b4f3f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <595174@nixpkgs.nixlore.dev>
-References: <595174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] adguardhome: 0.107.80 -> 1.0.0
+Date: Sun, 29 Nov 2026 19:07:54 +0000
+Message-ID: <595175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595174/commits/48f29b4f3f3ceb419749f562d52def1ec040ac90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/tibber_local/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594960.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-index be46c2d88ce7..804dad678415 100644
---- a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "marq24";
-   domain = "tibber_local";
--  version = "2026.11.1";
-+  version = "2026.11.3";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-tibber-pulse-local";
-     tag = version;
--    hash = "sha256-j9LZJn0aLve+wTUEro8KbmxsGL8d2xXP2dF1GQQT1CA=";
-+    hash = "sha256-D4sSpzZSAnBhNmf7ZjQ0MjgBQ28Y3+c0Gwm2piym40M=";
-   };
- 
-   dependencies = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595175
+base-commit: 6154895daf30769783dd092fe98c696b19dd43a7
