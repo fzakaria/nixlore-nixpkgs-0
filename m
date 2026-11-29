@@ -1,44 +1,24 @@
-From: "Andreas" <asamonik@student.tugraz.at>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expresslrs-configurator: add Python to runtime PATH
-Date: Sun, 29 Nov 2026 21:38:42 +0000
-Message-ID: <595239.patch.1d480e41a529@nixpkgs.nixlore.dev>
-In-Reply-To: <595239@nixpkgs.nixlore.dev>
-References: <595239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] treewide: remove stale pkgs/games references
+Date: Sun, 29 Nov 2026 21:40:46 +0000
+Message-ID: <595240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595239/commits/1d480e41a529667943c63e74c17f234fcc11b6dc
-X-GitHub-Login: asamonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/expresslrs-configurator/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #595104.
 
-diff --git a/pkgs/by-name/ex/expresslrs-configurator/package.nix b/pkgs/by-name/ex/expresslrs-configurator/package.nix
-index 2074b1c224fd..d07956088e66 100644
---- a/pkgs/by-name/ex/expresslrs-configurator/package.nix
-+++ b/pkgs/by-name/ex/expresslrs-configurator/package.nix
-@@ -8,6 +8,7 @@
-   electron,
-   asar,
-   git,
-+  python3,
- }:
- 
- let
-@@ -65,7 +66,12 @@ stdenv.mkDerivation {
- 
-     makeWrapper '${lib.getExe electron}' "$out/bin/${pname}" \
-       --add-flags "$out/${resourcesPath}/app.asar" \
--      --prefix PATH : ${lib.makeBinPath [ git ]} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          git
-+          python3
-+        ]
-+      } \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ (lib.getLib stdenv.cc.cc) ]} \
-       --set ELECTRON_OVERRIDE_DIST_PATH "${electron}/lib/electron" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595240
+base-commit: 2c3977c4136ac3d5ef50a09d0124986e9e4ad2a4
