@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gyroflow: 1.7.0 -> 1.7.1
-Date: Sun, 29 Nov 2026 03:25:35 +0000
-Message-ID: <594861.patch.79b542478fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <594861@nixpkgs.nixlore.dev>
-References: <594861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ci/github-script: Change committers link in merge-bot checklist
+Date: Sun, 29 Nov 2026 03:25:44 +0000
+Message-ID: <594862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594861/commits/79b542478fd9f759c0aa6747d98ee6d951cedafc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594862
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gy/gyroflow/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #587398.
 
-diff --git a/pkgs/by-name/gy/gyroflow/package.nix b/pkgs/by-name/gy/gyroflow/package.nix
-index 9ef401876b36..d24266d40c2d 100644
---- a/pkgs/by-name/gy/gyroflow/package.nix
-+++ b/pkgs/by-name/gy/gyroflow/package.nix
-@@ -33,16 +33,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gyroflow";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "gyroflow";
-     repo = "gyroflow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eZ87AurjMyHlijILbIMvtmMlLy9ufMNxuqigKGerImQ=";
-+    hash = "sha256-Mt/u2GjOA8LznoctpfuasaHGvTW0qrmPRsyqzsQwyU4=";
-   };
- 
--  cargoHash = "sha256-bVX1NzDJfC/j6BWsDSr6gqW0MmOWRN72c9lgwOzvSZw=";
-+  cargoHash = "sha256-PV7JkzhbGqYF8fU1++LZfK1id4E4k5CWGoWRwBL3LGA=";
- 
-   __structuredAttrs = true;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594862
+base-commit: c1859f83d0a6562adcc8a9c636bcf85a45590289
