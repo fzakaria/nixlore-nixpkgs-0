@@ -1,15 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: systemdMinimal -> systemdLibs in buildInputs
-Date: Sat, 28 Nov 2026 14:39:58 +0000
-Message-ID: <588329.merged.1795876798@nixpkgs.nixlore.dev>
-In-Reply-To: <588329@nixpkgs.nixlore.dev>
-References: <588329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impactor: fix darwin build
+Date: Sun, 29 Nov 2026 11:00:05 +0000
+Message-ID: <588389.rc4731104296@nixpkgs.nixlore.dev>
+In-Reply-To: <588389.patch.dbbb87d2502f@nixpkgs.nixlore.dev>
+References: <588389@nixpkgs.nixlore.dev> <588389.patch.dbbb87d2502f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588329
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588389#discussion_r4731104296
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3801d599befbaefc29085d166aa8ea38687081a5.
+> diff --git a/pkgs/by-name/im/impactor/package.nix b/pkgs/by-name/im/impactor/package.nix
+> @@ -68,8 +75,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          chmod +x dist/Impactor.app/Contents/MacOS/Impactor
+>          strip dist/Impactor.app/Contents/MacOS/Impactor
+>  
+> -        /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
+> -        /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
+> +        ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
+
+Put in `nativeBuildInputs` and call the executable directly here.
