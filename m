@@ -1,51 +1,51 @@
-From: "Lonny Wong" <lonnywong@qq.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trzsz-ssh, tsshd: add lonnywong to maintainers
-Date: Sun, 29 Nov 2026 07:20:05 +0000
-Message-ID: <594923.patch.0e031df9c6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <594923@nixpkgs.nixlore.dev>
-References: <594923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [backport release-26.05] aws-sam-cli: 1.160.0 -> 1.172.1
+Date: Sun, 29 Nov 2026 07:31:47 +0000
+Message-ID: <594924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594923/commits/0e031df9c6ff132f46756c96e90b3aad6c735952
-X-GitHub-Login: lonnywong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594924
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trzsz-ssh/package.nix | 5 ++++-
- pkgs/by-name/ts/tsshd/package.nix     | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Fixes CVE-2026-115414 (GHSA-44mq-wjrh-vpj6)
 
-diff --git a/pkgs/by-name/tr/trzsz-ssh/package.nix b/pkgs/by-name/tr/trzsz-ssh/package.nix
-index 7468e2cf31a0..f73b036f3392 100644
---- a/pkgs/by-name/tr/trzsz-ssh/package.nix
-+++ b/pkgs/by-name/tr/trzsz-ssh/package.nix
-@@ -38,7 +38,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://trzsz.github.io/tssh";
-     changelog = "https://github.com/trzsz/trzsz-ssh/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ wineee ];
-+    maintainers = with lib.maintainers; [
-+      wineee
-+      lonnywong
-+    ];
-     mainProgram = "tssh";
-   };
- })
-diff --git a/pkgs/by-name/ts/tsshd/package.nix b/pkgs/by-name/ts/tsshd/package.nix
-index 11324869fc8e..c1b2c52fe16b 100644
---- a/pkgs/by-name/ts/tsshd/package.nix
-+++ b/pkgs/by-name/ts/tsshd/package.nix
-@@ -50,7 +50,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://trzsz.github.io/tsshd";
-     changelog = "https://github.com/trzsz/tsshd/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ljxfstorm ];
-+    maintainers = with lib.maintainers; [
-+      ljxfstorm
-+      lonnywong
-+    ];
-     mainProgram = "tsshd";
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594924
+base-commit: e2ef3848e5138577683c393277b9f559d1da7bca
