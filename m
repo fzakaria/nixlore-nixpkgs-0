@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: fix Qt IM module handling in Linux wrapper
-Date: Sun, 29 Nov 2026 09:35:17 +0000
-Message-ID: <592954.merged.1795944917@nixpkgs.nixlore.dev>
-In-Reply-To: <592954@nixpkgs.nixlore.dev>
-References: <592954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubiswitch: 0.18 -> 0.19
+Date: Sun, 29 Nov 2026 14:36:00 +0000
+Message-ID: <592947.c7257428943@nixpkgs.nixlore.dev>
+In-Reply-To: <592947@nixpkgs.nixlore.dev>
+References: <592947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592954
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592947#issuecomment-7257428943
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdf1d74604cc3f4127ad4ff2d2f1339494f4fe1a.
+> Thank you for following up on this pull request. How did you re-built and test this app locally on your machine? Which commands did you use?
+
+I ran:
+```
+nix run nixpkgs#nixpkgs-review -- pr 592947
+```
+
+then, 
+```
+R=~/.cache/nixpkgs-review/pr-592947/results/yubiswitch-aarch64-darwin
+codesign --verify --deep --strict $R/Applications/yubiswitch.app && echo "SIGNATURE OK" # it echoed "SIGNATURE OK"
+open $R/Applications/yubiswitch.app
+```
