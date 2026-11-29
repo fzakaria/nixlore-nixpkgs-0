@@ -1,70 +1,51 @@
-From: "cepe" <cepe@users.noreply.github.com>
+From: =?utf-8?q?Pawe=C5=82_Chwa=C5=82a?= <pawel.chwala@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jellyfin: write transcoding.deleteSegments to encoding.xml
-Date: Sun, 29 Nov 2026 19:28:26 +0000
-Message-ID: <595182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jellyfin: write transcoding.deleteSegments to encoding.xml
+Date: Sun, 29 Nov 2026 19:28:27 +0000
+Message-ID: <595182.patch.35a90fe60b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <595182@nixpkgs.nixlore.dev>
+References: <595182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595182/commits/35a90fe60b0c296b2d29ee04e127cbef1e781ebc
 X-GitHub-Login: cepe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.jellyfin.transcoding.deleteSegments` is declared (default `true`) but never used: the
-generated `encoding.xml` has no `EnableSegmentDeletion`. With `forceEncodingConfig = true`, Jellyfin
-then falls back to its own default (`false`), whatever the option is set to.
+The option was declared but never written, so with forceEncodingConfig
+segment deletion stayed off whatever it was set to. Jellyfin only reads a
+stream-copy remux at 10 times the playback speed (-readrate 10) when
+segment deletion is on; without it ffmpeg remuxes the whole file at once.
 
-This matters beyond disk usage. Jellyfin adds `-readrate 10` to a stream-copy HLS remux
-(`-codec:v:0 copy`) only when segment deletion is on (`GetInputModifier` in
-`MediaBrowser.Controller/MediaEncoding/EncodingHelper.cs`). Without it, ffmpeg remuxes the whole
-file into the transcode directory at full disk speed.
-
-I hit this on Jellyfin 12.4 (NixOS 26.11) with an LG webOS client, which gets an MKV-to-HLS remux.
-ffmpeg wrote a ~30 GB film to the transcode directory within minutes, the disk saturated (I/O
-pressure around 90 %), and playback stuttered. With `<EnableSegmentDeletion>true</EnableSegmentDeletion>`
-in `encoding.xml`, the same remux runs with `-readrate 10 -readrate_catchup 1000` and the disk stays
-idle.
-
-The change writes the option next to `EnableThrottling`, and the existing `forceEncodingConfig`
-machine in `nixosTests.jellyfin` now checks that it reaches `encoding.xml`. Users with
-`forceEncodingConfig = true` and the default `deleteSegments = true` will get segment deletion
-turned on, which is what the option has always promised.
-
-The same kind of gap was fixed before for `hardwareDecodingCodecs.hevc10bit` (#517352).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.jellyfin` passes. Run on `nixos-26.11`
-    (113c616) with this change applied, as that revision is fully cached; the changed lines of the
-    module and the test are the same on `master`.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-A backport to `release-26.11` would help users there, as Jellyfin 12 is new in that release.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-
+Co-authored-by: Claude <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595182
-base-commit: ff7f7f5c903d2ce4bace514feb43f87d600cae03
+ nixos/modules/services/misc/jellyfin.nix | 1 +
+ nixos/tests/jellyfin.nix                 | 3 +++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 7859144c81ae..482cb2050090 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -53,6 +53,7 @@ let
+         if cfg.transcoding.threadCount != null then toString cfg.transcoding.threadCount else "-1"
+       }</EncodingThreadCount>
+       <EnableThrottling>${boolToString cfg.transcoding.throttleTranscoding}</EnableThrottling>
++      <EnableSegmentDeletion>${boolToString cfg.transcoding.deleteSegments}</EnableSegmentDeletion>
+       <EnableTonemapping>${boolToString cfg.transcoding.enableToneMapping}</EnableTonemapping>
+       <EnableSubtitleExtraction>${boolToString cfg.transcoding.enableSubtitleExtraction}</EnableSubtitleExtraction>
+       <H264Crf>${toString cfg.transcoding.h264Crf}</H264Crf>
+diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
+index 3c89460ff18c..cbda03e5fcfd 100644
+--- a/nixos/tests/jellyfin.nix
++++ b/nixos/tests/jellyfin.nix
+@@ -120,6 +120,9 @@
+           # Verify encoding.xml exists
+           machineWithForceConfig.succeed("test -f /var/lib/jellyfin/config/encoding.xml")
+ 
++          # Verify transcoding.deleteSegments (default true) is written
++          machineWithForceConfig.succeed("grep -q '<EnableSegmentDeletion>true</EnableSegmentDeletion>' /var/lib/jellyfin/config/encoding.xml")
++
+           # Stop service before modifying config
+           machineWithForceConfig.succeed("systemctl stop jellyfin.service")
+ 
