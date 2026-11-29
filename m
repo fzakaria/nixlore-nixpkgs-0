@@ -1,17 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibusMinimal: fix cross compilation
-Date: Sun, 29 Nov 2026 20:03:22 +0000
-Message-ID: <593886.r6104558566@nixpkgs.nixlore.dev>
-In-Reply-To: <593886@nixpkgs.nixlore.dev>
-References: <593886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Include nasm only when targeting x86 arch
+Date: Sun, 29 Nov 2026 20:37:21 +0000
+Message-ID: <593902.r6104683911@nixpkgs.nixlore.dev>
+In-Reply-To: <593902@nixpkgs.nixlore.dev>
+References: <593902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593886#pullrequestreview-6104558566
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593902#pullrequestreview-6104683911
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
