@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solidcraft: 0.51.2 -> 0.52.0
-Date: Sun, 29 Nov 2026 15:35:44 +0000
-Message-ID: <595081.merged.1795966544@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 15:37:16 +0000
+Message-ID: <595081.r6103560161@nixpkgs.nixlore.dev>
 In-Reply-To: <595081@nixpkgs.nixlore.dev>
 References: <595081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595081#pullrequestreview-6103560161
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 197fa001f7f026584a6f6526d6c5fce06cb14875.
+Approved.
+
+Reviewed-by: cakeforcat <cakeforcat@users.noreply.github.com>
