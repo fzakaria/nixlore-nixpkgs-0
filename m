@@ -1,42 +1,52 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5: 2.2.0-unstable-2026-11-04 -> 2.3.0
-Date: Sun, 29 Nov 2026 19:16:53 +0000
-Message-ID: <595178.patch.8b09e670ec83@nixpkgs.nixlore.dev>
-In-Reply-To: <595178@nixpkgs.nixlore.dev>
-References: <595178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_proton-ge-bin:_GE-Proton11-14_=E2=88=92>_GE-Proton1?= =?utf-8?q?1-15?=
+Date: Sun, 29 Nov 2026 19:17:30 +0000
+Message-ID: <595179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595178/commits/8b09e670ec83f4a73d2426ab1cb2bf5970caf78d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595179
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdf5/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/GloriousEggroll/proton-ge-custom/compare/GE-Proton11-14...GE-Proton11-15
+Changelog: https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-15
 
-diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
-index 0179d3694556..70e4c80b5d6d 100644
---- a/pkgs/by-name/hd/hdf5/package.nix
-+++ b/pkgs/by-name/hd/hdf5/package.nix
-@@ -53,7 +53,7 @@ let
-   enableStatic = stdenv.hostPlatform.isStatic;
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.2.0-unstable-2026-11-04";
-+  version = "2.3.0";
-   pname =
-     "hdf5"
-     + lib.optionalString cppSupport "-cpp"
-@@ -64,8 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "HDFGroup";
-     repo = "hdf5";
--    rev = "3447b0b751c346c14098a2d72d2f2aec38c8b8a0";
--    hash = "sha256-JwEfwMn4CmLPI/4T41U4h4FaFMegYOcZwb2MU4klCQ8=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-0G5TOs20FxaoTsbZ/KMLp/T/b4f771j3QQmysjHZjtI=";
-   };
- 
-   __structuredAttrs = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595179
+base-commit: e5aa7a8d45f05aaf2842783b401eae0b2c0e11e9
