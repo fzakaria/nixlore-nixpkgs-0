@@ -1,13 +1,13 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] burpsuite: package overhaul, modernization
-Date: Sun, 29 Nov 2026 15:59:07 +0000
-Message-ID: <586838.rc4732099602@nixpkgs.nixlore.dev>
-In-Reply-To: <586838.patch.dffea485cb50@nixpkgs.nixlore.dev>
-References: <586838@nixpkgs.nixlore.dev> <586838.patch.dffea485cb50@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 16:16:54 +0000
+Message-ID: <586838.rc4732159907@nixpkgs.nixlore.dev>
+In-Reply-To: <586838.rc4732099602@nixpkgs.nixlore.dev>
+References: <586838@nixpkgs.nixlore.dev> <586838.rc4732099602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#discussion_r4732099602
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#discussion_r4732159907
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    }
 > +    .${stdenvNoCC.hostPlatform.system} or null;
 
-`or null`, so does that really mean any platform is supported and chromium is completely optional? Below you're also checking for `chromiumPlatform != null`, potentially skipping the entire `buildPhase`, so is this expected to work and be usable on platforms that aren't listed here like darwin for example?
-
-(sorry if this is a stupid question, haven't used burpsuite in a while now)
+yes, on all other platforms the buildPhase is completely skipped and clicking the "open browser" button in burpsuite will return an error. Everything else will still work on unsupported platforms (e.g. darwin). The reason for that is that Burpsuite only allows the four systems: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin` for chromium, but the nixpkgs chromium package only supports `lib.platforms.linux`
