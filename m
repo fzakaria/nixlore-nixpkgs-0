@@ -1,37 +1,32 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] .github/labeler.yml: remove games rule
-Date: Sun, 29 Nov 2026 21:40:48 +0000
-Message-ID: <595240.patch.61c5e39f881e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sm64coopdx: remove outdated comment
+Date: Sun, 29 Nov 2026 21:40:49 +0000
+Message-ID: <595240.patch.ecc08eb65625@nixpkgs.nixlore.dev>
 In-Reply-To: <595240@nixpkgs.nixlore.dev>
 References: <595240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595240/commits/61c5e39f881e565223d57cafcf1b4c88f9f97fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595240/commits/ecc08eb65625901c199507a54eed873fca6b6dac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit b392ac69d2c536b79e6b00331981d3f505a65d26)
+(cherry picked from commit 9241878cd5947e1104509a55d5bf5bbb28628b2d)
 ---
- .github/labeler.yml | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/sm/sm64coopdx/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 266204e88ab5..483cfb6008d9 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -154,12 +154,6 @@
-               - pkgs/build-support/flutter/*.nix
-               - pkgs/development/compilers/flutter/**/*.nix
- 
--"6.topic: games":
--  - any:
--      - changed-files:
--          - any-glob-to-any-file:
--              - pkgs/games/**/*
--
- "6.topic: GNOME":
-   - any:
-       - changed-files:
+diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
+index 52464a3ea7d5..6f8710930d35 100644
+--- a/pkgs/by-name/sm/sm64coopdx/package.nix
++++ b/pkgs/by-name/sm/sm64coopdx/package.nix
+@@ -37,7 +37,6 @@ let
+       showRegionMessage = false;
+     }).romPath;
+ in
+-# note: there is a generic builder in pkgs/games/sm64ex/generic.nix that is meant to help build sm64ex and its forks; however sm64coopdx has departed significantly enough in its build that it doesn't make sense to use that other than the baseRom derivation
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sm64coopdx";
+   version = "1.5.1";
