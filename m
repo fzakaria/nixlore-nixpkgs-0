@@ -1,40 +1,24 @@
-From: =?utf-8?q?Oliver_J=C3=B5gar?= <me@treier.xyz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocp: fix aarch64-linux build
-Date: Sun, 29 Nov 2026 09:42:53 +0000
-Message-ID: <594963.patch.16af697d8a55@nixpkgs.nixlore.dev>
-In-Reply-To: <594963@nixpkgs.nixlore.dev>
-References: <594963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] tfupdate: fix build with Go 1.27
+Date: Sun, 29 Nov 2026 09:44:36 +0000
+Message-ID: <594964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594963/commits/16af697d8a557665e971d4814d62a9c99467cb0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594964
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 109f4c3eb9b901d2983922a1473161faca0cd617)
----
- pkgs/by-name/oc/ocp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #591837.
 
-diff --git a/pkgs/by-name/oc/ocp/package.nix b/pkgs/by-name/oc/ocp/package.nix
-index aa34b6060202..a38352c9a252 100644
---- a/pkgs/by-name/oc/ocp/package.nix
-+++ b/pkgs/by-name/oc/ocp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  buildPackages,
-   pkg-config,
-   xa,
-   perl,
-@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     xa
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594964
+base-commit: ffa768cf5bfd6abbf2b0ee9eb4e4660d32b5fd7f
