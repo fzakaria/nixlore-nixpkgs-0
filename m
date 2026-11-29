@@ -1,51 +1,74 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmountains: minor refactor; add ulysseszhan to maintainers
-Date: Sun, 29 Nov 2026 08:36:55 +0000
-Message-ID: <594945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmountains: minor refactor; add ulysseszhan to maintainers
+Date: Sun, 29 Nov 2026 08:36:56 +0000
+Message-ID: <594945.patch.fabee9bc0072@nixpkgs.nixlore.dev>
+In-Reply-To: <594945@nixpkgs.nixlore.dev>
+References: <594945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594945/commits/fabee9bc0072904318dd7c91f724f0afd79e5cc2
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#576945 (cc @iedame)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594945
-base-commit: eacd4cf5374d8382807418ca268d349febc6359c
+ pkgs/by-name/xm/xmountains/package.nix | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xm/xmountains/package.nix b/pkgs/by-name/xm/xmountains/package.nix
+index eb78769b7b99..cca538cb836b 100644
+--- a/pkgs/by-name/xm/xmountains/package.nix
++++ b/pkgs/by-name/xm/xmountains/package.nix
+@@ -6,6 +6,8 @@
+   libx11,
+   imake,
+   gccmakedep,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -19,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-xAXEa2QQgWR88o6Zx9ZtXXFYerJByqQ1FojaVkru/O8=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   buildInputs = [
+     xbitmaps
+     libx11
+@@ -29,13 +34,29 @@ stdenv.mkDerivation (finalAttrs: {
+     gccmakedep
+   ];
+ 
+-  installPhase = "install -Dm755 xmountains -t $out/bin";
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 xmountains -t $out/bin
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-h";
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "X11 based fractal landscape generator";
+     homepage = "https://spbooth.github.io/xmountains";
++    changelog = "https://github.com/spbooth/xmountains/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.hpndSellVariant;
+-    maintainers = with lib.maintainers; [ djanatyn ];
++    maintainers = with lib.maintainers; [
++      djanatyn
++      ulysseszhan
++    ];
+     mainProgram = "xmountains";
+   };
+ })
