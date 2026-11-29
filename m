@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marc55s" <Marc55s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: modernize
-Date: Sun, 29 Nov 2026 16:30:58 +0000
-Message-ID: <594772.merged.1795969858@nixpkgs.nixlore.dev>
-In-Reply-To: <594772@nixpkgs.nixlore.dev>
-References: <594772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.5.1 -> 2.8.0
+Date: Sun, 29 Nov 2026 16:43:42 +0000
+Message-ID: <594731.r6103807786@nixpkgs.nixlore.dev>
+In-Reply-To: <594731@nixpkgs.nixlore.dev>
+References: <594731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594772
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731#pullrequestreview-6103807786
+X-GitHub-Login: Marc55s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6336cd4919cc93075605aabdfb66c8736600d780.
+Approved.
+
+Built with nixpkgs-review on <x86_64-linux>.
+
+- `watchexec --version` matches the version in the PR
+- Ran it on one of my projects and works as expected
+- Checked the upstream changelog, nothing in it affects my usage
+
+No issues found.
+
+Reviewed-by: Marc55s <Marc55s@users.noreply.github.com>
