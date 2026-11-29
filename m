@@ -1,76 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtfutil: 0.51.0 -> 0.51.1
-Date: Sun, 29 Nov 2026 23:42:27 +0000
-Message-ID: <595267.c7264664546@nixpkgs.nixlore.dev>
-In-Reply-To: <595267@nixpkgs.nixlore.dev>
-References: <595267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pg_exporter: 1.6.0 -> 1.6.1
+Date: Sun, 29 Nov 2026 23:42:36 +0000
+Message-ID: <595293.c7264666425@nixpkgs.nixlore.dev>
+In-Reply-To: <595293@nixpkgs.nixlore.dev>
+References: <595293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595267#issuecomment-7264664546
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595293#issuecomment-7264666425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@bengsparks wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 595267`
-Commit: [`9401eae808c488019945eda7b6c0464b700f7710`](https://github.com/NixOS/nixpkgs/commit/9401eae808c488019945eda7b6c0464b700f7710) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9401eae808c488019945eda7b6c0464b700f7710..pull/595267/head))
-Merge: [`558f07ebf4c647914ad6ba3f36b25e9d986c90e8`](https://github.com/NixOS/nixpkgs/commit/558f07ebf4c647914ad6ba3f36b25e9d986c90e8)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46324112329/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5c1yi2bxicc7j5gxvqjdfpppj08s9n6i-wtfutil-0.51.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fgfmm0b1djli000clk5sqywl249zsldz-wtfutil-0.51.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7gibhn0nzsaskf1h849mn7gl50sg4n2g-wtfutil-0.51.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wtfutil
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wtfutil
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- wtfutil
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
