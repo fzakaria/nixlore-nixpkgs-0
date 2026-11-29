@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taradino-shareware: 20251222 -> 20261129
-Date: Sun, 29 Nov 2026 14:46:37 +0000
-Message-ID: <595066.patch.2660c4fc7da9@nixpkgs.nixlore.dev>
-In-Reply-To: <595066@nixpkgs.nixlore.dev>
-References: <595066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openresty: remove thoughtpolice and lblasc as maintainers
+Date: Sun, 29 Nov 2026 14:49:03 +0000
+Message-ID: <595067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595066/commits/2660c4fc7da9bf9b2967786489fd24e22a02890b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595067
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taradino/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+They were both asked in https://github.com/NixOS/nixpkgs/pull/580795#issuecomment-7062517351 whether they want to continue maintaining this package and there was no reply.
 
-diff --git a/pkgs/by-name/ta/taradino/package.nix b/pkgs/by-name/ta/taradino/package.nix
-index a6c749717895..7952b47c4ae2 100644
---- a/pkgs/by-name/ta/taradino/package.nix
-+++ b/pkgs/by-name/ta/taradino/package.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taradino" + lib.optionalString buildShareware "-shareware";
--  version = "20251222";
-+  version = "20261129";
- 
-   src = fetchFromGitHub {
-     owner = "fabiangreffrath";
-     repo = "taradino";
-     tag = finalAttrs.version;
--    hash = "sha256-nB6FNET9OCgK7xqku5gaXfuaIIhYPj8Lo03gINCZSFI=";
-+    hash = "sha256-Cbe/fLIPxhZ0E9XVmtLuyv+7j4iw1mbzy7O7Qgk6dcE=";
-   };
- 
-   strictDeps = true;
+The last interaction with the package i could find for @thoughtpolice is back in #105668 and for @lblasc it seems to be #337459.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595067
+base-commit: 2e2fcb70c7484866a1232c4eae5b88b3b0138c54
