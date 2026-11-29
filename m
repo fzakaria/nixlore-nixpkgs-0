@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 7.4-rc4 -> 7.4-rc5
-Date: Sun, 29 Nov 2026 23:45:47 +0000
-Message-ID: <595288.merged.1795995947@nixpkgs.nixlore.dev>
-In-Reply-To: <595288@nixpkgs.nixlore.dev>
-References: <595288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpdump: 2.00 -> 2.01
+Date: Sun, 29 Nov 2026 23:46:16 +0000
+Message-ID: <595248.r6105442660@nixpkgs.nixlore.dev>
+In-Reply-To: <595248@nixpkgs.nixlore.dev>
+References: <595248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595288
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595248#pullrequestreview-6105442660
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b9b43a99bcad83f15478e67a3f64ca3d47aae09.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
