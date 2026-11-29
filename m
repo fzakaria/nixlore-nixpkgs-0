@@ -1,55 +1,33 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mpv: restrict checks to Linux
-Date: Sun, 29 Nov 2026 17:23:11 +0000
-Message-ID: <595140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mpv: restrict checks to Linux
+Date: Sun, 29 Nov 2026 17:23:12 +0000
+Message-ID: <595140.patch.83c6dfd7f7f7@nixpkgs.nixlore.dev>
+In-Reply-To: <595140@nixpkgs.nixlore.dev>
+References: <595140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595140/commits/83c6dfd7f7f7f6a01eb9f6a4d1034e04c7b2c147
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most tests require `Xvfb` (only available in `nativeCheckInputs` on linux), and the remaining non-Xvfb tests call `mpv_initialize()`, which aborts with NSInvalidArgumentException in TouchBar / NSCoreUIImageRep on headless/sandboxed darwin builders.
-
-Hydra build: https://hydra.nixos.org/build/355801313 https://hydra.nixos.org/build/355801522
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595140
-base-commit: 95d8840747614b846a1e0ac118dc5e2693fa9121
+ pkgs/development/python-modules/mpv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mpv/default.nix b/pkgs/development/python-modules/mpv/default.nix
+index e914fb4c02da..517b394b87ff 100644
+--- a/pkgs/development/python-modules/mpv/default.nix
++++ b/pkgs/development/python-modules/mpv/default.nix
+@@ -33,6 +33,10 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ mpv ];
+ 
++  # Most tests require Xvfb (only available on Linux); the remaining non-Xvfb tests
++  # call mpv_initialize(), which aborts in TouchBar / NSCoreUIImageRep on Darwin
++  doCheck = stdenv.hostPlatform.isLinux;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pyvirtualdisplay
