@@ -1,42 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envfs: 1.3.0 -> 1.3.1
-Date: Sun, 29 Nov 2026 05:36:00 +0000
-Message-ID: <594895.patch.c5826c313255@nixpkgs.nixlore.dev>
-In-Reply-To: <594895@nixpkgs.nixlore.dev>
-References: <594895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: 3.9.1.89198 -> 3.9.2.89815
+Date: Sun, 29 Nov 2026 05:39:36 +0000
+Message-ID: <594889.c7251383965@nixpkgs.nixlore.dev>
+In-Reply-To: <594889@nixpkgs.nixlore.dev>
+References: <594889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594895/commits/c5826c31325543757714ea529e1b552fb00c7581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594889#issuecomment-7251383965
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/envfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/envfs/package.nix b/pkgs/by-name/en/envfs/package.nix
-index 0019e27de6da..8a8e53f3821a 100644
---- a/pkgs/by-name/en/envfs/package.nix
-+++ b/pkgs/by-name/en/envfs/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "envfs";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "envfs";
-     rev = finalAttrs.version;
--    hash = "sha256-+RDJKyzF3jx/D5L45RybzivMjHOYe1Y4rIw9Y1G2z+g=";
-+    hash = "sha256-fkjNjsCOLrs7/0l+01LdQObVq2TCQU+g3+Bm1cIOmVI=";
-   };
- 
--  cargoHash = "sha256-v3v0nGaBNCvDMVt6b5RqlgbW6uWiXHHwTGApX61abog=";
-+  cargoHash = "sha256-JdEff1ZF/y2zkeXseuoSqsj3fY42cUZmVlTYW7niPNQ=";
- 
-   postInstall = ''
-     ln -s envfs $out/bin/mount.envfs
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 594889`
+Commit: [`1e0da780a1eb340b73a08a2e8094ec8f113c431c`](https://github.com/NixOS/nixpkgs/commit/1e0da780a1eb340b73a08a2e8094ec8f113c431c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e0da780a1eb340b73a08a2e8094ec8f113c431c..pull/594889/head))
+Merge: [`cf9a87d7a184357c94e4cdf1baef5311acbd2b51`](https://github.com/NixOS/nixpkgs/commit/cf9a87d7a184357c94e4cdf1baef5311acbd2b51)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46229765271/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qdqr0i72nk34yrg5dn2w30yfdmvd93gr-jetbrains-toolbox-3.9.2.89815
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/d3xa0wkazfc4y5ybxpbjqg1w5xi8y2rv-jetbrains-toolbox-3.9.2.89815
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/52yiqj04wwcymfzrnxg68japqbcjf8ck-jetbrains-toolbox-3.9.2.89815
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains-toolbox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains-toolbox
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains-toolbox
