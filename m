@@ -1,75 +1,26 @@
-From: "Jinser Kafka" <aimer@purejs.icu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] egglog: 0.4.0 -> 3.0.0; add jinser to maintainers
-Date: Sun, 29 Nov 2026 07:34:42 +0000
-Message-ID: <594929.patch.0bdb4cffa9cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egglog: 0.4.0 -> 3.0.0
+Date: Sun, 29 Nov 2026 07:35:17 +0000
+Message-ID: <594929.r6101926884@nixpkgs.nixlore.dev>
 In-Reply-To: <594929@nixpkgs.nixlore.dev>
 References: <594929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594929/commits/0bdb4cffa9ccc09f4cce9c6a18712058f1c31bcc
-X-GitHub-Login: jetjinser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594929#pullrequestreview-6101926884
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2705.section.md |  2 ++
- pkgs/by-name/eg/egglog/package.nix   | 12 ++++++++----
- 2 files changed, 10 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index f1c47776f5a8..b0d3cef89d37 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -38,6 +38,8 @@
- 
- - `hpx` has been updated from 1.11.0 to 2.0.0. C++20 is now required, `tag_invoke` customization has been removed, and HPX's senders/receivers implementation has been replaced by [stdexec](https://github.com/NVIDIA/stdexec). See the [upstream release notes](https://docs.hpx.dev/latest/html/releases/whats_new_2_0_0.html).
- 
-+- `egglog` has been updated from 0.4.0 to 3.0.0, with breaking language changes. See the [upstream changelog](https://github.com/egraphs-good/egglog/blob/v3.0.0/CHANGELOG.md).
-+
- - `suitesparse` no longer builds GraphBLAS, LAGraph and Mongoose. Use `suitesparse-graphblas`, `suitesparse-lagraph` and `mongoose` instead.
- 
- - The default Android NDK version has been raised to 30, and the default SDK version to 37.
-diff --git a/pkgs/by-name/eg/egglog/package.nix b/pkgs/by-name/eg/egglog/package.nix
-index 23f0c3b369d1..da8d313350ba 100644
---- a/pkgs/by-name/eg/egglog/package.nix
-+++ b/pkgs/by-name/eg/egglog/package.nix
-@@ -2,23 +2,26 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "egglog";
--  version = "0.4.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "egraphs-good";
-     repo = "egglog";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-j+3qknmezKqHVxvfmG9oPFtWOzJsimGXYe5PWX694mI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TY7GsN2Jh1P6tAf65dOtwXuK5Yhj68wqaKrGCXM6uU0=";
-   };
- 
--  cargoHash = "sha256-gWccsWZCOucNP6M6cJqCMF8emwzqLXkaRm/huK4ARTs=";
-+  cargoHash = "sha256-ehjJ3wuhyvHR5LgrGWhwDVgBohIuIFXhLZ7x3akINhs=";
- 
-   useNextest = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Fixpoint reasoning system that unifies Datalog and equality saturation";
-     mainProgram = "egglog";
-@@ -26,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       XBagon
-+      jinser
-     ];
-   };
- })
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
