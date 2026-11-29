@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] llvmPackages.flang: fix build
-Date: Sun, 29 Nov 2026 11:05:28 +0000
-Message-ID: <594978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.27 -> 0.1.28
+Date: Sun, 29 Nov 2026 11:05:29 +0000
+Message-ID: <594925.c7254873260@nixpkgs.nixlore.dev>
+In-Reply-To: <594925@nixpkgs.nixlore.dev>
+References: <594925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594925#issuecomment-7254873260
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #588122.
+## :x: `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Command: `nixpkgs-review pr 594925`
+Commit: [`041110581c5f35769dd8c4fe64a0964251fa6294`](https://github.com/NixOS/nixpkgs/commit/041110581c5f35769dd8c4fe64a0964251fa6294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/041110581c5f35769dd8c4fe64a0964251fa6294..pull/594925/head))
+Merge: [`dcf08949b23b6a9ae8a87205ffd832031f82fd8c`](https://github.com/NixOS/nixpkgs/commit/dcf08949b23b6a9ae8a87205ffd832031f82fd8c)
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/46255075958/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594978
-base-commit: 4d50d69dbfacd5f2d8070cffd33d7cbbccb9cdfd
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trzsz-ssh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trzsz-ssh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- trzsz-ssh
