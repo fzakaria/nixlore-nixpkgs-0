@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ErmitaVulpe" <emily.wilczek@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] surge-downloader: 0.12.4 -> 0.13.0
-Date: Sun, 29 Nov 2026 21:50:30 +0000
-Message-ID: <595245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surge-downloader: 0.12.4 -> 0.13.0
+Date: Sun, 29 Nov 2026 21:50:31 +0000
+Message-ID: <595245.patch.ca1ec155769e@nixpkgs.nixlore.dev>
+In-Reply-To: <595245@nixpkgs.nixlore.dev>
+References: <595245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595245/commits/ca1ec155769ef036d384026ebe9edc83610799fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594343.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d7e8c4687ead37e8b10fe41aac8e9b526b539297)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595245
-base-commit: 59676ce09863b007c78f04e2f743ff1abde78e80
+ pkgs/by-name/su/surge-downloader/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/surge-downloader/package.nix b/pkgs/by-name/su/surge-downloader/package.nix
+index 1e125632edac..54d57e6a933a 100644
+--- a/pkgs/by-name/su/surge-downloader/package.nix
++++ b/pkgs/by-name/su/surge-downloader/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "surge-downloader";
+-  version = "0.12.4";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SurgeDM";
+     repo = "Surge";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/i6MBfi0Btl32Wz3iVU9QjTf7Y3xOodiXJ6Ix/dcCQU=";
++    hash = "sha256-CoAkTKhnQXiq4x4xYajgx3dTw9/dxOzwBgRMXlOBv54=";
+   };
+ 
+-  vendorHash = "sha256-+L0Pq4+d5rgVsoV17991TWkloEFg7ohde6UCpl0NBlY=";
++  vendorHash = "sha256-STf2NB5HkWBmTwJSotuWgvQY3zS8vAE0qRRjO/haTsg=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -45,6 +45,7 @@ buildGoModule (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __darwinAllowLocalNetworking = true;
+   __structuredAttrs = true;
+ 
+   meta = {
