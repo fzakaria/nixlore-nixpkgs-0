@@ -1,17 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] blender: 5.2.3 -> 5.3.1
-Date: Sat, 28 Nov 2026 04:35:03 +0000
-Message-ID: <583448.r6095829256@nixpkgs.nixlore.dev>
-In-Reply-To: <583448@nixpkgs.nixlore.dev>
-References: <583448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.mergecal: 0.6.1 -> 0.6.2
+Date: Sun, 29 Nov 2026 14:24:02 +0000
+Message-ID: <595056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583448#pullrequestreview-6095829256
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #594973.
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595056
+base-commit: 533beb7fe2769d29e1f928ae78e36b54437a688f
