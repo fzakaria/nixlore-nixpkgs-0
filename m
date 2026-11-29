@@ -1,19 +1,15 @@
-From: "lonnywong" <lonnywong@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.27 -> 0.1.28
-Date: Sun, 29 Nov 2026 15:51:13 +0000
-Message-ID: <594925.c7258419476@nixpkgs.nixlore.dev>
-In-Reply-To: <594925@nixpkgs.nixlore.dev>
-References: <594925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vallox-websocket-api: 6.1.0 -> 7.0.0
+Date: Sun, 29 Nov 2026 15:54:17 +0000
+Message-ID: <595006.merged.1795967657@nixpkgs.nixlore.dev>
+In-Reply-To: <595006@nixpkgs.nixlore.dev>
+References: <595006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594925#issuecomment-7258419476
-X-GitHub-Login: lonnywong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595006
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EpicEric 
-
-I’ve added `__darwinAllowLocalNetworking = true` to the package definition to allow the tests to bind to localhost on Darwin.
-
-Could you rerun `nixpkgs-review` against the latest commit? Thanks!
+Merged into master as 818e9a4af8a005bde2eb1f2c113567e5091503eb.
