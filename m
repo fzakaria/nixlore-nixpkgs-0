@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vollate" <vollate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pythonMetadataCheckHook: also check applications and non-pyproject packages
-Date: Wed, 25 Nov 2026 19:02:47 +0000
-Message-ID: <586294.merged.1795633367@nixpkgs.nixlore.dev>
-In-Reply-To: <586294@nixpkgs.nixlore.dev>
-References: <586294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-singbox: 1.28.1 -> 1.29.0
+Date: Sun, 29 Nov 2026 06:15:16 +0000
+Message-ID: <586322.c7251742084@nixpkgs.nixlore.dev>
+In-Reply-To: <586322@nixpkgs.nixlore.dev>
+References: <586322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586294
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586322#issuecomment-7251742084
+X-GitHub-Login: vollate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 8d5a8ba7d24abdf63afd34fd0f5f0b199138997e.
+Hi @pbsds , since you merged the last few gui-for-singbox updates, could you take a look at this one when you have a chance? Thanks!
