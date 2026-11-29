@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce-fast: 0-unstable-2026-10-30 -> 0-unstable-2026-11-27
-Date: Sun, 29 Nov 2026 20:33:48 +0000
-Message-ID: <595061.c7262179988@nixpkgs.nixlore.dev>
-In-Reply-To: <595061@nixpkgs.nixlore.dev>
-References: <595061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pce: 0-unstable-2026-11-17 -> 0-unstable-2026-11-22
+Date: Sun, 29 Nov 2026 20:33:50 +0000
+Message-ID: <595095.c7262180436@nixpkgs.nixlore.dev>
+In-Reply-To: <595095@nixpkgs.nixlore.dev>
+References: <595095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595061#issuecomment-7262179988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595095#issuecomment-7262180436
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
