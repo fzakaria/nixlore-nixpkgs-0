@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] lazytrivy: fix build with Go 1.26
-Date: Sun, 29 Nov 2026 09:39:58 +0000
-Message-ID: <594961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazytrivy: fix build with Go 1.26
+Date: Sun, 29 Nov 2026 09:39:59 +0000
+Message-ID: <594961.patch.65a5c8aa9b51@nixpkgs.nixlore.dev>
+In-Reply-To: <594961@nixpkgs.nixlore.dev>
+References: <594961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594961/commits/65a5c8aa9b5143dc5f3aab424bf998bcb44e6130
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593267.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 0666df502b5a95b1ec04dbfcb1b6b843faa06ee8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594961
-base-commit: ffa768cf5bfd6abbf2b0ee9eb4e4660d32b5fd7f
+ pkgs/by-name/la/lazytrivy/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/la/lazytrivy/package.nix b/pkgs/by-name/la/lazytrivy/package.nix
+index 2b7def586192..ec726329759e 100644
+--- a/pkgs/by-name/la/lazytrivy/package.nix
++++ b/pkgs/by-name/la/lazytrivy/package.nix
+@@ -1,13 +1,14 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo126Module,
+   fetchFromGitHub,
+   makeWrapper,
+   trivy,
+   nix-update-script,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++# trivy < 0.75 does not build with Go 1.27: https://github.com/aquasecurity/trivy/pull/11127
++buildGo126Module (finalAttrs: {
+   pname = "lazytrivy";
+   version = "1.4.2";
+ 
