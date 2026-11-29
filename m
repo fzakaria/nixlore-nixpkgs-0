@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sshfs: 2026.8.0 -> 2026.11.0
-Date: Sun, 29 Nov 2026 17:17:45 +0000
-Message-ID: <594975.merged.1795972665@nixpkgs.nixlore.dev>
-In-Reply-To: <594975@nixpkgs.nixlore.dev>
-References: <594975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 4.1.26 -> 4.1.28
+Date: Sun, 29 Nov 2026 18:46:42 +0000
+Message-ID: <594928.r6104262599@nixpkgs.nixlore.dev>
+In-Reply-To: <594928@nixpkgs.nixlore.dev>
+References: <594928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594975
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594928#pullrequestreview-6104262599
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 070ea19c5afc1ddf81ffc6b86276502e3eb368d8.
+Approved.
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
