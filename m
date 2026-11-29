@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashbeam: init at 0.7.2
-Date: Sat, 28 Nov 2026 13:05:28 +0000
-Message-ID: <576756.c7239683249@nixpkgs.nixlore.dev>
-In-Reply-To: <576756@nixpkgs.nixlore.dev>
-References: <576756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: 1.44.21 -> 1.46.1
+Date: Sun, 29 Nov 2026 06:59:18 +0000
+Message-ID: <576559.rc4730406098@nixpkgs.nixlore.dev>
+In-Reply-To: <576559.patch.8773b848e345@nixpkgs.nixlore.dev>
+References: <576559@nixpkgs.nixlore.dev> <576559.patch.8773b848e345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756#issuecomment-7239683249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576559#discussion_r4730406098
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
+> @@ -2,92 +2,85 @@
+> [...]
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +
+> +    $out/bin/aws --version | grep "${finalAttrs.version}"
+> +
+> +    runHook postInstallCheck
+> +  '';
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8085
+```suggestion
+```
+
+This installCheckPhase is not needed anymore (duplicate) with the versionCheckHook.
