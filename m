@@ -1,15 +1,22 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 361.261006.0 -> 368.261109.0
-Date: Sat, 28 Nov 2026 20:25:33 +0000
-Message-ID: <578432.closed.1795897533@nixpkgs.nixlore.dev>
-In-Reply-To: <578432@nixpkgs.nixlore.dev>
-References: <578432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] twenty: init at 2.65.0
+Date: Sun, 29 Nov 2026 00:51:26 +0000
+Message-ID: <578427.c7248399366@nixpkgs.nixlore.dev>
+In-Reply-To: <578427@nixpkgs.nixlore.dev>
+References: <578427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578432
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578427#issuecomment-7248399366
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased to pull in a couple of nice fixes which allows us to have an `updateScript` now!
+
+- https://github.com/NixOS/nixpkgs/pull/591720
+- https://github.com/NixOS/nixpkgs/pull/591736
+
+This does require the not-yet-merged https://github.com/NixOS/nixpkgs/pull/594808.
+
+Also added `--use-github-releases` to the nix-update invocation, as upstream seems to tag releases a little while before *actually* releasing them.
