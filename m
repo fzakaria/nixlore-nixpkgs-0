@@ -1,55 +1,59 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xenia-canary: 0-unstable-2026-11-08 -> 0-unstable-2026-11-29
-Date: Sun, 29 Nov 2026 11:47:43 +0000
-Message-ID: <594998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xenia-canary: 0-unstable-2026-11-08 -> 0-unstable-2026-11-29
+Date: Sun, 29 Nov 2026 11:47:44 +0000
+Message-ID: <594998.patch.19124c9d5b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <594998@nixpkgs.nixlore.dev>
+References: <594998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594998/commits/19124c9d5b5e6cb404c855fcc626eb89e606eb2e
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/xenia-canary/2026-11-22.log
-
-Latest now uses `sdl3` so the update bot was unable to update.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594998
-base-commit: 9338b751604bf83a7084698ef0d12d3500b82dfc
+ pkgs/by-name/xe/xenia-canary/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
+index e29978b98af5..b8f3d050c0d6 100644
+--- a/pkgs/by-name/xe/xenia-canary/package.nix
++++ b/pkgs/by-name/xe/xenia-canary/package.nix
+@@ -3,7 +3,7 @@
+   python3,
+   gtk3,
+   lz4,
+-  SDL2,
++  sdl3,
+   pkg-config,
+   vulkan-loader,
+   ninja,
+@@ -33,14 +33,14 @@ let
+ in
+ llvmPackages_20.stdenv.mkDerivation {
+   pname = "xenia-canary";
+-  version = "0-unstable-2026-11-08";
++  version = "0-unstable-2026-11-29";
+ 
+   src = fetchFromGitHub {
+     owner = "xenia-canary";
+     repo = "xenia-canary";
+     fetchSubmodules = true;
+-    rev = "cf206a3bdc4ffdfb22dbcfda99f777ab8d286f1d";
+-    hash = "sha256-TOABxKnU5zLryNDXjKVM79g7WgYSWJ7zNYBSza7lp+g=";
++    rev = "1650ca70437245b312d24af5a1bd7d415e73297b";
++    hash = "sha256-9OnU7h3qeEbwRP4N65COOi1w94MnZMOXbyab21dIh5M=";
+   };
+ 
+   dontConfigure = true;
+@@ -67,7 +67,7 @@ llvmPackages_20.stdenv.mkDerivation {
+   buildInputs = [
+     gtk3
+     lz4
+-    SDL2
++    sdl3
+   ];
+ 
+   buildPhase = ''
