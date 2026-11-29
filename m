@@ -1,19 +1,15 @@
-From: "kunkka19xx" <kunkka19xx@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lookapp: 0.7.5 -> 0.7.6
-Date: Sun, 29 Nov 2026 13:17:59 +0000
-Message-ID: <595014.r6103040847@nixpkgs.nixlore.dev>
-In-Reply-To: <595014@nixpkgs.nixlore.dev>
-References: <595014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.alarmo: 1.10.19 -> 1.10.20
+Date: Sun, 29 Nov 2026 13:22:20 +0000
+Message-ID: <595029.merged.1795958540@nixpkgs.nixlore.dev>
+In-Reply-To: <595029@nixpkgs.nixlore.dev>
+References: <595029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595014#pullrequestreview-6103040847
-X-GitHub-Login: kunkka19xx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595029
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks. LGTM
-
-Reviewed-by: kunkka19xx <kunkka19xx@users.noreply.github.com>
+Merged into master as 6e5ee7a764864c41c126ab8123419dfd0398bc86.
