@@ -1,97 +1,53 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 3.0.2.5780 -> 3.1.0.5799
-Date: Sun, 29 Nov 2026 21:26:15 +0000
-Message-ID: <595233.patch.c3c5f916f554@nixpkgs.nixlore.dev>
-In-Reply-To: <595233@nixpkgs.nixlore.dev>
-References: <595233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openobserve: 1.1.2 -> 1.2.0
+Date: Sun, 29 Nov 2026 21:28:17 +0000
+Message-ID: <595234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595233/commits/c3c5f916f55497157ab28cbbe12957ce0a8844de
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595234
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Prowlarr/Prowlarr/releases/tag/v3.1.0.5799
----
- pkgs/by-name/pr/prowlarr/deps.json   | 20 ++++++++++----------
- pkgs/by-name/pr/prowlarr/package.nix |  4 ++--
- 2 files changed, 12 insertions(+), 12 deletions(-)
+Release notes: https://github.com/openobserve/openobserve/releases/tag/v1.2.0
 
-diff --git a/pkgs/by-name/pr/prowlarr/deps.json b/pkgs/by-name/pr/prowlarr/deps.json
-index fe4492944805..d091cf84d401 100644
---- a/pkgs/by-name/pr/prowlarr/deps.json
-+++ b/pkgs/by-name/pr/prowlarr/deps.json
-@@ -1,8 +1,8 @@
- [
-   {
-     "pname": "AngleSharp",
--    "version": "1.10.1",
--    "hash": "sha256-4JjCO6e2YgWSN8pSz3rfY8iMUeoSwbNbkkgLS+VAWF8="
-+    "version": "1.10.5",
-+    "hash": "sha256-lMBipLq1tnfiKTfTOJwWG/JOHei2EiTKPhit+Ni4whs="
-   },
-   {
-     "pname": "AngleSharp",
-@@ -11,8 +11,8 @@
-   },
-   {
-     "pname": "AngleSharp.Xml",
--    "version": "1.3.0",
--    "hash": "sha256-qZhU89DwZNloU354IFQXWm6OWSbm+GdIwZMMy5HQ4Ck="
-+    "version": "1.3.1",
-+    "hash": "sha256-SQjI/DtyY7+6RMWbiNrrrw88HDI84OlYuEpWpKyb9LM="
-   },
-   {
-     "pname": "BouncyCastle.Cryptography",
-@@ -26,13 +26,13 @@
-   },
-   {
-     "pname": "coverlet.collector",
--    "version": "10.1.0",
--    "hash": "sha256-5Gb/tG/PFbiN4YPyFLrMzszGJCBcbsYECEj5DsyWL8s="
-+    "version": "10.1.1",
-+    "hash": "sha256-F0O0zDHnAzm6egECpM/PG2MPuVIaVdpgOTUZVyRh1cI="
-   },
-   {
-     "pname": "Dapper",
--    "version": "2.1.89",
--    "hash": "sha256-NJlK2Rg5N0+KH3mKTHngFsylHqJd42csa5HtEXZjI+8="
-+    "version": "2.1.100",
-+    "hash": "sha256-YiMjR9LhmmAWLHIxuiiIzOWUuFdLbPtRITNuGjj0MtM="
-   },
-   {
-     "pname": "Diacritical.Net",
-@@ -476,8 +476,8 @@
-   },
-   {
-     "pname": "Npgsql",
--    "version": "10.0.3",
--    "hash": "sha256-ddCXCSOoyfy7035OvnL+4LEDYqHjZyPoZ3ffG2coMW0="
-+    "version": "10.0.4",
-+    "hash": "sha256-PvITSjbXqZo7LYlE2Hb5wZxowCrHrFzl9IJ5DS8yULU="
-   },
-   {
-     "pname": "NUnit",
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 858bc916347a..e75470db6ac6 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -20,7 +20,7 @@
-   applyPatches,
- }:
- let
--  version = "3.0.2.5780";
-+  version = "3.1.0.5799";
-   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
-   # the already patched lockfile to `fetchYarnDeps`.
-   src = applyPatches {
-@@ -28,7 +28,7 @@ let
-       owner = "Prowlarr";
-       repo = "Prowlarr";
-       tag = "v${version}";
--      hash = "sha256-XcWsTEf5WlJjgAy0BQIVWzr2VMU0p9Tpzb6nby2XMJo=";
-+      hash = "sha256-9QXMbLf9gF+01oZnBWqc3GKxIETNUsnfJtisYjQfEV0=";
-     };
-     postPatch = ''
-       mv src/NuGet.config NuGet.Config
+Upstream broke package-lock.json, so this now uses `npm-lockfile-fix`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595234
+base-commit: 577d16ae26826f855df020cf06078ce68de82d1b
