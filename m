@@ -1,12 +1,12 @@
 From: "Sean Behan" <codebam@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] viewport: init at 0.12.0
-Date: Sun, 29 Nov 2026 18:03:49 +0000
-Message-ID: <595155.patch.d99e42f6fc3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/viewport: init
+Date: Sun, 29 Nov 2026 18:03:50 +0000
+Message-ID: <595155.patch.7c2bdc6fbddd@nixpkgs.nixlore.dev>
 In-Reply-To: <595155@nixpkgs.nixlore.dev>
 References: <595155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595155/commits/d99e42f6fc3a341017f5be00d2354543aa27f931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595155/commits/7c2bdc6fbddd6e364b3fb9e7d3d8e4799be92415
 X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,194 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Gemini 4 Neon)
 ---
- pkgs/by-name/vi/viewport/package.nix | 181 +++++++++++++++++++++++++++
- 1 file changed, 181 insertions(+)
- create mode 100644 pkgs/by-name/vi/viewport/package.nix
+ .../manual/release-notes/rl-2705.section.md   |  2 +-
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/viewport.nix   | 51 +++++++++++++++++++
+ 3 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/programs/wayland/viewport.nix
 
-diff --git a/pkgs/by-name/vi/viewport/package.nix b/pkgs/by-name/vi/viewport/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index b5357101c7f4..db6c3c1e7056 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -10,7 +10,7 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+-- Create the first release note entry in this section!
++- [Viewport](https://github.com/codebam/viewport), a Wayland compositor whose shell is rendered by a web engine. Available as [programs.viewport](#opt-programs.viewport.enable).
+ 
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2ab191f2b0d6..4b2a03e9367b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -385,6 +385,7 @@
+   ./programs/wayland/sway.nix
+   ./programs/wayland/umbriel.nix
+   ./programs/wayland/uwsm.nix
++  ./programs/wayland/viewport.nix
+   ./programs/wayland/waybar.nix
+   ./programs/wayland/wayfire.nix
+   ./programs/wayland/wayvnc.nix
+diff --git a/nixos/modules/programs/wayland/viewport.nix b/nixos/modules/programs/wayland/viewport.nix
 new file mode 100644
-index 000000000000..e38aa6ea4fd1
+index 000000000000..5a81d7160309
 --- /dev/null
-+++ b/pkgs/by-name/vi/viewport/package.nix
-@@ -0,0 +1,181 @@
++++ b/nixos/modules/programs/wayland/viewport.nix
+@@ -0,0 +1,51 @@
 +{
++  config,
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  makeWrapper,
-+  wayland-scanner,
-+  wrapGAppsHook4,
-+  wayland,
-+  wayland-protocols,
-+  libxkbcommon,
-+  libdrm,
-+  mesa,
-+  libglvnd,
-+  udev,
-+  libinput,
-+  seatd,
-+  glib,
-+  pipewire,
-+  vulkan-loader,
-+  vulkan-headers,
-+  libgbm,
-+  pam,
-+  xwayland,
-+  chromium,
-+  gtk4,
-+  webkitgtk_6_0,
-+  shared-mime-info,
-+  gsettings-desktop-schemas,
-+  servo,
-+  nix-update-script,
-+  shellBackend ? "chromium",
-+  chromiumBin ? null,
++  pkgs,
++  ...
 +}:
 +
-+assert lib.assertOneOf "shellBackend" shellBackend [
-+  "chromium"
-+  "webkitgtk"
-+  "servoshell"
-+];
-+
 +let
-+  shellCrate =
-+    {
-+      chromium = "viewport-shell-chromium";
-+      webkitgtk = "viewport-shell-gtk";
-+      servoshell = "viewport-shell-servoshell";
-+    }
-+    .${shellBackend};
-+
-+  dlopenLibraries = [
-+    vulkan-loader
-+    libgbm
-+    libglvnd
-+    libxkbcommon
-+    wayland
-+    seatd
-+    libinput
-+    udev
-+    pam
-+  ];
++  cfg = config.programs.viewport;
 +in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "viewport";
-+  version = "0.12.0";
++{
++  options.programs.viewport = {
++    enable = lib.mkEnableOption "Viewport, a Wayland compositor whose shell is rendered by a web engine";
 +
-+  src = fetchFromGitHub {
-+    owner = "codebam";
-+    repo = "viewport";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-21YJHeVqLkC2RGjQK86vq3nsOz2AglisiR2xaQlFJHI=";
++    package = lib.mkPackageOption pkgs "viewport" {
++      example = ''pkgs.viewport.override { shellBackend = "webkitgtk"; }'';
++    };
 +  };
 +
-+  cargoHash = "sha256-Frf4SS7qcQsOznSdQQWRlD2P1x7o+fz4DUtZDPtcZUA=";
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++        services = {
++          displayManager.sessionPackages = [ cfg.package ];
++          seatd.enable = lib.mkDefault true;
++          gnome.at-spi2-core.enable = lib.mkDefault true;
++        };
 +
-+  cargoBuildFlags = [
-+    "--package=viewport"
-+    "--package=${shellCrate}"
-+  ];
++        systemd.packages = [ cfg.package ];
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    makeWrapper
-+    wayland-scanner
-+  ]
-+  ++ lib.optionals (shellBackend == "webkitgtk") [
-+    wrapGAppsHook4
-+  ];
++        security.pam.services.viewport = { };
 +
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    libxkbcommon
-+    libdrm
-+    mesa
-+    libglvnd
-+    udev
-+    libinput
-+    seatd
-+    glib
-+    pipewire
-+    vulkan-loader
-+    vulkan-headers
-+    libgbm
-+    pam
-+  ]
-+  ++ lib.optionals (shellBackend == "webkitgtk") [
-+    gtk4
-+    webkitgtk_6_0
-+    shared-mime-info
-+    gsettings-desktop-schemas
-+  ];
-+
-+  # Only viewport-shell-gtk needs GTK/WebKit environment wrapping; wrap it
-+  # explicitly in postFixup so viewport itself is not double-wrapped.
-+  dontWrapGApps = true;
-+
-+  postInstall = ''
-+    install -dm0755 $out/share/viewport
-+    cp -r data/shell $out/share/viewport/shell
-+    install -Dm0644 data/fallback.html $out/share/viewport/fallback.html
-+    install -Dm0644 data/config.example.json $out/share/viewport/config.example.json
-+
-+    install -Dm0644 data/portal-share/xdg-desktop-portal/portals/viewport.portal \
-+      $out/share/xdg-desktop-portal/portals/viewport.portal
-+    install -Dm0644 data/portal-config/xdg-desktop-portal/viewport-portals.conf \
-+      $out/share/xdg-desktop-portal/viewport-portals.conf
-+    install -Dm0644 data/systemd/user/viewport-session.target \
-+      $out/lib/systemd/user/viewport-session.target
-+    install -Dm0644 data/viewport.desktop \
-+      $out/share/wayland-sessions/viewport.desktop
-+    install -Dm0644 docs/viewport.1 \
-+      $out/share/man/man1/viewport.1
-+
-+    wrapProgram $out/bin/viewport \
-+      --set VIEWPORT_SHELL_BACKEND ${shellBackend} \
-+      --suffix PATH : ${lib.makeBinPath [ xwayland ]}
-+  ''
-+  + lib.optionalString (shellBackend == "chromium") ''
-+    wrapProgram $out/bin/viewport-shell-chromium \
-+      --set-default VIEWPORT_CHROMIUM_BIN ${
-+        if chromiumBin != null then lib.escapeShellArg chromiumBin else lib.getExe chromium
++        xdg.portal = {
++          enable = lib.mkDefault true;
++          extraPortals = [ cfg.package ];
++          configPackages = [ cfg.package ];
++        };
 +      }
-+  ''
-+  + lib.optionalString (shellBackend == "servoshell") ''
-+    wrapProgram $out/bin/viewport-shell-servoshell \
-+      --set-default VIEWPORT_SERVOSHELL_BIN ${lib.getExe' servo "servoshell"}
-+  '';
 +
-+  # Patch RUNPATH on the unwrapped ELF binary after shrink-rpath so dlopen()
-+  # finds Vulkan/EGL/GBM/Wayland/PAM without leaking LD_LIBRARY_PATH to child apps.
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.makeLibraryPath dlopenLibraries} $out/bin/.viewport-wrapped
-+  ''
-+  + lib.optionalString (shellBackend == "webkitgtk") ''
-+    wrapGApp $out/bin/viewport-shell-gtk
-+  '';
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        enableWlrPortal = true;
++        enableXWayland = true;
++      })
++    ]
++  );
 +
-+  # Tests require a GPU for renderer checks and a live socket/display for
-+  # compositor integration checks, neither of which exists in the sandbox.
-+  doCheck = false;
-+
-+  passthru = {
-+    providedSessions = [ "viewport" ];
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Wayland compositor whose shell is rendered by a web engine";
-+    homepage = "https://github.com/codebam/viewport";
-+    changelog = "https://github.com/codebam/viewport/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ codebam ];
-+    mainProgram = "viewport";
-+    platforms = lib.platforms.linux;
-+  };
-+})
++  meta.maintainers = with lib.maintainers; [ codebam ];
++}
