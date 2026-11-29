@@ -1,34 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: add dependencies required for Remote Play Together to work
-Date: Sun, 29 Nov 2026 15:16:30 +0000
-Message-ID: <595075.patch.25ecf64b4b71@nixpkgs.nixlore.dev>
-In-Reply-To: <595075@nixpkgs.nixlore.dev>
-References: <595075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rush-lyrics: 7.5.2 -> 7.5.3
+Date: Sun, 29 Nov 2026 15:16:42 +0000
+Message-ID: <595074.c7257962053@nixpkgs.nixlore.dev>
+In-Reply-To: <595074@nixpkgs.nixlore.dev>
+References: <595074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595075/commits/25ecf64b4b71873c00c80f0c4fc3362f6e8bbba0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595074#issuecomment-7257962053
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #595072, supersedes #582780.
----
- pkgs/by-name/st/steam/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-index 7d1f16ed2ae8..0048f5a73d0a 100644
---- a/pkgs/by-name/st/steam/package.nix
-+++ b/pkgs/by-name/st/steam/package.nix
-@@ -59,6 +59,10 @@ let
-             networkmanager # not documented, used for network status things in Big Picture
-             libcap # not documented, required by srt-bwrap
- 
-+            # not documented, used by Remote Play Together client (~/.steam/bin64/streaming_client)
-+            libxtst
-+            libvdpau
-+
-             # crashes on startup if it can't find libx11 locale files
-             (pkgs.runCommand "xorg-locale" { } ''
-               mkdir -p $out
+@NixOS/nixpkgs-merge-bot merge
