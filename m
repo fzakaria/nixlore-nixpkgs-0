@@ -1,19 +1,15 @@
-From: "vollate" <vollate@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gui-for-singbox: 1.28.1 -> 1.29.0
-Date: Sun, 29 Nov 2026 15:40:18 +0000
-Message-ID: <595054.r6103571387@nixpkgs.nixlore.dev>
-In-Reply-To: <595054@nixpkgs.nixlore.dev>
-References: <595054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
+Date: Sun, 29 Nov 2026 15:43:23 +0000
+Message-ID: <595036.c7258314440@nixpkgs.nixlore.dev>
+In-Reply-To: <595036@nixpkgs.nixlore.dev>
+References: <595036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595054#pullrequestreview-6103571387
-X-GitHub-Login: vollate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#issuecomment-7258314440
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: vollate <vollate@users.noreply.github.com>
+@komaruworld @techs-sus you guys also worked on the nix packaging in upstream. So I would need your consent to relicense it under MIT
