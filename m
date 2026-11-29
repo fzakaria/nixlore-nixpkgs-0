@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.22.0
-Date: Sun, 29 Nov 2026 12:52:44 +0000
-Message-ID: <575651.c7256127986@nixpkgs.nixlore.dev>
-In-Reply-To: <575651@nixpkgs.nixlore.dev>
-References: <575651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunistring: 1.4.2 -> 1.5
+Date: Sun, 29 Nov 2026 17:37:29 +0000
+Message-ID: <575595.r6104005766@nixpkgs.nixlore.dev>
+In-Reply-To: <575595@nixpkgs.nixlore.dev>
+References: <575595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#issuecomment-7256127986
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575595#pullrequestreview-6104005766
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3552
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
