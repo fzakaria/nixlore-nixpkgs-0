@@ -1,104 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2jackrust: 2.88.0 -> 2.95.5
-Date: Sun, 29 Nov 2026 03:12:48 +0000
-Message-ID: <594835.c7249909937@nixpkgs.nixlore.dev>
-In-Reply-To: <594835@nixpkgs.nixlore.dev>
-References: <594835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] ci: warn about merge commits in pull requests
+Date: Sun, 29 Nov 2026 03:15:27 +0000
+Message-ID: <594858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594835#issuecomment-7249909937
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #585847.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 594835`
-Commit: [`6dedf99fa06d5f04316974dbd7c2903656629077`](https://github.com/NixOS/nixpkgs/commit/6dedf99fa06d5f04316974dbd7c2903656629077) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6dedf99fa06d5f04316974dbd7c2903656629077..pull/594835/head))
-Merge: [`9588e02c41745c885630d215392d62dc14ae47e9`](https://github.com/NixOS/nixpkgs/commit/9588e02c41745c885630d215392d62dc14ae47e9)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/46215849613/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- faust-physicalmodeling
-- faust (faust2)
-- faust2alqt
-- faust-benchmark-tools
-- faust2jackrust
-- faust2csound
-- faust2ladspa
-- faust2lv2
-- faust2jaqt
-- faust2sndfile
-- faustlive
-- kapitonov-plugins-pack
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- moospace
-- open-music-kontrollers.mephisto
-- tambura
-- faust2firefox
-- faust2sc
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- faust (faust2)
-- faust-benchmark-tools
-- faust2alqt
-- faust2csound
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faust-physicalmodeling
-- faust2sndfile
-- faustlive
-- kapitonov-plugins-pack
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- faust2firefox
-- open-music-kontrollers.mephisto
-- moospace
-- tambura
-- faust2sc
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 7 packages failed to build:
-
-- faust (faust2)
-- faust-benchmark-tools
-- faust2firefox
-- faust2jackrust
-- faust2ladspa
-- faust2lv2
-- faust2sndfile
+GitHub: https://github.com/NixOS/nixpkgs/pull/594858
+base-commit: 0dfea9309f14fa4cbb559d548a52e082aeb1a0b6
