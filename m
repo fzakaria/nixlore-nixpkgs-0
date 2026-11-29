@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.26.0 -> 2.27.2
-Date: Sun, 29 Nov 2026 12:30:11 +0000
-Message-ID: <594700.c7255858333@nixpkgs.nixlore.dev>
-In-Reply-To: <594700@nixpkgs.nixlore.dev>
-References: <594700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slidev-cli: 52.15.2 -> 53.2.0
+Date: Sun, 29 Nov 2026 12:31:34 +0000
+Message-ID: <594723.r6102879994@nixpkgs.nixlore.dev>
+In-Reply-To: <594723@nixpkgs.nixlore.dev>
+References: <594723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594700#issuecomment-7255858333
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594723#pullrequestreview-6102879994
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595016
+Approved.
+
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
