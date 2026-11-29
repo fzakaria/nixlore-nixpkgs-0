@@ -1,57 +1,31 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ultralytics: disable test_data_utils
-Date: Sun, 29 Nov 2026 16:28:34 +0000
-Message-ID: <595111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ultralytics: disable test_data_utils
+Date: Sun, 29 Nov 2026 16:28:35 +0000
+Message-ID: <595111.patch.27644da2b6a2@nixpkgs.nixlore.dev>
+In-Reply-To: <595111@nixpkgs.nixlore.dev>
+References: <595111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595111/commits/27644da2b6a253e21379f296f0a9f0a37f2b426a
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixed the build failure on Darwin: https://hydra.nixos.org/build/354648849
-
-`tests/test_python.py::test_data_utils` downloads example datasets from GitHub during `checkPhase`.
-```
-FAILED tests/test_python.py::test_data_utils - ConnectionError: ❌  Download failure for https://github.com/ultralytics/hub/raw/main/example_datasets/coco8-pose.zip. Retry limit reached. HTTP Error 404: Not Found
-```
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+test_data_utils tries to download example datasets from github during checkPhase.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595111
-base-commit: e6569e29374e72df0d12aa7f2728212fdfd84993
+ pkgs/development/python-modules/ultralytics/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
+index 97c051b3d0eb..35ddc003b47e 100644
+--- a/pkgs/development/python-modules/ultralytics/default.nix
++++ b/pkgs/development/python-modules/ultralytics/default.nix
+@@ -93,6 +93,7 @@ buildPythonPackage (finalAttrs: {
+     "test_predict_gray_and_4ch"
+     "test_all_model_yamls"
+     "test_data_annotator"
++    "test_data_utils"
+     "test_labels_and_crops"
+     "test_model_embeddings"
+     "test_model_methods"
