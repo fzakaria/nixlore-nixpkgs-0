@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corectrl: 1.5.2 -> 1.5.3
-Date: Sun, 29 Nov 2026 12:46:26 +0000
-Message-ID: <595020.patch.62b1385d2d22@nixpkgs.nixlore.dev>
-In-Reply-To: <595020@nixpkgs.nixlore.dev>
-References: <595020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: switch `CONFIG_CUSE` to a module
+Date: Sun, 29 Nov 2026 12:47:28 +0000
+Message-ID: <594991.merged.1795956448@nixpkgs.nixlore.dev>
+In-Reply-To: <594991@nixpkgs.nixlore.dev>
+References: <594991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595020/commits/62b1385d2d22efb42148d683f8ee3da73f1f8c07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594991
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/corectrl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/corectrl/package.nix b/pkgs/by-name/co/corectrl/package.nix
-index 47f1de296664..912cddfcc5ca 100644
---- a/pkgs/by-name/co/corectrl/package.nix
-+++ b/pkgs/by-name/co/corectrl/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "corectrl";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitLab {
-     owner = "corectrl";
-     repo = "corectrl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qZIHFSWxxmXCr5tyhEVaAfn25WyMVki2E0VgzOE8O3w=";
-+    hash = "sha256-+ccZBH6WfBh6OUyuq4gLB+EiDkdVd/wFbCtCnH3EWOI=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging-nixos as d84b8c95ca0b72314cab569df0ee215fc60c1541.
