@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {alt-tab-macos,ethernet-connection-status,rectangle,stats,swipeaerospace,vzvm}: ensure the builds respect deployment target
-Date: Sun, 29 Nov 2026 16:22:56 +0000
-Message-ID: <594445.c7258858780@nixpkgs.nixlore.dev>
-In-Reply-To: <594445@nixpkgs.nixlore.dev>
-References: <594445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdscribble: 0.26 -> 0.27
+Date: Sun, 29 Nov 2026 20:17:56 +0000
+Message-ID: <594420.r6104612460@nixpkgs.nixlore.dev>
+In-Reply-To: <594420@nixpkgs.nixlore.dev>
+References: <594420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594445#issuecomment-7258858780
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594420#pullrequestreview-6104612460
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595107
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
