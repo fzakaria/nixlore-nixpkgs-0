@@ -1,88 +1,58 @@
-From: "Linus Warnatz" <linus@libewa.xyz>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stellwerksim: init at 1.0.2
-Date: Sun, 29 Nov 2026 20:47:10 +0000
-Message-ID: <595215.patch.81a0f3d76d19@nixpkgs.nixlore.dev>
-In-Reply-To: <595215@nixpkgs.nixlore.dev>
-References: <595215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runelite: 2.8.0 -> 2.8.1
+Date: Sun, 29 Nov 2026 20:47:41 +0000
+Message-ID: <595216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595215/commits/81a0f3d76d199fae26c9c12792af8481c8fe6acb
-X-GitHub-Login: libewa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595216
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stellwerksim/package.nix | 63 ++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/st/stellwerksim/package.nix
+Release: https://github.com/runelite/launcher/releases/tag/2.8.1
+Diff: https://github.com/runelite/launcher/compare/2.8.0...2.8.1
 
-diff --git a/pkgs/by-name/st/stellwerksim/package.nix b/pkgs/by-name/st/stellwerksim/package.nix
-new file mode 100644
-index 000000000000..1e05180572bd
---- /dev/null
-+++ b/pkgs/by-name/st/stellwerksim/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  jdk25,
-+  makeWrapper,
-+
-+  libbsd,
-+  libmd,
-+  libx11,
-+  libxau,
-+  libxcb,
-+  libxdmcp,
-+  libxext,
-+  libxi,
-+  libxrender,
-+  libxtst,
-+  wayland,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "stellwerksim";
-+  version = "1.0.2";
-+
-+  src = fetchurl {
-+    url = "https://www.stellwerksim.de/launcher/StellwerkSim-${finalAttrs.version}.jar";
-+    hash = "sha256-frceBmAvC9iZSLP6dqNXZuTci/2JzJIpzfIWUbsl/CI=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [
-+    libbsd
-+    libmd
-+    libx11
-+    libxau
-+    libxcb
-+    libxdmcp
-+    libxext
-+    libxi
-+    libxrender
-+    libxtst
-+    wayland
-+  ];
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/share/stellwerksim"
-+    install -m 644 $src -T "$out/share/stellwerksim/StellwerkSim-${finalAttrs.version}.jar"
-+    makeWrapper ${lib.getExe jdk25} "$out/bin/StellwerkSim" \
-+      --add-flags "-jar $out/share/stellwerksim/StellwerkSim-${finalAttrs.version}.jar"
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Simulation von Gleisbildstellwerken";
-+    homepage = "https://www.stellwerksim.de/";
-+    mainProgram = "StellwerkSim";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ libewa ];
-+  };
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+})
+Upstream changed per-platform packr configs location, so we need a manual update.
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/595167
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595216
+base-commit: f44fcc555bd0f68e5b02a9eb941ffa81b58c7dbf
