@@ -1,15 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zotero
-Date: Sun, 29 Nov 2026 21:45:55 +0000
-Message-ID: <595059.closed.1795988755@nixpkgs.nixlore.dev>
-In-Reply-To: <595059@nixpkgs.nixlore.dev>
-References: <595059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.3.1 -> 3.3.2
+Date: Sun, 29 Nov 2026 22:23:30 +0000
+Message-ID: <595070.merged.1795991010@nixpkgs.nixlore.dev>
+In-Reply-To: <595070@nixpkgs.nixlore.dev>
+References: <595070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595059
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595070
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c7e9854fb996ca405d25a4b6d4cc0d3a80f4ca57.
