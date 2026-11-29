@@ -1,44 +1,76 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-lovelace-modules.opensprinkler-card: 1.13.2 -> 1.14
-Date: Sun, 29 Nov 2026 06:47:35 +0000
-Message-ID: <594914.patch.2d7bc50b41a6@nixpkgs.nixlore.dev>
-In-Reply-To: <594914@nixpkgs.nixlore.dev>
-References: <594914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.23.0 -> 3.2.0
+Date: Sun, 29 Nov 2026 06:47:42 +0000
+Message-ID: <594821.c7252072999@nixpkgs.nixlore.dev>
+In-Reply-To: <594821@nixpkgs.nixlore.dev>
+References: <594821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594914/commits/2d7bc50b41a6553271cbf13fd6f3dae0e1134974
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594821#issuecomment-7252072999
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/opensprinkler-card/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/opensprinkler-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/opensprinkler-card/package.nix
-index 56c683656d48..ac913fd96975 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/opensprinkler-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/opensprinkler-card/package.nix
-@@ -7,18 +7,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "opensprinkler-card";
--  version = "1.13.2";
-+  version = "1.14";
- 
-   src = fetchFromGitHub {
-     owner = "rianadon";
-     repo = "opensprinkler-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ds5x/Ktughi1/jO3mSo0yALJoD+okl4W68EYlHqsMEg=";
-+    hash = "sha256-SZXxr3L2OVdG4S5Ys/R0VGdn54Vh4vE7n5vG19vNJXE=";
-   };
- 
-   makeCacheWritable = true;
- 
--  npmDepsHash = "sha256-6zze/SzgZGaFOtGO/aEzX3JO+NdAI1H6nVuvILE74HI=";
-+  npmDepsHash = "sha256-Se+FXzxuQBTa3cWcyAhsY8KmeNLXAEq+ArASuR8iCSE=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 594821`
+Commit: [`bb63869edf5f107578d3a8b86930ab5ef4642583`](https://github.com/NixOS/nixpkgs/commit/bb63869edf5f107578d3a8b86930ab5ef4642583) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb63869edf5f107578d3a8b86930ab5ef4642583..pull/594821/head))
+Merge: [`75803b37f5fb34fc76189be00addcbe5b79a3a21`](https://github.com/NixOS/nixpkgs/commit/75803b37f5fb34fc76189be00addcbe5b79a3a21)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46233572736/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/h359wzm2psql0pa0fd49jdjjq2821br9-vscode-extension-databricks-databricks-2.24.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/nrzckr5rh0xfm5sqd02r95a182k12jir-vscode-extension-databricks-databricks-2.24.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/lrcjkp3h5pd3p32l88jghxymhpxnk1wa-vscode-extension-databricks-databricks-2.24.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.databricks.databricks
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.databricks.databricks
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.databricks.databricks
