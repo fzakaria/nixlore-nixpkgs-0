@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quarkdown: 2.7.0 -> 2.8.0
-Date: Sun, 29 Nov 2026 17:09:33 +0000
-Message-ID: <594850.c7259469216@nixpkgs.nixlore.dev>
-In-Reply-To: <594850@nixpkgs.nixlore.dev>
-References: <594850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: use github releases for updateScript
+Date: Sun, 29 Nov 2026 17:20:18 +0000
+Message-ID: <594866.r6103943108@nixpkgs.nixlore.dev>
+In-Reply-To: <594866@nixpkgs.nixlore.dev>
+References: <594866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594850#issuecomment-7259469216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594866#pullrequestreview-6103943108
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595134
+Approved.
+
+LGTM! Had to find an explanation of the flag [here](https://github.com/Mic92/nix-update/pull/246).
+
+Reviewed-by: TheColorman <TheColorman@users.noreply.github.com>
