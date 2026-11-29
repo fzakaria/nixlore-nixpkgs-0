@@ -1,51 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rectangle: 2.0.4 -> 2.0.5
-Date: Sun, 29 Nov 2026 16:02:30 +0000
-Message-ID: <595099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rectangle: 2.0.4 -> 2.0.5
+Date: Sun, 29 Nov 2026 16:02:31 +0000
+Message-ID: <595099.patch.00edee3b52b3@nixpkgs.nixlore.dev>
+In-Reply-To: <595099@nixpkgs.nixlore.dev>
+References: <595099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595099/commits/00edee3b52b3091c4826f42a0b5c94fc66df524c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rxhanson/Rectangle/releases/tag/v2.0.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595099
-base-commit: 21adeff4f2273b31756f9d1023a01596402ca955
+ pkgs/by-name/re/rectangle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/rectangle/package.nix b/pkgs/by-name/re/rectangle/package.nix
+index a30258be60a3..4378c63f2a80 100644
+--- a/pkgs/by-name/re/rectangle/package.nix
++++ b/pkgs/by-name/re/rectangle/package.nix
+@@ -111,7 +111,7 @@ let
+       CFBundleIdentifier = "com.knollsoft.Rectangle";
+       CFBundleName = "Rectangle";
+       CFBundleShortVersionString = version;
+-      CFBundleVersion = "110";
++      CFBundleVersion = "112";
+       CFBundleURLTypes = [ { CFBundleURLSchemes = [ "rectangle" ]; } ];
+       CFBundleIconFile = "AppIcon";
+       CFBundleIconName = "AppIcon";
+@@ -125,13 +125,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rectangle";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "rxhanson";
+     repo = "Rectangle";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-je+LQWsbM8PB8iSz8qW/PpY+bO1KEE60JSr+HZxkGlc=";
++    hash = "sha256-/BXzh/pnUFr36r4y6kl6gcGKjyMadtdRL7wGs5bRGy0=";
+   };
+ 
+   nativeBuildInputs = [
