@@ -1,52 +1,24 @@
-From: "daimond113" <contact@daimond113.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.7.16 -> 3.8.0
-Date: Sun, 29 Nov 2026 17:25:24 +0000
-Message-ID: <595142.patch.6c8c92b4f7d6@nixpkgs.nixlore.dev>
-In-Reply-To: <595142@nixpkgs.nixlore.dev>
-References: <595142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] traefik: 3.7.16 -> 3.8.0
+Date: Sun, 29 Nov 2026 17:25:33 +0000
+Message-ID: <595143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595142/commits/6c8c92b4f7d6fb6cf4991a54c36107bc5182df7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595143
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 850813221d09c3655865f78bddfc5be67295aacf)
----
- pkgs/by-name/tr/traefik/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594534.
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 4fbf64b795a4..94c067d03d55 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
-   fetchzip,
--  buildGo126Module,
-+  buildGo127Module,
-   nixosTests,
-   nix-update-script,
- }:
- 
--buildGo126Module (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.7.16";
-+  version = "3.8.0";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-gEVtpTABX8SN0ffWp9k4LXRm5mftuiDgDEDsFYSKE7U=";
-+    hash = "sha256-VInvElg1cea9a/3pi0bN7/KfcyYPlFHmWK1EEtxSJm0=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-3Xt2HSx2XfNSnVMi9sNmcFmTO9hZrSQv6Ilh7eRuaE0=";
-+  vendorHash = "sha256-P+qkZYG81wVF09i0h3a2f8Qx90/QUulnkuV9YcQ7JJY=";
- 
-   proxyVendor = true;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595143
+base-commit: 9ff1b5ac38b12567381fe32359c565ddafca88e6
