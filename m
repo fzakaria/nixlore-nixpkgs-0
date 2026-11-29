@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vallox-websocket-api: 6.1.0 -> 7.0.0
-Date: Sun, 29 Nov 2026 12:13:17 +0000
-Message-ID: <595006.patch.0b8a60133b72@nixpkgs.nixlore.dev>
-In-Reply-To: <595006@nixpkgs.nixlore.dev>
-References: <595006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: switch `CONFIG_CUSE` to a module
+Date: Sun, 29 Nov 2026 12:14:32 +0000
+Message-ID: <594991.c7255669174@nixpkgs.nixlore.dev>
+In-Reply-To: <594991@nixpkgs.nixlore.dev>
+References: <594991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595006/commits/0b8a60133b720a8e4b1c1c20217536a558777d1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594991#issuecomment-7255669174
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vallox-websocket-api/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vallox-websocket-api/default.nix b/pkgs/development/python-modules/vallox-websocket-api/default.nix
-index d71141d813e9..06287578a46f 100644
---- a/pkgs/development/python-modules/vallox-websocket-api/default.nix
-+++ b/pkgs/development/python-modules/vallox-websocket-api/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "vallox-websocket-api";
--  version = "6.1.0";
-+  version = "7.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yozik04";
-     repo = "vallox_websocket_api";
-     tag = version;
--    hash = "sha256-tJuZl6sWOWpdfq5RJVCWehz6y0Du1VXz++aOWaf9WLY=";
-+    hash = "sha256-fDx6FBxpFXY897t2is73fBiAloyXGPhDEddEnLqF1ic=";
-   };
- 
-   build-system = [
+I think so but I'd rather @RaitoBezarius confirm it.
