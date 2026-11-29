@@ -1,17 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dusklight: fix build by pinning luau to 0.734
-Date: Sun, 29 Nov 2026 19:42:55 +0000
-Message-ID: <594985.r6104474271@nixpkgs.nixlore.dev>
-In-Reply-To: <594985@nixpkgs.nixlore.dev>
-References: <594985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arctis-chatmix: init at 0.1.0
+Date: Sun, 29 Nov 2026 21:11:58 +0000
+Message-ID: <595018.c7262683682@nixpkgs.nixlore.dev>
+In-Reply-To: <595018@nixpkgs.nixlore.dev>
+References: <595018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594985#pullrequestreview-6104474271
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595018#issuecomment-7262683682
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
