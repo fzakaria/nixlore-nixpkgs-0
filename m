@@ -1,19 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {alt-tab-macos,ethernet-connection-status,rectangle,stats,swipeaerospace,vzvm}: ensure the builds respect deployment target
-Date: Sun, 29 Nov 2026 13:31:03 +0000
-Message-ID: <594445.r6103087985@nixpkgs.nixlore.dev>
-In-Reply-To: <594445@nixpkgs.nixlore.dev>
-References: <594445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: add meta.mainDarwinApp
+Date: Sun, 29 Nov 2026 13:39:56 +0000
+Message-ID: <594475.r6103120692@nixpkgs.nixlore.dev>
+In-Reply-To: <594475@nixpkgs.nixlore.dev>
+References: <594475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594445#pullrequestreview-6103087985
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594475#pullrequestreview-6103120692
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks for your work!!
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
