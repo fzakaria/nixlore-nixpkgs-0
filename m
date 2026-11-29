@@ -1,18 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mcp-server-*: 2.5.0 -> 2.6.0
-Date: Sun, 29 Nov 2026 17:18:55 +0000
-Message-ID: <595112.r6103938350@nixpkgs.nixlore.dev>
-In-Reply-To: <595112@nixpkgs.nixlore.dev>
-References: <595112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] quarkdown: 2.7.0 -> 2.8.0
+Date: Sun, 29 Nov 2026 17:20:54 +0000
+Message-ID: <595133.merged.1795972854@nixpkgs.nixlore.dev>
+In-Reply-To: <595133@nixpkgs.nixlore.dev>
+References: <595133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595112#pullrequestreview-6103938350
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595133
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-1. Please fill-in the PR template, tick the correct boxes
-2. Please use and run [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) so I can see if it builds everywhere correctly.
+Merged into release-26.05 as e3c34428fac595913bc52034eeae42feb01dc1bc.
