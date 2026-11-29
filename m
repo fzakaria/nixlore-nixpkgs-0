@@ -1,35 +1,29 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.nethsm: 3.0.0 -> 3.1.0
-Date: Sun, 29 Nov 2026 19:50:54 +0000
-Message-ID: <595152.r6104511692@nixpkgs.nixlore.dev>
-In-Reply-To: <595152@nixpkgs.nixlore.dev>
-References: <595152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.git-annex-adapter: skip broken test
+Date: Sun, 29 Nov 2026 19:52:01 +0000
+Message-ID: <595187.c7261621789@nixpkgs.nixlore.dev>
+In-Reply-To: <595187@nixpkgs.nixlore.dev>
+References: <595187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595152#pullrequestreview-6104511692
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595187#issuecomment-7261621789
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 595152`
-Commit: `c2110e08166ebf0facd4336a7ef6569854823a8f`
+Command: `nixpkgs-review pr 595187`
+Commit: `95327f4a984491577c5a85ec0d70c84071975331`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  ✅ 3 packages built:
 
-- pynitrokey
-- python313Packages.nethsm
-- python313Packages.pynitrokey
-- python314Packages.nethsm
-- python314Packages.pynitrokey
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+- git-annex-metadata-gui
+- python313Packages.git-annex-adapter
+- python314Packages.git-annex-adapter
