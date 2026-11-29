@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "psmedianator" <psmedianator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.05] dhcpcd: 10.3.1 -> 10.3.2
-Date: Fri, 27 Nov 2026 10:06:24 +0000
-Message-ID: <534919.merged.1795773984@nixpkgs.nixlore.dev>
-In-Reply-To: <534919@nixpkgs.nixlore.dev>
-References: <534919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_123: init at 12.3.4
+Date: Sun, 29 Nov 2026 20:12:12 +0000
+Message-ID: <534850.c7261889838@nixpkgs.nixlore.dev>
+In-Reply-To: <534850@nixpkgs.nixlore.dev>
+References: <534850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534919
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534850#issuecomment-7261889838
+X-GitHub-Login: psmedianator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos-26.05 as fc0c5795f3027f8aa6792eae721a953db34b763b.
+Is there anything else needed to get this merged?
