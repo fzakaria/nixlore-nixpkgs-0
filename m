@@ -1,17 +1,27 @@
-From: "ravi-arnan" <ravi-arnan@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: let the kubectl package win $out/bin/kubectl
-Date: Fri, 27 Nov 2026 15:08:53 +0000
-Message-ID: <555289.c7221685624@nixpkgs.nixlore.dev>
-In-Reply-To: <555289@nixpkgs.nixlore.dev>
-References: <555289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bun: build from source
+Date: Sun, 29 Nov 2026 00:41:13 +0000
+Message-ID: <555390.rc4729437854@nixpkgs.nixlore.dev>
+In-Reply-To: <555390.patch.45bf6775119c@nixpkgs.nixlore.dev>
+References: <555390@nixpkgs.nixlore.dev> <555390.patch.45bf6775119c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555289#issuecomment-7221685624
-X-GitHub-Login: ravi-arnan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#discussion_r4729437854
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still waiting on a nixpkgs reviewer (`meta`-only, zero rebuilds).
+> diff --git a/pkgs/by-name/bu/bun-unwrapped/package.nix b/pkgs/by-name/bu/bun-unwrapped/package.nix
+> @@ -0,0 +1,493 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    install -Dm755 build/release/bun "$out/bin/bun"
+> +    ln -s bun "$out/bin/bunx"
+> +    installShellCompletion --cmd bun \
+> +      --bash completions/bun.bash \
+> +      --fish completions/bun.fish \
+> +      --zsh completions/bun.zsh
 
-Upstream `minikube` dispatches to a bundled `kubectl` when `argv[0]` is `kubectl`, so nixpkgs adds that symlink for users who install `minikube` without the standalone `kubectl` package. Dropping the symlink outright would break those single-package setups, whereas lowering `minikube`'s `meta.priority` one step below `kubectl` lets the real `kubectl` win whenever both are in `buildEnv` while keeping the standalone behavior intact.
+`installShellCompletion` should be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`. For an example, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/es/espflash/package.nix?rgh-link-date=2026-11-16T03%3A19%3A20.000Z#L40.
