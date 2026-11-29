@@ -1,65 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vips: modernize
-Date: Sun, 29 Nov 2026 17:11:34 +0000
-Message-ID: <595108.c7259496074@nixpkgs.nixlore.dev>
-In-Reply-To: <595108@nixpkgs.nixlore.dev>
-References: <595108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencsg: fix runtime loading of libGL
+Date: Sun, 29 Nov 2026 17:12:04 +0000
+Message-ID: <595136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595108#issuecomment-7259496074
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595136
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+openscad-unstable had a failing build because a part of the test suite was failing. This was due to this library not being able to load its libGL.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Previously, opencsg worked by coincidence due to QT5 pulling in libGL. But #593792 switched it to QT6 which apparently does no such thing.
 
-Command: `nixpkgs-review pr 595108 -p vips -p python3Packages.pyvips -p rubyPackages.ruby-vips -p vipsdisp -p ueberzugpp -p previewqt -p imgproxy -p imaginary -p lanraragi`
-Commit: [`6fd44b884757e2531523a4238484cb4bd2992dc1`](https://github.com/NixOS/nixpkgs/commit/6fd44b884757e2531523a4238484cb4bd2992dc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fd44b884757e2531523a4238484cb4bd2992dc1..pull/595108/head))
-Merge: [`a9dac5de3518a196d17e4b2fe5c753817f371852`](https://github.com/NixOS/nixpkgs/commit/a9dac5de3518a196d17e4b2fe5c753817f371852)
+This patches in the nix store path of libGL.
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/46286679962/attempts/1
+Diagnosed and written by an LLM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 9 packages built:
-
-- imaginary
-- imgproxy
-- python3Packages.pyvips
-- rubyPackages.ruby-vips
-- lanraragi
-- vips
-- ueberzugpp
-- vipsdisp
-- previewqt
-
----
-### `aarch64-linux`
-:white_check_mark: 9 packages built:
-
-- imaginary
-- imgproxy
-- python3Packages.pyvips
-- rubyPackages.ruby-vips
-- lanraragi
-- vips
-- ueberzugpp
-- vipsdisp
-- previewqt
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 8 packages built:
-
-- imaginary
-- imgproxy
-- lanraragi
-- python3Packages.pyvips
-- rubyPackages.ruby-vips
-- ueberzugpp
-- vips
-- vipsdisp
+GitHub: https://github.com/NixOS/nixpkgs/pull/595136
+base-commit: 372775d4c2c57483fd6cdff0633e491c95a38dea
