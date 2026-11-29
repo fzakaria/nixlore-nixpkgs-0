@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.12.0 -> 1.13.0
-Date: Sun, 29 Nov 2026 01:36:04 +0000
-Message-ID: <594816.merged.1795916164@nixpkgs.nixlore.dev>
-In-Reply-To: <594816@nixpkgs.nixlore.dev>
-References: <594816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.5 -> 2.0.5-unstable-2026-11-28
+Date: Sun, 29 Nov 2026 01:39:03 +0000
+Message-ID: <594823.merged.1795916343@nixpkgs.nixlore.dev>
+In-Reply-To: <594823@nixpkgs.nixlore.dev>
+References: <594823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594816
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594823
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 292f1eb4e208eb947d5761da596e1975055655c0.
+Merged into master as c458d261837e7deb1683c2227bbbba9a1905ddc5.
