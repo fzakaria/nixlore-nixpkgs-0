@@ -1,19 +1,19 @@
-From: "kinnrai" <kinnrai@users.noreply.github.com>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {alt-tab-macos,ethernet-connection-status,rectangle,stats,swipeaerospace,vzvm}: ensure the builds respect deployment target
-Date: Sun, 29 Nov 2026 09:05:39 +0000
-Message-ID: <594445.r6102201594@nixpkgs.nixlore.dev>
-In-Reply-To: <594445@nixpkgs.nixlore.dev>
-References: <594445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fokus: 3.2.0 -> 3.2.1
+Date: Sun, 29 Nov 2026 09:47:59 +0000
+Message-ID: <594467.r6102337052@nixpkgs.nixlore.dev>
+In-Reply-To: <594467@nixpkgs.nixlore.dev>
+References: <594467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594445#pullrequestreview-6102201594
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594467#pullrequestreview-6102337052
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested `swipeaerospace` on macOS 27.3. Everything works as expected.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: kinnrai <kinnrai@users.noreply.github.com>
+Reviewed-by: STRUCTiX <STRUCTiX@users.noreply.github.com>
