@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] impactor: fix darwin build
-Date: Sun, 29 Nov 2026 11:00:05 +0000
-Message-ID: <588389.rc4731104296@nixpkgs.nixlore.dev>
-In-Reply-To: <588389.patch.dbbb87d2502f@nixpkgs.nixlore.dev>
-References: <588389@nixpkgs.nixlore.dev> <588389.patch.dbbb87d2502f@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 11:21:51 +0000
+Message-ID: <588389.rc4731168154@nixpkgs.nixlore.dev>
+In-Reply-To: <588389.rc4731104296@nixpkgs.nixlore.dev>
+References: <588389@nixpkgs.nixlore.dev> <588389.rc4731104296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588389#discussion_r4731104296
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588389#discussion_r4731168154
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
 > +        ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
 
-Put in `nativeBuildInputs` and call the executable directly here.
+Done, thank you!
