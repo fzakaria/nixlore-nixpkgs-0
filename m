@@ -1,50 +1,57 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gurobipy: 13.0.3 -> 14.0.0
-Date: Sun, 29 Nov 2026 20:08:59 +0000
-Message-ID: <595200.patch.114a559b9dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <595200@nixpkgs.nixlore.dev>
-References: <595200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lame: Enable nasmSupport only when targeting x86 arch
+Date: Sun, 29 Nov 2026 20:10:15 +0000
+Message-ID: <595201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595200/commits/114a559b9dd8e8cedbcac4e368a20fa937465dc8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595201
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gurobipy/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+NASM is an x86-targeting assembler. `diffoscopeMinimal` on aarch64-linux found no real difference in the build results between it being enabled vs disabled.
 
-diff --git a/pkgs/development/python-modules/gurobipy/default.nix b/pkgs/development/python-modules/gurobipy/default.nix
-index 93306d072f31..2991d64081e0 100644
---- a/pkgs/development/python-modules/gurobipy/default.nix
-+++ b/pkgs/development/python-modules/gurobipy/default.nix
-@@ -17,12 +17,12 @@ let
-   };
-   platform = platforms.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-   hashes = {
--    cp313-aarch64-darwin = "sha256-Zcp6DNHl7VfIDmE/NVCcCuqsFUTRdwW3P5pXB9QOJYg=";
--    cp313-aarch64-linux = "sha256-OnyM8RjyOB7J+A8ZkNUy6tZ9YfW7wL5Pl3/p6wzW/EE=";
--    cp313-x86_64-linux = "sha256-1U6n9B3/NRgCDBpiQPo++PiuMHcEC04eRF/mmiOemMo=";
--    cp314-aarch64-darwin = "sha256-RtVy4e9eOdrPu6JjqTPL4S/6dWgQWz5D7YE1NH2GYi4=";
--    cp314-aarch64-linux = "sha256-9woHRqVAX3sLO2kYilaWIcIoyQ9t/6JiGeR7gtyPTok=";
--    cp314-x86_64-linux = "sha256-wuh9n7Upf6JgpiZmpn8p2L6TkCeQXNo1PKG2IEchLog=";
-+    cp313-aarch64-darwin = "sha256-whVkGjTXzm6X9ubXGM6LueOO7KtY69nNDht49YlaqKE=";
-+    cp313-aarch64-linux = "sha256-rLg1wHTrpH85ouDfs6APrpQhp0/OPTvuR30cq5MrjA0=";
-+    cp313-x86_64-linux = "sha256-Yv8FPesZUU5SFl8nAkG7OiLK6/3OczxfjUUwbUE0RJc=";
-+    cp314-aarch64-darwin = "sha256-cpsqiNmb09LftXkjaNFte8C9BDupI/jroZtGafJa8jU=";
-+    cp314-aarch64-linux = "sha256-C5WVZbD0lLmyyzuAhYEKWI4u7aZnqtlkdqWCmhGrMgI=";
-+    cp314-x86_64-linux = "sha256-pFRA5L+5Rhxg0vDWI0d+TxjQOrdG/ie0dvmjdAMVIgw=";
-   };
-   hash =
-     hashes."${pyShortVersion}-${stdenv.system}"
-@@ -30,7 +30,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "gurobipy";
--  version = "13.0.3";
-+  version = "14.0.0";
-   inherit format;
- 
-   src = fetchPypi {
+---
+
+#595230
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, `#NoAI`
+- Built on platform:
+  - [x] x86_64-linux
+    (no-op)
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595201
+base-commit: 03b7b561537e25916acf769e39fc515e94864cbf
