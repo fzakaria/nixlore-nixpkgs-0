@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpdump: 2.00 -> 2.01
-Date: Sun, 29 Nov 2026 23:46:16 +0000
-Message-ID: <595248.r6105442660@nixpkgs.nixlore.dev>
-In-Reply-To: <595248@nixpkgs.nixlore.dev>
-References: <595248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux_testing: 7.4-rc4 -> 7.4-rc5
+Date: Sun, 29 Nov 2026 23:46:36 +0000
+Message-ID: <595295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595248#pullrequestreview-6105442660
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #595288.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595295
+base-commit: 2c3977c4136ac3d5ef50a09d0124986e9e4ad2a4
