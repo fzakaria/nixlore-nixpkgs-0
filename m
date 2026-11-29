@@ -1,46 +1,56 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azahar: 2126.2 -> 2127.1
-Date: Sun, 29 Nov 2026 03:17:33 +0000
-Message-ID: <594842.c7249958915@nixpkgs.nixlore.dev>
-In-Reply-To: <594842@nixpkgs.nixlore.dev>
-References: <594842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.1
+Date: Sun, 29 Nov 2026 03:19:49 +0000
+Message-ID: <594859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594842#issuecomment-7249958915
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594859
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/cryptpad/cryptpad/compare/2025.9.0...2026.10.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+not working yet, nixos-test also fails:
+```sh
+# result/bin/cryptpad
+ln: ./lib: cannot overwrite directory
+```
+## Things done
 
-Command: `nixpkgs-review pr 594842`
-Commit: [`29ba6517aaa500b5f8cf28133c5eb3b291048ede`](https://github.com/NixOS/nixpkgs/commit/29ba6517aaa500b5f8cf28133c5eb3b291048ede) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29ba6517aaa500b5f8cf28133c5eb3b291048ede..pull/594842/head))
-Merge: [`a7a96f08c9d9b8f10b77ead78086304a4975efd1`](https://github.com/NixOS/nixpkgs/commit/a7a96f08c9d9b8f10b77ead78086304a4975efd1)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46217844779/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- azahar
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- azahar
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- azahar
+GitHub: https://github.com/NixOS/nixpkgs/pull/594859
+base-commit: eb6f016fe7ef62e258e5a112b356771c27dcf6b9
