@@ -1,75 +1,51 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: fix tests on darwin
-Date: Sun, 29 Nov 2026 17:47:15 +0000
-Message-ID: <595124.c7259964165@nixpkgs.nixlore.dev>
-In-Reply-To: <595124@nixpkgs.nixlore.dev>
-References: <595124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] luabind{,_luajit}: migrate to by-name, rename wrapper to luabind-luajit
+Date: Sun, 29 Nov 2026 17:51:31 +0000
+Message-ID: <595147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595124#issuecomment-7259964165
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595147
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Migrate `luabind` and `luabind_luajit` to by-name, rename luabind_luajit to luabind-luajit
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 595124`
-Commit: [`5c99efd2ea717fff44f4a4c58c18a42b25b681f1`](https://github.com/NixOS/nixpkgs/commit/5c99efd2ea717fff44f4a4c58c18a42b25b681f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c99efd2ea717fff44f4a4c58c18a42b25b681f1..pull/595124/head))
-Merge: [`84b278d06baad919238f77ccda6279cf3901f092`](https://github.com/NixOS/nixpkgs/commit/84b278d06baad919238f77ccda6279cf3901f092)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/46289834778/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/qkd5vwcy6q90lia91lkc9f9w0gsx5ca7-coredns-1.15.0-man \
-  /nix/store/2prpv6pjq8qmq4yc4lb9zrsvpddf1mgr-kuma-experimental-2.14.5 \
-  /nix/store/i3j151a30kq99ghcm8k2dynz4rr2aihn-kuma-2.14.5 \
-  /nix/store/ybicb9i5kpmkkgzkc22hhjp49vdf542s-coredns-1.15.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/a10r86zd3wjh925q1f7mln2bxvsi1fbg-kuma-2.14.5 \
-  /nix/store/c4mga1smy62f9y90wk01lzv2zsxgfjk3-coredns-1.15.0-man \
-  /nix/store/hc5nscfbyjbp78rl57q46b6hpjv3pvvm-coredns-1.15.0 \
-  /nix/store/6q7hzfibcgcyv5rflhjip8z4vkc6mnn3-kuma-experimental-2.14.5
-```
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- coredns
-- kuma-experimental
-- kuma
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- coredns
-- kuma-experimental
-- kuma
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 3 packages still failing to build (also failed on master):
-
-- coredns
-- kuma
-- kuma-experimental
+GitHub: https://github.com/NixOS/nixpkgs/pull/595147
+base-commit: f08165cc7ec25ad452e67b109de747a606e9bfca
