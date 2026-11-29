@@ -1,15 +1,42 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: 0.55.1 -> 0.55.3
-Date: Sun, 29 Nov 2026 15:37:42 +0000
-Message-ID: <593997.merged.1795966662@nixpkgs.nixlore.dev>
-In-Reply-To: <593997@nixpkgs.nixlore.dev>
-References: <593997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcdr: 2.4.0 -> 2.5.0
+Date: Sun, 29 Nov 2026 18:05:01 +0000
+Message-ID: <594031.c7260196919@nixpkgs.nixlore.dev>
+In-Reply-To: <594031@nixpkgs.nixlore.dev>
+References: <594031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593997
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594031#issuecomment-7260196919
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c21bee0b727ebb22974f116e95719b88b2ab52bf.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594031 --tests`
+Commit: `5cb654abda9e5e69740550dc84ec3d3d6f57a2f5`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- fastcdr
+- fastdds
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- fastcdr
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- fastcdr
