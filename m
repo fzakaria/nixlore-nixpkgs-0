@@ -1,52 +1,33 @@
 From: "MunsMan" <munsman.github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maplibre-native: adding darwin support
-Date: Sun, 29 Nov 2026 09:34:12 +0000
-Message-ID: <594959.patch.3365042888d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] martin: adding support for aarch64-darwin
+Date: Sun, 29 Nov 2026 09:34:13 +0000
+Message-ID: <594959.patch.0c01904e411d@nixpkgs.nixlore.dev>
 In-Reply-To: <594959@nixpkgs.nixlore.dev>
 References: <594959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959/commits/3365042888d1a03c4d6685ab2cb3166b1cd45761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959/commits/0c01904e411d9be5f26b6a07d9ae43777a0fb6d6
 X-GitHub-Login: MunsMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removing Swift as it not required for the core build
 ---
- pkgs/by-name/ma/maplibre-native/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/martin/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ma/maplibre-native/package.nix b/pkgs/by-name/ma/maplibre-native/package.nix
-index 09decf35c9d8..230bb2679bc3 100644
---- a/pkgs/by-name/ma/maplibre-native/package.nix
-+++ b/pkgs/by-name/ma/maplibre-native/package.nix
-@@ -91,6 +91,10 @@ stdenv.mkDerivation {
-   postPatch = ''
-     rm -r vendor/{boost,expected-lite,freetype,glslang,harfbuzz,nunicode,protozero,rapidjson,sqlite,unordered_dense,Vulkan-Headers,VulkanMemoryAllocator}
-     rm vendor/{glslang,unordered_dense,vulkan}.cmake
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace platform/darwin/darwin.cmake \
-+    --replace-fail "enable_language(OBJC OBJCXX Swift)" "enable_language(OBJC OBJCXX)"
-   '';
+diff --git a/pkgs/by-name/ma/martin/package.nix b/pkgs/by-name/ma/martin/package.nix
+index e1f1c6ccbe5a..a8cdb8c8157a 100644
+--- a/pkgs/by-name/ma/martin/package.nix
++++ b/pkgs/by-name/ma/martin/package.nix
+@@ -93,6 +93,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     postgresqlTestHook
+   ];
  
-   strictDeps = true;
-@@ -134,7 +138,8 @@ stdenv.mkDerivation {
-   # is like upstream's `linux-vulkan` preset that it builds for its releases,
-   # except that the preset enables X11.
-   cmakeFlags = [
--    (lib.cmakeBool "MLN_WITH_VULKAN" true)
-+    (lib.cmakeBool "MLN_WITH_VULKAN" stdenv.hostPlatform.isLinux)
-+    (lib.cmakeBool "MLN_WITH_METAL" stdenv.hostPlatform.isDarwin)
-     (lib.cmakeBool "MLN_WITH_X11" false)
-     (lib.cmakeBool "MLN_WITH_WAYLAND" false)
-     (lib.cmakeBool "MLN_WITH_GLFW" false)
-@@ -165,6 +170,6 @@ stdenv.mkDerivation {
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ ericson2314 ];
-     teams = [ lib.teams.geospatial ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
++  preCheck = ''
++    export MARTIN_BIN="$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoCheckType/martin"
++  '';
++
+   # Tests are time-consuming and moved to passthru.tests.withCheck.
+   doCheck = false;
+ 
