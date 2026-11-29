@@ -1,58 +1,57 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openloco: 26.09 -> 26.11
-Date: Sun, 29 Nov 2026 21:01:42 +0000
-Message-ID: <595223.patch.7f125cc27ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <595223@nixpkgs.nixlore.dev>
-References: <595223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.rest-rewrite: allow QC >= 2.17
+Date: Sun, 29 Nov 2026 21:02:23 +0000
+Message-ID: <595177.c7262553810@nixpkgs.nixlore.dev>
+In-Reply-To: <595177@nixpkgs.nixlore.dev>
+References: <595177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595223/commits/7f125cc27ac335e98383b0f3313ab329bc3806a6
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595177#issuecomment-7262553810
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/op/openloco/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openloco/package.nix b/pkgs/by-name/op/openloco/package.nix
-index 10064f70e9c7..19846f6c3bee 100644
---- a/pkgs/by-name/op/openloco/package.nix
-+++ b/pkgs/by-name/op/openloco/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openloco";
--  version = "26.09";
-+  version = "26.11";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "OpenLoco";
-     repo = "OpenLoco";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qAppsd/aznLs2HMfbGg+mKx6RwFeJCrYL7qxXc+UdWc=";
-+    hash = "sha256-kMOpyiinfvaxpBPmkuPlbtfyrMiXvV1AKgVvVYxc8hE=";
-   };
- 
-   postPatch = ''
-@@ -115,13 +115,13 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckKeepEnvironment = lib.optionals stdenv.hostPlatform.isDarwin [ "CFFIXED_USER_HOME" ];
- 
-   passthru = {
--    commit = "ec72a7d";
--    objects-version = "0.1.12";
-+    commit = "972a18d";
-+    objects-version = "0.1.13";
-     sfl-version = "2.2.0";
- 
-     objects = fetchurl {
-       url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v${finalAttrs.passthru.objects-version}/objects.zip";
--      hash = "sha256-nmWWqqUrIpbPx3m746qwHQ+zfvYfyyPNDl/00rnoRso=";
-+      hash = "sha256-WvPb9mDtDiC59CWkb7vWGKUqSP6W+jpN/qH98TiVCwo=";
-     };
-     sfl = fetchFromGitHub {
-       owner = "slavenf";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595177`
+Commit: `40ea6af0d3f27b371815b77685621e0de0c39637`
+
+---
+### `aarch64-linux`
+
+  ❌ 2 packages failed to build:
+
+- haskellPackages.liquidhaskell-boot
+- haskellPackages.liquidhaskell
+
+  ✅ 2 packages built:
+
+- haskellPackages.rest-rewrite
+- haskellPackages.liquid-fixpoint
+
+---
+
+haskellPackages.liquidhaskell-boot
+<pre>        |   |                                             ^
+        | unexpected &#x27;(&#x27;
+        | expecting &quot;-&gt;&quot;, &quot;=&gt;&quot;, end of input, mmonoPredicateP, or predicatesP
+
+       but got (modulo whitespace):
+        | &lt;test&gt;:1:45:
+        |   |
+        | 1 | assume mallocForeignPtrBytes :: n:Nat -&gt; IO (ForeignPtrN a n
+        |   |                                             ^
+        | unexpected &#x27;(&#x27;
+        | expecting &quot;-&gt;&quot;, &quot;=&gt;&quot;, bareTyArgP, end of input, mmonoPredicateP, or predicatesP
+
+      Use -p &#x27;/assume mallocForeignPtrBytes :: n:Nat -&gt; IO (ForeignPtrN a n /&#x27; to rerun this test only.
+    Missing |:                                                     OK
+
+1 out of 81 tests failed (0.02s)
+Test suite liquidhaskell-parser: FAIL
+Test suite logged to:
+dist/test/liquidhaskell-boot-0.9.12.2.1-liquidhaskell-parser.log
+2 of 3 test suites (2 of 3 test cases) passed.</pre>
