@@ -1,37 +1,24 @@
-From: "tioan" <mail@tioan.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] casacore: fix build with libc++
-Date: Sun, 29 Nov 2026 15:23:58 +0000
-Message-ID: <595082.patch.8417d447d145@nixpkgs.nixlore.dev>
-In-Reply-To: <595082@nixpkgs.nixlore.dev>
-References: <595082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] hydra-builder: fix cross-compilation
+Date: Sun, 29 Nov 2026 15:24:17 +0000
+Message-ID: <595083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595082/commits/8417d447d14539b3c41683c7f4a659b4b92132d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595083
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit 527f080774b07ddb6012284d3579e016516850a6)
----
- pkgs/by-name/ca/casacore/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #592138.
 
-diff --git a/pkgs/by-name/ca/casacore/package.nix b/pkgs/by-name/ca/casacore/package.nix
-index e3bb41b2d06b..ad153da3096e 100644
---- a/pkgs/by-name/ca/casacore/package.nix
-+++ b/pkgs/by-name/ca/casacore/package.nix
-@@ -95,6 +95,12 @@ stdenv.mkDerivation (finalAttrs: {
-       includes = [ "tables/Dysco/*" ];
-       hash = "sha256-j/Ukc6hvfGpWTlw3YZDjgu/UihFxfOoHMatpPP9KcO8=";
-     })
-+
-+    # Fix "no matching function call to arrayTransform" with libc++
-+    (fetchpatch {
-+      url = "https://github.com/casacore/casacore/commit/14b62e2e44680fb2ac9a933b3bea55cc8e0fd947.patch";
-+      hash = "sha256-HsnqopIJYVGPMA7ht+WAaNGipV+6VHW5CjY9Lr8AEJk=";
-+    })
-   ];
- 
-   enableParallelBuilding = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595083
+base-commit: ae107ecd6ac72aa6a39ba794c2ba20d1b569ca7c
