@@ -1,70 +1,63 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/test-driver: start each nspawn container in its own cgroup
-Date: Sun, 29 Nov 2026 18:45:34 +0000
-Message-ID: <595168.patch.759dd0e0a5fe@nixpkgs.nixlore.dev>
-In-Reply-To: <595168@nixpkgs.nixlore.dev>
-References: <595168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dictu: 0.25.0 -> 0.31.0
+Date: Sun, 29 Nov 2026 18:45:59 +0000
+Message-ID: <595169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595168/commits/759dd0e0a5feae18d514b284f5558b22b357be0a
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595169
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes the `systemd-nspawn` test driver using separate cgroups, to prevent its
-containers using the same name from awaiting one another on stop.
-Makes `nixosTests.nixos-test-driver.nspawn-unit-cgroup` pass, with its stop now
-taking 0s.
+Update dictu from 0.25.0 to 0.31.0, and add myself as maintainer.
 
-Assisted-by: Claude:claude-fable-5-2
+Changelog: https://github.com/dictu-lang/Dictu/releases/tag/v0.31.0
+
+- Build fixes for 0.31.0: add `libuuid`; add `-Wno-error=attribute-warning` (LTO warning on `curl_easy_setopt` with an int literal).
+- Add `versionCheckHook`.
+- Tests: add `glibcLocales` (the string tests call `setlocale` with en_US.UTF-8) and run `runTests.du ci` (skips the tests that need a terminal). Remove the process, `isSymbolicLink` and ffi tests: they fail in the build sandbox, or need an example library that is not built.
+- `rev` -> `tag`, `sha256` -> `hash`, add `meta.changelog`.
+
+  nixpkgs-review (x86_64-linux): 1 package built: dictu
+`nixpkgs-review rev adopt-dictu` on master ddc431b6dd3b
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../run-nspawn/src/run_nspawn/__init__.py     | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-index bbf4edcc7cb2..666c8d32a5fa 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-@@ -155,6 +155,32 @@ def mk_veth(
-             run_ip("link", "delete", host_intf_name)
- 
- 
-+def move_to_own_cgroup(container_name: str) -> None:
-+    """
-+    Move the process to cgroup `nspawn-<container_name>`.
-+
-+    This prevents stopping the unit from awaiting the other containers'
-+    processes until timeout.
-+    """
-+    try:
-+        with open("/proc/self/cgroup") as f:
-+            own = next(line[3:].strip() for line in f if line.startswith("0::"))
-+    except OSError as e:
-+        logger.warning("cannot read own cgroup, stay in current cgroup: %s", e)
-+        return
-+    except StopIteration:
-+        logger.warning("no cgroup v2 hierarchy, stay in current cgroup")
-+        return
-+    cgroup = Path("/sys/fs/cgroup" + own.rstrip("/")) / f"nspawn-{container_name}"
-+    try:
-+        cgroup.mkdir(exist_ok=True)
-+        (cgroup / "cgroup.procs").write_text("0")
-+    except OSError as e:
-+        logger.warning(
-+            "cannot move to cgroup %s, stay in current cgroup: %s", cgroup, e
-+        )
-+
-+
- def run(
-     container_name: str,
-     root_dir_str: str,
-@@ -173,6 +199,8 @@ def run(
-         f"systemd-nspawn requires root to work. You are {os.geteuid()}"
-     )
- 
-+    move_to_own_cgroup(container_name)
-+
-     root_dir = Path(root_dir_str)
- 
-     root_dir.mkdir(parents=True, exist_ok=True)
+GitHub: https://github.com/NixOS/nixpkgs/pull/595169
+base-commit: 32539a8e150ed64bfe78779e17fd8343ec468b94
