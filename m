@@ -1,42 +1,53 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: allow local networking on darwin
-Date: Sun, 29 Nov 2026 12:16:12 +0000
-Message-ID: <594999.c7255689574@nixpkgs.nixlore.dev>
-In-Reply-To: <594999@nixpkgs.nixlore.dev>
-References: <594999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraria-server: 1.4.5.8 -> 1.4.6.1
+Date: Sun, 29 Nov 2026 12:16:19 +0000
+Message-ID: <595009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594999#issuecomment-7255689574
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595009
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://forums.terraria.org/index.php?threads/terraria-1-4-6-available-now.152563/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Related: https://github.com/NixOS/nixpkgs/pull/594806
 
-Command: `nixpkgs-review pr 594999`
-Commit: [`3cf2bf250927d16826c8315e66ff92f04d7a623f`](https://github.com/NixOS/nixpkgs/commit/3cf2bf250927d16826c8315e66ff92f04d7a623f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cf2bf250927d16826c8315e66ff92f04d7a623f..pull/594999/head))
-Merge: [`47073ba143a809070374aafa32670e540dbcca27`](https://github.com/NixOS/nixpkgs/commit/47073ba143a809070374aafa32670e540dbcca27)
+## Things done
 
-Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/46259260702/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- lux-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/595009
+base-commit: a8375ac00d7e932dcdebb442289db64e56ea5557
