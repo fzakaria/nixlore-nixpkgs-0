@@ -1,22 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamvr-linux-fixes: 0.1.4 -> 0.2.1
-Date: Sat, 28 Nov 2026 07:08:40 +0000
-Message-ID: <590353.rc4725960448@nixpkgs.nixlore.dev>
-In-Reply-To: <590353.rc4724826542@nixpkgs.nixlore.dev>
-References: <590353@nixpkgs.nixlore.dev> <590353.rc4724826542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.executorch: 1.5.1 -> 1.6.0
+Date: Sun, 29 Nov 2026 11:48:33 +0000
+Message-ID: <590387.c7255364546@nixpkgs.nixlore.dev>
+In-Reply-To: <590387@nixpkgs.nixlore.dev>
+References: <590387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590353#discussion_r4725960448
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590387#issuecomment-7255364546
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steamvr-linux-fixes/package.nix b/pkgs/by-name/st/steamvr-linux-fixes/package.nix
-> @@ -29,27 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
->      vulkan-loader
->    ];
->  
-> -  env.NIX_CFLAGS_LINK = "-Wl,-z,noexecstack";
+## `nixpkgs-review` result
 
-Upstream now adds the noexecstack flags itself, see: https://github.com/BnuuySolutions/SteamVRLinuxFixes/commit/b95aa0d558ffece98362ca2ff1607307d817b2dd
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590387`
+Commit: `3f6172504d2c9d124f56668aa868a2031b8d724e`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.executorch
+- python313Packages.executorch
