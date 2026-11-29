@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftPackages.swift-asn1: 1.7.4 -> 1.7.5
-Date: Sun, 29 Nov 2026 01:04:08 +0000
-Message-ID: <593563.r6100833990@nixpkgs.nixlore.dev>
-In-Reply-To: <593563@nixpkgs.nixlore.dev>
-References: <593563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftPackages.swift-crypto: 5.0.3 -> 5.2.0
+Date: Sun, 29 Nov 2026 01:04:15 +0000
+Message-ID: <593562.r6100834311@nixpkgs.nixlore.dev>
+In-Reply-To: <593562@nixpkgs.nixlore.dev>
+References: <593562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593563#pullrequestreview-6100833990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593562#pullrequestreview-6100834311
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
