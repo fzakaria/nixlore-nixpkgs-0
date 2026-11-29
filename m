@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "David Mkhitaryan" <d.mkhitaryan@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] aws-sam-cli: 1.163.0 -> 1.165.0
-Date: Sun, 29 Nov 2026 07:31:49 +0000
-Message-ID: <594924.patch.c86cc97ea0f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] aws-sam-cli: disable 'test_toml_invalid_file_name' for Darwin
+Date: Sun, 29 Nov 2026 07:31:50 +0000
+Message-ID: <594924.patch.e358f4b6ee97@nixpkgs.nixlore.dev>
 In-Reply-To: <594924@nixpkgs.nixlore.dev>
 References: <594924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594924/commits/c86cc97ea0f070e3554030d625ee4ac6e7a7586d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594924/commits/e358f4b6ee97929b5c231931ba0d40e47f1e4376
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15876b4f307df3506024cdd0b38baf9f8be03adb)
+(cherry picked from commit 56bc1d0841296a5dce6dbfee9e700e4f5b542a3b)
 ---
- pkgs/by-name/aw/aws-sam-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/aws-sam-cli/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/aw/aws-sam-cli/package.nix b/pkgs/by-name/aw/aws-sam-cli/package.nix
-index bddeaeb6d778..6498cfcb1a28 100644
+index 6498cfcb1a28..5bbcf6c1261d 100644
 --- a/pkgs/by-name/aw/aws-sam-cli/package.nix
 +++ b/pkgs/by-name/aw/aws-sam-cli/package.nix
-@@ -11,14 +11,14 @@
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   python3,
+   fetchFromGitHub,
+   git,
+@@ -149,7 +150,8 @@ python3.pkgs.buildPythonApplication rec {
+     "test_subcommand_help_0_invoke"
+     "TestCli"
+     "TestImportModuleProxy"
+-  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.isDarwin "test_toml_invalid_file_name";
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "aws-sam-cli";
--  version = "1.163.0";
-+  version = "1.165.0";
-   pyproject = true;
+   pythonImportsCheck = [ "samcli" ];
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sam-cli";
-     tag = "v${version}";
--    hash = "sha256-ydyuQHdLWet5+HkPCmHiKqTFY8+nVOXTlPFfOckzOXE=";
-+    hash = "sha256-tEsKNhEAMQCsFemsb2Epnc6pVd2kDvOEceMhldqNZn4=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
