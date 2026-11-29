@@ -1,15 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xemu: 0.8.136 -> 0.8.139
-Date: Sat, 28 Nov 2026 12:26:41 +0000
-Message-ID: <590464.merged.1795868801@nixpkgs.nixlore.dev>
-In-Reply-To: <590464@nixpkgs.nixlore.dev>
-References: <590464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokefinder: 4.3.2 -> 4.4.2
+Date: Sun, 29 Nov 2026 13:40:43 +0000
+Message-ID: <590518.rc4731613306@nixpkgs.nixlore.dev>
+In-Reply-To: <590518.rc4724186719@nixpkgs.nixlore.dev>
+References: <590518@nixpkgs.nixlore.dev> <590518.rc4724186719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590464
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590518#discussion_r4731613306
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb477848b18c1376153a351fb087dd886213b889.
+> diff --git a/pkgs/by-name/po/pokefinder/package.nix b/pkgs/by-name/po/pokefinder/package.nix
+> @@ -28,29 +39,23 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        return cctx.compress(data)
+> -
+> -    def decompress(data):
+> -        dctx = zstd.ZstdDecompressor()
+> -        return dctx.decompress(data)
+> -    EOF
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail 'set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64")' ""
+
+Done, thanks!
