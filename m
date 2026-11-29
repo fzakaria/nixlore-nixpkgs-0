@@ -1,57 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mcp-server-*: 2.5.0 -> 2.6.0
-Date: Sun, 29 Nov 2026 18:01:55 +0000
-Message-ID: <595112.c7260154003@nixpkgs.nixlore.dev>
-In-Reply-To: <595112@nixpkgs.nixlore.dev>
-References: <595112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ogre: 14.6.3 -> 14.6.4
+Date: Sun, 29 Nov 2026 18:02:33 +0000
+Message-ID: <595154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595112#issuecomment-7260154003
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595154
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/OGRECave/ogre/releases/tag/v14.6.4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 595112`
-Commit: [`1d80a4ba7388bf19f7fad26094b46a200abf8a42`](https://github.com/NixOS/nixpkgs/commit/1d80a4ba7388bf19f7fad26094b46a200abf8a42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d80a4ba7388bf19f7fad26094b46a200abf8a42..pull/595112/head))
-Merge: [`52511f2d3bb5b5d2000fb30fe8f5f96c58a0ee3f`](https://github.com/NixOS/nixpkgs/commit/52511f2d3bb5b5d2000fb30fe8f5f96c58a0ee3f)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @ChrisX101010 (143946165)
-Logs: https://github.com/ChrisX101010/nixpkgs-review-gha/actions/runs/46291939826/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- mcp-server-filesystem
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-git
-- mcp-server-fetch
-- mcp-server-time
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- mcp-server-filesystem
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-git
-- mcp-server-fetch
-- mcp-server-time
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 6 packages built:
-
-- mcp-server-fetch
-- mcp-server-filesystem
-- mcp-server-git
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-time
+GitHub: https://github.com/NixOS/nixpkgs/pull/595154
+base-commit: 66a0deda8c414058ce5998b6dcf46e6da9fd8eee
