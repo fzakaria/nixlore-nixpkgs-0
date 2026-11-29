@@ -1,15 +1,81 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] routinator: 0.15.3 -> 0.16.2
-Date: Sun, 29 Nov 2026 16:45:18 +0000
-Message-ID: <594548.merged.1795970718@nixpkgs.nixlore.dev>
-In-Reply-To: <594548@nixpkgs.nixlore.dev>
-References: <594548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.7.16 -> 3.8.0
+Date: Sun, 29 Nov 2026 17:15:16 +0000
+Message-ID: <594534.c7259544825@nixpkgs.nixlore.dev>
+In-Reply-To: <594534@nixpkgs.nixlore.dev>
+References: <594534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594548
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594534#issuecomment-7259544825
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as d5e1f15ef288bfe3d84eb7c54e76e7f4990bfbf8.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594534 --tests`
+Commit: [`850813221d09c3655865f78bddfc5be67295aacf`](https://github.com/NixOS/nixpkgs/commit/850813221d09c3655865f78bddfc5be67295aacf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/850813221d09c3655865f78bddfc5be67295aacf..pull/594534/head))
+Merge: [`332ca71f9154756e9fc22b81bb42bfa2c66a2758`](https://github.com/NixOS/nixpkgs/commit/332ca71f9154756e9fc22b81bb42bfa2c66a2758)
+
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/46285393711/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/6dx62ysbwqiwv8pci53l1zshavc1wqki-vm-test-run-traefik \
+  /nix/store/5k11k2fmxcv0jrc9j3ss49blm3hzrabs-traefik-3.8.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/rlmdzg1vmfnrs42di58fap10bzi5nxn4-traefik-3.8.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/85i98dvm272bf916ci5f32fddh478l0r-traefik-3.8.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- traefik.tests.traefik
+:white_check_mark: 1 package built:
+
+- traefik
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- traefik
+:grey_question: 1 package not supported on this runner:
+
+- traefik.tests.traefik
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- traefik
