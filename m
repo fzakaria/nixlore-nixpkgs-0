@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: sdk-v0.0.5-unstable-2026-10-25 -> sdk-v0.0.5-unstable-2026-11-29
-Date: Sun, 29 Nov 2026 14:13:11 +0000
-Message-ID: <595050.patch.557d58f4efe5@nixpkgs.nixlore.dev>
-In-Reply-To: <595050@nixpkgs.nixlore.dev>
-References: <595050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.podman: fix error message in runc test
+Date: Sun, 29 Nov 2026 14:13:50 +0000
+Message-ID: <595051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595050/commits/557d58f4efe5b537dcb7da447b0ce545478d4af9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595051
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes the failing test introduced in https://github.com/NixOS/nixpkgs/pull/506856
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index b487fb3551e1..658e204a5dd1 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -60,7 +60,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "sdk-v0.0.5-unstable-2026-10-25";
-+  version = "sdk-v0.0.5-unstable-2026-11-29";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -68,8 +68,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "models.dev";
--    rev = "b7ea0f2912b64f9d486a382aa2923279283fc8c0";
--    hash = "sha256-feTlt/WmSKbG31jmyQH5Ci8fcnrQpIhxsc6iCISZwhU=";
-+    rev = "93b1802ef1d74da53cb167b970319e0c87d6f5a4";
-+    hash = "sha256-oSMNoaSsZkpJ/RUJf6+kD51mjV1PmwE7qKWFSzocasI=";
-   };
- 
-   node_modules = node_modules finalAttrs;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595051
+base-commit: 7d8de1ad0d6ea99246c8ddbaa88f88c3b38be2a8
