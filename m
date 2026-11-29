@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wofi-power-menu: 0.3.5 -> 0.3.8
-Date: Sun, 29 Nov 2026 00:07:41 +0000
-Message-ID: <594798.patch.c78fcc34a11a@nixpkgs.nixlore.dev>
-In-Reply-To: <594798@nixpkgs.nixlore.dev>
-References: <594798@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] COSMIC 1.12.0
+Date: Sun, 29 Nov 2026 00:09:18 +0000
+Message-ID: <594799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594798/commits/c78fcc34a11a95ef8a4dacb256e6cb42bf42c9f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594799
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wofi-power-menu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates COSMIC from 1.11.0 to 1.12.0
 
-diff --git a/pkgs/by-name/wo/wofi-power-menu/package.nix b/pkgs/by-name/wo/wofi-power-menu/package.nix
-index a85db571265d..91ef9af888c6 100644
---- a/pkgs/by-name/wo/wofi-power-menu/package.nix
-+++ b/pkgs/by-name/wo/wofi-power-menu/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wofi-power-menu";
--  version = "0.3.5";
-+  version = "0.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "szaffarano";
-     repo = "wofi-power-menu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5aWlTtFlflj1Ts0NU/afP9dp3+G6Vqgp220YD3q9sps=";
-+    hash = "sha256-pB0X9UUqAjBrwLTSLxwr5y8TcFHtYWzvr01SDJtX5mc=";
-   };
- 
--  cargoHash = "sha256-wTDam0bBFss1DqdJNQ+lFwJUmVCQaIYtgC2wIMFO6sk=";
-+  cargoHash = "sha256-MjrSOt/fvbdSOppqUeStEMBomKqLd8p3LmIfl9DVphw=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594799
+base-commit: 9e03be32dcbe25c6244d20c83a06ee4334f7fcca
