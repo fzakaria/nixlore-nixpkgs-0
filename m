@@ -1,15 +1,28 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-sysinfo: 0-unstable-2026-11-17 -> 0-unstable-2026-11-27
-Date: Sun, 29 Nov 2026 20:57:12 +0000
-Message-ID: <595109.merged.1795985832@nixpkgs.nixlore.dev>
-In-Reply-To: <595109@nixpkgs.nixlore.dev>
-References: <595109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.liquidhaskell-boot: fix parser tests with megaparsec 9.8
+Date: Sun, 29 Nov 2026 20:57:58 +0000
+Message-ID: <595203.c7262496195@nixpkgs.nixlore.dev>
+In-Reply-To: <595203@nixpkgs.nixlore.dev>
+References: <595203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595109
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595203#issuecomment-7262496195
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19f83bee9c6ab51c144920cb5db064c94c38d904.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595203`
+Commit: `61cf505cd3fb5483887e3e3398ebfd81fa030123`
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- haskellPackages.liquidhaskell
+- haskellPackages.liquidhaskell-boot
