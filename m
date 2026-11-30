@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.smsplus-gx: 0-unstable-2026-09-04 -> 0-unstable-2026-11-23
-Date: Mon, 30 Nov 2026 19:12:50 +0000
-Message-ID: <595738.patch.d524015e25ba@nixpkgs.nixlore.dev>
-In-Reply-To: <595738@nixpkgs.nixlore.dev>
-References: <595738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldacbt: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 19:12:53 +0000
+Message-ID: <595710.c7289025245@nixpkgs.nixlore.dev>
+In-Reply-To: <595710@nixpkgs.nixlore.dev>
+References: <595710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595738/commits/d524015e25ba439d3168bcafbf69fc898e7e853a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595710#issuecomment-7289025245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix b/pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix
-index a24bdd80c3fd..5c976421ead1 100644
---- a/pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "smsplus";
--  version = "0-unstable-2026-09-04";
-+  version = "0-unstable-2026-11-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "smsplus-gx";
--    rev = "3844b46caa926b6494987b97da63092818c4ddef";
--    hash = "sha256-1DAxk0C6ee0WyYih4jOkVeegazegQBTumqH0WOkos+U=";
-+    rev = "ebb3fe198834b655162aed6a58cba270ff3de508";
-+    hash = "sha256-9ONeReOgA2eDVLpGqa5dzN1t1FUcVxp+asaavb9QJzg=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: qweered is a maintainer of all touched packages on the staging branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
