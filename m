@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.{LWP, libwwwperl}: Same package packaged twice
-Date: Thu, 26 Nov 2026 08:40:47 +0000
-Message-ID: <432336.closed.1795682447@nixpkgs.nixlore.dev>
-In-Reply-To: <432336@nixpkgs.nixlore.dev>
-References: <432336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
+Date: Mon, 30 Nov 2026 08:17:40 +0000
+Message-ID: <432526.rc4736477615@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.rc4178717133@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.rc4178717133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432336
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4736477615
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = "sdformat";
+> +    };
+> +    tests.version = testers.testVersion;
+
+ping
