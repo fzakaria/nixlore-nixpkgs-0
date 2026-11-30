@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: import ptpython only in interactive mode
-Date: Sun, 29 Nov 2026 22:28:47 +0000
-Message-ID: <591012.merged.1795991327@nixpkgs.nixlore.dev>
-In-Reply-To: <591012@nixpkgs.nixlore.dev>
-References: <591012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tree-sitter-grammars: deduplicate shared grammar sources
+Date: Mon, 30 Nov 2026 02:23:08 +0000
+Message-ID: <590959.c7266958994@nixpkgs.nixlore.dev>
+In-Reply-To: <590959@nixpkgs.nixlore.dev>
+References: <590959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591012
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590959#issuecomment-7266958994
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as d7556a100399216179e2cc718d2a02f56601a196.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8093
