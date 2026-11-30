@@ -1,37 +1,30 @@
-From: "TheToddLuci0" <26094248+TheToddLuci0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gwenhywfar: 5.14.2 -> 5.14.4
-Date: Mon, 30 Nov 2026 17:51:40 +0000
-Message-ID: <595686.patch.b80b18d46d40@nixpkgs.nixlore.dev>
-In-Reply-To: <595686@nixpkgs.nixlore.dev>
-References: <595686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable-bin: 1.17.0+20261026git04cafbb29 -> 1.17.1+20261130git7999bc117
+Date: Mon, 30 Nov 2026 17:51:55 +0000
+Message-ID: <595678.c7286961576@nixpkgs.nixlore.dev>
+In-Reply-To: <595678@nixpkgs.nixlore.dev>
+References: <595678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595686/commits/b80b18d46d40b12756b577d7c209fffa3619893b
-X-GitHub-Login: TheToddLuci0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595678#issuecomment-7286961576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2026-126049
-Fixes #586712
----
- pkgs/development/libraries/aqbanking/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@znaniye wants to merge this PR.
 
-diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
-index 25d2d331fff5..180a7f1cbfc3 100644
---- a/pkgs/development/libraries/aqbanking/sources.nix
-+++ b/pkgs/development/libraries/aqbanking/sources.nix
-@@ -1,9 +1,9 @@
- {
-   # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
-   gwenhywfar = {
--    version = "5.14.1";
--    hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
--    releaseId = "630";
-+    version = "5.14.4";
-+    hash = "sha256-VbrYPnPpFEaxv7kxp9CYjZYwcmMb4/KZV6XU3Jsx4M8=";
-+    releaseId = "664";
-   };
- 
-   # https://www.aquamaniac.de/rdm/projects/libchipcard/files
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: znaniye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: znaniye is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
