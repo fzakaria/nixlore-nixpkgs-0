@@ -1,15 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inline-snapshot: 0.34.2 -> 0.36.0
-Date: Mon, 30 Nov 2026 05:29:05 +0000
-Message-ID: <543695.closed.1796016545@nixpkgs.nixlore.dev>
-In-Reply-To: <543695@nixpkgs.nixlore.dev>
-References: <543695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-odoc: init at 0.1.1
+Date: Mon, 30 Nov 2026 22:51:18 +0000
+Message-ID: <544047.c7294389493@nixpkgs.nixlore.dev>
+In-Reply-To: <544047@nixpkgs.nixlore.dev>
+References: <544047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543695
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544047#issuecomment-7294389493
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Added in https://github.com/NixOS/nixpkgs/pull/570307
