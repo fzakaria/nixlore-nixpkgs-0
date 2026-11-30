@@ -1,12 +1,12 @@
 From: "Dave Seddon" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] iperf2: apply upstream fix for permit-key reload
-Date: Mon, 30 Nov 2026 04:52:22 +0000
-Message-ID: <595380.patch.4e4c631afcd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] iperf2: fix license
+Date: Mon, 30 Nov 2026 04:52:23 +0000
+Message-ID: <595380.patch.d359235a6ad3@nixpkgs.nixlore.dev>
 In-Reply-To: <595380@nixpkgs.nixlore.dev>
 References: <595380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595380/commits/4e4c631afcd6a51c47f671b9e46075b7ab275362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595380/commits/d359235a6ad3e127c2c96969bca1f261a0f3dec2
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,119 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ip/iperf2/package.nix            |  8 ++
- .../by-name/ip/iperf2/permit-key-reload.patch | 86 +++++++++++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/ip/iperf2/permit-key-reload.patch
+ pkgs/by-name/ip/iperf2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ip/iperf2/package.nix b/pkgs/by-name/ip/iperf2/package.nix
-index 766f3b3dc1ba..91800b63b3e9 100644
+index 91800b63b3e9..e2b1a6b40c07 100644
 --- a/pkgs/by-name/ip/iperf2/package.nix
 +++ b/pkgs/by-name/ip/iperf2/package.nix
-@@ -18,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-QAjh3HzetoYFdH4R6VSlsl9GRqttcSB9l5rOxd59OFo=";
-   };
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://sourceforge.net/projects/iperf2/";
+     description = "Tool to measure IP bandwidth using UDP or TCP";
+     platforms = lib.platforms.unix;
+-    license = lib.licenses.mit;
++    license = lib.licenses.ncsa;
+     mainProgram = "iperf2";
+     maintainers = with lib.maintainers; [ randomizedcoder ];
  
-+  patches = [
-+    # https://sourceforge.net/p/iperf2/code/ci/af46d8790d8f688958f9d041a6a34bee756b4e9e/
-+    # On SIGHUP, --permit-key-file was reloaded only after the next client,
-+    # which was still checked against the old keys.
-+    # Remove when bumping past 2.2.2.
-+    ./permit-key-reload.patch
-+  ];
-+
-   configureFlags = [ "--enable-fastsampling" ];
- 
-   makeFlags = [ "AR:=$(AR)" ];
-diff --git a/pkgs/by-name/ip/iperf2/permit-key-reload.patch b/pkgs/by-name/ip/iperf2/permit-key-reload.patch
-new file mode 100644
-index 000000000000..d9d18f1c0b78
---- /dev/null
-+++ b/pkgs/by-name/ip/iperf2/permit-key-reload.patch
-@@ -0,0 +1,86 @@
-+From af46d8790d8f688958f9d041a6a34bee756b4e9e Mon Sep 17 00:00:00 2001
-+From: Robert McMahon <rjmcmahon@rjmcmahon.com>
-+Date: Sun, 29 Nov 2026 18:29:01 -0800
-+Subject: [PATCH] --permit-key-file: SIGHUP reload applies to the next client
-+
-+The reload flag was checked only at the top of the listener loop, while
-+the thread sat in accept() (restarted after the signal). The next
-+connection was therefore checked against the old keys and the file
-+reloaded after it: the first client with a new key was dropped, and a
-+revoked key worked once more. Check the flag again when accept returns,
-+before the key check (TCP and UDP).
-+
-+t57_permit_key_reload: old key, SIGHUP to a new key, then the first
-+client with the new key must be accepted and the old key refused.
-+
-+Reported-by: Dave Seddon
-+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-+---
-+ include/Listener.hpp |  1 +
-+ src/Listener.cpp     | 27 +++++++++++++++++++--------
-+ 2 files changed, 20 insertions(+), 8 deletions(-)
-+
-+diff --git a/include/Listener.hpp b/include/Listener.hpp
-+index ce67ec3a..ea62470e 100644
-+--- a/include/Listener.hpp
-++++ b/include/Listener.hpp
-+@@ -107,6 +107,7 @@ class Listener {
-+     int client_test_ack(thread_Settings *server);
-+     bool my_listen(void);
-+     int my_accept(thread_Settings *server);
-++    void reload_permit_key_file_if_signaled();
-+     int udp_accept(thread_Settings *server);
-+     int tuntap_accept(thread_Settings *server);
-+     bool L2_setup(thread_Settings *server, int sockfd);
-+diff --git a/src/Listener.cpp b/src/Listener.cpp
-+index 84f41059..cfb50aa4 100644
-+--- a/src/Listener.cpp
-++++ b/src/Listener.cpp
-+@@ -361,14 +361,7 @@ void Listener::Run() {
-+ #ifdef HAVE_THREAD_DEBUG
-+         thread_debug("Listener main loop port %d ", mSettings->mPort);
-+ #endif
-+-#ifndef WIN32
-+-        if (sReloadPermitKeyFile) {
-+-            sReloadPermitKeyFile = 0;
-+-            if (mSettings->mPermitKeyFile) {
-+-                load_permit_key_file(mSettings->mPermitKeyFile);
-+-            }
-+-        }
-+-#endif
-++        reload_permit_key_file_if_signaled();
-+         now.setnow();
-+         if ((mMode_Time || (mSettings->mListenerTimeout > 0)) && mEndTime.before(now)) {
-+ #ifdef HAVE_THREAD_DEBUG
-+@@ -451,6 +444,11 @@ void Listener::Run() {
-+ 
-+         // accept a new socket and assign it to the server thread
-+         int accept_sock = my_accept(server);
-++        // A SIGHUP that arrived while blocked in the accept (SA_RESTART
-++        // restarts it, so the check at the loop top didn't run): reload
-++        // now, before this connection's permit key is checked. Otherwise
-++        // the first client after a reload is checked against the old keys.
-++        reload_permit_key_file_if_signaled();
-+         if (!(accept_sock > 0)) {
-+             assert(server != mSettings);
-+ #ifdef HAVE_THREAD_DEBUG
-+@@ -1153,6 +1151,19 @@ int Listener::tuntap_accept(thread_Settings *server) {
-+ /* -------------------------------------------------------------------
-+  * This is called by the Listener thread main loop, return a socket or error
-+  * ------------------------------------------------------------------- */
-++// SIGHUP (main.cpp's Sig_ReloadPermitKeyFile) only sets a flag; the
-++// listener loop reloads the --permit-key-file here.
-++void Listener::reload_permit_key_file_if_signaled() {
-++#ifndef WIN32
-++    if (sReloadPermitKeyFile) {
-++        sReloadPermitKeyFile = 0;
-++        if (mSettings->mPermitKeyFile) {
-++            load_permit_key_file(mSettings->mPermitKeyFile);
-++        }
-++    }
-++#endif
-++}
-++
-+ int Listener::my_accept(thread_Settings *server) {
-+     assert(server != NULL);
-+ #ifdef HAVE_THREAD_DEBUG
