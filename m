@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uiua-unstable: 0.19.1 -> 0.20.0-dev.2
-Date: Mon, 30 Nov 2026 10:13:49 +0000
-Message-ID: <595496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uiua-unstable: 0.19.1 -> 0.20.0-dev.2
+Date: Mon, 30 Nov 2026 10:13:50 +0000
+Message-ID: <595496.patch.509ad425a27e@nixpkgs.nixlore.dev>
+In-Reply-To: <595496@nixpkgs.nixlore.dev>
+References: <595496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595496/commits/509ad425a27eb18782adaf6d31afd987634c2ff2
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/uiua-lang/uiua/blob/refs/tags/0.20.0-dev.2/changelog.md
 Diff: https://github.com/uiua-lang/uiua/compare/0.19.1...0.20.0-dev.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595496
-base-commit: c1e61a34e29cf306c2cd1081ffeed30afc2e34fd
+ pkgs/by-name/ui/uiua/package.nix  | 7 ++++++-
+ pkgs/by-name/ui/uiua/stable.nix   | 1 +
+ pkgs/by-name/ui/uiua/unstable.nix | 9 ++++++---
+ 3 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index fc8ff338207a..03d3930315b6 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -35,7 +35,12 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uiua";
+-  inherit (versionInfo) version cargoHash patches;
++  inherit (versionInfo)
++    version
++    cargoHash
++    patches
++    postPatch
++    ;
+ 
+   src = fetchFromGitHub {
+     owner = "uiua-lang";
+diff --git a/pkgs/by-name/ui/uiua/stable.nix b/pkgs/by-name/ui/uiua/stable.nix
+index 3a786061d61f..082e9786fbf0 100644
+--- a/pkgs/by-name/ui/uiua/stable.nix
++++ b/pkgs/by-name/ui/uiua/stable.nix
+@@ -5,4 +5,5 @@ rec {
+   cargoHash = "sha256-eKfqPipGrrKQZLVKyHPYyeGHl8xQEIm4X5I1lfEwdxA=";
+   updateScript = ./update-stable.sh;
+   patches = [ ./0001-no-network-test.patch ];
++  postPatch = "";
+ }
+diff --git a/pkgs/by-name/ui/uiua/unstable.nix b/pkgs/by-name/ui/uiua/unstable.nix
+index 6390413c3f2d..07ad858ce894 100644
+--- a/pkgs/by-name/ui/uiua/unstable.nix
++++ b/pkgs/by-name/ui/uiua/unstable.nix
+@@ -1,8 +1,11 @@
+ rec {
+-  version = "0.19.1";
++  version = "0.20.0-dev.2";
+   tag = version;
+-  hash = "sha256-wDMOFbwATIp0+wwlGxm5yEqnw7EtNc/savQy3RI2a/8=";
+-  cargoHash = "sha256-eKfqPipGrrKQZLVKyHPYyeGHl8xQEIm4X5I1lfEwdxA=";
++  hash = "sha256-BdqS2FG5gPD9C45KVjDGECVKV8VQ20qQgYYd8T3w2Jg=";
++  cargoHash = "sha256-IEQ/GGMtBzWgxalgIGOszybn8Yt96I5CwRjPPo9H0fU=";
+   updateScript = ./update-unstable.sh;
+   patches = [ ./0001-no-network-test.patch ];
++  postPatch = ''
++    rm tests/fetch.ua
++  '';
+ }
