@@ -1,53 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discourse: enable strictDeps, structuredAttrs
-Date: Mon, 30 Nov 2026 14:54:58 +0000
-Message-ID: <595607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discourse: enable strictDeps, structuredAttrs
+Date: Mon, 30 Nov 2026 14:54:59 +0000
+Message-ID: <595607.patch.eec62b5cc052@nixpkgs.nixlore.dev>
+In-Reply-To: <595607@nixpkgs.nixlore.dev>
+References: <595607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595607/commits/eec62b5cc052f2172a13e6889394301486b18598
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from https://github.com/NixOS/nixpkgs/pull/595519
-
-Only changes in paths.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595607
-base-commit: dc1de4141d3024775384a6f2eaefeaeef0b11265
+ pkgs/servers/web-apps/discourse/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 9cf0f8b447d6..af6a5aa276ab 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -12,6 +12,7 @@
+ 
+   defaultGemConfig,
+   ruby_3_4,
++  bashNonInteractive,
+   pkg-config,
+   oniguruma,
+   fetchzip,
+@@ -168,6 +169,8 @@ let
+     runCommand "discourse-rake"
+       {
+         nativeBuildInputs = [ makeWrapper ];
++        strictDeps = true;
++        __structuredAttrs = true;
+       }
+       ''
+         mkdir -p $out/bin
+@@ -486,11 +489,15 @@ let
+     inherit version src;
+ 
+     buildInputs = [
++      bashNonInteractive
+       rubyEnv
+       rubyEnv.wrappedRuby
+       rubyEnv.bundler
+     ];
+ 
++    strictDeps = true;
++    __structuredAttrs = true;
++
+     patches = [
+       # Load a separate NixOS site settings file
+       ./nixos_defaults.patch
