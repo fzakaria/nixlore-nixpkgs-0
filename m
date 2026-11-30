@@ -1,60 +1,38 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] anki: use replaceVars instead of substitute
+Subject: [PATCH 1/1] sketchybar-app-font: 3.0.27 -> 3.0.37
 Date: Mon, 30 Nov 2026 23:59:54 +0000
-Message-ID: <595864.patch.a51193be45f8@nixpkgs.nixlore.dev>
-In-Reply-To: <595864@nixpkgs.nixlore.dev>
-References: <595864@nixpkgs.nixlore.dev>
+Message-ID: <595865.patch.24768bfd9a1c@nixpkgs.nixlore.dev>
+In-Reply-To: <595865@nixpkgs.nixlore.dev>
+References: <595865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/a51193be45f85c07e212c0ed81a3b99c9ce0eabd
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595865/commits/24768bfd9a1cf6d10a378a445c83129bc24fa1e5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anki/package.nix            | 11 +++--------
- pkgs/by-name/an/anki/patches/yarn-fix.patch |  2 +-
- 2 files changed, 4 insertions(+), 9 deletions(-)
+ pkgs/by-name/sk/sketchybar-app-font/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-index d03570159be5..0af573a98ae4 100644
---- a/pkgs/by-name/an/anki/package.nix
-+++ b/pkgs/by-name/an/anki/package.nix
-@@ -28,7 +28,7 @@
-   yarn,
-   yarn-berry_4,
-   runCommand,
--  substitute,
-+  replaceVars,
+diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
+index fc35724c4b75..5324858565fd 100644
+--- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
++++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sketchybar-app-font";
+-  version = "3.0.27";
++  version = "3.0.37";
  
-   wrapGAppsHook3,
+   src = fetchFromGitHub {
+     owner = "kvndrsslr";
+     repo = "sketchybar-app-font";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Aw111Sv6rnv+znU+jxgu+SbiBzYwzgno99nJTdruwdw=";
++    hash = "sha256-JhhmNWE3l2kJqIVRCpFy5EhSY8qGbBbgzRJ2ZFIfK5M=";
+   };
  
-@@ -164,13 +164,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
- 
-     # Remove after upstream updates to Yarn 4.15
-     # https://github.com/ankitects/anki/blob/main/package.json#L103
--    (substitute {
--      src = ./patches/yarn-fix.patch;
--      substitutions = [
--        "--replace-fail"
--        "YARN_LOCKFILE_VERSION_PLACEHOLDER"
--        yarn-berry.lockfileVersion
--      ];
-+    (replaceVars ./patches/yarn-fix.patch {
-+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
-     })
-   ];
- 
-diff --git a/pkgs/by-name/an/anki/patches/yarn-fix.patch b/pkgs/by-name/an/anki/patches/yarn-fix.patch
-index 1be64c531419..59f32a63b292 100644
---- a/pkgs/by-name/an/anki/patches/yarn-fix.patch
-+++ b/pkgs/by-name/an/anki/patches/yarn-fix.patch
-@@ -14,6 +14,6 @@ diff --git a/yarn.lock b/yarn.lock
-  
-  __metadata:
- -  version: 8
--+  version: YARN_LOCKFILE_VERSION_PLACEHOLDER
-++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
-    cacheKey: 10c0
-  
+   pnpmDeps = fetchPnpmDeps {
