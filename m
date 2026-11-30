@@ -1,67 +1,65 @@
-From: "ark" <adrian@forn.dk>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] railway: 5.30.4 -> 5.77.1
-Date: Mon, 30 Nov 2026 18:43:54 +0000
-Message-ID: <595708.patch.3d4f59fae50c@nixpkgs.nixlore.dev>
-In-Reply-To: <595708@nixpkgs.nixlore.dev>
-References: <595708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-tuwunel: 2.0.0-assets -> 2.1.0
+Date: Mon, 30 Nov 2026 18:45:17 +0000
+Message-ID: <595709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595708/commits/3d4f59fae50c6410295feffd11c0d6b8fddbc828
-X-GitHub-Login: bhark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595709
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/railway/package.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+*Almost* a standard version bump.
 
-diff --git a/pkgs/by-name/ra/railway/package.nix b/pkgs/by-name/ra/railway/package.nix
-index 15936510d469..b3a133b6b5fb 100644
---- a/pkgs/by-name/ra/railway/package.nix
-+++ b/pkgs/by-name/ra/railway/package.nix
-@@ -5,29 +5,40 @@
-   pkg-config,
-   makeBinaryWrapper,
-   openssl,
-+  sqlite,
-+  versionCheckHook,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "railway";
--  version = "5.30.4";
-+  version = "5.77.1";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Onw4/jxKWHPLSxdvHUHzMpxCUT5B8rdIHljrMOPEqeA=";
-+    hash = "sha256-U2IXTT8ckQHM5ObOqugLwP80eZ0ba0BlH5t/uTNjVes=";
-   };
- 
--  cargoHash = "sha256-LE4wt0ymwsNlQ8ywDoml11+okXeyB5iNb2pg12mTGwE=";
-+  cargoHash = "sha256-Rs5IFVFUG1s6eJaqh4CliWSTxgHkQQKDJxkP87m5MdE=";
- 
-   nativeBuildInputs = [
-     pkg-config
-     makeBinaryWrapper
-   ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+    sqlite
-+  ];
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
-+  # upstream tests need network and host tools (/usr/bin, python3, node)
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   postInstall = ''
-     wrapProgram $out/bin/railway \
-       --set RAILWAY_NO_AUTO_UPDATE true
+I also enabled the `livekit` build feature (enabled by default in upstream as well).
+
+Please note that the new version did not build for me using the standard NixOS Rust toolchain; I got the following error:
+```
+   Compiling tuwunel_service v2.1.0 (/build/source/src/service)
+error: queries overflow the depth limit!
+  |
+  = help: consider increasing the recursion limit by adding a `#![recursion_limit = "256"]` attribute to your crate (`tuwunel_service`)
+  = note: query depth increased by 130 when computing layout of `{async fn body of membership::join::<impl at src/service/membership/join.rs:355:1: 355:20>::join_remote()}`
+
+error: could not compile `tuwunel_service` (lib) due to 1 previous error
+```
+The build is fixed by using the `recursion-limit.patch`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595709
+base-commit: 6ec5962317417b5aa9a9d411f8405264e3a2aafb
