@@ -1,29 +1,27 @@
 From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moonwave: init at 1.4.2
-Date: Mon, 30 Nov 2026 20:54:57 +0000
-Message-ID: <588659.rc4745363415@nixpkgs.nixlore.dev>
-In-Reply-To: <588659.rc4727892925@nixpkgs.nixlore.dev>
-References: <588659@nixpkgs.nixlore.dev> <588659.rc4727892925@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 20:59:40 +0000
+Message-ID: <588659.c7291762448@nixpkgs.nixlore.dev>
+In-Reply-To: <588659@nixpkgs.nixlore.dev>
+References: <588659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588659#discussion_r4745363415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588659#issuecomment-7291762448
 X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonwave/package.nix b/pkgs/by-name/mo/moonwave/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +
-> +    MakeCacheWritable(tempDir)'
-> +      substituteInPlace src/prepareProject.ts \
-> +        --replace-fail \
-> +          'fs.copySync(ROOT_PATH, tempDir)' \
-> +          'fs.copySync(ROOT_PATH, tempDir)
-> +      MakeCacheWritable(tempDir)'
-> +  '';
+## `nixpkgs-review` result
 
-> maybe split this into a separate patch file instead of write it all here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Yeah sure, just pushed the change.
+Command: `nixpkgs-review pr 588659`
+Commit: `89a77599e11c2d50310ac5827db6127fd972e7f2`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- moonwave
