@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hss: enable strictDeps, enable structuredAttrs
-Date: Mon, 30 Nov 2026 22:00:05 +0000
-Message-ID: <595623.c7293205108@nixpkgs.nixlore.dev>
-In-Reply-To: <595623@nixpkgs.nixlore.dev>
-References: <595623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brightnessctl: gate systemd support on availableOn for static builds
+Date: Mon, 30 Nov 2026 22:00:34 +0000
+Message-ID: <595594.c7293216082@nixpkgs.nixlore.dev>
+In-Reply-To: <595594@nixpkgs.nixlore.dev>
+References: <595594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595623#issuecomment-7293205108
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595594#issuecomment-7293216082
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595623`
-Commit: `3a5fba17d5703c8b6907e315c583f023eeb7ac6f`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- hss
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3556
