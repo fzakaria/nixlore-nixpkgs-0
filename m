@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: disable test_data_utils
-Date: Mon, 30 Nov 2026 21:29:10 +0000
-Message-ID: <595111.merged.1796074150@nixpkgs.nixlore.dev>
-In-Reply-To: <595111@nixpkgs.nixlore.dev>
-References: <595111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-run: fix build with GHC 9.12
+Date: Mon, 30 Nov 2026 21:50:53 +0000
+Message-ID: <595213.merged.1796075453@nixpkgs.nixlore.dev>
+In-Reply-To: <595213@nixpkgs.nixlore.dev>
+References: <595213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595111
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595213
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b799488ad4cefdf921db3c7e5fae49e8d6f7517.
+Merged into master as 6eeea1e8207938f9be9244dc3657c51a43a086d0.
