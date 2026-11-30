@@ -1,50 +1,40 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geoclue2: use wrapGAppsNoGuiHook
-Date: Mon, 30 Nov 2026 04:05:55 +0000
-Message-ID: <595365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geoclue2: use wrapGAppsNoGuiHook
+Date: Mon, 30 Nov 2026 04:05:56 +0000
+Message-ID: <595365.patch.3167d7ee5d02@nixpkgs.nixlore.dev>
+In-Reply-To: <595365@nixpkgs.nixlore.dev>
+References: <595365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595365/commits/3167d7ee5d0239e11ce5b4b602942cd561ee20fe
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595365
-base-commit: f87d8b0c8b6d7fe2fd36d45b25ade8413d7e9845
+ pkgs/by-name/ge/geoclue2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ge/geoclue2/package.nix b/pkgs/by-name/ge/geoclue2/package.nix
+index a2cf3a7ee8ee..c04d8eee68ce 100644
+--- a/pkgs/by-name/ge/geoclue2/package.nix
++++ b/pkgs/by-name/ge/geoclue2/package.nix
+@@ -19,7 +19,7 @@
+   avahi,
+   glib-networking,
+   python3,
+-  wrapGAppsHook3,
++  wrapGAppsNoGuiHook,
+   gobject-introspection,
+   vala,
+   withDemoAgent ? false,
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     intltool
+     meson
+     ninja
+-    wrapGAppsHook3
++    wrapGAppsNoGuiHook
+     python3
+     vala
+     gobject-introspection
