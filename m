@@ -1,53 +1,44 @@
-From: "udf" <udf@users.noreply.github.com>
+From: "udf" <tabhooked@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-command-time: 2020-11-15 -> 2026-02-23
-Date: Mon, 30 Nov 2026 21:16:00 +0000
-Message-ID: <595799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-command-time: 2020-11-15 -> 2026-02-23
+Date: Mon, 30 Nov 2026 21:16:01 +0000
+Message-ID: <595799.patch.a380ebcbeda7@nixpkgs.nixlore.dev>
+In-Reply-To: <595799@nixpkgs.nixlore.dev>
+References: <595799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595799/commits/a380ebcbeda752d7f1a38e3399f27404efb73658
 X-GitHub-Login: udf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated zsh-command-time to 2026-02-23 (https://github.com/popstas/zsh-command-time/commit/f163ac1d41f8645d1d055393e52692e2ee185e5f)
-
-`ZSH_COMMAND_TIME_ECHO` has been removed in favour of setting a custom message via `ZSH_COMMAND_TIME_MSG`: https://github.com/popstas/zsh-command-time/pull/2 . So I removed it from the comment as the old variable does nothing in this new version.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595799
-base-commit: 4cb9241ae1b5aa8834cbcb87840472730fad7a6d
+ pkgs/by-name/zs/zsh-command-time/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/zs/zsh-command-time/package.nix b/pkgs/by-name/zs/zsh-command-time/package.nix
+index bfb95f2cf0cb..700d5f5321d6 100644
+--- a/pkgs/by-name/zs/zsh-command-time/package.nix
++++ b/pkgs/by-name/zs/zsh-command-time/package.nix
+@@ -9,18 +9,17 @@
+ #     source ${pkgs.zsh-command-time}/share/zsh/plugins/command-time/command-time.plugin.zsh
+ #     ZSH_COMMAND_TIME_COLOR="yellow"
+ #     ZSH_COMMAND_TIME_MIN_SECONDS=3
+-#     ZSH_COMMAND_TIME_ECHO=1
+ #   '';
+ 
+ stdenv.mkDerivation {
+-  version = "2020-11-15";
++  version = "2026-02-23";
+   pname = "zsh-command-time";
+ 
+   src = fetchFromGitHub {
+     owner = "popstas";
+     repo = "zsh-command-time";
+-    rev = "803d26eef526bff1494d1a584e46a6e08d25d918";
+-    hash = "sha256-ndHVFcz+XmUW0zwFq7pBXygdRKyPLjDZNmTelhd5bv8=";
++    rev = "f163ac1d41f8645d1d055393e52692e2ee185e5f";
++    hash = "sha256-6Dy5uCzLgBJZIepFvylPhsaK4URinAwbJW7XmSBGj7M=";
+   };
+ 
+   strictDeps = true;
