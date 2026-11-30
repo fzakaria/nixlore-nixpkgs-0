@@ -1,34 +1,32 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-install: put build directories on the target
-Date: Mon, 30 Nov 2026 09:14:55 +0000
-Message-ID: <595477.patch.6db2acb25a2e@nixpkgs.nixlore.dev>
-In-Reply-To: <595477@nixpkgs.nixlore.dev>
-References: <595477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.garminconnect: 0.3.20 -> 0.3.21
+Date: Mon, 30 Nov 2026 09:16:01 +0000
+Message-ID: <595470.c7273966633@nixpkgs.nixlore.dev>
+In-Reply-To: <595470@nixpkgs.nixlore.dev>
+References: <595470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595477/commits/6db2acb25a2e28ad068a7f38153fdc12d8d54fb1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595470#issuecomment-7273966633
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-install/nixos-install.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nixos-install/nixos-install.sh b/pkgs/by-name/ni/nixos-install/nixos-install.sh
-index 43e4e747b216..094e5b62c454 100755
---- a/pkgs/by-name/ni/nixos-install/nixos-install.sh
-+++ b/pkgs/by-name/ni/nixos-install/nixos-install.sh
-@@ -247,6 +247,11 @@ trap 'rm -rf "$tmpdir"' EXIT
- # store temporary files on target filesystem by default
- export TMPDIR=${TMPDIR:-$tmpdir}
- 
-+# Builds no longer use TMPDIR, and Lix creates them in the state
-+# directory of the running system, so put them on the target as Nix
-+# does.  A build-dir given with --option comes later and wins.
-+extraBuildFlags=(--option build-dir "$mountPoint/nix/var/nix/builds" "${extraBuildFlags[@]}")
-+
- sub="auto?trusted=1"
- 
- # Copy the NixOS/Nixpkgs sources to the target as the initial contents
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595470`
+Commit: `a77733f4c018e448babe8883911838ba09c1b9da`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.garminconnect
+- python313Packages.garminconnect
+- garmindb
+- python314Packages.withings-sync
+- python313Packages.withings-sync
+- garmin-grafana
