@@ -1,53 +1,39 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {mpv-unwrapped,macism}: ensure the builds respect deployment target
-Date: Mon, 30 Nov 2026 08:05:12 +0000
-Message-ID: <595455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpv-unwrapped: ensure the build respects deployment target
+Date: Mon, 30 Nov 2026 08:05:13 +0000
+Message-ID: <595455.patch.c73ddad3bdc1@nixpkgs.nixlore.dev>
+In-Reply-To: <595455@nixpkgs.nixlore.dev>
+References: <595455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595455/commits/c73ddad3bdc1dc46ca104715e46d5d68aa1679bb
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extension of #594445
-
-Two more packages that don't specify `-target` which mean when they're built on newer versions of macOS they won't launch on older macOS versions.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: omp (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595455
-base-commit: aad01069bdb9c54a7cae6bb24abe4c3a7972911a
+ pkgs/by-name/mp/mpv-unwrapped/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+index be1b21676f77..3f1a1a0074e7 100644
+--- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
++++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+@@ -145,6 +145,15 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "sdl2-video" sdl2Support)
+   ];
+ 
++  # Without `-target`, `swiftc` targets the build machine's version of macOS instead of the deployment target
++  preConfigure =
++    if stdenv.hostPlatform.isDarwin then
++      ''
++        mesonFlagsArray+=("-Dswift-flags=-target ${stdenv.hostPlatform.swift.triple}")
++      ''
++    else
++      null;
++
+   mesonAutoFeatures = "auto";
+ 
+   nativeBuildInputs = [
