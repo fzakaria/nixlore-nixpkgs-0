@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bdffont: 0.0.41 -> 0.0.42
-Date: Mon, 30 Nov 2026 00:58:46 +0000
-Message-ID: <595129.c7265738869@nixpkgs.nixlore.dev>
-In-Reply-To: <595129@nixpkgs.nixlore.dev>
-References: <595129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elementpath: 5.1.1 -> 5.1.4
+Date: Mon, 30 Nov 2026 01:24:54 +0000
+Message-ID: <595171.c7266115950@nixpkgs.nixlore.dev>
+In-Reply-To: <595171@nixpkgs.nixlore.dev>
+References: <595171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595129#issuecomment-7265738869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595171#issuecomment-7266115950
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 595129`
-Commit: [`02b89bf80d25ae901d535a998e866fcffeb4b173`](https://github.com/NixOS/nixpkgs/commit/02b89bf80d25ae901d535a998e866fcffeb4b173) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02b89bf80d25ae901d535a998e866fcffeb4b173..pull/595129/head))
-Merge: [`11f8ce758e381dc5dbb7c351ebb59ece676135b8`](https://github.com/NixOS/nixpkgs/commit/11f8ce758e381dc5dbb7c351ebb59ece676135b8)
+Command: `nixpkgs-review pr 595171`
+Commit: [`a5060e1c01f6399cf2e0f31b2e6f9c873916f623`](https://github.com/NixOS/nixpkgs/commit/a5060e1c01f6399cf2e0f31b2e6f9c873916f623) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5060e1c01f6399cf2e0f31b2e6f9c873916f623..pull/595171/head))
+Merge: [`6fe6d7550b6576ad9b55c28a32913156e25b9c9c`](https://github.com/NixOS/nixpkgs/commit/6fe6d7550b6576ad9b55c28a32913156e25b9c9c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46327843094/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46326467796/attempts/1
 
 Download packages from cache:
 
@@ -32,19 +32,188 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j3dqlw6xxfi0y4vdifi0h2mhyp20xxa7-python3.14-pixel-font-builder-0.0.55 \
-  /nix/store/km7dynpaw2zpa3q1gk0hb62jm5ma2z6p-python3.14-pcffont-0.0.33 \
-  /nix/store/ljd1yjb6gf2mibm5gy5damax48fiblc3-python3.13-pcffont-0.0.33-dist \
-  /nix/store/yqx6s1ncx3x3pm3hpkqsylpamg6vk0w9-python3.13-bdffont-0.0.42 \
-  /nix/store/lanz3dg329krvm0igbfghr4qv5a2s4pz-python3.14-pixel-font-builder-0.0.55-dist \
-  /nix/store/f8xk419mkwgzsr9b9ac7k5a534vx4abv-python3.13-bdffont-0.0.42-dist \
-  /nix/store/gzybaypl35vi3bq60mi4mny53w50pj7n-python3.14-pcffont-0.0.33-dist \
-  /nix/store/hpdhprhlmx1lryzm1n10mmk08hm126yd-python3.13-pcffont-0.0.33 \
-  /nix/store/g36ng1q0lr6f7blyxjgr75kms3nmkqim-python3.14-bdffont-0.0.42 \
-  /nix/store/17b2ybys5wrm9cjwfvslcs26z9ibnsa2-python3.13-pixel-font-builder-0.0.55 \
-  /nix/store/drby2ngm8ggrwh42hav5zyfc953r1g4m-python3.14-bdffont-0.0.42-dist \
-  /nix/store/65p20pflaljds4y196kis9slr4ivz91r-ark-pixel-font-2025.08.24 \
-  /nix/store/sqfsk5qqrisj956891kak4rj1ngqg8vw-python3.13-pixel-font-builder-0.0.55-dist
+  /nix/store/b5biq3925j85x7pb9sq209wjazvki82i-python3.13-yangson-1.7.8-dist \
+  /nix/store/whxpnl2cpgq9rajm4xdl708yymqa522p-python3.14-slixmpp-omemo-2.2.0 \
+  /nix/store/cqf3jrwwfswwdvwz5c0iy5f6jdn0fkww-python3.14-molecule-26.8.0 \
+  /nix/store/ipbvcanr51rcjpr8f0mkbqs10wgalyjy-python3.13-pyinfra-3.9.2 \
+  /nix/store/zlz9hlprcvhfb7i8lf61h892hz2g0736-python3.14-dynaconf-3.2.13 \
+  /nix/store/zpfrmyfgxc1qz8w48jma4cfrxx4m5zzc-python3.14-dynaconf-3.2.13-dist \
+  /nix/store/7jxzwsx8wgxzvpwgc935irrgrraq3ymw-tft-cli-0.0.40-dist \
+  /nix/store/yj4xrd246ng1b90cjhby3j0xr2q2fifd-changedetection-io-0.70.3-dist \
+  /nix/store/j0vn4xh3p7bgz1sr2gcmgj7s2xwqhhsf-python3.14-fints-5.0.1 \
+  /nix/store/8zacwwp16jmxgc4bwryw2ycdc0hjysp1-python3.14-lib4sbom-0.9.4 \
+  /nix/store/7xn7a2i0xjqpq5f0sqaq32ihr00drzdw-python3.14-ansible-core-2.21.5 \
+  /nix/store/jr14zg9vp0pzmmzb1wf9wp4i689xsc9v-python3.14-yangson-1.7.8-dist \
+  /nix/store/vvvkx34mdxfm2xq37j31sijgk438jim4-python3.14-elementpath-5.1.4-dist \
+  /nix/store/b48lzidrjh5z1vk9hq054q40c4gxrynl-python3.13-amaranth-boards-0-unstable-2026-08-13-dist \
+  /nix/store/fwq3kay4l4s2b6kqavq9bfsavgig84nj-python3.14-yangson-1.7.8 \
+  /nix/store/ihx3kx29lmidi8n1pp5s04c1iwrlj1yy-python3.14-luna-usb-0.2.3 \
+  /nix/store/4sg9vhd760f6sf3mkmlg1p7x78mypg1r-python3.13-ansible-kernel-1.0.0-dist \
+  /nix/store/1icw8815l7nhdl82yvz3g62ikxd4d9mm-python3.13-lib4vex-0.2.3 \
+  /nix/store/lmmhxpg7r6n9bpjsgschl97brsm0g1an-python3.14-sbom4files-0.4.5 \
+  /nix/store/knbyid7isbaviis6jrp54kggg8z76x80-python3.14-napalm-5.1.0-dist \
+  /nix/store/2imyvwqgy74c1pf7n41lz1pqx1wqmr0l-ansible-navigator-26.11.1 \
+  /nix/store/2hf8fn1jkypbvnv0v425cwx12a3fq6sv-python3.14-ansible-compat-26.11.0 \
+  /nix/store/s2m1963jiv34x90hbw9hdkjbcp4z62ji-python3.14-netbox-facts-0.1.1-dist \
+  /nix/store/m2x0yzhsq8zd6885shv29mazpwm85jp8-python3.14-molecule-26.8.0 \
+  /nix/store/z46zgfcv0v0gkbc9nrabfj7c85qx3b1c-ansible-navigator-26.11.1-dist \
+  /nix/store/hjnvfrm0rmpd2carpg2gapchaff3mgwh-python3.13-pytest-testinfra-10.2.2 \
+  /nix/store/j8b81aqb03dyaldphf8mpql6n5nw75cv-saldo-0.8.4 \
+  /nix/store/rf3qkrk08nj4014fgwspq3y9wy85838s-python3.14-amaranth-0.5.10-dist \
+  /nix/store/c5scg476b6gjwhjcpr2n320c7vahj2bs-cve-bin-tool-3.4-dist \
+  /nix/store/k98280yzqpkyannm2h1jlns7f3gi7cmg-python3.13-napalm-ros-1.2.6-dist \
+  /nix/store/wljj93axhifgm0mmg7k1kygi4mpa7s2v-python3.13-luna-usb-0.2.3 \
+  /nix/store/lva4mwkv9m0cw5m59f0bwxcax7vscxnj-python3.14-ttp-0.10.1-dist \
+  /nix/store/f51z7s94nv6dv981654b3m9b1jf4r3l3-python3.14-sbom2dot-0.3.2 \
+  /nix/store/xj1xrxpf3f3x92d3jv15xbmbc9wxqvaa-python3.14-netutils-1.19.2 \
+  /nix/store/yvak9l3n9kxs4v5lkwwvmba2m28nqvvx-python3.13-ansible-runner-2.4.3 \
+  /nix/store/i0d51xrcw7122kh94rgj0ghi2w4vyq2y-python3.14-ansible-vault-4.1.0 \
+  /nix/store/8xbp2gj4kyvf3wm6nz3x9p8wyjb4bcjf-python3.14-ansible-compat-26.11.0-dist \
+  /nix/store/jvn13n18m2xfvb3d60i52pqdwyrsrpja-glasgow-0-unstable-2025-07-25-dist \
+  /nix/store/g0nkbi9i589f5sx650q70hp0bjnw4h4s-python3.13-amaranth-0.5.10-dist \
+  /nix/store/xn5aj71hxsw5giqpmbrinlfsx5i23c7y-python3.14-sbom2dot-0.3.2 \
+  /nix/store/ad8rfq8kmhi0jnqdar7z9zmds8vpswxr-python3.13-lib4vex-0.2.3-dist \
+  /nix/store/lgr8q79jhk9fn3cmzllj6vymn9wmf81r-python3.14-pyinfra-3.9.2-dist \
+  /nix/store/3xf6wxhk61m7bks0f3bypdainwr653k1-python3.14-netbox-napalm-plugin-0.3.7 \
+  /nix/store/7lrlx6n7yfrwiw8lwpfg4h601df49vi9-python3.13-molecule-26.8.0 \
+  /nix/store/ki66h17658drwn6726ylk4r3brqnj65m-python3.13-dynaconf-3.2.13-dist \
+  /nix/store/75vqniypjcs2hbjmv9mgmvsrr5z7bgx4-python3.13-ttp-0.10.1-dist \
+  /nix/store/00c93msjhak6dssjg3b5izrm8m5ankrk-python3.14-napalm-procurve-0.7.0-dist \
+  /nix/store/xdn2dvi885f50377rp82jsrn2p77qjlb-ansible-lint-25.8.2-dist \
+  /nix/store/qxb297pr24brkh2i2ygzz411g9dfxiqj-python3.14-netbox-napalm-plugin-0.3.7-dist \
+  /nix/store/60rvclsiad01bmvvnq1mlq2yg3iq5vxg-python3.14-pytest-testinfra-10.2.2 \
+  /nix/store/q4g2r9pbsc6n5lfi149g2nvyajvimhly-python3.14-napalm-ros-1.2.6 \
+  /nix/store/wq015cbi3vll47wkmsl8cd819z04x3y2-strictdoc-0.30.4 \
+  /nix/store/illvhwfz4yvvvn74wkxdl9wwy4a8gvn6-python3.13-sepaxml-2.7.0-dist \
+  /nix/store/8riyq757g4jgldkjbdfdapn4cns2kwb4-python3.14-ttp-0.10.1 \
+  /nix/store/6pqhiqc5rwmvrqq9vd3gyqx6yfc8h4lf-python3.13-lib4sbom-0.9.4-dist \
+  /nix/store/6g1n5qjxk5ycny91bp52jilhpy840srp-sbom4python-0.12.6 \
+  /nix/store/n4a6y5g87aryjkp4wszi7xmpzdsgpg76-python3.13-napalm-procurve-0.7.0-dist \
+  /nix/store/kn8rrfhf781ih43cl2b17izmilv716xd-pretix-2026.9.3 \
+  /nix/store/cssh0hj7nkib1iv41a7dx9afm2sgmxi1-python3.14-ansible-runner-2.4.3-dist \
+  /nix/store/q9xd3z3fwri19v45kvkvbq7wxrnqic9d-python3.14-ttp-0.10.1-dist \
+  /nix/store/jjch7fp9ybjxi178vlfpg0iwjlzhgdnn-python3.13-amaranth-boards-0-unstable-2026-08-13 \
+  /nix/store/784h8kwgp8a9za4d2xwdqz7id7pswn1m-python3.13-cynthion-0.2.5-dist \
+  /nix/store/8gcdn7vm1hrpf787kjp5r9cmlmbwqwmn-python3.14-sbom2dot-0.3.2-dist \
+  /nix/store/s4h6plnyfs6l36xzp4xa95rax6hmjsqw-python3.14-elementpath-5.1.4 \
+  /nix/store/3986q8niiq3d9nw0mp0980hi5sxq1cn6-python3.14-napalm-5.1.0 \
+  /nix/store/qbb6psxznizhzy9ln9lmdq7fnmxynb1q-python3.14-lib4vex-0.2.3 \
+  /nix/store/gbijglk48v9wiqhayzp3ardbygzzixf2-python3.14-netbox-config-backup-2.2.3-dist \
+  /nix/store/isl1y9z8450sa5m62ddsb1a8z3hx806p-glasgow-0-unstable-2025-07-25 \
+  /nix/store/yrzihswkm8pmv2fgx5w5cmhxp8c6myfp-python3.13-pyinfra-3.9.2-dist \
+  /nix/store/9sd97mw5a7ds08sknajz2ipr9cklhdcd-python3.14-ttp-0.10.1 \
+  /nix/store/y5ch5pgbm044mhx0q3hpik46zlad4l6m-python3.14-napalm-5.1.0 \
+  /nix/store/f571ma08vm8y5ih2n8dfmf4hlyq6y86n-python3.14-amaranth-boards-0-unstable-2026-08-13-dist \
+  /nix/store/l3clh0f4kbik49x4q2b3kp6yijk46cw1-bbot-3.1.0-dist \
+  /nix/store/p87h434qdq531syvrzk1b2qk472p5i7g-python3.13-sbom4files-0.4.5-dist \
+  /nix/store/r4x8xqxwqk9pjwk4d35x92gjl6q0ngm6-python3.14-sbom2dot-0.3.2-dist \
+  /nix/store/bznzwj1j2as61h7zd5xvr34xxxs3rynr-python3.14-ansible-core-2.21.5 \
+  /nix/store/14j99ba7g0a6z05143ia5zq4kgkhd0w7-python3.13-reqif-0.1.1 \
+  /nix/store/clnp2gksnywc4q6vp90vhhziaarl2n60-python3.13-amaranth-soc-0.1a-unstable-2026-05-23-dist \
+  /nix/store/gnmm6h2qywym6vv58wzl21rmh92dy0zv-python3.14-molecule-26.8.0-dist \
+  /nix/store/sacpkcx4appv6w52p66s5vzr2r3rpiad-changedetection-io-0.70.3 \
+  /nix/store/f7h41mq2xblhd42g24k6j5l3w02gr71y-python3.13-elementpath-5.1.4-dist \
+  /nix/store/j4wl3syv5nq22bvg864dcfg504mv2rkd-python3.13-sbom2dot-0.3.2-dist \
+  /nix/store/gq7ivhwam6ms69z56wpdl4z42aafvphq-pretix-banktool-1.1.0-dist \
+  /nix/store/5s8l21wwinkfbclhhm3kza6vxqcvn4qz-python3.13-luna-soc-0.3.2-dist \
+  /nix/store/v6vd9xbry205i5ddfryv2abry5lsrcid-python3.14-ansible-14.6.0 \
+  /nix/store/inyk0pvhsw889g8zyqs5xhrkmwrqb21m-python3.14-sbom4files-0.4.5 \
+  /nix/store/kx9bg6w80w1yzqw6zr6xlg72nfjsqxig-python3.13-ansible-compat-26.11.0-dist \
+  /nix/store/4d5yj387w0li0xm9y04909ykm6j4aaw5-python3.14-netbox-facts-0.1.1 \
+  /nix/store/q5648da4ig1wlzayzg4bxjf162cyiw9l-peering-manager-1.10.4 \
+  /nix/store/c3mqzpnyp9lkpfrnf94xzv54a280lr95-python3.13-ansible-core-2.21.5-dist \
+  /nix/store/q3yjdyfvfcsfahs9myxg9c302kis0mj9-ansible-doctor-8.4.4-dist \
+  /nix/store/1icmwjicp4nw8qa7kgdrn7nkhddv9gwa-python3.14-ansible-vault-4.1.0-dist \
+  /nix/store/3lyx11ccnc99xa4hx38lyzk68v25yrxy-python3.14-slixmpp-omemo-2.2.0-dist \
+  /nix/store/ypj3wawj8h09gxk86d2nqhgj68hiwfwr-python3.13-dynaconf-3.2.13 \
+  /nix/store/yygn5zdi09gx00g48ijfc4hj7v02nf92-python3.14-ansible-runner-2.4.3 \
+  /nix/store/qakn88d9c35fkp86sgikd76rxwb8861y-python3.14-cynthion-0.2.5-dist \
+  /nix/store/8k94v3mgrbv2l1pccq2kz2f727wghkjw-python3.14-cynthion-0.2.5 \
+  /nix/store/ajjs5bwswv6g7jz81pkma4hnsv4jbpp2-python3.14-pytest-testinfra-10.2.2-dist \
+  /nix/store/zpqd9yijy22wk0i8yyq9b4i9qprm77x5-python3.13-napalm-5.1.0 \
+  /nix/store/11bsr9b0z5nlm3lffmgmr6l39nlg4pxm-homeassistant-test-fints-2026.11.3 \
+  /nix/store/zaa0xgvbwvk3jsr5dayimpslahq8b7xa-python3.14-amaranth-soc-0.1a-unstable-2026-05-23 \
+  /nix/store/1qllfr5z86lbqz4lljdrgqa0s3i3bmc6-python3.13-napalm-ros-1.2.6 \
+  /nix/store/fhrlmzzbiq36xk6v8j0sc3maip56ww8v-python3.14-xmlschema-4.3.1 \
+  /nix/store/xabqrq1s25lq4952z9hcnssszks132v1-python3.13-ansible-runner-2.4.3-dist \
+  /nix/store/87k4j5rn3nqaiznbg5zp8fq7q6n4gp85-python3.14-molecule-26.8.0-dist \
+  /nix/store/9fdbrbbrfxl1v23avip44sf4ddpmidil-python3.14-cynthion-0.2.5-dist \
+  /nix/store/a5mycbffl12sn2pd3gbz0gxrg5n3avkb-python3.14-lib4vex-0.2.3-dist \
+  /nix/store/xhqvn4447jfgabrmmqg6wy8x2pw786jd-python3.13-napalm-procurve-0.7.0 \
+  /nix/store/9nk4wbsjq82v85rvz14fs94rmpg012ny-python3.13-amaranth-soc-0.1a-unstable-2026-05-23 \
+  /nix/store/yw9wkj9r1wazadvkjfx03znli257fgs0-python3.13-ansible-core-2.21.5 \
+  /nix/store/m1ndmppk766h6w4ay041969szx6v2sml-python3.14-amaranth-0.5.10 \
+  /nix/store/f0158g655iz7y5qnh8cy1hkw70j7fkgi-python3.14-xmlschema-4.3.1-dist \
+  /nix/store/w1vpynlaqp88z14ypibd69gkypz8ayfx-python3.13-ansible-14.6.0-dist \
+  /nix/store/0p5ngk6dbppfarml0iym3rzx8m9anzz5-python3.14-ansible-kernel-1.0.0-dist \
+  /nix/store/1jba4c1ir1limm51adn9sc5hgdwj222i-python3.13-netutils-1.19.2-dist \
+  /nix/store/v8kqyar5rr7xs36sg8v1832nkw34cqi1-python3.13-sepaxml-2.7.0 \
+  /nix/store/14nc5spsva21rk9shik03ncm514q0qp3-ansible-lint-25.8.2 \
+  /nix/store/hf7v28b0dh4c7n1xrxg0w8lk25k5d9g3-python3.14-luna-soc-0.3.2 \
+  /nix/store/h2ml3rc8nixpa33i2mn7f06ffw27h7cd-python3.14-sepaxml-2.7.0-dist \
+  /nix/store/5hwgxg7b38879yzw6pvq05ix4yblhhkv-sbom4python-0.12.6-dist \
+  /nix/store/9zvq96b3v39ggkz12qmqsh66sv3sbzqm-python3.14-amaranth-soc-0.1a-unstable-2026-05-23-dist \
+  /nix/store/h9vwal7xiyzk3rlca3x32p0l1zkibia5-python3.13-ttp-0.10.1 \
+  /nix/store/a2ciq51nswqmnwbs4lffy74l72xvpxzp-python3.13-molecule-26.8.0-dist \
+  /nix/store/2gbsy3v066phfq4xbq0735i3zvpq52sd-python3.13-ansible-compat-26.11.0 \
+  /nix/store/5z2ghdn9zn2wak3yp4sha1i0pr8mv70r-tft-cli-0.0.40 \
+  /nix/store/6vkzn43gdwma0q0m3vimvikrin1dfniq-python3.13-netutils-1.19.2 \
+  /nix/store/4ihm6v2ln3bcrqll62933vp8043jjd6p-python3.13-elementpath-5.1.4 \
+  /nix/store/2xkr0vl3ck0illx76cxwvynvpg5v08iq-ansible-doctor-8.4.4 \
+  /nix/store/ypr1jysy8r1dhrl4spwrhyg2q0gskw30-python3.13-pytest-testinfra-10.2.2-dist \
+  /nix/store/735idg4vk3kz34anlr5hgini6nbhr661-python3.13-xmlschema-4.3.1-dist \
+  /nix/store/3znwabwl3x35p8ikg81b7mvb1j1prxwk-python3.13-ansible-vault-4.1.0 \
+  /nix/store/qjyzlqk0pqw0xxq6cxdv0zrq28sz3ll9-python3.14-reqif-0.1.1-dist \
+  /nix/store/wb2srdssv5i5ndi6qcc7zc8hc5kfz7mw-pretix-2026.9.3-dist \
+  /nix/store/ps4bknsyffq4cnml578d1z6rvdvxh969-python3.13-lib4sbom-0.9.4 \
+  /nix/store/9shw72zmaczjhaf2k00gh2zjk7rz55x0-python3.14-fints-5.0.1-dist \
+  /nix/store/fk9lvbhjhk7k5jh2av3rfal379md3sm2-python3.14-pytest-ansible-26.6.0-dist \
+  /nix/store/rg7g9abrxqdf9zll2510xp4r7hcy1b8k-python3.13-pytest-ansible-26.6.0-dist \
+  /nix/store/98vhb2aj0ixkn7ab1w5rqs7ir5p1n9dk-python3.13-slixmpp-omemo-2.2.0 \
+  /nix/store/g5slw66qqxbljr0bpbbhczm7813sw1cv-python3.14-ansible-core-2.21.5-dist \
+  /nix/store/qwx6ivxnimpk6imiswakbr338sfpaz8h-python3.14-sepaxml-2.7.0 \
+  /nix/store/y01k3qi6vcxwavdkya2y56lvvqxdd1zg-python3.14-cynthion-0.2.5 \
+  /nix/store/yskjfn55hispdn832abfzlgvrksbn1j0-python3.13-luna-soc-0.3.2 \
+  /nix/store/cgra63j887g7xg2rjyac5rghv28s6ixx-sby-0.71 \
+  /nix/store/sm8a9a0144qx66qi23ackrsrbirpp2as-python3.13-fints-5.0.1-dist \
+  /nix/store/w4q9fp4j7jnr18k047gbjrmw800ixf60-python3.14-napalm-procurve-0.7.0 \
+  /nix/store/af3xw9hvwwqy6hnzif2j6kdh9xczldwj-python3.14-pyinfra-3.9.2 \
+  /nix/store/g77jlxljzx06j6hg186nr2lmv0ad105p-python3.13-sbom4files-0.4.5 \
+  /nix/store/1f01q8csl01hpb34pv0bzmpiml4ybm0f-python3.13-reqif-0.1.1-dist \
+  /nix/store/7jznpdzzkdp3wsva1bk1pdn4bypaqiq5-strictdoc-0.30.4-dist \
+  /nix/store/7cj0dzfyc9dbci2whx097ixpk69yvqry-python3.14-amaranth-boards-0-unstable-2026-08-13 \
+  /nix/store/cy81n7glgw05h4p992vvg8nrclsf9zgp-python3.14-napalm-ros-1.2.6-dist \
+  /nix/store/dvszgadmypy5bwaaisa4pz21wfvm3rsa-bbot-3.1.0 \
+  /nix/store/yivv74grjkqbjq3ylfk0zwjb3jd86jvl-python3.14-napalm-5.1.0-dist \
+  /nix/store/jm2fbblhixk6c0cxynffkm0nlpk9fqwy-python3.13-pytest-ansible-26.6.0 \
+  /nix/store/b8s80aws0dz0b6smsg2w9fsb8bmxwypd-python3.14-pytest-ansible-26.6.0 \
+  /nix/store/hhpjfi4mzlsjv8ysznzfg4646paci2gc-python3.13-fints-5.0.1 \
+  /nix/store/q1snv943bqb15nci7z8ydz2zq43n0lzm-pretix-banktool-1.1.0 \
+  /nix/store/ikk9nmk5jyfqh9m919cbkx9n1brcz6hc-python3.14-luna-usb-0.2.3-dist \
+  /nix/store/55w69mqn951ihnjijfwniqdzvzs7qp08-python3.13-sbom2dot-0.3.2 \
+  /nix/store/bg9i6xvgxxgr2xd22daklpr6brfvbad4-python3.14-netbox-config-backup-2.2.3 \
+  /nix/store/arsf53vz4h30alh5msavqcrgpv25lg62-python3.14-netutils-1.19.2-dist \
+  /nix/store/pi4srwddd9fmczxrj0jkv0zh7h35bydv-python3.14-ansible-core-2.21.5-dist \
+  /nix/store/7bh53vm4w85924l2lsh9zb1ww4zbxxfr-python3.14-sbom4files-0.4.5-dist \
+  /nix/store/98ya6qpc1hb18fmfqy203m36w0lk13zj-python3.13-ansible-kernel-1.0.0 \
+  /nix/store/gsik8kh9jbj6dncny52m5qa47skbkb98-cve-bin-tool-3.4 \
+  /nix/store/91mxr70997kicb4dkp8idshv5fxdak6h-python3.14-ansible-14.6.0-dist \
+  /nix/store/5w2jfxhf6aajy55niqsrwqs83ajb9yfb-python3.14-sbom4files-0.4.5-dist \
+  /nix/store/sqgmbnnijlkhk8q6j327lpwjcpyfs3xp-python3.13-yangson-1.7.8 \
+  /nix/store/y84px2fsvwxrdm98xsx8ivfnxrlikd48-python3.14-pyinfra-3.9.2 \
+  /nix/store/i5yn4vvfvsil20hl39n2457c70a9s87d-python3.13-ansible-14.6.0 \
+  /nix/store/yjd6vw2l9s40sax2q58zvjwpmapwyaij-python3.14-lib4sbom-0.9.4-dist \
+  /nix/store/4wl4a7p9pbr71dvpxp3w9dxpybar2v51-python3.13-slixmpp-omemo-2.2.0-dist \
+  /nix/store/p33qyr8rchjmqsspbpmjd5k2rxl0b31g-python3.14-pyinfra-3.9.2-dist \
+  /nix/store/qmx1208mxaz79pj6xyi1rqc5scdg9s1p-python3.14-ansible-kernel-1.0.0 \
+  /nix/store/37dxcfjwxn6pzqhhljrycxmmmw80xpac-python3.14-luna-soc-0.3.2-dist \
+  /nix/store/rymqs1i7835dzjxyc0ak544l7im18lb8-python3.13-napalm-5.1.0-dist \
+  /nix/store/0w389nkciiqk85m4pndwz2953zmv5asm-python3.13-xmlschema-4.3.1 \
+  /nix/store/3dk60ar84a7q65pfm6g9r587hqlm6glj-python3.13-amaranth-0.5.10 \
+  /nix/store/34za8hs3rm7wp3brm6qbsayx73pf0bbd-python3.14-reqif-0.1.1 \
+  /nix/store/b95h3grs4kgiy66kw46baw171la6j64d-python3.13-luna-usb-0.2.3-dist \
+  /nix/store/4m9jcwmk6vjjd5ynvwh3cllbdjl759wd-python3.13-ansible-vault-4.1.0-dist \
+  /nix/store/ndy1l8r7gqdwx6c1s1k4l3pip0szsrlr-python3.13-cynthion-0.2.5
 ```
 - `aarch64-linux`
 ```shell
@@ -54,19 +223,188 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ld1yrny6b58j3mj3iwcrbd8y8sy7jk99-ark-pixel-font-2025.08.24 \
-  /nix/store/whd1l222d04klcwl5j1iyb94rkkqd8jn-python3.14-pixel-font-builder-0.0.55-dist \
-  /nix/store/ha0wfmrh90xw1b5lii4zrvc5pf927fi9-python3.14-pcffont-0.0.33-dist \
-  /nix/store/p4cmi4r4lq3wqzwryy3qvw47a180qvjn-python3.14-pixel-font-builder-0.0.55 \
-  /nix/store/5wj6idqns6h4b3gagsqd8skh3lm1vm08-python3.13-pixel-font-builder-0.0.55-dist \
-  /nix/store/vvybi55rrhf2s03asbzsbjn324mb3jq6-python3.13-pcffont-0.0.33 \
-  /nix/store/y0lbfvl19b8flsn39kpkvcadx714sxba-python3.13-bdffont-0.0.42-dist \
-  /nix/store/4fhn5wnbvp9y2k73mjfqizy0l6nk552h-python3.14-bdffont-0.0.42-dist \
-  /nix/store/x5nj7yax2g3qrixszv19ri6p95b4ynpn-python3.13-pcffont-0.0.33-dist \
-  /nix/store/mrx374r0hcmvi2l5yx5cik3v3d0fjzra-python3.13-pixel-font-builder-0.0.55 \
-  /nix/store/sdai3wsj72bbjj224p846gy93ywfxngf-python3.14-bdffont-0.0.42 \
-  /nix/store/pcar0s9fz38bysd0sncmcpyx2h8gfmj6-python3.14-pcffont-0.0.33 \
-  /nix/store/wc57pxyycsrypi969ybd5dzs16c8l9sq-python3.13-bdffont-0.0.42
+  /nix/store/pnrn4g5y9ld97iyyc3x89p0l6n8mpmq8-python3.14-molecule-26.8.0 \
+  /nix/store/2p4h324fn4yag6j7lm7x2ja9bq41vbkq-python3.13-yangson-1.7.8 \
+  /nix/store/3hp472js8j3yw5wzz7zajfq7wdvnmcnn-cve-bin-tool-3.4 \
+  /nix/store/75775hqhpyqbqwss3vr17sr6v9xqx1qb-python3.13-reqif-0.1.1-dist \
+  /nix/store/qs0rc2k0f5svypgbwbrzz0v3mn2c7qw4-python3.14-napalm-5.1.0 \
+  /nix/store/aw99m9pn8sfj85splyi8a0b314p06ylj-python3.14-reqif-0.1.1 \
+  /nix/store/kfbgb5is9k87sc2mbss9diwlhflbbrqc-python3.14-ansible-compat-26.11.0 \
+  /nix/store/fq80pby0k7jwnyn0r9516ffj3cjyz5vy-python3.13-luna-usb-0.2.3-dist \
+  /nix/store/wn2s5nw3q5v86yka1srinsc9rvrvzg00-python3.13-amaranth-0.5.10 \
+  /nix/store/www27m035zsk6cm8p1ajv5w1gsflr4zy-python3.14-ansible-core-2.21.5 \
+  /nix/store/w375cn8027dz169k6ksblj25mpl638vd-python3.13-amaranth-boards-0-unstable-2026-08-13-dist \
+  /nix/store/6n8c9bqjf4avwmqmji5fmy573b0ciil2-python3.14-luna-usb-0.2.3-dist \
+  /nix/store/xm0mhrwin27a5l7sx2hf0f03fmpmgvzc-python3.13-ansible-kernel-1.0.0 \
+  /nix/store/3xicd7j9d169c4zannkm8ydrk0b0w42q-python3.13-pytest-testinfra-10.2.2-dist \
+  /nix/store/akz7c192w5hhbchazy5bvyzv76lyffp6-ansible-navigator-26.11.1-dist \
+  /nix/store/vk6x8w0z2fwrnmz1hgfnlq6zlw7p4kch-python3.14-ansible-core-2.21.5-dist \
+  /nix/store/l81cyar7b6f3p7y7mzgcxgvl6rvk58sg-python3.13-elementpath-5.1.4 \
+  /nix/store/s918pakpgdsmwwqxffiy0z7h6b7pvas6-python3.14-fints-5.0.1-dist \
+  /nix/store/92csqrgs7xshnbisp1gkqdii09zkcm74-python3.14-pytest-ansible-26.6.0-dist \
+  /nix/store/r83dc7vh33pkir38xb6pl18i3bw5zcic-python3.14-sbom2dot-0.3.2-dist \
+  /nix/store/qd354mq5990208g7jlqnw60gxrkc3jw5-python3.14-cynthion-0.2.5-dist \
+  /nix/store/39v8lggcf263ybri1mrawd5910m0cz8l-python3.14-netbox-facts-0.1.1-dist \
+  /nix/store/sbfg2a04xvwlw2f48ghsyqig0w920wsj-python3.14-netbox-config-backup-2.2.3 \
+  /nix/store/wnfvxfa1jna0wff2lg3khl0y0mgdhvz0-python3.14-lib4vex-0.2.3 \
+  /nix/store/gzs0cvy39lqn0b906zqqfq6dfdrn53p9-pretix-banktool-1.1.0 \
+  /nix/store/p39hf4bbmqlvy5kxpl595ib2brnwglwm-python3.14-netbox-napalm-plugin-0.3.7-dist \
+  /nix/store/qzbjlkgykdfl6w774yx1s1jya8kggxz9-python3.14-sbom4files-0.4.5 \
+  /nix/store/xvial5ybyq61qyxxwfqgg65naa54q0ny-glasgow-0-unstable-2025-07-25 \
+  /nix/store/z8kcjzi37sfsrc7b04pp9k3nkv5822gq-python3.13-ansible-runner-2.4.3 \
+  /nix/store/47a4y9zhncsfk3xzdpa6xgq16akmjlxz-python3.13-ansible-compat-26.11.0-dist \
+  /nix/store/mcbvh88kma9pnm1wrhd86dnn44r33qaf-python3.13-fints-5.0.1-dist \
+  /nix/store/2yfvp5wsh3xhng120mjz786vxmafxdb4-python3.14-napalm-5.1.0-dist \
+  /nix/store/jdqr40l3nr39kiz1rbpybvhyzqd7npaj-tft-cli-0.0.40-dist \
+  /nix/store/k4ki8arh0z5kszs6cl1yb0zslj3nxn5x-python3.13-sbom2dot-0.3.2-dist \
+  /nix/store/l5dzd281nh746q264ylf7abaf5il8b7r-python3.13-ansible-14.6.0 \
+  /nix/store/h4bvq4glh3dlh86p0chb9l8xslrdyqgk-python3.14-slixmpp-omemo-2.2.0 \
+  /nix/store/6md9if541fccxsm4gylkf4427w3v0nvn-python3.14-xmlschema-4.3.1 \
+  /nix/store/514p8mv2jv7jljaixwyzb0nlinl8zdrf-python3.14-napalm-5.1.0-dist \
+  /nix/store/py5bxjf8fsvy4ahmw9alqgaa84xsghdy-python3.13-ansible-runner-2.4.3-dist \
+  /nix/store/y0ljdzz4xaxavf6kkh75krv2x1iwnf53-python3.13-ansible-core-2.21.5-dist \
+  /nix/store/x6pp522na89ssxvkn2vcvb6x5pf1717c-python3.14-netbox-facts-0.1.1 \
+  /nix/store/2pkmh2jyamnadq5chxlrjqk7mc1cpz3q-python3.14-pytest-testinfra-10.2.2-dist \
+  /nix/store/z53i2qgcbmdbiw06mhlp9jpg147g4a7b-python3.14-ansible-core-2.21.5 \
+  /nix/store/6iwpcff7pykrrrpybi2mafwqdskcw85w-python3.14-ansible-vault-4.1.0-dist \
+  /nix/store/5ihdmf7phm23gh1w3ng4n5npv286g71m-python3.14-lib4sbom-0.9.4 \
+  /nix/store/nx8mwyyy7nf8jz4hs3fnc0i1dz5aykyw-python3.14-ttp-0.10.1 \
+  /nix/store/m6a2r1w3yppz2a8z50y61nb4p56209i3-python3.14-ansible-core-2.21.5-dist \
+  /nix/store/mp2pwlc30bwiw0dq6qgpkcq7v8w0b58a-ansible-doctor-8.4.4 \
+  /nix/store/xv3c45hrdqjpyafq9p3676plsdrjmh0z-python3.13-fints-5.0.1 \
+  /nix/store/xsx0bp8nzpb6amfli5sjnvhm0h1xp0by-python3.13-ttp-0.10.1-dist \
+  /nix/store/q2nqvsl1m6wps79a1g8sspzy7mxnsyfc-python3.13-cynthion-0.2.5-dist \
+  /nix/store/xcaqndn29ys9zc7x43jkw60ci0jjw0d2-python3.13-pytest-testinfra-10.2.2 \
+  /nix/store/x807d8s57l7abg53491db5c60pw2sdsj-python3.14-molecule-26.8.0-dist \
+  /nix/store/qrcxav764slx9sj66wqcfvsdivkhq4kx-homeassistant-test-fints-2026.11.3 \
+  /nix/store/kfd4zrkgwphsgzgrn86cgdwy9b0r58sx-python3.14-sbom4files-0.4.5-dist \
+  /nix/store/m7zz7apngphzwaj7isfhmw10ni8y7skr-python3.14-netbox-config-backup-2.2.3-dist \
+  /nix/store/cvnmk4asv9gh5by2h250fyqhqyapyzs4-python3.13-ansible-vault-4.1.0 \
+  /nix/store/vsb4hyq91wgspq67cq7pzrvjlm1ssdbg-python3.14-ttp-0.10.1-dist \
+  /nix/store/mv77rw1ramb6cvsklv97id59q3c5rlv2-ansible-navigator-26.11.1 \
+  /nix/store/jnr2065khznmdwhvr59rnx5kjc6rmfla-python3.14-slixmpp-omemo-2.2.0-dist \
+  /nix/store/gy0ar6pn35kabhyg3fbxcgc143slr4hg-python3.13-ansible-14.6.0-dist \
+  /nix/store/675kz8231j8zh7i4yvnza9d8nq8jaj34-python3.13-sbom2dot-0.3.2 \
+  /nix/store/2w8kp6rb2r7rjdmq4n8hfd7h8yy0xqjx-python3.14-amaranth-soc-0.1a-unstable-2026-05-23 \
+  /nix/store/81j4rw7y0dc9hfb0712kcrgsxnv9zyh6-python3.13-lib4vex-0.2.3-dist \
+  /nix/store/xlrc32x3mvmp5cy6jfbgyivd2p9r3z9m-python3.14-cynthion-0.2.5 \
+  /nix/store/1jvncaq82agrnbd6dpz48s5l61c99mwh-python3.14-luna-soc-0.3.2 \
+  /nix/store/p76mgjv7hwl3mw1hsmcgf5ly2jb9arh7-python3.13-napalm-ros-1.2.6-dist \
+  /nix/store/4sxnzgn0x3j44dfn4qrkhn7sm3cp7b5b-python3.13-amaranth-0.5.10-dist \
+  /nix/store/8f03w8rg47mhjh823ckgn7rrhxz2qcir-python3.13-luna-soc-0.3.2 \
+  /nix/store/4b3y42wy41apn5i6ls0zhsaw8mfrjjxf-cve-bin-tool-3.4-dist \
+  /nix/store/j1b04n2ycl4pd3rl618h4f28pvl5g45k-python3.14-netutils-1.19.2-dist \
+  /nix/store/b7ajbf3wggcxk1z5vp507cw43ngccimf-python3.13-netutils-1.19.2-dist \
+  /nix/store/qwgwn6n4kpav7bz72w3fkbvi41jxnchq-python3.13-pytest-ansible-26.6.0 \
+  /nix/store/aijrfi5mg828khxippffib2jrfkkmc6p-python3.13-lib4vex-0.2.3 \
+  /nix/store/3r8qzrpqkbvjf5z1v206vq0yxk1nhnx4-python3.13-napalm-5.1.0 \
+  /nix/store/yv2h4gk61iz060mcgivy1a2g4wngjgq8-python3.13-ansible-core-2.21.5 \
+  /nix/store/0ws1yvrnx5dl5xdmbwdc54y5a3f3n4zd-ansible-doctor-8.4.4-dist \
+  /nix/store/lvxihyqm666772lny062kl87xqix0j2p-python3.14-ttp-0.10.1 \
+  /nix/store/kilz8jb71javch2w5i9zxqajfw9iyd72-python3.13-napalm-procurve-0.7.0-dist \
+  /nix/store/5lbxa2cysdj1jk99yy7gmsjvjda3pmbr-python3.13-dynaconf-3.2.13 \
+  /nix/store/l7pisxiyf2a7vdlrczd389xizpi424xm-python3.14-sbom2dot-0.3.2-dist \
+  /nix/store/xz1yk81gr4br8z83zzvc9j3qb5bj5nd4-python3.14-netutils-1.19.2 \
+  /nix/store/mlimyk7py3jdmqbrnj86cvldc34wbg40-pretix-banktool-1.1.0-dist \
+  /nix/store/4mmgk15cv833vrql4mdi3mh4iclcd43g-python3.14-amaranth-0.5.10-dist \
+  /nix/store/xsdhp6qrbx38qnmj3zxlm1h3qc6s2zji-python3.13-pytest-ansible-26.6.0-dist \
+  /nix/store/5s1lqavb8168hnw05x6vs7rgifw1qzqg-python3.14-ansible-vault-4.1.0 \
+  /nix/store/3j86d03lscphvmcdxpbmmh8bgcv5fnri-ansible-lint-25.8.2-dist \
+  /nix/store/1ww4f5fxy7y0s1albllrlw93xgmzxk0a-python3.14-cynthion-0.2.5-dist \
+  /nix/store/q4q5pzws58ld0n4bya09n12v8r1qh06k-python3.13-dynaconf-3.2.13-dist \
+  /nix/store/cw5xvdhqwpx57l87cazipp9341cnsz9c-python3.14-luna-usb-0.2.3 \
+  /nix/store/id65byq1n06r61nys1p384a944llssga-python3.14-ttp-0.10.1-dist \
+  /nix/store/fg37hd85k39dbg1g2pcv47dlc6rvikb9-python3.14-ansible-14.6.0 \
+  /nix/store/89wcanc74dcs1129kiyqr5xb50clw36j-python3.14-pyinfra-3.9.2 \
+  /nix/store/p226l6y9b8y9lx1krnrz1310h82hdzsa-python3.14-pytest-testinfra-10.2.2 \
+  /nix/store/pnk3jvfja3d8srsl46rkxv02ji28cn6q-python3.13-napalm-procurve-0.7.0 \
+  /nix/store/jaj6vsy5zfq0dc0qjkx4jwigwvmb0w0l-python3.14-napalm-ros-1.2.6-dist \
+  /nix/store/czc943kws1rv15x3sif7pk2ymgy61ck3-python3.14-pyinfra-3.9.2-dist \
+  /nix/store/s90r7mr3svb6ysa4f623sbwvkrskvvli-python3.13-molecule-26.8.0-dist \
+  /nix/store/h908fjg3plsjfk0q2mwiihn49441mjxl-python3.13-amaranth-boards-0-unstable-2026-08-13 \
+  /nix/store/695gmna3zpds2pxhxyj1b1bwd5il6h7n-strictdoc-0.30.4-dist \
+  /nix/store/zrn2r11ls3sv0rmxchp89ih73nkvgwqh-python3.14-napalm-5.1.0 \
+  /nix/store/5dv46q99pynakq36br9r7ipzmvp2raln-glasgow-0-unstable-2025-07-25-dist \
+  /nix/store/vjgbbli9cpk3chsr77griighw9alfzy5-python3.14-elementpath-5.1.4-dist \
+  /nix/store/dpr03dcd0vmmf2bj9ahj745bqwgbp2s4-python3.14-reqif-0.1.1-dist \
+  /nix/store/hsag086p5y1p8bizlhvz1yi8rzlq3rdv-python3.13-amaranth-soc-0.1a-unstable-2026-05-23-dist \
+  /nix/store/sv5wznx5n2b9c6jzhkmacah5ja7azkrj-python3.14-ansible-runner-2.4.3 \
+  /nix/store/pjjq8ywmhnqlbz8831bczwg7w41q57q7-python3.14-napalm-procurve-0.7.0 \
+  /nix/store/k6235lqya8a3gkxlqm9vj3xpxmdl28ks-python3.13-ansible-vault-4.1.0-dist \
+  /nix/store/ch9p8lyam1pk81j5xv1qwnsmgi9lk2hg-changedetection-io-0.70.3-dist \
+  /nix/store/g2sc4n65zksalc567v7sw5kw7immiraf-ansible-lint-25.8.2 \
+  /nix/store/dvx7mz5vr1x7jnw4sp85sdpv6bq9rij7-python3.13-luna-soc-0.3.2-dist \
+  /nix/store/8id6dyfha2a6zqi94kqqdk5c7q8k9nkd-python3.14-sbom4files-0.4.5-dist \
+  /nix/store/ix74ial6xx1v8hblif6qncmpqv0r9ahv-python3.13-xmlschema-4.3.1 \
+  /nix/store/dwqbvfs7vz0rvc1kygv069zyc3avbjgs-python3.14-yangson-1.7.8-dist \
+  /nix/store/v2jm8gnycy4hgy66izg17asqrpdacvrm-python3.13-lib4sbom-0.9.4 \
+  /nix/store/389yw45q2mw4ms488gn9pwdgrcvx7yh1-python3.14-elementpath-5.1.4 \
+  /nix/store/l6lh6l35ifaagspw6nk333xn9q0v7hfy-python3.13-reqif-0.1.1 \
+  /nix/store/16767x6blz6n0hpwfrdm0mna4w7hxfbl-python3.14-dynaconf-3.2.13 \
+  /nix/store/2cdabmx21c8gdnv8n4gcyy8xi622b0rb-python3.14-lib4vex-0.2.3-dist \
+  /nix/store/ravgy4zmmjr3cd4mhk6js3ig1xsd7g0n-python3.13-xmlschema-4.3.1-dist \
+  /nix/store/kspwsa6jlli1rf2rwf83xjk79pjgi7hf-python3.14-amaranth-boards-0-unstable-2026-08-13-dist \
+  /nix/store/vdixjdnzzbbly7f45s2cvmlsrmj6lrr5-python3.14-sepaxml-2.7.0-dist \
+  /nix/store/7a8rk2dqlcb75m79h83225cm3jix6h1x-python3.14-sbom4files-0.4.5 \
+  /nix/store/pky3147klyknnsq4yd1qmlc2jcy5r3d4-tft-cli-0.0.40 \
+  /nix/store/6ihmjj0nkkd0sak773hkvqb6mz8m11sb-python3.14-ansible-14.6.0-dist \
+  /nix/store/ij5j25qspf73ahz3g5d27b9ki7dh6nmg-pretix-2026.9.3 \
+  /nix/store/d2ymij8j368dadhk7hxcb54xq295944v-python3.14-ansible-kernel-1.0.0-dist \
+  /nix/store/620rfd98vriyzpmppgs8lc3bzp7gg2v2-sby-0.71 \
+  /nix/store/nfq2zv1hibibgkc4q7ajm87l1mjpa9f3-python3.14-luna-soc-0.3.2-dist \
+  /nix/store/qraz0071ykli1yxbvlwz34kx9qa8by9x-python3.13-netutils-1.19.2 \
+  /nix/store/ly61zyqn9ihigpk2p8x6bxn0wxwmijw3-python3.13-amaranth-soc-0.1a-unstable-2026-05-23 \
+  /nix/store/xkm5fp78jrr8mgi7hz34nj2a0c47dz7c-saldo-0.8.4 \
+  /nix/store/zg02xmp2pmjacjrk0lqvx178w2a65vf8-pretix-2026.9.3-dist \
+  /nix/store/5zjb5l1r5mlr241x62zrrkcki8kmpsnv-python3.14-pyinfra-3.9.2 \
+  /nix/store/gcijy1g5r3cw8b1l1anrhvh7716m9q5d-python3.14-napalm-procurve-0.7.0-dist \
+  /nix/store/acrq6abj6k8k4d0ybnwdbx15axj74rsz-python3.13-ansible-compat-26.11.0 \
+  /nix/store/122wglv905apqngg9gz4k35kcn5yp66m-python3.14-netbox-napalm-plugin-0.3.7 \
+  /nix/store/h4k7a2vcp47h6zcfj0ws58g6ss7f9n1g-python3.14-ansible-compat-26.11.0-dist \
+  /nix/store/9r4w9l25i8pgmm07i8i03kcb955bccvj-python3.13-yangson-1.7.8-dist \
+  /nix/store/sgaki84hp6i1mangr22qwflv20g0w037-peering-manager-1.10.4 \
+  /nix/store/2kwm8cca5cgpdkp5pnq04sgn14ap95ip-python3.14-dynaconf-3.2.13-dist \
+  /nix/store/rf94aq6mk7gdkp837p4gnml8yjvyv5rk-bbot-3.1.0-dist \
+  /nix/store/nfmk9j6iwng5bnyp8wd685i8zgxzajr6-python3.14-amaranth-0.5.10 \
+  /nix/store/s47d3xv4sm93ppf6wad7cmsr66s4ichq-sbom4python-0.12.6 \
+  /nix/store/s13imhgryg38fwm50yiky2x7jyvwn86k-python3.14-pyinfra-3.9.2-dist \
+  /nix/store/kdnl7k4flgcvfwbj3mw6z42vc1lfp2gm-python3.14-lib4sbom-0.9.4-dist \
+  /nix/store/zhq0xkv810p5aah7hqr9sijil4scz81k-python3.13-napalm-5.1.0-dist \
+  /nix/store/2ia291nh1ji67yh1r86crq5507i4rafc-changedetection-io-0.70.3 \
+  /nix/store/7rk8xbgll4m799hl1g3df8wl1j0bmdwk-python3.14-ansible-kernel-1.0.0 \
+  /nix/store/q2imczqfqx1py7hi530sbzrw5qzg4438-python3.14-amaranth-soc-0.1a-unstable-2026-05-23-dist \
+  /nix/store/v18j9ar7q6a2c0grrdzm3xl1phpzm951-python3.14-napalm-ros-1.2.6 \
+  /nix/store/7li6khm388an80wk3slpv8r3gmi4phzl-python3.14-sbom2dot-0.3.2 \
+  /nix/store/3ypvd0wgcx5xmwa22b7rxv98nnpnmjlh-python3.14-sbom2dot-0.3.2 \
+  /nix/store/s272yl5iip114dx89fiv7bv8gq1ci9vv-python3.13-napalm-ros-1.2.6 \
+  /nix/store/9841lqx4n5qfxpl476xksvl71krmrsml-python3.13-pyinfra-3.9.2 \
+  /nix/store/xd0aqddlm7r5iwwyx9j58r2ds3abm4an-python3.13-sepaxml-2.7.0 \
+  /nix/store/h8bfw2yllkzm5mnarps9wd3kwmjbk2kd-strictdoc-0.30.4 \
+  /nix/store/hvwf53g4mbmvwrj2bs4x78f9y900cfjz-python3.13-elementpath-5.1.4-dist \
+  /nix/store/iiilxm700wr2wabmsrwcfva18ni4wbs1-python3.13-luna-usb-0.2.3 \
+  /nix/store/8in0vbxjnzg7mxbpara07zjl0xklvbw1-bbot-3.1.0 \
+  /nix/store/qy8v59gwzlrrdw3pi73j53k7i8l673hq-python3.13-ttp-0.10.1 \
+  /nix/store/v0g08n0sr8fayzxx754485h8z6mwrf60-python3.14-sepaxml-2.7.0 \
+  /nix/store/44ik36k6x2rddfmf1kfjv2pzbq50g4ir-python3.13-sbom4files-0.4.5 \
+  /nix/store/lybzi5d6wg7jcy31g0ld61i89sxi0ji2-python3.13-sbom4files-0.4.5-dist \
+  /nix/store/f9n7pc6cqblzpnfs39x88930c8jmfwrl-python3.14-ansible-runner-2.4.3-dist \
+  /nix/store/wmn5hg9yr6hdcj4pbn7av69biqc8xfc5-sbom4python-0.12.6-dist \
+  /nix/store/has97ak0fxv5mpir21lxabifp3mbqw55-python3.13-slixmpp-omemo-2.2.0-dist \
+  /nix/store/7h33m8nnnwf5pbms9p72sfx3r2gxsf6q-python3.14-yangson-1.7.8 \
+  /nix/store/2zqyk7ypgpmxwbbidnhdggqcwh34shmb-python3.13-sepaxml-2.7.0-dist \
+  /nix/store/bsgw0yh7xzj6v9nfj9bz8nqz8fsyndhy-python3.13-lib4sbom-0.9.4-dist \
+  /nix/store/s3sf9kd6307v2mv5v5qwdi1hik01ymi5-python3.13-molecule-26.8.0 \
+  /nix/store/hyi21818h2h2k7lffgs9m9y35vds58k8-python3.13-cynthion-0.2.5 \
+  /nix/store/xkl9f0z6qmhwgadj7r0h7g7d88zl4s70-python3.14-fints-5.0.1 \
+  /nix/store/gz7im851mfav1l45yn5i62l7xbnm2l4c-python3.14-xmlschema-4.3.1-dist \
+  /nix/store/8i6lc0yflspdl9vs0jyq4c2yv63dnw2n-python3.13-pyinfra-3.9.2-dist \
+  /nix/store/zx1m2ain9cppxkbfn6k1pvr3c7bv79xc-python3.14-amaranth-boards-0-unstable-2026-08-13 \
+  /nix/store/8mjcfi2x0kz5q3zr781723srw04i2lq2-python3.13-ansible-kernel-1.0.0-dist \
+  /nix/store/c2q0b4wx3aipy8mi7jh174qifrrgqnzw-python3.14-molecule-26.8.0-dist \
+  /nix/store/sqld72rysk2ijxyiiih5mqmyd9rldkap-python3.13-slixmpp-omemo-2.2.0 \
+  /nix/store/sim3bjqamqdi126nv586yziqj8f0gzgw-python3.14-cynthion-0.2.5 \
+  /nix/store/mssn8imqbpq5xc519b7daqickxdznx7l-python3.14-molecule-26.8.0 \
+  /nix/store/q7vgmcxz6zblwzdw2rrb092qjl2h5zni-python3.14-pytest-ansible-26.6.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -76,55 +414,465 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/42gxb968fg2y6nwzyfiby069hz0l8c3y-python3.13-pixel-font-builder-0.0.55-dist \
-  /nix/store/piakpa40izyrda50cprb2d9nalslqh2w-python3.14-pcffont-0.0.33 \
-  /nix/store/h9say1cs522rvkmxzjg8vkp4rwk7h9f6-python3.14-pcffont-0.0.33-dist \
-  /nix/store/2cahnn6gxfkvdsf6sa6gcghav2v9llrh-python3.14-pixel-font-builder-0.0.55-dist \
-  /nix/store/6f8mxi9xdkysv6sir7kr8fxhdm38fng6-python3.14-pixel-font-builder-0.0.55 \
-  /nix/store/vzi6lbxx006zjjsvmnhl2iwx8r2vf6vm-ark-pixel-font-2025.08.24 \
-  /nix/store/vqmv85b3mq6xqv1sbgpf2ngvvz90px0i-python3.13-pcffont-0.0.33 \
-  /nix/store/5kangdgg2h9q3b2l51y8xg0qmbl3ggh9-python3.13-pixel-font-builder-0.0.55 \
-  /nix/store/3dd8br2pxbz7br47ms3bql6jd2cf9y4z-python3.14-bdffont-0.0.42-dist \
-  /nix/store/rq5y1qwbs9qaby4kvfb1vs9jm07i1zk4-python3.13-bdffont-0.0.42-dist \
-  /nix/store/xlbk82w906v6awhhfd0mhviwrpf7v802-python3.13-bdffont-0.0.42 \
-  /nix/store/hk8s80zrdw20z3321w8f2bnwrazmsvk1-python3.13-pcffont-0.0.33-dist \
-  /nix/store/ggsvqmhvd63sa1rd26rlzax81sgw44js-python3.14-bdffont-0.0.42
+  /nix/store/nbxppifdblk60djy3q9z72521s3g6hzz-python3.13-xmlschema-4.3.1-dist \
+  /nix/store/msy6s5j0hs036krm3xhh9g9ps5s9zw6i-python3.14-molecule-26.8.0 \
+  /nix/store/2svq44rhif3l5djfqqh385qhhwynqfjb-tft-cli-0.0.40 \
+  /nix/store/18fa3cdv86iw7fz7ljwg01fyw5fd4s75-sbom4python-0.12.6-dist \
+  /nix/store/z104hc40n1kr5xharxp6l41qxrqq2rjv-python3.14-pytest-testinfra-10.2.2 \
+  /nix/store/i4fbzmshxq480r9i2fm44la2xld0gcg7-python3.13-lib4vex-0.2.3-dist \
+  /nix/store/w5nzk266cw443wn68g3048was5pf5hpz-python3.13-sbom2dot-0.3.2 \
+  /nix/store/n0mysg409cix4dbq2cvdm3ayba5q0h87-python3.13-ansible-kernel-1.0.0-dist \
+  /nix/store/h752a75s5lvpph3x44xlzmpyvsgychcl-python3.14-amaranth-boards-0-unstable-2026-08-13-dist \
+  /nix/store/8rfnlcyplachnazarybnaqc1cjy3b53m-python3.13-sbom4files-0.4.5-dist \
+  /nix/store/rx6gqpw4qdc8620n9mad78kaswk69i5n-python3.13-sepaxml-2.7.0-dist \
+  /nix/store/y5vwl8xymp1mpv931pgh39gf1glp58g8-python3.13-lib4sbom-0.9.4 \
+  /nix/store/qvpn762b3by9yxfs1jl7r60z3yqrdc2i-python3.13-luna-soc-0.3.2 \
+  /nix/store/2acrhmbd109f0az6zqr9yq2l9mkix1y4-python3.14-cynthion-0.2.5 \
+  /nix/store/ls166rwrdwhwhnbqdwrcbgdigaxhy9x7-python3.14-ansible-compat-26.11.0-dist \
+  /nix/store/kd3imfdxif7n535ynag3kxizjfzndx09-python3.14-napalm-5.1.0 \
+  /nix/store/jim73zf3qj6h847zgdcdk5y4j2ivlcc4-python3.14-xmlschema-4.3.1-dist \
+  /nix/store/9pr0zrn697gxgd4w148fr83764bhjidy-python3.14-reqif-0.1.1 \
+  /nix/store/rlij82yz5aw5z2f0bxayb3gfj9c2pyx6-python3.13-pyinfra-3.9.2 \
+  /nix/store/885hgm4lqvi86a4bqdh6dmqksdp447s8-python3.14-ansible-14.6.0-dist \
+  /nix/store/bph93pp1dy8p4ahiirjw9k171kwgvnz8-python3.14-cynthion-0.2.5-dist \
+  /nix/store/2kkndmsfcfca2nlafiqa0bxb051hn4h5-python3.14-elementpath-5.1.4 \
+  /nix/store/149klndi1ahvh1x1p65157ds14w6dc0k-cve-bin-tool-3.4-dist \
+  /nix/store/rvrwd8awianfc16wmwkml6blrsnnz00w-python3.14-ansible-core-2.21.5 \
+  /nix/store/kzxc2zly4lf9150zjnjp6p2v62cr5mvg-python3.13-cynthion-0.2.5-dist \
+  /nix/store/jb8p6502jgs39zxwsvcz291149z1a3fl-python3.13-yangson-1.7.8-dist \
+  /nix/store/rfig4cvw4k7f24wyydiafa63qcz8i843-python3.14-dynaconf-3.2.13-dist \
+  /nix/store/hkbidiy5mi4g7h5bxkmg48z2iqgh7y73-python3.13-dynaconf-3.2.13-dist \
+  /nix/store/ybcvn44dkycqlk8v25z7jyxwnm6959xn-python3.13-pytest-testinfra-10.2.2-dist \
+  /nix/store/hj1rzhvr3x80jczakzsypyxgfsscwfk7-python3.14-cynthion-0.2.5-dist \
+  /nix/store/abrg11hh0zpivcan0lvkq1zd6i74wy3w-python3.14-fints-5.0.1 \
+  /nix/store/8jp2lhxgxr5kxqs3x1i24mdffp0llihm-ansible-lint-25.8.2 \
+  /nix/store/yhragix56qqigcl9l0kl6lfp2pqlylpb-python3.14-fints-5.0.1-dist \
+  /nix/store/riqxz7x279nv6sw7wv7bn3fd7sb9lzd6-pretix-banktool-1.1.0-dist \
+  /nix/store/wpwjmmriy69d95wjhjyll1fd2pfg7028-glasgow-0-unstable-2025-07-25-dist \
+  /nix/store/7qlfxz85bbl6yhfs85gg0xfn5cvgwvvs-python3.14-sbom2dot-0.3.2 \
+  /nix/store/qd4r63cclw0a8zhk8ihg1h9rgazdvp90-python3.14-napalm-procurve-0.7.0 \
+  /nix/store/g61bq5xpw0mvd0gmx3x42pkj04j4yidb-python3.14-napalm-5.1.0 \
+  /nix/store/qwffp1nzkx2s6lzmqaldrfdxvm311qs7-python3.13-ansible-kernel-1.0.0 \
+  /nix/store/7lxadi9w52idha1282ijpjvbsk2b13vf-python3.14-molecule-26.8.0-dist \
+  /nix/store/s1kggh900xmgpzrxs36m0hl7npfzxmlc-python3.14-netutils-1.19.2-dist \
+  /nix/store/43r2w0svlimw8r6dcvnzvndv6j5r551r-python3.14-sbom4files-0.4.5-dist \
+  /nix/store/3kvghdi704kks4r653yp087w0l28xb2k-python3.14-amaranth-0.5.10 \
+  /nix/store/fydq0zj17ar13zmsaqmhkzx804wszcyi-python3.13-netutils-1.19.2-dist \
+  /nix/store/pqk52px2m3qaf0clwzv1kd3ffacmm392-python3.13-amaranth-boards-0-unstable-2026-08-13 \
+  /nix/store/pzckvl8c5hsdrfnb2vsr5xh2b0byrjsb-python3.14-pyinfra-3.9.2 \
+  /nix/store/r81blsdhbp38r7zrcpd3lggjj34g97zg-python3.13-ansible-runner-2.4.3 \
+  /nix/store/vh6wz5z479srxn2clj5wvjbb2g9n0mj6-python3.14-pyinfra-3.9.2-dist \
+  /nix/store/pj6mxn479jwd1h1rsqlzwhbgafzkb60m-python3.14-dynaconf-3.2.13 \
+  /nix/store/fm7chp5pm2rrrj0zgbfbys3hadrhyfm7-python3.14-reqif-0.1.1-dist \
+  /nix/store/dsq8l91ni701bmxz3kaj0dqg4ys4d7g7-python3.14-ttp-0.10.1-dist \
+  /nix/store/jlvgymb909n8zk2p71qbawcibqdzmsyz-python3.14-amaranth-0.5.10-dist \
+  /nix/store/pi2fnbfdjridbbp6sfr8bdjbyrmmbbq8-python3.13-amaranth-0.5.10-dist \
+  /nix/store/pniq1v0q9s4xwd4qw8sz79hhzhnax0f2-python3.14-amaranth-soc-0.1a-unstable-2026-05-23 \
+  /nix/store/js97a67wwr9hnjg8wq4qwh53xlibjam6-python3.14-ansible-runner-2.4.3 \
+  /nix/store/jv7zhnfp6y48cq8yfvp650qz4xypgx8n-python3.14-molecule-26.8.0-dist \
+  /nix/store/6ffwsljpfymzqmzf3b0s7dq2ld60rrm5-python3.14-pyinfra-3.9.2 \
+  /nix/store/4la3n7y3wf7k30czszvxbmkcvz52fysy-python3.13-molecule-26.8.0-dist \
+  /nix/store/0jpd7h360i531sm7myj7gb7hqss34flp-python3.13-pytest-testinfra-10.2.2 \
+  /nix/store/408s3apppw9w17csk2cddb6a2kpjh97x-python3.13-elementpath-5.1.4 \
+  /nix/store/0h77a2w3d12swx40m7via0l07wv0qh1n-python3.14-ansible-kernel-1.0.0 \
+  /nix/store/qavgxpa2zsrhw21x2avm1ryha4nzhfcy-python3.13-luna-soc-0.3.2-dist \
+  /nix/store/3ggdy1iawv931j42q1nkzwxss8vncj75-python3.13-slixmpp-omemo-2.2.0 \
+  /nix/store/v4sjq78bw74y5iqgn5d6h50pfn7a9vqm-python3.13-napalm-5.1.0 \
+  /nix/store/kpcp9cvkqsf06z7nmfyfiad8nyw3v22f-python3.14-slixmpp-omemo-2.2.0 \
+  /nix/store/lw53lln8kcv4mydhs1a2xqk7g38qwh18-python3.13-ansible-runner-2.4.3-dist \
+  /nix/store/l5xggp0hq03sxcp8597abarffnxw0q0c-ansible-navigator-26.11.1 \
+  /nix/store/fwkas02bk54wz7ql9a1874hgzvpbvnwr-python3.14-luna-soc-0.3.2-dist \
+  /nix/store/v7pf3jyy4iv2x95z8z6k4pqvixzm04z9-python3.13-ttp-0.10.1-dist \
+  /nix/store/4dwai4xlj2fjkmf3y6pl9jvgfzyxihbw-python3.14-luna-usb-0.2.3 \
+  /nix/store/2h10h0vq90ra69lx3pjz704ds9h8dswg-python3.13-napalm-procurve-0.7.0 \
+  /nix/store/mqqn1c7y0q6m69vlc877wcxz2ndca1xh-changedetection-io-0.70.3 \
+  /nix/store/w7qxk4mglh6pyd7sjsly11g6j6486j28-python3.14-pytest-testinfra-10.2.2-dist \
+  /nix/store/d74g56vc96ciq157snbcqa08flpbm0kl-python3.13-pytest-ansible-26.6.0-dist \
+  /nix/store/8c17maswrpisv3jvxsd8df6fdnmpwhxm-python3.13-pyinfra-3.9.2-dist \
+  /nix/store/0p9vls73anhff3c69k0sx3r55mp3fla9-bbot-3.1.0-dist \
+  /nix/store/fih0g430gj53w5nnckhn2shh1gfhm6fs-glasgow-0-unstable-2025-07-25 \
+  /nix/store/f1mzxhyacpp4qvh6s1b2vn0cpqxhbgbv-python3.13-netutils-1.19.2 \
+  /nix/store/2wxsc4733hy9vx2v97822czxv3d0b75g-tft-cli-0.0.40-dist \
+  /nix/store/aclp3vj4d48g6wcbd3yxz3hd6sxrjdpz-python3.13-sbom4files-0.4.5 \
+  /nix/store/abzgz6fy516c17vznwxshlj5lhsi75my-python3.14-cynthion-0.2.5 \
+  /nix/store/991wx38iqwl6dzs8mfcpw1ldm1mafyvw-python3.13-ttp-0.10.1 \
+  /nix/store/43w06b91b74rcxy03nz2q4lvl54ynjl5-python3.14-luna-usb-0.2.3-dist \
+  /nix/store/raqkmcpi939k8a4fmga8cybkqbqrz5ql-python3.14-sbom4files-0.4.5 \
+  /nix/store/r75wjzsmpklvcyjws8y9ajn6z0djxwrs-python3.13-ansible-core-2.21.5-dist \
+  /nix/store/hbm18bw41yymngvgx3c4290ld4968fps-python3.13-amaranth-soc-0.1a-unstable-2026-05-23-dist \
+  /nix/store/kbjympn1zxiwk56ljbmniwqb0sl5d9lj-python3.13-luna-usb-0.2.3-dist \
+  /nix/store/r3hrrs1hvflzvng7xvalj8jpbj4jki9a-python3.13-fints-5.0.1-dist \
+  /nix/store/86vx5vrg7n1dnwqngashr40kd69mwc7r-python3.14-amaranth-boards-0-unstable-2026-08-13 \
+  /nix/store/sl04vsxnsmixpgfgbzfs9sg16j8wbq8a-python3.13-slixmpp-omemo-2.2.0-dist \
+  /nix/store/j6wjyzssffzghnk5a0gfz1wkhrrz56dh-python3.14-molecule-26.8.0 \
+  /nix/store/gyip2k5n23as11vhf525y09iaxshhjy6-python3.14-elementpath-5.1.4-dist \
+  /nix/store/s2d40fn3265m62nawil1hxwzichj41a1-python3.13-reqif-0.1.1 \
+  /nix/store/8dyllq8q929g15d2hhln1kq2nb25di5a-python3.13-amaranth-soc-0.1a-unstable-2026-05-23 \
+  /nix/store/m57q8gsz1615i778v04p9n9s51vnlm50-python3.14-lib4vex-0.2.3 \
+  /nix/store/9sq3azd06vvwhkhg2090w91bv0vq8k7m-python3.14-ansible-vault-4.1.0 \
+  /nix/store/2jqj9x6nsrx2b3zd2z84ql3vr6ahg2bs-python3.14-napalm-5.1.0-dist \
+  /nix/store/p5q5icc2wsxzp5kpxfmz5ss5p71kz5qk-python3.14-slixmpp-omemo-2.2.0-dist \
+  /nix/store/bp2yz13hyf3lljqyj92gqg3kr53vg02h-python3.14-lib4sbom-0.9.4 \
+  /nix/store/agd97vg1h1mg0zpjri2fqldvfqpvbx9b-cve-bin-tool-3.4 \
+  /nix/store/04impx9x4xdi9msbq2az5yjfc9f83rz0-python3.13-ansible-vault-4.1.0 \
+  /nix/store/wisy4mla4rlclgnwfn5zcrals5lm6bnc-python3.13-molecule-26.8.0 \
+  /nix/store/8l0w5sb606ziw8jpyv9n1p8v2d72v5v5-saldo-0.8.4 \
+  /nix/store/lwn3xyr9abh05aqj7aqb5ddjq3pjinz2-sby-0.71 \
+  /nix/store/ampgk0c2hvlj22wwagdyqssqw0qiavsj-python3.14-sbom2dot-0.3.2 \
+  /nix/store/21apn8qid64jlf9z699id5wamh4hl88s-pretix-banktool-1.1.0 \
+  /nix/store/lqnzjbr72msdk9ih14sks12xfhq5r0p8-python3.14-ansible-kernel-1.0.0-dist \
+  /nix/store/s4dg47mbl21zff9a67l6by8k8jbx2jra-python3.13-xmlschema-4.3.1 \
+  /nix/store/1ylvh08vh3gy1db0h07gxcgjqmzy8fck-python3.13-fints-5.0.1 \
+  /nix/store/hlczvw6ibnzvz9kbkyvhzvi3kac2hm5q-ansible-doctor-8.4.4 \
+  /nix/store/dpj80b5ayfkv6mm71546s1l65c0qg3ly-python3.14-luna-soc-0.3.2 \
+  /nix/store/wxdjp6in55sswjwjma2rkz1wl6g6jci5-python3.14-lib4sbom-0.9.4-dist \
+  /nix/store/xywh8xn8h9732q5znznsn8x9mzbfc21h-changedetection-io-0.70.3-dist \
+  /nix/store/wddm9n4jcw268lqkz5w7z5kzhiddm9wp-python3.13-napalm-procurve-0.7.0-dist \
+  /nix/store/7a7s08dknjhrpfdxxd31rpxl1sh3cx90-python3.13-cynthion-0.2.5 \
+  /nix/store/rfwq1dpvgdzn85pp3qm8p646z7blmm2j-python3.13-ansible-compat-26.11.0-dist \
+  /nix/store/qqk39kp283glg8vpk3apsp5bj3ryxnxi-python3.14-pyinfra-3.9.2-dist \
+  /nix/store/cr4ghdk90ychl987mwxhvzvfi9kalrg6-python3.14-ttp-0.10.1 \
+  /nix/store/fyjwassgjsfnfh7p3x866hnl38373z3m-python3.13-lib4sbom-0.9.4-dist \
+  /nix/store/bqn13b7rcm3gg44k4clp4pzyjrbhn0r2-python3.14-sepaxml-2.7.0 \
+  /nix/store/w0ycryd9ng1bhj1ljr3w4q9kzwy2n6ss-python3.13-ansible-14.6.0 \
+  /nix/store/qi2lrxng1dq8wsfj1xrbwqv41is881yj-python3.13-yangson-1.7.8 \
+  /nix/store/xccvyzwcznzxi2rvlmrfg8h975gzxfby-python3.14-sepaxml-2.7.0-dist \
+  /nix/store/rzc7i664jm10lgaiidynnbqbfw07a9qf-python3.14-ttp-0.10.1-dist \
+  /nix/store/7shzihg1hdwfs7zzm4611kczq13vxw4q-python3.13-ansible-compat-26.11.0 \
+  /nix/store/gpp9d34fh9f8n883ks3a5p600s3yd3x5-python3.13-luna-usb-0.2.3 \
+  /nix/store/1xcpyi38y8nc7b29j6jyscph9g012x3j-python3.13-amaranth-boards-0-unstable-2026-08-13-dist \
+  /nix/store/nj2ap1ysbn6bx09nafblaiqazvpylng9-python3.14-sbom4files-0.4.5-dist \
+  /nix/store/ais4s1mcba0k691f1xvybxfcadrs9xvi-python3.14-xmlschema-4.3.1 \
+  /nix/store/3m1p78b9d0gj69m99h965nny75bb4f4l-python3.14-ansible-vault-4.1.0-dist \
+  /nix/store/s9kysraggyp5mf8y6ysjj7zn3b4ci38v-python3.13-elementpath-5.1.4-dist \
+  /nix/store/xfqaki2cbpbal2g9nl4hahix666xhrqi-python3.14-lib4vex-0.2.3-dist \
+  /nix/store/8vghcz51bx0h59z5s6hm2hsgxc8rd368-python3.14-ansible-runner-2.4.3-dist \
+  /nix/store/kbw5w6ary7y5n6d4w4d4rn5fx8wyzinr-python3.14-sbom4files-0.4.5 \
+  /nix/store/1zbldsncalhrr6n73nc9pk68jiijcbqp-python3.14-netutils-1.19.2 \
+  /nix/store/kgmp8cyc8fb52gzflprxdzlynqph7kfa-python3.14-ttp-0.10.1 \
+  /nix/store/d28dxnhvk4n3w8zq9h0yw3v15j41i53d-python3.13-ansible-14.6.0-dist \
+  /nix/store/vp3ca9p34a7l7m69jcaap6xvpk744c0k-python3.14-pytest-ansible-26.6.0-dist \
+  /nix/store/qbyvax435fljps00jwa85daf124jnw4f-ansible-lint-25.8.2-dist \
+  /nix/store/d7gk9akgpbadwbqc62g1ggg6q7sxlica-python3.14-ansible-compat-26.11.0 \
+  /nix/store/98pn0n04lnp58blm3x93bw2yzp4yxrc5-python3.13-napalm-5.1.0-dist \
+  /nix/store/18rg5nbvwgrv9vw4kvinqq8iabzncp0n-python3.13-lib4vex-0.2.3 \
+  /nix/store/mgn17ps3pn23c8z6ls584ia2bjjvg6j1-python3.14-yangson-1.7.8-dist \
+  /nix/store/848z7k7kdxk7dv97myn9fmv8gys53l4q-python3.13-sbom2dot-0.3.2-dist \
+  /nix/store/sxval53qr9bbpfy172p3jl7dkd8f519l-python3.13-ansible-vault-4.1.0-dist \
+  /nix/store/a35qc2b40ksndfsf35q6ij57vx0zrj13-python3.13-reqif-0.1.1-dist \
+  /nix/store/cib2ssvis8c2z3389i7w3rn4jqvph7j1-python3.14-sbom2dot-0.3.2-dist \
+  /nix/store/mv4lcd3pyx7yb3ba0h0cqcmi8wzj7ylf-ansible-navigator-26.11.1-dist \
+  /nix/store/davjn0bnxndvf6qrs6irxrfm859f7yvw-python3.13-amaranth-0.5.10 \
+  /nix/store/z8qg7z6p6780lx5igzkgpa3jcs3isn4z-python3.14-ansible-core-2.21.5 \
+  /nix/store/5kans3vdka9iq9dr8dcw675fv6hm1nab-python3.14-napalm-5.1.0-dist \
+  /nix/store/0qwqm1nqa6p6rv78lvbbdx6hsfhdc6mf-python3.13-ansible-core-2.21.5 \
+  /nix/store/2ymc576zbcrh809ffza77fpvv0gfz0zp-python3.13-pytest-ansible-26.6.0 \
+  /nix/store/jfhc5shlaik4fp0wabwf26qd0in94c3h-bbot-3.1.0 \
+  /nix/store/l89b8l0b47zbxd3pb9fc4amn829f1pw3-python3.14-ansible-core-2.21.5-dist \
+  /nix/store/pskbn5my3z81vc20mwgkiy7ymhs2z7ff-sbom4python-0.12.6 \
+  /nix/store/4cq1lmjji57fcjzbq994nb3qf6zy0caq-python3.14-sbom2dot-0.3.2-dist \
+  /nix/store/i306zl69f4n9v2mhp9m2cmi5lcdadx8j-ansible-doctor-8.4.4-dist \
+  /nix/store/frispk7gd56ldryb2mhg1vlcaz0ak7da-python3.14-pytest-ansible-26.6.0 \
+  /nix/store/8sidhy5j3vdyzvn4l3akby40jdd1gm6h-python3.13-dynaconf-3.2.13 \
+  /nix/store/n6mpxmx3xi7b98j8bi0mndqkb2728lsq-python3.14-amaranth-soc-0.1a-unstable-2026-05-23-dist \
+  /nix/store/xl90jf1j2am9ph4jrxm52qjmn45gkdnm-python3.14-ansible-core-2.21.5-dist \
+  /nix/store/zr06zsw7mbjn64r04k527wrqf1bi925v-python3.14-napalm-procurve-0.7.0-dist \
+  /nix/store/x239v0ms6jw6m0fx534m72rm1srd2vbj-python3.14-ansible-14.6.0 \
+  /nix/store/ms9950z0nph96al9ihcnjy2n1ic215ff-python3.13-sepaxml-2.7.0 \
+  /nix/store/ddcipxdaw9fmq1id09vmlr6nw4ydnr87-python3.14-yangson-1.7.8
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.bdffont
-- python313Packages.pcffont
-- python314Packages.bdffont
-- python314Packages.pcffont
-- python314Packages.pixel-font-builder
-- python313Packages.pixel-font-builder
-- ark-pixel-font
+- scap-security-guide
+
+  :white_check_mark: 93 packages built:
+
+- ansible
+- ansible-lint
+- ansible-doctor
+- ansible-navigator
+- bbot
+- cynthion
+- glasgow
+- molecule
+- napalm
+- changedetection-io
+- cve-bin-tool
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-facts
+- pretix-banktool
+- pyinfra
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- peering-manager
+- pretix
+- python313Packages.ansible
+- python313Packages.ansible-compat
+- python313Packages.ansible-runner
+- python313Packages.ansible-core
+- python313Packages.ansible-vault
+- python313Packages.dynaconf
+- python313Packages.elementpath
+- python313Packages.fints
+- python313Packages.lib4sbom
+- python313Packages.lib4vex
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.molecule
+- python313Packages.napalm
+- python313Packages.napalm-hp-procurve
+- python313Packages.napalm-ros
+- python313Packages.netutils
+- python313Packages.pyinfra
+- python313Packages.pytest-ansible
+- python313Packages.pytest-testinfra
+- python313Packages.reqif
+- python313Packages.sbom2dot
+- python313Packages.ansible-kernel
+- python313Packages.sepaxml
+- python313Packages.cynthion
+- python313Packages.ttp
+- python313Packages.xmlschema
+- python313Packages.yangson
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.ansible
+- python314Packages.ansible-compat
+- python314Packages.ansible-core
+- python313Packages.sbom4files
+- python314Packages.ansible-runner
+- python314Packages.ansible-vault
+- python313Packages.slixmpp-omemo
+- python314Packages.dynaconf
+- python314Packages.elementpath
+- python314Packages.fints
+- python314Packages.lib4sbom
+- python314Packages.lib4vex
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- python314Packages.molecule
+- python314Packages.napalm
+- python314Packages.napalm-hp-procurve
+- python314Packages.napalm-ros
+- python314Packages.netutils
+- python314Packages.pyinfra
+- python314Packages.pytest-ansible
+- python314Packages.pytest-testinfra
+- python314Packages.reqif
+- python314Packages.sbom2dot
+- python314Packages.sbom4files
+- python314Packages.sepaxml
+- python314Packages.slixmpp-omemo
+- python314Packages.ttp
+- python314Packages.xmlschema
+- python314Packages.yangson
+- python314Packages.ansible-kernel
+- sbom2dot
+- sbom4files
+- sbom4python
+- sby
+- python314Packages.cynthion
+- saldo
+- tft-cli
+- ttp
+- strictdoc
+- tests.home-assistant-components.fints
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 7 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.bdffont
-- python313Packages.pcffont
-- python314Packages.bdffont
-- python313Packages.pixel-font-builder
-- python314Packages.pcffont
-- python314Packages.pixel-font-builder
-- ark-pixel-font
+- scap-security-guide
+
+  :white_check_mark: 93 packages built:
+
+- ansible
+- ansible-lint
+- ansible-doctor
+- bbot
+- ansible-navigator
+- cynthion
+- glasgow
+- molecule
+- changedetection-io
+- napalm
+- cve-bin-tool
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-config-backup
+- pretix-banktool
+- pyinfra
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- peering-manager
+- python313Packages.amaranth-soc
+- python313Packages.ansible
+- python313Packages.ansible-core
+- python313Packages.ansible-compat
+- python313Packages.ansible-runner
+- python313Packages.ansible-vault
+- python313Packages.cynthion
+- python313Packages.dynaconf
+- python313Packages.elementpath
+- python313Packages.fints
+- python313Packages.lib4sbom
+- python313Packages.lib4vex
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.molecule
+- python313Packages.napalm
+- python313Packages.napalm-hp-procurve
+- python313Packages.napalm-ros
+- python313Packages.netutils
+- python313Packages.pyinfra
+- python313Packages.pytest-ansible
+- python313Packages.pytest-testinfra
+- python313Packages.reqif
+- python313Packages.sbom2dot
+- python313Packages.sbom4files
+- python313Packages.sepaxml
+- pretix
+- python313Packages.ansible-kernel
+- python313Packages.xmlschema
+- python313Packages.yangson
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.ansible
+- python314Packages.ansible-compat
+- python314Packages.ansible-core
+- python313Packages.slixmpp-omemo
+- python314Packages.ansible-runner
+- python314Packages.ansible-vault
+- python313Packages.ttp
+- python314Packages.dynaconf
+- python314Packages.elementpath
+- python314Packages.ansible-kernel
+- python314Packages.fints
+- python314Packages.lib4sbom
+- python314Packages.lib4vex
+- python314Packages.luna-soc
+- python314Packages.molecule
+- python314Packages.napalm
+- python314Packages.napalm-hp-procurve
+- python314Packages.napalm-ros
+- python314Packages.netutils
+- python314Packages.pyinfra
+- python314Packages.luna-usb
+- python314Packages.pytest-ansible
+- python314Packages.reqif
+- python314Packages.sbom2dot
+- python314Packages.pytest-testinfra
+- python314Packages.sepaxml
+- python314Packages.sbom4files
+- python314Packages.ttp
+- python314Packages.xmlschema
+- python314Packages.yangson
+- python314Packages.slixmpp-omemo
+- sbom2dot
+- sbom4files
+- sbom4python
+- sby
+- saldo
+- python314Packages.cynthion
+- tft-cli
+- ttp
+- strictdoc
+- tests.home-assistant-components.fints
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 84 packages built:
 
-- ark-pixel-font
-- python313Packages.bdffont
-- python313Packages.pcffont
-- python313Packages.pixel-font-builder
-- python314Packages.bdffont
-- python314Packages.pcffont
-- python314Packages.pixel-font-builder
+- ansible
+- ansible-doctor
+- ansible-lint
+- ansible-navigator
+- bbot
+- changedetection-io
+- cve-bin-tool
+- cynthion
+- glasgow
+- molecule
+- napalm
+- pretix-banktool
+- pyinfra
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- python313Packages.ansible
+- python313Packages.ansible-compat
+- python313Packages.ansible-core
+- python313Packages.ansible-kernel
+- python313Packages.ansible-runner
+- python313Packages.ansible-vault
+- python313Packages.cynthion
+- python313Packages.dynaconf
+- python313Packages.elementpath
+- python313Packages.fints
+- python313Packages.lib4sbom
+- python313Packages.lib4vex
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.molecule
+- python313Packages.napalm
+- python313Packages.napalm-hp-procurve
+- python313Packages.netutils
+- python313Packages.pyinfra
+- python313Packages.pytest-ansible
+- python313Packages.pytest-testinfra
+- python313Packages.reqif
+- python313Packages.sbom2dot
+- python313Packages.sbom4files
+- python313Packages.sepaxml
+- python313Packages.slixmpp-omemo
+- python313Packages.ttp
+- python313Packages.xmlschema
+- python313Packages.yangson
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.ansible
+- python314Packages.ansible-compat
+- python314Packages.ansible-core
+- python314Packages.ansible-kernel
+- python314Packages.ansible-runner
+- python314Packages.ansible-vault
+- python314Packages.cynthion
+- python314Packages.dynaconf
+- python314Packages.elementpath
+- python314Packages.fints
+- python314Packages.lib4sbom
+- python314Packages.lib4vex
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- python314Packages.molecule
+- python314Packages.napalm
+- python314Packages.napalm-hp-procurve
+- python314Packages.netutils
+- python314Packages.pyinfra
+- python314Packages.pytest-ansible
+- python314Packages.pytest-testinfra
+- python314Packages.reqif
+- python314Packages.sbom2dot
+- python314Packages.sbom4files
+- python314Packages.sepaxml
+- python314Packages.slixmpp-omemo
+- python314Packages.ttp
+- python314Packages.xmlschema
+- python314Packages.yangson
+- saldo
+- sbom2dot
+- sbom4files
+- sbom4python
+- sby
+- tft-cli
+- ttp
