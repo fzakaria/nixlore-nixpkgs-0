@@ -1,28 +1,34 @@
-From: "JakeHPark" <JakeHPark@users.noreply.github.com>
+From: "Jake Park" <me@jakepark.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mantle: init at 0.0.21
-Date: Mon, 30 Nov 2026 03:55:30 +0000
-Message-ID: <595357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add JakeHPark
+Date: Mon, 30 Nov 2026 03:55:31 +0000
+Message-ID: <595357.patch.66f8da0d5850@nixpkgs.nixlore.dev>
+In-Reply-To: <595357@nixpkgs.nixlore.dev>
+References: <595357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595357/commits/66f8da0d5850832b4664c8d84c46e68266cb775f
 X-GitHub-Login: JakeHPark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mantle, a desktop application for controlling LIFX smart lights.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595357
-base-commit: 09da5bc6c74c62ba3a1c3530312c3edfa2a6d6da
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9d26a12ce0fd..83aab3ff4481 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13173,6 +13173,11 @@
+     githubId = 7005773;
+     keys = [ { fingerprint = "B982 0250 1720 D540 6A18  2DA8 188E 4945 E85B 2D21"; } ];
+   };
++  JakeHPark = {
++    name = "Jake Park";
++    github = "JakeHPark";
++    githubId = 268660459;
++  };
+   jakeisnt = {
+     name = "Jacob Chvatal";
+     email = "jake@isnt.online";
