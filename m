@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openur-ffmpeg: 9.0.2.508 -> 9.1.0.534
-Date: Fri, 27 Nov 2026 08:56:30 +0000
-Message-ID: <590896.reopened.1795769790@nixpkgs.nixlore.dev>
-In-Reply-To: <590896@nixpkgs.nixlore.dev>
-References: <590896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tracy: 0.13.1 -> {0.14.1, 0.15.0}
+Date: Mon, 30 Nov 2026 16:04:21 +0000
+Message-ID: <590887.c7284067397@nixpkgs.nixlore.dev>
+In-Reply-To: <590887@nixpkgs.nixlore.dev>
+References: <590887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#issuecomment-7284067397
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Tracy 0.14 and 0.15 can be built using usearch from nixpkgs now, thanks to @SuperSandro2000
