@@ -1,10 +1,12 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.generators.toGitINI: merge nested attributes from both forms
-Date: Mon, 30 Nov 2026 17:43:40 +0000
-Message-ID: <595681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.generators.toGitINI: merge nested attributes from both forms
+Date: Mon, 30 Nov 2026 17:43:41 +0000
+Message-ID: <595681.patch.f6db934e14de@nixpkgs.nixlore.dev>
+In-Reply-To: <595681@nixpkgs.nixlore.dev>
+References: <595681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595681/commits/f6db934e14deda6d03676b2fc6965d5d18f74512
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,35 +35,51 @@ However it currently generates
     [a "b"]
         typeA = 1
 
-The issue is that when recursing, the "a.b" form is left untouched and a.b form is recursed into; but they are merged with `//` instead of recursiveUpdate.
+The issue is that when recursing, the "a.b" form is left untouched and a.b
+form is recursed into; but they are merged with `//` instead of
+recursiveUpdate.
 
-Fix #595677
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixes: e9c2828c5a48 ("lib.generators.toGitINI: only recurse into necessary attributes")
+Signed-off-by: Gary Guo <gary@garyguo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595681
-base-commit: c3ef7def0b2cdaacb5ac654f9cc3fc39bda50a5d
+ lib/generators.nix | 2 +-
+ lib/tests/misc.nix | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 94ed848e95cd..6471a6a4e7f2 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -448,7 +448,7 @@ rec {
+           ) (attrNames attrs);
+           attrsToRewrite = genAttrs namesToRewrite (name: attrs.${name});
+         in
+-        removeAttrs attrs namesToRewrite // foldl recursiveUpdate { } (recurse [ ] attrsToRewrite);
++        foldl recursiveUpdate (removeAttrs attrs namesToRewrite) (recurse [ ] attrsToRewrite);
+ 
+       toINI_ = toINI { inherit mkKeyValue mkSectionName; };
+     in
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 0ac59c3e461b..e44bf7cee071 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2923,6 +2923,8 @@ runTests {
+         name = "value";
+         subsection.value = "test";
+       };
++      sendemail.user.from = "John Doe <user@example.org>";
++      "sendemail.user".smtpUser = "user@example.org";
+     };
+     expected = ''
+       [extra]
+@@ -2942,6 +2944,10 @@ runTests {
+       [includeIf "gitdif:~/src/dir"]
+       ${"\t"}path = "~/path/to/conditional.inc"
+ 
++      [sendemail "user"]
++      ${"\t"}from = "John Doe <user@example.org>"
++      ${"\t"}smtpUser = "user@example.org"
++
+       [tag]
+       ${"\t"}gpgSign = true
+ 
