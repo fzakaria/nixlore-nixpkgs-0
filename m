@@ -1,53 +1,40 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "LuckShiba" <luckshiba@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flatpak: 1.18.4 -> 1.18.6, adopt
-Date: Mon, 30 Nov 2026 18:01:15 +0000
-Message-ID: <595692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flatpak: 1.18.4 -> 1.18.6
+Date: Mon, 30 Nov 2026 18:01:16 +0000
+Message-ID: <595692.patch.c72a93aca4c5@nixpkgs.nixlore.dev>
+In-Reply-To: <595692@nixpkgs.nixlore.dev>
+References: <595692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595692/commits/c72a93aca4c580378a677d0bd53bd2d8cca5c440
 X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `flatpak` to 1.18.6. This version was released a week ago and fixes two critical vulnerabilities:
-- https://github.com/flatpak/flatpak/security/advisories/GHSA-p4mw-6jfq-r82r (CVSS 8.2)
-- https://github.com/flatpak/flatpak/security/advisories/GHSA-5jrj-948r-2wx6 (CVSS 7.3)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595692
-base-commit: 7faae77fe6aa150b82a0a5be201af04f45bca55e
+ pkgs/by-name/fl/flatpak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index 1aed7d57a3aa..2336bd043c20 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -80,7 +80,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flatpak";
+-  version = "1.18.4";
++  version = "1.18.6";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-uJmnoAxI0sYmy47DP+VWcgs3bCWAXXIiQwwP3KTGrI0=";
++    hash = "sha256-qCKvrPw6Nhltv3+lZ/jTZhFHeVZBRpA/zu8IBbUUehQ=";
+   };
+ 
+   patches = [
