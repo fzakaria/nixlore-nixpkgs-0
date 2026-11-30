@@ -1,53 +1,94 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bugdom: 1.3.4 -> 1.3.4-unstable-2025-03-08
-Date: Mon, 30 Nov 2026 21:52:26 +0000
-Message-ID: <595810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bugdom: 1.3.4 -> 1.3.4-unstable-2025-03-08
+Date: Mon, 30 Nov 2026 21:52:27 +0000
+Message-ID: <595810.patch.f3d5f0596170@nixpkgs.nixlore.dev>
+In-Reply-To: <595810@nixpkgs.nixlore.dev>
+References: <595810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595810/commits/f3d5f0596170fc4360a5287b4ac82b6903b79307
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to latest unstable, which uses `sdl3`. The other jorio ports in this collection already use unstable versioning and migrated to sdl3, so let's do the same for bugdom.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595810
-base-commit: f330c3da786593e1225a2feb606daef0f89fd5b4
+ pkgs/by-name/bu/bugdom/package.nix | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bugdom/package.nix b/pkgs/by-name/bu/bugdom/package.nix
+index 7935c0d9a91d..af6ce9552996 100644
+--- a/pkgs/by-name/bu/bugdom/package.nix
++++ b/pkgs/by-name/bu/bugdom/package.nix
+@@ -2,48 +2,47 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  SDL2,
++  sdl3,
+   libGL,
+   cmake,
+   makeWrapper,
++  unstableGitUpdater,
++  xcbuild,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bugdom";
+-  version = "1.3.4";
++  version = "1.3.4-unstable-2025-03-08";
+ 
+   src = fetchFromGitHub {
+     owner = "jorio";
+     repo = "bugdom";
+-    tag = finalAttrs.version;
+-    hash = "sha256-0c7v5tSqYuqtLOFl4sqD7+naJNqX/wlKHVntkZQGJ8A=";
++    rev = "7d7ad9979a86a7a149a85611bb01b06a339f4805";
++    hash = "sha256-DGOKb2k4j6fuykQnLdys4knPf1hWxp3Q1yqS8jFoX3c=";
+     fetchSubmodules = true;
+   };
+ 
++  # CMake generates Info.plist read-only, plutil rewrites it in place
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # Expects SDL2.framework in specific location, which we don't have
+-    # Passing this in cmakeFlags doesn't work because the path is hard-coded for Darwin
+-    substituteInPlace cmake/FindSDL2.cmake \
+-      --replace 'set(SDL2_LIBRARIES' 'set(SDL2_LIBRARIES "${SDL2}/lib/libSDL2.dylib") #'
+-    # Expects plutil, which we don't have
+-    sed -i '/plutil/d' CMakeLists.txt
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'COMMAND plutil' 'COMMAND chmod u+w ''${INFO_PLIST} COMMAND plutil'
+   '';
+ 
+   buildInputs = [
+ 
+-    SDL2
++    sdl3
+     libGL
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+-  ];
++  ]
++  # for plutil, which sets Info.plist keys after linking
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
+ 
+   cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+     "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+-    # Expects SDL2.framework in specific location, which we don't have
+-    "-DSDL2_INCLUDE_DIRS=${lib.getInclude SDL2}/include/SDL2"
+   ];
+ 
+   # The game data has nothing to strip, and strip segfaults on some of its textures
+@@ -77,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = {
+     description = "Port of Bugdom, a 1999 Macintosh game by Pangea Software, for modern operating systems";
+     homepage = "https://github.com/jorio/Bugdom";
