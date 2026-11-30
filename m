@@ -1,28 +1,41 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Mon, 30 Nov 2026 19:01:33 +0000
-Message-ID: <595266.rc4744015814@nixpkgs.nixlore.dev>
-In-Reply-To: <595266.rc4743300924@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev> <595266.rc4743300924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixodbcDrivers.psql: 18.00.0006 -> 18.00.0008
+Date: Mon, 30 Nov 2026 19:05:15 +0000
+Message-ID: <595314.c7288822701@nixpkgs.nixlore.dev>
+In-Reply-To: <595314@nixpkgs.nixlore.dev>
+References: <595314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744015814
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595314#issuecomment-7288822701
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-> @@ -40,7 +40,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      # Launch4j does not publish the Linux workdir artifact selected on aarch64.
->      # Nixpkgs only needs the cross-platform jar, so remove the Windows exe task.
->      ./remove-launch4j.patch
-> -  ];
-> +  ]
-> +  # the app bundle plugin looks up /usr/libexec/java_home when applied on macOS,
-> +  # nixpkgs only builds the jar
-> +  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ./remove-macappbundle.patch ];
+## `nixpkgs-review` result
 
--x doesn't help: the plugin runs `/usr/libexec/java_home` while being applied. I tried your flags on aarch64-darwin and it fails with `jreHome not set and unable to find /usr/libexec/java_home`. Setting jreHome in the macAppBundle {} block fails the same way. Even without the sandbox it only works if a system JDK is installed, which is the opposite of what this PR is trying to do: build in the sandbox.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-A nixpkgs-built .app works, via desktopToDarwinBundle like many other packages. I left it out because the package never had one, but I will include it and test while playing next.
+Command: `nixpkgs-review pr 595314 --package psqlodbc`
+Commit: `621d49ffaec0b9add80339f619058fb438e65d93`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- psqlodbc
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- psqlodbc
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- psqlodbc
