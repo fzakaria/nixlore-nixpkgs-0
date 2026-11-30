@@ -1,51 +1,44 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-scene-as-transition: 1.1.1 -> 1.3.1
-Date: Mon, 30 Nov 2026 02:03:30 +0000
-Message-ID: <595327.patch.ab8f6a3c0902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-scene-as-transition: 1.1.1 -> 1.3.1
+Date: Mon, 30 Nov 2026 02:11:10 +0000
+Message-ID: <595327.c7266780848@nixpkgs.nixlore.dev>
 In-Reply-To: <595327@nixpkgs.nixlore.dev>
 References: <595327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595327/commits/ab8f6a3c0902ac32c875a9da2891c9e1d61c8ea9
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595327#issuecomment-7266780848
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../obs-studio/plugins/obs-scene-as-transition.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition.nix b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition.nix
-index 70288d750863..3cf98ca9b7d1 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-scene-as-transition";
--  version = "1.1.1";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
--    owner = "andilippi";
--    repo = "obs-scene-as-transition";
--    rev = "v${version}";
--    hash = "sha256-qeiJR68MqvhpzvY7yNnR6w77SvavlZTdbnGBWrd7iZM=";
-+    owner = "StreamUPTips";
-+    repo = "obs-streamup-scene-as-transition";
-+    tag = version;
-+    hash = "sha256-98ny0ohfpJHAvXUoHcGGBKtmuO/n7NTwO0hbnSFjDn0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "OBS Studio plugin that will allow you to use a Scene as a transition";
--    homepage = "https://github.com/andilippi/obs-scene-as-transition";
-+    homepage = "https://github.com/StreamUPTips/obs-streamup-scene-as-transition";
-     maintainers = with lib.maintainers; [ flexiondotorg ];
-     license = lib.licenses.gpl2Plus;
-     inherit (obs-studio.meta) platforms;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 595327`
+Commit: [`ab8f6a3c0902ac32c875a9da2891c9e1d61c8ea9`](https://github.com/NixOS/nixpkgs/commit/ab8f6a3c0902ac32c875a9da2891c9e1d61c8ea9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab8f6a3c0902ac32c875a9da2891c9e1d61c8ea9..pull/595327/head))
+Merge: [`633c1af304b97adb2e30cae4cf211bb2ca0bf693`](https://github.com/NixOS/nixpkgs/commit/633c1af304b97adb2e30cae4cf211bb2ca0bf693)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46338551293/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-scene-as-transition
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-scene-as-transition
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
