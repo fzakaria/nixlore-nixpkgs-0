@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usrsctp: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 21:46:35 +0000
-Message-ID: <595635.merged.1796075195@nixpkgs.nixlore.dev>
-In-Reply-To: <595635@nixpkgs.nixlore.dev>
-References: <595635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-11-19 -> 0-unstable-2026-11-30
+Date: Mon, 30 Nov 2026 21:52:12 +0000
+Message-ID: <595668.merged.1796075532@nixpkgs.nixlore.dev>
+In-Reply-To: <595668@nixpkgs.nixlore.dev>
+References: <595668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595635
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0b6b9bf814cdcf5c788484fb1a63221956f6806d.
+Merged into master as f330c3da786593e1225a2feb606daef0f89fd5b4.
