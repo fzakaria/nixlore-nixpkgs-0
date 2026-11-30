@@ -1,60 +1,30 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zint-qt: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 19:05:21 +0000
-Message-ID: <595731.patch.5111aa83d8af@nixpkgs.nixlore.dev>
-In-Reply-To: <595731@nixpkgs.nixlore.dev>
-References: <595731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] resolvematrix: 1.5.0 -> 1.6.0
+Date: Mon, 30 Nov 2026 19:05:41 +0000
+Message-ID: <595722.c7288833626@nixpkgs.nixlore.dev>
+In-Reply-To: <595722@nixpkgs.nixlore.dev>
+References: <595722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595731/commits/5111aa83d8afda1e93dbd597ff0cb1fbda2d88c4
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595722#issuecomment-7288833626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+@thetayloredman wants to merge this PR.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/zi/zint-qt/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thetayloredman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: thetayloredman is a maintainer of all touched packages on the release-26.11 branch.
 
-diff --git a/pkgs/by-name/zi/zint-qt/package.nix b/pkgs/by-name/zi/zint-qt/package.nix
-index a920c04ce231..f119be26015b 100644
---- a/pkgs/by-name/zi/zint-qt/package.nix
-+++ b/pkgs/by-name/zi/zint-qt/package.nix
-@@ -8,6 +8,7 @@
-   qt6,
-   versionCheckHook,
-   zlib,
-+  testers,
-   withGUI ? true,
- }:
- stdenv.mkDerivation (finalAttrs: {
-@@ -53,6 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "ZINT_QT6" true) # do not use Qt 5
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   doInstallCheck = true;
-   nativeCheckInputs = [ versionCheckHook ];
- 
-@@ -62,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm644 -t $out/share/icons/hicolor/scalable/apps $src/frontend_qt/images/scalable/zint-qt.svg
-   '';
- 
-+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
-+
-   meta = {
-     description = "Barcode generating tool and library";
-     longDescription = ''
-@@ -75,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ lib.maintainers.azahi ];
-     platforms = lib.platforms.all;
-+    cmakeConfigModules = [ "zint" ];
-     mainProgram = "zint${lib.optionalString withGUI "-qt"}";
-   };
- })
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
