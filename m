@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.spook: 5.11.1 -> 5.12.0
-Date: Mon, 30 Nov 2026 15:57:17 +0000
-Message-ID: <594243.c7283880938@nixpkgs.nixlore.dev>
-In-Reply-To: <594243@nixpkgs.nixlore.dev>
-References: <594243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.17 -> 1.15.20
+Date: Mon, 30 Nov 2026 15:57:58 +0000
+Message-ID: <594260.r6115613512@nixpkgs.nixlore.dev>
+In-Reply-To: <594260@nixpkgs.nixlore.dev>
+References: <594260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594243#issuecomment-7283880938
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594260#pullrequestreview-6115613512
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595634
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
