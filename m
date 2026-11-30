@@ -1,17 +1,17 @@
-From: "DrackThor" <DrackThor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copybara: 20261026 -> 20261116
-Date: Fri, 27 Nov 2026 15:02:37 +0000
-Message-ID: <590858.c7221550989@nixpkgs.nixlore.dev>
-In-Reply-To: <590858@nixpkgs.nixlore.dev>
-References: <590858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swtch: init at 1.0.1
+Date: Mon, 30 Nov 2026 18:53:15 +0000
+Message-ID: <590832.c7288516406@nixpkgs.nixlore.dev>
+In-Reply-To: <590832@nixpkgs.nixlore.dev>
+References: <590832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590858#issuecomment-7221550989
-X-GitHub-Login: DrackThor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590832#issuecomment-7288516406
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Review changes are squashed into the existing commits in the PR in nixpkgs to have a clean history.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for the feedback @SuperSandro2000 , I cleaned up the history 👍
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8096
