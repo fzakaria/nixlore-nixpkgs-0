@@ -1,51 +1,51 @@
-From: "kaikundrat" <kaikundrat@users.noreply.github.com>
+From: "kaikundrat" <340632580+kaikundrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pdfmm: add pt-BR translation and backport fixes
-Date: Mon, 30 Nov 2026 19:50:20 +0000
-Message-ID: <595760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pdfmm: add pt-BR translation and backport fixes
+Date: Mon, 30 Nov 2026 19:50:21 +0000
+Message-ID: <595760.patch.2118844bee0b@nixpkgs.nixlore.dev>
+In-Reply-To: <595760@nixpkgs.nixlore.dev>
+References: <595760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595760/commits/2118844bee0bf99639cd69e1de32051e3688999b
 X-GitHub-Login: kaikundrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 Assisted-by: ChatGPT (GPT-6)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595760
-base-commit: fecf6d0baf67847cf66cce8631551c837dddb390
+ pkgs/by-name/pd/pdfmm/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/pd/pdfmm/package.nix b/pkgs/by-name/pd/pdfmm/package.nix
+index a97caa3456b5..102709046dba 100644
+--- a/pkgs/by-name/pd/pdfmm/package.nix
++++ b/pkgs/by-name/pd/pdfmm/package.nix
+@@ -2,6 +2,7 @@
+   bash,
+   coreutils,
+   fetchFromGitHub,
++  fetchpatch2,
+   ghostscript,
+   locale,
+   zenity,
+@@ -21,6 +22,19 @@ resholve.mkDerivation (finalAttrs: {
+     hash = "sha256-DX/czFumKN8flrYMf1wXZRFj09rDBJtzQkHZSglghUY=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "fix-empty-args.patch";
++      url = "https://github.com/jpfleury/pdfmm/commit/31936e4c689ba1e10e0881f1c89bd9b201dfcf04.patch?full_index=1";
++      hash = "sha256-iXEbn70X8Q7LDLeMbRAXSG3PlWSQhZS58ozDfsw0WLQ=";
++    })
++    (fetchpatch2 {
++      name = "add-brazilian-portuguese.patch";
++      url = "https://github.com/jpfleury/pdfmm/commit/21cdc2167b3cd9e214d392a0f353391d19c83a71.patch?full_index=1";
++      hash = "sha256-VuSdyNYul8fewI4F2pjsYn7S0p93MYioSfXbxevVZXY=";
++    })
++  ];
++
+   dontBuild = true;
+ 
+   installPhase = ''
