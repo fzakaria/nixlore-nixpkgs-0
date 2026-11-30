@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zmx: 1.0.1 -> 1.0.2
-Date: Mon, 30 Nov 2026 00:12:14 +0000
-Message-ID: <595308.patch.c6879ce30aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <595308@nixpkgs.nixlore.dev>
-References: <595308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] pdns: 5.0.8 -> 5.0.10
+Date: Mon, 30 Nov 2026 00:12:15 +0000
+Message-ID: <595299.c7265058731@nixpkgs.nixlore.dev>
+In-Reply-To: <595299@nixpkgs.nixlore.dev>
+References: <595299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595308/commits/c6879ce30aa66c4f6da85119e585f7c9988f3741
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595299#issuecomment-7265058731
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zm/zmx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zm/zmx/package.nix b/pkgs/by-name/zm/zmx/package.nix
-index 78b797afe956..6cb831d4d025 100644
---- a/pkgs/by-name/zm/zmx/package.nix
-+++ b/pkgs/by-name/zm/zmx/package.nix
-@@ -29,7 +29,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zmx";
--  version = "1.0.1";
-+  version = "1.0.2";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "neurosnap";
-     repo = "zmx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aud/azC9TpnKs4jJrXBWO0LXWUFgu7u6Gg2z9jgc79g=";
-+    hash = "sha256-YMA9t2XhAC8Cror5czFXp88pWl4YJrDgt2DDLwloV6E=";
-   };
- 
-   zigDeps = zig.fetchDeps {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595299`
+Commit: [`b2c83066465e791cd8c5e063e0c4c6c9b821ce2c`](https://github.com/NixOS/nixpkgs/commit/b2c83066465e791cd8c5e063e0c4c6c9b821ce2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2c83066465e791cd8c5e063e0c4c6c9b821ce2c..pull/595299/head))
+Merge: [`4e104279f2e79367440484710bf921e226a980a5`](https://github.com/NixOS/nixpkgs/commit/4e104279f2e79367440484710bf921e226a980a5)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/46326218767/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pdns
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pdns
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
