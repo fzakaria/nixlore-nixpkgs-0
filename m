@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/66] nsncd: 1.5.3 -> 1.6.0
-Date: Mon, 30 Nov 2026 12:36:50 +0000
-Message-ID: <595541.patch.61311d0d79cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/66] nixos/test-driver: import ptpython only in interactive mode
+Date: Mon, 30 Nov 2026 12:36:51 +0000
+Message-ID: <595541.patch.e00bf75decbc@nixpkgs.nixlore.dev>
 In-Reply-To: <595541@nixpkgs.nixlore.dev>
 References: <595541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/61311d0d79ccc57b0b8d0882d7a1dcd70dafd733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/e00bf75decbc39a8124105b57f4ef932d3c10fcf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ns/nsncd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Move test driver imports used only in `--interactive` to import only then.
+Saves about 0.2s per test run.
 
-diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
-index dbd5f8d491c5..c3419666171e 100644
---- a/pkgs/by-name/ns/nsncd/package.nix
-+++ b/pkgs/by-name/ns/nsncd/package.nix
-@@ -8,7 +8,7 @@
- }:
+Assisted-by: Claude:claude-fable-5-2
+---
+ nixos/lib/test-driver/src/test_driver/__init__.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+index b96eb1862639..05efe5ad3abd 100644
+--- a/nixos/lib/test-driver/src/test_driver/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/__init__.py
+@@ -5,8 +5,6 @@ import time
+ import warnings
+ from pathlib import Path
  
- let
--  version = "1.5.3";
-+  version = "1.6.0";
- in
+-import ptpython.ipython
+-import ptpython.repl
+ from colorama import Fore, Style
  
- rustPlatform.buildRustPackage {
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
-     owner = "twosigma";
-     repo = "nsncd";
-     tag = "v${version}";
--    hash = "sha256-CyZlvyD8PDPxnIGoQrOvx++GLNBatqfM9c+Ekt0PXHs=";
-+    hash = "sha256-elgxyR+/5CGoDusOqU73FCn++h7/HzMKE9luLBkdsv4=";
-   };
- 
--  cargoHash = "sha256-MC/WMnBrUr16tOhtP9ueHNLb2cLT8o3A6kwWOWLvFPk=";
-+  cargoHash = "sha256-5LKWWrYelUInod6zeGcI0oE1an6lhMmTjaVHQHWBqi8=";
- 
-   checkFlags = [
-     # Relies on the test environment to be able to resolve "localhost"
+ from test_driver.debug import Debug, DebugAbstract, DebugNop
+@@ -183,6 +181,9 @@ def main() -> None:
+         if driver.config.enable_ssh_backdoor:
+             driver.dump_machine_ssh()
+         if args.interactive:
++            import ptpython.ipython
++            import ptpython.repl
++
+             history_dir = os.getcwd()
+             history_path = os.path.join(history_dir, ".nixos-test-history")
+             ptpython.repl.enable_deprecation_warnings()
