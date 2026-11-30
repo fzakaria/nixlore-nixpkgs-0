@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsm: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 07:37:30 +0000
-Message-ID: <595447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsm: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 07:37:31 +0000
+Message-ID: <595447.patch.1a34614db9ef@nixpkgs.nixlore.dev>
+In-Reply-To: <595447@nixpkgs.nixlore.dev>
+References: <595447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595447/commits/1a34614db9efcadec87d4a158c715e41f7b78f70
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595447
-base-commit: d7c18637a40d80b9861ec4740d58faae695f64c6
+ pkgs/by-name/gs/gsm/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gs/gsm/package.nix b/pkgs/by-name/gs/gsm/package.nix
+index e0e3cfa34696..6c652fbda22f 100644
+--- a/pkgs/by-name/gs/gsm/package.nix
++++ b/pkgs/by-name/gs/gsm/package.nix
+@@ -11,13 +11,13 @@ let
+   inherit (lib) optionalString;
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gsm";
+   version = "1.0.24";
+ 
+   src = fetchurl {
+-    url = "https://www.quut.com/gsm/gsm-${version}.tar.gz";
+-    sha256 = "sha256-o8QMZHGSg4P0q/yy6PJAEqH1Yr4vF7jWchRdWYZoGpI=";
++    url = "https://www.quut.com/gsm/gsm-${finalAttrs.version}.tar.gz";
++    hash = "sha256-o8QMZHGSg4P0q/yy6PJAEqH1Yr4vF7jWchRdWYZoGpI=";
+   };
+ 
+   patchPhase = ''
+@@ -58,6 +58,9 @@ stdenv.mkDerivation rec {
+ 
+   parallelBuild = false;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Lossy speech compression codec";
+     homepage = "https://www.quut.com/gsm/";
+@@ -67,4 +70,4 @@ stdenv.mkDerivation rec {
+     ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
