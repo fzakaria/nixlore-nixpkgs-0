@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel updates for 2026-11-30
-Date: Mon, 30 Nov 2026 13:26:52 +0000
-Message-ID: <595540.c7279858256@nixpkgs.nixlore.dev>
-In-Reply-To: <595540@nixpkgs.nixlore.dev>
-References: <595540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hp-unified-linux-driver: add passthru for sane
+Date: Mon, 30 Nov 2026 13:28:34 +0000
+Message-ID: <595480.merged.1796045314@nixpkgs.nixlore.dev>
+In-Reply-To: <595480@nixpkgs.nixlore.dev>
+References: <595480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595540#issuecomment-7279858256
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595480
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.11`:
-- #595563
+Merged into master as 49a6dfbd8f3110cc0f58793f6b30b1c06d2d5f61.
