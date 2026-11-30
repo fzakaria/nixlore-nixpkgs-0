@@ -1,15 +1,15 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.27.0 -> 11.27.1
-Date: Mon, 30 Nov 2026 14:17:32 +0000
-Message-ID: <595544.c7281141050@nixpkgs.nixlore.dev>
-In-Reply-To: <595544@nixpkgs.nixlore.dev>
-References: <595544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 26.10.3 -> 26.11.2
+Date: Mon, 30 Nov 2026 14:23:54 +0000
+Message-ID: <595538.merged.1796048634@nixpkgs.nixlore.dev>
+In-Reply-To: <595538@nixpkgs.nixlore.dev>
+References: <595538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595544#issuecomment-7281141050
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595538
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9719e94253b948c8be9794500cd79baba0ee11b4.
