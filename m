@@ -1,51 +1,32 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezor-suite: fix desktop entry substitution
-Date: Mon, 30 Nov 2026 21:54:18 +0000
-Message-ID: <595815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezor-suite: fix desktop entry substitution
+Date: Mon, 30 Nov 2026 21:54:19 +0000
+Message-ID: <595815.patch.cf87d9f06a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <595815@nixpkgs.nixlore.dev>
+References: <595815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595815/commits/cf87d9f06a6aea26221c1f5b5511d5b416a542b6
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode:deepseek-v4.1-flash
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595815
-base-commit: 222732c23754078afc421624c48c9448bc703467
+ pkgs/by-name/tr/trezor-suite/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
+index ed19af823fe2..c47730caf26a 100644
+--- a/pkgs/by-name/tr/trezor-suite/package.nix
++++ b/pkgs/by-name/tr/trezor-suite/package.nix
+@@ -45,7 +45,7 @@ appimageTools.wrapType2 (finalAttrs: {
+     install -m 444 -D ${finalAttrs.contents}/trezor-suite.desktop $out/share/applications/trezor-suite.desktop
+     install -m 444 -D ${finalAttrs.contents}/resources/images/desktop/512x512.png $out/share/icons/hicolor/512x512/apps/trezor-suite.png
+     substituteInPlace $out/share/applications/trezor-suite.desktop \
+-      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=trezor-suite'
++      --replace-fail 'Exec=AppRun %U' 'Exec=trezor-suite %U'
+ 
+     # symlink system binaries instead bundled ones
+     mkdir -p $out/share/trezor-suite/resources/bin/{bridge,tor}
