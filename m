@@ -1,32 +1,15 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/66] linux/common-config: enable EROFS per-CPU workers and page cache share
-Date: Mon, 30 Nov 2026 12:36:53 +0000
-Message-ID: <595541.patch.68cfd34d87d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/66] Merge master into staging-nixos
+Date: Mon, 30 Nov 2026 12:36:54 +0000
+Message-ID: <595541.patch.b33454235880@nixpkgs.nixlore.dev>
 In-Reply-To: <595541@nixpkgs.nixlore.dev>
 References: <595541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/68cfd34d87d4db16cd0f18112171a8126b59dfa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/b33454235880c06c7d84c0f12e5a5e2c11eea390
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index cdd73b3b85ca..57346ad1e3e9 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -769,6 +769,8 @@ let
- 
-       EROFS_FS_ZIP_DEFLATE = whenAtLeast "6.6" yes;
-       EROFS_FS_ZIP_ZSTD = whenAtLeast "6.10" yes;
-+      EROFS_FS_PCPU_KTHREAD = whenAtLeast "6.3" yes;
-+      EROFS_FS_PAGE_CACHE_SHARE = whenAtLeast "7.0" yes;
- 
-       # Native Language Support modules, needed by some filesystems
-       NLS = yes;
+[nixlore: commit b33454235880c06c7d84c0f12e5a5e2c11eea390 is a merge and has no patch of its own.]
