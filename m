@@ -1,53 +1,30 @@
-From: "etrobert" <etrobert@users.noreply.github.com>
+From: "Etienne Robert" <etiennerobert33@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: add meta.mainProgram
-Date: Mon, 30 Nov 2026 15:26:11 +0000
-Message-ID: <595616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: add meta.mainProgram
+Date: Mon, 30 Nov 2026 15:26:12 +0000
+Message-ID: <595616.patch.badfe69ad60b@nixpkgs.nixlore.dev>
+In-Reply-To: <595616@nixpkgs.nixlore.dev>
+References: <595616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595616/commits/badfe69ad60b80587a46278d009e205cc88bf56e
 X-GitHub-Login: etrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- pkgs/README.md says meta.mainProgram must be set when a package has a main executable.
-- khal ships khal and ikhal, but ikhal is just khal interactive.
-- Without meta.mainProgram, lib.getExe pkgs.khal fails.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595616
-base-commit: eb8e531543462f204866e545a1b0a9372067aada
+ pkgs/by-name/kh/khal/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
+index 95213d1d1a9b..ed20d6f4b0f6 100644
+--- a/pkgs/by-name/kh/khal/package.nix
++++ b/pkgs/by-name/kh/khal/package.nix
+@@ -96,5 +96,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     changelog = "https://github.com/pimutils/khal/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ antonmosich ];
++    mainProgram = "khal";
+   };
+ })
