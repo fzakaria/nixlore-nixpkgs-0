@@ -1,31 +1,75 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.tf-keras: 2.21.0 -> 2.22.0
-Date: Mon, 30 Nov 2026 21:26:00 +0000
-Message-ID: <595805.patch.eeec94652dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] witnessme: cleanup, fix
+Date: Mon, 30 Nov 2026 21:26:01 +0000
+Message-ID: <595805.patch.54d7cb66663a@nixpkgs.nixlore.dev>
 In-Reply-To: <595805@nixpkgs.nixlore.dev>
 References: <595805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595805/commits/eeec94652dd877af56eec7c446a5250111f890aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595805/commits/54d7cb66663a54e567cec9b119a2e83c58c87307
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tf-keras/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/wi/witnessme/package.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
-index 5096b4a3c136..bbcc54a9e22d 100644
---- a/pkgs/development/python-modules/tf-keras/default.nix
-+++ b/pkgs/development/python-modules/tf-keras/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "tf_keras";
-     inherit (finalAttrs) version;
--    hash = "sha256-+a8PJUbNVTLeD656SB80ocoiU3N9TNEAD2txPccz93A=";
-+    hash = "sha256-b3/dtkNY3dfN0PaM399/CILEP8iYVxabLkIgya4vi+I=";
-   };
+diff --git a/pkgs/by-name/wi/witnessme/package.nix b/pkgs/by-name/wi/witnessme/package.nix
+index 54525da7365c..12caaf4c21d8 100644
+--- a/pkgs/by-name/wi/witnessme/package.nix
++++ b/pkgs/by-name/wi/witnessme/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   fetchFromGitHub,
+   fetchpatch,
+-  python3,
++  python3Packages,
+ }:
  
-   build-system = [
+-python3.pkgs.buildPythonApplication {
++python3Packages.buildPythonApplication {
+   pname = "witnessme";
+   version = "0-unstable-2023-12-06";
+   pyproject = true;
+@@ -27,13 +27,23 @@ python3.pkgs.buildPythonApplication {
+     })
+   ];
+ 
+-  pythonRelaxDeps = true;
++  # pkg_resources is no longer shipped with setuptools
++  postPatch = ''
++    substituteInPlace witnessme/signatures.py witnessme/reporting.py \
++      --replace-fail \
++        "import pkg_resources" \
++        "import os" \
++      --replace-fail \
++        "pkg_resources.resource_filename(__name__, " \
++        "os.path.join(os.path.dirname(__file__), "
++  '';
+ 
+-  build-system = with python3.pkgs; [
++  build-system = with python3Packages; [
+     poetry-core
+   ];
+ 
+-  dependencies = with python3.pkgs; [
++  pythonRelaxDeps = true;
++  dependencies = with python3Packages; [
+     aiodns
+     aiofiles
+     aiosqlite
+@@ -51,11 +61,10 @@ python3.pkgs.buildPythonApplication {
+     xmltodict
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     httpx
+     pytest-asyncio
+     pytestCheckHook
+-    setuptools
+   ];
+ 
+   pythonImportsCheck = [
