@@ -1,29 +1,30 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: anytype-heart
-Date: Mon, 30 Nov 2026 19:22:32 +0000
-Message-ID: <595725.c7289288907@nixpkgs.nixlore.dev>
-In-Reply-To: <595725@nixpkgs.nixlore.dev>
-References: <595725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.13.6 -> 1.14.0
+Date: Mon, 30 Nov 2026 19:22:48 +0000
+Message-ID: <595712.c7289296037@nixpkgs.nixlore.dev>
+In-Reply-To: <595712@nixpkgs.nixlore.dev>
+References: <595712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595725#issuecomment-7289288907
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595712#issuecomment-7289296037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, already tracked here: #594545. In the meantime, you can fix it locally with:
+@piotrkwiecinski wants to merge this PR.
 
-```
-      nixpkgs.overlays = [
-        (final: prev: {
-          tantivy-go = prev.tantivy-go.overrideAttrs (oa: {
-            nativeBuildInputs = oa.nativeBuildInputs ++ [ pkgs.llvmPackages.llvm ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the master branch.
 
-            postInstall = ''
-              llvm-objcopy --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libtantivy_go.a
-            '';
-          });
-        })
-      ];
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
