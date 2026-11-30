@@ -1,55 +1,63 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mighty-mike: 3.0.2-unstable-2024-04-01 -> 3.0.2-unstable-2025-12-07
-Date: Mon, 30 Nov 2026 17:17:56 +0000
-Message-ID: <595676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mighty-mike: 3.0.2-unstable-2024-04-01 -> 3.0.2-unstable-2025-12-07
+Date: Mon, 30 Nov 2026 17:17:57 +0000
+Message-ID: <595676.patch.8c65f5594281@nixpkgs.nixlore.dev>
+In-Reply-To: <595676@nixpkgs.nixlore.dev>
+References: <595676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595676/commits/8c65f55942812fc3b3ab74f01251a695e2a944d1
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/mighty-mike/2026-11-23.log
-
-Updates to latest which now uses `sdl3`, fixes update script, add myself as maintainer.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595676
-base-commit: 80601a3cd40f3ba1091fcdbed62f5250c3407f9f
+ pkgs/by-name/mi/mighty-mike/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
+index 7a9dde75e34b..d6d9d9a2873e 100644
+--- a/pkgs/by-name/mi/mighty-mike/package.nix
++++ b/pkgs/by-name/mi/mighty-mike/package.nix
+@@ -2,34 +2,33 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  SDL2,
+   cmake,
+   libGL,
+   makeWrapper,
++  sdl3,
+   unstableGitUpdater,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "mighty-mike";
+-  version = "3.0.2-unstable-2024-04-01";
++  version = "3.0.2-unstable-2025-12-07";
+ 
+   src = fetchFromGitHub {
+     owner = "jorio";
+     repo = "MightyMike";
+-    rev = "0a1d6c4c80a90ed6e333651cd0a438ec003cfbe5";
+-    hash = "sha256-c7o0Q9KTbJhYOZ2c/V1EdV4ibdR3AnHTCZBManJQzrw=";
++    rev = "fd98a629f7c795b20a6f79b8cf843d8a96a4ebbe";
++    hash = "sha256-ITtKmxZA0i+4xk/Ux1cZtwLRIBjwwBxq259SomDgtzY=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+-    SDL2
+     cmake
+     makeWrapper
+   ];
+ 
+   buildInputs = [
+-    SDL2
+     libGL
++    sdl3
+   ];
+ 
+   strictDeps = true;
