@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python3Packages.mypy-boto3-ec2: 1.44.8 -> 1.44.14
-Date: Mon, 30 Nov 2026 07:29:29 +0000
-Message-ID: <595438.patch.2ec6fb0825bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.mypy-boto3-efs: 1.44.0 -> 1.44.14
+Date: Mon, 30 Nov 2026 07:29:30 +0000
+Message-ID: <595438.patch.1b35d434553e@nixpkgs.nixlore.dev>
 In-Reply-To: <595438@nixpkgs.nixlore.dev>
 References: <595438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595438/commits/2ec6fb0825bf3d08ad0ebd74174222770cf02991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595438/commits/1b35d434553e097dc6344b4df95bfec39e0f2969
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 20028c81c45f..d4a8e2552ae6 100644
+index d4a8e2552ae6..6a551a44dc26 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -443,8 +443,8 @@ in
-       "sha256-8bU5bePN3fhzl37c+bCBBST10W5YVatCle+ckcXV74I=";
+@@ -463,8 +463,8 @@ in
+       "sha256-4Woiku3kxnC6lS1WiPa1GEGj833ltO+S44kXG1/vbfk=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.44.8"
--      "sha256-fs75/2pYg492y+5vLSiZffCbwrEowFptp/9n0LQ1VH4=";
-+    buildMypyBoto3Package "ec2" "1.44.14"
-+      "sha256-nbxu7zZWfz9pLsQ5CU1AYFpYGHZeGyNqVOqiaKh9xGw=";
+   mypy-boto3-efs =
+-    buildMypyBoto3Package "efs" "1.44.0"
+-      "sha256-zum8BQIQMFbSxnIjZr6OBJy8piuQg/55Tha1ICxprr4=";
++    buildMypyBoto3Package "efs" "1.44.14"
++      "sha256-injCHoUrsWs6ugMngUVqzqPCxJcSa0iFPLITI5YEbI4=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.44.0"
+   mypy-boto3-eks =
+     buildMypyBoto3Package "eks" "1.44.0"
