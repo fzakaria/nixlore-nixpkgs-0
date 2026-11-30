@@ -1,90 +1,68 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bidict: 0.23.1 -> 0.24.1
-Date: Mon, 30 Nov 2026 18:43:20 +0000
-Message-ID: <595706.patch.04936956e109@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.desktop-notifier: 6.2.0 -> 6.3.0
+Date: Mon, 30 Nov 2026 18:43:21 +0000
+Message-ID: <595706.patch.fc80780e2d06@nixpkgs.nixlore.dev>
 In-Reply-To: <595706@nixpkgs.nixlore.dev>
 References: <595706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595706/commits/04936956e1095a9fac2b58afccf1208435ea0ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595706/commits/fc80780e2d067c1ad45de297319c06fc96d16636
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bidict/default.nix         | 35 ++++++++++---------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ .../python-modules/desktop-notifier/default.nix    | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-index 36adcc56a3a2..91ba5147707c 100644
---- a/pkgs/development/python-modules/bidict/default.nix
-+++ b/pkgs/development/python-modules/bidict/default.nix
-@@ -2,44 +2,45 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
+index aba7f930b7f4..a43524c88126 100644
+--- a/pkgs/development/python-modules/desktop-notifier/default.nix
++++ b/pkgs/development/python-modules/desktop-notifier/default.nix
+@@ -5,28 +5,30 @@
    fetchFromGitHub,
--  setuptools,
-   hypothesis,
-   pytest-xdist,
-   pytestCheckHook,
-+  sortedcollections,
-+  sortedcontainers,
-+  ty,
+   setuptools,
+   bidict,
++  immutabledict,
+   packaging,
    typing-extensions,
--  wheel,
-+  uv-build,
+   dbus-fast,
+   rubicon-objc,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "bidict";
--  version = "0.23.1";
-+  version = "0.24.1";
+   pname = "desktop-notifier";
+-  version = "6.2.0";
++  version = "6.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jab";
-     repo = "bidict";
+     owner = "SamSchott";
+     repo = "desktop-notifier";
 -    tag = "v${version}";
--    hash = "sha256-WE0YaRT4a/byvU2pzcByuf1DfMlOpYA9i0PPrKXsS+M=";
+-    hash = "sha256-VVbBKhGCtdsNOfRJPpDk9wwsTtdEwbTSZjheXLydO70=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-usY8oJoU72IXS1Um46Eir1aHGjZRuwipHAQ6uACyJEg=";
++    hash = "sha256-b4y3o49eWqynhf3+dyWOzsBkg0ukJf1BQZ+bVRigCkk=";
    };
  
--  build-system = [
--    setuptools
--    wheel
--  ];
-+  build-system = [ uv-build ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.8.13,<0.12" "uv_build"
-+  '';
+   build-system = [ setuptools ];
  
-   nativeCheckInputs = [
-     hypothesis
-     pytest-xdist
-     pytestCheckHook
-+    sortedcollections
-+    sortedcontainers
-+    ty
+   dependencies = [
+     bidict
++    immutabledict
+     packaging
      typing-extensions
-   ];
- 
--  # Remove the bundled pytest.ini, which adds options to run additional integration
--  # tests that are overkill for our purposes.
--  preCheck = ''
--    rm pytest.ini
--  '';
--
-   pythonImportsCheck = [ "bidict" ];
- 
+   ]
+@@ -41,8 +43,8 @@ buildPythonPackage rec {
    meta = {
-@@ -52,4 +53,4 @@ buildPythonPackage rec {
-       jakewaksbaum
-     ];
+     description = "Python library for cross-platform desktop notifications";
+     homepage = "https://github.com/samschott/desktop-notifier";
+-    changelog = "https://github.com/samschott/desktop-notifier/releases/tag/${src.tag}";
++    changelog = "https://github.com/samschott/desktop-notifier/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sfrijters ];
    };
 -}
 +})
