@@ -1,74 +1,73 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbeehive: init at 0.12.1
-Date: Mon, 30 Nov 2026 06:04:03 +0000
-Message-ID: <595400.patch.acd211d21e80@nixpkgs.nixlore.dev>
-In-Reply-To: <595400@nixpkgs.nixlore.dev>
-References: <595400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: 4.3 -> 4.3.1
+Date: Mon, 30 Nov 2026 06:08:44 +0000
+Message-ID: <595397.c7270348778@nixpkgs.nixlore.dev>
+In-Reply-To: <595397@nixpkgs.nixlore.dev>
+References: <595397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595400/commits/acd211d21e8058ea38a15e25cd2188b86711758f
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595397#issuecomment-7270348778
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jb <42501418+MachXNU@users.noreply.github.com>
----
- pkgs/by-name/us/usbeehive/package.nix | 48 +++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/us/usbeehive/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/us/usbeehive/package.nix b/pkgs/by-name/us/usbeehive/package.nix
-new file mode 100644
-index 000000000000..803483f04fb3
---- /dev/null
-+++ b/pkgs/by-name/us/usbeehive/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  udev,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "usbeehive";
-+  version = "0.12.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "abrauchli";
-+    repo = "usbeehive";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zaGUIs/A6UXlsK8uSsMrsdTzQFfCDpsEmJB+lz2O7Pg=";
-+  };
-+
-+  cargoHash = "sha256-4JO9WaVYvBBCt3hVdigMhXrtVOM5t7ZEvVgsOESTVhw=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    udev
-+  ];
-+
-+  passthru.tests.dbus = finalAttrs.finalPackage.overrideAttrs {
-+    cargoBuildNoDefaultFeatures = true;
-+    cargoBuildFeatures = [ "dbus" ];
-+    cargoCheckNoDefaultFeatures = true;
-+    cargoCheckFeatures = [ "dbus" ];
-+  };
-+
-+  meta = {
-+    description = "Tells you what each USB device on Linux can actually do";
-+    homepage = "https://github.com/abrauchli/usbeehive";
-+    changelog = "https://github.com/abrauchli/usbeehive/blob/master/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "usbeehive";
-+    maintainers = with lib.maintainers; [ toasteruwu ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595397`
+Commit: `f80c6ebb48bcc6a7a1df41b2e0f7d7ef796420c3`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- glances
+
+  ✅ 19 packages built:
+
+- criu
+- crun
+- ansible-builder
+- apx
+- podman
+- python314Packages.ansible-builder
+- snouty
+- sh4d0wup
+- python313Packages.ansible-builder
+- buildah
+- krunvm
+- ramalama
+- apx-gui
+- cri-o
+- out-of-tree
+- ansible-navigator
+- podman-desktop
+- hercules-ci-agent
+- hci
+
+---
+
+glances
+<pre>
+&gt;           raise ConnectionError(e, request=request)
+E           requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, port=61237): Max retries exceeded with url: /api/4/serverslist (Caused by NewConnectionError(&quot;HTTPConnection(host=&#x27;localhost&#x27;, port=61237): Failed to establish a new connection: [Errno 111] Connection refused&quot;))
+
+/nix/store/9dm87jj4ygvqxapgc8lvrifmpi6i6l0d-python3.14-requests-2.34.2/lib/python3.14/site-packages/requests/adapters.py:729: ConnectionError
+--------------------------- Captured stderr teardown ---------------------------
+INFO:     Started server process [1322]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:61237 (Press CTRL+C to quit)
+=========================== short test summary info ============================
+FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_returns_200 - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_returns_list - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_has_servers - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_server_has_required_fields - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_server_types - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_server_protocols - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListCredentialSanitization::test_no_password_field_in_response - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+FAILED tests/test_browser_restful.py::TestServersListCredentialSanitization::test_no_uri_field_in_response - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+==== 8 failed, 1025 passed, 20 skipped, 16 deselected in 141.35s (0:02:21) =====</pre>
