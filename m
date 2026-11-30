@@ -1,15 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] _0wm-{client,server}: init
-Date: Mon, 30 Nov 2026 10:58:27 +0000
-Message-ID: <592528.c7276344313@nixpkgs.nixlore.dev>
-In-Reply-To: <592528@nixpkgs.nixlore.dev>
-References: <592528@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 13:53:41 +0000
+Message-ID: <592528.rc4740122359@nixpkgs.nixlore.dev>
+In-Reply-To: <592528.patch.56efa15659bb@nixpkgs.nixlore.dev>
+References: <592528@nixpkgs.nixlore.dev> <592528.patch.56efa15659bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528#issuecomment-7276344313
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528#discussion_r4740122359
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @NixOS/ngi-core-members for review.
+> diff --git a/pkgs/by-name/_0/_0wm-server/package.nix b/pkgs/by-name/_0/_0wm-server/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +      extraArgs = [
+> +        "--version=branch"
+> +        "--version-regex=(0-unstable-.*)"
+> +        "--subpackage=mock-ap"
+> +      ];
+> +    };
+> +    ap-mock = callPackage ./ap-mock-server.nix { };
+> +  };
+
+We can link to passthru.tests here.
