@@ -1,88 +1,51 @@
-From: "Daniel Berendeev" <me@danber.dev>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hp-unified-linux-driver, samsung-unified-linux-driver: add passthru
-Date: Mon, 30 Nov 2026 09:26:37 +0000
-Message-ID: <595480.patch.b0f8f0c22a03@nixpkgs.nixlore.dev>
-In-Reply-To: <595480@nixpkgs.nixlore.dev>
-References: <595480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mangayomi: 0.9.9 -> 0.9.97
+Date: Mon, 30 Nov 2026 09:31:53 +0000
+Message-ID: <595481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595480/commits/b0f8f0c22a03b14217d95ec06703b794fa1f23e3
-X-GitHub-Login: danberdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595481
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add passthru for sane, 76e1f33 introduced a new way to build sane config
----
- pkgs/by-name/hp/hp-unified-linux-driver/package.nix  | 12 ++++++++++++
- .../samsung-unified-linux-driver_1_00_36/package.nix |  2 ++
- .../samsung-unified-linux-driver_1_00_37/package.nix |  2 ++
- .../samsung-unified-linux-driver_4_01_17/package.nix |  2 ++
- 4 files changed, 18 insertions(+)
+https://github.com/kodjodevf/mangayomi/releases/tag/v0.9.97
 
-diff --git a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
-index be09e097882b..b03fa46127c1 100644
---- a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
-+++ b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
-@@ -1,3 +1,12 @@
-+# This driver supports
-+# - HP Color Laser 15x Series
-+# - HP Color Laser 17x Series
-+# - HP Laser 10x Series
-+# - HP Laser MFP 13x Series
-+# These HP printers are actually Samsung printers, that were rebranded after acquisition of printer
-+# business from Samsung by HP. They didn't bother to deeply change internal naming, so despite being
-+# branded HP, naming here closely resembles Samsung driver, and the printer series enumerated above
-+# are not supported by HPLIP.
- {
-   lib,
-   stdenv,
-@@ -137,6 +146,9 @@ stdenv.mkDerivation {
-     "smfpnetdiscovery"
-   ];
- 
-+  # Reason for this strange naming is explained in the opening comment
-+  passthru.saneBackendNames = [ "smfp" ];
-+
-   meta = {
-     description = "Drivers for HP printers that are actually Samsung printers";
-     homepage = "http://www.hp.com/";
-diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/package.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/package.nix
-index 22928f9e13a0..18bfaf5c5c32 100644
---- a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/package.nix
-+++ b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/package.nix
-@@ -112,6 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # we did this in prefixup already
-   dontPatchELF = true;
- 
-+  passthru.saneBackendNames = [ "smfp" ];
-+
-   meta = {
-     description = "Unified Linux Driver for Samsung printers and scanners";
-     homepage = "http://www.bchemnet.com/suldr";
-diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
-index ce5cd59a1096..145230c8ebb0 100644
---- a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
-+++ b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
-@@ -94,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # we did this in prefixup already
-   dontPatchELF = true;
- 
-+  passthru.saneBackendNames = [ "smfp" ];
-+
-   meta = {
-     description = "Unified Linux Driver for Samsung printers and scanners";
-     homepage = "http://www.bchemnet.com/suldr";
-diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix
-index c5a6c0a41476..84b00cfd3dbc 100644
---- a/pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix
-+++ b/pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix
-@@ -92,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "rastertospl"
-   ];
- 
-+  passthru.saneBackendNames = [ "smfp" ];
-+
-   meta = {
-     description = "Samsung's Linux printing drivers; includes binaries without source code";
-     homepage = "http://www.samsung.com/";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595481
+base-commit: b67837b56092c0cef98ff462d95c7c54341cb362
