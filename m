@@ -1,15 +1,15 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overpass-api: init at 0-unstable-2026-10-29
-Date: Mon, 30 Nov 2026 23:35:33 +0000
-Message-ID: <595836.c7295302205@nixpkgs.nixlore.dev>
-In-Reply-To: <595836@nixpkgs.nixlore.dev>
-References: <595836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: 26.13.1 -> 26.14.0
+Date: Mon, 30 Nov 2026 23:38:19 +0000
+Message-ID: <595839.merged.1796081899@nixpkgs.nixlore.dev>
+In-Reply-To: <595839@nixpkgs.nixlore.dev>
+References: <595839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595836#issuecomment-7295302205
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595839
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Official upstream seems to be https://github.com/drolbr/Overpass-API . Are we sure we want to package a fork?
+Merged into master as b86413abc6d2b7c87ded7e478e858e11c807acbe.
