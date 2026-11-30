@@ -1,15 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gleam: add patch to fix CVE-2026-115905
-Date: Mon, 30 Nov 2026 15:07:11 +0000
-Message-ID: <595567.c7282461301@nixpkgs.nixlore.dev>
-In-Reply-To: <595567@nixpkgs.nixlore.dev>
-References: <595567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protontricks: 1.15.1 -> 1.15.2
+Date: Mon, 30 Nov 2026 15:10:03 +0000
+Message-ID: <595596.r6114699765@nixpkgs.nixlore.dev>
+In-Reply-To: <595596@nixpkgs.nixlore.dev>
+References: <595596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595567#issuecomment-7282461301
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595596#pullrequestreview-6114699765
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine locally.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
