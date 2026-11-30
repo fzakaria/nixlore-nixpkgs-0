@@ -1,39 +1,37 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protontricks: 1.15.1 -> 1.15.2
-Date: Mon, 30 Nov 2026 14:49:39 +0000
-Message-ID: <595596.patch.20a45ff5af9a@nixpkgs.nixlore.dev>
-In-Reply-To: <595596@nixpkgs.nixlore.dev>
-References: <595596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.openplantbook: 1.8.0 -> 1.8.1
+Date: Mon, 30 Nov 2026 14:50:50 +0000
+Message-ID: <595580.c7282023091@nixpkgs.nixlore.dev>
+In-Reply-To: <595580@nixpkgs.nixlore.dev>
+References: <595580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595596/commits/20a45ff5af9ad06421ff532b8a68b06460f124d3
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595580#issuecomment-7282023091
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protontricks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protontricks/package.nix b/pkgs/by-name/pr/protontricks/package.nix
-index 1998275286ba..9e69231ad518 100644
---- a/pkgs/by-name/pr/protontricks/package.nix
-+++ b/pkgs/by-name/pr/protontricks/package.nix
-@@ -31,14 +31,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "protontricks";
--  version = "1.15.1";
-+  version = "1.15.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Matoking";
-     repo = "protontricks";
-     tag = finalAttrs.version;
--    hash = "sha256-3AS/19bhQhQjgt7a5/RDS0lvfRa6Ex8OI93e1v0pmyg=";
-+    hash = "sha256-2QGNnKXQtcbW1/WBrfdHBGn8+mjNUem9EePzNo29MMo=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 595580`
+Commit: [`6933390ba8b23055de42d50f81c029fa997cb620`](https://github.com/NixOS/nixpkgs/commit/6933390ba8b23055de42d50f81c029fa997cb620) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6933390ba8b23055de42d50f81c029fa997cb620..pull/595580/head))
+Merge: [`d63f3ea079d1a19b7faec48541ce443c4472a9c2`](https://github.com/NixOS/nixpkgs/commit/d63f3ea079d1a19b7faec48541ce443c4472a9c2)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46443061564/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.openplantbook
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.openplantbook
