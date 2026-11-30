@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unixodbcDrivers.psql: 18.00.0006 -> 18.00.0008
-Date: Mon, 30 Nov 2026 00:24:44 +0000
-Message-ID: <595314.patch.621d49ffaec0@nixpkgs.nixlore.dev>
-In-Reply-To: <595314@nixpkgs.nixlore.dev>
-References: <595314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: enable BIND_NOW where available
+Date: Mon, 30 Nov 2026 00:27:48 +0000
+Message-ID: <595312.r6105631674@nixpkgs.nixlore.dev>
+In-Reply-To: <595312@nixpkgs.nixlore.dev>
+References: <595312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595314/commits/621d49ffaec0b9add80339f619058fb438e65d93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595312#pullrequestreview-6105631674
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
-index 53d2b56bc924..771771a17982 100644
---- a/pkgs/by-name/ps/psqlodbc/package.nix
-+++ b/pkgs/by-name/ps/psqlodbc/package.nix
-@@ -18,13 +18,13 @@ assert lib.xor withLibiodbc withUnixODBC;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "psqlodbc";
--  version = "18.00.0006";
-+  version = "18.00.0008";
- 
-   src = fetchFromGitHub {
-     owner = "postgresql-interfaces";
-     repo = "psqlodbc";
-     tag = "REL-${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-gQQzusGCodqyCXbBqSxIpbtNqd9YSjbETOdf6o+NPe4=";
-+    hash = "sha256-8Bt/hn0hM5D+6r4xfO9WSqLrzDVw62Egwxym43K6SlA=";
-   };
- 
-   buildInputs = [
+The PR's base branch is set to `master`, but this PR causes 4125 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
