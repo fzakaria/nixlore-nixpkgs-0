@@ -1,21 +1,26 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
-Date: Mon, 30 Nov 2026 17:11:13 +0000
-Message-ID: <595488.c7285855176@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 17:59:53 +0000
+Message-ID: <595488.r6117626257@nixpkgs.nixlore.dev>
 In-Reply-To: <595488@nixpkgs.nixlore.dev>
 References: <595488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#issuecomment-7285855176
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#pullrequestreview-6117626257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :)
+Thanks for contributing to the documentation.
 
-Looks like we need to add an entry to the 27.05 release notes under the "New Modules" section.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-According to CONTRIBUTING.md:
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-> If you add or remove a NixOS module, or make other breaking or significant NixOS changes, write about it in the next NixOS release notes in nixos/doc/manual/release-notes.
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
