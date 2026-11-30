@@ -1,21 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "JakeHPark" <JakeHPark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype: fix update script
-Date: Mon, 30 Nov 2026 03:52:39 +0000
-Message-ID: <595348.r6106681697@nixpkgs.nixlore.dev>
-In-Reply-To: <595348@nixpkgs.nixlore.dev>
-References: <595348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mantle: init at 0.0.21
+Date: Mon, 30 Nov 2026 03:55:30 +0000
+Message-ID: <595357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595348#pullrequestreview-6106681697
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595357
+X-GitHub-Login: JakeHPark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Mantle, a desktop application for controlling LIFX smart lights.
 
-LGTM! The update script still fails, but it's unrelated to this PR: `nix-update` 1.17.0's new check that drops patches already applied upstream builds the package with the old `cargoHash`, so the vendor step fails with a hash mismatch. 
+## Things done
 
-It probably affects other `buildRustPackage` packages with patches too. With `nix-update` 1.16.0 the script worked as expected and updated version, source hash and `cargoHash` for `voxtype` 1.3.2.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595357
+base-commit: 09da5bc6c74c62ba3a1c3530312c3edfa2a6d6da
