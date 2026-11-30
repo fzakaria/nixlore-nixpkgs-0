@@ -1,38 +1,15 @@
-From: "Moraxyc" <i@qaq.li>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/66] dbus-broker: backport musl build fix
+Subject: =?utf-8?q?[PATCH_03/12]_[Backport_staging-nixos-26.11]_linux/common-confi?= =?utf-8?q?g:_enable_SECURITY=5FN=E2=80=A6?=
 Date: Mon, 30 Nov 2026 12:37:12 +0000
-Message-ID: <595541.patch.5da880147263@nixpkgs.nixlore.dev>
-In-Reply-To: <595541@nixpkgs.nixlore.dev>
-References: <595541@nixpkgs.nixlore.dev>
+Message-ID: <595542.patch.0b35608c66ab@nixpkgs.nixlore.dev>
+In-Reply-To: <595542@nixpkgs.nixlore.dev>
+References: <595542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/5da880147263113ed5c8253a0306305d0d9f1483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595542/commits/0b35608c66abe0333d28c8472d185d985b1349a1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports https://github.com/bus1/dbus-broker/commit/bde3440958114694a20dae6a2e95f1f99e917c2e
-for https://github.com/bus1/dbus-broker/issues/428.
-
-Assisted-by: Gemini 4 Neon
----
- pkgs/by-name/db/dbus-broker/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/db/dbus-broker/package.nix b/pkgs/by-name/db/dbus-broker/package.nix
-index 16df8701bf18..7e60674d5108 100644
---- a/pkgs/by-name/db/dbus-broker/package.nix
-+++ b/pkgs/by-name/db/dbus-broker/package.nix
-@@ -137,6 +137,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/bus1/dbus-broker/commit/aaa9fd6bbc2d5d7bfeca039f9c457b7f88a50dde.patch";
-       hash = "sha256-f0p5oDw/6Wxe26fcqfKua766ylMg5NydywFM3MZYV8I=";
-     })
-+    (fetchpatch {
-+      name = "musl-sockaddr-cast.patch";
-+      url = "https://github.com/bus1/dbus-broker/commit/bde3440958114694a20dae6a2e95f1f99e917c2e.patch";
-+      hash = "sha256-ajubfQXxaVUwiZsT+F6qKs43oDlGgbF4Ajp74BW1m00=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+[nixlore: commit 0b35608c66abe0333d28c8472d185d985b1349a1 is a merge and has no patch of its own.]
