@@ -1,55 +1,198 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] irori{,-unwrapped}: init at 1.5.0
-Date: Mon, 30 Nov 2026 20:17:52 +0000
-Message-ID: <595775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] irori-unwrapped: init at 1.5.0
+Date: Mon, 30 Nov 2026 20:17:53 +0000
+Message-ID: <595775.patch.c2af774b4570@nixpkgs.nixlore.dev>
+In-Reply-To: <595775@nixpkgs.nixlore.dev>
+References: <595775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595775/commits/c2af774b457093d5c935d31a9f63cf8e8be8b0aa
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [irori](https://irori.app/)
-
-Something I'm not sure about is building as fat or thin LTO. Fat build takes about ~50 minutes while thin is ~10 minutes on my hardware, so I have it set to thin as default here. What's the preference in nixpkgs? Of the occurrences I see in nixpkgs, only two of nine are 'thin'.
-
-Extra libraries in the wrapper are there for when the user de-selects `umu` in Proton options.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/irori-app/irori/releases/tag/v1.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595775
-base-commit: 1c34b62a5728d4ddb092e36707072bd8d44311b3
+ pkgs/by-name/ir/irori-unwrapped/package.nix | 172 ++++++++++++++++++++
+ 1 file changed, 172 insertions(+)
+ create mode 100644 pkgs/by-name/ir/irori-unwrapped/package.nix
+
+diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
+new file mode 100644
+index 000000000000..11c7a9f48a8b
+--- /dev/null
++++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
+@@ -0,0 +1,172 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  aria2,
++  bubblewrap,
++  cabextract,
++  curl,
++  desktop-file-utils,
++  ffmpeg,
++  fontconfig,
++  freetype,
++  fuse-overlayfs,
++  glib-networking,
++  grim,
++  gtk3,
++  innoextract,
++  libGL,
++  libarchive,
++  libxcb,
++  libxkbcommon,
++  ludusavi,
++  makeBinaryWrapper,
++  nix-update-script,
++  p7zip,
++  pciutils,
++  perl,
++  pkg-config,
++  procps,
++  pulseaudio,
++  rustPlatform,
++  sqlite,
++  udev,
++  umu-launcher,
++  unzip,
++  versionCheckHook,
++  vulkan-loader,
++  vulkan-tools,
++  wayland,
++  webkitgtk_4_1,
++  wrapGAppsHook3,
++  writableTmpDirAsHomeHook,
++  xdg-utils,
++  yt-dlp,
++  zenity,
++  zstd,
++  withWebLogin ? true, # If false, Xbox login does not work
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "irori-unwrapped";
++  version = "1.5.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "irori-app";
++    repo = "irori";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qF/UEF8fWWn3VsfYwM1jvsCbq5WHvqXng6wT/loPmRo=";
++  };
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++  ]
++  ++ lib.optionals withWebLogin [ wrapGAppsHook3 ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    libxcb
++    libxkbcommon
++    sqlite
++    udev
++    zstd
++  ]
++  ++ lib.optionals withWebLogin [
++    glib-networking
++    gtk3
++    webkitgtk_4_1
++  ];
++
++  cargoHash = "sha256-JyQsjijLPBiXzw81E6vO+CjjMrqayX/sGTf5ArBI2Gg=";
++
++  nativeCheckInputs = [
++    perl
++    procps
++    writableTmpDirAsHomeHook
++  ];
++
++  checkFlags = [
++    "--skip=sync::tests::syncs_with_another_device_through_a_folder"
++  ];
++
++  postInstall = ''
++    install -Dm644 packaging/irori.desktop -t $out/share/applications
++    install -Dm644 packaging/irori.svg -t $out/share/icons/hicolor/scalable/apps
++    install -Dm644 packaging/irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
++    install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml -t $out/share/metainfo
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  postFixup = ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        libGL
++        vulkan-loader
++        wayland
++      ]
++    } $out/bin/irori
++    wrapProgram $out/bin/irori \
++      --prefix PATH : ${
++        lib.makeBinPath (
++          [
++            aria2 # BitTorrent downloads
++            bubblewrap # per-game sandbox
++            cabextract # winetricks
++            curl # winetricks
++            desktop-file-utils # shortcuts
++            ffmpeg # videos
++            fuse-overlayfs # mod overlays
++            grim # screenshots
++            innoextract # GOG Windows offline installers
++            libarchive # .rar mods
++            ludusavi # save backups
++            p7zip # winetricks
++            pciutils # system info
++            pulseaudio # volume controls (pactl)
++          ]
++          ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++            umu-launcher # Proton games
++          ]
++          ++ [
++            unzip # GOG Linux offline installers, winetricks
++            vulkan-tools # system info
++            xdg-utils # opening links, irori:// and nxm:// handlers
++            yt-dlp # trailers
++            zenity # winetricks
++          ]
++        )
++      }
++    ${lib.optionalString withWebLogin "wrapGApp $out/bin/irori-sign-in"}
++  '';
++
++  cargoBuildFlags = [ "--package=irori" ] ++ lib.optionals withWebLogin [ "--package=irori-sign-in" ];
++  cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
++
++  checkType = "ci";
++  dontWrapGApps = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
++    longDescription = ''
++      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
++      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
++      built in, so Windows games need no extra setup. x86 programs need an x86 emulator
++      registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
++      for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.
++    '';
++    homepage = "https://irori.app";
++    changelog = "https://github.com/irori-app/irori/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.linux;
++    mainProgram = "irori";
++  };
++})
