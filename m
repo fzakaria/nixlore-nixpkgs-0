@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.e2b: 2.64.0 -> 2.67.0
-Date: Mon, 30 Nov 2026 16:19:36 +0000
-Message-ID: <595649.patch.4320c279b27f@nixpkgs.nixlore.dev>
-In-Reply-To: <595649@nixpkgs.nixlore.dev>
-References: <595649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-space-program: 0.70.0 -> 0.71.0
+Date: Mon, 30 Nov 2026 16:19:48 +0000
+Message-ID: <595585.c7284489552@nixpkgs.nixlore.dev>
+In-Reply-To: <595585@nixpkgs.nixlore.dev>
+References: <595585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595649/commits/4320c279b27f0462e08a7ba9d60fa41a3141c684
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595585#issuecomment-7284489552
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/e2b/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/e2b/default.nix b/pkgs/development/python-modules/e2b/default.nix
-index 6c05db2696f3..c14974d5a5df 100644
---- a/pkgs/development/python-modules/e2b/default.nix
-+++ b/pkgs/development/python-modules/e2b/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "e2b";
--  version = "2.64.0";
-+  version = "2.67.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "e2b-dev";
-     repo = "E2B";
-     tag = "@e2b/python-sdk@${finalAttrs.version}";
--    hash = "sha256-JgC2QBL9CE6qH1xfNpdJuBsPeGOEU1C4pUBMB1Xvlaw=";
-+    hash = "sha256-pOtBEbjwLC094hzjMR9MpETZZkpH3cQsrcHKCH/Rgkc=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/python-sdk";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595585`
+Commit: [`79bcf3b09b21bd02d63c8ac2702c7174e5c7b43f`](https://github.com/NixOS/nixpkgs/commit/79bcf3b09b21bd02d63c8ac2702c7174e5c7b43f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79bcf3b09b21bd02d63c8ac2702c7174e5c7b43f..pull/595585/head))
+Merge: [`02c259f4bb831f2f7a1e1b8fc9010d355b016cd1`](https://github.com/NixOS/nixpkgs/commit/02c259f4bb831f2f7a1e1b8fc9010d355b016cd1)
+
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/46455214620/attempts/3
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terminal-space-program
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terminal-space-program
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- terminal-space-program
