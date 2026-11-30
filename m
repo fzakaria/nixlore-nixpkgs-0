@@ -1,53 +1,92 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: support/simplify passing build-time flags
-Date: Mon, 30 Nov 2026 03:15:07 +0000
-Message-ID: <595342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: support/simplify passing build-time flags
+Date: Mon, 30 Nov 2026 03:15:08 +0000
+Message-ID: <595342.patch.7bbcb8adf1e9@nixpkgs.nixlore.dev>
+In-Reply-To: <595342@nixpkgs.nixlore.dev>
+References: <595342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595342/commits/7bbcb8adf1e9cfdd9fb65a498a064f27d6acb2d0
 X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This simplifies passing flags to Python when building it.
-
-In my case I'm interested in forcing HACL* implementations, but there doesn't seem to be an easy way to force this (https://discuss.python.org/t/how-does-one-force-better-documentation-for-forcing-use-of-the-hacl-hash-functions/110375). Regardless, this seems like it'll be ergonomically simpler for whatever turns up.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595342
-base-commit: b792f3b317572c16839f5d3b52516bff366f2567
+ doc/languages-frameworks/python.section.md      | 17 +++++++++++++++++
+ doc/redirects.json                              |  3 +++
+ .../interpreters/python/cpython/default.nix     |  5 ++++-
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 227d07b9de38..351d83aa3697 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -2147,6 +2147,23 @@ in
+ mypython
+ ```
+ 
++### How to pass custom build/configure flags to the interpreter? {#python-custom-configure-flags}
++
++Additional flags may be passed to CPython's `configure` script using `extraConfigureFlags`.
++
++These are appended to nixpkgs-set flags. Note that passing `self` will ensure that `mypthon.pkgs` and `mypython.withPackages` correctly use this _modified_ interpreter.
++
++```nix
++let
++  pkgs = import ./. { };
++  mypython = pkgs.python3.override {
++    extraConfigureFlags = [ "--with-builtin-hashlib-hashes=md5,sha1,sha2,sha3,blake2" ];
++    self = mypython;
++  };
++in
++mypython
++```
++
+ ### How to add optional dependencies? {#python-optional-dependencies}
+ 
+ Some packages define optional dependencies for additional features. With
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 84a24e4d9aae..e49b472b5553 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -4528,6 +4528,9 @@
+   "optimizations": [
+     "index.html#optimizations"
+   ],
++  "python-custom-configure-flags": [
++    "index.html#python-custom-configure-flags"
++  ],
+   "python-optional-dependencies": [
+     "index.html#python-optional-dependencies"
+   ],
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 5ed4be532cd6..43bff7a5484d 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -76,6 +76,7 @@
+   noldconfigPatch ? ./. + "/${sourceVersion.major}.${sourceVersion.minor}/no-ldconfig.patch",
+   enableGIL ? true,
+   enableDebug ? false,
++  extraConfigureFlags ? [ ],
+ 
+   # pgo (not reproducible) + -fno-semantic-interposition
+   # https://docs.python.org/3/using/configure.html#cmdoption-enable-optimizations
+@@ -190,6 +191,7 @@ let
+           "null"
+         ])
+         || n == "packageOverrides"
++        || n == "extraConfigureFlags"
+       ) inputs;
+       override =
+         attr:
+@@ -573,7 +575,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isMusl) [
+     # dlopen is a no-op in static musl builds, and since we build everything without -fPIC it's better not to pretend.
+     "ac_cv_func_dlopen=no"
+-  ];
++  ]
++  ++ extraConfigureFlags;
+ 
+   preConfigure = ''
+     # Attempt to purify some of the host info collection
