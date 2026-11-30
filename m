@@ -1,25 +1,51 @@
-From: "janvhs" <janvhs@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: add patch to fix CVE-2026-115905
-Date: Mon, 30 Nov 2026 11:38:16 +0000
-Message-ID: <595484.rc4738613061@nixpkgs.nixlore.dev>
-In-Reply-To: <595484.rc4738607244@nixpkgs.nixlore.dev>
-References: <595484@nixpkgs.nixlore.dev> <595484.rc4738607244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argocd: enable structuredAttrs
+Date: Mon, 30 Nov 2026 11:38:23 +0000
+Message-ID: <595521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595484#discussion_r4738613061
-X-GitHub-Login: janvhs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595521
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-> @@ -26,7 +26,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
->    };
->  
-> -  cargoHash = "sha256-ZyxYe7O+XDcSuWGBACv3F8FNmdCfHwVUrwx34E1a5es=";
-> +  cargoPatches = [
-> +    # Upgrade the zip crate to at least version 9.1 due to several CVEs
-> +    ./fix-for-CVE-2026-115905.patch
+swaps the order of the values of `github.com/argoproj/argo-cd/v3/common.buildDate.str` and `github.com/argoproj/argo-cd/v3/common.buildDate.str` in the binary, no other changes afaict
 
-It's behind a bot challenge :/// and I made the mistake of committing the spec file update and the patch into a single commit
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595521
+base-commit: 57edd592bc753438d6f755ee018e8538e91b7410
