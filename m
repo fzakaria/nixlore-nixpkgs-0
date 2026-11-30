@@ -1,52 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hss: enable strictDeps, enable structuredAttrs
-Date: Mon, 30 Nov 2026 15:39:26 +0000
-Message-ID: <595623.patch.3a5fba17d570@nixpkgs.nixlore.dev>
-In-Reply-To: <595623@nixpkgs.nixlore.dev>
-References: <595623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotenberg: 9.9.2 -> 9.11.0
+Date: Mon, 30 Nov 2026 15:43:19 +0000
+Message-ID: <595624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595623/commits/3a5fba17d5703c8b6907e315c583f023eeb7ac6f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hs/hss/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/gotenberg/gotenberg/compare/v9.9.2...v9.11.0
 
-diff --git a/pkgs/by-name/hs/hss/package.nix b/pkgs/by-name/hs/hss/package.nix
-index 3afed755415a..a8f96fe37463 100644
---- a/pkgs/by-name/hs/hss/package.nix
-+++ b/pkgs/by-name/hs/hss/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildRubyGem,
-   ruby,
-+  bashNonInteractive,
-   openssh,
- }:
- 
-@@ -20,6 +21,12 @@ buildRubyGem rec {
-   version = "1.1.0";
-   source.sha256 = "0zfgsiqy2c99c6hlg69bzj83kn6clkw1jmz6n6xh9ap4hz17blgm";
- 
-+  buildInputs = [
-+    bashNonInteractive
-+  ];
-+
-+  strictDeps = true;
-+
-   postInstall = ''
-     substituteInPlace $GEM_HOME/gems/${gemName}-${version}/bin/hss \
-       --replace-fail \
-@@ -27,6 +34,8 @@ buildRubyGem rec {
-         "'${openssh}/bin/ssh'"
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = ''
-       A SSH helper that uses regex and fancy expansion to dynamically manage SSH shortcuts.
+Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v9.11.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595624
+base-commit: b12f160c70c1b744a4c75eb7dcf96a1fcf47239c
