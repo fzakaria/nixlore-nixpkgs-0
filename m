@@ -1,21 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fish: fix guard against generating completions at runtime
-Date: Mon, 30 Nov 2026 10:05:14 +0000
-Message-ID: <589279.r6110154818@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 15:00:11 +0000
+Message-ID: <589279.merged.1796050811@nixpkgs.nixlore.dev>
 In-Reply-To: <589279@nixpkgs.nixlore.dev>
 References: <589279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589279#pullrequestreview-6110154818
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589279
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-I wonder whether this whole thing should depend on `generateCompletions`, but we don't necessarily need to fix that here.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Merged into master as 56dea9166dda8d4a1e95e5bd28bba35da9e4834c.
