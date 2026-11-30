@@ -1,48 +1,55 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: 0.10.3 -> 0.11.1
-Date: Mon, 30 Nov 2026 09:48:22 +0000
-Message-ID: <595485.patch.cdce33a60965@nixpkgs.nixlore.dev>
-In-Reply-To: <595485@nixpkgs.nixlore.dev>
-References: <595485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] parula: init at 0.9.42
+Date: Mon, 30 Nov 2026 09:49:47 +0000
+Message-ID: <595486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595485/commits/cdce33a609654a291c4d812ce595ece0e0afb844
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595486
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuba/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Adds [Parula](https://github.com/parula-app/parula), previously called Mustang. A full-featured desktop email, chat and video conference client.
 
-diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-index be19991b76b4..dcf5e230baea 100644
---- a/pkgs/by-name/tu/tuba/package.nix
-+++ b/pkgs/by-name/tu/tuba/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchFromCodeberg,
-   vala,
-   meson,
-   ninja,
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tuba";
--  version = "0.10.3";
-+  version = "0.11.1";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromCodeberg {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uMfxHQOjL1bnKAz0MUUEv2IR4aRiR4UhIM5aHPspJDU=";
-+    hash = "sha256-BZTsD/z8VfsSfkRpIRB0cop1Pk0uqZTLHFWJwYsFq2o=";
-   };
- 
-   nativeBuildInputs = [
+Migrated from [ngi-nix/forge](https://github.com/ngi-nix/forge), initial work by @AhmedAmrNabil as part of Summer of Nix 2026. In https://github.com/ngi-nix/forge/pull/942
+
+closes https://github.com/ngi-nix/projects/issues/2452
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595486
+base-commit: 260b1b1601a7f23761c33cc1669f8f593d857834
