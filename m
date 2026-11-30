@@ -1,37 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeys-audio: 13.47 -> 13.50
-Date: Mon, 30 Nov 2026 13:19:03 +0000
-Message-ID: <595560.patch.5a62882a7f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <595560@nixpkgs.nixlore.dev>
-References: <595560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/etc: set up `/etc` without perl
+Date: Mon, 30 Nov 2026 13:26:24 +0000
+Message-ID: <595561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595560/commits/5a62882a7f8b7f8ca705a7e260d05b7dd2c7cfc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595561
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeys-audio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds the command `setup-etc` to `nixos-init`, as a Rust version of `setup-etc.pl`.
+New option `system.etc.useNixosInit` (default: false) makes NixOS use this over `setup-etc.pl`. (Does not work with `system.etc.overlay.enable`.)
 
-diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
-index fe5f71f05d78..5b2576e5856f 100644
---- a/pkgs/by-name/mo/monkeys-audio/package.nix
-+++ b/pkgs/by-name/mo/monkeys-audio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "13.47";
-+  version = "13.50";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-XuWhFZWZJwx1+k1NxfegOe5vGBYuzTv6/3rOrq0yv4c=";
-+    hash = "sha256-URaGsDbiwRu0JHiG4YuDzNLTDeH5CTJi7wGqjhFn4+s=";
-     stripRoot = false;
-   };
- 
+Tests in `nixos/modules/system/etc/test.nix` cover behavior for both commands.
+
+Change assisted by claude code.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`. - `nix-build -A nixos-init`
+  - [x] [NixOS tests] in [nixos/tests]. - `nix-build -A nixosTests.etc.test-etc-vm`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595561
+base-commit: dd84cfa2ecf613a70e50daf155756a09947906c5
