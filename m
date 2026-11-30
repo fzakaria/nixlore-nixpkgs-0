@@ -1,61 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 35.0.3 -> 35.0.4
-Date: Mon, 30 Nov 2026 04:42:44 +0000
-Message-ID: <595339.c7269015830@nixpkgs.nixlore.dev>
-In-Reply-To: <595339@nixpkgs.nixlore.dev>
-References: <595339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dq: modernize
+Date: Mon, 30 Nov 2026 04:48:21 +0000
+Message-ID: <595329.c7269097271@nixpkgs.nixlore.dev>
+In-Reply-To: <595329@nixpkgs.nixlore.dev>
+References: <595329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595339#issuecomment-7269015830
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595329#issuecomment-7269097271
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Command: `nixpkgs-review pr 595339`
-Commit: [`54851f94b850a264fb670f7d93d64c4c00a174d6`](https://github.com/NixOS/nixpkgs/commit/54851f94b850a264fb670f7d93d64c4c00a174d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54851f94b850a264fb670f7d93d64c4c00a174d6..pull/595339/head))
-Merge: [`07b8fa0a97012691543c73fad61255b3c866b72d`](https://github.com/NixOS/nixpkgs/commit/07b8fa0a97012691543c73fad61255b3c866b72d)
+Command: `nixpkgs-review pr 595329`
+Commit: [`82d656f2c2548d340387dd0d78a4ad17403b1925`](https://github.com/NixOS/nixpkgs/commit/82d656f2c2548d340387dd0d78a4ad17403b1925) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82d656f2c2548d340387dd0d78a4ad17403b1925..pull/595329/head))
+Merge: [`6ee1d4f439d8338833cfe7c84a52381fe9788ea0`](https://github.com/NixOS/nixpkgs/commit/6ee1d4f439d8338833cfe7c84a52381fe9788ea0)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46353316287/attempts/1
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/46355087439/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hlgln7p6n5wd4l22m51fjhmzwgbz3pzg-nextcloud-client-35.0.4 \
-  /nix/store/jggxliajdnyjhbvr3h0sc7m0nivx54cc-nextcloud-client-35.0.4-dev
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/gdcg53j1i6iz0yvrrw6m6c1mk1hna6v8-nextcloud-client-35.0.4-dev \
-  /nix/store/nqzxwbdb486kpknrjrm45ih5lmj11y0b-nextcloud-client-35.0.4
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- nextcloud-client
+- dq
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
+- dq
 
-- nextcloud-client
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dq
