@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] got: 0.129 -> 0.131
-Date: Mon, 30 Nov 2026 11:46:04 +0000
-Message-ID: <595527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] got: 0.129 -> 0.131
+Date: Mon, 30 Nov 2026 11:46:05 +0000
+Message-ID: <595527.patch.ac59b97580a6@nixpkgs.nixlore.dev>
+In-Reply-To: <595527@nixpkgs.nixlore.dev>
+References: <595527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595527/commits/ac59b97580a6792a74fe8b53d98e99db4b333b1d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #579913.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3d11aa1d111d585782fbd87b4863bf7ad463759e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595527
-base-commit: 0b70456cd998877a6b89750001db70bb3fd75ed5
+ pkgs/by-name/go/got/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
+index f7e1efafc506..fafb4f0c7a4a 100644
+--- a/pkgs/by-name/go/got/package.nix
++++ b/pkgs/by-name/go/got/package.nix
+@@ -25,11 +25,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "got";
+-  version = "0.129";
++  version = "0.131";
+ 
+   src = fetchurl {
+     url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-Qg8um+iLXn3jOyR/auIbkYwRPM6yy5qUs3pG1RTzCj4=";
++    hash = "sha256-fAzeQgH+qjmNHpv4qLtpe7ObLfugWjF9n64g8bGbUfE=";
+   };
+ 
+   nativeBuildInputs = [
