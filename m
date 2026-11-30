@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 160.0 -> 161.0
-Date: Mon, 30 Nov 2026 06:48:09 +0000
-Message-ID: <594913.c7271026937@nixpkgs.nixlore.dev>
-In-Reply-To: <594913@nixpkgs.nixlore.dev>
-References: <594913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wuffs: enable structuredAttrs
+Date: Mon, 30 Nov 2026 07:06:30 +0000
+Message-ID: <594832.r6108083997@nixpkgs.nixlore.dev>
+In-Reply-To: <594832@nixpkgs.nixlore.dev>
+References: <594832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594913#issuecomment-7271026937
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594832#pullrequestreview-6108083997
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595417
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
