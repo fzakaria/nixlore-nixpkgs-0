@@ -1,32 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] conky: remove duplicate libxfixes from buildInputs
-Date: Mon, 30 Nov 2026 10:36:07 +0000
-Message-ID: <595501.patch.a9a8307dc979@nixpkgs.nixlore.dev>
-In-Reply-To: <595501@nixpkgs.nixlore.dev>
-References: <595501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib-networking: enable structuredAttrs
+Date: Mon, 30 Nov 2026 10:38:18 +0000
+Message-ID: <595502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595501/commits/a9a8307dc9791123dfd6a1db87734cdef3dade29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595502
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added both as libxfixes and xorg.libXfixes, when that was still a namespace,
-by two different PRs shortly after eachother.
----
- pkgs/by-name/co/conky/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/co/conky/package.nix b/pkgs/by-name/co/conky/package.nix
-index 934aa9659004..d23b2e9611ad 100644
---- a/pkgs/by-name/co/conky/package.nix
-+++ b/pkgs/by-name/co/conky/package.nix
-@@ -136,7 +136,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional ncursesSupport ncurses
-   ++ lib.optionals x11Support [
-     freetype
--    libxfixes
-     libice
-     libx11
-     libxext
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595502
+base-commit: c003875e5adc09c9b6c722ee773487b29e364fe8
