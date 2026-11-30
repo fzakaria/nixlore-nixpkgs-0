@@ -1,72 +1,51 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "TheNeikos" <TheNeikos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opusfile: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 07:35:58 +0000
-Message-ID: <595445.patch.a7f2b1d11f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <595445@nixpkgs.nixlore.dev>
-References: <595445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dsseries: Add missing passthru.saneBackendNames
+Date: Mon, 30 Nov 2026 07:36:13 +0000
+Message-ID: <595446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595445/commits/a7f2b1d11f7a15e4ba9df96f6bbd81095998e58d
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595446
+X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+## Things done
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+This PR adds the missing `passthru.saneBackendNames` option to the dsseries package. This was omitted in #582714.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/op/opusfile/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/opusfile/package.nix b/pkgs/by-name/op/opusfile/package.nix
-index c6f78c1a4ffd..667ce8250f2c 100644
---- a/pkgs/by-name/op/opusfile/package.nix
-+++ b/pkgs/by-name/op/opusfile/package.nix
-@@ -7,6 +7,7 @@
-   libogg,
-   libopus,
-   fetchpatch,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -14,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "0.12";
-   src = fetchurl {
-     url = "https://downloads.xiph.org/releases/opus/opusfile-${finalAttrs.version}.tar.gz";
--    sha256 = "02smwc5ah8nb3a67mnkjzqmrzk43j356hgj2a97s9midq40qd38i";
-+    hash = "sha256-EY2GAcEt1qRPUkI+aMqQg8yfK/5y2nqMGssiqArjVQs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -32,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "CVE-2022-47021.patch";
-       url = "https://github.com/xiph/opusfile/commit/0a4cd796df5b030cb866f3f4a5e41a4b92caddf5.patch";
--      sha256 = "sha256-XThI/ys5caB+OncFVfxm5IsvQPy1MbLQKwIlYjPvTJQ=";
-+      hash = "sha256-XThI/ys5caB+OncFVfxm5IsvQPy1MbLQKwIlYjPvTJQ=";
-     })
-   ]
-   # fixes problem with openssl 1.1 dependency
-@@ -40,11 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isWindows [ ./disable-cert-store.patch ];
-   configureFlags = [ "--disable-examples" ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "High-level API for decoding and seeking in .opus files";
-     homepage = "https://www.opus-codec.org/";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ taeer ];
-+    pkgConfigModules = [
-+      "opusfile"
-+      "opusurl"
-+    ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/595446
+base-commit: 4e6b50bc85935025bc36787d099c264e81c9099f
