@@ -1,80 +1,51 @@
-From: "remix7531" <131352678+remix7531@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocqPackages.VSTlib: init at 2.15.1
-Date: Mon, 30 Nov 2026 16:08:32 +0000
-Message-ID: <595641.patch.6d5dfafbd240@nixpkgs.nixlore.dev>
-In-Reply-To: <595641@nixpkgs.nixlore.dev>
-References: <595641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openfec: enable strictDeps, __structuredAttrs
+Date: Mon, 30 Nov 2026 16:09:02 +0000
+Message-ID: <595642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595641/commits/6d5dfafbd24028af3a00895406aaddbcb2ff5c50
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595642
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the dedicated upstream VSTlib release and install its proofs, C
-sources, and headers. Enable it where VST and VCFloat both use
-CompCert 3.18.
----
- .../rocq-modules/VSTlib/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/rocq-packages.nix              |  1 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/rocq-modules/VSTlib/default.nix
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/development/rocq-modules/VSTlib/default.nix b/pkgs/development/rocq-modules/VSTlib/default.nix
-new file mode 100644
-index 000000000000..94c19ebdea5b
---- /dev/null
-+++ b/pkgs/development/rocq-modules/VSTlib/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  mkCoqDerivation,
-+  coq,
-+  compcert,
-+  VST,
-+  vcfloat,
-+  version ? null,
-+}:
-+
-+mkCoqDerivation {
-+  pname = "VSTlib";
-+  owner = "PrincetonUniversity";
-+  repo = "VST";
-+  inherit version;
-+  defaultVersion = if lib.versions.range "9.1" "9.2" coq.coq-version then "2.15.1" else null;
-+  release."2.15.1".hash = "sha256-y7WYrbDE0z8IPP5ypBCPpWy4szsyo7ZKt7gFftjVa5E=";
-+  releaseRev = v: "lib-${v}";
-+
-+  nativeBuildInputs = [ compcert ];
-+  propagatedBuildInputs = [
-+    VST
-+    vcfloat
-+  ];
-+
-+  postUnpack = ''
-+    sourceRoot+=/lib
-+  '';
-+  buildFlags = [ "proof-only" ];
-+
-+  meta = {
-+    description = "Verified C library components for the Verified Software Toolchain";
-+    homepage = "https://github.com/PrincetonUniversity/VST/tree/master/lib";
-+    license = lib.licenses.bsd2;
-+    inherit (compcert.meta) platforms;
-+    badPlatforms = [ lib.systems.inspect.patterns.is32bit ];
-+    maintainers = [ lib.maintainers.remix7531 ];
-+  };
-+}
-diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
-index 58960b0bd4cc..f6c5318c8bc4 100644
---- a/pkgs/top-level/rocq-packages.nix
-+++ b/pkgs/top-level/rocq-packages.nix
-@@ -282,6 +282,7 @@ let
-         })
-       );
-       vst-ora = callPackage ../development/rocq-modules/vst-ora { };
-+      VSTlib = callPackage ../development/rocq-modules/VSTlib { };
-       wasmcert = callPackage ../development/rocq-modules/wasmcert { };
-       waterproof = callPackage ../development/rocq-modules/waterproof { };
-       zorns-lemma = callPackage ../development/rocq-modules/zorns-lemma { };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595642
+base-commit: 5d4b1ba456185eb4d4830b7e2789405bca32a92a
