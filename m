@@ -1,55 +1,50 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nihstro: 0-unstable-2024-05-05 -> 0-unstable-2026-03-18, fix darwin build
-Date: Mon, 30 Nov 2026 21:33:55 +0000
-Message-ID: <595808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nihstro: 0-unstable-2024-05-05 -> 0-unstable-2026-03-18
+Date: Mon, 30 Nov 2026 21:33:56 +0000
+Message-ID: <595808.patch.e7e3bf710f32@nixpkgs.nixlore.dev>
+In-Reply-To: <595808@nixpkgs.nixlore.dev>
+References: <595808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595808/commits/e7e3bf710f32f8e87eb367efcf0072f9aa07bf3d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/nihstro/2026-11-21.log
-
-Updates to latest and fixes darwin build using similar approach azahar uses.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595808
-base-commit: ffb525f247f883c58e875bf5ed0ee3342cdad47d
+ pkgs/by-name/ni/nihstro/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nihstro/package.nix b/pkgs/by-name/ni/nihstro/package.nix
+index a30581bf9322..730e59cde991 100644
+--- a/pkgs/by-name/ni/nihstro/package.nix
++++ b/pkgs/by-name/ni/nihstro/package.nix
+@@ -10,23 +10,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nihstro";
+-  version = "0-unstable-2024-05-05";
++  version = "0-unstable-2026-03-18";
+ 
+   src = fetchFromGitHub {
+     owner = "neobrain";
+     repo = "nihstro";
+-    rev = "f4d8659decbfe5d234f04134b5002b82dc515a44";
+-    hash = "sha256-ZHgWyZFW7t2VTibH7WeuU8+I12bb95I9NcHI5s4U3VU=";
++    rev = "a969b1a6849b02679a1858847ba18bedd3a19d44";
++    hash = "sha256-y593WuWXlc3lCZdxOYLscxHlW/wf7Z2yIpaKHLy40Ac=";
+   };
+ 
+-  postPatch = ''
+-    # CMake 2.6 is deprecated and is no longer supported by CMake > 4
+-    # inline of https://github.com/neobrain/nihstro/pull/71
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 2.6)" \
+-        "cmake_minimum_required(VERSION 3.5)"
+-  '';
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
