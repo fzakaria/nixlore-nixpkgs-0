@@ -1,27 +1,21 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joshuto: 0.9.9 -> 0.9.9-unstable-2026-10-26
+Subject: [PATCH 0/1] python3Packages.alibabacloud-gateway-pop: 0.1.6 -> 0.1.7
 Date: Mon, 30 Nov 2026 08:48:21 +0000
-Message-ID: <595466@nixpkgs.nixlore.dev>
+Message-ID: <595467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595466
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595467
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to unstable since upstream bumped the libgit2-sys crate, so we can use the system-wide libgit2 library rather than the vendored one.
-
-Supersedes #585976.
-
-Reference #570939.
-
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -51,5 +45,5 @@ Reference #570939.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595466
+GitHub: https://github.com/NixOS/nixpkgs/pull/595467
 base-commit: a0985a9f1d598561a9b50b586bf664f750c36304
