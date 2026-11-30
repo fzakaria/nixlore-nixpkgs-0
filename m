@@ -1,27 +1,17 @@
 From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hifile: 0.9.21.1 -> 0.9.22.0
-Date: Mon, 30 Nov 2026 06:30:00 +0000
-Message-ID: <595260.c7270712116@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 06:30:05 +0000
+Message-ID: <595260.r6107778160@nixpkgs.nixlore.dev>
 In-Reply-To: <595260@nixpkgs.nixlore.dev>
 References: <595260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595260#issuecomment-7270712116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595260#pullrequestreview-6107778160
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595260`
-Commit: `3e2770e509ac43af79f4a202554297f0fa749683`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- hifile
+Reviewed-by: ymstnt <ymstnt@users.noreply.github.com>
