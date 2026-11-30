@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/66] kernel/common-config: switch `CONFIG_CUSE` to a module (#594991)
-Date: Mon, 30 Nov 2026 12:37:44 +0000
-Message-ID: <595541.patch.d84b8c95ca0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/66] Merge master into staging-nixos
+Date: Mon, 30 Nov 2026 12:37:45 +0000
+Message-ID: <595541.patch.04038ba42208@nixpkgs.nixlore.dev>
 In-Reply-To: <595541@nixpkgs.nixlore.dev>
 References: <595541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/d84b8c95ca0b72314cab569df0ee215fc60c1541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/04038ba4220805aa02b31f18f42b097371882e39
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d84b8c95ca0b72314cab569df0ee215fc60c1541 is a merge and has no patch of its own.]
+[nixlore: commit 04038ba4220805aa02b31f18f42b097371882e39 is a merge and has no patch of its own.]
