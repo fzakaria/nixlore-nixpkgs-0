@@ -1,17 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "teesh3rt" <teesh3rt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-cli-zig: 0.3.5 -> 0.3.10
-Date: Mon, 30 Nov 2026 13:18:44 +0000
-Message-ID: <595383.r6112860985@nixpkgs.nixlore.dev>
-In-Reply-To: <595383@nixpkgs.nixlore.dev>
-References: <595383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] u2c: init at 2.25-unstable-2026-10-05
+Date: Mon, 30 Nov 2026 13:23:02 +0000
+Message-ID: <595419.c7279765769@nixpkgs.nixlore.dev>
+In-Reply-To: <595419@nixpkgs.nixlore.dev>
+References: <595419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595383#pullrequestreview-6112860985
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595419#issuecomment-7279765769
+X-GitHub-Login: teesh3rt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+yes, but you shouldn't require the server in order to run the client
