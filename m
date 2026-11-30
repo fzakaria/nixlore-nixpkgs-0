@@ -1,44 +1,36 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdparanoia-iii: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 19:01:15 +0000
-Message-ID: <595726.patch.7127d0912cd3@nixpkgs.nixlore.dev>
-In-Reply-To: <595726@nixpkgs.nixlore.dev>
-References: <595726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.13.6 -> 1.14.0
+Date: Mon, 30 Nov 2026 19:02:02 +0000
+Message-ID: <595712.c7288739420@nixpkgs.nixlore.dev>
+In-Reply-To: <595712@nixpkgs.nixlore.dev>
+References: <595712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595726/commits/7127d0912cd3cdf10a9d306d6fde70f2e03cfec1
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595712#issuecomment-7288739420
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595712`
+Commit: [`3a35c8cea4e4669b2d69e76207efe35831ccba14`](https://github.com/NixOS/nixpkgs/commit/3a35c8cea4e4669b2d69e76207efe35831ccba14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a35c8cea4e4669b2d69e76207efe35831ccba14..pull/595712/head))
+Merge: [`875fd06a89e218820a85b581952a0061a0e66252`](https://github.com/NixOS/nixpkgs/commit/875fd06a89e218820a85b581952a0061a0e66252)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/46490142915/attempts/1
+
 ---
- pkgs/by-name/cd/cdparanoia-iii/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/cd/cdparanoia-iii/package.nix b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-index 88b11e8aae98..a9300f498f3f 100644
---- a/pkgs/by-name/cd/cdparanoia-iii/package.nix
-+++ b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-${finalAttrs.version}.src.tgz";
--    sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
-+    hash = "sha256-AF20XvTuAX9cMuwST5E6BUbncBQmbGocUN+QKlX+ZN8=";
-   };
- 
-   patches =
-@@ -165,6 +165,9 @@ stdenv.mkDerivation (finalAttrs: {
-   #    scan_devices.o: file not recognized: file format not recognized
-   enableParallelBuilding = false;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://xiph.org/paranoia";
-     description = "Tool and library for reading digital audio from CDs";
+- frankenphp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- frankenphp
