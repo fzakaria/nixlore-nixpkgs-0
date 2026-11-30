@@ -1,17 +1,15 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.nvm: 2.2.18 -> 3.0.0
-Date: Mon, 30 Nov 2026 09:50:28 +0000
-Message-ID: <595442.r6109945419@nixpkgs.nixlore.dev>
-In-Reply-To: <595442@nixpkgs.nixlore.dev>
-References: <595442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.mypy-boto3-*: updates
+Date: Mon, 30 Nov 2026 09:50:56 +0000
+Message-ID: <595438.merged.1796032256@nixpkgs.nixlore.dev>
+In-Reply-To: <595438@nixpkgs.nixlore.dev>
+References: <595438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595442#pullrequestreview-6109945419
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595438
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pta2002 <pta2002@users.noreply.github.com>
+Merged into master as f4b2b6f0090022fe8bf2c525bcb5b0296bff5eb5.
