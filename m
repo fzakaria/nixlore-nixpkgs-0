@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "link00000000" <link00000000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.mautrix: 0.21.0 -> 0.21.1
-Date: Mon, 30 Nov 2026 19:32:49 +0000
-Message-ID: <595509.merged.1796067169@nixpkgs.nixlore.dev>
-In-Reply-To: <595509@nixpkgs.nixlore.dev>
-References: <595509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcon-cli: 1.7.7 -> 1.10.0
+Date: Mon, 30 Nov 2026 19:39:58 +0000
+Message-ID: <595526.c7289751171@nixpkgs.nixlore.dev>
+In-Reply-To: <595526@nixpkgs.nixlore.dev>
+References: <595526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595509
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595526#issuecomment-7289751171
+X-GitHub-Login: link00000000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5d2a3b602371a90ec638756b7a6ff9893e8c8b1e.
+@NixOS/nixpkgs-merge-bot merge
