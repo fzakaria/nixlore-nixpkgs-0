@@ -1,41 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "micheljung" <micheljung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zwave-js-ui: 11.27.0 -> 11.27.1
-Date: Mon, 30 Nov 2026 12:38:49 +0000
-Message-ID: <595544.patch.6186eb9463eb@nixpkgs.nixlore.dev>
-In-Reply-To: <595544@nixpkgs.nixlore.dev>
-References: <595544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tagmail: init at 0.6.0
+Date: Mon, 30 Nov 2026 12:42:08 +0000
+Message-ID: <595545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595544/commits/6186eb9463eb6be80ab7efc381612858968a5248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595545
+X-GitHub-Login: micheljung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
-index 1b6dc60330c9..c93804b5afc4 100644
---- a/pkgs/by-name/zw/zwave-js-ui/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
-@@ -7,15 +7,15 @@
- 
- buildNpmPackage rec {
-   pname = "zwave-js-ui";
--  version = "11.27.0";
-+  version = "11.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = "zwave-js-ui";
-     tag = "v${version}";
--    hash = "sha256-w2kBewJ/mj9cUW3eh/KUPQKmBJtHkIipQ3RYDxr4/Qo=";
-+    hash = "sha256-bzjtrs4lk9z9SKskIhB+j7lPxsI0QChG65s/WDMMDbc=";
-   };
--  npmDepsHash = "sha256-fHxL4/8TUGOmNfxFfTu9gp6QtkuXhmqf8EMQOh7HV0k=";
-+  npmDepsHash = "sha256-2p5K2bXizIj+Nm5FljDOWSfL2YUe4fl/FXDbuaHcLb4=";
- 
-   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
- 
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595545
+base-commit: ca754bde9277dab4f3f654a09eea3d45e573f69d
