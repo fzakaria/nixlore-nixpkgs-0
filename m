@@ -1,30 +1,25 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.proton-vpn-api-core: add schembriaiden as maintainer
-Date: Mon, 30 Nov 2026 11:34:41 +0000
-Message-ID: <595520.patch.72c491446e2b@nixpkgs.nixlore.dev>
-In-Reply-To: <595520@nixpkgs.nixlore.dev>
-References: <595520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: add patch to fix CVE-2026-115905
+Date: Mon, 30 Nov 2026 11:37:41 +0000
+Message-ID: <595484.rc4738607244@nixpkgs.nixlore.dev>
+In-Reply-To: <595484.patch.eab6a057c1ef@nixpkgs.nixlore.dev>
+References: <595484@nixpkgs.nixlore.dev> <595484.patch.eab6a057c1ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595520/commits/72c491446e2bc2cc366205a677518b2c1f2ecef8
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595484#discussion_r4738607244
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proton-vpn-api-core/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+> @@ -26,7 +26,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
+>    };
+>  
+> -  cargoHash = "sha256-ZyxYe7O+XDcSuWGBACv3F8FNmdCfHwVUrwx34E1a5es=";
+> +  cargoPatches = [
+> +    # Upgrade the zip crate to at least version 9.1 due to several CVEs
+> +    ./fix-for-CVE-2026-115905.patch
 
-diff --git a/pkgs/development/python-modules/proton-vpn-api-core/default.nix b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-index 816b71b32e89..5c38f9de1e32 100644
---- a/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-@@ -198,6 +198,7 @@ buildPythonPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       anthonyroussel
-       rapiteanu
-+      schembriaiden
-     ];
-   };
- })
+How about using `fetchpatch` with a link to your openSUSE patch instead of vendoring it here?
