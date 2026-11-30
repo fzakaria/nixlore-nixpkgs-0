@@ -1,32 +1,76 @@
-From: "BeatLink" <47278150+BeatLink@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages: set runpath on nvidia_drv.so
-Date: Mon, 30 Nov 2026 13:04:52 +0000
-Message-ID: <595555.patch.8661d2e9f5a3@nixpkgs.nixlore.dev>
-In-Reply-To: <595555@nixpkgs.nixlore.dev>
-References: <595555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.27.0 -> 11.27.1
+Date: Mon, 30 Nov 2026 13:05:32 +0000
+Message-ID: <595544.c7279344040@nixpkgs.nixlore.dev>
+In-Reply-To: <595544@nixpkgs.nixlore.dev>
+References: <595544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595555/commits/8661d2e9f5a3a3fb3f329b2b298db26123f93fca
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595544#issuecomment-7279344040
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
----
- pkgs/os-specific/linux/nvidia-x11/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 65daf1afebb4..5ae6e8c0f989 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -146,7 +146,7 @@ installPhase() {
-     fi
- 
-     # All libs except GUI-only are installed now, so fixup them.
--    for libname in $(find "$out/lib/" $(test -n "$lib32" && echo "$lib32/lib/") $(test -n "$bin" && echo "$bin/lib/") -name '*.so.*')
-+    for libname in $(find "$out/lib/" $(test -n "$lib32" && echo "$lib32/lib/") $(test -n "$bin" && echo "$bin/lib/") -type f -name '*.so*')
-     do
-       # I'm lazy to differentiate needed libs per-library, as the closure is the same.
-       # Unfortunately --shrink-rpath would strip too much.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 595544`
+Commit: [`6186eb9463eb6be80ab7efc381612858968a5248`](https://github.com/NixOS/nixpkgs/commit/6186eb9463eb6be80ab7efc381612858968a5248) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6186eb9463eb6be80ab7efc381612858968a5248..pull/595544/head))
+Merge: [`bbfb0244b1a6b57c25a75f151edd346e67ef8712`](https://github.com/NixOS/nixpkgs/commit/bbfb0244b1a6b57c25a75f151edd346e67ef8712)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46424214669/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/y5c99a36y2552025lbsyjbhzzar1a7rd-zwave-js-ui-11.27.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/g8psg0pf6cckg3igg3xxpn0z14p6fhsb-zwave-js-ui-11.27.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/nnbhfyyb99vijhmrhbrlx5sqvpg9wlsi-zwave-js-ui-11.27.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zwave-js-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zwave-js-ui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zwave-js-ui
