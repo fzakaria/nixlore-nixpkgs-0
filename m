@@ -1,65 +1,59 @@
-From: "CoderDayton" <CoderDayton@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nightcap: init at 0.6.0
-Date: Sun, 29 Nov 2026 18:22:54 +0000
-Message-ID: <595036.r6104174799@nixpkgs.nixlore.dev>
-In-Reply-To: <595036@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unfold: 1.0.4 -> 1.0.5
+Date: Mon, 30 Nov 2026 00:04:57 +0000
+Message-ID: <595035.c7264951678@nixpkgs.nixlore.dev>
+In-Reply-To: <595035@nixpkgs.nixlore.dev>
+References: <595035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#pullrequestreview-6104174799
-X-GitHub-Login: CoderDayton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595035#issuecomment-7264951678
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few things I noticed comparing this with our packaging/nix/package.nix. It builds as is, so none of these are blocking.
+## :white_check_mark: `nixpkgs-review` result
 
-1. Use the pinned Vulkan-Headers submodule instead of nixpkgs' vulkan-headers. v0.5.5 pins 1.4.356, while nixpkgs is at 1.4.363 and will keep moving:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-```diff
-   src = fetchFromGitHub {
-     owner = "CoderDayton";
-     repo = "nightcap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XcOjHjJahXudeiIZswh8utAvpW42tBFoC/luDeqsOLc=";
-+    fetchSubmodules = true;
-+    hash = lib.fakeHash;
-   };
--
--  preConfigure = ''
--    rm -rf third_party/Vulkan-Headers
--    cp -r --no-preserve=mode ${vulkan-headers.src} third_party/Vulkan-Headers
--  '';
+Command: `nixpkgs-review pr 595035`
+Commit: [`241c3fab441cb6cb91fd9d920635d052e0275691`](https://github.com/NixOS/nixpkgs/commit/241c3fab441cb6cb91fd9d920635d052e0275691) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/241c3fab441cb6cb91fd9d920635d052e0275691..pull/595035/head))
+Merge: [`28afda9fb99e43890ebcc5927c879d62b77215cc`](https://github.com/NixOS/nixpkgs/commit/28afda9fb99e43890ebcc5927c879d62b77215cc)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46326532986/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/m4235bf5vibngkrjxz3xsrbrh3k39j5z-unfold-1.0.5
 ```
-
-2. With __structuredAttrs, a top-level NIX_CFLAGS_COMPILE isn't exported, so it should go under env:
-
-```diff
--  NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
-+  env.NIX_CFLAGS_COMPILE = "-I${libutf8proc}/include/libutf8proc";
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/hddkh7xsqw3vb1drznw9nry4n9xqyblx-unfold-1.0.5
 ```
+---
+### `x86_64-linux`
 
-3. The fixupPhase override skips the standard fixup (strip, RPATH shrinking, patchShebangs). It can be dropped, since nixpkgs doesn't install license files:
+  :white_check_mark: 1 package built:
 
-```diff
--  fixupPhase = ''
--    install -Dm644 ${finalAttrs.src}/LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"
--  '';
-```
+- unfold
 
-4. Nightcap is Linux only, so platforms.unix would make Hydra try darwin:
+---
+### `aarch64-linux`
 
-```diff
--  meta = with lib; {
-+  meta = {
-     ...
--    license = licenses.asl20;
--    platforms = platforms.unix;
-+    license = lib.licenses.asl20;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-```
+  :white_check_mark: 1 package built:
 
-Smaller: repo = "nightcap" reads clearer than "${finalAttrs.pname}". I've made the same fixup and platforms fixes in our package.nix.
+- unfold
