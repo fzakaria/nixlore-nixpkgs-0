@@ -1,35 +1,24 @@
-From: "LuckShiba" <luckshiba@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flatpak: add luckshiba to maintainers
-Date: Mon, 30 Nov 2026 19:43:38 +0000
-Message-ID: <595755.patch.4bb395542106@nixpkgs.nixlore.dev>
-In-Reply-To: <595755@nixpkgs.nixlore.dev>
-References: <595755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] flatpak: 1.18.4 -> 1.18.6, adopt
+Date: Mon, 30 Nov 2026 19:43:48 +0000
+Message-ID: <595756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595755/commits/4bb39554210620f91179ad9ba9ee627e07ac6264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595756
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3be830eb64a19f4c2ac8cb7625c6a6b489907abb)
----
- pkgs/by-name/fl/flatpak/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595692.
 
-diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-index 87dc2226d9b3..e08dcdc36029 100644
---- a/pkgs/by-name/fl/flatpak/package.nix
-+++ b/pkgs/by-name/fl/flatpak/package.nix
-@@ -296,7 +296,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://flatpak.org/";
-     changelog = "https://github.com/flatpak/flatpak/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.lgpl21Plus;
--    maintainers = with lib.maintainers; [ getchoo ];
-+    maintainers = with lib.maintainers; [
-+      getchoo
-+      luckshiba
-+    ];
-     mainProgram = "flatpak";
-     platforms = lib.platforms.linux;
-     pkgConfigModules = [ "flatpak" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595756
+base-commit: 66842ab9a33cf1958466c63157b183c389944547
