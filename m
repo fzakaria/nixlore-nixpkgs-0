@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vice-x128: 0-unstable-2026-11-09 -> 0-unstable-2026-11-28
-Date: Mon, 30 Nov 2026 17:10:33 +0000
-Message-ID: <595674.patch.4dd29f839108@nixpkgs.nixlore.dev>
-In-Reply-To: <595674@nixpkgs.nixlore.dev>
-References: <595674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] miniflux: 2.3.5 -> 2.3.6
+Date: Mon, 30 Nov 2026 17:11:30 +0000
+Message-ID: <595664.c7285862570@nixpkgs.nixlore.dev>
+In-Reply-To: <595664@nixpkgs.nixlore.dev>
+References: <595664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595674/commits/4dd29f83910838c3e9090a6cb9aff96f66ff7d1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595664#issuecomment-7285862570
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/vice.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/vice.nix b/pkgs/by-name/li/libretroPackages/cores/vice.nix
-index e1a6b9e9c2b5..e0d833434611 100644
---- a/pkgs/by-name/li/libretroPackages/cores/vice.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/vice.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "vice-${type}";
--  version = "0-unstable-2026-11-09";
-+  version = "0-unstable-2026-11-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "vice-libretro";
--    rev = "76cde0b2cc4e52106618f2cc5d9d1112d9205c89";
--    hash = "sha256-taVseLw61F/qmSj7Mpoll/h9mxf5mAcW8nCSsy47dBg=";
-+    rev = "9dba3735d988a857a596cabcc0281ad20bcc90e4";
-+    hash = "sha256-1VHDhLErBtWrJ7epCw9ZjKQLSr/AWExGV5NVn7zelAU=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595664 --additional-package miniflux.tests`
+Commit: `67e68ec9d4b1972939b354cf5aaca5a99cf7f678`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- miniflux.tests
+
+  ✅ 1 package built:
+
+- miniflux
