@@ -1,51 +1,44 @@
-From: "Blind-Guess-Senior" <Blind-Guess-Senior@users.noreply.github.com>
+From: "Blind Guess Senior" <94767867+Blind-Guess-Senior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-musicfox: 5.1.0 -> 5.2.1
-Date: Mon, 30 Nov 2026 08:21:27 +0000
-Message-ID: <595456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-musicfox: 5.1.0 -> 5.2.1
+Date: Mon, 30 Nov 2026 08:21:28 +0000
+Message-ID: <595456.patch.50303fb136e2@nixpkgs.nixlore.dev>
+In-Reply-To: <595456@nixpkgs.nixlore.dev>
+References: <595456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595456/commits/50303fb136e2c3c83001c852230629db918fded4
 X-GitHub-Login: Blind-Guess-Senior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Netease Cloud Music had changed their api, so go-musicfox in old version cannot work. The new version had fixed this api issue.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595456
-base-commit: 7ea2d825baaf90f11b118c95fe31188e7fb0455f
+ pkgs/by-name/go/go-musicfox/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-musicfox/package.nix b/pkgs/by-name/go/go-musicfox/package.nix
+index a1fb200e0e37..4553f71392e9 100644
+--- a/pkgs/by-name/go/go-musicfox/package.nix
++++ b/pkgs/by-name/go/go-musicfox/package.nix
+@@ -11,18 +11,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-musicfox";
+-  version = "5.1.0";
++  version = "5.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "go-musicfox";
+     repo = "go-musicfox";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-gM3gnUbevPSa2gmiC0DGYPrVRtwHF2TQB0Hu99ISVU8=";
++    hash = "sha256-YGMHA7IRvReKO8PKlqKsMvWXsjDDq9Ym6WGWiSURORM=";
+   };
+ 
+   deleteVendor = true;
+ 
+-  vendorHash = "sha256-+lmsd7fqdlKxxXGh6Zwl9xtNXPZrR3xqgROzI9L4xls=";
++  vendorHash = "sha256-g7CzKiukHY4DrUKDMinpYmuhGE27g5QFVYgvXyaQsQ4=";
+ 
+   subPackages = [ "cmd/musicfox.go" ];
+ 
