@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.aws-neuronx: init at 2.31.7.0
-Date: Mon, 30 Nov 2026 03:23:46 +0000
-Message-ID: <586154.c7267855250@nixpkgs.nixlore.dev>
-In-Reply-To: <586154@nixpkgs.nixlore.dev>
-References: <586154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_qui_1.26.0_=E2=86=92_1.35.0?=
+Date: Mon, 30 Nov 2026 09:52:01 +0000
+Message-ID: <586111.c7274793556@nixpkgs.nixlore.dev>
+In-Reply-To: <586111@nixpkgs.nixlore.dev>
+References: <586111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586154#issuecomment-7267855250
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586111#issuecomment-7274793556
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595346
+Working on this in https://github.com/NixOS/nixpkgs/pull/592503, pending approval.
