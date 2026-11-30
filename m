@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: backport upstream MR 9852 to enable Wayland session restore
-Date: Mon, 30 Nov 2026 15:34:31 +0000
-Message-ID: <595613.reopened.1796052871@nixpkgs.nixlore.dev>
-In-Reply-To: <595613@nixpkgs.nixlore.dev>
-References: <595613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.11.12 -> 26.11.26
+Date: Mon, 30 Nov 2026 15:34:46 +0000
+Message-ID: <595621.c7283226180@nixpkgs.nixlore.dev>
+In-Reply-To: <595621@nixpkgs.nixlore.dev>
+References: <595621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595613
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595621#issuecomment-7283226180
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `69214061cc341dd581b36cf27e7a77f48081fd87`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lockbook-desktop
