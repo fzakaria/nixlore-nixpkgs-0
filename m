@@ -1,24 +1,54 @@
-From: "danberdev" <danberdev@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hp-unified-linux-driver: add passthru for sane
-Date: Mon, 30 Nov 2026 09:42:07 +0000
-Message-ID: <595480.rc4737305507@nixpkgs.nixlore.dev>
-In-Reply-To: <595480.rc4737277109@nixpkgs.nixlore.dev>
-References: <595480@nixpkgs.nixlore.dev> <595480.rc4737277109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.11] podman: 6.1.4 -> 6.2.1
+Date: Mon, 30 Nov 2026 09:46:40 +0000
+Message-ID: <595483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595480#discussion_r4737305507
-X-GitHub-Login: danberdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595483
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
-> @@ -137,6 +137,8 @@ stdenv.mkDerivation {
->      "smfpnetdiscovery"
->    ];
->  
-> +  passthru.saneBackendNames = [ "smfp" ];
+Changelog: https://github.com/podman-container-tools/podman/releases/tag/v6.2.0
+Changelog: https://github.com/podman-container-tools/podman/releases/tag/v6.2.1
 
-No, I maintain this package and I've specifically checked, that everything scans correctly.
+(cherry picked from commit a78e79bbd340e39e8ce495567d07934740580bb7)
 
-I own a funny HP printer, MFP 135r, that is actually a Samsung. HP rebranded their printer business after bying, but left all the underlying code the same, so it reuses the same drivers as Samsung printers, and even the names match. Only the commercial names differ :).
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595483
+base-commit: 8173e7d49e819765d662f6e7938900278caa2824
