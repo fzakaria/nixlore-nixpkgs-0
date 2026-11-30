@@ -1,31 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611291 -> 0.1.202611301
-Date: Mon, 30 Nov 2026 08:43:30 +0000
-Message-ID: <595436.c7273264287@nixpkgs.nixlore.dev>
-In-Reply-To: <595436@nixpkgs.nixlore.dev>
-References: <595436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] awscli: 1.44.21 -> 1.46.1
+Date: Mon, 30 Nov 2026 08:45:22 +0000
+Message-ID: <595462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595436#issuecomment-7273264287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #576559.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 595436`
-Commit: `0224c1b53e3e5caa4d790b157214c4e74b6d8664`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- prowler
+GitHub: https://github.com/NixOS/nixpkgs/pull/595462
+base-commit: f774d6274c342ef1038019b5aa8b066191483283
