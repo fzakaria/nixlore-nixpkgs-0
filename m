@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fasttransform: 0.0.5 -> 0.0.6
-Date: Mon, 30 Nov 2026 03:43:12 +0000
-Message-ID: <595354.patch.dee445cb798c@nixpkgs.nixlore.dev>
-In-Reply-To: <595354@nixpkgs.nixlore.dev>
-References: <595354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno-bin: 4.3.0 -> 4.4.0
+Date: Mon, 30 Nov 2026 03:43:28 +0000
+Message-ID: <595350.c7268140415@nixpkgs.nixlore.dev>
+In-Reply-To: <595350@nixpkgs.nixlore.dev>
+References: <595350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595354/commits/dee445cb798cdacaaf8e12702a1ba37b6ffd5c1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595350#issuecomment-7268140415
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fasttransform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fasttransform/default.nix b/pkgs/development/python-modules/fasttransform/default.nix
-index c5ea515c7708..abbd84dc2531 100644
---- a/pkgs/development/python-modules/fasttransform/default.nix
-+++ b/pkgs/development/python-modules/fasttransform/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fasttransform";
--  version = "0.0.5";
-+  version = "0.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fasttransform";
-     tag = finalAttrs.version;
--    hash = "sha256-hGIbUzKW1HevBPUeh536nRoO2d48yPweurj4ozYxLr4=";
-+    hash = "sha256-08DgFIBFRAwXSFiWeXmlDG8KeQ7xTqx9X++U8rlOvGs=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595350`
+Commit: [`a944bb94272864acfc54895178b470ca6034192a`](https://github.com/NixOS/nixpkgs/commit/a944bb94272864acfc54895178b470ca6034192a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a944bb94272864acfc54895178b470ca6034192a..pull/595350/head))
+Merge: [`c980f5751d4e0fe1903e94a025c4bf30f11cffb3`](https://github.com/NixOS/nixpkgs/commit/c980f5751d4e0fe1903e94a025c4bf30f11cffb3)
+
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/46348527221/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bruno-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bruno-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- bruno-bin
