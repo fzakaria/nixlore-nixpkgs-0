@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] why3: 1.8.2 -> 1.9.0
-Date: Mon, 30 Nov 2026 12:21:44 +0000
-Message-ID: <595498.merged.1796041304@nixpkgs.nixlore.dev>
-In-Reply-To: <595498@nixpkgs.nixlore.dev>
-References: <595498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] why3: 1.8.2 -> 1.9.0
+Date: Mon, 30 Nov 2026 12:22:05 +0000
+Message-ID: <595536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595498
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595536
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45582d0a03b168c07a2e20b57bdc8bef6a687fe8.
+Bot-based backport to `release-26.11`, triggered by a label in #595498.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595536
+base-commit: 1b9b666bda5c1cb3391b3f763dfa88b50c7eb80a
