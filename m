@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/immich: add machine-learning.{host,port} options
-Date: Mon, 30 Nov 2026 20:23:09 +0000
-Message-ID: <595291.rc4744991089@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 20:25:42 +0000
+Message-ID: <595291.rc4745022541@nixpkgs.nixlore.dev>
 In-Reply-To: <595291.rc4733856950@nixpkgs.nixlore.dev>
 References: <595291@nixpkgs.nixlore.dev> <595291.rc4733856950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595291#discussion_r4744991089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595291#discussion_r4745022541
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,8 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +        IMMICH_MACHINE_LEARNING_URL = "http://${
 > +          if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
 
-Actually, I'm a little worried about this thinking about it again. What if someone sets
+In particular, is there any scenario where setting `IMMICH_MACHINE_LEARNING_URL` to something other than
 ```nix
-services.immich.machine-learning.host = "0.0.0.0"
+IMMICH_MACHINE_LEARNING_URL = "http://localhost:${toString cfg.machine-learning.port}"
 ```
-?
+makes sense?
+The only one I can think of is if you want to use the machine learning server on two different Immich instances but only want to listen on some VPN interface.
