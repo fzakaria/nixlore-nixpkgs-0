@@ -1,37 +1,25 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pycurl: fix cross compilation
-Date: Mon, 30 Nov 2026 20:55:39 +0000
-Message-ID: <572633.c7291665509@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 21:06:22 +0000
+Message-ID: <572633.c7291922926@nixpkgs.nixlore.dev>
 In-Reply-To: <572633@nixpkgs.nixlore.dev>
 References: <572633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572633#issuecomment-7291665509
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572633#issuecomment-7291922926
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Did you test this with binfmt turned on, because it fails for me?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+```
+armv7l-unknown-linux-gnueabihf-gcc -shared -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-armv7l-unknown-linux-gnueabihf-1.0.8/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-armv7l-unknown-linux-gnueabihf-3.8.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-minimal-armv7l-unknown-linux-gnueabihf-2.42.4-lib/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-armv7l-unknown-linux-gnueabihf-6.6/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-armv7l-unknown-linux-gnueabihf-5.8.4/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-armv7l-unknown-linux-gnueabihf-3.5.9/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-armv7l-unknown-linux-gnueabihf-3.54.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpdecimal-armv7l-unknown-linux-gnueabihf-4.0.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-armv7l-unknown-linux-gnueabihf-2.10.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-armv7l-unknown-linux-gnueabihf-1.4/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zstd-armv7l-unknown-linux-gnueabihf-1.5.7/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bluez-headers-armv7l-unknown-linux-gnueabihf-5.87/lib -L/nix/store/mj83hzb1kqdhqhy1zs0n48rzp26nhhvc-tzdata-armv7l-unknown-linux-gnueabihf-2026f/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-armv7l-unknown-linux-gnueabihf-1.26-lib/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-armv7l-unknown-linux-gnueabihf-8.3p3/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-armv7l-unknown-linux-gnueabihf-1.0.8/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-armv7l-unknown-linux-gnueabihf-3.8.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-util-linux-minimal-armv7l-unknown-linux-gnueabihf-2.42.4-lib/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-armv7l-unknown-linux-gnueabihf-6.6/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-armv7l-unknown-linux-gnueabihf-5.8.4/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-armv7l-unknown-linux-gnueabihf-3.5.9/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-armv7l-unknown-linux-gnueabihf-3.54.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpdecimal-armv7l-unknown-linux-gnueabihf-4.0.1/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-armv7l-unknown-linux-gnueabihf-2.10.0/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-armv7l-unknown-linux-gnueabihf-1.4/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zstd-armv7l-unknown-linux-gnueabihf-1.5.7/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bluez-headers-armv7l-unknown-linux-gnueabihf-5.87/lib -L/nix/store/mj83hzb1kqdhqhy1zs0n48rzp26nhhvc-tzdata-armv7l-unknown-linux-gnueabihf-2026f/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-armv7l-unknown-linux-gnueabihf-1.26-lib/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-armv7l-unknown-linux-gnueabihf-8.3p3/lib build/temp.linux-armv7l-cpython-314/src/docstrings.o build/temp.linux-armv7l-cpython-314/src/easy.o build/temp.linux-armv7l-cpython-314/src/easycb.o build/temp.linux-armv7l-cpython-314/src/easyinfo.o build/temp.linux-armv7l-cpython-314/src/easyopt.o build/temp.linux-armv7l-cpython-314/src/easyperform.o build/temp.linux-armv7l-cpython-314/src/easyws.o build/temp.linux-armv7l-cpython-314/src/mime.o build/temp.linux-armv7l-cpython-314/src/module.o build/temp.linux-armv7l-cpython-314/src/multi.o build/temp.linux-armv7l-cpython-314/src/oscompat.o build/temp.linux-armv7l-cpython-314/src/pythoncompat.o build/temp.linux-armv7l-cpython-314/src/share.o build/temp.linux-armv7l-cpython-314/src/stringcompat.o build/temp.linux-armv7l-cpython-314/src/threadsupport.o build/temp.linux-armv7l-cpython-314/src/util.o -L/nix/store/2lqi7mplj6pnns70jgc17wlx8smj20zn-curl-8.23.0/lib -L/nix/store/dcip2d9b5hwgpnbh9y846v7shm2ilab9-python3-armv7l-unknown-linux-gnueabihf-3.14.10/lib -lssl -lcrypto -lcurl -o build/lib.linux-armv7l-cpython-314/pycurl.cpython-314-arm-linux-gnueabihf.so
+/nix/store/2lqi7mplj6pnns70jgc17wlx8smj20zn-curl-8.23.0/lib/libcurl.so: file not recognized: file format not recognized
+collect2: error: ld returned 1 exit status
+error: command '/nix/store/cm1apvb0yia90ncvqs9skdzwpl8w24nn-armv7l-unknown-linux-gnueabihf-gcc-wrapper-16.2.0/bin/armv7l-unknown-linux-gnueabihf-gcc' failed with exit code 1
 
-Command: `nixpkgs-review pr 572633 -p python3Packages.pycurl`
-Commit: [`67c2f1586d9508c3b3f08144665278e34159a3b2`](https://github.com/NixOS/nixpkgs/commit/67c2f1586d9508c3b3f08144665278e34159a3b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67c2f1586d9508c3b3f08144665278e34159a3b2..pull/572633/head))
-Merge: [`69d39928bee9637963eb7ba7f2acac3fe63a9f8e`](https://github.com/NixOS/nixpkgs/commit/69d39928bee9637963eb7ba7f2acac3fe63a9f8e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46510630182/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.pycurl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.pycurl
+TIP pass --env-dir and --sdist-extract-dir to keep the build environment and sources, then see https://build.pypa.io/en/stable/how-to/troubleshooting.html#debug-a-failed-build for help debugging a failed build
+ERROR Backend subprocess exited when trying to invoke build_wheel
+```
