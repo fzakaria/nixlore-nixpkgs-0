@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyxel: 3.0.1 -> 3.0.4
-Date: Mon, 30 Nov 2026 11:24:30 +0000
-Message-ID: <594077.merged.1796037870@nixpkgs.nixlore.dev>
-In-Reply-To: <594077@nixpkgs.nixlore.dev>
-References: <594077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: 1.18.1 -> 1.19.1
+Date: Mon, 30 Nov 2026 14:04:07 +0000
+Message-ID: <594062.r6113577859@nixpkgs.nixlore.dev>
+In-Reply-To: <594062@nixpkgs.nixlore.dev>
+References: <594062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594077
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594062#pullrequestreview-6113577859
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14275cb301a739764d4cc3b0981b567686e677e6.
+Approved.
+
+Reviewed-by: xgroleau <xgroleau@users.noreply.github.com>
