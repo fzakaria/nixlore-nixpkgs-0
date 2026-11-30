@@ -1,49 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/66] staging-nixos merge for 2026-11-30
-Date: Mon, 30 Nov 2026 12:36:49 +0000
-Message-ID: <595541@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/66] nsncd: 1.5.3 -> 1.6.0
+Date: Mon, 30 Nov 2026 12:36:50 +0000
+Message-ID: <595541.patch.61311d0d79cc@nixpkgs.nixlore.dev>
+In-Reply-To: <595541@nixpkgs.nixlore.dev>
+References: <595541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/61311d0d79ccc57b0b8d0882d7a1dcd70dafd733
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595541
-base-commit: cf298dce48f143a307584d4a90480bdfbf4b382c
+ pkgs/by-name/ns/nsncd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
+index dbd5f8d491c5..c3419666171e 100644
+--- a/pkgs/by-name/ns/nsncd/package.nix
++++ b/pkgs/by-name/ns/nsncd/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "1.5.3";
++  version = "1.6.0";
+ in
+ 
+ rustPlatform.buildRustPackage {
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
+     owner = "twosigma";
+     repo = "nsncd";
+     tag = "v${version}";
+-    hash = "sha256-CyZlvyD8PDPxnIGoQrOvx++GLNBatqfM9c+Ekt0PXHs=";
++    hash = "sha256-elgxyR+/5CGoDusOqU73FCn++h7/HzMKE9luLBkdsv4=";
+   };
+ 
+-  cargoHash = "sha256-MC/WMnBrUr16tOhtP9ueHNLb2cLT8o3A6kwWOWLvFPk=";
++  cargoHash = "sha256-5LKWWrYelUInod6zeGcI0oE1an6lhMmTjaVHQHWBqi8=";
+ 
+   checkFlags = [
+     # Relies on the test environment to be able to resolve "localhost"
