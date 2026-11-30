@@ -1,46 +1,24 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniflux: 2.3.5 -> 2.3.6
-Date: Mon, 30 Nov 2026 16:53:56 +0000
-Message-ID: <595664.patch.67e68ec9d4b1@nixpkgs.nixlore.dev>
-In-Reply-To: <595664@nixpkgs.nixlore.dev>
-References: <595664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.29.0 -> 1.30.0
+Date: Mon, 30 Nov 2026 16:54:54 +0000
+Message-ID: <595665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595664/commits/67e68ec9d4b1972939b354cf5aaca5a99cf7f678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595665
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/miniflux/v2/compare/2.3.5...2.3.6
+Bot-based backport to `release-26.05`, triggered by a label in #595515.
 
-Changelog: https://miniflux.app/releases/2.3.6.html
-(cherry picked from commit e3d558564d80b39dddafbf878039c65bc0439085)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/mi/miniflux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 12ed9213ae46..1de1340ec2ed 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "miniflux";
--  version = "2.3.5";
-+  version = "2.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     tag = finalAttrs.version;
--    hash = "sha256-qia5Xnmku0w6o2UVfxKvAHicF/1pAKcXIfQf8A/wmVM=";
-+    hash = "sha256-bNy2ARqMTWJBjbEm/8ioJ0EQHPN8UKbWChP3VU/ETO0=";
-   };
- 
--  vendorHash = "sha256-st4lJ12JwHv1AwxNEEzus+8GkDn5C3bmBJjJtzVt1v0=";
-+  vendorHash = "sha256-LaDqhRy/f9psuOXSLvl0kFOAiaBsIMBoNZsNUKDvYBw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/595665
+base-commit: 18b29685633d8d610a39022f367ac64b60d6aa24
