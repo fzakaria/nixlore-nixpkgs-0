@@ -1,13 +1,13 @@
-From: "djcopley" <djcopley@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastlane: 2.240.1 -> 2.242.0
-Date: Mon, 30 Nov 2026 04:19:06 +0000
-Message-ID: <595309.c7268665326@nixpkgs.nixlore.dev>
-In-Reply-To: <595309@nixpkgs.nixlore.dev>
-References: <595309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interstellar: 0.11.4 -> 0.12.0
+Date: Mon, 30 Nov 2026 04:22:42 +0000
+Message-ID: <595323.c7268721195@nixpkgs.nixlore.dev>
+In-Reply-To: <595323@nixpkgs.nixlore.dev>
+References: <595323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595309#issuecomment-7268665326
-X-GitHub-Login: djcopley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595323#issuecomment-7268721195
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 595309`
-Commit: `e4fafe6bde7a38625b908e022e8629bc54af7d6d`
+Command: `nixpkgs-review pr 595323`
+Commit: `8eacd7ccd168ab762d8857703e604d7fd572b090`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- fastlane
+- interstellar
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
   ✅ 1 package built:
 
-- fastlane
+- interstellar
