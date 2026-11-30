@@ -1,17 +1,25 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "janvhs" <janvhs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
-Date: Mon, 30 Nov 2026 11:37:52 +0000
-Message-ID: <595488.r6111466306@nixpkgs.nixlore.dev>
-In-Reply-To: <595488@nixpkgs.nixlore.dev>
-References: <595488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: add patch to fix CVE-2026-115905
+Date: Mon, 30 Nov 2026 11:38:16 +0000
+Message-ID: <595484.rc4738613061@nixpkgs.nixlore.dev>
+In-Reply-To: <595484.rc4738607244@nixpkgs.nixlore.dev>
+References: <595484@nixpkgs.nixlore.dev> <595484.rc4738607244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#pullrequestreview-6111466306
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595484#discussion_r4738613061
+X-GitHub-Login: janvhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 25846 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+> @@ -26,7 +26,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
+>    };
+>  
+> -  cargoHash = "sha256-ZyxYe7O+XDcSuWGBACv3F8FNmdCfHwVUrwx34E1a5es=";
+> +  cargoPatches = [
+> +    # Upgrade the zip crate to at least version 9.1 due to several CVEs
+> +    ./fix-for-CVE-2026-115905.patch
+
+It's behind a bot challenge :/// and I made the mistake of committing the spec file update and the patch into a single commit
