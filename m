@@ -1,27 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "imsuck" <imsuck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: fix build with cuda 12
-Date: Mon, 30 Nov 2026 04:48:33 +0000
-Message-ID: <594899.c7269100158@nixpkgs.nixlore.dev>
-In-Reply-To: <594899@nixpkgs.nixlore.dev>
-References: <594899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mouseless: 0.2.0 -> 0.4.0; add ulysseszhan to maintainers
+Date: Mon, 30 Nov 2026 06:31:43 +0000
+Message-ID: <594898.r6107790379@nixpkgs.nixlore.dev>
+In-Reply-To: <594898@nixpkgs.nixlore.dev>
+References: <594898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594899#issuecomment-7269100158
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594898#pullrequestreview-6107790379
+X-GitHub-Login: imsuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good.
 
-Command: `nixpkgs-review pr 594899 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --additional-package cudaPackages_12.pkgs.libfabric`
-Commit: `57decd394a400b27bfae2c3a3bd439d561311405`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cudaPackages_12.pkgs.libfabric
+Reviewed-by: imsuck <imsuck@users.noreply.github.com>
