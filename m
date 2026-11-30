@@ -1,54 +1,57 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruno-bin: 4.3.0 -> 4.4.0
-Date: Mon, 30 Nov 2026 03:35:38 +0000
-Message-ID: <595350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruno-bin: 4.3.0 -> 4.4.0
+Date: Mon, 30 Nov 2026 03:35:39 +0000
+Message-ID: <595350.patch.a944bb942728@nixpkgs.nixlore.dev>
+In-Reply-To: <595350@nixpkgs.nixlore.dev>
+References: <595350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595350/commits/a944bb94272864acfc54895178b470ca6034192a
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates bruno-bin from 4.3.0 to 4.4.0
-
 Changelog: https://github.com/usebruno/bruno/releases/tag/v4.4.0
-
-Upstream dropped `--no-sandbox` from the `Exec` line in the desktop file, so i adjusted the `substituteInPlace` pattern. the flag is still added by the wrapper.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595350
-base-commit: 6997c1d609252dc5cbac828e63990fe244bf68ae
+ pkgs/by-name/br/bruno-bin/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/br/bruno-bin/package.nix b/pkgs/by-name/br/bruno-bin/package.nix
+index 1ceadf7d4189..f63980659f21 100644
+--- a/pkgs/by-name/br/bruno-bin/package.nix
++++ b/pkgs/by-name/br/bruno-bin/package.nix
+@@ -13,20 +13,20 @@
+ 
+ let
+   pname = "bruno-bin";
+-  version = "4.3.0";
++  version = "4.4.0";
+ 
+   sources = {
+     x86_64-linux = {
+       url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x86_64_linux.AppImage";
+-      hash = "sha256-PDhrEAf2bYdcNKKlAgY/utZcZuN0CaMW6+UYeIsegLs=";
++      hash = "sha256-Sfmy5cVSo3UizK4kC/IruXgyEyFuOxlil1IoCOuxkfk=";
+     };
+     aarch64-linux = {
+       url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_arm64_linux.AppImage";
+-      hash = "sha256-YEjDrrdmB8cd91WN7qg8/vnTPPJKY9qefFJoqxnRNGk=";
++      hash = "sha256-JKFiYiwDUfegDyKgXqqg9ORK9S31+MjgfUd/oQhjN6A=";
+     };
+     aarch64-darwin = {
+       url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_arm64_mac.zip";
+-      hash = "sha256-jYenwh9cRyPSaXXBEEJZLVv1A+Hch6pbup6AZ+VR0tw=";
++      hash = "sha256-0tA5t4vZ9/OvYVxjaxbtDzp3uAcRZQFAQ8RtMCpdKJ4=";
+     };
+   };
+ 
+@@ -88,7 +88,7 @@ let
+ 
+       install -Dm444 ${finalAttrs.contents}/bruno.desktop $out/share/applications/bruno-bin.desktop
+       substituteInPlace $out/share/applications/bruno-bin.desktop \
+-        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=bruno-bin' \
++        --replace-fail 'Exec=AppRun' 'Exec=bruno-bin' \
+         --replace-fail 'Icon=bruno' 'Icon=bruno-bin'
+ 
+       for icon in ${finalAttrs.contents}/usr/share/icons/hicolor/*/apps/bruno.png; do
