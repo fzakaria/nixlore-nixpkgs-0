@@ -1,27 +1,24 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: add patch to fix CVE-2026-115905
-Date: Mon, 30 Nov 2026 12:13:16 +0000
-Message-ID: <595484.c7278126862@nixpkgs.nixlore.dev>
-In-Reply-To: <595484@nixpkgs.nixlore.dev>
-References: <595484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.mailparse: 3.2.0 -> 3.2.1
+Date: Mon, 30 Nov 2026 12:17:59 +0000
+Message-ID: <595535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595484#issuecomment-7278126862
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #595435.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 595484`
-Commit: `eab6a057c1efca9f16f8d157bc96d85f7c313630`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- gleam
+GitHub: https://github.com/NixOS/nixpkgs/pull/595535
+base-commit: 9c12087984eb087b02ee7035e9cee3d2ef7acaef
