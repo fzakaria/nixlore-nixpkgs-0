@@ -1,19 +1,15 @@
-From: "Drackrath" <Drackrath@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.2
-Date: Mon, 30 Nov 2026 13:26:37 +0000
-Message-ID: <593389.c7279852539@nixpkgs.nixlore.dev>
-In-Reply-To: <593389@nixpkgs.nixlore.dev>
-References: <593389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docfx: dotnet 8 -> 10
+Date: Mon, 30 Nov 2026 13:39:21 +0000
+Message-ID: <593433.merged.1796045961@nixpkgs.nixlore.dev>
+In-Reply-To: <593433@nixpkgs.nixlore.dev>
+References: <593433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389#issuecomment-7279852539
-X-GitHub-Login: Drackrath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593433
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The steam-integration will not use umu for launching, rather it drives to use the linux-runtimes from the installed steam on host/wine to run those, since the manifests already configure the runtime aswell as keeping online-features working, since umu disables those because of its own architectural limitations.
-> 
-> Thanks for the clarification. I'll continue testing to see if I notice any odd behavior.
-
-I have a lot of open PR's that need to land. Testing on Beta v2 when its out would probably solve a lot of your questions.
+Merged into master as cd05d7df697f3d156a9136ba8dbff32930a90d68.
