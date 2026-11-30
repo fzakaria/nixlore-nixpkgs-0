@@ -1,35 +1,21 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Mon, 30 Nov 2026 13:57:37 +0000
-Message-ID: <552103.rc4740168285@nixpkgs.nixlore.dev>
-In-Reply-To: <552103.patch.8e63d639109e@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev> <552103.patch.8e63d639109e@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 14:16:26 +0000
+Message-ID: <552103.r6113340416@nixpkgs.nixlore.dev>
+In-Reply-To: <552103@nixpkgs.nixlore.dev>
+References: <552103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4740168285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#pullrequestreview-6113340416
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart/default.nix b/nixos/modules/services/mail/stalwart/default.nix
-> @@ -0,0 +1,449 @@
-> [...]
-> +            ];
-> +          EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
-> +          LoadCredential =
-> +            let
-> +              # default credentials for the admin user, might be overridden by an explicitly configured cred in cfg.credentials
-> +              adminCreds = lib.optionalAttrs cfg.admin.enable { "${cfg.admin.username}" = cfg.admin.username; };
-> +            in
-> +            lib.mapAttrsToList (key: value: "${key}:${value}") (adminCreds // cfg.credentials);
+Old text
+This ensures that updating credentials, for instance manually provided ACME certs, will trigger a reload of the service to use them.
 
-```suggestion
-          LoadCredential =
-            let
-              # default credentials for the admin user, might be overridden by an explicitly configured cred in cfg.credentials
-              adminCreds = lib.optionalAttrs cfg.admin.enable { "${cfg.admin.username}" = cfg.admin.username; };
-            in
-            lib.mapAttrsToList (key: value: "${key}:${value}") (adminCreds // cfg.credentials);
-          RefreshOnReload = "credentials";
-```
+https://github.com/stalwartlabs/stalwart/blob/main/resources/systemd/stalwart-mail.service#L15
+https://www.freedesktop.org/software/systemd/man/262/systemd.service.html#RefreshOnReload=
+
+Edit: Never mind, this won't work anyway unless you specify `security.acme.certs.${cfg.domain}.ReloadServices = ["stalwart.service"]`.
