@@ -1,28 +1,42 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nushellPlugins.dbus: 0.14.0 -> 0.1.0-unstable-2026-11-09
-Date: Mon, 30 Nov 2026 11:29:30 +0000
-Message-ID: <595518.patch.16b1ff77b7de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nushellPlugins.xdg: init at 0.1.0-unstable-2026-11-09
+Date: Mon, 30 Nov 2026 11:29:31 +0000
+Message-ID: <595518.patch.a09409b3074c@nixpkgs.nixlore.dev>
 In-Reply-To: <595518@nixpkgs.nixlore.dev>
 References: <595518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518/commits/16b1ff77b7deb809367454d86d63efc3f6deeff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518/commits/a09409b3074cb3dd683b34660e0ca1e963e76ba0
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nushell/plugins/dbus/bump-nu-0.117.patch  | 244 ++++++++++++++++++
- .../nu/nushell/plugins/dbus/package.nix       |  38 ++-
- 2 files changed, 268 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch
+ pkgs/by-name/nu/nushell/plugins/default.nix   |   1 +
+ .../nushell/plugins/xdg/bump-nu-0.117.patch   | 244 ++++++++++++++++++
+ .../nu/nushell/plugins/xdg/package.nix        |  46 ++++
+ 3 files changed, 291 insertions(+)
+ create mode 100644 pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch
+ create mode 100644 pkgs/by-name/nu/nushell/plugins/xdg/package.nix
 
-diff --git a/pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch b/pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch
+diff --git a/pkgs/by-name/nu/nushell/plugins/default.nix b/pkgs/by-name/nu/nushell/plugins/default.nix
+index 6ae93796e060..eca799d49a2a 100644
+--- a/pkgs/by-name/nu/nushell/plugins/default.nix
++++ b/pkgs/by-name/nu/nushell/plugins/default.nix
+@@ -17,6 +17,7 @@
+   query = callPackage ./query/package.nix { };
+   skim = callPackage ./skim/package.nix { };
+   units = callPackage ./units/package.nix { };
++  xdg = callPackage ./xdg/package.nix { };
+ }
+ // lib.optionalAttrs config.allowAliases {
+   semver = throw "nushellPlugins.semver is EOL as starting with 0.114.0, nushell natively supports semver values."; # Added 2026-08-27
+diff --git a/pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch b/pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch
 new file mode 100644
 index 000000000000..2becaf752f71
 --- /dev/null
-+++ b/pkgs/by-name/nu/nushell/plugins/dbus/bump-nu-0.117.patch
++++ b/pkgs/by-name/nu/nushell/plugins/xdg/bump-nu-0.117.patch
 @@ -0,0 +1,244 @@
 +diff --git a/Cargo.lock b/Cargo.lock
 +index 4e82cce..6c0da17 100644
@@ -268,36 +282,30 @@ index 000000000000..2becaf752f71
 + xdg-core    = { path = "../xdg-core" }
 + 
 + [lints]
-diff --git a/pkgs/by-name/nu/nushell/plugins/dbus/package.nix b/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
-index 16acc15008d9..a5bd786b392a 100644
---- a/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
-@@ -3,38 +3,48 @@
-   lib,
-   rustPlatform,
-   pkg-config,
--  nix-update-script,
-   fetchFromGitHub,
-   dbus,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_dbus";
--  version = "0.14.0";
+diff --git a/pkgs/by-name/nu/nushell/plugins/xdg/package.nix b/pkgs/by-name/nu/nushell/plugins/xdg/package.nix
+new file mode 100644
+index 000000000000..49f9b2ac9e39
+--- /dev/null
++++ b/pkgs/by-name/nu/nushell/plugins/xdg/package.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_xdg";
 +  version = "0.1.0-unstable-2026-11-09";
- 
-   src = fetchFromGitHub {
--    owner = "devyn";
--    repo = "nu_plugin_dbus";
--    tag = finalAttrs.version;
--    hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
++
++  src = fetchFromGitHub {
 +    owner = "manic-systems";
 +    repo = "xdg-utils.nu";
 +    rev = "e4541a6ac913bd271e4af643864b66ab9792a906";
 +    hash = "sha256-bn0+cdlefJhWJR0jNPJIM2dNhpPiX7SRsMuwqzegpEA=";
-   };
- 
--  cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
++  };
++
 +  sourceRoot = "${finalAttrs.src.name}/plugins";
 +
 +  cargoPatches = [ ./bump-nu-0.117.patch ];
@@ -306,32 +314,23 @@ index 16acc15008d9..a5bd786b392a 100644
 +
 +  cargoBuildFlags = [
 +    "-p"
-+    "nu_plugin_dbus"
++    "nu_plugin_xdg"
 +  ];
 +  cargoTestFlags = [
 +    "-p"
-+    "nu_plugin_dbus"
++    "nu_plugin_xdg"
++    "-p"
++    "xdg-core"
 +  ];
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
-   buildInputs = [ dbus ];
- 
--  passthru.updateScript = nix-update-script { };
--
-   meta = {
-     description = "Nushell plugin for communicating with D-Bus";
-     mainProgram = "nu_plugin_dbus";
--    homepage = "https://github.com/devyn/nu_plugin_dbus";
++
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  meta = {
++    description = "Nushell plugin for XDG Desktop";
++    mainProgram = "nu_plugin_xdg";
 +    homepage = "https://github.com/manic-systems/xdg-utils.nu";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ aftix ];
-+    maintainers = with lib.maintainers; [
-+      aftix
-+      qweered
-+    ];
-     platforms = lib.platforms.linux;
--    # "Plugin `dbus` is compiled for nushell version 0.101.0, which is not
--    # compatible with version 0.115.1"
--    broken = true;
-   };
- })
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ qweered ];
++    platforms = lib.platforms.linux;
++  };
++})
