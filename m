@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: 2.0.0 -> 2.0.1
+Subject: Re: [PATCH 0/1] libstatgrab: add ameer to maintainers
 Date: Mon, 30 Nov 2026 22:11:32 +0000
-Message-ID: <595192.merged.1796076692@nixpkgs.nixlore.dev>
-In-Reply-To: <595192@nixpkgs.nixlore.dev>
-References: <595192@nixpkgs.nixlore.dev>
+Message-ID: <595196.merged.1796076692@nixpkgs.nixlore.dev>
+In-Reply-To: <595196@nixpkgs.nixlore.dev>
+References: <595196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595196
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c508b64a93cb7ffd23c95c8855128f6d0012a36e.
+Merged into master as 361a767abfae518bae9cd4db75ca60bd8d7d5416.
