@@ -1,51 +1,61 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "Frank Lanitz" <fl@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] homebank: 5.10.3 -> 5.10.4
-Date: Mon, 30 Nov 2026 10:39:54 +0000
-Message-ID: <595504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homebank: 5.10.3 -> 5.10.4
+Date: Mon, 30 Nov 2026 10:39:55 +0000
+Message-ID: <595504.patch.86c7bec065ff@nixpkgs.nixlore.dev>
+In-Reply-To: <595504@nixpkgs.nixlore.dev>
+References: <595504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595504/commits/86c7bec065ffdf5249f78d30bb4c2d309ccfe3df
 X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit introduces also a patchset to fix a compiling error which is the same as e.g. fedora is using.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This commit introduces also a patchset to fix a compiling error
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595504
-base-commit: 78200b42fc3d24fe7c7ea1fea35871109ec771a5
+ pkgs/by-name/ho/homebank/format-security.patch | 13 +++++++++++++
+ pkgs/by-name/ho/homebank/package.nix           |  6 ++++--
+ 2 files changed, 17 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ho/homebank/format-security.patch
+
+diff --git a/pkgs/by-name/ho/homebank/format-security.patch b/pkgs/by-name/ho/homebank/format-security.patch
+new file mode 100644
+index 000000000000..080ab0af442f
+--- /dev/null
++++ b/pkgs/by-name/ho/homebank/format-security.patch
+@@ -0,0 +1,13 @@
++Fix -Werror=format-security: non-literal format string
++
++--- a/src/ui-dialogs.c
+++++ b/src/ui-dialogs.c
++@@ -808,7 +808,7 @@
++ 			GTK_MESSAGE_WARNING,
++ 			//GTK_MESSAGE_INFO,
++ 			GTK_BUTTONS_NONE,
++-			msgtitle
+++			"%s", msgtitle
++ 		);
++ 
++ 		g_free(msgtitle);
+diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
+index 0bf01566143f..406266b84e96 100644
+--- a/pkgs/by-name/ho/homebank/package.nix
++++ b/pkgs/by-name/ho/homebank/package.nix
+@@ -13,12 +13,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "homebank";
+-  version = "5.10.3";
++  version = "5.10.4";
+   src = fetchurl {
+     url = "https://www.gethomebank.org/public/sources/homebank-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-lZe08w/6cf7+SWE/q70VE3JashGF/zJ3Fs72J0mZIn0=";
++    hash = "sha256-+AchMTKOfB1sozb4CeJl5IPG1tIfNlS8UgcA0n3q4tg=";
+   };
+ 
++  patches = [ ./format-security.patch ];
++
+   nativeBuildInputs = [
+     pkg-config
+     wrapGAppsHook3
