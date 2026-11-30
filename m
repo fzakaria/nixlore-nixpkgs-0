@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni: add riscv64-linux support
-Date: Mon, 30 Nov 2026 11:01:53 +0000
-Message-ID: <592039.merged.1796036513@nixpkgs.nixlore.dev>
-In-Reply-To: <592039@nixpkgs.nixlore.dev>
-References: <592039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildDotnetModule: disable IPv6 for darwin tests with local networking
+Date: Mon, 30 Nov 2026 13:27:45 +0000
+Message-ID: <592026.c7279879590@nixpkgs.nixlore.dev>
+In-Reply-To: <592026@nixpkgs.nixlore.dev>
+References: <592026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592039
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592026#issuecomment-7279879590
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0a5e17edab52df49ab8afb6c9e343fc2bc77adf.
+> If preventing errors like that is important, I could introduce a derivation attribute like
+
+This wouldn't change any derivations, so we can easily add that in the unlikely event that it's needed.
