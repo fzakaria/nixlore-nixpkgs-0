@@ -1,19 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] iocaine: 3.5.1 -> 3.6.0; nam-shub-of-enki: 0-unstable-2026-08-16 -> 0-unstable-2026-11-13
-Date: Mon, 30 Nov 2026 10:39:02 +0000
-Message-ID: <594673.r6110652762@nixpkgs.nixlore.dev>
-In-Reply-To: <594673@nixpkgs.nixlore.dev>
-References: <594673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realrtcw: init at 5.44c
+Date: Mon, 30 Nov 2026 10:47:10 +0000
+Message-ID: <594611.rc4738060521@nixpkgs.nixlore.dev>
+In-Reply-To: <594611.rc4737795131@nixpkgs.nixlore.dev>
+References: <594611@nixpkgs.nixlore.dev> <594611.rc4737795131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594673#pullrequestreview-6110652762
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594611#discussion_r4738060521
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/realrtcw/package.nix b/pkgs/by-name/re/realrtcw/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    libvorbis
+> +    zlib
+> +    openal-soft
+> +    freetype
+> +    libjpeg
+> +  ];
+> +
+> +  NIX_LDFLAGS = "-lSDL3";
 
-Perfect, thank you.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Actually, stdenv handles this specially, but it still morally should live in env: https://github.com/NixOS/nixpkgs/pull/595506
