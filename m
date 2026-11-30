@@ -1,80 +1,51 @@
-From: "Johannes Arnold" <jarnold@b1-systems.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 2.0.0-assets -> 2.1.0
-Date: Mon, 30 Nov 2026 18:45:18 +0000
-Message-ID: <595709.patch.7f852a2f618e@nixpkgs.nixlore.dev>
-In-Reply-To: <595709@nixpkgs.nixlore.dev>
-References: <595709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldacbt: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 18:46:20 +0000
+Message-ID: <595710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595709/commits/7f852a2f618e7cb858c0e5b6c8c1ebca9cbbb2ae
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595710
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix           | 9 ++++++---
- pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch | 8 ++++++++
- 2 files changed, 14 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index 1516f3216493..48324a9347ce 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -91,13 +91,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "2.0.0-assets";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-klBp0a9ad+TTNr5t3CDhCpM/t5Ndqw3FIxVvm6kMmvA=";
-+    hash = "sha256-2qhzCXy6b6vc4Tz9GFszX1rxObZ3j7KsSKjY1TNLOvU=";
-   };
- 
-   # Integration tests require networking. Only run the unit tests.
-@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bins"
-   ];
- 
--  cargoHash = "sha256-f7864AwkfSnYLYuFjHLXGKmf+vZoSp4cm+ROIzXBeBw=";
-+  cargoHash = "sha256-IaODAYhUSXbp6zMxc2oDtCXvkF6t4Uo20DR/kFuHjQM=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -117,6 +117,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # reduce closure size by not storing a reference to rustc-unwrapped
-     # alternative to https://github.com/NixOS/nixpkgs/pull/462394
-     ./dont-record-compilation-flags.patch
-+    # currently required for compilation with the NixOS rust toolchain
-+    ./recursion-limit.patch
-   ];
- 
-   buildInputs = [
-@@ -152,6 +154,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "gcs_storage"
-     "gzip_compression"
-     "jwt_login"
-+    "livekit"
-     "lz4_compression"
-     "markdown"
-     "mas"
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch b/pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch
-new file mode 100644
-index 000000000000..71378c7e7161
---- /dev/null
-+++ b/pkgs/by-name/ma/matrix-tuwunel/recursion-limit.patch
-@@ -0,0 +1,8 @@
-+diff --git a/src/service/mod.rs b/src/service/mod.rs
-+--- a/src/service/mod.rs
-++++ b/src/service/mod.rs
-+@@ -1,3 +1,4 @@
-++#![recursion_limit = "256"]
-+ #![expect(refining_impl_trait)]
-+ 
-+ mod manager;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595710
+base-commit: 5998c966c3b36c7c7782059ea1c965c9acbe5d92
