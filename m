@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Mon, 30 Nov 2026 02:49:32 +0000
-Message-ID: <595266.c7267350489@nixpkgs.nixlore.dev>
-In-Reply-To: <595266@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocelot: 0.5.2 -> 0.5.5
+Date: Mon, 30 Nov 2026 02:55:04 +0000
+Message-ID: <595297.c7267428991@nixpkgs.nixlore.dev>
+In-Reply-To: <595297@nixpkgs.nixlore.dev>
+References: <595297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7267350489
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595297#issuecomment-7267428991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@xrelkd wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xrelkd is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 595266`
-Commit: [`7283d83e0771919668b175621224a34f7acdecaa`](https://github.com/NixOS/nixpkgs/commit/7283d83e0771919668b175621224a34f7acdecaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7283d83e0771919668b175621224a34f7acdecaa..pull/595266/head))
-Merge: [`e526a66329eab3bbe403c881a50389fec5ad6689`](https://github.com/NixOS/nixpkgs/commit/e526a66329eab3bbe403c881a50389fec5ad6689)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46319762865/attempts/2
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- atlauncher
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- atlauncher
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- atlauncher
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
