@@ -1,45 +1,65 @@
-From: "faetalize" <faetalize@users.noreply.github.com>
+From: "faetalize" <oss@faetalize.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] waytator: 1.6.0 -> 1.7.0, only English OCR data; waytator-minimal: init at 1.7.0
-Date: Mon, 30 Nov 2026 20:24:04 +0000
-Message-ID: <595779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] waytator: 1.6.0 -> 1.7.0
+Date: Mon, 30 Nov 2026 20:24:05 +0000
+Message-ID: <595779.patch.bc76f1f2afe1@nixpkgs.nixlore.dev>
+In-Reply-To: <595779@nixpkgs.nixlore.dev>
+References: <595779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779/commits/bc76f1f2afe11b7b1ce3676381a1e346c157119d
 X-GitHub-Login: faetalize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/faetalize/waytator/releases/tag/v1.7.0
-
-i'm the upstream maintainer.
-
-- 1.7.0 needs libva
-- waytator only ever runs tesseract in english (no `-l`), so shipping every language was ~1 GiB of dead weight. ocr now adds ~37 MiB
-- waytator-minimal is waytator without ocr, so `nix run nixpkgs#waytator-minimal` works without an override or a rebuild
-
-cc @74k1 @reo101
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595779
-base-commit: 3e4e54f5ebf699d42dc0866a97bf74ab394dfe7a
+ pkgs/by-name/wa/waytator/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/waytator/package.nix b/pkgs/by-name/wa/waytator/package.nix
+index af7e649bf3a9..9b02295efdcc 100644
+--- a/pkgs/by-name/wa/waytator/package.nix
++++ b/pkgs/by-name/wa/waytator/package.nix
+@@ -14,6 +14,7 @@
+   libadwaita,
+   wayland-protocols,
+   ffmpeg,
++  libva,
+   libdrm,
+   pipewire,
+   rubberband,
+@@ -28,7 +29,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waytator";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "faetalize";
+     repo = "waytator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-u4YP5zX1pMw5Efa6b/pmcLhXNB5UbCj1gNyCDialTTU=";
++    hash = "sha256-6dgh9gudoEgNBblAIwY98h2KkMzjCkadMYqbU2xEZiE=";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
+@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk4-layer-shell
+     wayland-protocols
+     ffmpeg
++    libva
+     libdrm
+     pipewire
+     rubberband
+@@ -80,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://github.com/faetalize/waytator";
+-    description = "Screenshot annotator and lightweight image and video editor";
++    description = "Fast screen capture and editing";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "waytator";
+     maintainers = with lib.maintainers; [
