@@ -1,15 +1,15 @@
-From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: 1.10.2 -> 1.11.0
-Date: Mon, 30 Nov 2026 13:05:10 +0000
-Message-ID: <587123.c7279335256@nixpkgs.nixlore.dev>
-In-Reply-To: <587123@nixpkgs.nixlore.dev>
-References: <587123@nixpkgs.nixlore.dev>
+Subject: Re: extest: Is built as a 32b binary, but Steam is now 64b
+Date: Mon, 30 Nov 2026 19:14:01 +0000
+Message-ID: <587088.c7289055625@nixpkgs.nixlore.dev>
+In-Reply-To: <587088@nixpkgs.nixlore.dev>
+References: <587088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587123#issuecomment-7279335256
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587088#issuecomment-7289055625
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested on 1.11.0 on my lenovo laptop, Lenovo Slim 7 ProX(kernel 7.3.6) and it works. fixes the issue:  battery is left with both Rapid Charge and Conservation on and charge_types can't be read
+https://github.com/NixOS/nixpkgs/pull/590551 has been merged into 26.04 and 26.11 is coming out soon, closing.
