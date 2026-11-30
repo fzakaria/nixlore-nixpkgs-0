@@ -1,35 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbigkit: enable strictDeps, __structuredAttrs
-Date: Mon, 30 Nov 2026 18:58:25 +0000
-Message-ID: <595721.patch.6fceec5f62fe@nixpkgs.nixlore.dev>
-In-Reply-To: <595721@nixpkgs.nixlore.dev>
-References: <595721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] resolvematrix: 1.5.0 -> 1.6.0
+Date: Mon, 30 Nov 2026 18:59:21 +0000
+Message-ID: <595722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595721/commits/6fceec5f62feef29d29dd76a64339ab2f63cb70f
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+Bot-based backport to `release-26.11`, triggered by a label in #595553.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/jb/jbigkit/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/jb/jbigkit/package.nix b/pkgs/by-name/jb/jbigkit/package.nix
-index 46b66f21f6b2..d93745bb9341 100644
---- a/pkgs/by-name/jb/jbigkit/package.nix
-+++ b/pkgs/by-name/jb/jbigkit/package.nix
-@@ -90,6 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # Testing deletes all files on each test, causes test failures.
-   enableParallelChecking = false;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Software implementation of the JBIG1 data compression standard";
-     homepage = "http://www.cl.cam.ac.uk/~mgk25/jbigkit/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/595722
+base-commit: c9f5cc1f986b0191ea1272be1d539f90bac7d0ef
