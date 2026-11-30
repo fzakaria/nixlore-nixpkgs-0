@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] utf8cpp: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 09:57:48 +0000
-Message-ID: <595443.merged.1796032668@nixpkgs.nixlore.dev>
-In-Reply-To: <595443@nixpkgs.nixlore.dev>
-References: <595443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benchexec: 3.36 -> 3.37
+Date: Mon, 30 Nov 2026 10:02:00 +0000
+Message-ID: <595385.c7275020515@nixpkgs.nixlore.dev>
+In-Reply-To: <595385@nixpkgs.nixlore.dev>
+References: <595385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595443
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595385#issuecomment-7275020515
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c003875e5adc09c9b6c722ee773487b29e364fe8.
+@NixOS/nixpkgs-merge-bot merge
