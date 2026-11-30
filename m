@@ -1,52 +1,90 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "Arnav Gawas" <arnsg730@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gridline: init at 0.7.8
-Date: Mon, 30 Nov 2026 20:22:15 +0000
-Message-ID: <595777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gridline: init at 0.7.8
+Date: Mon, 30 Nov 2026 20:22:16 +0000
+Message-ID: <595777.patch.84b9061b16df@nixpkgs.nixlore.dev>
+In-Reply-To: <595777@nixpkgs.nixlore.dev>
+References: <595777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595777/commits/84b9061b16dfcab41a00623c8838871023b13aa5
 X-GitHub-Login: aln730
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Gridline](https://github.com/lolitemaultes/Gridline), a free and open-source music workstation built around a grid. Packages version 0.7.8. Tested on x86_64.
-1.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595777
-base-commit: 04d8c67dfbe9f397df7a90d81b4da7347d69b55a
+ pkgs/by-name/gr/gridline/package.nix | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/gr/gridline/package.nix
+
+diff --git a/pkgs/by-name/gr/gridline/package.nix b/pkgs/by-name/gr/gridline/package.nix
+new file mode 100644
+index 000000000000..e67c82fa50ea
+--- /dev/null
++++ b/pkgs/by-name/gr/gridline/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  autoPatchelfHook,
++  SDL2,
++  libGL,
++  alsa-lib,
++  libjack2,
++  libx11,
++  dbus,
++  wayland,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gridline";
++  version = "0.7.8";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "lolitemaultes";
++    repo = "Gridline";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SrAr6+UzeHiIjTOwwnEZiVc+i0lLxuzJDMl+Eb9jS2o=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    SDL2
++    libGL
++    alsa-lib
++    libjack2
++    libx11
++  ];
++
++  runtimeDependencies = map lib.getLib [
++    libjack2
++    libx11
++    libGL
++    dbus
++    wayland
++  ];
++
++  cmakeFlags = [
++    "-DGRIDLINE_DEV_ASSETS=OFF"
++  ];
++
++  meta = {
++    description = "Free open source music workstation built around the grid";
++    homepage = "https://github.com/lolitemaultes/Gridline";
++    license = lib.licenses.gpl3Only;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "gridline-app";
++    maintainers = with lib.maintainers; [ aln730 ];
++  };
++})
