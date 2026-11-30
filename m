@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] trezor-suite: fix desktop entry substitution
-Date: Mon, 30 Nov 2026 22:46:03 +0000
-Message-ID: <595830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezor-suite: fix desktop entry substitution
+Date: Mon, 30 Nov 2026 22:46:04 +0000
+Message-ID: <595830.patch.d3a9ec640e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <595830@nixpkgs.nixlore.dev>
+References: <595830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595830/commits/d3a9ec640e5e063fcfcb8f92d2ed8f03a88461f7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595815.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: OpenCode:deepseek-v4.1-flash
+(cherry picked from commit cf87d9f06a6aea26221c1f5b5511d5b416a542b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595830
-base-commit: b48e960c666e5739ce665f34750f162ccef11be2
+ pkgs/by-name/tr/trezor-suite/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
+index ed19af823fe2..c47730caf26a 100644
+--- a/pkgs/by-name/tr/trezor-suite/package.nix
++++ b/pkgs/by-name/tr/trezor-suite/package.nix
+@@ -45,7 +45,7 @@ appimageTools.wrapType2 (finalAttrs: {
+     install -m 444 -D ${finalAttrs.contents}/trezor-suite.desktop $out/share/applications/trezor-suite.desktop
+     install -m 444 -D ${finalAttrs.contents}/resources/images/desktop/512x512.png $out/share/icons/hicolor/512x512/apps/trezor-suite.png
+     substituteInPlace $out/share/applications/trezor-suite.desktop \
+-      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=trezor-suite'
++      --replace-fail 'Exec=AppRun %U' 'Exec=trezor-suite %U'
+ 
+     # symlink system binaries instead bundled ones
+     mkdir -p $out/share/trezor-suite/resources/bin/{bridge,tor}
