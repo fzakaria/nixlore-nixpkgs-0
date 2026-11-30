@@ -1,15 +1,15 @@
-From: "42LoCo42" <42LoCo42@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound-ce: 8.3.1 -> 8.4.1
-Date: Tue, 03 Nov 2026 11:56:28 +0000
-Message-ID: <468937.closed.1793706988@nixpkgs.nixlore.dev>
-In-Reply-To: <468937@nixpkgs.nixlore.dev>
-References: <468937@nixpkgs.nixlore.dev>
+Subject: Re: discord: update-script approach
+Date: Mon, 30 Nov 2026 21:15:40 +0000
+Message-ID: <468956.c7292144800@nixpkgs.nixlore.dev>
+In-Reply-To: <468956@nixpkgs.nixlore.dev>
+References: <468956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468937
-X-GitHub-Login: 42LoCo42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468956#issuecomment-7292144800
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I guess this was fixed using the skiplist in nixpkgs-update.
