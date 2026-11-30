@@ -1,51 +1,39 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] _0wm-{client,server}: init
-Date: Mon, 30 Nov 2026 14:10:17 +0000
-Message-ID: <592528.c7280946138@nixpkgs.nixlore.dev>
-In-Reply-To: <592528@nixpkgs.nixlore.dev>
-References: <592528@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 15:44:19 +0000
+Message-ID: <592528.rc4741571563@nixpkgs.nixlore.dev>
+In-Reply-To: <592528.rc4740257685@nixpkgs.nixlore.dev>
+References: <592528@nixpkgs.nixlore.dev> <592528.rc4740257685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528#issuecomment-7280946138
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592528#discussion_r4741571563
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/_0/_0wm-client/package.nix b/pkgs/by-name/_0/_0wm-client/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    ''}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper ${lib.getExe serve} $out/bin/0wm-client \
+> +      --prefix PATH : ${lib.makeBinPath [ xsel ]} \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+> Would be nice to know why this is needed.
 
-Command: `nixpkgs-review pr 592528 -a nixosTests._0wm`
-Commit: [`f40a324dd2bdda19c113428eb1c0a9887d445781`](https://github.com/NixOS/nixpkgs/commit/f40a324dd2bdda19c113428eb1c0a9887d445781) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f40a324dd2bdda19c113428eb1c0a9887d445781..pull/592528/head))
-Merge: [`af141d40d436058593b14b4da8cb7b443a917c2e`](https://github.com/NixOS/nixpkgs/commit/af141d40d436058593b14b4da8cb7b443a917c2e)
+```
+❯ ./result/bin/0wm-client
+ UPDATE  The latest version of `serve` is 14.2.8
+ ERROR  Cannot copy server address to clipboard: Couldn't find the `xsel` binary and fallback didn't work. On Debian/Ubuntu you can install xsel with: sudo apt installxsel.
+```
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/46435175340/attempts/1
+We're already using this for [some of our packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22lib.makeBinPath+%5B+xsel+%5D%22&type=code).
 
----
-### `x86_64-linux`
+> If this is needed then what about for wayland users?
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- _0wm-client
-- _0wm-opmode
-- _0wm-server
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- _0wm-client
-- _0wm-opmode
-- _0wm-server
+This works in my system under Gnome 50 (Wayland), most probably under XWayland. Dunno if `serve` supports other tools for copying to clipboard, but it's only mentioning xsel.
