@@ -1,31 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib-networking: enable structuredAttrs
-Date: Mon, 30 Nov 2026 10:38:19 +0000
-Message-ID: <595502.patch.df75f25ad78f@nixpkgs.nixlore.dev>
-In-Reply-To: <595502@nixpkgs.nixlore.dev>
-References: <595502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] uv: 0.13.9 -> 0.13.10
+Date: Mon, 30 Nov 2026 10:39:05 +0000
+Message-ID: <595503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595502/commits/df75f25ad78f7539d252785e8ac7d1d22257a144
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595503
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glib-networking/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #595318.
 
-diff --git a/pkgs/by-name/gl/glib-networking/package.nix b/pkgs/by-name/gl/glib-networking/package.nix
-index d2b97c7448c3..d8a00b88c3ad 100644
---- a/pkgs/by-name/gl/glib-networking/package.nix
-+++ b/pkgs/by-name/gl/glib-networking/package.nix
-@@ -90,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Network-related giomodules for glib";
-     homepage = "https://gitlab.gnome.org/GNOME/glib-networking";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595503
+base-commit: f12a2587f53ad58a9472bc70d0e997eecc40033c
