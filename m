@@ -1,33 +1,63 @@
-From: "Ilija Tovilo" <ilija.tovilo@me.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: Specify PHP_BUILD_PROVIDER "nix"
-Date: Mon, 30 Nov 2026 19:36:14 +0000
-Message-ID: <595750.patch.972f013d887e@nixpkgs.nixlore.dev>
-In-Reply-To: <595750@nixpkgs.nixlore.dev>
-References: <595750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.flightradar24: 2.6.0 -> 2.7.0
+Date: Mon, 30 Nov 2026 19:38:13 +0000
+Message-ID: <595711.c7289708433@nixpkgs.nixlore.dev>
+In-Reply-To: <595711@nixpkgs.nixlore.dev>
+References: <595711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595750/commits/972f013d887ea7f27a923fd2175a4e83c86260dc
-X-GitHub-Login: iluuu1994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595711#issuecomment-7289708433
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives php/pie and other 3rd party libraries a rough idea of how PHP
-was installed, and allows us to provide better error messages. This
-changes was adopted in most Linux distros.
----
- pkgs/development/interpreters/php/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 6f00169e38f4..a921e789452d 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -260,6 +260,7 @@ let
- 
-           env = {
-             CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
-+            PHP_BUILD_PROVIDER = "nix";
-             SKIP_PERF_SENSITIVE = 1;
-           };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 595711`
+Commit: [`dc74a62c081aff401bee534d1112854dcf030538`](https://github.com/NixOS/nixpkgs/commit/dc74a62c081aff401bee534d1112854dcf030538) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc74a62c081aff401bee534d1112854dcf030538..pull/595711/head))
+Merge: [`fb60c188a06dad055f503ea6edebdc77ec385902`](https://github.com/NixOS/nixpkgs/commit/fb60c188a06dad055f503ea6edebdc77ec385902)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46496920777/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/nr1nmszagvbmgk9p7jzk1b6v0mg52zq7-python3.14-AlexandrErohin-flightradar24-2.7.0 \
+  /nix/store/yhpb2jrapy3vd5xjdrrgyjrs6drjpagh-AlexandrErohin-flightradar24-2.7.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jwhh19bx6v3r3p8a0kknkyhhma5vd3kk-python3.14-AlexandrErohin-flightradar24-2.7.0 \
+  /nix/store/w7hhih3dfzdkrr7lbdicjl9376zf349z-AlexandrErohin-flightradar24-2.7.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- home-assistant-custom-lovelace-modules.flightradar24
+- home-assistant-custom-components.flightradar24
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- home-assistant-custom-lovelace-modules.flightradar24
+- home-assistant-custom-components.flightradar24
