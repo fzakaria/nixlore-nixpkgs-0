@@ -1,15 +1,27 @@
-From: "kernelstub" <kernelstub@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bigsift: init at 0.1.0
-Date: Mon, 30 Nov 2026 02:47:52 +0000
-Message-ID: <594893.c7267325895@nixpkgs.nixlore.dev>
-In-Reply-To: <594893@nixpkgs.nixlore.dev>
-References: <594893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfabric: fix build with cuda 12
+Date: Mon, 30 Nov 2026 04:48:33 +0000
+Message-ID: <594899.c7269100158@nixpkgs.nixlore.dev>
+In-Reply-To: <594899@nixpkgs.nixlore.dev>
+References: <594899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594893#issuecomment-7267325895
-X-GitHub-Login: kernelstub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594899#issuecomment-7269100158
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can someone fucking check this 💀
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594899 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --additional-package cudaPackages_12.pkgs.libfabric`
+Commit: `57decd394a400b27bfae2c3a3bd439d561311405`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cudaPackages_12.pkgs.libfabric
