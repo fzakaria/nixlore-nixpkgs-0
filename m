@@ -1,12 +1,10 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neon: enable __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 07:12:28 +0000
-Message-ID: <595430.patch.e7b4c6baf5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <595430@nixpkgs.nixlore.dev>
-References: <595430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hicolor-icon-theme: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 07:14:45 +0000
+Message-ID: <595431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595430/commits/e7b4c6baf5ed383157cc68b0d0fbad88f300616b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595431
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +12,40 @@ Content-Transfer-Encoding: 8bit
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ne/neon/package.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ne/neon/package.nix b/pkgs/by-name/ne/neon/package.nix
-index c5d287f27097..662e13bddcf7 100644
---- a/pkgs/by-name/ne/neon/package.nix
-+++ b/pkgs/by-name/ne/neon/package.nix
-@@ -11,6 +11,7 @@
-   static ? stdenv.hostPlatform.isStatic,
-   shared ? !stdenv.hostPlatform.isStatic,
-   bash,
-+  testers,
- }:
- 
- assert compressionSupport -> zlib != null;
-@@ -21,13 +22,13 @@ let
-   inherit (lib) optionals;
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "0.37.1";
-   pname = "neon";
- 
-   src = fetchurl {
--    url = "https://notroj.github.io/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-qZtyYlJaRU0QZc923RckD9gI38TvFWNpkP+DpdDZ50A=";
-+    url = "https://notroj.github.io/neon/neon-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-qZtyYlJaRU0QZc923RckD9gI38TvFWNpkP+DpdDZ50A=";
-   };
- 
-   patches = optionals stdenv.hostPlatform.isDarwin [ ./darwin-fix-configure.patch ];
-@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optional compressionSupport zlib;
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   configureFlags = [
-     (lib.enableFeature shared "shared")
-@@ -53,14 +55,18 @@ stdenv.mkDerivation rec {
-     export PKG_CONFIG="$(command -v "$PKG_CONFIG")"
-   '';
- 
--  passthru = { inherit compressionSupport sslSupport; };
-+  passthru = {
-+    inherit compressionSupport sslSupport;
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
- 
-   meta = {
-     description = "HTTP and WebDAV client library";
-     mainProgram = "neon-config";
-     homepage = "https://notroj.github.io/neon/";
--    changelog = "https://github.com/notroj/${pname}/blob/${version}/NEWS";
-+    changelog = "https://github.com/notroj/neon/blob/${finalAttrs.version}/NEWS";
-     platforms = lib.platforms.unix;
-     license = lib.licenses.lgpl2;
-+    pkgConfigModules = [ "neon" ];
-   };
--}
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595431
+base-commit: d7c18637a40d80b9861ec4740d58faae695f64c6
