@@ -1,66 +1,64 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/javascript: note buildNpmPackage's patch phase runs in npmDeps
-Date: Mon, 30 Nov 2026 01:55:50 +0000
-Message-ID: <595325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/javascript: note buildNpmPackage's patch phase runs in npmDeps
+Date: Mon, 30 Nov 2026 01:55:51 +0000
+Message-ID: <595325.patch.03f9c15811ba@nixpkgs.nixlore.dev>
+In-Reply-To: <595325@nixpkgs.nixlore.dev>
+References: <595325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595325/commits/03f9c15811bafb17a42d2b7a5c09a76678e8d9ab
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`buildNpmPackage` forwards `prePatch`, `patches` and `postPatch` to `fetchNpmDeps`, but not `nativeBuildInputs`. So a `postPatch` that calls a tool from `nativeBuildInputs` fails while fetching the dependencies, e.g. with `jq` in `nativeBuildInputs`:
-```
-Running phase: patchPhase
-/nix/store/...-stdenv-linux-no-cc/setup: line 263: jq: command not found
-```
-Several packages already work around this with `${lib.getExe jq}`. This documents the previously undocumented forwarding and the workaround.
-
-The pnpm and Yarn Berry sections have similar notes on patching:
-
-https://github.com/NixOS/nixpkgs/blob/df47ffe0cc4fadb42f9c34ecee8aff053ee10b6f/doc/languages-frameworks/javascript.section.md?plain=1#L342
-
-https://github.com/NixOS/nixpkgs/blob/df47ffe0cc4fadb42f9c34ecee8aff053ee10b6f/doc/languages-frameworks/javascript.section.md?plain=1#L670-L672
-
+prePatch, patches and postPatch are forwarded to fetchNpmDeps, which
+does not get nativeBuildInputs, so refer to tools by store path.
 ---
+ doc/languages-frameworks/javascript.section.md | 18 ++++++++++++++++++
+ doc/redirects.json                             |  3 +++
+ 2 files changed, 21 insertions(+)
 
-The second commit closes an unterminated quote in the `jq` example for overriding `package.json` in the same file.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/595325
-base-commit: ddd3346869d88e86d2a7ff9893f1fc0b530ef7dd
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index eb4e5587a3b1..4a55f3e00981 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -143,6 +143,24 @@ If these are not defined, `npm pack` may miss some files, and no binaries are pr
+ * `nodejs`: The `nodejs` package to build against, using the corresponding `npm` shipped with that version of `node`. Defaults to `pkgs.nodejs`.
+ * `npmDeps`: The dependencies used to build the npm package. Especially useful to not have to recompute workspace dependencies.
+ 
++#### Patching the project's `package.json` or `package-lock.json` files {#javascript-buildNpmPackage-patching}
++
++In `prePatch` and `postPatch`, refer to tools from `nativeBuildInputs` by their store path:
++
++```nix
++{
++  postPatch = ''
++    ${lib.getExe jq} '.version = "${finalAttrs.version}"' package.json > package.json.tmp
++    mv package.json.tmp package.json
++  '';
++}
++```
++
++`buildNpmPackage` passes `prePatch`, `patches` and `postPatch` to `fetchNpmDeps` unless you set `npmDeps`.
++`fetchNpmDeps` then fetches the dependencies from the patched `package-lock.json`.
++The patch phase therefore also runs in the `npmDeps` derivation.
++That derivation uses `stdenvNoCC` and does not get the package's `nativeBuildInputs`.
++
+ #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}
+ 
+ `prefetch-npm-deps` is a Nixpkgs package that calculates the hash of the dependencies of an npm project ahead of time.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 84a24e4d9aae..0d351e33aa32 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -3972,6 +3972,9 @@
+   "javascript-buildNpmPackage-arguments": [
+     "index.html#javascript-buildNpmPackage-arguments"
+   ],
++  "javascript-buildNpmPackage-patching": [
++    "index.html#javascript-buildNpmPackage-patching"
++  ],
+   "javascript-buildNpmPackage-prefetch-npm-deps": [
+     "index.html#javascript-buildNpmPackage-prefetch-npm-deps"
+   ],
