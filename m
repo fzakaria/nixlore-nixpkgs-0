@@ -1,49 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rumdl: 0.3.5 -> 0.3.10
-Date: Mon, 30 Nov 2026 04:17:25 +0000
-Message-ID: <595369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rumdl: 0.3.5 -> 0.3.10
+Date: Mon, 30 Nov 2026 04:17:26 +0000
+Message-ID: <595369.patch.358b6294527f@nixpkgs.nixlore.dev>
+In-Reply-To: <595369@nixpkgs.nixlore.dev>
+References: <595369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595369/commits/358b6294527f288380e2b75b864288adebb80e53
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595369
-base-commit: e540d35f880b7a8ebde96399b2f2a68eda8ea3b9
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index e602a37c4a2b..b80e06e5c8ed 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -13,7 +13,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.3.5";
++  version = "0.3.10";
+ 
+   __structuredAttrs = true;
+ 
+@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9WBThxAZi6wgiaFn1DLqyEsm+majY94vgepObrzgApg=";
++    hash = "sha256-wRG1K+nrlGoDhNO2jxKZyBmaBuF6KLyHiyAkdSlyEpU=";
+   };
+ 
+-  cargoHash = "sha256-PFNjs6jAnVjbJo97CA42OKBVxVAL/r1tK+jF+pcOtcw=";
++  cargoHash = "sha256-huLWBltrsjKfxYjPFqA+QWSnMlAQ+uXPKk7nL4Nmrp8=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
