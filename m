@@ -1,59 +1,90 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] envoy: update to 1.40.2 and rebuild derivation
-Date: Mon, 30 Nov 2026 17:50:47 +0000
-Message-ID: <595685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] envoy: 1.36.10 -> 1.40.2
+Date: Mon, 30 Nov 2026 17:50:48 +0000
+Message-ID: <595685.patch.1c0849832f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <595685@nixpkgs.nixlore.dev>
+References: <595685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595685/commits/1c0849832f6b186fdb5eba5b60ae2f19614f99e6
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current derivation is an unmaintainable mess that fails the sniff test for what a FOD should be doing.
-
-This derivation is a slightly-more-maintainable mess that works a bit more reasonably, but involves a quite a bit more involved patching.
-
-In any case, I believe this to be a net positive.
-
-* Move towards using an HTTP proxy to intercept and catch URLs which need to be cached, and write a manifest which can be passed separately to bazel. This is only necessary in the interim because I'm sharing this with pomerium-envoy, which is still a bit behind.
-* Support all of the WASM runtimes in envoy, including "disabled". V8 (wee8) from-source support is present for the first time.
-* Use the new Bazel 8 build-support machinery for doing this (even with Bazel 7 for pomerium-envoy, I'm sorry) with a bit less hackery.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595685
-base-commit: efe115d4ba89992eeccc02937c6979406b93c4c3
+ .../0001-nixpkgs-use-system-Python.patch      |   85 -
+ ...03-nixpkgs-use-system-C-C-toolchains.patch |   29 -
+ ...04-nixpkgs-bump-rules_rust-to-0.60.0.patch |   34 -
+ .../0005-nixpkgs-pin-go-sdk-downloads.patch   |   79 -
+ .../en/envoy/bazel-nix-rust.BUILD.bazel       |   33 +
+ pkgs/by-name/en/envoy/bazel-nix.BUILD.bazel   |   77 +
+ pkgs/by-name/en/envoy/bazel_nix.BUILD.bazel   |   68 -
+ pkgs/by-name/en/envoy/bcr-bazel_registry.json |    3 +
+ pkgs/by-name/en/envoy/cel_cpp_antlr.patch     |   18 +
+ pkgs/by-name/en/envoy/deps.json               | 8437 +++++++++++++++++
+ pkgs/by-name/en/envoy/discover-deps.py        |  280 +
+ pkgs/by-name/en/envoy/fetch-repo-cache.py     |  107 +
+ pkgs/by-name/en/envoy/module-overrides.bazel  |   48 +
+ pkgs/by-name/en/envoy/package.nix             |  775 +-
+ pkgs/by-name/en/envoy/pgv.patch               |   39 +
+ .../en/envoy/rules_buf_no_download.patch      |   12 +
+ pkgs/by-name/en/envoy/rules_cc_shebang.patch  |    8 +
+ .../by-name/en/envoy/rules_java_shebang.patch |    8 +
+ pkgs/by-name/en/envoy/rules_rust.patch        |   50 -
+ pkgs/by-name/en/envoy/rules_rust_extra.patch  |   18 -
+ .../en/envoy/rules_rust_skip_repin.patch      |   33 +
+ pkgs/by-name/en/envoy/v8_no_pip.patch         |   21 +
+ pkgs/by-name/en/envoy/wasmtime_conf.patch     |   11 +
+ 23 files changed, 9576 insertions(+), 697 deletions(-)
+ delete mode 100644 pkgs/by-name/en/envoy/0001-nixpkgs-use-system-Python.patch
+ delete mode 100644 pkgs/by-name/en/envoy/0003-nixpkgs-use-system-C-C-toolchains.patch
+ delete mode 100644 pkgs/by-name/en/envoy/0004-nixpkgs-bump-rules_rust-to-0.60.0.patch
+ delete mode 100644 pkgs/by-name/en/envoy/0005-nixpkgs-pin-go-sdk-downloads.patch
+ create mode 100644 pkgs/by-name/en/envoy/bazel-nix-rust.BUILD.bazel
+ create mode 100644 pkgs/by-name/en/envoy/bazel-nix.BUILD.bazel
+ delete mode 100644 pkgs/by-name/en/envoy/bazel_nix.BUILD.bazel
+ create mode 100644 pkgs/by-name/en/envoy/bcr-bazel_registry.json
+ create mode 100644 pkgs/by-name/en/envoy/cel_cpp_antlr.patch
+ create mode 100644 pkgs/by-name/en/envoy/deps.json
+ create mode 100644 pkgs/by-name/en/envoy/discover-deps.py
+ create mode 100644 pkgs/by-name/en/envoy/fetch-repo-cache.py
+ create mode 100644 pkgs/by-name/en/envoy/module-overrides.bazel
+ create mode 100644 pkgs/by-name/en/envoy/pgv.patch
+ create mode 100644 pkgs/by-name/en/envoy/rules_buf_no_download.patch
+ create mode 100644 pkgs/by-name/en/envoy/rules_cc_shebang.patch
+ create mode 100644 pkgs/by-name/en/envoy/rules_java_shebang.patch
+ delete mode 100644 pkgs/by-name/en/envoy/rules_rust.patch
+ delete mode 100644 pkgs/by-name/en/envoy/rules_rust_extra.patch
+ create mode 100644 pkgs/by-name/en/envoy/rules_rust_skip_repin.patch
+ create mode 100644 pkgs/by-name/en/envoy/v8_no_pip.patch
+ create mode 100644 pkgs/by-name/en/envoy/wasmtime_conf.patch
+
+[nixlore: this patch is 387035 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/en/envoy/0001-nixpkgs-use-system-Python.patch b/pkgs/by-name/en/envoy/0001-nixpkgs-use-system-Python.patch
+diff --git a/pkgs/by-name/en/envoy/0003-nixpkgs-use-system-C-C-toolchains.patch b/pkgs/by-name/en/envoy/0003-nixpkgs-use-system-C-C-toolchains.patch
+diff --git a/pkgs/by-name/en/envoy/0004-nixpkgs-bump-rules_rust-to-0.60.0.patch b/pkgs/by-name/en/envoy/0004-nixpkgs-bump-rules_rust-to-0.60.0.patch
+diff --git a/pkgs/by-name/en/envoy/0005-nixpkgs-pin-go-sdk-downloads.patch b/pkgs/by-name/en/envoy/0005-nixpkgs-pin-go-sdk-downloads.patch
+diff --git a/pkgs/by-name/en/envoy/bazel-nix-rust.BUILD.bazel b/pkgs/by-name/en/envoy/bazel-nix-rust.BUILD.bazel
+diff --git a/pkgs/by-name/en/envoy/bazel-nix.BUILD.bazel b/pkgs/by-name/en/envoy/bazel-nix.BUILD.bazel
+diff --git a/pkgs/by-name/en/envoy/bazel_nix.BUILD.bazel b/pkgs/by-name/en/envoy/bazel_nix.BUILD.bazel
+diff --git a/pkgs/by-name/en/envoy/bcr-bazel_registry.json b/pkgs/by-name/en/envoy/bcr-bazel_registry.json
+diff --git a/pkgs/by-name/en/envoy/cel_cpp_antlr.patch b/pkgs/by-name/en/envoy/cel_cpp_antlr.patch
+diff --git a/pkgs/by-name/en/envoy/deps.json b/pkgs/by-name/en/envoy/deps.json
+diff --git a/pkgs/by-name/en/envoy/discover-deps.py b/pkgs/by-name/en/envoy/discover-deps.py
+diff --git a/pkgs/by-name/en/envoy/fetch-repo-cache.py b/pkgs/by-name/en/envoy/fetch-repo-cache.py
+diff --git a/pkgs/by-name/en/envoy/module-overrides.bazel b/pkgs/by-name/en/envoy/module-overrides.bazel
+diff --git a/pkgs/by-name/en/envoy/package.nix b/pkgs/by-name/en/envoy/package.nix
+diff --git a/pkgs/by-name/en/envoy/pgv.patch b/pkgs/by-name/en/envoy/pgv.patch
+diff --git a/pkgs/by-name/en/envoy/rules_buf_no_download.patch b/pkgs/by-name/en/envoy/rules_buf_no_download.patch
+diff --git a/pkgs/by-name/en/envoy/rules_cc_shebang.patch b/pkgs/by-name/en/envoy/rules_cc_shebang.patch
+diff --git a/pkgs/by-name/en/envoy/rules_java_shebang.patch b/pkgs/by-name/en/envoy/rules_java_shebang.patch
+diff --git a/pkgs/by-name/en/envoy/rules_rust.patch b/pkgs/by-name/en/envoy/rules_rust.patch
+diff --git a/pkgs/by-name/en/envoy/rules_rust_extra.patch b/pkgs/by-name/en/envoy/rules_rust_extra.patch
+diff --git a/pkgs/by-name/en/envoy/rules_rust_skip_repin.patch b/pkgs/by-name/en/envoy/rules_rust_skip_repin.patch
+diff --git a/pkgs/by-name/en/envoy/v8_no_pip.patch b/pkgs/by-name/en/envoy/v8_no_pip.patch
+diff --git a/pkgs/by-name/en/envoy/wasmtime_conf.patch b/pkgs/by-name/en/envoy/wasmtime_conf.patch
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1c0849832f6b186fdb5eba5b60ae2f19614f99e6.patch
