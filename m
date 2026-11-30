@@ -1,40 +1,23 @@
-From: "Eva Emmerich" <eva@evaemmerich.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesurvey: to last 6.x: 6.15.14+250924 -> 6.17.19+260832
-Date: Mon, 30 Nov 2026 10:47:44 +0000
-Message-ID: <595507.patch.0b6589f84089@nixpkgs.nixlore.dev>
-In-Reply-To: <595507@nixpkgs.nixlore.dev>
-References: <595507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.8.2 -> 1.9.0
+Date: Mon, 30 Nov 2026 10:47:59 +0000
+Message-ID: <595498.rc4738069509@nixpkgs.nixlore.dev>
+In-Reply-To: <595498.patch.1ffa20e4a1fa@nixpkgs.nixlore.dev>
+References: <595498@nixpkgs.nixlore.dev> <595498.patch.1ffa20e4a1fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595507/commits/0b6589f840893e0d39baede376819c9d6474b314
-X-GitHub-Login: SolidEva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595498#discussion_r4738069509
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-includes critical CVE fixes without introducing the
-breaking changes and migration requirements of 7.x
----
- pkgs/by-name/li/limesurvey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+> @@ -8,9 +8,10 @@
+>    rubber,
+>    hevea,
+>    emacs,
+> -  version ? "1.8.2",
+> +  version ? "1.9.0",
 
-diff --git a/pkgs/by-name/li/limesurvey/package.nix b/pkgs/by-name/li/limesurvey/package.nix
-index 2949020b38e0..b6d44da33c13 100644
---- a/pkgs/by-name/li/limesurvey/package.nix
-+++ b/pkgs/by-name/li/limesurvey/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "limesurvey";
--  version = "6.15.14+250924";
-+  version = "6.17.19+260832";
- 
-   src = fetchFromGitHub {
-     owner = "LimeSurvey";
-     repo = "LimeSurvey";
-     tag = version;
--    hash = "sha256-xxK6JEgeBVIj8CGb0qSzwfO1Se9+jMtGB9V3rsc9bBU=";
-+    hash = "sha256-N+JODjMfWa7Z4mjvL8zAoXWwDAbqtNpHTWUV1o0hl2I=";
-   };
- 
-   phpConfig = writeText "config.php" ''
+It might be wise to keep 1.8.2 the default while clients (frama-c, easycrypt, …) have not been updated.
