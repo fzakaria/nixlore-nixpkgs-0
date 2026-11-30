@@ -1,102 +1,202 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] telegram-desktop.tg_owt: 0-unstable-2026-11-11 -> 0-unstable-2026-12-01
-Date: Mon, 30 Nov 2026 02:27:40 +0000
-Message-ID: <595331.patch.489b28d08560@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] telegram-desktop: 7.4.4 -> 7.5.1
+Date: Mon, 30 Nov 2026 02:27:41 +0000
+Message-ID: <595331.patch.cc2d6bba69a9@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/489b28d08560d5802ad53425bbab0d01701a57dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/cc2d6bba69a98f49cb04342f1f1eac746571dc25
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/desktop-app/tg_owt/compare/c309069c2e70e2e149d600f72e86c37bb1f8b492...a9aea5d1b0bb02a9646941906d671186e9b8bace
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.4.4...v7.5.1
 
-Assisted-by: Codex (GPT-6.2-Sol)
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.1
+
+Assisted-by: GPT-6.2-Astra
 ---
- .../telegram-desktop/tg-owt-opus-dred.patch    | 18 ++++++++++++++++++
- .../telegram/telegram-desktop/tg_owt.nix       | 16 ++++++++++------
- 2 files changed, 28 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg-owt-opus-dred.patch
+ .../telegram/telegram-desktop/default.nix     | 21 +++++++---
+ .../telegram-desktop-opus-dred.patch          | 10 +++++
+ .../telegram/telegram-desktop/unwrapped.nix   | 40 ++++++++++++++++---
+ 3 files changed, 60 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-opus-dred.patch
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg-owt-opus-dred.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg-owt-opus-dred.patch
-new file mode 100644
-index 000000000000..41fdcd598fb7
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg-owt-opus-dred.patch
-@@ -0,0 +1,18 @@
-+--- a/src/modules/audio_coding/codecs/opus/opus_interface.cc
-++++ b/src/modules/audio_coding/codecs/opus/opus_interface.cc
-+@@ -216,11 +216,12 @@
-+ }
-+
-+ int16_t WebRtcOpus_SetDredDuration(OpusEncInst* inst, int32_t duration_10ms) {
-+-  if (inst) {
-+-    return ENCODER_CTL(inst, OPUS_SET_DRED_DURATION(duration_10ms));
-+-  } else {
-++  if (!inst) {
-+     return -1;
-+   }
-++  const auto result = ENCODER_CTL(inst, OPUS_SET_DRED_DURATION(duration_10ms));
-++  // A libopus build without DRED is already in the disabled state.
-++  return (duration_10ms == 0 && result == OPUS_UNIMPLEMENTED) ? 0 : result;
-+ }
-+
-+ int16_t WebRtcOpus_SetMaxPlaybackRate(OpusEncInst* inst, int32_t frequency_hz) {
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-index c1b7fb3d1a6c..8e36ad941373 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-@@ -11,7 +11,6 @@
-   libopus,
-   ffmpeg,
-   openh264,
--  crc32c,
-   libvpx,
-   libx11,
-   libxtst,
-@@ -33,16 +32,20 @@
- 
- stdenv.mkDerivation {
-   pname = "tg_owt";
--  version = "0-unstable-2026-11-11";
-+  version = "0-unstable-2026-12-01";
- 
-   src = fetchFromGitHub {
-     owner = "desktop-app";
-     repo = "tg_owt";
--    rev = "c309069c2e70e2e149d600f72e86c37bb1f8b492";
--    hash = "sha256-uh0H9HVUuS8Lu1KQWgqSXEdcU2Rzs6beByJ14A7nOEg=";
-+    rev = "a9aea5d1b0bb02a9646941906d671186e9b8bace";
-+    hash = "sha256-qbwgGaLuwSod72XH61xwUQGYfmP9jiqtjznGACQl71g=";
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    ./tg-owt-opus-dred.patch
-+  ];
-+
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace src/modules/desktop_capture/linux/wayland/egl_dmabuf.cc \
-       --replace-fail '"libEGL.so.1"' '"${lib.getLib libGL}/lib/libEGL.so.1"' \
-@@ -69,7 +72,6 @@ stdenv.mkDerivation {
-     libopus
-     ffmpeg
-     openh264
--    crc32c
-     libvpx
-     abseil-cpp
-   ]
-@@ -92,7 +94,9 @@ stdenv.mkDerivation {
-     apple-sdk_15
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 67f074899154..9ac8c84459e1 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -11,9 +11,11 @@
+   kimageformats,
+   wrapGAppsHook3,
+   wrapQtAppsHook,
++  enchant_2,
+   geoclue2,
+   glib-networking,
+   webkitgtk_4_1,
++  libpulseaudio,
+   withWebkit ? true,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -42,19 +44,25 @@ stdenv.mkDerivation (finalAttrs: {
+     glib-networking
    ];
  
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = unstableGitUpdater {
-+    branch = "calls-engine";
-+  };
+-  qtWrapperArgs = lib.optionals (stdenv.hostPlatform.isLinux && withWebkit) [
++  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+     "--prefix"
+     "LD_LIBRARY_PATH"
+     ":"
+-    (lib.makeLibraryPath [
+-      geoclue2
+-      webkitgtk_4_1
+-    ])
++    (lib.makeLibraryPath (
++      [
++        geoclue2
++        enchant_2
++        libpulseaudio
++      ]
++      ++ lib.optionals withWebkit [
++        webkitgtk_4_1
++      ]
++    ))
+   ];
  
-   meta = {
-     description = "Fork of Google's webrtc library for telegram-desktop";
+   dontUnpack = true;
+   dontWrapGApps = true;
+-  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
++  dontWrapQtApps = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -71,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+       wrapQtApp "$out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}"
+     ''
+     + lib.optionalString stdenv.hostPlatform.isLinux ''
++      wrapQtApp "$out/bin/${finalAttrs.meta.mainProgram}"
+       substituteInPlace $out/share/dbus-1/services/* \
+         --replace-fail "$unwrapped" "$out"
+     '';
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-opus-dred.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-opus-dred.patch
+new file mode 100644
+index 000000000000..e6810d435521
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-opus-dred.patch
+@@ -0,0 +1,10 @@
++--- a/Telegram/cmake/lib_tgcalls.cmake
+++++ b/Telegram/cmake/lib_tgcalls.cmake
++@@ -239,7 +239,6 @@
++     WEBRTC_APP_TDESKTOP
++     RTC_ENABLE_H265
++     RTC_ENABLE_VP9
++-    TGCALLS_ENABLE_OPUS_DRED
++ )
++
++ if (APPLE)
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index 8040a301cf3e..5f5ab8153587 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -3,6 +3,9 @@
+   stdenv,
+   fetchFromGitHub,
+   callPackage,
++  rustPlatform,
++  cargo,
++  rustc,
+   pkg-config,
+   cmake,
+   ninja,
+@@ -27,9 +30,13 @@
+   rnnoise,
+   microsoft-gsl,
+   boost,
+-  ada,
+   pango,
++  libpulseaudio,
+   tlottie,
++  tinyasr,
++  tinylid,
++  tmath,
++  tmarkdown,
+   libfido2,
+   libavif,
+   libheif,
+@@ -50,14 +57,30 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "7.4.4";
++  version = "7.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-qZx3zNIc1sehz1zi4lnDHB/9rO8SJ3Ovjhog2aXTbgg=";
++    hash = "sha256-v49U8cbRuM8eNT9H3VzxsjYT46vdtGBVmy1WxCceq9I=";
++  };
++
++  patches = [
++    ./telegram-desktop-opus-dred.patch
++  ];
++
++  cargoRoot = "Telegram/ThirdParty/twidget/rust";
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      cargoRoot
++      ;
++    hash = "sha256-NAjFvRuwebJ3sWVNhnEfyzBa3i8MTFG3lHJ7f3Keqb4=";
+   };
+ 
+   postPatch = ''
+@@ -68,6 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     pkg-config
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
+     cmake
+     ninja
+     python3
+@@ -94,10 +120,13 @@ stdenv.mkDerivation (finalAttrs: {
+     tg_owt
+     microsoft-gsl
+     boost
+-    ada
+     libfido2
+     (tdlib.override { tde2eOnly = true; })
+     tlottie
++    tinyasr
++    tinylid
++    tmath
++    tmarkdown
+     wallet-engine
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+@@ -106,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+     kcoreaddons
+     hunspell
+     pango
++    libpulseaudio
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     apple-sdk_15
+@@ -148,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
+       the MTProto secure protocol.
+     '';
+     license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.all;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     homepage = "https://desktop.telegram.org/";
+     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ nickcao ];
