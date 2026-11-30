@@ -1,50 +1,65 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] navidrome: 0.64.2 -> 0.65.0
-Date: Mon, 30 Nov 2026 17:16:48 +0000
-Message-ID: <595675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [Backport release-26.05] navidrome: 0.64.2 -> 0.65.0
+Date: Mon, 30 Nov 2026 17:16:49 +0000
+Message-ID: <595675.patch.05fcda681b83@nixpkgs.nixlore.dev>
+In-Reply-To: <595675@nixpkgs.nixlore.dev>
+References: <595675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595675/commits/05fcda681b839db0de47603fdc020b18276b2a04
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-#595491
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 3a83b37)
+Co-authored-by: Ross Smyth <18294397+RossSmyth@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595675
-base-commit: 18b29685633d8d610a39022f367ac64b60d6aa24
+ pkgs/by-name/na/navidrome/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+index 25e57eba5f7e..aec14c422ee7 100644
+--- a/pkgs/by-name/na/navidrome/package.nix
++++ b/pkgs/by-name/na/navidrome/package.nix
+@@ -20,28 +20,23 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "navidrome";
+-  version = "0.64.2";
++  version = "0.65.0";
+ 
+   src = fetchFromGitHub {
+     owner = "navidrome";
+     repo = "navidrome";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-6667wi23YSPdF/LL5k7VmYEAM5rxQYjqlvAtg5vJzj4=";
++    hash = "sha256-yJtIVKwZ9aqxjwWmSCtMQbbNggYgzHoS0xHY12PsR1M=";
+   };
+ 
+-  patches = [
+-    # remove once version > 0.64.2
+-    ./6221.patch
+-  ];
+-
+-  vendorHash = "sha256-/3NhF/OHDxWrciN5GdROiO1yhjjdm5F5ntW7h6tzFGc=";
++  vendorHash = "sha256-VtInoZcG4ehWW4/AcM7+4SDNxFCRPrQ8qrTfQOOFNEg=";
+ 
+   npmRoot = "ui";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/ui";
+-    hash = "sha256-uRF9cf6HZE0gyCvGTEZ520d2gMsxmccEYLJBgc47pMg=";
++    hash = "sha256-gCyJmYRCUv7jc4ku1IhBbaUnX80Oyy9NQEtxRQI6nO0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -65,6 +60,7 @@ buildGo127Module (finalAttrs: {
+ 
+   excludedPackages = [
+     "plugins"
++    "tools/ctxvariant"
+   ];
+ 
+   ldflags = [
