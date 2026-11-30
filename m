@@ -1,15 +1,18 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] flatpak: 1.18.4 -> 1.18.6, adopt
-Date: Mon, 30 Nov 2026 19:44:43 +0000
-Message-ID: <595756.c7289873051@nixpkgs.nixlore.dev>
-In-Reply-To: <595756@nixpkgs.nixlore.dev>
-References: <595756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Specify PHP_BUILD_PROVIDER "nix"
+Date: Mon, 30 Nov 2026 19:45:31 +0000
+Message-ID: <595750.r6119332130@nixpkgs.nixlore.dev>
+In-Reply-To: <595750@nixpkgs.nixlore.dev>
+References: <595750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595756#issuecomment-7289873051
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595750#pullrequestreview-6119332130
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-derivations are same as master.
+The PR's base branch is set to `master`, and this PR causes 651 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
