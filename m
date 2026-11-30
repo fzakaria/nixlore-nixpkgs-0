@@ -1,21 +1,17 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Mon, 30 Nov 2026 15:53:27 +0000
-Message-ID: <576743.c7283768277@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use uppercase size unit suffix
+Date: Mon, 30 Nov 2026 20:05:30 +0000
+Message-ID: <576833.c7290393282@nixpkgs.nixlore.dev>
+In-Reply-To: <576833@nixpkgs.nixlore.dev>
+References: <576833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7283768277
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576833#issuecomment-7290393282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @teto for taking a look and for the feedback, that makes sense.
+> Using uppercase can discriminate `m` for mebibytes in size or minute in time. Some time interval units remains lowercase such as `services.nginx.proxyCachePath.<name>.inactive`:
 
-You are right about the grammars. mitos builds them with the helix recipe, but it pins its own revisions, so only about 45 of 303 are shared with helix. However, I would still like to ship mitos with all of them, like helix does. Without them, it has no syntax highlighting.
-
-I agree the helix/mitos area would benefit from a committer who knows it and I would love to support that by maintaining mitos.
-
-Any Ideas how we should proceed then?
+M can also be months. I don't think this change improves anything other than creating potential merge conflicts.
