@@ -1,15 +1,23 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "teesh3rt" <teesh3rt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.aws-neuronx: 2.31.7.0 -> 2.31.8.0
-Date: Mon, 30 Nov 2026 15:02:50 +0000
-Message-ID: <595454.merged.1796050970@nixpkgs.nixlore.dev>
-In-Reply-To: <595454@nixpkgs.nixlore.dev>
-References: <595454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] u2c: init at 2.25-unstable-2026-10-05
+Date: Mon, 30 Nov 2026 15:13:58 +0000
+Message-ID: <595419.c7282655080@nixpkgs.nixlore.dev>
+In-Reply-To: <595419@nixpkgs.nixlore.dev>
+References: <595419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595454
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595419#issuecomment-7282655080
+X-GitHub-Login: teesh3rt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eebb3b7235cd870748f7b2aeb163a80718560ca.
+> This is already packaged:
+> ```sh
+> $ nix shell nixpkgs#copyparty -c u2c -- --version
+> 2026-10-05, v2.25
+> ```
+
+if i were to make an alias to it through `copyparty.u2c`, would that be fine? or even just make this the canonical source for u2c
+
+@r-vdp
