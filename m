@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/v4l2-relayd: fix shellcheck warnings
-Date: Sun, 29 Nov 2026 22:49:43 +0000
-Message-ID: <563721.c7263981019@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 07:54:19 +0000
+Message-ID: <563721.r6108531458@nixpkgs.nixlore.dev>
 In-Reply-To: <563721@nixpkgs.nixlore.dev>
 References: <563721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563721#issuecomment-7263981019
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563721#pullrequestreview-6108531458
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3553
+LGTM
+
+Reviewed-by: pseudocc <pseudocc@users.noreply.github.com>
