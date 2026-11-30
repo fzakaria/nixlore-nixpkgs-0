@@ -1,17 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-c4: drop
-Date: Mon, 30 Nov 2026 06:57:24 +0000
-Message-ID: <594974.r6107999727@nixpkgs.nixlore.dev>
-In-Reply-To: <594974@nixpkgs.nixlore.dev>
-References: <594974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psqlodbc: 18.00.0006 -> 18.00.0007
+Date: Mon, 30 Nov 2026 07:07:12 +0000
+Message-ID: <595028.c7271376436@nixpkgs.nixlore.dev>
+In-Reply-To: <595028@nixpkgs.nixlore.dev>
+References: <595028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594974#pullrequestreview-6107999727
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595028#issuecomment-7271376436
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Any reason you didn't move straight to 18.00.0008 ?
 
-The throw should go in `pkgs/top-level/aliases.nix`.
+Just because it was released after I opened the PR :)
+
+Will update the PR in a bit.
