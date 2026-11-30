@@ -1,20 +1,46 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: support/simplify passing build-time flags
-Date: Mon, 30 Nov 2026 03:16:55 +0000
-Message-ID: <595342.c7267751120@nixpkgs.nixlore.dev>
-In-Reply-To: <595342@nixpkgs.nixlore.dev>
-References: <595342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpu-screen-recorder: 6.1.7 -> 6.2.1, gpu-screen-recorder-notification: 1.3.9 -> 1.3.11, gpu-screen-recorder-ui: 1.15.1 -> 2.0.1
+Date: Mon, 30 Nov 2026 03:17:49 +0000
+Message-ID: <595338.c7267765089@nixpkgs.nixlore.dev>
+In-Reply-To: <595338@nixpkgs.nixlore.dev>
+References: <595338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595342#issuecomment-7267751120
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595338#issuecomment-7267765089
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ nix run --impure --expr 'with import ./. {}; let p = python3.override { extraConfigureFlags = [ "--with-hash-algorithm=fnv" ]; self = p; }; in p' '' -- -c 'import sys; print(sys.executable,sys.hash_info.algorithm)'
-/nix/store/akpf1n9y2jfnl7b5ksgwwgd7as7jsl6d-python3-3.14.10/bin/python3.14 fnv
-```
+## :white_check_mark: `nixpkgs-review` result
 
-It would print `siphash13` if this did not reach it. Executable can be compared to the 'normal' built Python to confirm it's looking at the right one; open to any more ergonomic "I want to use the Python I'm building" suggestions
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595338`
+Commit: [`febd5f19184b61819cb99fd0e0dd02d4c9601b47`](https://github.com/NixOS/nixpkgs/commit/febd5f19184b61819cb99fd0e0dd02d4c9601b47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/febd5f19184b61819cb99fd0e0dd02d4c9601b47..pull/595338/head))
+Merge: [`d55ed6e40e101e8cad8ba6a1928d44914cdb1796`](https://github.com/NixOS/nixpkgs/commit/d55ed6e40e101e8cad8ba6a1928d44914cdb1796)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46344538396/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 6 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-notification
+- gpu-screen-recorder-ui
+- caelestia-cli
+- caelestia-shell
+
+---
+### `aarch64-linux`
+:white_check_mark: 6 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-notification
+- gpu-screen-recorder-ui
+- caelestia-cli
+- caelestia-shell
