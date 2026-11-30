@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-verify: 2.11.15 -> 2.12.0
-Date: Mon, 30 Nov 2026 15:07:09 +0000
-Message-ID: <595597.r6114645947@nixpkgs.nixlore.dev>
-In-Reply-To: <595597@nixpkgs.nixlore.dev>
-References: <595597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gleam: add patch to fix CVE-2026-115905
+Date: Mon, 30 Nov 2026 15:07:11 +0000
+Message-ID: <595567.c7282461301@nixpkgs.nixlore.dev>
+In-Reply-To: <595567@nixpkgs.nixlore.dev>
+References: <595567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595597#pullrequestreview-6114645947
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595567#issuecomment-7282461301
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Builds fine locally.
