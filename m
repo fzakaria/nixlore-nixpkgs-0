@@ -1,17 +1,27 @@
-From: "Drackrath" <Drackrath@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurelia: init at 0.5.7
-Date: Mon, 30 Nov 2026 13:01:53 +0000
-Message-ID: <593374.c7279258758@nixpkgs.nixlore.dev>
-In-Reply-To: <593374@nixpkgs.nixlore.dev>
-References: <593374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
+Date: Mon, 30 Nov 2026 13:02:49 +0000
+Message-ID: <593357.rc4739543682@nixpkgs.nixlore.dev>
+In-Reply-To: <593357.rc4728954093@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev> <593357.rc4728954093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593374#issuecomment-7279258758
-X-GitHub-Login: Drackrath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#discussion_r4739543682
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin for aurelia reintroduced in v0.4.0 and fixes applied in v0.4.1
+> diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
+> @@ -39,7 +38,17 @@ in
+> [...]
+> +  ];
+> +
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+> +    jetbrainsDotnetBackend = "plugins/clion-radler/DotFiles";
+> +  };
+> +
+> +  # The debugger agent runs on Android, where liblog.so is provided by the OS.
+> +  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "liblog.so" ];
 
-Waiting for Rust 1.100 on nix
+It could but it's not related to .NET and I don't think its worth the trouble to make a new hook
