@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] release.nix: channel block on the VZ Linux builder
-Date: Mon, 30 Nov 2026 05:32:13 +0000
-Message-ID: <595391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release.nix: channel block on the VZ Linux builder
+Date: Mon, 30 Nov 2026 05:32:14 +0000
+Message-ID: <595391.patch.93b6368c69fe@nixpkgs.nixlore.dev>
+In-Reply-To: <595391@nixpkgs.nixlore.dev>
+References: <595391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595391/commits/93b6368c69fe4b203d35ab94b1a676fcab259247
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595300.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 83e54db0c8411a42f74d24d52c1bdb39ca78c2ca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595391
-base-commit: 8ffbc60b79e394393670d18a3c9a6b3d72aac6eb
+ pkgs/top-level/release.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index e76860cc3777..8cb14f58e08f 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -146,6 +146,7 @@ let
+ 
+         # Depends on packages that need to be built on Linux
+         (onSupportedDarwin "darwin.linux-builder")
++        (onSupportedDarwin "darwin.linux-builder-vz")
+ 
+         # Basic Language support
+         (onSupported "cargo")
