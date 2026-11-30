@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.ark: add pkg-config to enable Zstd, LZMA, and XZ in zip
-Date: Mon, 30 Nov 2026 08:53:59 +0000
-Message-ID: <595246.merged.1796028839@nixpkgs.nixlore.dev>
-In-Reply-To: <595246@nixpkgs.nixlore.dev>
-References: <595246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: fix update script
+Date: Mon, 30 Nov 2026 08:54:00 +0000
+Message-ID: <595348.r6109201385@nixpkgs.nixlore.dev>
+In-Reply-To: <595348@nixpkgs.nixlore.dev>
+References: <595348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595246
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595348#pullrequestreview-6109201385
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b55bbe05ef2fe24219675c6391603f0475c28e7.
+Approved.
+
+Looks good to me!
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
