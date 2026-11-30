@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 11.12.0 -> 11.14.0
-Date: Mon, 30 Nov 2026 19:22:56 +0000
-Message-ID: <595691.merged.1796066576@nixpkgs.nixlore.dev>
-In-Reply-To: <595691@nixpkgs.nixlore.dev>
-References: <595691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.84.6 -> 1.87.0
+Date: Mon, 30 Nov 2026 19:25:56 +0000
+Message-ID: <595682.c7289381029@nixpkgs.nixlore.dev>
+In-Reply-To: <595682@nixpkgs.nixlore.dev>
+References: <595682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595682#issuecomment-7289381029
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0efa63223ad34795f0db6590c6f11d33700eddba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595682`
+Commit: `8eddbb87246321e70ea4ebbd842c86a08a219dcf`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nerva
