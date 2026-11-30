@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tparse: 0.18.0 -> 0.20.0
-Date: Mon, 30 Nov 2026 12:41:50 +0000
-Message-ID: <594265.merged.1796042510@nixpkgs.nixlore.dev>
-In-Reply-To: <594265@nixpkgs.nixlore.dev>
-References: <594265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cherry-studio: 1.9.11 -> 2.2.3
+Date: Mon, 30 Nov 2026 15:44:13 +0000
+Message-ID: <594197.c7283494648@nixpkgs.nixlore.dev>
+In-Reply-To: <594197@nixpkgs.nixlore.dev>
+References: <594197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594197#issuecomment-7283494648
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eefe52e67b9139642c5c2db2e860c7dd1a2d7e3c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594197`
+Commit: `ff7fe72d82a4e574694ccde6de1e061a086608ab`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cherry-studio
