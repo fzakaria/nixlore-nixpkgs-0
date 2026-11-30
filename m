@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.efa: add entry to linux-kernels
-Date: Sat, 28 Nov 2026 21:10:11 +0000
-Message-ID: <586102.c7245821580@nixpkgs.nixlore.dev>
-In-Reply-To: <586102@nixpkgs.nixlore.dev>
-References: <586102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.aws-neuronx: init at 2.31.7.0
+Date: Mon, 30 Nov 2026 03:15:53 +0000
+Message-ID: <586154.c7267734772@nixpkgs.nixlore.dev>
+In-Reply-To: <586154@nixpkgs.nixlore.dev>
+References: <586154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586102#issuecomment-7245821580
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586154#issuecomment-7267734772
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #594718
+I'm going to go ahead and merge given revert/edit cost is low if someone disagrees and I'd like to have this.
