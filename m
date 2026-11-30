@@ -1,53 +1,32 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "Klaus Frank" <2544867+agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p2pool: Fix typo in systemd service unit
-Date: Mon, 30 Nov 2026 22:19:58 +0000
-Message-ID: <595820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p2pool: Fix typo in systemd service unit
+Date: Mon, 30 Nov 2026 22:19:59 +0000
+Message-ID: <595820.patch.fd46e83a6f5d@nixpkgs.nixlore.dev>
+In-Reply-To: <595820@nixpkgs.nixlore.dev>
+References: <595820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595820/commits/fd46e83a6f5dd1fc91ef5ab32b80da8b88193536
 X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `TimeoutStop` causes a warning to be logged. I assume it should be `TimeoutStopSec` instead.
-
-https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#TimeoutStopSec=
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+TimeoutStop => TimeoutStopSec
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595820
-base-commit: c4ba17f12fecb0f24d9086cf744903ad83e3bea1
+ nixos/modules/services/networking/p2pool.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
+index 15bcbe22b17d..8d61e956c45e 100644
+--- a/nixos/modules/services/networking/p2pool.nix
++++ b/nixos/modules/services/networking/p2pool.nix
+@@ -200,7 +200,7 @@ in
+         Group = "p2pool";
+         Restart = "always";
+         WorkingDirectory = cfg.dataDir;
+-        TimeoutStop = 60;
++        TimeoutStopSec = 60;
+ 
+         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+ 
