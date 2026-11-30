@@ -1,13 +1,13 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpgframework: init at 5.6.1; commlink6: init at 1.14.0
-Date: Mon, 30 Nov 2026 15:14:50 +0000
-Message-ID: <589177.rc4741172473@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 15:24:30 +0000
+Message-ID: <589177.rc4741304688@nixpkgs.nixlore.dev>
 In-Reply-To: <589177.rc4720937545@nixpkgs.nixlore.dev>
 References: <589177@nixpkgs.nixlore.dev> <589177.rc4720937545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4741172473
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4741304688
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      windows
 > +    ];
 
-Understood. I was actually a bit confused when I started working with this language framework and didn't see a `meta.platforms` entry in the examples. I will remove it immediately.
+Thanks. Language-specific builders usually set `meta.platforms` to a reasonable default (e.g. to what the compiler / build system supports), so in many cases, it is not necessary to set `meta.platforms` explicitly. Also, for future reference, `meta.platforms` (not specific to any builder) is documented in the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#var-meta-platforms).
