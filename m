@@ -1,62 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stb: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 15:56:18 +0000
-Message-ID: <595633.patch.451b56615293@nixpkgs.nixlore.dev>
-In-Reply-To: <595633@nixpkgs.nixlore.dev>
-References: <595633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-components.spook: 5.11.1 -> 5.12.0
+Date: Mon, 30 Nov 2026 15:57:14 +0000
+Message-ID: <595634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595633/commits/451b56615293d90c6afae34ad7bf5e510b2f91ff
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+Bot-based backport to `release-26.11`, triggered by a label in #594243.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/st/stb/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/st/stb/package.nix b/pkgs/by-name/st/stb/package.nix
-index cd3e8b268a66..b3414820e513 100644
---- a/pkgs/by-name/st/stb/package.nix
-+++ b/pkgs/by-name/st/stb/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  testers,
-   copyPkgconfigItems,
-   makePkgconfigItem,
-   unstableGitUpdater,
-@@ -35,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontBuild = true;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/include/stb
-@@ -43,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru = {
-+    updateScript = unstableGitUpdater { };
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
- 
-   meta = {
-     description = "Single-file public domain libraries for C/C++";
-@@ -55,5 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     platforms = lib.platforms.all;
-     maintainers = [ ];
-+    pkgConfigModules = [ "stb" ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/595634
+base-commit: 8dcd7553cbd40e9c5e937f79b312233bbcd8ab52
