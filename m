@@ -1,36 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/26] eas-cli: use replaceVars instead of substitute
-Date: Mon, 30 Nov 2026 23:59:55 +0000
-Message-ID: <595864.patch.e51ff48c57c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/26] eigenwallet: use replaceVars instead of substitute
+Date: Mon, 30 Nov 2026 23:59:56 +0000
+Message-ID: <595864.patch.01571ff64739@nixpkgs.nixlore.dev>
 In-Reply-To: <595864@nixpkgs.nixlore.dev>
 References: <595864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/e51ff48c57c460aa8539a8d05f613a5bfb5aac00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/01571ff64739fa27082f14ed7cc620931ba9c903
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ea/eas-cli/package.nix    | 11 +++--------
- pkgs/by-name/ea/eas-cli/yarn-fix.patch |  2 +-
+ pkgs/by-name/ei/eigenwallet/package.nix    | 11 +++--------
+ pkgs/by-name/ei/eigenwallet/yarn-fix.patch |  2 +-
  2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-index 7c23ee996afd..2a5d046395c2 100644
---- a/pkgs/by-name/ea/eas-cli/package.nix
-+++ b/pkgs/by-name/ea/eas-cli/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
+index 788d85b8aca0..34f679cf4a91 100644
+--- a/pkgs/by-name/ei/eigenwallet/package.nix
++++ b/pkgs/by-name/ei/eigenwallet/package.nix
+@@ -7,7 +7,7 @@
+   jq,
+   nodejs,
+   pkg-config,
 -  substitute,
 +  replaceVars,
+   typeshare,
+   wrapGAppsHook3,
    yarn-berry_4,
-   nodejs,
-   jq,
-@@ -23,13 +23,8 @@ let
+@@ -39,13 +39,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
      postFetch = ''
        cd $out
        patch -p1 < ${
@@ -46,11 +46,11 @@ index 7c23ee996afd..2a5d046395c2 100644
          })
        }
      '';
-diff --git a/pkgs/by-name/ea/eas-cli/yarn-fix.patch b/pkgs/by-name/ea/eas-cli/yarn-fix.patch
-index a67bb75f0925..c06904910532 100644
---- a/pkgs/by-name/ea/eas-cli/yarn-fix.patch
-+++ b/pkgs/by-name/ea/eas-cli/yarn-fix.patch
-@@ -15,6 +15,6 @@ diff --git a/yarn.lock b/yarn.lock
+diff --git a/pkgs/by-name/ei/eigenwallet/yarn-fix.patch b/pkgs/by-name/ei/eigenwallet/yarn-fix.patch
+index 4e23316ec3c0..7c7447189939 100644
+--- a/pkgs/by-name/ei/eigenwallet/yarn-fix.patch
++++ b/pkgs/by-name/ei/eigenwallet/yarn-fix.patch
+@@ -18,7 +18,7 @@ diff --git a/src-gui/yarn.lock b/src-gui/yarn.lock
   
   __metadata:
  -  version: 8
@@ -58,3 +58,4 @@ index a67bb75f0925..c06904910532 100644
 ++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
     cacheKey: 10c0
   
+  "@babel/code-frame@npm:^7.0.0, @babel/code-frame@npm:^7.27.1":
