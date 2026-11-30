@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.8.8 -> 2.8.9
-Date: Sun, 29 Nov 2026 22:19:26 +0000
-Message-ID: <592306.c7263582543@nixpkgs.nixlore.dev>
-In-Reply-To: <592306@nixpkgs.nixlore.dev>
-References: <592306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndi: 6.3.2.0 -> 6.4.0.2
+Date: Mon, 30 Nov 2026 03:25:55 +0000
+Message-ID: <592313.c7267886411@nixpkgs.nixlore.dev>
+In-Reply-To: <592313@nixpkgs.nixlore.dev>
+References: <592313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592306#issuecomment-7263582543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592313#issuecomment-7267886411
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #595257
+ndi is currently broken on master, could we get this merged please? 
+
+- https://github.com/NixOS/nixpkgs/pull/595347 needs this
