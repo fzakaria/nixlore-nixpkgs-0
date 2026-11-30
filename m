@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: 4.5.8 -> 5.1.0
-Date: Thu, 26 Nov 2026 20:33:42 +0000
-Message-ID: <586876.c7202827983@nixpkgs.nixlore.dev>
-In-Reply-To: <586876@nixpkgs.nixlore.dev>
-References: <586876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 4.1.0 -> 4.1.4
+Date: Mon, 30 Nov 2026 08:26:58 +0000
+Message-ID: <586889.c7272921408@nixpkgs.nixlore.dev>
+In-Reply-To: <586889@nixpkgs.nixlore.dev>
+References: <586889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586876#issuecomment-7202827983
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586889#issuecomment-7272921408
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ttyd somehow doesn't seem to be working properly anymore, but the libwebsockets test server itself seems to work fine. Since ttyd also seems quite undermaintained, I don't think that's the best test app to use. But it was very lightweight, that's why I liked testing with it.
+@NixOS/nixpkgs-merge-bot merge
