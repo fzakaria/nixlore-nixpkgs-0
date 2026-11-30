@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umami: patch for GHSA-vhf9-rcmp-v5fc/CVE-2026-138445
-Date: Mon, 30 Nov 2026 22:44:49 +0000
-Message-ID: <595622.c7294250635@nixpkgs.nixlore.dev>
-In-Reply-To: <595622@nixpkgs.nixlore.dev>
-References: <595622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-form: 1.18.0 -> 1.19.0
+Date: Mon, 30 Nov 2026 22:48:05 +0000
+Message-ID: <595696.merged.1796078885@nixpkgs.nixlore.dev>
+In-Reply-To: <595696@nixpkgs.nixlore.dev>
+References: <595696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595622#issuecomment-7294250635
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595696
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595829
+Merged into master as 34005cab5892b5700a53aa653993107cd4d6eb3c.
