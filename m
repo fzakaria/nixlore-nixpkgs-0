@@ -1,28 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebtransport: 0.22.1 -> 0.23.0
-Date: Mon, 30 Nov 2026 18:01:58 +0000
-Message-ID: <595489.c7287222384@nixpkgs.nixlore.dev>
-In-Reply-To: <595489@nixpkgs.nixlore.dev>
-References: <595489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultimate-doom-builder: 0-unstable-2026-02-01 -> 4348
+Date: Mon, 30 Nov 2026 18:22:47 +0000
+Message-ID: <595479.r6117962397@nixpkgs.nixlore.dev>
+In-Reply-To: <595479@nixpkgs.nixlore.dev>
+References: <595479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595489#issuecomment-7287222384
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595479#pullrequestreview-6117962397
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 595489`
-Commit: `79884e7ba97e1471accce493176e394d35e3ac47`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.pywebtransport
-- python314Packages.pywebtransport
+Reviewed-by: sophronesis <sophronesis@users.noreply.github.com>
