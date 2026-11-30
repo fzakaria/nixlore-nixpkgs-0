@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblc3: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 18:43:50 +0000
-Message-ID: <595707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblc3: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 18:43:51 +0000
+Message-ID: <595707.patch.d9008dd89f72@nixpkgs.nixlore.dev>
+In-Reply-To: <595707@nixpkgs.nixlore.dev>
+References: <595707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595707/commits/d9008dd89f724d82537505f1862c0d6d929fc45f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595707
-base-commit: 5998c966c3b36c7c7782059ea1c965c9acbe5d92
+ pkgs/by-name/li/liblc3/package.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/li/liblc3/package.nix b/pkgs/by-name/li/liblc3/package.nix
+index 62d1a1831bc7..143dfcbb13b5 100644
+--- a/pkgs/by-name/li/liblc3/package.nix
++++ b/pkgs/by-name/li/liblc3/package.nix
+@@ -4,21 +4,18 @@
+   fetchFromGitHub,
+   meson,
+   ninja,
++  testers,
+ }:
+ 
+-let
+-  name = "liblc3";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "liblc3";
+   version = "1.1.3";
+-in
+-stdenv.mkDerivation {
+-  pname = name;
+-  version = version;
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "liblc3";
+-    rev = "v${version}";
+-    sha256 = "sha256-4KsvCQ1JZaj0yCT7En7ZcNk0rA8LyDwwcSga2IoVd6A=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4KsvCQ1JZaj0yCT7En7ZcNk0rA8LyDwwcSga2IoVd6A=";
+   };
+ 
+   outputs = [
+@@ -31,11 +28,17 @@ stdenv.mkDerivation {
+     ninja
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     description = "LC3 (Low Complexity Communication Codec) is an efficient low latency audio codec";
+     homepage = "https://github.com/google/liblc3";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ jansol ];
++    pkgConfigModules = [ "lc3" ];
+   };
+-}
++})
