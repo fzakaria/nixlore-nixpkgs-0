@@ -1,15 +1,15 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_qui_1.26.0_=E2=86=92_1.35.0?=
-Date: Mon, 30 Nov 2026 09:52:01 +0000
-Message-ID: <586111.c7274793556@nixpkgs.nixlore.dev>
-In-Reply-To: <586111@nixpkgs.nixlore.dev>
-References: <586111@nixpkgs.nixlore.dev>
+Subject: Re: PowerDNS-Admin before 2026.11.0 Missing Authorization via Template Apply Endpoint
+Date: Mon, 30 Nov 2026 18:33:27 +0000
+Message-ID: <586114.c7288023703@nixpkgs.nixlore.dev>
+In-Reply-To: <586114@nixpkgs.nixlore.dev>
+References: <586114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586111#issuecomment-7274793556
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586114#issuecomment-7288023703
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on this in https://github.com/NixOS/nixpkgs/pull/592503, pending approval.
+Fixed with the update in #586072
