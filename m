@@ -1,17 +1,18 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvpn: enable strictDeps, enable structuredAttrs
-Date: Mon, 30 Nov 2026 10:40:03 +0000
-Message-ID: <595500.r6110665795@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 10:40:54 +0000
+Message-ID: <595500.c7275931633@nixpkgs.nixlore.dev>
 In-Reply-To: <595500@nixpkgs.nixlore.dev>
 References: <595500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595500#pullrequestreview-6110665795
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595500#issuecomment-7275931633
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Actually, I had recalled strictDeps when considering
+> OpenVPN uses `AC_PATH_PROGS` to locate `systemd-ask-password`
 
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+... but the explicitly defined path doesn't seem too ugly, so I haven't tried to improve that.
