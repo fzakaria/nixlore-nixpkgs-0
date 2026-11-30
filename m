@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx-sh: 0.0.16 -> 0.0.18
-Date: Mon, 30 Nov 2026 04:37:50 +0000
-Message-ID: <595356.c7268944030@nixpkgs.nixlore.dev>
-In-Reply-To: <595356@nixpkgs.nixlore.dev>
-References: <595356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill-log: 13.1.0 -> 14.0.0
+Date: Mon, 30 Nov 2026 04:42:05 +0000
+Message-ID: <595334.c7269006960@nixpkgs.nixlore.dev>
+In-Reply-To: <595334@nixpkgs.nixlore.dev>
+References: <595334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595356#issuecomment-7268944030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595334#issuecomment-7269006960
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 595356`
-Commit: [`2d372fa9b781a532225455e34be276151c0d8513`](https://github.com/NixOS/nixpkgs/commit/2d372fa9b781a532225455e34be276151c0d8513) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d372fa9b781a532225455e34be276151c0d8513..pull/595356/head))
-Merge: [`8954d60fc5296fb9844949ef7ce87a4676265cd2`](https://github.com/NixOS/nixpkgs/commit/8954d60fc5296fb9844949ef7ce87a4676265cd2)
+Command: `nixpkgs-review pr 595334`
+Commit: [`5609513295b06b335cbf99f087c28c38b4674c1f`](https://github.com/NixOS/nixpkgs/commit/5609513295b06b335cbf99f087c28c38b4674c1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5609513295b06b335cbf99f087c28c38b4674c1f..pull/595334/head))
+Merge: [`11613ff202670f0156b26cf3b005f22b80d765ae`](https://github.com/NixOS/nixpkgs/commit/11613ff202670f0156b26cf3b005f22b80d765ae)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46353062862/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46353446292/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3qzmfxxafr396rd6pv1mlbwkmmijmv3w-fx-sh-0.0.18
+  /nix/store/9fgcmq2a715khcxiripan8b53fqbgql1-quill-log-14.0.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kxhngil389lgalw7g2y5yr0xr8wjjvr4-fx-sh-0.0.18
+  /nix/store/lfr4jkyqki5mjl5kr66bnzgkb8v2j392-quill-log-14.0.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/llikf703p9x84xvwldkrmi6vhlf970fi-fx-sh-0.0.18
+  /nix/store/zi62l5rwdmq257v3vza77x1wxwwhg7rw-quill-log-14.0.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- fx-sh
+- quill-log
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- fx-sh
+- quill-log
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- fx-sh
+- quill-log
