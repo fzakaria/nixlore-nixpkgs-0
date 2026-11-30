@@ -1,147 +1,55 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xdg-utils-nu: init at 0-unstable-2026-11-09
-Date: Mon, 30 Nov 2026 11:29:32 +0000
-Message-ID: <595518.patch.4e42492b3c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <595518@nixpkgs.nixlore.dev>
-References: <595518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages.*: prepare for strictDeps, structuredAttrs
+Date: Mon, 30 Nov 2026 11:33:15 +0000
+Message-ID: <595519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518/commits/4e42492b3c9cbd896e2b6426348003f1a7856cc6
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595519
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-utils-nu/package.nix | 122 +++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-utils-nu/package.nix
+Tested for each package individually that the CA hash of the original `pkg` is equal to `pkg.overrideAttrs { strictDeps = true; __structuredAttrs = true; }` (on top of master).
 
-diff --git a/pkgs/by-name/xd/xdg-utils-nu/package.nix b/pkgs/by-name/xd/xdg-utils-nu/package.nix
-new file mode 100644
-index 000000000000..e8f2f5f2c8f9
---- /dev/null
-+++ b/pkgs/by-name/xd/xdg-utils-nu/package.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  nushell,
-+  nushellPlugins,
-+  makeWrapper,
-+  coreutils,
-+  glib,
-+}:
-+let
-+  runtimeDeps = [
-+    coreutils
-+    glib.bin
-+    nushell
-+  ];
-+
-+  # Plugins are loaded via a build-time registry so that the wrapped
-+  # scripts can call `dbus ...` / `xdg ...` directly.
-+  plugins = [
-+    (lib.getExe nushellPlugins.dbus)
-+    (lib.getExe nushellPlugins.xdg)
-+  ];
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "xdg-utils-nu";
-+  version = "0-unstable-2026-11-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "manic-systems";
-+    repo = "xdg-utils.nu";
-+    rev = "e4541a6ac913bd271e4af643864b66ab9792a906";
-+    hash = "sha256-bn0+cdlefJhWJR0jNPJIM2dNhpPiX7SRsMuwqzegpEA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    nushell
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ nushell ];
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # Parse-check every installed script with the plugin registry loaded
-+    nu --plugin-config $out/share/nu-plugins/registry.msgpackz --commands '
-+      glob $"($env.out)/libexec/xdg-utils-nu/xdg-*"
-+        | where {|s| ($s | path basename) != "xdg-utils-common.nu" }
-+        | each {|script|
-+            let diags = (
-+              nu --plugin-config $"($env.out)/share/nu-plugins/registry.msgpackz" --ide-check 100 $script
-+                | lines
-+                | each {|l| try { $l | from json } catch { null } }
-+                | where {|d| $d != null and $d.type == "diagnostic" }
-+            )
-+            if not ($diags | is-empty) {
-+              print --stderr $"Parse errors in ($script):"
-+              $diags | each {|d| print --stderr ($d | to json --raw) }
-+              exit 1
-+            }
-+          }
-+        | ignore
-+    '
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/libexec/xdg-utils-nu $out/share/nu-plugins
-+
-+    # Install Nushell scripts to libexec.
-+    for f in scripts/xdg-*.nu; do
-+      base=$(basename "$f" .nu)
-+      # Keep .nu extension on the common module for `use` resolution.
-+      if [ "$base" = "xdg-utils-common" ]; then
-+        cp "$f" "$out/libexec/xdg-utils-nu/xdg-utils-common.nu"
-+      else
-+        cp "$f" "$out/libexec/xdg-utils-nu/$base"
-+      fi
-+    done
-+
-+    # Build a plugin registry pointing at the nix-store plugin binaries.
-+    export HOME=$TMPDIR
-+    reg=$out/share/nu-plugins/registry.msgpackz
-+    for plugin in ${lib.escapeShellArgs plugins}; do
-+      nu --plugin-config "$reg" --commands "plugin add $plugin"
-+    done
-+
-+    # Keep uncompressed plugin store references in each wrapper since Nix cannot
-+    # discover them inside the compressed registry when computing the closure.
-+    pluginPath="${
-+      lib.makeBinPath [
-+        nushellPlugins.dbus
-+        nushellPlugins.xdg
-+      ]
-+    }"
-+    for f in $out/libexec/xdg-utils-nu/xdg-*; do
-+      base=$(basename "$f")
-+      [ "$base" = "xdg-utils-common.nu" ] && continue
-+      makeWrapper ${nushell}/bin/nu "$out/bin/$base" \
-+        --add-flags "--plugin-config $reg" \
-+        --add-flags "$f" \
-+        --prefix PATH ":" "$out/bin:${lib.makeBinPath runtimeDeps}:$pluginPath"
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Modern and compatible xdg-utils replacement powered by Nushell";
-+    homepage = "https://github.com/manic-systems/xdg-utils.nu";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ qweered ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Changes consist mostly of adding `bashNonInteractive` to keep shebangs correctly patched.
+
+[`rubyPackages.zookeeper` is not reproducible](https://github.com/NixOS/nixpkgs/issues/598713), ~[`rubyPackages.rugged` is not reproducible ](https://github.com/NixOS/nixpkgs/pull/595573)~.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595519
+base-commit: 5d4b1ba456185eb4d4830b7e2789405bca32a92a
