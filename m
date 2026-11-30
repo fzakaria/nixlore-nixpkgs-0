@@ -1,56 +1,27 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldacbt: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 18:46:21 +0000
-Message-ID: <595710.patch.e127319996c0@nixpkgs.nixlore.dev>
-In-Reply-To: <595710@nixpkgs.nixlore.dev>
-References: <595710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufin: 0.20.0 -> 0.21.0
+Date: Mon, 30 Nov 2026 18:47:34 +0000
+Message-ID: <595705.c7288370015@nixpkgs.nixlore.dev>
+In-Reply-To: <595705@nixpkgs.nixlore.dev>
+References: <595705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595710/commits/e127319996c020f01f1d91f521bf71c6346ad0a4
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595705#issuecomment-7288370015
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+## `nixpkgs-review` result
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595705`
+Commit: `4a41310aab722ac467ce5e239549c362af3ad501`
+
 ---
- pkgs/by-name/ld/ldacbt/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ld/ldacbt/package.nix b/pkgs/by-name/ld/ldacbt/package.nix
-index 62ade6e1b577..ded3b0bc6651 100644
---- a/pkgs/by-name/ld/ldacbt/package.nix
-+++ b/pkgs/by-name/ld/ldacbt/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   meson,
-   ninja,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -51,6 +52,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ' src/ldacBT_api.c > VERSION
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "Sony LDAC Bluetooth decoder library (from AOSP via open-vela)";
-     homepage = "https://github.com/open-vela/external_libldac";
-@@ -58,5 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # libldac code detects & #error's out on non-LE byte order
-     platforms = lib.platforms.littleEndian;
-     maintainers = with lib.maintainers; [ qweered ];
-+    pkgConfigModules = [
-+      "ldacBT-abr"
-+      "ldacBT-dec"
-+      "ldacBT-enc"
-+    ];
-   };
- })
+  ✅ 1 package built:
+
+- rufin
