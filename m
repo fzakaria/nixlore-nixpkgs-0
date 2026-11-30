@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.huawei-lte-api: 2.0.1 -> 3.0.0
-Date: Mon, 30 Nov 2026 11:01:22 +0000
-Message-ID: <595511.patch.eb1ab5d38902@nixpkgs.nixlore.dev>
-In-Reply-To: <595511@nixpkgs.nixlore.dev>
-References: <595511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: to last 6.x: 6.15.14+250924 -> 6.17.19+260832
+Date: Mon, 30 Nov 2026 11:03:03 +0000
+Message-ID: <595507.merged.1796036583@nixpkgs.nixlore.dev>
+In-Reply-To: <595507@nixpkgs.nixlore.dev>
+References: <595507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595511/commits/eb1ab5d389023bc41919bd12c8364cf570180e1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595507
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/huawei-lte-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/huawei-lte-api/default.nix b/pkgs/development/python-modules/huawei-lte-api/default.nix
-index 6ce6b7066efc..25f85fec6743 100644
---- a/pkgs/development/python-modules/huawei-lte-api/default.nix
-+++ b/pkgs/development/python-modules/huawei-lte-api/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "huawei-lte-api";
--  version = "2.0.1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Salamek";
-     repo = "huawei-lte-api";
-     tag = version;
--    hash = "sha256-5BXVzTt6M8sEJtsoz/CYezJWNQTcLEw8rLJd4mAPQks=";
-+    hash = "sha256-2/OC2RdS1KDdrXuEDXLRJzn0rZ5QYTLSgH6X8whbvOg=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as e9f17a5ea3c1404950a92323545d078ce7d243d5.
