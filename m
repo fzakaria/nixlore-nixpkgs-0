@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "grubmeshi" <grubmeshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] spaceship-prompt: 4.22.6 -> 4.22.7
-Date: Sun, 29 Nov 2026 23:29:35 +0000
-Message-ID: <593088.merged.1795994975@nixpkgs.nixlore.dev>
-In-Reply-To: <593088@nixpkgs.nixlore.dev>
-References: <593088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshstack-cli: add malhussan to maintainers
+Date: Mon, 30 Nov 2026 08:32:45 +0000
+Message-ID: <593065.r6108945598@nixpkgs.nixlore.dev>
+In-Reply-To: <593065@nixpkgs.nixlore.dev>
+References: <593065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593088
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593065#pullrequestreview-6108945598
+X-GitHub-Login: grubmeshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 08f21a608fa2e5704df743b2cea022a255a2dd58.
+Approved.
+
+LGTM as maintainer of meshstack-cli
+
+Reviewed-by: grubmeshi <grubmeshi@users.noreply.github.com>
