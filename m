@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 6.2.0 -> 6.3.0, python3Packages.bidict: 0.23.1 -> 0.24.1
-Date: Mon, 30 Nov 2026 23:30:58 +0000
-Message-ID: <595706.merged.1796081458@nixpkgs.nixlore.dev>
-In-Reply-To: <595706@nixpkgs.nixlore.dev>
-References: <595706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-devedition: 161.0b2 -> 162.0b4
+Date: Mon, 30 Nov 2026 23:35:09 +0000
+Message-ID: <595795.c7295294655@nixpkgs.nixlore.dev>
+In-Reply-To: <595795@nixpkgs.nixlore.dev>
+References: <595795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595706
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595795#issuecomment-7295294655
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0f9141369730227587884bf3f9ace372fcf7c04.
+> I didn't upgrade to nss 3.134 because even 161.0 isn't compatible.
+
+Well, 162 requires it, so I guess I have to get creative if I don't want devedition to lag.
+
+Sorry for the big nss diff; it's mostly whitespace changes, forced by nixfmt.
