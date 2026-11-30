@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.mautrix: 0.21.0 -> 0.21.1
-Date: Mon, 30 Nov 2026 10:50:27 +0000
-Message-ID: <595509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mautrix: 0.21.0 -> 0.21.1
+Date: Mon, 30 Nov 2026 10:50:28 +0000
+Message-ID: <595509.patch.41aee8b89401@nixpkgs.nixlore.dev>
+In-Reply-To: <595509@nixpkgs.nixlore.dev>
+References: <595509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595509/commits/41aee8b894016041a42ec886370c6c81d7363f28
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539677.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 20c1f5ac700cde377d8bbc20a20f5bc5d2e3897c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595509
-base-commit: 9d9a7608b727c25404d24d8202b74c7207bf414f
+ pkgs/development/python-modules/mautrix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index d90a1b89fbdc..8a171a1b1156 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -25,14 +25,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mautrix";
+-  version = "0.21.0";
++  version = "0.21.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "python";
+     tag = "v${version}";
+-    hash = "sha256-4nEjKIWzXd0e/cLL4py9SS+/YIcGHq2f+cCTEY2ENmE=";
++    hash = "sha256-7N6WiIvBWWSK+cNLtKOryUiJG3aILFy3RqfmkbKbY70=";
+   };
+ 
+   build-system = [ setuptools ];
