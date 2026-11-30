@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hextazy: 0.8.6 -> 0.8.7
-Date: Mon, 30 Nov 2026 01:39:24 +0000
-Message-ID: <595320.patch.afa094872e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <595320@nixpkgs.nixlore.dev>
-References: <595320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] scx.rustcheds: 1.1.4 -> 1.1.5, cleanup, scx-loader: 1.1.3 -> 1.2.0
+Date: Mon, 30 Nov 2026 01:43:00 +0000
+Message-ID: <595321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595320/commits/afa094872e2a25946eb507335b1a48af999b2087
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595321
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hextazy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Supersedes #594434 #595034 #595076
 
-diff --git a/pkgs/by-name/he/hextazy/package.nix b/pkgs/by-name/he/hextazy/package.nix
-index 66cada69c47c..9dac3bc403e2 100644
---- a/pkgs/by-name/he/hextazy/package.nix
-+++ b/pkgs/by-name/he/hextazy/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hextazy";
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "0xfalafel";
-     repo = "hextazy";
-     tag = finalAttrs.version;
--    hash = "sha256-pQhSel/DgdosvH2H90PIc51GEYhWx31WWkvOPKcUp1I=";
-+    hash = "sha256-nNbtUCO4i8DkDhcu6mHrreEick4udM+64vsm0qVjK40=";
-   };
- 
--  cargoHash = "sha256-0uEiL85ypKr/9r0okrm4pqLRZOYDIUFxmobqK7Jm1Jw=";
-+  cargoHash = "sha256-VwFlr9NqG7RzMB0jN2dtIG3VSGQbZ+ZwR5KJZlxJyTk=";
- 
-   meta = {
-     description = "TUI hexeditor in Rust with colored bytes";
+Provides Rust source files to enable Rust BPF builds.
+
+Release notes:
+https://github.com/sched-ext/scx/releases/tag/v1.1.5
+https://github.com/sched-ext/scx-loader/releases/tag/v1.2.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595321
+base-commit: 2717d355496a9dd84178d16058c3bb0079fc77cc
