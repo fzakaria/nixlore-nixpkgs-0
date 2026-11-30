@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xarray: 2026.07.0 -> 2026.09.0
-Date: Mon, 30 Nov 2026 09:46:09 +0000
-Message-ID: <595176.c7274659076@nixpkgs.nixlore.dev>
-In-Reply-To: <595176@nixpkgs.nixlore.dev>
-References: <595176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: 2.2.0-unstable-2026-11-04 -> 2.3.0
+Date: Mon, 30 Nov 2026 09:50:59 +0000
+Message-ID: <595178.c7274769738@nixpkgs.nixlore.dev>
+In-Reply-To: <595178@nixpkgs.nixlore.dev>
+References: <595178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595176#issuecomment-7274659076
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595178#issuecomment-7274769738
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's 🤞 that the latest hdf5 & xarray will work together in `staging-next`...
+> Diff LGTM. I trust you have build it...
+
+All HDF5 variants still build. Packages that depend on it seem to be unaffected/no change (as far as it could be tested on staging; e.g. xarray and gdal are broken on staging due to unreleated dependencies).
