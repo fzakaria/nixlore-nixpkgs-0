@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchgit: miscellaneous tidying
-Date: Mon, 30 Nov 2026 16:47:45 +0000
-Message-ID: <595660.c7285239938@nixpkgs.nixlore.dev>
-In-Reply-To: <595660@nixpkgs.nixlore.dev>
-References: <595660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sideband: 2.3.0 -> 2.3.1
+Date: Mon, 30 Nov 2026 16:48:54 +0000
+Message-ID: <595643.merged.1796057334@nixpkgs.nixlore.dev>
+In-Reply-To: <595643@nixpkgs.nixlore.dev>
+References: <595643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660#issuecomment-7285239938
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595643
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tests.fetchgit.dumb-http-signed-tag` is currently failing. This is because the repository it tries to fetch from is currently offline. Fixing that is non-trivial per #426056 and #593518, but that failure is not caused by this PR.
+Merged into master as 30ccd5087e9a26279ddde63b44f1bee04c6f765d.
