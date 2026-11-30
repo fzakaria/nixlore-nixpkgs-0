@@ -1,27 +1,30 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.goblint-cil: 2.1.1 -> 2.2.1
-Date: Mon, 30 Nov 2026 09:42:10 +0000
-Message-ID: <594879.rc4737305967@nixpkgs.nixlore.dev>
-In-Reply-To: <594879.patch.89b55abe6331@nixpkgs.nixlore.dev>
-References: <594879@nixpkgs.nixlore.dev> <594879.patch.89b55abe6331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.74.1719 -> 2.75.1727
+Date: Mon, 30 Nov 2026 09:44:57 +0000
+Message-ID: <594903.c7274631747@nixpkgs.nixlore.dev>
+In-Reply-To: <594903@nixpkgs.nixlore.dev>
+References: <594903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594879#discussion_r4737305967
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594903#issuecomment-7274631747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/goblint-cil/default.nix b/pkgs/development/ocaml-modules/goblint-cil/default.nix
-> @@ -25,13 +26,21 @@ buildDunePackage (finalAttrs: {
-> [...]
->      tag = finalAttrs.version;
-> -    hash = "sha256-nfu8LqTNyx/pkTlAHSay8q3KSYQ+asNAnnZjPUhkNwg=";
-> +    hash = "sha256-Od7C20us25UCJXbOZOpOlWbDA3hI3vU3BXY87/a9oL4=";
->    };
->  
-> +  postPatch = ''
-> +    for f in lib/perl5/App/Cilly.pm.in src/cilversion.ml \
-> +             doc/html/cil/header.html doc/html/cil/index.html; do
+@Ramblurr wants to merge this PR.
 
-maybe fetch their tbz release if there is one so we dont need to replace the template strings?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Ramblurr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Ramblurr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
