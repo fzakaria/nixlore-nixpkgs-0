@@ -1,15 +1,25 @@
-From: "cornservant" <cornservant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usearch: missing headers
-Date: Mon, 30 Nov 2026 14:55:56 +0000
-Message-ID: <591729.closed.1796050556@nixpkgs.nixlore.dev>
-In-Reply-To: <591729@nixpkgs.nixlore.dev>
-References: <591729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
+Date: Mon, 30 Nov 2026 21:00:59 +0000
+Message-ID: <591727.rc4745432050@nixpkgs.nixlore.dev>
+In-Reply-To: <591727.patch.b4b75f5033fa@nixpkgs.nixlore.dev>
+References: <591727@nixpkgs.nixlore.dev> <591727.patch.b4b75f5033fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591729
-X-GitHub-Login: cornservant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#discussion_r4745432050
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+> @@ -81,7 +85,14 @@ buildPythonPackage rec {
+>        owner = "Blosc";
+>        repo = "minicc";
+>        rev = tinyccRev;
+> -      hash = "sha256-qLomeOAw0ipIJOo8/GtBEa1ZsjVtEDlb3/ph7uMcsZk=";
+> +      hash = "sha256-177sul+ZYx5+RSi5uN+tRC4XgyPRDAmT2zWjqmnAxy0=";
+> +    })
+> +    (fetchFromGitHub {
+
+All libraries except yyjson seem to be specific to blosc2. Can't we use the nixpkgs yyjson instead?
