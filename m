@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.3.5 -> 2.3.6
-Date: Mon, 30 Nov 2026 16:42:36 +0000
-Message-ID: <595473.merged.1796056956@nixpkgs.nixlore.dev>
-In-Reply-To: <595473@nixpkgs.nixlore.dev>
-References: <595473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.6.5 -> 2.6.7
+Date: Mon, 30 Nov 2026 16:46:43 +0000
+Message-ID: <595408.merged.1796057203@nixpkgs.nixlore.dev>
+In-Reply-To: <595408@nixpkgs.nixlore.dev>
+References: <595408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595473
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595408
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6834a7d207fc83fecbfc789c70cb2808697451f0.
+Merged into master as b79107592592c9640c46dd686e866e7fde3ef22e.
