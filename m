@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-10-30 -> 2026.1.0-unstable-2026-11-25
-Date: Mon, 30 Nov 2026 00:12:49 +0000
-Message-ID: <595188.c7265066832@nixpkgs.nixlore.dev>
-In-Reply-To: <595188@nixpkgs.nixlore.dev>
-References: <595188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunxi-tools: 0-unstable-2026-11-05 -> 0-unstable-2026-11-24
+Date: Mon, 30 Nov 2026 00:15:17 +0000
+Message-ID: <595151.c7265104041@nixpkgs.nixlore.dev>
+In-Reply-To: <595151@nixpkgs.nixlore.dev>
+References: <595151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595188#issuecomment-7265066832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595151#issuecomment-7265104041
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 595188`
-Commit: [`5fa19b8ee0abc6f13df21f06846a8b4f895fa1f8`](https://github.com/NixOS/nixpkgs/commit/5fa19b8ee0abc6f13df21f06846a8b4f895fa1f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fa19b8ee0abc6f13df21f06846a8b4f895fa1f8..pull/595188/head))
-Merge: [`877c83861285efc24e1abe7f9b94ee5b1b96fed2`](https://github.com/NixOS/nixpkgs/commit/877c83861285efc24e1abe7f9b94ee5b1b96fed2)
+Command: `nixpkgs-review pr 595151`
+Commit: [`7b7c4c4f175571243099cbb5b9b1153f66fe20b2`](https://github.com/NixOS/nixpkgs/commit/7b7c4c4f175571243099cbb5b9b1153f66fe20b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b7c4c4f175571243099cbb5b9b1153f66fe20b2..pull/595151/head))
+Merge: [`903ecfc83650681cef65d6cfede0af5fefe40181`](https://github.com/NixOS/nixpkgs/commit/903ecfc83650681cef65d6cfede0af5fefe40181)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46326210479/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46327057215/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/phf0n77bn5k9l65avw2j3da8vg9dhw6f-opentrack-2026.1.0-unstable-2026-11-25
+  /nix/store/k6s2675jlgjhlk7zk5icbrwyrraivkmb-sunxi-tools-0-unstable-2026-11-24
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8595ilyd2rgsg0l511ylal7av08nr2a2-opentrack-2026.1.0-unstable-2026-11-25
+  /nix/store/46bhyfhl9p6pb5542zyp14c8mi6jdcj3-sunxi-tools-0-unstable-2026-11-24
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7v16pssdqlqp66bgah0k7lba7zhgfnn7-opentrack-2026.1.0-unstable-2026-11-25
+  /nix/store/7y0qnc2xmarjh9c9aq0pj199i6wd43a9-sunxi-tools-0-unstable-2026-11-24
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- opentrack
+- sunxi-tools
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- opentrack
+- sunxi-tools
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- opentrack
+- sunxi-tools
