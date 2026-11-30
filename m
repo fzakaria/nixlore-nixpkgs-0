@@ -1,36 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] eigenwallet: use replaceVars instead of substitute
-Date: Mon, 30 Nov 2026 23:59:56 +0000
-Message-ID: <595864.patch.01571ff64739@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] electron-fiddle: use replaceVars instead of substitute
+Date: Mon, 30 Nov 2026 23:59:57 +0000
+Message-ID: <595864.patch.41d052366579@nixpkgs.nixlore.dev>
 In-Reply-To: <595864@nixpkgs.nixlore.dev>
 References: <595864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/01571ff64739fa27082f14ed7cc620931ba9c903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/41d052366579bfdc4514ab09bc3471458048a239
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ei/eigenwallet/package.nix    | 11 +++--------
- pkgs/by-name/ei/eigenwallet/yarn-fix.patch |  2 +-
+ pkgs/by-name/el/electron-fiddle/package.nix    | 11 +++--------
+ pkgs/by-name/el/electron-fiddle/yarn-fix.patch |  2 +-
  2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
-index 788d85b8aca0..34f679cf4a91 100644
---- a/pkgs/by-name/ei/eigenwallet/package.nix
-+++ b/pkgs/by-name/ei/eigenwallet/package.nix
-@@ -7,7 +7,7 @@
-   jq,
-   nodejs,
-   pkg-config,
+diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
+index cfe7cf999881..6718b4743fb3 100644
+--- a/pkgs/by-name/el/electron-fiddle/package.nix
++++ b/pkgs/by-name/el/electron-fiddle/package.nix
+@@ -9,7 +9,7 @@
+   stdenvNoCC,
+   util-linux,
+   yarn-berry_4,
 -  substitute,
 +  replaceVars,
-   typeshare,
-   wrapGAppsHook3,
-   yarn-berry_4,
-@@ -39,13 +39,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   zip,
+ }:
+ 
+@@ -29,13 +29,8 @@ let
      postFetch = ''
        cd $out
        patch -p1 < ${
@@ -39,18 +39,18 @@ index 788d85b8aca0..34f679cf4a91 100644
 -          substitutions = [
 -            "--replace-fail"
 -            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
--            yarn-berry_4.lockfileVersion
+-            yarn-berry.lockfileVersion
 -          ];
 +        (replaceVars ./yarn-fix.patch {
-+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
++          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
          })
        }
      '';
-diff --git a/pkgs/by-name/ei/eigenwallet/yarn-fix.patch b/pkgs/by-name/ei/eigenwallet/yarn-fix.patch
-index 4e23316ec3c0..7c7447189939 100644
---- a/pkgs/by-name/ei/eigenwallet/yarn-fix.patch
-+++ b/pkgs/by-name/ei/eigenwallet/yarn-fix.patch
-@@ -18,7 +18,7 @@ diff --git a/src-gui/yarn.lock b/src-gui/yarn.lock
+diff --git a/pkgs/by-name/el/electron-fiddle/yarn-fix.patch b/pkgs/by-name/el/electron-fiddle/yarn-fix.patch
+index cf10d3150a43..7b1a28dca774 100644
+--- a/pkgs/by-name/el/electron-fiddle/yarn-fix.patch
++++ b/pkgs/by-name/el/electron-fiddle/yarn-fix.patch
+@@ -18,7 +18,7 @@ index 365f8b4d..ffa89a3d 100644
   
   __metadata:
  -  version: 8
@@ -58,4 +58,4 @@ index 4e23316ec3c0..7c7447189939 100644
 ++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
     cacheKey: 10c0
   
-  "@babel/code-frame@npm:^7.0.0, @babel/code-frame@npm:^7.27.1":
+ diff --git a/yarn.lock b/yarn.lock
