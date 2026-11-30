@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mina86" <mina86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taktuk: 3.7.7 -> 3.7.8
-Date: Fri, 02 Oct 2026 20:12:41 +0000
-Message-ID: <567768.c5960696577@nixpkgs.nixlore.dev>
-In-Reply-To: <567768@nixpkgs.nixlore.dev>
-References: <567768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urxvt-tabbedex: update to 26.49
+Date: Mon, 30 Nov 2026 21:53:56 +0000
+Message-ID: <595813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567768#issuecomment-5960696577
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595813
+X-GitHub-Login: mina86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merge conflict
+Release notes: https://github.com/mina86/urxvt-tabbedex/releases/tag/v26.49
+
+Also, drop the ‘(mina86’s fork)’ note in the description.  The version is the official version of the extension.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595813
+base-commit: 7d26b50821033c791dc15ad0072477eaf9ad7563
