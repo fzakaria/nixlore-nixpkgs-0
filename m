@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.54 -> 0.3.55
-Date: Mon, 30 Nov 2026 19:19:52 +0000
-Message-ID: <595490.merged.1796066392@nixpkgs.nixlore.dev>
-In-Reply-To: <595490@nixpkgs.nixlore.dev>
-References: <595490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mhabit: 1.26.7+180 -> 1.27.25+214
+Date: Mon, 30 Nov 2026 19:29:35 +0000
+Message-ID: <595533.r6119081598@nixpkgs.nixlore.dev>
+In-Reply-To: <595533@nixpkgs.nixlore.dev>
+References: <595533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595490
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595533#pullrequestreview-6119081598
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48da2b10693f6e7c525fb275ed1fcbf3056a558e.
+Approved.
+
+Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
