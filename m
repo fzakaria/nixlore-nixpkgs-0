@@ -1,35 +1,28 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mighty-mike: add iedame to maintainers
-Date: Mon, 30 Nov 2026 17:17:59 +0000
-Message-ID: <595676.patch.70ba7eea6bca@nixpkgs.nixlore.dev>
-In-Reply-To: <595676@nixpkgs.nixlore.dev>
-References: <595676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-chroma: 1.1.0 -> 1.2.0
+Date: Mon, 30 Nov 2026 17:21:22 +0000
+Message-ID: <595581.c7286140832@nixpkgs.nixlore.dev>
+In-Reply-To: <595581@nixpkgs.nixlore.dev>
+References: <595581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595676/commits/70ba7eea6bca43cc029ab037c31d9c87d9b905d9
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595581#issuecomment-7286140832
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/mi/mighty-mike/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-index 0b59460c865f..24aa392a7d54 100644
---- a/pkgs/by-name/mi/mighty-mike/package.nix
-+++ b/pkgs/by-name/mi/mighty-mike/package.nix
-@@ -59,7 +59,10 @@ stdenv.mkDerivation {
-     homepage = "https://jorio.itch.io/mightymike";
-     license = lib.licenses.cc-by-nc-sa-40;
-     mainProgram = "MightyMike";
--    maintainers = with lib.maintainers; [ nateeag ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      nateeag
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595581 --checkout commit`
+Commit: `b392864885eff29fe39b8eb5e7dbee0d66f5dba1`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.langchain-chroma
+- python313Packages.langchain-chroma
