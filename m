@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: 3.0.27 -> 3.0.37
-Date: Mon, 30 Nov 2026 23:59:54 +0000
-Message-ID: <595865.patch.24768bfd9a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <595865@nixpkgs.nixlore.dev>
-References: <595865@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] eas-cli: use replaceVars instead of substitute
+Date: Mon, 30 Nov 2026 23:59:55 +0000
+Message-ID: <595864.patch.e51ff48c57c4@nixpkgs.nixlore.dev>
+In-Reply-To: <595864@nixpkgs.nixlore.dev>
+References: <595864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595865/commits/24768bfd9a1cf6d10a378a445c83129bc24fa1e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/e51ff48c57c460aa8539a8d05f613a5bfb5aac00
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ea/eas-cli/package.nix    | 11 +++--------
+ pkgs/by-name/ea/eas-cli/yarn-fix.patch |  2 +-
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index fc35724c4b75..5324858565fd 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sketchybar-app-font";
--  version = "3.0.27";
-+  version = "3.0.37";
- 
-   src = fetchFromGitHub {
-     owner = "kvndrsslr";
-     repo = "sketchybar-app-font";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Aw111Sv6rnv+znU+jxgu+SbiBzYwzgno99nJTdruwdw=";
-+    hash = "sha256-JhhmNWE3l2kJqIVRCpFy5EhSY8qGbBbgzRJ2ZFIfK5M=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
+index 7c23ee996afd..2a5d046395c2 100644
+--- a/pkgs/by-name/ea/eas-cli/package.nix
++++ b/pkgs/by-name/ea/eas-cli/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  substitute,
++  replaceVars,
+   yarn-berry_4,
+   nodejs,
+   jq,
+@@ -23,13 +23,8 @@ let
+     postFetch = ''
+       cd $out
+       patch -p1 < ${
+-        (substitute {
+-          src = ./yarn-fix.patch;
+-          substitutions = [
+-            "--replace-fail"
+-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
+-            yarn-berry_4.lockfileVersion
+-          ];
++        (replaceVars ./yarn-fix.patch {
++          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
+         })
+       }
+     '';
+diff --git a/pkgs/by-name/ea/eas-cli/yarn-fix.patch b/pkgs/by-name/ea/eas-cli/yarn-fix.patch
+index a67bb75f0925..c06904910532 100644
+--- a/pkgs/by-name/ea/eas-cli/yarn-fix.patch
++++ b/pkgs/by-name/ea/eas-cli/yarn-fix.patch
+@@ -15,6 +15,6 @@ diff --git a/yarn.lock b/yarn.lock
+  
+  __metadata:
+ -  version: 8
+-+  version: YARN_LOCKFILE_VERSION_PLACEHOLDER
+++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
+    cacheKey: 10c0
+  
