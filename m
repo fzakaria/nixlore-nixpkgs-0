@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangayomi: 0.9.9 -> 0.9.97
-Date: Mon, 30 Nov 2026 12:20:15 +0000
-Message-ID: <595481.r6112041049@nixpkgs.nixlore.dev>
-In-Reply-To: <595481@nixpkgs.nixlore.dev>
-References: <595481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.8.2 -> 1.9.0
+Date: Mon, 30 Nov 2026 12:21:44 +0000
+Message-ID: <595498.merged.1796041304@nixpkgs.nixlore.dev>
+In-Reply-To: <595498@nixpkgs.nixlore.dev>
+References: <595498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595481#pullrequestreview-6112041049
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595498
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Merged into master as 45582d0a03b168c07a2e20b57bdc8bef6a687fe8.
