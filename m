@@ -1,15 +1,27 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.74.1719 -> 2.75.1727
-Date: Mon, 30 Nov 2026 09:37:52 +0000
-Message-ID: <594903.c7274471502@nixpkgs.nixlore.dev>
-In-Reply-To: <594903@nixpkgs.nixlore.dev>
-References: <594903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.goblint-cil: 2.1.1 -> 2.2.1
+Date: Mon, 30 Nov 2026 09:42:10 +0000
+Message-ID: <594879.rc4737305967@nixpkgs.nixlore.dev>
+In-Reply-To: <594879.patch.89b55abe6331@nixpkgs.nixlore.dev>
+References: <594879@nixpkgs.nixlore.dev> <594879.patch.89b55abe6331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594903#issuecomment-7274471502
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594879#discussion_r4737305967
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/ocaml-modules/goblint-cil/default.nix b/pkgs/development/ocaml-modules/goblint-cil/default.nix
+> @@ -25,13 +26,21 @@ buildDunePackage (finalAttrs: {
+> [...]
+>      tag = finalAttrs.version;
+> -    hash = "sha256-nfu8LqTNyx/pkTlAHSay8q3KSYQ+asNAnnZjPUhkNwg=";
+> +    hash = "sha256-Od7C20us25UCJXbOZOpOlWbDA3hI3vU3BXY87/a9oL4=";
+>    };
+>  
+> +  postPatch = ''
+> +    for f in lib/perl5/App/Cilly.pm.in src/cilversion.ml \
+> +             doc/html/cil/header.html doc/html/cil/index.html; do
+
+maybe fetch their tbz release if there is one so we dont need to replace the template strings?
