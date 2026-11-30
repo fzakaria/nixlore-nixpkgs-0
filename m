@@ -1,28 +1,29 @@
-From: "faetalize" <oss@faetalize.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] waytator-minimal: init at 1.7.0
-Date: Mon, 30 Nov 2026 20:24:07 +0000
-Message-ID: <595779.patch.2a4c406fe6ed@nixpkgs.nixlore.dev>
-In-Reply-To: <595779@nixpkgs.nixlore.dev>
-References: <595779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-26.11] twenty: init at 2.65.0
+Date: Mon, 30 Nov 2026 20:25:14 +0000
+Message-ID: <595770.c7290886936@nixpkgs.nixlore.dev>
+In-Reply-To: <595770@nixpkgs.nixlore.dev>
+References: <595770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779/commits/2a4c406fe6ed0bc4e9b1b414808994ddd8c0c258
-X-GitHub-Login: faetalize
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595770#issuecomment-7290886936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waytator-minimal/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
- create mode 100644 pkgs/by-name/wa/waytator-minimal/package.nix
+@jfly wants to merge this PR.
 
-diff --git a/pkgs/by-name/wa/waytator-minimal/package.nix b/pkgs/by-name/wa/waytator-minimal/package.nix
-new file mode 100644
-index 000000000000..2b6bbed5eb75
---- /dev/null
-+++ b/pkgs/by-name/wa/waytator-minimal/package.nix
-@@ -0,0 +1,3 @@
-+{ waytator }:
-+
-+waytator.override { enableOcr = false; }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jfly is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
