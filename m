@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Korny666" <Korny666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] dcmtk: 3.7.0 -> 3.7.1
-Date: Mon, 30 Nov 2026 08:30:49 +0000
-Message-ID: <595156.merged.1796027449@nixpkgs.nixlore.dev>
-In-Reply-To: <595156@nixpkgs.nixlore.dev>
-References: <595156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixing-station: 3.2.1 -> 3.2.4
+Date: Mon, 30 Nov 2026 08:33:35 +0000
+Message-ID: <595110.c7273057011@nixpkgs.nixlore.dev>
+In-Reply-To: <595110@nixpkgs.nixlore.dev>
+References: <595110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595110#issuecomment-7273057011
+X-GitHub-Login: Korny666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f774d6274c342ef1038019b5aa8b066191483283.
+Thank you for pointing out an alternative 💪
+I am in contact with the devs I hope until the end of the week there will be a new URL
