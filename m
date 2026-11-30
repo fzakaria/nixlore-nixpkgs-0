@@ -1,56 +1,91 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 13.3.1 -> 13.3.2; fix CVE-2026-107561, CVE-2026-88960
+Subject: [PATCH 1/1] scuba: remove pkgsStatic evaluation
 Date: Mon, 30 Nov 2026 22:44:40 +0000
-Message-ID: <595827.patch.3e112bd86135@nixpkgs.nixlore.dev>
-In-Reply-To: <595827@nixpkgs.nixlore.dev>
-References: <595827@nixpkgs.nixlore.dev>
+Message-ID: <595828.patch.5b47c0f9db39@nixpkgs.nixlore.dev>
+In-Reply-To: <595828@nixpkgs.nixlore.dev>
+References: <595828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595827/commits/3e112bd8613519a2320960c9632a97ac47898645
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595828/commits/5b47c0f9db39899417d5e06d6124d2d3933b96d5
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.3.2
+(cherry picked from commit 2accbc40ed33431bd683e7b7af94a1c7f414fa8d)
 ---
- pkgs/by-name/gr/grafana/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sc/scuba/package.nix | 34 ++++++++-----------------------
+ 1 file changed, 8 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
-index c4768c2935bf..0eb7570b06c8 100644
---- a/pkgs/by-name/gr/grafana/package.nix
-+++ b/pkgs/by-name/gr/grafana/package.nix
-@@ -28,7 +28,7 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "grafana";
--  version = "13.3.1";
-+  version = "13.3.2";
+diff --git a/pkgs/by-name/sc/scuba/package.nix b/pkgs/by-name/sc/scuba/package.nix
+index 8f4e019babc2..92c9d2341855 100644
+--- a/pkgs/by-name/sc/scuba/package.nix
++++ b/pkgs/by-name/sc/scuba/package.nix
+@@ -4,32 +4,19 @@
+   fetchFromGitHub,
+   python3Packages,
+ }:
+-
+-let
++python3Packages.buildPythonPackage (finalAttrs: {
++  pname = "scuba";
+   version = "2.14.2";
  
-   subPackages = [
-     "pkg/cmd/grafana"
-@@ -38,7 +38,7 @@ buildGo127Module (finalAttrs: {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sv8RHis7EioA2AmaLMfuBfIVuq0P8Hn7det741x+DfY=";
-+    hash = "sha256-v4kVF3ebNHqEjT4C621jvem/DSDeZKpkKbHsRpdWUEE=";
++  pyproject = true;
++
+   src = fetchFromGitHub {
+     owner = "JonathonReinhart";
+     repo = "scuba";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-kYr7JyrwDDMJkazZ1cMZNkLo19stnOtc/gSp3nRWAuU=";
    };
  
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
-@@ -58,12 +58,12 @@ buildGo127Module (finalAttrs: {
-   # Since this is not a dependency attribute the buildPackages has to be specified.
-   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-MG3ugZgGmZwlU7ZJzwIhH7c/eJLdkzbR3ZsZllf7/dQ=";
-+    hash = "sha256-Z9VZT+GP1UhGW+16T0RSTpQxv4qd8/V+HAQFAVBGy7E=";
+-  # This must be built statically because scuba will execute unknown docker environments
+-  scubainit = pkgsStatic.rustPlatform.buildRustPackage rec {
+-    pname = "scubainit";
+-    inherit src version;
+-
+-    sourceRoot = "${src.name}/scubainit";
+-
+-    cargoHash = "sha256-YUYo2B5hzzmDeNiWUC+198Qbz+JPgUJfpAqyPWAXTRA=";
+-  };
+-in
+-python3Packages.buildPythonPackage rec {
+-  pname = "scuba";
+-  inherit src version;
+-  pyproject = true;
+-
+   build-system = with python3Packages; [
+     setuptools
+   ];
+@@ -43,7 +30,7 @@ python3Packages.buildPythonPackage rec {
+     # Version detection fails
+     # Patch in the version instead
+     substituteInPlace scuba/version.py \
+-      --replace-fail "__version__ = get_version()" "__version__ = \"${version}\""
++      --replace-fail "__version__ = get_version()" "__version__ = \"${finalAttrs.version}\""
+ 
+     # Disable calling cargo through the make file
+     # scubainit has already been built
+@@ -51,18 +38,13 @@ python3Packages.buildPythonPackage rec {
+       --replace-fail "check_call([\"make\"])" "pass"
+   '';
+ 
+-  preBuild = ''
+-    # Link scubainit into the build tree
+-    ln -s ${scubainit}/bin/scubainit scuba/scubainit
+-  '';
+-
+   meta = {
+     description = "Simple Container-Utilizing Build Apparatus";
+     homepage = "https://github.com/JonathonReinhart/scuba";
+-    changelog = "https://github.com/JonathonReinhart/scuba/releases/tag/${src.tag}";
++    changelog = "https://github.com/JonathonReinhart/scuba/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ tbaldwin ];
+     mainProgram = "scuba";
    };
- 
-   disallowedRequisites = [ finalAttrs.offlineCache ];
- 
--  vendorHash = "sha256-LCvahHjznJcC04bT2eyRkpe5z7tIQLGQ+FqUmqjrxJQ=";
-+  vendorHash = "sha256-jfp8PiQtVloE7LIiNCjkDnp1gh9VKpcNWnyBDlJlRIo=";
- 
-   # Grafana seems to just set it to the latest version available
-   # nowadays.
+-}
++})
