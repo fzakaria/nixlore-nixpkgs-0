@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: patchelf OpenSSL 3 libraries in vscode for Copilot SDK runtime
-Date: Mon, 30 Nov 2026 17:42:05 +0000
-Message-ID: <591155.merged.1796060525@nixpkgs.nixlore.dev>
-In-Reply-To: <591155@nixpkgs.nixlore.dev>
-References: <591155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-themes: 0-unstable-2026-11-05 -> 0-unstable-2026-11-30
+Date: Mon, 30 Nov 2026 19:56:55 +0000
+Message-ID: <591126.c7290177891@nixpkgs.nixlore.dev>
+In-Reply-To: <591126@nixpkgs.nixlore.dev>
+References: <591126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591155
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591126#issuecomment-7290177891
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3ef7def0b2cdaacb5ac654f9cc3fc39bda50a5d.
+Note that there are [seven fresh commits](https://github.com/kovidgoyal/kitty-themes/compare/500a1d16525edae093e854a3190d87bdbd302dd0...master) in the upstream repository since we generated this patch.
