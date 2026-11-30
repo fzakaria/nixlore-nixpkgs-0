@@ -1,15 +1,24 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgdstk: 1.0.0 -> 1.0.2
-Date: Mon, 30 Nov 2026 03:23:43 +0000
-Message-ID: <595336.c7267854358@nixpkgs.nixlore.dev>
-In-Reply-To: <595336@nixpkgs.nixlore.dev>
-References: <595336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] linuxPackages.aws-neuronx: init at 2.31.7.0
+Date: Mon, 30 Nov 2026 03:23:44 +0000
+Message-ID: <595346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595336#issuecomment-7267854358
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @ethancedwards8, I hope now it's better
+Bot-based backport to `release-26.11`, triggered by a label in #586154.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595346
+base-commit: 34a8977581252ff62273efce862a81b2675feda9
