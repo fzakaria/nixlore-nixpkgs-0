@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Mon, 30 Nov 2026 19:24:14 +0000
-Message-ID: <595266.rc4744294805@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 19:38:56 +0000
+Message-ID: <595266.rc4744469611@nixpkgs.nixlore.dev>
 In-Reply-To: <595266.rc4743284657@nixpkgs.nixlore.dev>
 References: <595266@nixpkgs.nixlore.dev> <595266.rc4743284657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744294805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744469611
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          libxcursor
 > +          libxxf86vm
 
-https://github.com/user-attachments/assets/e463d5ae-5066-428e-9556-f9b8e5a9a838
-https://github.com/user-attachments/assets/72dae3ee-05b2-47a9-8631-da2e7a44012c
-https://github.com/user-attachments/assets/fcdf7d12-273e-45a1-9e22-45d1cb0bb069
+launcher itself and vanilla 26.3 also works as expected. graphics, sound and music are working just fine. Created instances, downloaded modpacks, nothing seems wrong looking at the logs either.
 
-No issues so far. Anything specific I should test?
+Now I want to play some minecraft instead of fixing packages... :')
