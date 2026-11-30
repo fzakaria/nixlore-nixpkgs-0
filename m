@@ -1,38 +1,38 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocqPackages.mathcomp-infotheo: 0.9.9 -> 0.9.10
-Date: Mon, 30 Nov 2026 07:47:38 +0000
-Message-ID: <595450.patch.23004e065103@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocqPackages.mathcomp-analysis: 1.19.0 -> 1.20.0
+Date: Mon, 30 Nov 2026 07:47:39 +0000
+Message-ID: <595450.patch.f28d9416a5fb@nixpkgs.nixlore.dev>
 In-Reply-To: <595450@nixpkgs.nixlore.dev>
 References: <595450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595450/commits/23004e0651035809c447fa941ab840247421eaf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595450/commits/f28d9416a5fb71ede404e79deeef3d1d5e5274cf
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocq-modules/mathcomp-infotheo/default.nix | 2 ++
+ pkgs/development/rocq-modules/mathcomp-analysis/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix b/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
-index 3c2b7921b694..cb5ec78a290b 100644
---- a/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
-+++ b/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
-@@ -33,6 +33,7 @@
+diff --git a/pkgs/development/rocq-modules/mathcomp-analysis/default.nix b/pkgs/development/rocq-modules/mathcomp-analysis/default.nix
+index 27aec72a965c..c4a912898fc5 100644
+--- a/pkgs/development/rocq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/rocq-modules/mathcomp-analysis/default.nix
+@@ -16,6 +16,7 @@ let
+   repo = "analysis";
+   owner = "math-comp";
+ 
++  release."1.20.0".hash = "sha256-ieRz6XyY+mV9JR31dabvBhhq4ks1YuewBoXLp61Tl7Y=";
+   release."1.19.0".hash = "sha256-QNTvMYmjuBb4P4uTYE2ihJJgPGAcdaH/n3YVjYUhglg=";
+   release."1.18.0".hash = "sha256-286G/C2n6ZQC4Xn/R7UfMW7scTADYh42Bo36416PUsw=";
+   release."1.16.0".hash = "sha256-L0dCbxEqxI8rFv6OOEoIT/U3GKX37ageU9yw2H6hrWY=";
+@@ -63,6 +64,7 @@ let
      lib.switch
-       [ coq.coq-version mathcomp-analysis.version ]
+       [ rocq-core.rocq-version mathcomp.version ]
        [
-+        (case (range "9.1" "9.3") (isGe "1.20") "0.9.10")
-         (case (range "9.1" "9.3") (isGe "1.19") "0.9.9")
-         (case (range "9.1" "9.2") (isGe "1.18") "0.9.8")
-         (case (range "9.0" "9.1") (isGe "1.12") "0.9.7")
-@@ -50,6 +51,7 @@
-         (case (range "8.15" "8.16") (range "0.5.4" "0.6.5") "0.5.1")
-       ]
-       null;
-+  release."0.9.10".hash = "sha256-P4kqqnSlCThQ8OO4N8S5HBEmYeBe63NaNNm2HWJcGo0=";
-   release."0.9.9".hash = "sha256-QyyDxzcLBZGaruXrdRJ/jk3Vio7BYJr9B5TsAIOgZ5M=";
-   release."0.9.8".hash = "sha256-yo+r8RC02a8r3nDpFe5mO+q1qTrdHXKPMDxyFCf+A1k=";
-   release."0.9.7".hash = "sha256-cmkBh2vw02R/UivGqaEpg89LMGR/i5Q14IEZDhjFA+Y=";
++        (case (range "9.1" "9.3") (range "2.6.0" "2.6.0") "1.20.0")
+         (case (range "9.0" "9.3") (range "2.6.0" "2.6.0") "1.19.0")
+         (case (range "9.0" "9.3") (range "2.6.0" "2.6.0") "1.18.0")
+         (case (range "9.0" "9.3") (range "2.4.0" "2.6.0") "1.16.0")
