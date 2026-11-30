@@ -1,53 +1,61 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bird2: 2.20.0 -> 2.20.1, bird3: 3.4.0 -> 3.4.1
-Date: Mon, 30 Nov 2026 19:18:19 +0000
-Message-ID: <595742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bird2: 2.20.0 -> 2.20.1
+Date: Mon, 30 Nov 2026 19:18:20 +0000
+Message-ID: <595742.patch.f04db78bb097@nixpkgs.nixlore.dev>
+In-Reply-To: <595742@nixpkgs.nixlore.dev>
+References: <595742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595742/commits/f04db78bb0970d3ab466cef1c3805ebc1854643f
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/labs/bird/-/blob/v2.20.1/NEWS
-
-https://gitlab.nic.cz/labs/bird/-/blob/v3.4.1/NEWS
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.20.1/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595742
-base-commit: 99d5429bf044f5fe96ba6948ae92a4dcada57fc7
+ pkgs/by-name/bi/bird2/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+index 5679fba3f3e3..4dd6052ea05a 100644
+--- a/pkgs/by-name/bi/bird2/package.nix
++++ b/pkgs/by-name/bi/bird2/package.nix
+@@ -12,14 +12,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bird";
+-  version = "2.20.0";
++  version = "2.20.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.nic.cz";
+     owner = "labs";
+     repo = "bird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8bezmLbiX0PFk2UEWe1vyovXjBGH26gqbTZJDQqCsFU=";
++    hash = "sha256-lq+LKFmXKhRuYREXHAn6NPb5TLri1Oy3pKxA2RWSgR8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,12 +47,16 @@ stdenv.mkDerivation (finalAttrs: {
+     "--runstatedir=/run/bird"
+   ];
+ 
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
+   passthru.tests = nixosTests.bird2;
+ 
+   meta = {
+     changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${finalAttrs.version}/NEWS";
+     description = "BIRD Internet Routing Daemon";
+-    homepage = "https://bird.network.cz";
++    homepage = "https://bird.nic.cz/";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ herbetom ];
+     platforms = lib.platforms.linux;
