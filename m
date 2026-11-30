@@ -1,37 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] freediameter: 1.6.0-unstable-2026-11-18 -> 1.6.0-unstable-2026-11-29
-Date: Mon, 30 Nov 2026 10:10:26 +0000
-Message-ID: <595492.c7275229246@nixpkgs.nixlore.dev>
-In-Reply-To: <595492@nixpkgs.nixlore.dev>
-References: <595492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] gecode: 6.6.0 -> 6.6.1
+Date: Mon, 30 Nov 2026 10:13:14 +0000
+Message-ID: <595495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595492#issuecomment-7275229246
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #595172.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 595492`
-Commit: [`fd3e7cd4e84b068193efbae36cee7af6e8b3b7c4`](https://github.com/NixOS/nixpkgs/commit/fd3e7cd4e84b068193efbae36cee7af6e8b3b7c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd3e7cd4e84b068193efbae36cee7af6e8b3b7c4..pull/595492/head))
-Merge: [`6755d56b9d633ba9d2968559b8dd7661082f9c1a`](https://github.com/NixOS/nixpkgs/commit/6755d56b9d633ba9d2968559b8dd7661082f9c1a)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/46396519272/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freediameter
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freediameter
+GitHub: https://github.com/NixOS/nixpkgs/pull/595495
+base-commit: 8173e7d49e819765d662f6e7938900278caa2824
