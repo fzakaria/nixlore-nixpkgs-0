@@ -1,17 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-sitemap: fix build
-Date: Mon, 30 Nov 2026 09:59:57 +0000
-Message-ID: <595131.r6110073529@nixpkgs.nixlore.dev>
-In-Reply-To: <595131@nixpkgs.nixlore.dev>
-References: <595131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.git-annex-adapter: skip broken test
+Date: Mon, 30 Nov 2026 10:00:13 +0000
+Message-ID: <595187.c7274977411@nixpkgs.nixlore.dev>
+In-Reply-To: <595187@nixpkgs.nixlore.dev>
+References: <595187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595131#pullrequestreview-6110073529
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595187#issuecomment-7274977411
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595187`
+Commit: `95327f4a984491577c5a85ec0d70c84071975331`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- git-annex-metadata-gui
+- python313Packages.git-annex-adapter
+- python314Packages.git-annex-adapter
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.git-annex-adapter
+- python314Packages.git-annex-adapter
