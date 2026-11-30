@@ -1,27 +1,51 @@
-From: "xqtc161" <xqtc161@users.noreply.github.com>
+From: "kaikundrat" <kaikundrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networkd: reload when netdev configuration changes
-Date: Mon, 30 Nov 2026 19:23:52 +0000
-Message-ID: <595739.c7289324399@nixpkgs.nixlore.dev>
-In-Reply-To: <595739@nixpkgs.nixlore.dev>
-References: <595739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdfmm: add pt-BR translation and backport fixes
+Date: Mon, 30 Nov 2026 19:50:20 +0000
+Message-ID: <595760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595739#issuecomment-7289324399
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595760
+X-GitHub-Login: kaikundrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 595739 --package nixosTests.systemd-networkd-netdev-reload`
-Commit: `7df402e485bbeea574a87d41d2ae66181730b5c5`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+Assisted-by: ChatGPT (GPT-6)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.systemd-networkd-netdev-reload
+GitHub: https://github.com/NixOS/nixpkgs/pull/595760
+base-commit: fecf6d0baf67847cf66cce8631551c837dddb390
