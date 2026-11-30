@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpuinfo: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 06:36:33 +0000
-Message-ID: <595411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpuinfo: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 06:36:34 +0000
+Message-ID: <595411.patch.82f353288925@nixpkgs.nixlore.dev>
+In-Reply-To: <595411@nixpkgs.nixlore.dev>
+References: <595411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595411/commits/82f353288925935bbdb7e6b82f5fd2be909b5bd1
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595411
-base-commit: 82046de88f538c89abd580e42a0d9fbb66a45dce
+ pkgs/by-name/cp/cpuinfo/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cp/cpuinfo/package.nix b/pkgs/by-name/cp/cpuinfo/package.nix
+index 8f8c716aa020..033b986c76bb 100644
+--- a/pkgs/by-name/cp/cpuinfo/package.nix
++++ b/pkgs/by-name/cp/cpuinfo/package.nix
+@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
++  };
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -43,12 +46,16 @@ stdenv.mkDerivation (finalAttrs: {
+   # Instead, allow building in any environment.
+   doCheck = false;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Tools and library to detect essential for performance optimization information about host CPU";
+     homepage = "https://github.com/pytorch/cpuinfo";
+     license = lib.licenses.bsd2;
+     mainProgram = "cpu-info";
+     maintainers = with lib.maintainers; [ pawelchcki ];
++    cmakeConfigModules = [ "cpuinfo" ];
+     pkgConfigModules = [ "libcpuinfo" ];
+     # https://github.com/pytorch/cpuinfo/blob/ea6b9f1bb6e1001d8b21574d5bc78ddef62e499d/CMakeLists.txt#L98
+     platforms = lib.platforms.x86 ++ lib.platforms.aarch ++ lib.platforms.riscv;
