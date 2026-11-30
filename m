@@ -1,27 +1,15 @@
-From: "apinter" <apinter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brscan4: does not provide passthru.saneBackendNames
-Date: Mon, 30 Nov 2026 22:48:26 +0000
-Message-ID: <595460.c7294328825@nixpkgs.nixlore.dev>
-In-Reply-To: <595460@nixpkgs.nixlore.dev>
-References: <595460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: 2.13.0 -> 2.14.0
+Date: Mon, 30 Nov 2026 22:52:11 +0000
+Message-ID: <595433.merged.1796079131@nixpkgs.nixlore.dev>
+In-Reply-To: <595433@nixpkgs.nixlore.dev>
+References: <595433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595460#issuecomment-7294328825
-X-GitHub-Login: apinter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got around the issue for now with an overlay:
-
-```
-nixpkgs.overlays = [
-  (final: prev: {
-    brscan4 = prev.brscan4.overrideAttrs (old: {
-      passthru = (old.passthru or { }) // {
-        saneBackendNames = [ "brother4" ];
-      };
-    });
-  })
-];
-```
+Merged into master as 813cadb5c7b1c04852acdbc9d730ebfdeb005da0.
