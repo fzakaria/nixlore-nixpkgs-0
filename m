@@ -1,32 +1,28 @@
 From: "faetalize" <oss@faetalize.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] waytator: only include English OCR data
-Date: Mon, 30 Nov 2026 20:24:06 +0000
-Message-ID: <595779.patch.4429fe9e4a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] waytator-minimal: init at 1.7.0
+Date: Mon, 30 Nov 2026 20:24:07 +0000
+Message-ID: <595779.patch.2a4c406fe6ed@nixpkgs.nixlore.dev>
 In-Reply-To: <595779@nixpkgs.nixlore.dev>
 References: <595779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779/commits/4429fe9e4a315d358fba385a7c02173b61e9d5aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779/commits/2a4c406fe6ed0bc4e9b1b414808994ddd8c0c258
 X-GitHub-Login: faetalize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waytator/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/wa/waytator-minimal/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 pkgs/by-name/wa/waytator-minimal/package.nix
 
-diff --git a/pkgs/by-name/wa/waytator/package.nix b/pkgs/by-name/wa/waytator/package.nix
-index 9b02295efdcc..35ebbf69add0 100644
---- a/pkgs/by-name/wa/waytator/package.nix
-+++ b/pkgs/by-name/wa/waytator/package.nix
-@@ -73,7 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
-             wl-clipboard
-             gifski
-           ]
--          ++ lib.optional enableOcr tesseract
-+          # waytator only runs tesseract in English
-+          ++ lib.optional enableOcr (tesseract.override { enableLanguages = [ "eng" ]; })
-         )
-       }
-   '';
+diff --git a/pkgs/by-name/wa/waytator-minimal/package.nix b/pkgs/by-name/wa/waytator-minimal/package.nix
+new file mode 100644
+index 000000000000..2b6bbed5eb75
+--- /dev/null
++++ b/pkgs/by-name/wa/waytator-minimal/package.nix
+@@ -0,0 +1,3 @@
++{ waytator }:
++
++waytator.override { enableOcr = false; }
