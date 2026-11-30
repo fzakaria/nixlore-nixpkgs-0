@@ -1,46 +1,27 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.generators.toGitINI: nested attribute using "a.b" as name is silently ignored when a.b exists
-Date: Mon, 30 Nov 2026 17:22:51 +0000
-Message-ID: <595677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 3.1.0 -> 3.2.0
+Date: Mon, 30 Nov 2026 17:23:22 +0000
+Message-ID: <595575.c7286195716@nixpkgs.nixlore.dev>
+In-Reply-To: <595575@nixpkgs.nixlore.dev>
+References: <595575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595677
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595575#issuecomment-7286195716
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-toGitINI supports two forms of nesting: using "a.b" as attribute name, or have proper Nix nesting with `a.b = {}` (i.e. `a={b={};};`)
+## `nixpkgs-review` result
 
-In NixOS 26.11, if both forms are present, the generated INI silently ignore the "a.b" one:
-```nix
-lib.generators.toGitINI {
-  a.b={
-    typeA=1;
-  };
-  "a.b"={
-    typeB=1;
-  };
-}
-```
-generates:
-```ini
-[a "b"]
-        typeA = 1
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In NixOS 26.05, both are generated:
-```ini
-[a "b"]
-        typeA = 1
-        typeB = 1
-```
-
-This breaks my home-manager git configuration, because the home-manager modules use the `"sendemail.${mail}"` while my personal config uses `sendmail.${email}` (without quote). While I can workaround the issue, the breakage is silent so it's hard to find out what's wrong.
-
-I think the NixOS 26.05 behaviour should be kept, because a user should not care about how modules are implemented internally, so either form should work and be merged.
-
-Probably caused by #522818, so cc @llakala
+Command: `nixpkgs-review pr 595575`
+Commit: `ead4524b31301123cd7ecce1c2e029986cc76258`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/595677
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- aurral
