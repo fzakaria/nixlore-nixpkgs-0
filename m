@@ -1,39 +1,24 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] iocaine: add defelo as maintainer
-Date: Mon, 30 Nov 2026 10:49:27 +0000
-Message-ID: <595508.patch.d2f5bd7a5219@nixpkgs.nixlore.dev>
-In-Reply-To: <595508@nixpkgs.nixlore.dev>
-References: <595508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.mautrix: 0.21.0 -> 0.21.1
+Date: Mon, 30 Nov 2026 10:50:27 +0000
+Message-ID: <595509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595508/commits/d2f5bd7a521986be5ca5d16e58d856bb86316be9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595509
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3cfa089bf5d4fac0dfba566dca5b014dc664f432)
----
- pkgs/by-name/io/iocaine/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #539677.
 
-diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
-index b4c3b380ac2d..e8195cbcfbda 100644
---- a/pkgs/by-name/io/iocaine/package.nix
-+++ b/pkgs/by-name/io/iocaine/package.nix
-@@ -7,6 +7,7 @@
-   pkg-config,
-   rustPlatform,
- }:
-+
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iocaine";
-   version = "3.6.0";
-@@ -42,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://iocaine.madhouse-project.org/";
-     changelog = "https://git.madhouse-project.org/iocaine/iocaine/src/tag/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ defelo ];
-     platforms = lib.platforms.linux;
-     mainProgram = "iocaine";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595509
+base-commit: 9d9a7608b727c25404d24d8202b74c7207bf414f
