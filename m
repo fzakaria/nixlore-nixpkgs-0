@@ -1,39 +1,76 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.sphinx-sitemap: fix build
-Date: Mon, 30 Nov 2026 11:24:36 +0000
-Message-ID: <595494.c7276985098@nixpkgs.nixlore.dev>
-In-Reply-To: <595494@nixpkgs.nixlore.dev>
-References: <595494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu_1: 1.23.0 -> 1.24.1
+Date: Mon, 30 Nov 2026 11:26:35 +0000
+Message-ID: <595514.c7277030295@nixpkgs.nixlore.dev>
+In-Reply-To: <595514@nixpkgs.nixlore.dev>
+References: <595514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595494#issuecomment-7276985098
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595514#issuecomment-7277030295
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
 
-Command: `nixpkgs-review pr 595494`
-Commit: [`56e562786e06ec7ca4d2c0ca2299acc0ce683439`](https://github.com/NixOS/nixpkgs/commit/56e562786e06ec7ca4d2c0ca2299acc0ce683439) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56e562786e06ec7ca4d2c0ca2299acc0ce683439..pull/595494/head))
-Merge: [`4d0f346c7452272989e516ee1ce686218011d88e`](https://github.com/NixOS/nixpkgs/commit/4d0f346c7452272989e516ee1ce686218011d88e)
+Command: `nixpkgs-review pr 595514`
+Commit: [`9ade6068114d918a62ab6b9ef3b049a0f483410e`](https://github.com/NixOS/nixpkgs/commit/9ade6068114d918a62ab6b9ef3b049a0f483410e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ade6068114d918a62ab6b9ef3b049a0f483410e..pull/595514/head))
+Merge: [`a622c421f0d2ea2aea2ba968efeb60f4ae60f740`](https://github.com/NixOS/nixpkgs/commit/a622c421f0d2ea2aea2ba968efeb60f4ae60f740)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/46408737347/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46408445166/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/0adnqbdf3cw876064khd5jgp3g7n4sh7-ncdu-1.24.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/lsrs8r16q67q93cnh440i4l4nln25qy3-ncdu-1.24.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/j4ba47mm18vzmyn09a3n3s8w5yhmq8zx-ncdu-1.24.1
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.sphinx-sitemap
-- python314Packages.sphinx-sitemap
+- ncdu_1
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.sphinx-sitemap
-- python314Packages.sphinx-sitemap
+- ncdu_1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ncdu_1
