@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gefyra: 2.5.7 -> 2.5.10
-Date: Mon, 30 Nov 2026 08:08:33 +0000
-Message-ID: <594741.merged.1796026113@nixpkgs.nixlore.dev>
-In-Reply-To: <594741@nixpkgs.nixlore.dev>
-References: <594741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmvs: modernize
+Date: Mon, 30 Nov 2026 11:15:10 +0000
+Message-ID: <594714.r6111160315@nixpkgs.nixlore.dev>
+In-Reply-To: <594714@nixpkgs.nixlore.dev>
+References: <594714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594741
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594714#pullrequestreview-6111160315
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0490bf3661c30b1d962d6afc3551826b3c6b5c34.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
