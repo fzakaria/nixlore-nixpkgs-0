@@ -1,51 +1,72 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatweb: enable strictDeps, enable structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 14:53:59 +0000
-Message-ID: <595604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatweb: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 14:54:00 +0000
+Message-ID: <595604.patch.af40fae49a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <595604@nixpkgs.nixlore.dev>
+References: <595604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595604/commits/af40fae49a1fd311f187d68712115cd3dc4ca8bd
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from https://github.com/NixOS/nixpkgs/pull/595519
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595604
-base-commit: dc1de4141d3024775384a6f2eaefeaeef0b11265
+ pkgs/by-name/wh/whatweb/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatweb/package.nix b/pkgs/by-name/wh/whatweb/package.nix
+index 6b82e6cda43d..8402e103339b 100644
+--- a/pkgs/by-name/wh/whatweb/package.nix
++++ b/pkgs/by-name/wh/whatweb/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   bundlerEnv,
++  bashNonInteractive,
+   ruby_3_4,
+   versionCheckHook,
+   withMongo ? false,
+@@ -58,21 +59,26 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "urbanadventurer";
+     repo = "whatweb";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-0oU3DAAwJRGUrrzxZUm8TZ1dlsufzTlonkgdVYsh4mQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0oU3DAAwJRGUrrzxZUm8TZ1dlsufzTlonkgdVYsh4mQ=";
+   };
+ 
+   prePatch = ''
+     substituteInPlace Makefile \
+-      --replace "/usr/local" "$out" \
+-      --replace "/usr" "$out" \
+-      --replace "bundle install" "echo 'Skipping bundle install in nix build'"
++      --replace-fail "/usr/local" "$out" \
++      --replace-fail "/usr" "$out" \
++      --replace-fail "bundle install" "echo 'Skipping bundle install in nix build'"
+   '';
+ 
+-  buildInputs = [ gems ];
++  buildInputs = [
++    bashNonInteractive
++    gems
++  ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
++  strictDeps = true;
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -96,6 +102,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doInstallCheck = true;
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Next generation web scanner";
+     longDescription = ''
