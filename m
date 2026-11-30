@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nerva: 1.84.6 -> 1.87.0
-Date: Mon, 30 Nov 2026 19:25:56 +0000
-Message-ID: <595682.c7289381029@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 19:26:04 +0000
+Message-ID: <595682.closed.1796066764@nixpkgs.nixlore.dev>
 In-Reply-To: <595682@nixpkgs.nixlore.dev>
 References: <595682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595682#issuecomment-7289381029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595682
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595682`
-Commit: `8eddbb87246321e70ea4ebbd842c86a08a219dcf`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nerva
+Closed without merging.
