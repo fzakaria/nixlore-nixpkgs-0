@@ -1,15 +1,24 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mopidy: 3.4.2 -> 4.0.5
-Date: Wed, 25 Nov 2026 20:50:55 +0000
-Message-ID: <543550.c7174269833@nixpkgs.nixlore.dev>
-In-Reply-To: <543550@nixpkgs.nixlore.dev>
-References: <543550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openlist: init
+Date: Mon, 30 Nov 2026 06:56:24 +0000
+Message-ID: <543514.rc4735857373@nixpkgs.nixlore.dev>
+In-Reply-To: <543514.r6107990084@nixpkgs.nixlore.dev>
+References: <543514@nixpkgs.nixlore.dev> <543514.r6107990084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543550#issuecomment-7174269833
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543514#discussion_r4735857373
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YouTube now uses the official 4.0.4 tag and no longer needs `setuptools` at runtime. Muse and Subidy use `pkg-resources-backport`.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -32,6 +32,8 @@
+> 
+> +- [OpenList](https://github.com/OpenListTeam/OpenList), a file list program that supports multiple storage providers, forked from Alist. Available as [services.openlist](#opt-services.openlist.enable).
+> +
+
+`master` is now on 27.05, so lets move this to `nixos/doc/manual/release-notes/rl-2705.section.md`.
+
+```suggestion
+```
