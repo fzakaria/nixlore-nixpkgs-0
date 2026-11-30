@@ -1,17 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "maxence-lefebvre" <maxence-lefebvre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmscon: 10.1.2 -> <some version after rust rewrite>
-Date: Mon, 30 Nov 2026 06:52:09 +0000
-Message-ID: <595389.c7271098913@nixpkgs.nixlore.dev>
-In-Reply-To: <595389@nixpkgs.nixlore.dev>
-References: <595389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.6.5 -> 2.6.7
+Date: Mon, 30 Nov 2026 06:52:49 +0000
+Message-ID: <595408.r6107959892@nixpkgs.nixlore.dev>
+In-Reply-To: <595408@nixpkgs.nixlore.dev>
+References: <595408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595389#issuecomment-7271098913
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595408#pullrequestreview-6107959892
+X-GitHub-Login: maxence-lefebvre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why would we want to update to a pre-release version?
+Approved.
 
-This is the draft for the next release.
+Reviewed-by: maxence-lefebvre <maxence-lefebvre@users.noreply.github.com>
