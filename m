@@ -1,21 +1,48 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mighty-mike: 3.0.2-unstable-2024-04-01 -> 3.0.2-unstable-2025-12-07
-Date: Mon, 30 Nov 2026 20:15:32 +0000
-Message-ID: <595676.c7290640179@nixpkgs.nixlore.dev>
-In-Reply-To: <595676@nixpkgs.nixlore.dev>
-References: <595676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc-monitor: 1.18.3 -> 1.21.1
+Date: Mon, 30 Nov 2026 20:26:13 +0000
+Message-ID: <595698.c7290912490@nixpkgs.nixlore.dev>
+In-Reply-To: <595698@nixpkgs.nixlore.dev>
+References: <595698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595676#issuecomment-7290640179
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595698#issuecomment-7290912490
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't love it being LLM-gen'd, but I believe it does comply with the NixOS policies for that, and the changes make sense to me.
+## :white_check_mark: `nixpkgs-review` result for [#595698](https://github.com/NixOS/nixpkgs/pull/595698)
 
-@NateEag Do you feel comfortable having me as a co-maintainer? I do use LLMs in my development tooling, though in a very controlled way to speed up work so I can contribute more efficiently (between gaming/libretro team lists and my own packages, I help look after a little over 1300 packages in my free time). I know some people aren't fans of those though.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-If you're not, I'll respect that and drop the maintainer commit. Either way, I believe we both want to take good care of jorio's games and make sure it is up to date so it is not in risk of being removed.
+Command: `nixpkgs-review pr 595698`
+Commit: [`408d8a23f1d9f6a51ec9c9d545930e9c2e38a311`](https://github.com/NixOS/nixpkgs/commit/408d8a23f1d9f6a51ec9c9d545930e9c2e38a311) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/408d8a23f1d9f6a51ec9c9d545930e9c2e38a311..pull/595698/head))
+Merge: [`c32e5ee2295df6b21ed30d8c40d5a68c3075f223`](https://github.com/NixOS/nixpkgs/commit/c32e5ee2295df6b21ed30d8c40d5a68c3075f223)
 
-I'd love to have the whole collection available here! Thanks for the review.
+Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/46504276894/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mc-monitor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mc-monitor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mc-monitor
