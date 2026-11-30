@@ -1,18 +1,17 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Sun, 29 Nov 2026 20:21:10 +0000
-Message-ID: <576743.rc4733008405@nixpkgs.nixlore.dev>
-In-Reply-To: <576743.rc4732008421@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev> <576743.rc4732008421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: 1.44.21 -> 1.46.1
+Date: Mon, 30 Nov 2026 08:37:52 +0000
+Message-ID: <576559.c7273145461@nixpkgs.nixlore.dev>
+In-Reply-To: <576559@nixpkgs.nixlore.dev>
+References: <576559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4733008405
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576559#issuecomment-7273145461
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mitos-unwrapped/package.nix b/pkgs/by-name/mi/mitos-unwrapped/package.nix
+Thanks @ethernet8023, and sorry for the delay! I will merge to unblock awscli v1 for 26.11.
 
-Good point. It was a leftover when I needed it at several places.
-It is adapted.
+My `installCheckPhase` comment is a non-blocking nit, and I'll fix it in a follow-up PR (in the deprecation PR).
