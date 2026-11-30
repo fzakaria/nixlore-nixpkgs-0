@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vips: 8.18.8 -> 8.19.0
-Date: Mon, 30 Nov 2026 20:24:23 +0000
-Message-ID: <595694.c7290863577@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 23:30:18 +0000
+Message-ID: <595694.c7295193599@nixpkgs.nixlore.dev>
 In-Reply-To: <595694@nixpkgs.nixlore.dev>
 References: <595694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595694#issuecomment-7290863577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595694#issuecomment-7295193599
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 595694`
-Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
+Commit: `9a45835373b34acc7b1ca4938746c77000afef37`
 
 ---
 ### `x86_64-linux`
@@ -26,47 +26,14 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 
 - kdePackages.itinerary
 
-  :x: 37 packages failed to build:
+  :x: 4 packages failed to build:
 
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-gsettings-overrides
-- budgie-systemmonitor-applet
-- budgie-user-indicator-redux
-- discourse
-- eloquent
-- field-monitor
-- fractal
-- gancio
-- gnome-builder
-- imaginary
-- imgproxy
-- koito
 - opencloud
-- opencloud-production
 - pleroma
-- python313Packages.emmiai-noether
-- python314Packages.emmiai-noether
 - rayforge
-- streamcontroller
-- vala-language-server
-- vipsdisp
-- vscode-extensions.prince781.vala
-- waytrogen
-- wemeet
 - whisparr_3
-- xdg-desktop-portal
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- xdg-desktop-portal-luminous
-- xdg-desktop-portal-phosh
-- xdg-desktop-portal-shana
-- xdg-desktop-portal-termfilechooser
-- xdg-desktop-portal-xapp
 
-  :white_check_mark: 367 packages built:
+  :white_check_mark: 400 packages built:
 
 - addwater
 - alpaca
@@ -84,6 +51,13 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - bottles
 - bottles-unwrapped
 - btc-rpc-explorer
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-gsettings-overrides
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
 - calls
 - carburetor
 - cartridges
@@ -105,6 +79,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - denemo
 - devtoolbox
 - dia
+- discourse
 - discourseAllPlugins
 - dnf5
 - documenso
@@ -113,17 +88,21 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - eartag
 - easyeffects
 - eden
+- eloquent
 - ente-desktop
 - epic-games-launcher
 - errands
 - evince
 - faugus-launcher
+- field-monitor
 - flare-signal
 - flatpak
 - flatpak-builder
 - fotema
+- fractal
 - gamemode
 - gamepad-mirror
+- gancio
 - gdm-settings
 - giara
 - gimp (gimpPlugins.gimp)
@@ -132,6 +111,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - gimpPlugins.lightning
 - gimpPlugins.resynthesizer
 - gitte
+- gnome-builder
 - gnome-calculator
 - gnome-console
 - gnome-extension-manager
@@ -152,6 +132,8 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - hydrapaper
 - identity
 - ignition
+- imaginary
+- imgproxy
 - immich
 - kara
 - kde-rounded-corners
@@ -194,6 +176,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - kodiPackages.libretro-mgba
 - kodiPackages.libretro-nestopia
 - kodiPackages.libretro-snes9x
+- koito
 - kwin-script-geometry-change
 - lanraragi
 - lemmy-ui
@@ -338,6 +321,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - netpeek
 - nocturne
 - nordic
+- opencloud-production
 - oversteer
 - packet
 - palette
@@ -372,6 +356,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - protonplus
 - psitransfer
 - python313Packages.emerge
+- python313Packages.emmiai-noether
 - python313Packages.emsutil
 - python313Packages.fast-simplification
 - python313Packages.gstools
@@ -380,6 +365,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - python313Packages.pyvista
 - python313Packages.scooby
 - python314Packages.emerge
+- python314Packages.emmiai-noether
 - python314Packages.emsutil
 - python314Packages.fast-simplification
 - python314Packages.gstools
@@ -406,6 +392,7 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - snapweb
 - snippetpixie
 - stevia
+- streamcontroller
 - superlight
 - sure
 - sushi
@@ -419,10 +406,23 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 - ueberzugpp
 - upscaler
 - utterly-nord-plasma
+- vala-language-server
 - vips
+- vipsdisp
+- vscode-extensions.prince781.vala
 - warehouse
 - waydroid-helper
+- waytrogen
+- wemeet
 - xapp-thumbnailers
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-luminous
+- xdg-desktop-portal-phosh
+- xdg-desktop-portal-shana
+- xdg-desktop-portal-termfilechooser
+- xdg-desktop-portal-xapp
 - xiphos
 - ytfzf
 - zathura (zathuraPkgs.zathuraWrapper, zathura_mupdf)
@@ -440,244 +440,48 @@ Commit: `fc695f2d6b67ce3abeaa77bed84241f943ba9249`
 
 Error logs: `x86_64-linux`
 
-gancio
-<pre>npm error make: *** [sharp.target.mk:136: Release/obj.target/sharp/src/pipeline.o] Error 1
-npm error gyp ERR! build error
-npm error gyp ERR! stack Error: `make` failed with exit code: 2
-npm error gyp ERR! stack     at ChildProcess.onExit (/build/source/node_modules/node-gyp/lib/build.js:194:23)
-npm error gyp ERR! stack     at ChildProcess.emit (node:events:514:28)
-npm error gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:324:12)
-npm error gyp ERR! System Linux 6.18.54
-npm error gyp ERR! command &quot;/nix/store/c3whhi07xzraxd4xz0q9ac8f0krcnda1-nodejs-slim-24.22.3/bin/node&quot; &quot;/build/source/node_modules/.bin/node-gyp&quot; &quot;rebuild&quot;
-npm error gyp ERR! cwd /build/source/node_modules/sharp
-npm error gyp ERR! node -v v24.22.3
-npm error gyp ERR! node-gyp -v v8.4.1
-npm error gyp ERR! not ok
--npm verbose cwd /build/source
-\npm verbose os Linux 6.18.54
-\npm verbose node v24.22.3
-\npm verbose npm  v11.19.1
-\npm verbose exit 1
-\npm verbose code 1
-\npm error A complete log of this run can be found in: /build/tmp.CKY3RUeWeM/.npm/_logs/2026-11-30T19_06_27_117Z-debug-0.log
-\</pre>
-
-gnome-builder
-<pre># random seed: R02S877c2b840e02a074dcf4c7e759bf3ce2
-# Gdk-DEBUG: error: XDG_RUNTIME_DIR is invalid or not set in the environment.
-#
-stderr:
-
-(/build/gnome-builder-50.0/build/src/tests/test-text-iter:5571): Gtk-WARNING **: 19:21:37.648: Failed to open display
-
-Test process could not be killed.
-
-Summary of Failures:
-
-20/20 gnome-builder:test-text-iter           TIMEOUT        45.24s
-
-Ok:                19
-Fail:              0
-Timeout:           1
-
-Full log written to /build/gnome-builder-50.0/build/meson-logs/testlog.txt</pre>
-
-imaginary
-<pre>Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-applying patch /nix/store/cscdf5kd9lmz15z3zkmn6l59s4860l13-return-width-and-height-of-generated-images.patch
-patching file controllers.go
-Hunk #1 succeeded at 126 (offset -7 lines).
-patching file imaginary.go
-patching file server.go
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Building subPackage .
-# github.com/h2non/bimg
-In file included from vendor/github.com/h2non/bimg/vips.go:5:
-./vips.h:5:10: fatal error: vips/vips7compat.h: No such file or directory
-    5 | #include &lt;vips/vips7compat.h&gt;
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.</pre>
-
-imgproxy
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/x9xw2q91gr5d59qrk3ads3231fmxhmya-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configurePhase completed in 4 minutes 40 seconds
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Building subPackage .
-# github.com/imgproxy/imgproxy/v3/vips
-In file included from vips/ico.go:4:
-./vips.h:4:10: fatal error: vips/vips7compat.h: No such file or directory
-    4 | #include &lt;vips/vips7compat.h&gt;
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.</pre>
-
-koito
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/8i2npimyqj5y1h4xim50dcrwyfzvnmpw-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Building subPackage ./cmd/api
-# github.com/h2non/bimg
-In file included from vendor/github.com/h2non/bimg/vips.go:5:
-./vips.h:5:10: fatal error: vips/vips7compat.h: No such file or directory
-    5 | #include &lt;vips/vips7compat.h&gt;
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.</pre>
-
 opencloud
 <pre>panic({0x17e1e38?, 0xdee3e0?})
 	/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4/share/go/src/runtime/panic.go:859 +0x125
-golang.org/x/crypto/argon2.deriveKey(0x118e93d4f1e0?, {0x118e93d4f1f8?, 0x19c82a0?, 0x16a96e0?}, {0x118e940f12e0?, 0x118e93d4f238?, 0x52dd1a?}, {0x0, 0x0, 0x0}, ...)
+golang.org/x/crypto/argon2.deriveKey(0x32829d0371e0?, {0x32829d0371f8?, 0x19c82a0?, 0x16a96e0?}, {0x32829d713350?, 0x32829d037238?, 0x52dd1a?}, {0x0, 0x0, 0x0}, ...)
 	/build/source/vendor/golang.org/x/crypto/argon2/argon2.go:110 +0x1e5
 golang.org/x/crypto/argon2.IDKey(...)
 	/build/source/vendor/golang.org/x/crypto/argon2/argon2.go:102
-github.com/alexedwards/argon2id.CreateHash({0x118e940f12d8, 0x6}, 0x192ca7c)
+github.com/alexedwards/argon2id.CreateHash({0x32829d713348, 0x6}, 0x192ca7c)
 	/build/source/vendor/github.com/alexedwards/argon2id/argon2id.go:97 +0xe5
 github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/pin.Hash(...)
 	/build/source/services/auth-guest/pkg/service/pin/pin.go:35
-github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/authguest.(*AuthGuestService).Renew(0x118e93e18d80, {0x191ddf8, 0x1a08fe0}, {0xdb5a0a, 0x24}, {0x118e93be6270, 0xc8})
+github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/authguest.(*AuthGuestService).Renew(0x32829da42900, {0x191ddf8, 0x1a08fe0}, {0xdb5a0a, 0x24}, {0x32829d602270, 0xc8})
 	/build/source/services/auth-guest/pkg/service/authguest/service.go:194 +0x375
-github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/authguest.TestRenewPersistsRecordAndPublishesEvent(0x118e93e15448)
+github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/authguest.TestRenewPersistsRecordAndPublishesEvent(0x32829da2bd48)
 	/build/source/services/auth-guest/pkg/service/authguest/service_test.go:470 +0x37c
-testing.tRunner(0x118e93e15448, 0x1925b88)
+testing.tRunner(0x32829da2bd48, 0x1925b88)
 	/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4/share/go/src/testing/testing.go:2195 +0xea
 created by testing.(*T).Run in goroutine 1
 	/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4/share/go/src/testing/testing.go:2260 +0x4d4
-FAIL	github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/authguest	0.111s
+FAIL	github.com/opencloud-eu/opencloud/services/auth-guest/pkg/service/authguest	0.079s
 FAIL</pre>
-
-opencloud-production
-<pre>            | 			// Task finished -&gt; runner should be delivering the result
-      &gt; github.com/opencloud-eu/opencloud/pkg/runner.(*Runner).Interrupt in goroutine 469
-          /build/source/pkg/runner/runner.go:137
-            | func (r *Runner) Interrupt() {
-            | 	if r.interrupted.CompareAndSwap(false, true) {
-            &gt; 		go func() {
-            | 			select {
-            | 			case &lt;-r.Finished():
-------------------------------
-
-Summarizing 1 Failure:
-  [TIMEDOUT] Runner Finished [It] Finish channel closes
-  /build/source/pkg/runner/runner_test.go:314
-
-Ran 24 of 24 Specs in 32.004 seconds
-FAIL! -- 23 Passed | 1 Failed | 0 Pending | 0 Skipped
---- FAIL: TestRunner (32.01s)
-FAIL
-FAIL	github.com/opencloud-eu/opencloud/pkg/runner	32.119s
-FAIL</pre>
-
-python313Packages.emmiai-noether
-<pre>    @pytest.mark.benchmark(group=&quot;knn&quot;)
-
-tests/integration/noether/data/test_pipeline_determinism.py::test_multistage_pipeline_with_sampling_processors_is_deterministic[2]
-  /nix/store/mfgf8il6inzz4fk90aq1zjha52mn0mjl-python3-3.13.18/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=1588) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
-tests/unit/noether/modeling/modules/layers/test_rope_frequency.py::test_3d
-tests/unit/noether/modeling/modules/test_rope.py::test_rope_standalone[real]
-  /build/source/src/noether/modeling/modules/layers/rope_frequency.py:28: UserWarning: RopeFrequency implementation changed from real to complex because it is always faster, up to 70% for small models with low batch sizes. Consider setting implementation=&#x27;complex&#x27; for improved speed.
-    warnings.warn(
-
-tests/unit/noether/training/test_base_trainer.py::TestMaxUpdatesTrainingLoop::test_stops_at_exact_max_updates_mid_epoch
-tests/unit/noether/training/test_base_trainer.py::TestMaxUpdatesTrainingLoop::test_stops_at_exact_max_updates_epoch_aligned
-  /build/source/src/noether/training/trainers/base.py:517: UserWarning: Batch contains additional keys {&#x27;index&#x27;} or is missing keys: set()
-    warnings.warn(f&quot;Batch contains additional keys {additional_keys} or is missing keys: {missing_keys}&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/unit/noether/core/utils/common/test_stopwatch.py::test_real_time_accuracy - assert 0.22108206595294178 == 0.2 ± 0.02
-= 1 failed, 1301 passed, 24 skipped, 181 deselected, 22 warnings in 381.65s (0:06:21) =</pre>
-
-python314Packages.emmiai-noether
-<pre>    @pytest.mark.benchmark(group=&quot;radius&quot;)
-
-tests/unit/noether/modeling/test_geometric_performance.py:104
-  /build/source/tests/unit/noether/modeling/test_geometric_performance.py:104: PytestUnknownMarkWarning: Unknown pytest.mark.benchmark - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-    @pytest.mark.benchmark(group=&quot;knn&quot;)
-
-tests/unit/noether/modeling/modules/layers/test_rope_frequency.py::test_3d
-tests/unit/noether/modeling/modules/test_rope.py::test_rope_standalone[real]
-  /build/source/src/noether/modeling/modules/layers/rope_frequency.py:28: UserWarning: RopeFrequency implementation changed from real to complex because it is always faster, up to 70% for small models with low batch sizes. Consider setting implementation=&#x27;complex&#x27; for improved speed.
-    warnings.warn(
-
-tests/unit/noether/training/test_base_trainer.py::TestMaxUpdatesTrainingLoop::test_stops_at_exact_max_updates_mid_epoch
-tests/unit/noether/training/test_base_trainer.py::TestMaxUpdatesTrainingLoop::test_stops_at_exact_max_updates_epoch_aligned
-  /build/source/src/noether/training/trainers/base.py:517: UserWarning: Batch contains additional keys {&#x27;index&#x27;} or is missing keys: set()
-    warnings.warn(f&quot;Batch contains additional keys {additional_keys} or is missing keys: {missing_keys}&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/unit/noether/core/utils/common/test_stopwatch.py::test_real_time_accuracy - assert 11.061548492871225 == 0.2 ± 0.02
-= 1 failed, 1301 passed, 24 skipped, 181 deselected, 21 warnings in 398.86s (0:06:38) =</pre>
 
 rayforge
-<pre>
-        # Verify the geometry and power values were flipped correctly
-&gt;       assert ops.endpoint(move_idx) == pytest.approx(end_pt_overscan)
-E       assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
-E
-E         comparison failed. Mismatched elements: 1 / 3:
-E         Max absolute difference: 20.0
-E         Max relative difference: 0.5714285714285714
-E         Index | Obtained | Expected
-E         0     | 35.0     | 15.0 ± 1.5e-05
+<pre>      callback(result, status)
+      ~~~~~~~~^^^^^^^^^^^^^^^^
+    File &quot;/nix/store/b27pfnr0b9d0xqjfasrh6nr0lwpfp4zl-python3-3.14.10/lib/python3.14/asyncio/base_events.py&quot;, line 873, in call_soon_threadsafe
+      self._check_closed()
+      ~~~~~~~~~~~~~~~~~~^^
+    File &quot;/nix/store/b27pfnr0b9d0xqjfasrh6nr0lwpfp4zl-python3-3.14.10/lib/python3.14/asyncio/base_events.py&quot;, line 551, in _check_closed
+      raise RuntimeError(&#x27;Event loop is closed&#x27;)
+  RuntimeError: Event loop is closed
 
-rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py:750: AssertionError
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-FAILED tests/doceditor/test_doceditor.py::test_frame_job_rotary_svg_drives_a_axis - TimeoutError
-FAILED tests/pipeline/test_pipeline.py::TestPipeline::test_workpiece_resize_triggers_rebuild - assert None is not None
+FAILED tests/machine/transport/test_serial_scan.py::test_scan_returns_partial_results_on_timeout - assert (1281936.518629872 - 1281925.368740278) &lt; 1.2
+FAILED tests/pipeline/test_pipeline.py::TestPipeline::test_rapid_invalidation_does_not_corrupt_busy_state - AssertionError: Pipeline should be idle after all tasks complete
 FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_unsplit_scanline - assert 10.0 == 0.0 ± 1.0e-12
 FAILED rayforge/builtin_addons/rayforge-addon-post/tests/transformers/test_optimize_transformer.py::test_run_optimization_with_overscan_and_flip_preserves_state - assert (35.0, 10.0, 0.0) == approx((15.0 ....0 ± 1.0e-12))
-ERROR tests/doceditor/test_doceditor.py::test_frame_job_rotary_svg_drives_a_axis - BaseExceptionGroup: errors while tearing down &lt;Coroutine test_frame_job_rot...
-ERROR tests/pipeline/test_pipeline.py::TestPipeline::test_workpiece_resize_triggers_rebuild - BaseExceptionGroup: errors while tearing down &lt;Coroutine test_workpiece_res...
-==== 4 failed, 6697 passed, 877 deselected, 2 errors in 1331.98s (0:22:11) =====</pre>
-
-vipsdisp
-<pre>      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/zx7zsmfkdszvk01wfafvi8lg5shcjln9-glib-2.90.1-dev/include/glib-2.0/glib/gmacros.h:1384:49: note: previous definition of &#x27;glib_slistautoptr_cleanup_VipsRect&#x27; with type &#x27;void(GSList **)&#x27; {aka &#x27;void(struct _GSList **)&#x27;}
- 1384 | #define _GLIB_AUTOPTR_SLIST_FUNC_NAME(TypeName) glib_slistautoptr_cleanup_##TypeName
-      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/zx7zsmfkdszvk01wfafvi8lg5shcjln9-glib-2.90.1-dev/include/glib-2.0/glib/gmacros.h:1386:49: error: redefinition of &#x27;glib_queueautoptr_cleanup_VipsRect&#x27;
- 1386 | #define _GLIB_AUTOPTR_QUEUE_FUNC_NAME(TypeName) glib_queueautoptr_cleanup_##TypeName
-      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/zx7zsmfkdszvk01wfafvi8lg5shcjln9-glib-2.90.1-dev/include/glib-2.0/glib/gmacros.h:1406:36: note: in expansion of macro &#x27;_GLIB_AUTOPTR_QUEUE_FUNC_NAME&#x27;
- 1406 |   static G_GNUC_UNUSED inline void _GLIB_AUTOPTR_QUEUE_FUNC_NAME(TypeName) (GQueue **_q)                        \
-      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/zx7zsmfkdszvk01wfafvi8lg5shcjln9-glib-2.90.1-dev/include/glib-2.0/glib/gmacros.h:1415:3: note: in expansion of macro &#x27;_GLIB_DEFINE_AUTOPTR_CLEANUP_FUNCS&#x27;
- 1415 |   _GLIB_DEFINE_AUTOPTR_CLEANUP_FUNCS(TypeName, TypeName, func)
-      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-../src/gtkutil.h:89:1: note: in expansion of macro &#x27;G_DEFINE_AUTOPTR_CLEANUP_FUNC&#x27;
-   89 | G_DEFINE_AUTOPTR_CLEANUP_FUNC(VipsRect, g_free);
-      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/zx7zsmfkdszvk01wfafvi8lg5shcjln9-glib-2.90.1-dev/include/glib-2.0/glib/gmacros.h:1386:49: note: previous definition of &#x27;glib_queueautoptr_cleanup_VipsRect&#x27; with type &#x27;void(GQueue **)&#x27; {aka &#x27;void(struct _GQueue **)&#x27;}
- 1386 | #define _GLIB_AUTOPTR_QUEUE_FUNC_NAME(TypeName) glib_queueautoptr_cleanup_##TypeName
-      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
-ninja: build stopped: subcommand failed.</pre>
+ERROR tests/pipeline/test_pipeline.py::TestPipeline::test_rapid_invalidation_does_not_corrupt_busy_state - BaseExceptionGroup: errors while tearing down &lt;Coroutine test_rapid_invalid...
+= 4 failed, 6697 passed, 877 deselected, 1 warning, 1 error in 628.93s (0:10:28) =</pre>
 
 whisparr_3
 <pre>  Passed should_be_valid_host(&quot;localhost&quot;) [2 ms]
@@ -695,30 +499,8 @@ whisparr_3
 
 Test Run Failed.
 Total tests: 4805
-     Passed: 4775
-     Failed: 4
+     Passed: 4778
+     Failed: 1
     Skipped: 26
- Total time: 30.9165 Minutes
+ Total time: 2.4642 Minutes
 VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.</pre>
-
-xdg-desktop-portal
-<pre>[26-27/27] 🌖 integration - xdg-desktop-portal:integration/notification                    62s
-[26-27/27] 🌗 integration - xdg-desktop-portal:integration/settings                        63s
-26/27 integration - xdg-desktop-portal:integration/settings                 OK             63.19s
-[27/27] 🌘 integration - xdg-desktop-portal:integration/notification                       63s
-[27/27] 🌑 integration - xdg-desktop-portal:integration/notification                       64s
-[27/27] 🌒 integration - xdg-desktop-portal:integration/notification                       65s
-[27/27] 🌓 integration - xdg-desktop-portal:integration/notification                       66s
-[27/27] 🌔 integration - xdg-desktop-portal:integration/notification                       67s
-[27/27] 🌕 integration - xdg-desktop-portal:integration/notification                       68s
-27/27 integration - xdg-desktop-portal:integration/notification             OK             69.15s
-
-Summary of Failures:
-
-25/27 integration - xdg-desktop-portal:integration/usb              FAIL           51.24s   exit status 1
-
-Ok:                24
-Fail:              1
-Skipped:           2
-
-Full log written to /build/source/build/meson-logs/testlog.txt</pre>
