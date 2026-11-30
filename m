@@ -1,19 +1,24 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crimson-pro: 0-unstable-2022-08-30 -> 0-unstable-2026-10-08
-Date: Mon, 30 Nov 2026 15:00:03 +0000
-Message-ID: <595590.c7282267985@nixpkgs.nixlore.dev>
-In-Reply-To: <595590@nixpkgs.nixlore.dev>
-References: <595590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] nixos/fish: fix guard against generating completions at runtime
+Date: Mon, 30 Nov 2026 15:00:36 +0000
+Message-ID: <595609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595590#issuecomment-7282267985
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IDK if there are guidelines (and how strict), but when upstream has no version I seem to remember more cases where nixpkgs uses `yyyy-mm-dd` instead of `0-unstable-yyyy-mm-dd`.
-> 
-> Should we change the version of this package to just `2026-10-08`?
+Bot-based backport to `release-26.11`, triggered by a label in #589279.
 
-That would be incorrect, see https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595609
+base-commit: 27966808dd71edec3c770c743149f1552148e6e5
