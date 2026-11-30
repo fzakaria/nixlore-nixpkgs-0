@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.psql: 18.00.0006 -> 18.00.0008
-Date: Mon, 30 Nov 2026 19:16:40 +0000
-Message-ID: <595314.c7289128225@nixpkgs.nixlore.dev>
-In-Reply-To: <595314@nixpkgs.nixlore.dev>
-References: <595314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
+Date: Mon, 30 Nov 2026 19:21:04 +0000
+Message-ID: <595266.rc4744253365@nixpkgs.nixlore.dev>
+In-Reply-To: <595266.rc4743284657@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev> <595266.rc4743284657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595314#issuecomment-7289128225
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744253365
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #595741
+> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
+> @@ -64,17 +75,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +      runtimeLibraries =
+> +        lib.optionals stdenvNoCC.hostPlatform.isLinux [
+> +          libglvnd
+> +          libpulseaudio
+> +          udev
+> +          libx11
+> +          libxcursor
+> +          libxxf86vm
+
+I just launched a modpack with the darwin build: the game uses Apple's OpenGL (Metal) and OpenAL through CoreAudio, and loads none of these libraries. Sound is working as expected, pretty cool music.
+
+https://github.com/user-attachments/assets/bb33a2cb-a044-443d-addd-157e8eca72b0
+
+https://github.com/user-attachments/assets/b37c526d-293f-48e6-8a86-dd575dbec5d9
