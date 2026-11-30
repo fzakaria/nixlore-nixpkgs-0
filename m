@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.40.0 -> 2.0.0
-Date: Mon, 30 Nov 2026 11:56:46 +0000
-Message-ID: <594363.merged.1796039806@nixpkgs.nixlore.dev>
-In-Reply-To: <594363@nixpkgs.nixlore.dev>
-References: <594363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fava-dashboards: 2.0.2 -> 2.0.3
+Date: Mon, 30 Nov 2026 14:51:20 +0000
+Message-ID: <594302.merged.1796050280@nixpkgs.nixlore.dev>
+In-Reply-To: <594302@nixpkgs.nixlore.dev>
+References: <594302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594363
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594302
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e74de0bb763f5d404ef42c25bbf9af2737c8ba8f.
+Merged into master as dc1de4141d3024775384a6f2eaefeaeef0b11265.
