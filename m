@@ -1,27 +1,17 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.0.2
-Date: Mon, 30 Nov 2026 13:02:49 +0000
-Message-ID: <593357.rc4739543682@nixpkgs.nixlore.dev>
-In-Reply-To: <593357.rc4728954093@nixpkgs.nixlore.dev>
-References: <593357@nixpkgs.nixlore.dev> <593357.rc4728954093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.2
+Date: Mon, 30 Nov 2026 13:12:40 +0000
+Message-ID: <593389.c7279513928@nixpkgs.nixlore.dev>
+In-Reply-To: <593389@nixpkgs.nixlore.dev>
+References: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#discussion_r4739543682
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389#issuecomment-7279513928
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
-> @@ -39,7 +38,17 @@ in
-> [...]
-> +  ];
-> +
-> +  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-> +    jetbrainsDotnetBackend = "plugins/clion-radler/DotFiles";
-> +  };
-> +
-> +  # The debugger agent runs on Android, where liblog.so is provided by the OS.
-> +  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "liblog.so" ];
+> The steam-integration will not use umu for launching, rather it drives to use the linux-runtimes from the installed steam on host/wine to run those, since the manifests already configure the runtime aswell as keeping online-features working, since umu disables those because of its own architectural limitations.
 
-It could but it's not related to .NET and I don't think its worth the trouble to make a new hook
+Thanks for the clarification. I'll continue testing to see if I notice any odd behavior.
