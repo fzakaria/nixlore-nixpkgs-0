@@ -1,15 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nctl: init at 1.23.0
-Date: Sun, 29 Nov 2026 23:35:18 +0000
-Message-ID: <592743.r6105258570@nixpkgs.nixlore.dev>
-In-Reply-To: <592743@nixpkgs.nixlore.dev>
-References: <592743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: fix invalid pointer conversion errors on Clang 23
+Date: Mon, 30 Nov 2026 01:36:16 +0000
+Message-ID: <592795.rc4734192427@nixpkgs.nixlore.dev>
+In-Reply-To: <592795.patch.a44d04fe938c@nixpkgs.nixlore.dev>
+References: <592795@nixpkgs.nixlore.dev> <592795.patch.a44d04fe938c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592743#pullrequestreview-6105258570
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592795#discussion_r4734192427
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ut/util-linux/fdisk-use-the-correct-format-specifiers-for-integer-types.patch b/pkgs/by-name/ut/util-linux/fdisk-use-the-correct-format-specifiers-for-integer-types.patch
+> @@ -0,0 +1,242 @@
+> [...]
+> ++ 	}
+> ++
+> ++ done:
+> ++-	DBG_OBJ(SCRIPT, dp, ul_debug("  size parse result: rc=%d, move=%s, size=%ju, default=%s",
+> +++	DBG_OBJ(SCRIPT, dp, ul_debug("  size parse result: rc=%d, move=%s, size=%"PRIu64", default=%s",
+> ++ 				rc, pa->resize == FDISK_RESIZE_REDUCE ? "reduce" :
+> ++ 				    pa->resize == FDISK_RESIZE_ENLARGE ? "enlarge" : "none",
+> ++ 				    pa->size,
+
+.rej file remained here
