@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.mypy-boto3-glue: 1.44.8 -> 1.44.14
-Date: Mon, 30 Nov 2026 07:29:33 +0000
-Message-ID: <595438.patch.471d564b20a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.mypy-boto3-networkmanager: 1.44.5 -> 1.44.14
+Date: Mon, 30 Nov 2026 07:29:34 +0000
+Message-ID: <595438.patch.67c4e7453fec@nixpkgs.nixlore.dev>
 In-Reply-To: <595438@nixpkgs.nixlore.dev>
 References: <595438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595438/commits/471d564b20a1afee38366e30cb04a5c78b1cc20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595438/commits/67c4e7453fecb77d6f4f439092088ede638e9a87
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index df3f68153a64..1cca49118984 100644
+index 1cca49118984..e6ca76be5f84 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -571,8 +571,8 @@ in
-       "sha256-yufiM9kC85y57Ourp8P+1YZAgxeTOaClyaP++09xfVM=";
+@@ -950,8 +950,8 @@ in
+       "sha256-lKzsPiAYMs1+qFynl8xNFYAjgpUcNrpSPdmtSZw0IDs=";
  
-   mypy-boto3-glue =
--    buildMypyBoto3Package "glue" "1.44.8"
--      "sha256-kB/g7pDl5jJBlWmx9139+xijiWcvT7EWpKs4P8l9eMY=";
-+    buildMypyBoto3Package "glue" "1.44.14"
-+      "sha256-lGX7yXN5sVF7l2fM9OJBMKFh9bvM/KLvORv33kFBuNg=";
-   mypy-boto3-grafana =
-     buildMypyBoto3Package "grafana" "1.44.0"
-       "sha256-Y7izWDvHFjzd1FaqzVaTohgDffB62ct1inGEJKQobhc=";
+   mypy-boto3-networkmanager =
+-    buildMypyBoto3Package "networkmanager" "1.44.5"
+-      "sha256-hrCC8Uov9lB0dFW8gdMx76EHv5n0aTB99OKtrxsAFGs=";
++    buildMypyBoto3Package "networkmanager" "1.44.14"
++      "sha256-kqR2hA0vdJMnzaewaHGt1+DaqwGx6GfLKTd/DFaAA20=";
+ 
+   mypy-boto3-nimble =
+     buildMypyBoto3Package "nimble" "1.35.0"
