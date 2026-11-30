@@ -1,27 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polar: enable strictDeps, structuredAttrs
-Date: Mon, 30 Nov 2026 22:05:10 +0000
-Message-ID: <595602.c7293325371@nixpkgs.nixlore.dev>
-In-Reply-To: <595602@nixpkgs.nixlore.dev>
-References: <595602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: remove no-op substitute call
+Date: Mon, 30 Nov 2026 22:07:12 +0000
+Message-ID: <595702.merged.1796076432@nixpkgs.nixlore.dev>
+In-Reply-To: <595702@nixpkgs.nixlore.dev>
+References: <595702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595602#issuecomment-7293325371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595702
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595602`
-Commit: `2d11acf71aebeba662a42399ca276112bdacb9da`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- polar
+Merged into staging as 2d7ee08316c0cec1b73686dda6fcae5e1435e74c.
