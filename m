@@ -1,78 +1,49 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: add web UI regression test
-Date: Mon, 30 Nov 2026 04:17:12 +0000
-Message-ID: <595368.patch.692f98b07231@nixpkgs.nixlore.dev>
-In-Reply-To: <595368@nixpkgs.nixlore.dev>
-References: <595368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rumdl: 0.3.5 -> 0.3.10
+Date: Mon, 30 Nov 2026 04:17:25 +0000
+Message-ID: <595369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595368/commits/692f98b0723104a1181516be5e5d19e48482f8fd
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595369
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex, GPT-6.1-Sol high
----
- nixos/tests/all-tests.nix             |  1 +
- nixos/tests/llama-cpp.nix             | 18 ++++++++++++++++++
- pkgs/by-name/ll/llama-cpp/package.nix |  2 ++
- 3 files changed, 21 insertions(+)
- create mode 100644 nixos/tests/llama-cpp.nix
+## Things done
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1a5790fe9cd5..3277aa515676 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1059,6 +1059,7 @@ in
-   livekit = runTest ./networking/livekit.nix;
-   lix = runTest ./lix.nix;
-   lk-jwt-service = runTest ./matrix/lk-jwt-service.nix;
-+  llama-cpp = runTest ./llama-cpp.nix;
-   llama-swap = import ./web-servers/llama-swap.nix {
-     inherit pkgs runTest;
-   };
-diff --git a/nixos/tests/llama-cpp.nix b/nixos/tests/llama-cpp.nix
-new file mode 100644
-index 000000000000..601621a8cee2
---- /dev/null
-+++ b/nixos/tests/llama-cpp.nix
-@@ -0,0 +1,18 @@
-+{ lib, ... }:
-+{
-+  name = "llama-cpp";
-+  meta.maintainers = with lib.maintainers; [ booxter ];
-+
-+  nodes.machine = {
-+    services.llama-cpp.enable = true;
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("llama-cpp.service")
-+    machine.wait_for_open_port(8080)
-+
-+    with subtest("serve the web UI"):
-+        html = machine.succeed("curl --fail --compressed http://localhost:8080/")
-+        assert "<!doctype html>" in html.lower()
-+  '';
-+}
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index dc05e7e8fa25..fd40625b592c 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -51,6 +51,7 @@
-   vulkan-loader,
-   spirv-headers,
-   ninja,
-+  nixosTests,
- }:
- 
- let
-@@ -272,6 +273,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru.updateScript = ./update.sh;
-+  passthru.tests.nixos = nixosTests.llama-cpp;
- 
-   meta = {
-     description =
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595369
+base-commit: e540d35f880b7a8ebde96399b2f2a68eda8ea3b9
