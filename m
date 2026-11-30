@@ -1,52 +1,33 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] kotatogram-desktop: override from materialgram
-Date: Mon, 30 Nov 2026 02:27:34 +0000
-Message-ID: <595331.patch.72e58f8e9460@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] wallet-engine: update patches
+Date: Mon, 30 Nov 2026 02:27:35 +0000
+Message-ID: <595331.patch.93cd2b1f8a43@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/72e58f8e9460c8eb2c097f58a64130e96dd726d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/93cd2b1f8a43e99ff1f57783f3308880542c95b7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/kotatogram-desktop/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/wallet-engine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ko/kotatogram-desktop/package.nix b/pkgs/by-name/ko/kotatogram-desktop/package.nix
-index 9c64f305d073..c3ae33d9fb75 100644
---- a/pkgs/by-name/ko/kotatogram-desktop/package.nix
-+++ b/pkgs/by-name/ko/kotatogram-desktop/package.nix
-@@ -2,17 +2,17 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  telegram-desktop,
-+  materialgram,
-   withWebkit ? true,
- }:
+diff --git a/pkgs/by-name/wa/wallet-engine/package.nix b/pkgs/by-name/wa/wallet-engine/package.nix
+index 79102c6c129d..2022f5103ab5 100644
+--- a/pkgs/by-name/wa/wallet-engine/package.nix
++++ b/pkgs/by-name/wa/wallet-engine/package.nix
+@@ -23,8 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- let
-   version = "1.4.9";
- in
--telegram-desktop.override {
-+materialgram.override {
-   pname = "kotatogram-desktop";
-   inherit withWebkit;
--  unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: {
-+  unwrapped = materialgram.unwrapped.overrideAttrs (old: {
-     pname = "kotatogram-desktop-unwrapped";
-     version = "${version}-unstable-2026-10-06";
+   patches = [
+     (fetchpatch2 {
+-      url = "https://github.com/desktop-app/patches/raw/aec474953ff7ee9b6e4cd9b8658288ea86d124f3/wallet-engine.patch";
+-      hash = "sha256-uBkMl6P3v8RrLFuEtv6er4LmQB9CwMc8DWBjOJQEkIo=";
++      url = "https://github.com/desktop-app/patches/raw/75138602fbfd1bd00e123767960657e84c8b13d4/wallet-engine.patch";
++      hash = "sha256-1fou+1q4sBqdYSFGH+A8XXi6H0oZfJb7k9F4bR47iJw=";
+     })
+   ];
  
-@@ -24,6 +24,8 @@ telegram-desktop.override {
-       fetchSubmodules = true;
-     };
- 
-+    patches = [ ];
-+
-     # Find the Swift SDK overlays needed by the translation provider.
-     # Remove after next release
-     env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
