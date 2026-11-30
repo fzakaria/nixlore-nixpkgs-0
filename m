@@ -1,33 +1,26 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/javascript: fix jq example for overriding package.json
-Date: Mon, 30 Nov 2026 01:55:52 +0000
-Message-ID: <595325.patch.43dc1942a462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/javascript: note buildNpmPackage's patch phase runs in npmDeps
+Date: Mon, 30 Nov 2026 01:56:33 +0000
+Message-ID: <595325.r6106054304@nixpkgs.nixlore.dev>
 In-Reply-To: <595325@nixpkgs.nixlore.dev>
 References: <595325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595325/commits/43dc1942a462896f9ab25b22c696156a8260c6b6
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595325#pullrequestreview-6106054304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close the unterminated filter quote.
----
- doc/languages-frameworks/javascript.section.md | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 4a55f3e00981..c3e79ce7e146 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -63,8 +63,7 @@ Exceptions to this rule are:
-   {
-     patchedPackageJSON = final.runCommand "package.json" { } ''
-       ${lib.getExe jq} '.version = "0.4.0" |
--        .devDependencies."@jsdoc/cli" = "^0.2.5"
--        ${sonar-src}/package.json > $out
-+        .devDependencies."@jsdoc/cli" = "^0.2.5"' ${sonar-src}/package.json > $out
-     '';
-   }
-   ```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
