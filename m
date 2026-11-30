@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pharra" <pharra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] casacore: fix build with libc++
-Date: Sun, 29 Nov 2026 15:23:58 +0000
-Message-ID: <591158.c7258058051@nixpkgs.nixlore.dev>
-In-Reply-To: <591158@nixpkgs.nixlore.dev>
-References: <591158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: patchelf OpenSSL 3 libraries in vscode for Copilot SDK runtime
+Date: Mon, 30 Nov 2026 04:37:06 +0000
+Message-ID: <591155.c7268933308@nixpkgs.nixlore.dev>
+In-Reply-To: <591155@nixpkgs.nixlore.dev>
+References: <591155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591158#issuecomment-7258058051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591155#issuecomment-7268933308
+X-GitHub-Login: pharra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595082
+@bobby285271  @eadwu  @jamesward , request more reviewers, it is blocked and I don't know why since all workflows are passed
