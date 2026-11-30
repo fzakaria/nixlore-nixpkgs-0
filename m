@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertux: 0.7.0 -> 0.7.0.2
-Date: Sat, 28 Nov 2026 20:15:20 +0000
-Message-ID: <591737.closed.1795896920@nixpkgs.nixlore.dev>
-In-Reply-To: <591737@nixpkgs.nixlore.dev>
-References: <591737@nixpkgs.nixlore.dev>
+Subject: Re: usearch: missing headers
+Date: Mon, 30 Nov 2026 14:55:56 +0000
+Message-ID: <591729.c7282157498@nixpkgs.nixlore.dev>
+In-Reply-To: <591729@nixpkgs.nixlore.dev>
+References: <591729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591737
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/591729#issuecomment-7282157498
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Resolved in https://github.com/NixOS/nixpkgs/pull/592144
