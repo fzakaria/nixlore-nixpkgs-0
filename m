@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdparanoia-iii: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 19:01:14 +0000
-Message-ID: <595726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdparanoia-iii: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 19:01:15 +0000
+Message-ID: <595726.patch.7127d0912cd3@nixpkgs.nixlore.dev>
+In-Reply-To: <595726@nixpkgs.nixlore.dev>
+References: <595726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595726/commits/7127d0912cd3cdf10a9d306d6fde70f2e03cfec1
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595726
-base-commit: 5998c966c3b36c7c7782059ea1c965c9acbe5d92
+ pkgs/by-name/cd/cdparanoia-iii/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cd/cdparanoia-iii/package.nix b/pkgs/by-name/cd/cdparanoia-iii/package.nix
+index 88b11e8aae98..a9300f498f3f 100644
+--- a/pkgs/by-name/cd/cdparanoia-iii/package.nix
++++ b/pkgs/by-name/cd/cdparanoia-iii/package.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-${finalAttrs.version}.src.tgz";
+-    sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
++    hash = "sha256-AF20XvTuAX9cMuwST5E6BUbncBQmbGocUN+QKlX+ZN8=";
+   };
+ 
+   patches =
+@@ -165,6 +165,9 @@ stdenv.mkDerivation (finalAttrs: {
+   #    scan_devices.o: file not recognized: file format not recognized
+   enableParallelBuilding = false;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://xiph.org/paranoia";
+     description = "Tool and library for reading digital audio from CDs";
