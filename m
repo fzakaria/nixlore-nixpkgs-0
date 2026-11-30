@@ -1,76 +1,53 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnl: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 07:06:27 +0000
-Message-ID: <595425.patch.3dee4fb676b1@nixpkgs.nixlore.dev>
-In-Reply-To: <595425@nixpkgs.nixlore.dev>
-References: <595425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixtamal:_3.1.0_=E2=86=92_3.2.0?=
+Date: Mon, 30 Nov 2026 07:07:51 +0000
+Message-ID: <595426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595425/commits/3dee4fb676b1867ad3fe3288c46ff45b12187073
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595426
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
+## Things done
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
 ---
- pkgs/by-name/li/libnl/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/libnl/package.nix b/pkgs/by-name/li/libnl/package.nix
-index 7d010499a298..e0f9650e0148 100644
---- a/pkgs/by-name/li/libnl/package.nix
-+++ b/pkgs/by-name/li/libnl/package.nix
-@@ -17,6 +17,7 @@
-   asciidoc,
-   source-highlight,
-   python3Packages,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     repo = "libnl";
-     owner = "thom311";
--    rev = "libnl${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-+    tag = "libnl${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-     hash = "sha256-K77WamOf+/3PNXe/hI+OYg0EBgBqvDfNDamXYXcK7P8=";
-   };
- 
-@@ -41,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   configureFlags = [ (lib.enableFeature enableDocs "doc") ];
- 
-   nativeBuildInputs = [
-@@ -84,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit pythonSupport;
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-   meta = {
-@@ -92,6 +97,15 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl21;
-     maintainers = with lib.maintainers; [ fpletz ];
-     platforms = lib.platforms.linux;
-+    pkgConfigModules = [
-+      "libnl-3.0"
-+      "libnl-cli-3.0"
-+      "libnl-genl-3.0"
-+      "libnl-idiag-3.0"
-+      "libnl-nf-3.0"
-+      "libnl-route-3.0"
-+      "libnl-xfrm-3.0"
-+    ];
-     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "libnl_project" finalAttrs.version;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/595426
+base-commit: d3e2a0e849b29172ad7957753bf6e2d90ef0949c
