@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faetalize" <faetalize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] high-tide: 1.7.0 -> 1.12.0
-Date: Mon, 30 Nov 2026 20:23:29 +0000
-Message-ID: <595778.patch.c6b9a41d8948@nixpkgs.nixlore.dev>
-In-Reply-To: <595778@nixpkgs.nixlore.dev>
-References: <595778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] waytator: 1.6.0 -> 1.7.0, only English OCR data; waytator-minimal: init at 1.7.0
+Date: Mon, 30 Nov 2026 20:24:04 +0000
+Message-ID: <595779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595778/commits/c6b9a41d89489a61d4a601a6acd7ba3ff5ef0e4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595779
+X-GitHub-Login: faetalize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/high-tide/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+changelog: https://github.com/faetalize/waytator/releases/tag/v1.7.0
 
-diff --git a/pkgs/by-name/hi/high-tide/package.nix b/pkgs/by-name/hi/high-tide/package.nix
-index cf8fd3e526af..3d5046189195 100644
---- a/pkgs/by-name/hi/high-tide/package.nix
-+++ b/pkgs/by-name/hi/high-tide/package.nix
-@@ -20,14 +20,14 @@
- 
- python313Packages.buildPythonApplication (finalAttrs: {
-   pname = "high-tide";
--  version = "1.7.0";
-+  version = "1.12.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Nokse22";
-     repo = "high-tide";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DL0SNxaJefc4167ntX9C08A2bcPfTaN9Ioi1z1Nwf3M=";
-+    hash = "sha256-xbxjHeIBW1SqrHeKANz/NmwRLpJr2jLIFs5XfVBMIJI=";
-   };
- 
-   nativeBuildInputs = [
+i'm the upstream maintainer.
+
+- 1.7.0 needs libva
+- waytator only ever runs tesseract in english (no `-l`), so shipping every language was ~1 GiB of dead weight. ocr now adds ~37 MiB
+- waytator-minimal is waytator without ocr, so `nix run nixpkgs#waytator-minimal` works without an override or a rebuild
+
+cc @74k1 @reo101
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595779
+base-commit: 3e4e54f5ebf699d42dc0866a97bf74ab394dfe7a
