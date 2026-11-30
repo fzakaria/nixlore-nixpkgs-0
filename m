@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesurvey: to last 6.x: 6.15.14+250924 -> 6.17.19+260832
-Date: Mon, 30 Nov 2026 11:03:32 +0000
-Message-ID: <595507.c7276473832@nixpkgs.nixlore.dev>
-In-Reply-To: <595507@nixpkgs.nixlore.dev>
-References: <595507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] limesurvey: to last 6.x: 6.15.14+250924 -> 6.17.19+260832
+Date: Mon, 30 Nov 2026 11:03:39 +0000
+Message-ID: <595513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595507#issuecomment-7276473832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595513
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #595512
+Bot-based backport to `release-26.11`, triggered by a label in #595507.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595513
+base-commit: f12a2587f53ad58a9472bc70d0e997eecc40033c
