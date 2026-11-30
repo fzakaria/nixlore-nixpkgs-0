@@ -1,74 +1,53 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "etrobert" <etrobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: 19.2.1 -> 19.4.0
-Date: Mon, 30 Nov 2026 15:26:08 +0000
-Message-ID: <595615.patch.5a476f482771@nixpkgs.nixlore.dev>
-In-Reply-To: <595615@nixpkgs.nixlore.dev>
-References: <595615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khal: add meta.mainProgram
+Date: Mon, 30 Nov 2026 15:26:11 +0000
+Message-ID: <595616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595615/commits/5a476f48277154838162ef589abb5ad31cd6d416
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595616
+X-GitHub-Login: etrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/can1357/oh-my-pi/compare/v19.2.1...v19.4.0
+- pkgs/README.md says meta.mainProgram must be set when a package has a main executable.
+- khal ships khal and ikhal, but ikhal is just khal interactive.
+- Without meta.mainProgram, lib.getExe pkgs.khal fails.
 
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.4.0
+## Things done
 
-Assisted-By: OpenAI GPT-6.2 Sol in omp/19.2.1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/om/omp/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 13d92d333ad3..431d1e5529bb 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -34,7 +34,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "19.2.1";
-+  version = "19.4.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -43,18 +43,25 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eAS8dfeVmTOG/4vhVtK1ATblh2TfSdp8JTPWZ1Y0Siw=";
-+    hash = "sha256-vzQog5Z5s9HjeGSumhxQkq363bowagyXDq7ztUB8eR0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-JgeCMcBV1TMYJ6uJh5iA9UR8/hduPGL+Y/gOCDGOPLs=";
-+    hash = "sha256-NtIxxnixHUzuFbym3QcNgLkUxXbh38umuWSiKDrSVRY=";
-   };
- 
-   postPatch = ''
-     substituteInPlace packages/coding-agent/src/cli.ts \
-       --replace-fail 'if (Bun.semver.order(Bun.version, MIN_BUN_VERSION) < 0)' 'if (false)'
--
-+  ''
-+  # Cargo 1.102 stabilizes profile.trim-paths.
-+  + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.102") ''
-+    substituteInPlace .cargo/config.toml \
-+      --replace-fail 'embed-metadata = false' "" \
-+      --replace-fail 'checksum-freshness = true' "" \
-+      --replace-fail 'fingerprint = "content"' "" \
-+      --replace-fail 'trim-paths = "all"' ""
-   ''
-   + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.101") ''
-     substituteInPlace Cargo.toml \
-@@ -106,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Prevents breaking symlinks in node_modules
-     dontFixup = true;
- 
--    outputHash = "sha256-vaHHl+2xGbMCJcV5PGhYx0EbMBJ6BdCwYt3OWXEB9Ls=";
-+    outputHash = "sha256-gRWIgz0saD5o4QxmbxGytNmQUz0IhBi8rcMTjjB0xIk=";
-     outputHashMode = "recursive";
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/595616
+base-commit: eb8e531543462f204866e545a1b0a9372067aada
