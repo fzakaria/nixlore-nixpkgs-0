@@ -1,59 +1,34 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: 26.10.3 -> 26.11.2
-Date: Mon, 30 Nov 2026 12:27:12 +0000
-Message-ID: <595538.patch.cb2aa992b4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <595538@nixpkgs.nixlore.dev>
-References: <595538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mhabit: 1.26.7+180 -> 1.27.25+214
+Date: Mon, 30 Nov 2026 12:27:25 +0000
+Message-ID: <595533.c7278462591@nixpkgs.nixlore.dev>
+In-Reply-To: <595533@nixpkgs.nixlore.dev>
+References: <595533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595538/commits/cb2aa992b4e05a0958b826afa4b0c1104ae436c4
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595533#issuecomment-7278462591
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trezor-suite/package.nix | 10 +++++-----
- pkgs/by-name/tr/trezor-suite/update.sh   |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
-index 0355307cf182..ed19af823fe2 100644
---- a/pkgs/by-name/tr/trezor-suite/package.nix
-+++ b/pkgs/by-name/tr/trezor-suite/package.nix
-@@ -10,15 +10,15 @@
- 
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "trezor-suite";
--  version = "26.10.3";
-+  version = "26.11.2";
- 
-   src = fetchurl {
--    url = "https://github.com/trezor/trezor-suite/releases/download/v${finalAttrs.version}/Trezor-Suite-${finalAttrs.version}-${finalAttrs.suffix}.AppImage";
-+    url = "https://data.trezor.io/suite/releases/desktop/v${finalAttrs.version}/Trezor-Suite-${finalAttrs.version}-${finalAttrs.suffix}.AppImage";
-     hash =
-       {
--        # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
--        aarch64-linux = "sha512-tB5KN6gV4G/Gegz3t4cdU+ybsKCzeurmJ8RyohlTrSwNMChMlGiLyiuswYAlUM0TDd/DgYwFPuxBufucf7ZYyA==";
--        x86_64-linux = "sha512-tXw9HUCKx5d715ORS0GAoZCHiIQLYLy0tv1xb0PY0h4WZIU4C/tx/FBu14yoEvECr209qCYJuCKC1JGi1cU1Eg==";
-+        # curl -Lfs https://data.trezor.io/suite/releases/desktop/latest/latest-linux{-arm64,}.yml | grep sha512 | sed 's/: /-/'
-+        aarch64-linux = "sha512-fI3joyc9gklUhugHi/YevkR5am9+EYWWFObjEwLtQi9bVq9bGySwXDc2zeZfJ1yGNL1UFFqZZgoPJNk7JouD+A==";
-+        x86_64-linux = "sha512-w9IE1bj13g0hve9gC/ZbnhCBUaKSvRH/FL+OZqeLcgTLXB3z0yqBBkG9ENWiEsP1PJMaLD3j1ZCdzesRNoCFUQ==";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
-diff --git a/pkgs/by-name/tr/trezor-suite/update.sh b/pkgs/by-name/tr/trezor-suite/update.sh
-index 7afa0854c63a..690050c767dc 100755
---- a/pkgs/by-name/tr/trezor-suite/update.sh
-+++ b/pkgs/by-name/tr/trezor-suite/update.sh
-@@ -6,8 +6,8 @@ target="$(dirname "$(readlink -f "$0")")/package.nix"
- host="https://data.trezor.io"
- metadata_aarch64=$(curl "$host/suite/releases/desktop/latest/latest-linux-arm64.yml")
- metadata_x64=$(curl "$host/suite/releases/desktop/latest/latest-linux.yml")
--hash_aarch64=$(echo "$metadata_aarch64" | yq .sha512 -r)
--hash_x64=$(echo "$metadata_x64" | yq .sha512 -r)
-+hash_aarch64=$(echo "$metadata_aarch64" | yq .files[0].sha512 -r)
-+hash_x64=$(echo "$metadata_x64" | yq .files[0].sha512 -r)
- version=$(echo "$metadata_x64" | yq .version -r)
- 
- sed -i "s@version = .*;@version = \"$version\";@g" "$target"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595533`
+Commit: `5c1fe0362976f60138c53040b1abddc28994bb13`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- mhabit
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mhabit
