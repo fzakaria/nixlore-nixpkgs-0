@@ -1,56 +1,30 @@
-From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.inputstreamhelper: 0.6.1+matrix.1 -> 0.8.6
-Date: Mon, 30 Nov 2026 19:39:59 +0000
-Message-ID: <595752.patch.32a8cfa682e0@nixpkgs.nixlore.dev>
-In-Reply-To: <595752@nixpkgs.nixlore.dev>
-References: <595752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdparanoia-iii: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 19:40:24 +0000
+Message-ID: <595726.c7289761959@nixpkgs.nixlore.dev>
+In-Reply-To: <595726@nixpkgs.nixlore.dev>
+References: <595726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595752/commits/32a8cfa682e0973e50a26b15ff9be7d3935dc019
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595726#issuecomment-7289761959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.6.1 reads `arch` at the top level of the Widevine CDM manifest, which
-newer CDMs list under `platforms`, so its Widevine check fails with
-KeyError. 0.8.6 handles both layouts.
+@OldUser101 wants to merge this PR.
 
-Drop the Python 3.12 patch; 0.8.6 includes it.
----
- .../video/kodi/addons/inputstreamhelper/default.nix  | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: OldUser101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: OldUser101 is a maintainer of all touched packages on the staging branch.
 
-diff --git a/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix b/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
-index e097b7890cf7..f1f6bd1ee4a4 100644
---- a/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
-+++ b/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
-@@ -3,26 +3,18 @@
-   rel,
-   buildKodiAddon,
-   fetchzip,
--  fetchpatch,
-   addonUpdateScript,
- }:
- buildKodiAddon rec {
-   pname = "inputstreamhelper";
-   namespace = "script.module.inputstreamhelper";
--  version = "0.6.1+matrix.1";
-+  version = "0.8.6";
- 
-   src = fetchzip {
-     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
--    hash = "sha256-v5fRikswmP+KVbxYibD0NbCK8leUnFbya5EtF1FmS0I=";
-+    hash = "sha256-FpJ0TDJpRgZjRexwWSSK7B7q4JO5IOljswbQD4maKvg=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/emilsvennesson/script.module.inputstreamhelper/commit/af6adc16a0bee4921a827946b004ee070406ae37.patch";
--      hash = "sha256-901EyVeZUb0EMvxsEza95qFjTOZ7PDYyqHMRawPM5Zs=";
--    })
--  ];
--
-   passthru = {
-     pythonPath = "lib";
-     updateScript = addonUpdateScript {
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
