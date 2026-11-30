@@ -1,26 +1,21 @@
-From: "mandeepsan" <mandeepsan@users.noreply.github.com>
+From: "hhei48" <hhei48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.0
-Date: Sun, 29 Nov 2026 16:44:24 +0000
-Message-ID: <584562.c7259139664@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: Re: linux: bluetooth unusable
+Date: Mon, 30 Nov 2026 07:24:37 +0000
+Message-ID: <584582.c7271700375@nixpkgs.nixlore.dev>
+In-Reply-To: <584582@nixpkgs.nixlore.dev>
+References: <584582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7259139664
-X-GitHub-Login: mandeepsan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584582#issuecomment-7271700375
+X-GitHub-Login: hhei48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schembriaiden  Retested the cached Ladybird `2026.48.1` build from `f66252e` on Debian 13 with Intel UHD 620 (`i915`), GNOME, and `nixGLIntel`, using a temporary profile and `LADYBIRD_SANDBOX_DEBUG=1`.
-
-WebGL now renders the cube on `get.webgl.org`. Ladybird still shows “Pages are painted on the CPU, which can be slow.”
-
-The previous `libgallium` read refusal and EGL initialization errors did not recur. The compositor still logged these path refusals:
-
-```text
-Sandbox refusal in .Compositor-wra: read access to /nix/store/4pagimvxqnx65d4ac72jyvzmq56yj3wy-mesa-26.3.1/share/drirc.d
-Sandbox refusal in .Compositor-wra: metadata access to /nix/store/5yk9i4x442q0gi3xhjwlkmzq30m8dxmr-xgcc-16.2.0-libgcc/lib
+Try enabling all firmware.
+```
+hardware.enableAllFirmware = true;
+nixpkgs.config.allowUnfree = true;
 ```
 
-It also logged `errno 38` for `statfs` and `errno 1` for `sched_setscheduler`, `sched_setaffinity`, and `setpriority`.
+My wifi and bluetooth is also very wonkey with NixOS. I had to downgrade my Linux kernel version because the wifi firmware does not work well on the latest kernel (AX203). I swapped to a AX211 to get much better performance and stability.
