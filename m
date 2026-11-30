@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conky: enable structuredAttrs, remove duplicate buildInputs
-Date: Mon, 30 Nov 2026 22:07:06 +0000
-Message-ID: <595501.c7293376997@nixpkgs.nixlore.dev>
-In-Reply-To: <595501@nixpkgs.nixlore.dev>
-References: <595501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.advent-of-code-data: 2.2.0 -> 2.2.1
+Date: Mon, 30 Nov 2026 22:10:10 +0000
+Message-ID: <595550.r6121469584@nixpkgs.nixlore.dev>
+In-Reply-To: <595550@nixpkgs.nixlore.dev>
+References: <595550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595501#issuecomment-7293376997
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595550#pullrequestreview-6121469584
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595501`
-Commit: `a9a8307dc9791123dfd6a1db87734cdef3dade29`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- conky
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
