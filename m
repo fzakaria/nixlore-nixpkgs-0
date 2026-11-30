@@ -1,64 +1,58 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] _64gram: 1.2.13 -> 1.2.15
-Date: Mon, 30 Nov 2026 02:27:42 +0000
-Message-ID: <595331.patch.3fe0a831bb04@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] telegram-desktop: fix build on darwin
+Date: Mon, 30 Nov 2026 02:27:43 +0000
+Message-ID: <595331.patch.b20382f533e0@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/3fe0a831bb040dbc7c60fb3f4ba8eed3e350eb2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/b20382f533e0906c792940019c2163ee97421e1b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.13...v1.2.15
-
-Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.15
 ---
- pkgs/by-name/_6/_64gram/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../telegram/telegram-desktop/unwrapped.nix               | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 333fa0b33cc9..2fcb097b5d88 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -1,6 +1,5 @@
- {
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index 5f5ab8153587..fba7dd8a64b3 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -2,6 +2,7 @@
    lib,
--  stdenv,
+   stdenv,
    fetchFromGitHub,
-   telegram-desktop,
-   withWebkit ? true,
-@@ -11,20 +10,16 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.2.13";
-+    version = "1.2.15";
++  fetchpatch2,
+   callPackage,
+   rustPlatform,
+   cargo,
+@@ -45,6 +46,7 @@
+   wallet-engine,
+   apple-sdk_15,
+   swift,
++  darwin,
+   nix-update-script,
+ }:
  
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-hY3WBLNnmb5s4BtVBaQ+A6jNTEqN3k50EFxmpiZlkWQ=";
-+      hash = "sha256-DqVvLH9Vwn80gFpF+ASzx2T4j/NCSDfAtcKNDhcs6N4=";
-       fetchSubmodules = true;
-     };
+@@ -69,6 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
  
--    # Find the Swift SDK overlays needed by the translation provider.
--    # Remove after next release
--    env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
--
-     meta = {
-       description = "Unofficial Telegram Desktop providing Windows 64bit build and extra features";
-       license = lib.licenses.gpl3Only;
-@@ -32,7 +27,7 @@ telegram-desktop.override {
-       homepage = "https://github.com/TDesktop-x64/tdesktop";
-       changelog = "https://github.com/TDesktop-x64/tdesktop/releases/tag/v${version}";
-       maintainers = with lib.maintainers; [ clot27 ];
--      mainProgram = "Telegram";
-+      mainProgram = "64Gram";
-     };
-   });
- }
+   patches = [
+     ./telegram-desktop-opus-dred.patch
++    # Read the macOS widget helper signature from the Mach-O
++    (fetchpatch2 {
++      url = "https://github.com/ilya-fedin/tdesktop/commit/2076fb3173ca7727f5394338827fdfca3c034790.patch?full_index=1";
++      hash = "sha256-+BEhGhxSrGVN+buxCKXX5m3GRH+6XButMquos69otsY=";
++    })
+   ];
+ 
+   cargoRoot = "Telegram/ThirdParty/twidget/rust";
+@@ -104,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     swift
++    darwin.sigtool
+   ];
+ 
+   buildInputs = [
