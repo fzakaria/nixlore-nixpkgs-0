@@ -1,24 +1,31 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] maintainers/github-teams.json: Automated sync
-Date: Mon, 30 Nov 2026 20:01:47 +0000
-Message-ID: <595765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 30 Nov 2026 20:01:48 +0000
+Message-ID: <595765.patch.0b15c4652bda@nixpkgs.nixlore.dev>
+In-Reply-To: <595765@nixpkgs.nixlore.dev>
+References: <595765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595765/commits/0b15c4652bdaaea4db483c4fd8f1591b59b8dd7f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595758.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 191c127a4f6af939db12e84f1d6d3ae24053e434)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595765
-base-commit: b580fb4f2243f807e2ed022f42f89e25f8a2a06b
+ maintainers/github-teams.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 29e7212a8ff8..5e2bbfd592aa 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -426,6 +426,7 @@
+     "members": {
+       "DrymarchonShaun": 40149778,
+       "Gliczy": 129636582,
++      "ImSapphire": 48931512,
+       "Mistyttm": 51770769,
+       "PaulGrandperrin": 1748936,
+       "RoGreat": 64620440,
