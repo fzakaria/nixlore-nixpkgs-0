@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: davinci-resolve
-Date: Mon, 30 Nov 2026 02:21:44 +0000
-Message-ID: <595026.c7266938803@nixpkgs.nixlore.dev>
-In-Reply-To: <595026@nixpkgs.nixlore.dev>
-References: <595026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-c4: drop
+Date: Mon, 30 Nov 2026 06:20:38 +0000
+Message-ID: <594974.r6107706741@nixpkgs.nixlore.dev>
+In-Reply-To: <594974@nixpkgs.nixlore.dev>
+References: <594974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595026#issuecomment-7266938803
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594974#pullrequestreview-6107706741
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most likely it is a download issue. Try building just `davinci-resolve.passthru.davinci.src`, if that doesn’t work then you’ll know it’s a download issue. You can try manually downloading and then `nix-store --add-fixed` (see docs) to get it in the store.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
