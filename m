@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-language-server: 0.20.1 -> 0.20.2
-Date: Mon, 30 Nov 2026 22:02:48 +0000
-Message-ID: <595639.r6121354481@nixpkgs.nixlore.dev>
-In-Reply-To: <595639@nixpkgs.nixlore.dev>
-References: <595639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hss: enable strictDeps, enable structuredAttrs
+Date: Mon, 30 Nov 2026 22:03:05 +0000
+Message-ID: <595623.c7293276048@nixpkgs.nixlore.dev>
+In-Reply-To: <595623@nixpkgs.nixlore.dev>
+References: <595623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595639#pullrequestreview-6121354481
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595623#issuecomment-7293276048
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595623`
+Commit: `3a5fba17d5703c8b6907e315c583f023eeb7ac6f`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- hss
