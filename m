@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] electron_{39,40,42}-bin, electron-chromedriver_{39,40,42}: drop
-Date: Mon, 30 Nov 2026 16:40:26 +0000
-Message-ID: <595478.merged.1796056826@nixpkgs.nixlore.dev>
-In-Reply-To: <595478@nixpkgs.nixlore.dev>
-References: <595478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
+Date: Mon, 30 Nov 2026 16:51:48 +0000
+Message-ID: <595488.rc4742482490@nixpkgs.nixlore.dev>
+In-Reply-To: <595488.rc4741299123@nixpkgs.nixlore.dev>
+References: <595488@nixpkgs.nixlore.dev> <595488.rc4741299123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595478
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4742482490
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 108fa8472aa159ba23b5d3f62f2befc0f61b00a4.
+> diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
+> @@ -95,15 +91,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    postInstall = lib.optionalString graphicsSupport ''
+>      ln -s $out/libexec/w3m/w3mimgdisplay $out/bin
+>    '';
+>  
+>    hardeningDisable = [ "format" ];
+>  
+>    configureFlags = [
+> +    "--sysconfdir=/etc"
+
+Yes, for a CLI program, a system-wide `/etc` configuration file makes sense in nixpkgs. Injecting the config into the closure would mean rebuilding w3m on every settings change. Debian, Fedora and Gentoo use `/etc` too.
