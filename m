@@ -1,35 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/openlist: init
-Date: Mon, 30 Nov 2026 06:56:25 +0000
-Message-ID: <543514.rc4735857480@nixpkgs.nixlore.dev>
-In-Reply-To: <543514.patch.da8232266949@nixpkgs.nixlore.dev>
-References: <543514@nixpkgs.nixlore.dev> <543514.patch.da8232266949@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 07:02:59 +0000
+Message-ID: <543514.rc4735902819@nixpkgs.nixlore.dev>
+In-Reply-To: <543514.r6108045850@nixpkgs.nixlore.dev>
+References: <543514@nixpkgs.nixlore.dev> <543514.r6108045850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543514#discussion_r4735857480
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543514#discussion_r4735902819
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openlist/package.nix b/pkgs/by-name/op/openlist/package.nix
-> @@ -96,7 +97,10 @@ buildGoModule (finalAttrs: {
->    nativeInstallCheckInputs = [ versionCheckHook ];
->    versionCheckProgramArg = "version";
->  
-> -  passthru.updateScript = lib.getExe (callPackage ./update.nix { });
-> +  passthru = {
-> +    tests = nixosTests.openlist;
-> +    updateScript = lib.getExe (callPackage ./update.nix { });
-> +  };
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
 
-`passthru.tests` should be an attribute set of tests:
-
-```suggestion
-  passthru = {
-    tests = {
-      inherit (nixosTests) openlist;
-    };
-    updateScript = lib.getExe (callPackage ./update.nix { });
-  };
-```
+The changes should now go to release notes of 27.05.
