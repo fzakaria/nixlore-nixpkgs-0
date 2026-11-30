@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: 1.60.2 -> 1.61.1
-Date: Mon, 30 Nov 2026 18:29:42 +0000
-Message-ID: <595703.patch.d6c8433cd1c4@nixpkgs.nixlore.dev>
-In-Reply-To: <595703@nixpkgs.nixlore.dev>
-References: <595703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.06.d8ac11a
+Date: Mon, 30 Nov 2026 18:30:28 +0000
+Message-ID: <595697.c7287950317@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595703/commits/d6c8433cd1c444d2c9867059173e490a5eac1221
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#issuecomment-7287950317
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 8a5f3316c71e1107839216ade7c17d4915f93f4a → e642887dde34db6a43ecd14ab3567abd987f4584
+```sh
+npb -s x86_64-linux --base 8a5f3316c71e1107839216ade7c17d4915f93f4a --head 9719e94253b948c8be9794500cd79baba0ee11b4 --patch 9719e94253b948c8be9794500cd79baba0ee11b4...e642887dde34db6a43ecd14ab3567abd987f4584
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index 1de65717fb1a..b4e01a869342 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -33,16 +33,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "goose-cli";
--  version = "1.60.2";
-+  version = "1.61.1";
- 
-   src = fetchFromGitHub {
-     owner = "aaif-goose";
-     repo = "goose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gXk9tnTp9vfL1/9BEJ7TYBZdemAnoc039pMzabRqxhU=";
-+    hash = "sha256-Sxfq4fw/HiCCVWwomAeB9UW5wtYFGUFF1hp0x8cdKYY=";
-   };
- 
--  cargoHash = "sha256-vqKRl4qxlHDEqe652BPtfnWvsee/X0rwaFcuY9AoA7Q=";
-+  cargoHash = "sha256-Ss6SBPMpQw3wnhHb8bbWm530UsbrGRAzLlKd3jAKMmg=";
- 
-   cargoBuildFlags = [
-     "--bin"
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `verus`
