@@ -1,56 +1,53 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: 2026.11.15 -> 2026.11.29
-Date: Mon, 30 Nov 2026 19:52:44 +0000
-Message-ID: <595729.c7290070608@nixpkgs.nixlore.dev>
-In-Reply-To: <595729@nixpkgs.nixlore.dev>
-References: <595729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.a2a-sdk: 1.3.1 -> 1.4.0
+Date: Mon, 30 Nov 2026 19:53:09 +0000
+Message-ID: <595761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595729#issuecomment-7290070608
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Diff: https://github.com/a2aproject/a2a-python/compare/v1.3.1...v1.4.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Changelog: https://github.com/a2aproject/a2a-python/blob/v1.4.0/CHANGELOG.md
 
-Command: `nixpkgs-review pr 595729`
-Commit: [`7442a4f8026dea97f960e63d607b9ba8910cdb01`](https://github.com/NixOS/nixpkgs/commit/7442a4f8026dea97f960e63d607b9ba8910cdb01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7442a4f8026dea97f960e63d607b9ba8910cdb01..pull/595729/head))
-Merge: [`3da599216d886dceeaabd55b4ef8b3730ee7428e`](https://github.com/NixOS/nixpkgs/commit/3da599216d886dceeaabd55b4ef8b3730ee7428e)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46496663544/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/85f97gr7yhv8ma38n75sl84bvhv9xksp-ocaml5.4.1-fstar-2026.11.29
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fstar
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- fstar
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- fstar
+GitHub: https://github.com/NixOS/nixpkgs/pull/595761
+base-commit: 8fb0e4169f0c0b126e38469cc2ebeea9c70b0c41
