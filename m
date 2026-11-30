@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SolidEva" <SolidEva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 0.2.102 -> 5.9.1, gephgui-wry: 5.7.2 -> 5.9.1
-Date: Sun, 29 Nov 2026 14:53:52 +0000
-Message-ID: <586008.merged.1795964032@nixpkgs.nixlore.dev>
-In-Reply-To: <586008@nixpkgs.nixlore.dev>
-References: <586008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: 6.17.19+260832 -> 7.12.1+261125
+Date: Mon, 30 Nov 2026 08:29:53 +0000
+Message-ID: <585992.c7272980191@nixpkgs.nixlore.dev>
+In-Reply-To: <585992@nixpkgs.nixlore.dev>
+References: <585992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586008
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585992#issuecomment-7272980191
+X-GitHub-Login: SolidEva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a638535075344d24dcc6a2d65b486dc4814ae81.
+btw: tested on a limesurvey instance and was unable to migrate the db from 6.x to 7.x.
