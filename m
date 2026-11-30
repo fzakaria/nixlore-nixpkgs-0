@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode: 1.17.0 -> 1.17.1
-Date: Mon, 30 Nov 2026 11:51:38 +0000
-Message-ID: <595523.c7277623363@nixpkgs.nixlore.dev>
-In-Reply-To: <595523@nixpkgs.nixlore.dev>
-References: <595523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdg-utils-nu: init at 0-unstable-2026-11-09
+Date: Mon, 30 Nov 2026 11:55:17 +0000
+Message-ID: <595518.c7277702780@nixpkgs.nixlore.dev>
+In-Reply-To: <595518@nixpkgs.nixlore.dev>
+References: <595518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595523#issuecomment-7277623363
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518#issuecomment-7277702780
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Seeing there's interest, give us some time to bring the project up to date and do a proper release.
