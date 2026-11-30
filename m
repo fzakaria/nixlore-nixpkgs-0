@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etherpad-lite: 3.3.21 -> 3.3.22
-Date: Mon, 30 Nov 2026 20:32:39 +0000
-Message-ID: <595782.patch.11210c455038@nixpkgs.nixlore.dev>
-In-Reply-To: <595782@nixpkgs.nixlore.dev>
-References: <595782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: 26.9.4 -> 26.11.0
+Date: Mon, 30 Nov 2026 20:33:05 +0000
+Message-ID: <595771.c7291102973@nixpkgs.nixlore.dev>
+In-Reply-To: <595771@nixpkgs.nixlore.dev>
+References: <595771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595782/commits/11210c455038cde7ca54e728bff96e126465fe09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595771#issuecomment-7291102973
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etherpad-lite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
-index 21918463b969..be423575cee5 100644
---- a/pkgs/by-name/et/etherpad-lite/package.nix
-+++ b/pkgs/by-name/et/etherpad-lite/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "etherpad-lite";
--  version = "3.3.21";
-+  version = "3.3.22";
- 
-   src = fetchFromGitHub {
-     owner = "ether";
-     repo = "etherpad";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J9GMOpe9trtx9vpKrPpKk/a7MlTEcjBUvRnvzYkNTsI=";
-+    hash = "sha256-plvVOc/9JYQAsb3c2ReId8AZRQ3DWSZ0/Bh+qzV9xsk=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595771`
+Commit: `70a960b70b3fd36d05d0a6cbaf532f6a2e3b3152`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- matrix-continuwuity
