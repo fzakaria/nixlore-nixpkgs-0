@@ -1,19 +1,42 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rosbags: 0.11.9 -> 0.11.11
-Date: Mon, 30 Nov 2026 23:08:05 +0000
-Message-ID: <595625.r6122183439@nixpkgs.nixlore.dev>
-In-Reply-To: <595625@nixpkgs.nixlore.dev>
-References: <595625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbyak: 7.45 -> 7.46
+Date: Mon, 30 Nov 2026 23:08:27 +0000
+Message-ID: <595647.c7294758502@nixpkgs.nixlore.dev>
+In-Reply-To: <595647@nixpkgs.nixlore.dev>
+References: <595647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595625#pullrequestreview-6122183439
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595647#issuecomment-7294758502
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-ouster-cli & ouster-sdk on darwin seems fixed in https://github.com/NixOS/nixpkgs/pull/591646
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Command: `nixpkgs-review pr 595647`
+Commit: [`3e46e714d31a01ff157ee3ba8efa04294c393dde`](https://github.com/NixOS/nixpkgs/commit/3e46e714d31a01ff157ee3ba8efa04294c393dde) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e46e714d31a01ff157ee3ba8efa04294c393dde..pull/595647/head))
+Merge: [`28f711d2974a852c859655233debd3e8a4258640`](https://github.com/NixOS/nixpkgs/commit/28f711d2974a852c859655233debd3e8a4258640)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/46523274903/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
+
+- dynarmic
+- bb-launcher
+- shadps4
+- shadps4-qtlauncher
+- xbyak
+- azahar
+- eden
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xbyak
