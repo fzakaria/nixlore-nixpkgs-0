@@ -1,31 +1,15 @@
-From: "Moraxyc" <i@qaq.li>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/66] dbus-broker: fix patch hash
+Subject: [PATCH 08/12] Merge release-26.11 into staging-nixos-26.11
 Date: Mon, 30 Nov 2026 12:37:17 +0000
-Message-ID: <595541.patch.84346c959cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <595541@nixpkgs.nixlore.dev>
-References: <595541@nixpkgs.nixlore.dev>
+Message-ID: <595542.patch.64c15c19e35e@nixpkgs.nixlore.dev>
+In-Reply-To: <595542@nixpkgs.nixlore.dev>
+References: <595542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595541/commits/84346c959cc7d54f8846b4704e00e4effafebcb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595542/commits/64c15c19e35eaf13c73ba85ab593a4e39eb2b221
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbus-broker/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/db/dbus-broker/package.nix b/pkgs/by-name/db/dbus-broker/package.nix
-index 7e60674d5108..3cadc08f59fb 100644
---- a/pkgs/by-name/db/dbus-broker/package.nix
-+++ b/pkgs/by-name/db/dbus-broker/package.nix
-@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "musl-sockaddr-cast.patch";
-       url = "https://github.com/bus1/dbus-broker/commit/bde3440958114694a20dae6a2e95f1f99e917c2e.patch";
--      hash = "sha256-ajubfQXxaVUwiZsT+F6qKs43oDlGgbF4Ajp74BW1m00=";
-+      hash = "sha256-H2DQ7tqQFkEOnSxAtAD0mAOK/6mlIIhabVRUM5voaiw=";
-     })
-   ];
- 
+[nixlore: commit 64c15c19e35eaf13c73ba85ab593a4e39eb2b221 is a merge and has no patch of its own.]
