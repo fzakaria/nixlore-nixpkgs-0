@@ -1,16 +1,19 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plamo-translate: init at 1.2.1
-Date: Mon, 30 Nov 2026 12:32:46 +0000
-Message-ID: <592373.c7278588231@nixpkgs.nixlore.dev>
-In-Reply-To: <592373@nixpkgs.nixlore.dev>
-References: <592373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkmate: 1.5.3 -> 1.7.0
+Date: Mon, 30 Nov 2026 19:15:28 +0000
+Message-ID: <592377.r6118827493@nixpkgs.nixlore.dev>
+In-Reply-To: <592377@nixpkgs.nixlore.dev>
+References: <592377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592373#issuecomment-7278588231
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592377#pullrequestreview-6118827493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.2.1 was released (https://github.com/pfnet/plamo-translate-cli/releases/tag/1.2.1), so I bumped it up.
-Passed `nixpkgs-review` (https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/46418327426/attempts/1).
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
