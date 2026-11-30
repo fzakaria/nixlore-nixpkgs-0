@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.flightradar24: 2.6.0 -> 2.7.0
+Subject: Re: [PATCH 0/2] {cosmic-bg,cosmic-viewer}: Include nasm only when targeting x86 arch
 Date: Mon, 30 Nov 2026 23:25:39 +0000
-Message-ID: <595711.merged.1796081139@nixpkgs.nixlore.dev>
-In-Reply-To: <595711@nixpkgs.nixlore.dev>
-References: <595711@nixpkgs.nixlore.dev>
+Message-ID: <595807.c7295103912@nixpkgs.nixlore.dev>
+In-Reply-To: <595807@nixpkgs.nixlore.dev>
+References: <595807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595807#issuecomment-7295103912
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 810e03253863729ef11d90cc3dc3ed92af9fa11b.
+> (`diffoscopeMinimal` on x86_64-linux also finds no real difference when I remove it, so maybe this could be dropped completely?)
+
+Maybe, but since the upstream .deb package depends on it, it probably needs it, so it is probably a good idea to add it
