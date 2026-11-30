@@ -1,46 +1,19 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pelican: fix build
-Date: Mon, 30 Nov 2026 20:45:46 +0000
-Message-ID: <595788.patch.d6b4b9f9705f@nixpkgs.nixlore.dev>
-In-Reply-To: <595788@nixpkgs.nixlore.dev>
-References: <595788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.5.4 -> 1.6.0
+Date: Mon, 30 Nov 2026 20:46:26 +0000
+Message-ID: <595763.r6120274264@nixpkgs.nixlore.dev>
+In-Reply-To: <595763@nixpkgs.nixlore.dev>
+References: <595763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595788/commits/d6b4b9f9705fa72f293e1da9dfb33b54c280830e
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595763#pullrequestreview-6120274264
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pelican/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
-index cbc0e084b606..aa11e694dbc5 100644
---- a/pkgs/development/python-modules/pelican/default.nix
-+++ b/pkgs/development/python-modules/pelican/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   pdm-backend,
-@@ -51,6 +52,15 @@ buildPythonPackage (finalAttrs: {
-     '';
-   };
- 
-+  patches = [
-+    # Fixes incompatibility with pandoc >= 3.10.1.
-+    (fetchpatch {
-+      name = "pelican-pandoc-3.x.patch";
-+      url = "https://github.com/getpelican/pelican/commit/fe9cb7513700dd664e07f466fd9b85272ef2d09f.diff";
-+      hash = "sha256-mECvTOpwLcD2VWH8N8YTvJOMncNHSxeG1v1XMZbfdnQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pelican/tests/test_pelican.py \
-       --replace-fail "\"git\"" "'${git}/bin/git'"
+hashes match & builds & launches
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
