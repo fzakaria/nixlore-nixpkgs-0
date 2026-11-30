@@ -1,15 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "lapo-luchini" <lapo-luchini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Mon, 30 Nov 2026 14:53:27 +0000
-Message-ID: <574229.c7282091761@nixpkgs.nixlore.dev>
-In-Reply-To: <574229@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcommander: init at 6.1.0
+Date: Mon, 30 Nov 2026 19:31:33 +0000
+Message-ID: <574321.rc4744382295@nixpkgs.nixlore.dev>
+In-Reply-To: <574321.rc4688844512@nixpkgs.nixlore.dev>
+References: <574321@nixpkgs.nixlore.dev> <574321.rc4688844512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#issuecomment-7282091761
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574321#discussion_r4744382295
+X-GitHub-Login: lapo-luchini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping? Can we merge it, please?
+> diff --git a/pkgs/by-name/mc/mcommander/package.nix b/pkgs/by-name/mc/mcommander/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    hash = "sha256-MvozvoFvm7QHBQaK57Rowq1kDerY2jeKh4ZWVi1Z/Yg=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    gettext
+> +    # man2hlp (doc build) is a perl script
+> +    perl
+
+(This is no longer used.)
