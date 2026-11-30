@@ -1,27 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdadm: resolve modprobe through its store path
-Date: Mon, 30 Nov 2026 20:33:56 +0000
-Message-ID: <594853.rc4745116914@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 20:36:38 +0000
+Message-ID: <594853.rc4745151323@nixpkgs.nixlore.dev>
 In-Reply-To: <594853.patch.b0638ce2287f@nixpkgs.nixlore.dev>
 References: <594853@nixpkgs.nixlore.dev> <594853.patch.b0638ce2287f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594853#discussion_r4745116914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594853#discussion_r4745151323
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/swraid-stage2.nix b/nixos/tests/swraid-stage2.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    {
-> +      virtualisation = {
-> +        emptyDiskImages = [
-> +          256
-> +          256
-> +        ];
-> +
-> +        # Keep the root disk on virtio and attach the data disks through SCSI.
+> diff --git a/pkgs/by-name/md/mdadm4/package.nix b/pkgs/by-name/md/mdadm4/package.nix
+> @@ -59,6 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    doInstallCheck = true;
+>  
+>    postPatch = ''
+> +    substituteInPlace util.c \
+> +      --replace-fail '"modprobe md_mod"' '"${kmod}/bin/modprobe md_mod"'
 
-Why is that necessary? Just so we can exclude the drivers from the initrd?
+```suggestion
+      --replace-fail '"modprobe md_mod"' '"${lib.getExe' kmod "modprobe"} md_mod"'
+```
