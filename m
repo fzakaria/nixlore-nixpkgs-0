@@ -1,35 +1,15 @@
-From: "Tristan Ross" <rosscomputerguy@protonmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_git: 24.0.0-unstable-2026-11-29 -> 24.0.0-unstable-2026-12-06
-Date: Mon, 30 Nov 2026 06:11:26 +0000
-Message-ID: <595403.patch.dc000c2d8d18@nixpkgs.nixlore.dev>
-In-Reply-To: <595403@nixpkgs.nixlore.dev>
-References: <595403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zix: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 06:15:09 +0000
+Message-ID: <595396.c7270456948@nixpkgs.nixlore.dev>
+In-Reply-To: <595396@nixpkgs.nixlore.dev>
+References: <595396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595403/commits/dc000c2d8d18d2f48bffa65fe6022eb790020629
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595396#issuecomment-7270456948
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 9b3d23209580..eb91a43462e2 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -29,9 +29,9 @@ let
-     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
-     "23.1.5".officialRelease.sha256 = "sha256-CeCwHrT0xHr4aL+X57yYAETIkcZIoNRFXj/gF0Qkpc8=";
-     "24.0.0-git".gitRelease = {
--      rev = "f7fe6f1a86f3ad5e773a22e301b844ac08938c83";
--      rev-version = "24.0.0-unstable-2026-11-29";
--      sha256 = "sha256-wF2fY6PCgLBEQZt4gjGhtvc2X6nQR77TOIPdpgUwDf0=";
-+      rev = "50f5877f083e1a37a3a9f584f6b8ddeb769698c6";
-+      rev-version = "24.0.0-unstable-2026-12-06";
-+      sha256 = "sha256-nFBc0ApEfYWFSjVahuBZns72+cbn5emfhGMp4wO0DOQ=";
-     };
-   }
-   // llvmVersions;
+@sfrijters this series is for firefox (barring the rust stuff which is gated on pythoncheck.sh)
