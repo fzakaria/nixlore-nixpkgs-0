@@ -1,13 +1,13 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rpgframework: init at 5.6.1; commlink6: init at 1.14.0
-Date: Mon, 30 Nov 2026 15:04:36 +0000
-Message-ID: <589177.rc4741032616@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 15:14:50 +0000
+Message-ID: <589177.rc4741172473@nixpkgs.nixlore.dev>
 In-Reply-To: <589177.rc4720937545@nixpkgs.nixlore.dev>
 References: <589177@nixpkgs.nixlore.dev> <589177.rc4720937545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4741032616
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4741172473
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      windows
 > +    ];
 
-`meta.platforms` is about on what platforms we, as nixpkgs, support this package, not about what upstream supports. If your package doesn't build on that platform, then there is no point in indicating support for it in `meta.platforms`.
-
-Not even maven itself has a `*-windows` platform in its `meta.platforms`. `buildMavenPackage` already sets `meta.platforms` of packages built with it to `maven.meta.platforms` by default, so unless there is a good reason to deviate from that, please keep the default by not setting `meta.platforms` manually.
+Understood. I was actually a bit confused when I started working with this language framework and didn't see a `meta.platforms` entry in the examples. I will remove it immediately.
