@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvx: 0-unstable-2026-10-04 -> 0.1.0-dev.3881452d3866-unstable-2026-11-25
-Date: Sun, 29 Nov 2026 17:38:48 +0000
-Message-ID: <592950.merged.1795973928@nixpkgs.nixlore.dev>
-In-Reply-To: <592950@nixpkgs.nixlore.dev>
-References: <592950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zaparoo: 2.23.0 -> 2.23.1
+Date: Mon, 30 Nov 2026 09:27:10 +0000
+Message-ID: <592939.r6109629448@nixpkgs.nixlore.dev>
+In-Reply-To: <592939@nixpkgs.nixlore.dev>
+References: <592939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592950
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592939#pullrequestreview-6109629448
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95cf46a30d96298aed9da8862aec84dd3d51808b.
+Approved.
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
