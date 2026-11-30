@@ -1,57 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sane-backends: remove broken patch
-Date: Mon, 30 Nov 2026 19:55:28 +0000
-Message-ID: <595762.patch.85e9ac33ca02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sane-backends: fixes cross
+Date: Mon, 30 Nov 2026 19:55:29 +0000
+Message-ID: <595762.patch.1d8840d02d50@nixpkgs.nixlore.dev>
 In-Reply-To: <595762@nixpkgs.nixlore.dev>
 References: <595762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595762/commits/85e9ac33ca023ed0f4ee0891ea6d44582ac58512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595762/commits/1d8840d02d50b2885e384c69ed4589ee79ca9583
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from 381d2e77a9bba6f1dc6a9af5493065edb07284be)
+The old patch to fix cross stopped applying with an autotools update. It
+was removed in https://github.com/NixOS/nixpkgs/pull/586831, breaking
+cross.
+
+This restores cross by applying an upstream patch which is not present
+in a release yet. This patch fixes the autotools source files so it
+should not break on autotools updates.
 ---
- pkgs/applications/graphics/sane/backends/default.nix |  7 -------
- .../graphics/sane/backends/sane-desc-cross.patch     | 12 ------------
- 2 files changed, 19 deletions(-)
- delete mode 100644 pkgs/applications/graphics/sane/backends/sane-desc-cross.patch
+ pkgs/applications/graphics/sane/backends/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 61cfc8563ef9..874614a408ba 100644
+index 874614a408ba..c8b20875b3a1 100644
 --- a/pkgs/applications/graphics/sane/backends/default.nix
 +++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -93,13 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
-     printf "%s\n" "$version" > .version
+@@ -76,6 +76,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitlab.com/sane-project/backends/-/commit/ebd4d82bd7a6b8c57870dbfb492e4c186cf584d8.patch";
+       hash = "sha256-vHtv+OMA0f9JR1ReshTg8IOgcZf7cnV7chitRBBCAg4=";
+     })
++    # fix cross. Remove on next release
++    (fetchpatch {
++      url = "https://gitlab.com/sane-project/backends/-/commit/9e8313bbd07694723e3bbd732801e2c34258a846.patch";
++      hash = "sha256-6dN8HoXQ6LqhWegaImtQZUMmee8RjffvXVyQ/NDdxPg=";
++    })
  
-     autoreconf -fiv
--
--    # Fixes for cross compilation
--    # https://github.com/NixOS/nixpkgs/issues/308283
--
--    # sane-desc will be used in postInstall so compile it for build
--    # https://github.com/void-linux/void-packages/blob/master/srcpkgs/sane/patches/sane-desc-cross.patch
--    patch -p1 -i ${./sane-desc-cross.patch}
-   '';
- 
-   outputs = [
-diff --git a/pkgs/applications/graphics/sane/backends/sane-desc-cross.patch b/pkgs/applications/graphics/sane/backends/sane-desc-cross.patch
-deleted file mode 100644
-index 6acee77c0e7a..000000000000
---- a/pkgs/applications/graphics/sane/backends/sane-desc-cross.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- a/tools/Makefile.in
--+++ b/tools/Makefile.in
--@@ -586,7 +586,7 @@ gamma4scanimage$(EXEEXT): $(gamma4scanimage_OBJECTS) $(gamma4scanimage_DEPENDENC
-- 
-- sane-desc$(EXEEXT): $(sane_desc_OBJECTS) $(sane_desc_DEPENDENCIES) $(EXTRA_sane_desc_DEPENDENCIES) 
-- 	@rm -f sane-desc$(EXEEXT)
---	$(AM_V_CCLD)$(LINK) $(sane_desc_OBJECTS) $(sane_desc_LDADD) $(LIBS)
--+	cc -I. sane-desc.c -I../include ../sanei/sanei_config.c ../sanei/sanei_init_debug.c ../sanei/sanei_constrain_value.c -o $@
-- 
-- sane-find-scanner$(EXEEXT): $(sane_find_scanner_OBJECTS) $(sane_find_scanner_DEPENDENCIES) $(EXTRA_sane_find_scanner_DEPENDENCIES) 
-- 	@rm -f sane-find-scanner$(EXEEXT)
--
+     # search /run/current-system for backends and /etc/sane.d for config
+     ./paths.patch
