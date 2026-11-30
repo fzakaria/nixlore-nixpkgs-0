@@ -1,37 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.local_openai: 1.16.0 -> 1.17.0
-Date: Mon, 30 Nov 2026 15:31:06 +0000
-Message-ID: <595611.c7283127629@nixpkgs.nixlore.dev>
-In-Reply-To: <595611@nixpkgs.nixlore.dev>
-References: <595611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: backport upstream MR 9852 to enable Wayland session restore
+Date: Mon, 30 Nov 2026 15:31:15 +0000
+Message-ID: <595613.r6115077964@nixpkgs.nixlore.dev>
+In-Reply-To: <595613@nixpkgs.nixlore.dev>
+References: <595613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595611#issuecomment-7283127629
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595613#pullrequestreview-6115077964
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
-
-Command: `nixpkgs-review pr 595611`
-Commit: [`1e999db984062d4d87dae2b0efbafe966bab32cb`](https://github.com/NixOS/nixpkgs/commit/1e999db984062d4d87dae2b0efbafe966bab32cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e999db984062d4d87dae2b0efbafe966bab32cb..pull/595611/head))
-Merge: [`417ca8c71fc77bbd53e72cdf8394e08b4fd18c0e`](https://github.com/NixOS/nixpkgs/commit/417ca8c71fc77bbd53e72cdf8394e08b4fd18c0e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46450725769/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.local_openai
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.local_openai
+The PR's base branch is set to `master`, but this PR causes 9810 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
