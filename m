@@ -1,51 +1,53 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pelican: fix build
-Date: Mon, 30 Nov 2026 20:45:44 +0000
-Message-ID: <595788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pelican: move to finalAttrs
+Date: Mon, 30 Nov 2026 20:45:45 +0000
+Message-ID: <595788.patch.a5b7ff887009@nixpkgs.nixlore.dev>
+In-Reply-To: <595788@nixpkgs.nixlore.dev>
+References: <595788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595788/commits/a5b7ff88700920520d7971c61bfa2f4fa472e1d6
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build broken in 3594aefa355c56227979487a0cdbdd984bdb3218 by an update to pandoc by pulling the fixing upstream patch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595788
-base-commit: e669e87379dcfea6037d7a4fa02f6fd46b23f554
+ pkgs/development/python-modules/pelican/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
+index 58aac18bde23..cbc0e084b606 100644
+--- a/pkgs/development/python-modules/pelican/default.nix
++++ b/pkgs/development/python-modules/pelican/default.nix
+@@ -34,7 +34,7 @@
+   pytest-xdist,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pelican";
+   version = "4.12.0";
+   pyproject = true;
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "getpelican";
+     repo = "pelican";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-g/wm4ZA4KBMnvpe58ZQ7lTUBF6PywC4IivmBBco4F00=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+@@ -119,10 +119,10 @@ buildPythonPackage rec {
+   meta = {
+     description = "Static site generator that requires no database or server-side logic";
+     homepage = "https://getpelican.com/";
+-    changelog = "https://github.com/getpelican/pelican/blob/${src.tag}/docs/changelog.rst";
++    changelog = "https://github.com/getpelican/pelican/blob/${finalAttrs.src.tag}/docs/changelog.rst";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+       prikhi
+     ];
+   };
+-}
++})
