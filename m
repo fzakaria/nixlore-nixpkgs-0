@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "apinter" <apinter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocotb: mark unbroken on darwin
-Date: Mon, 30 Nov 2026 22:42:28 +0000
-Message-ID: <595457.c7294200058@nixpkgs.nixlore.dev>
-In-Reply-To: <595457@nixpkgs.nixlore.dev>
-References: <595457@nixpkgs.nixlore.dev>
+Subject: Re: brscan4: does not provide passthru.saneBackendNames
+Date: Mon, 30 Nov 2026 22:48:26 +0000
+Message-ID: <595460.c7294328825@nixpkgs.nixlore.dev>
+In-Reply-To: <595460@nixpkgs.nixlore.dev>
+References: <595460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595457#issuecomment-7294200058
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595460#issuecomment-7294328825
+X-GitHub-Login: apinter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595825
+Got around the issue for now with an overlay:
+
+```
+nixpkgs.overlays = [
+  (final: prev: {
+    brscan4 = prev.brscan4.overrideAttrs (old: {
+      passthru = (old.passthru or { }) // {
+        saneBackendNames = [ "brother4" ];
+      };
+    });
+  })
+];
+```
