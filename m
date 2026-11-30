@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "3nd3r1" <3nd3r1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cannelloni: 2.1.2 -> 2.1.3
-Date: Sun, 29 Nov 2026 22:19:22 +0000
-Message-ID: <594092.merged.1795990762@nixpkgs.nixlore.dev>
-In-Reply-To: <594092@nixpkgs.nixlore.dev>
-References: <594092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubin: init at 0.1.0
+Date: Mon, 30 Nov 2026 08:04:21 +0000
+Message-ID: <594083.c7272448983@nixpkgs.nixlore.dev>
+In-Reply-To: <594083@nixpkgs.nixlore.dev>
+References: <594083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594092
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594083#issuecomment-7272448983
+X-GitHub-Login: 3nd3r1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f009f62220578dba35aa2fb679b901c84ce85dc1.
+Thanks for the review and running `nixpkgs-review` @thelolcoder2007! Added `meta.platforms = lib.platforms.linux ++ lib.platforms.darwin;`.
