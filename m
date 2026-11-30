@@ -1,54 +1,65 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-continuwuity: 26.9.4 -> 26.11.0
-Date: Mon, 30 Nov 2026 20:13:20 +0000
-Message-ID: <595771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity: 26.9.4 -> 26.11.0
+Date: Mon, 30 Nov 2026 20:13:21 +0000
+Message-ID: <595771.patch.e284928e1b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <595771@nixpkgs.nixlore.dev>
+References: <595771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595771/commits/e284928e1b5c14dd5979b6ea7a5394d2faddf853
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.11.0) (will be published shortly)
-[Diff `v26.9.4..v26.11.0`](https://forgejo.ellis.link/continuwuation/continuwuity/compare/v26.9.4...v26.11.0)
-
-Fixes security vulnerabilities upstream: SEC29, SEC48, SEC50, SEC51, SEC25, SEC53
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595771
-base-commit: fa1595a53d9f83f59ab6ea98f5059873901b0e56
+ pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
+ pkgs/by-name/ma/matrix-continuwuity/rocksdb.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 4ce47b2adc4b..b878fb3f29fa 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -17,17 +17,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "26.9.4";
++  version = "26.11.0";
+ 
+   src = fetchFromGitea {
+     domain = "forgejo.ellis.link";
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Nr3mwlAMafuJAuRI4vY5dTZEXrcd7mdFI1VJXiMapc0=";
++    hash = "sha256-MAPbQ+SKOIgDT7RQAVlhXSxX8/RhoZVs/CIpB9JdbKU=";
+   };
+ 
+-  cargoHash = "sha256-7nGl4SQZXheDWifnbIgQGkZtZt2qZCfe+dkFcBPs2vA=";
++  cargoHash = "sha256-PBgDIyDM4kYk/Ni0yoXfN6rxHCBWbRYU+7VyXnmFKhE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/rocksdb.nix b/pkgs/by-name/ma/matrix-continuwuity/rocksdb.nix
+index fcdeb4b77076..e021f5c81a45 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/rocksdb.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/rocksdb.nix
+@@ -12,13 +12,13 @@
+ }).overrideAttrs
+   (
+     final: old: {
+-      version = "11.1.1";
++      version = "11.12";
+       src = fetchFromGitea {
+         domain = "forgejo.ellis.link";
+         owner = "continuwuation";
+         repo = "rocksdb";
+-        rev = "3756b2b905e13216d8b56bcc783d814e7b073aff";
+-        hash = "sha256-rSv4fr2bf9JJwdodgeuPCuceeh7k97KVxrAOC0wyPQY=";
++        rev = "722fa3219df4169610fda8962221a1ff74026fdb";
++        hash = "sha256-ZuXXp83Hgj0B5v499CNxa9oNQUS/ZKYOAZEhmarUifc=";
+       };
+ 
+       patches = [ ];
