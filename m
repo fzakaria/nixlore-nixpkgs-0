@@ -1,43 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icm: 0.11.5 -> 0.11.6
-Date: Mon, 30 Nov 2026 04:00:14 +0000
-Message-ID: <595361.patch.79c94d0d269d@nixpkgs.nixlore.dev>
-In-Reply-To: <595361@nixpkgs.nixlore.dev>
-References: <595361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntfs3g: 2026.9.28 -> 2026.11.30
+Date: Mon, 30 Nov 2026 04:01:17 +0000
+Message-ID: <595362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595361/commits/79c94d0d269d91a688acb92afd437dd8d4a8214f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595362
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/tuxera/ntfs-3g/releases/tag/2026.11.23
+https://github.com/tuxera/ntfs-3g/releases/tag/2026.11.30
 
-diff --git a/pkgs/by-name/ic/icm/package.nix b/pkgs/by-name/ic/icm/package.nix
-index 46928e98fc39..7cc08de486eb 100644
---- a/pkgs/by-name/ic/icm/package.nix
-+++ b/pkgs/by-name/ic/icm/package.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "icm";
--  version = "0.11.5";
-+  version = "0.11.6";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rtk-ai";
-     repo = "icm";
-     tag = "icm-v${finalAttrs.version}";
--    hash = "sha256-u8EQraSq3U3jL3W2LEJwpucXphoPSSgJBGnhAu+HZJU=";
-+    hash = "sha256-Kzl5RyXhYuKKjt/LqtLV0VRZLFXRxx0APEtkr9qIaOw=";
-   };
- 
--  cargoHash = "sha256-Vu/I7z/sD0nE6qjyKFsUz9swa8N4w+TY6dtU342pnQQ=";
-+  cargoHash = "sha256-AEQNwW/TnFREKYXZeklPGsOkukgrBX6xVsCYVuB3vtQ=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595362
+base-commit: 71bd163d01e554d28c3f68f59d1ac270d6e2c1ed
