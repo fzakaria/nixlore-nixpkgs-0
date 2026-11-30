@@ -1,52 +1,51 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umami: patch for GHSA-vhf9-rcmp-v5fc/CVE-2026-138445
-Date: Mon, 30 Nov 2026 22:44:36 +0000
-Message-ID: <595826.patch.c560eb11ee40@nixpkgs.nixlore.dev>
-In-Reply-To: <595826@nixpkgs.nixlore.dev>
-References: <595826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 13.3.1 -> 13.3.2; fix CVE-2026-107561, CVE-2026-88960
+Date: Mon, 30 Nov 2026 22:44:39 +0000
+Message-ID: <595827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595826/commits/c560eb11ee403355838327976d76ed385aa8345f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595827
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has not yet released a version with the patch.
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.3.2
 
-Closes #595548
+## Things done
 
-(cherry picked from commit ba67aa29f41274aa7e48bb2b44940c9e0e9a829a)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/um/umami/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
-index 21d5492b6a50..a98121999b94 100644
---- a/pkgs/by-name/um/umami/package.nix
-+++ b/pkgs/by-name/um/umami/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  fetchpatch2,
-   fetchurl,
-   inter,
-   makeWrapper,
-@@ -104,6 +105,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-W3y4o5Jre/3VjhxRD2UJHSaLrBlEji9slhL732MEiOE=";
-   };
- 
-+  patches = [
-+    # https://github.com/umami-software/umami/security/advisories/GHSA-vhf9-rcmp-v5fc
-+    # CVE-2026-138445
-+    (fetchpatch2 {
-+      name = "CVE-2026-138445.patch";
-+      url = "https://github.com/umami-software/umami/commit/98937e71bd776a44c58190051a58cdac811a5daf.patch?full_index=1";
-+      hash = "sha256-+kz+GSmh1uZ2DmAR/cJwxq65EtR0jSdk9eeS8t8Z3uc=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Umami uses next/font/google, which tries to download from Google Fonts at build time.
-     # Replace that code with a copy of the required font(s) from nixpkgs instead.
+GitHub: https://github.com/NixOS/nixpkgs/pull/595827
+base-commit: 90274ad014599533b7f69f90d8893b7b37ab9277
