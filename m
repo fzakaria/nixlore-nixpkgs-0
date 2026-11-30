@@ -1,53 +1,95 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "Rick Sanchez" <Rick.Sanchez@Wabalaba.dubdub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aurral: 3.1.0 -> 3.2.0
-Date: Mon, 30 Nov 2026 13:57:52 +0000
-Message-ID: <595575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aurral: 3.1.0 -> 3.2.0
+Date: Mon, 30 Nov 2026 13:57:53 +0000
+Message-ID: <595575.patch.241253f38e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <595575@nixpkgs.nixlore.dev>
+References: <595575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595575/commits/241253f38e5b9dcaeb5dcf942458cc31ad4b7020
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog 3.2.0 / upgrade notes](https://github.com/lklynet/aurral/releases/tag/v3.2.0)
-
-Assisted-by: OpenAI Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595575
-base-commit: 2349d4948433f8de493e890602f97d297ac89a19
+ nixos/modules/services/misc/aurral.nix |  1 +
+ nixos/tests/aurral.nix                 | 13 +++++++++----
+ pkgs/by-name/au/aurral/package.nix     |  8 ++++----
+ 3 files changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/misc/aurral.nix b/nixos/modules/services/misc/aurral.nix
+index 49c08bc2536d..057564746aa8 100644
+--- a/nixos/modules/services/misc/aurral.nix
++++ b/nixos/modules/services/misc/aurral.nix
+@@ -159,6 +159,7 @@ in
+           "AF_UNIX"
+           "AF_INET"
+           "AF_INET6"
++          "AF_NETLINK"
+         ];
+         # cloudflared's QUIC transport requires binding dynamically allocated UDP ports.
+         SystemCallErrorNumber = "EPERM";
+diff --git a/nixos/tests/aurral.nix b/nixos/tests/aurral.nix
+index 80de301ccc41..4a3019fe73ee 100644
+--- a/nixos/tests/aurral.nix
++++ b/nixos/tests/aurral.nix
+@@ -30,11 +30,16 @@
+ 
+     machine.succeed('curl --fail http://localhost:3001/api/health')
+ 
++    api = "http://localhost:3001/api"
++    credentials = json.dumps({"authUser": "admin", "authPassword": "test-password"})
++    account = machine.succeed(f"curl -fsS --json {shlex.quote(credentials)} {api}/onboarding/complete")
++    auth = f"Authorization: Bearer {json.loads(account)['token']}"
++
++    with subtest("Connect advertises a LAN address"):
++        status = machine.succeed(f"curl -fsS -H '{auth}' {api}/connect")
++        assert json.loads(status)["lanHints"], status
++
+     with subtest("Packaged and user-installed plugins coexist"):
+-        api = "http://localhost:3001/api"
+-        credentials = json.dumps({"authUser": "admin", "authPassword": "test-password"})
+-        account = machine.succeed(f"curl -fsS --json {shlex.quote(credentials)} {api}/onboarding/complete")
+-        auth = f"Authorization: Bearer {json.loads(account)['token']}"
+         machine.succeed(
+             "runuser -u aurral -- cp -r --no-preserve=mode "
+             "${pkgs.aurralPlugins.setlists} /var/lib/aurral/plugins/setlists"
+diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
+index 1a57cd736065..e152fbbf65e3 100644
+--- a/pkgs/by-name/au/aurral/package.nix
++++ b/pkgs/by-name/au/aurral/package.nix
+@@ -28,12 +28,12 @@ let
+   # Upstream pins a Node minor release, but Nixpkgs tracks the latest Node 26.
+   relaxNodeVersion = ''
+     substituteInPlace package.json \
+-      --replace-fail '"node": "26.12.x"' '"node": "26.x"'
++      --replace-fail '"node": "26.13.x"' '"node": "26.x"'
+   '';
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aurral";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "lklynet";
+     repo = "aurral";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rORCv0O9OvgfIC4qQeNZMaISu3ciiwecWNTYIQ0NFas=";
++    hash = "sha256-F8Ua3NhkTB/4wkDq56R9nvGYRG4nKlldDfor9Gxf43w=";
+   };
+ 
+   postPatch = relaxNodeVersion;
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit pnpm;
+     postPatch = relaxNodeVersion;
+     fetcherVersion = 5;
+-    hash = "sha256-o9BTUedHn9nuUPWaXTKSKa/pvEB7Pq2Fw8ehgi6h0RU=";
++    hash = "sha256-4x70UJyASgVsSnN354ACRIuNCh2+4yyU8HqJ22YDI7w=";
+   };
+ 
+   nativeBuildInputs = [
