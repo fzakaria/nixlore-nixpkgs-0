@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nspr: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 05:48:32 +0000
-Message-ID: <595395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nspr: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 05:48:33 +0000
+Message-ID: <595395.patch.d9ad311d5f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <595395@nixpkgs.nixlore.dev>
+References: <595395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595395/commits/d9ad311d5f6daa81520ba1c0890f4897dbb4e7ab
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595395
-base-commit: f87d8b0c8b6d7fe2fd36d45b25ade8413d7e9845
+ pkgs/by-name/ns/nspr/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ns/nspr/package.nix b/pkgs/by-name/ns/nspr/package.nix
+index 9784147f643b..5e673df3b7d1 100644
+--- a/pkgs/by-name/ns/nspr/package.nix
++++ b/pkgs/by-name/ns/nspr/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   buildPackages,
+   nixosTests,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cd nspr
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
+-    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
++    substituteInPlace configure --replace-fail '@executable_path/' "$out/lib/"
++    substituteInPlace configure.in --replace-fail '@executable_path/' "$out/lib/"
+   '';
+ 
+   env.HOST_CC = "cc";
+@@ -48,8 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   passthru.tests = {
+     inherit (nixosTests) firefox firefox-esr;
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ 
+   meta = {
+@@ -62,5 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     platforms = lib.platforms.all;
+     license = lib.licenses.mpl20;
++    pkgConfigModules = [ "nspr" ];
+   };
+ })
