@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolvematrix: add updateScript
-Date: Sun, 29 Nov 2026 16:09:14 +0000
-Message-ID: <591954.merged.1795968554@nixpkgs.nixlore.dev>
-In-Reply-To: <591954@nixpkgs.nixlore.dev>
-References: <591954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use proper flag to disable install banner
+Date: Mon, 30 Nov 2026 01:30:15 +0000
+Message-ID: <591935.merged.1796002215@nixpkgs.nixlore.dev>
+In-Reply-To: <591935@nixpkgs.nixlore.dev>
+References: <591935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591954
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591935
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 550e1e3f8909bb180d0bfaa9d2a01c83b352519d.
+Merged into staging as f87d8b0c8b6d7fe2fd36d45b25ade8413d7e9845.
