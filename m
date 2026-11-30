@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pdns: 5.1.5 -> 5.1.7
-Date: Mon, 30 Nov 2026 00:01:30 +0000
-Message-ID: <595304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns: 5.1.5 -> 5.1.7
+Date: Mon, 30 Nov 2026 00:01:31 +0000
+Message-ID: <595304.patch.988092a0e0e3@nixpkgs.nixlore.dev>
+In-Reply-To: <595304@nixpkgs.nixlore.dev>
+References: <595304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595304/commits/988092a0e0e3a200b3fa57d65e24a4289d647d2e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593930.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ca8d18aa9a2dc24a0e9448db67833522154f79a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595304
-base-commit: 6da127ba0ff9991b12a42bc3b20129896cf7c960
+ pkgs/by-name/pd/pdns/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdns/package.nix b/pkgs/by-name/pd/pdns/package.nix
+index c6c3c8f03824..b930c1a07bdc 100644
+--- a/pkgs/by-name/pd/pdns/package.nix
++++ b/pkgs/by-name/pd/pdns/package.nix
+@@ -27,11 +27,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns";
+-  version = "5.1.5";
++  version = "5.1.7";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-e2cGU8zXK+MNlzu900nEUFvtobh7hCr3AqNB+mg3+Ko=";
++    hash = "sha256-cMsknOv5gihdRMQXBK0VJNNznVneBTSDLFdvladZU6Y=";
+   };
+   # redact configure flags from version output to reduce closure size
+   patches = [ ./version.patch ];
