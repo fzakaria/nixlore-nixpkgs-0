@@ -1,15 +1,15 @@
-From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unoconv: fix patch to remove all LooseVersion calls
-Date: Fri, 20 Nov 2026 22:53:51 +0000
-Message-ID: <474026.c7052597233@nixpkgs.nixlore.dev>
-In-Reply-To: <474026@nixpkgs.nixlore.dev>
-References: <474026@nixpkgs.nixlore.dev>
+Subject: Re: rustup: updating system rustup causes toolchains in ~./.rustup/toolschain to point to the old rustup
+Date: Mon, 30 Nov 2026 12:49:39 +0000
+Message-ID: <473661.closed.1796042979@nixpkgs.nixlore.dev>
+In-Reply-To: <473661@nixpkgs.nixlore.dev>
+References: <473661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474026#issuecomment-7052597233
-X-GitHub-Login: ChanceHarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473661
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this was superseded by the changes in #558206, but this PR is stale enough that it's probably worth closing anyway.
+Closed.
