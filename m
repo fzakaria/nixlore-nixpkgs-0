@@ -1,19 +1,15 @@
-From: "grubmeshi" <grubmeshi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meshstack-cli: add malhussan to maintainers
-Date: Mon, 30 Nov 2026 08:32:45 +0000
-Message-ID: <593065.r6108945598@nixpkgs.nixlore.dev>
-In-Reply-To: <593065@nixpkgs.nixlore.dev>
-References: <593065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docling-serve: add autocompletion
+Date: Mon, 30 Nov 2026 10:11:46 +0000
+Message-ID: <593066.merged.1796033506@nixpkgs.nixlore.dev>
+In-Reply-To: <593066@nixpkgs.nixlore.dev>
+References: <593066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593065#pullrequestreview-6108945598
-X-GitHub-Login: grubmeshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593066
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM as maintainer of meshstack-cli
-
-Reviewed-by: grubmeshi <grubmeshi@users.noreply.github.com>
+Merged into master as b66635dbbaf1ed663bfa748a730262f7719b2fa1.
