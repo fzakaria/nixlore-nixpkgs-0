@@ -1,29 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Mon, 30 Nov 2026 19:38:56 +0000
-Message-ID: <595266.rc4744469611@nixpkgs.nixlore.dev>
-In-Reply-To: <595266.rc4743284657@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev> <595266.rc4743284657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.distroav: 6.1.1 -> 6.2.2
+Date: Mon, 30 Nov 2026 20:17:46 +0000
+Message-ID: <595347.r6119814450@nixpkgs.nixlore.dev>
+In-Reply-To: <595347@nixpkgs.nixlore.dev>
+References: <595347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744469611
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595347#pullrequestreview-6119814450
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-> @@ -64,17 +75,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +      runtimeLibraries =
-> +        lib.optionals stdenvNoCC.hostPlatform.isLinux [
-> +          libglvnd
-> +          libpulseaudio
-> +          udev
-> +          libx11
-> +          libxcursor
-> +          libxxf86vm
+Approved.
 
-launcher itself and vanilla 26.3 also works as expected. graphics, sound and music are working just fine. Created instances, downloaded modpacks, nothing seems wrong looking at the logs either.
-
-Now I want to play some minecraft instead of fixing packages... :')
+Reviewed-by: LostAttractor <LostAttractor@users.noreply.github.com>
