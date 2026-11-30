@@ -1,34 +1,48 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fteqw: 0-unstable-2025-06-25 -> 2025-09-27
-Date: Mon, 30 Nov 2026 23:04:40 +0000
-Message-ID: <584981.c7294680606@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 23:10:47 +0000
+Message-ID: <584981.c7294806091@nixpkgs.nixlore.dev>
 In-Reply-To: <584981@nixpkgs.nixlore.dev>
 References: <584981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584981#issuecomment-7294680606
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584981#issuecomment-7294806091
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> - pkgs/by-name/ft/fteqw: File fteqcc.nix at line 9 contains the path expression "./generic.nix" which cannot be resolved: No such file or directory (os error 2). (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-124)
-> - pkgs/by-name/ft/fteqw: File fteqw-dedicated.nix at line 10 contains the path expression "./generic.nix" which cannot be resolved: No such file or directory (os error 2). (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-124)
-> This PR introduces the problems listed above. Please fix them before merging, otherwise the base branch would break.
-> error: Cannot build '/nix/store/i7v2a1y941xw3qaf16i608wh0abgaq0s-nixpkgs-vet.drv'.
->        Reason: builder failed with exit code 1.
->        Output paths:
->          /nix/store/5j03rxnwp4sr0iy9whn5lrv6rlm3l72h-nixpkgs-vet
->        Last 3 log lines:
->        > - pkgs/by-name/ft/fteqw: File fteqcc.nix at line 9 contains the path expression "./generic.nix" which cannot be resolved: No such file or directory (os error 2). (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-124)
->        > - pkgs/by-name/ft/fteqw: File fteqw-dedicated.nix at line 10 contains the path expression "./generic.nix" which cannot be resolved: No such file or directory (os error 2). (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-124)
->        > This PR introduces the problems listed above. Please fix them before merging, otherwise the base branch would break.
->        For full logs, run:
->          nix log /nix/store/i7v2a1y941xw3qaf16i608wh0abgaq0s-nixpkgs-vet.drv
-> To run locally: ./ci/nixpkgs-vet.sh master https://github.com/NixOS/nixpkgs.git
-> If you're having trouble, ping @NixOS/nixpkgs-vet
-> Error: Process completed with exit code 1.
-> ```
+## :white_check_mark: `nixpkgs-review` result
 
-fixed, hadn't noticed that the derivation had been split up into multiple files. i've corrected it now.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 584981`
+Commit: [`739d35f7ca242558c76904a6f7d152e1732133b8`](https://github.com/NixOS/nixpkgs/commit/739d35f7ca242558c76904a6f7d152e1732133b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/739d35f7ca242558c76904a6f7d152e1732133b8..pull/584981/head))
+Merge: [`fbafa3aac83b0f19a1c2bdae5c2dab9f8fde34b0`](https://github.com/NixOS/nixpkgs/commit/fbafa3aac83b0f19a1c2bdae5c2dab9f8fde34b0)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46533494332/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- fteqcc
+- fteqw-dedicated
+:white_check_mark: 1 package built:
+
+- fteqw
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- fteqcc
+- fteqw-dedicated
+:white_check_mark: 1 package built:
+
+- fteqw
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
