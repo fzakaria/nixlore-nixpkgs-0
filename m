@@ -1,10 +1,12 @@
-From: "TheToddLuci0" <TheToddLuci0@users.noreply.github.com>
+From: "TheToddLuci0" <26094248+TheToddLuci0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gwenhywfar: 5.14.2 -> 5.14.4
-Date: Mon, 30 Nov 2026 17:51:39 +0000
-Message-ID: <595686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gwenhywfar: 5.14.2 -> 5.14.4
+Date: Mon, 30 Nov 2026 17:51:40 +0000
+Message-ID: <595686.patch.b80b18d46d40@nixpkgs.nixlore.dev>
+In-Reply-To: <595686@nixpkgs.nixlore.dev>
+References: <595686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595686/commits/b80b18d46d40b12756b577d7c209fffa3619893b
 X-GitHub-Login: TheToddLuci0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 CVE-2026-126049
 Fixes #586712
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595686
-base-commit: 8b03e172f7bc3ab227095a5e3512e3abc2e9ee31
+ pkgs/development/libraries/aqbanking/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
+index 25d2d331fff5..180a7f1cbfc3 100644
+--- a/pkgs/development/libraries/aqbanking/sources.nix
++++ b/pkgs/development/libraries/aqbanking/sources.nix
+@@ -1,9 +1,9 @@
+ {
+   # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
+   gwenhywfar = {
+-    version = "5.14.1";
+-    hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
+-    releaseId = "630";
++    version = "5.14.4";
++    hash = "sha256-VbrYPnPpFEaxv7kxp9CYjZYwcmMb4/KZV6XU3Jsx4M8=";
++    releaseId = "664";
+   };
+ 
+   # https://www.aquamaniac.de/rdm/projects/libchipcard/files
