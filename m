@@ -1,59 +1,38 @@
-From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joshuto: 0.9.9 -> 0.9.9-unstable-2026-10-26
+Subject: [PATCH 1/1] python3Packages.alibabacloud-gateway-pop: 0.1.6 -> 0.1.7
 Date: Mon, 30 Nov 2026 08:48:22 +0000
-Message-ID: <595466.patch.a8830fbba130@nixpkgs.nixlore.dev>
-In-Reply-To: <595466@nixpkgs.nixlore.dev>
-References: <595466@nixpkgs.nixlore.dev>
+Message-ID: <595467.patch.6b6d51b0e239@nixpkgs.nixlore.dev>
+In-Reply-To: <595467@nixpkgs.nixlore.dev>
+References: <595467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595466/commits/a8830fbba130242c8b4386fc806e5a5be707ce8f
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595467/commits/6b6d51b0e2396b8400bf17541d8a53db0c1b0466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updating to unstable since upstream bumped the libgit2-sys crate, so we
-can use the system-wide libgit2 library rather than the vendored one
 ---
- pkgs/by-name/jo/joshuto/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/alibabacloud-gateway-pop/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jo/joshuto/package.nix b/pkgs/by-name/jo/joshuto/package.nix
-index ea66024582b2..74d98a71e4ea 100644
---- a/pkgs/by-name/jo/joshuto/package.nix
-+++ b/pkgs/by-name/jo/joshuto/package.nix
-@@ -4,22 +4,29 @@
-   fetchFromGitHub,
-   installShellFiles,
-   stdenv,
-+  pkg-config,
-+  libgit2,
- }:
+diff --git a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
+index 42870a34514b..7dcf787b1b7b 100644
+--- a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "joshuto";
--  version = "0.9.9";
-+  version = "0.9.9-unstable-2026-10-26";
+ buildPythonPackage (finalAttrs: {
+   pname = "alibabacloud-gateway-pop";
+-  version = "0.1.6";
++  version = "0.1.7";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kamiyaa";
-     repo = "joshuto";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-hfu3Verbrq0to3I5/gX6ZhVr7ewjHNamzvaUcmcUIRU=";
-+    rev = "7de543e4dfb84dbdeccd7b66bd563022f87d3f39";
-+    hash = "sha256-Ff+P2yWGEL82oRdj0npol7wvHUpxtSs42LUUHR9Xa9I=";
+   src = fetchPypi {
+     pname = "alibabacloud_gateway_pop";
+     inherit (finalAttrs) version;
+-    hash = "sha256-SYdX+Psa/GqpYKlBz8NikkOA17wCGxi2BCfX5VXFXr0=";
++    hash = "sha256-bqhnZm7MmcTPrtu/poVAzxCtMR8oOnpuUiFCWkaT6lk=";
    };
  
--  cargoHash = "sha256-K/++/NdOLSvhxQ8LBS+jnthCRJxScoOjWSp7pmfHVaQ=";
-+  cargoHash = "sha256-TBFx2l/MliQYsntyaMwA/C0eyQwCqOJqw90hK5J8j+4=";
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  buildInputs = [ libgit2 ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd joshuto \
+   build-system = [ setuptools ];
