@@ -1,46 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-authentication-service: 1.29.0 -> 1.30.0
-Date: Mon, 30 Nov 2026 16:55:03 +0000
-Message-ID: <595666.patch.f152e5a3dce0@nixpkgs.nixlore.dev>
-In-Reply-To: <595666@nixpkgs.nixlore.dev>
-References: <595666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.VSTlib: init at 2.15.1
+Date: Mon, 30 Nov 2026 16:55:17 +0000
+Message-ID: <595641.c7285436189@nixpkgs.nixlore.dev>
+In-Reply-To: <595641@nixpkgs.nixlore.dev>
+References: <595641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595666/commits/f152e5a3dce0b878718d9eb5a009fc1cbc59c7ce
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595641#issuecomment-7285436189
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.30.0
-(cherry picked from commit 76dd47bc5550cc7f759ef44a99d1f3dd71a7265f)
----
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index ab6fce826541..f3d771ab5570 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -24,18 +24,18 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-authentication-service";
--  version = "1.29.0";
-+  version = "1.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZF7hG8ObUby+5FvZt0xpeW0zpGXjW9hoCpn0lX2wc7c=";
-+    hash = "sha256-ArdXvBK9E1FEbnY/5p/P5F270hll9frk70QInGWEYmM=";
-   };
- 
-   patches = [ ./remove-runtime.patch ];
- 
--  cargoHash = "sha256-mJOPX08G+s6V/6NFwQxRuXTDIDiANE33lqve5uptBTQ=";
-+  cargoHash = "sha256-D6ZcgD6aq00kwcC2OPV2Axwion2366Tnpc40R45WN68=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595641`
+Commit: [`6d5dfafbd24028af3a00895406aaddbcb2ff5c50`](https://github.com/NixOS/nixpkgs/commit/6d5dfafbd24028af3a00895406aaddbcb2ff5c50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d5dfafbd24028af3a00895406aaddbcb2ff5c50..pull/595641/head))
+Merge: [`5bfaacff3f6d4f1f71f2827bb4365006f59db0b3`](https://github.com/NixOS/nixpkgs/commit/5bfaacff3f6d4f1f71f2827bb4365006f59db0b3)
+
+Triggered by @remix7531 (131352678)
+Logs: https://github.com/remix7531/nixpkgs-review-gha/actions/runs/46463921706/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- rocqPackages.VST
+- rocqPackages.VSTlib
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- rocqPackages.VSTlib
+:white_check_mark: 1 package built:
+
+- rocqPackages.VST
