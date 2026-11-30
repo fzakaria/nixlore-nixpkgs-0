@@ -1,27 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Mon, 30 Nov 2026 08:30:49 +0000
-Message-ID: <432526.rc4736592586@nixpkgs.nixlore.dev>
-In-Reply-To: <432526.rc4178717133@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev> <432526.rc4178717133@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 08:30:55 +0000
+Message-ID: <432526.r6108922573@nixpkgs.nixlore.dev>
+In-Reply-To: <432526@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4736592586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#pullrequestreview-6108922573
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script {
-> +      attrPath = "sdformat";
-> +    };
-> +    tests.version = testers.testVersion;
-
-@Guelakais Do you see the comments here?
+Changes requested.
