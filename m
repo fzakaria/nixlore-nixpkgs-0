@@ -1,47 +1,60 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] amazon-ssm-agent: use replaceVars instead of substitute
-Date: Mon, 30 Nov 2026 23:59:52 +0000
-Message-ID: <595864.patch.4c69da822260@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] bloodhound-ce: use replaceVars instead of substitute
+Date: Mon, 30 Nov 2026 23:59:53 +0000
+Message-ID: <595864.patch.afd772662ece@nixpkgs.nixlore.dev>
 In-Reply-To: <595864@nixpkgs.nixlore.dev>
 References: <595864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/4c69da8222602c4abf2720a9a5819d85c9b063b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595864/commits/afd772662eced380aa010b9244bf09ec75155935
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/by-name/bl/bloodhound-ce/package.nix    | 11 +++--------
+ pkgs/by-name/bl/bloodhound-ce/yarn-fix.patch |  2 +-
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index d72198e8c88e..90bfe56c9b5c 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -5,7 +5,7 @@
-   makeWrapper,
-   darwin,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/bl/bloodhound-ce/package.nix b/pkgs/by-name/bl/bloodhound-ce/package.nix
+index 2c314faf2013..48d767842a5e 100644
+--- a/pkgs/by-name/bl/bloodhound-ce/package.nix
++++ b/pkgs/by-name/bl/bloodhound-ce/package.nix
+@@ -8,7 +8,7 @@
+   p7zip,
+   python3,
+   stdenv,
 -  substitute,
 +  replaceVars,
-   coreutils,
-   unixtools,
-   util-linux,
-@@ -65,13 +65,8 @@ buildGoModule (finalAttrs: {
-     # They run a tool on the build platform in a way that isn't quite
-     # compatible with cross (`go run`). Simplest thing is to just make
-     # the file with a hardcoded value, as we already have it from attrs.
--    (substitute {
--      src = ./0001-makefile-don-t-use-tool-to-generate-version-file.patch;
--      substitutions = [
--        "--subst-var-by"
--        "VERSION"
--        finalAttrs.version
--      ];
-+    (replaceVars ./0001-makefile-don-t-use-tool-to-generate-version-file.patch {
-+      VERSION = finalAttrs.version;
-     })
-   ];
- 
+   versionCheckHook,
+   yarn-berry_4,
+ }:
+@@ -35,13 +35,8 @@ let
+     postFetch = ''
+       cd $out
+       patch -p1 < ${
+-        (substitute {
+-          src = ./yarn-fix.patch;
+-          substitutions = [
+-            "--replace-fail"
+-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
+-            yarn-berry_4.lockfileVersion
+-          ];
++        (replaceVars ./yarn-fix.patch {
++          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
+         })
+       }
+     '';
+diff --git a/pkgs/by-name/bl/bloodhound-ce/yarn-fix.patch b/pkgs/by-name/bl/bloodhound-ce/yarn-fix.patch
+index cfcd4d2121d6..432f3e8cfcbd 100644
+--- a/pkgs/by-name/bl/bloodhound-ce/yarn-fix.patch
++++ b/pkgs/by-name/bl/bloodhound-ce/yarn-fix.patch
+@@ -6,6 +6,6 @@ diff --git a/yarn.lock b/yarn.lock
+  
+  __metadata:
+ -  version: 8
+-+  version: YARN_LOCKFILE_VERSION_PLACEHOLDER
+++  version: @YARN_LOCKFILE_VERSION_PLACEHOLDER@
+    cacheKey: 10
+  
