@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: enable strictDeps, structuredAttrs
-Date: Mon, 30 Nov 2026 22:16:31 +0000
-Message-ID: <595607.merged.1796076991@nixpkgs.nixlore.dev>
-In-Reply-To: <595607@nixpkgs.nixlore.dev>
-References: <595607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.linode_linode: 4.9.0 -> 4.10.0
+Date: Mon, 30 Nov 2026 22:20:50 +0000
+Message-ID: <595638.merged.1796077250@nixpkgs.nixlore.dev>
+In-Reply-To: <595638@nixpkgs.nixlore.dev>
+References: <595638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595607
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595638
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4731575e7db9fae6d16978de5b40e112dd4aefc2.
+Merged into master as 36c8d45b25896484977267f6ac400542dd7ee6e2.
