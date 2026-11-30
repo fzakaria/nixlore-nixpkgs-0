@@ -1,50 +1,41 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-desktop-testing: gate systemd support on availableOn for static builds
-Date: Mon, 30 Nov 2026 14:41:57 +0000
-Message-ID: <595593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-desktop-testing: gate systemd support on availableOn for static builds
+Date: Mon, 30 Nov 2026 14:41:58 +0000
+Message-ID: <595593.patch.7bbe2a98c141@nixpkgs.nixlore.dev>
+In-Reply-To: <595593@nixpkgs.nixlore.dev>
+References: <595593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595593/commits/7bbe2a98c14102a7d3a2533b2af323d901090eb5
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595593
-base-commit: eea8d8f82bbd4304aa72c6c7119261c99fb04504
+ pkgs/by-name/gn/gnome-desktop-testing/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-desktop-testing/package.nix b/pkgs/by-name/gn/gnome-desktop-testing/package.nix
+index c4a8e85f99a4..b750d04abab0 100644
+--- a/pkgs/by-name/gn/gnome-desktop-testing/package.nix
++++ b/pkgs/by-name/gn/gnome-desktop-testing/package.nix
+@@ -7,6 +7,7 @@
+   systemdLibs,
+   fetchFromGitLab,
+   nix-update-script,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -28,8 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     glib
+-    systemdLibs
+-  ];
++  ]
++  ++ lib.optional systemdSupport systemdLibs;
+ 
+   enableParallelBuilding = true;
+ 
