@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] llvmPackages_git: 24.0.0-unstable-2026-11-08 -> 24.0.0-unstable-2026-11-22
-Date: Mon, 30 Nov 2026 06:17:59 +0000
-Message-ID: <595344.merged.1796019479@nixpkgs.nixlore.dev>
-In-Reply-To: <595344@nixpkgs.nixlore.dev>
-References: <595344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifile: 0.9.21.1 -> 0.9.22.0
+Date: Mon, 30 Nov 2026 06:30:00 +0000
+Message-ID: <595260.c7270712116@nixpkgs.nixlore.dev>
+In-Reply-To: <595260@nixpkgs.nixlore.dev>
+References: <595260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595344
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595260#issuecomment-7270712116
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as b8827f07b50d39bbac6903b0c870f8b1b80d108e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595260`
+Commit: `3e2770e509ac43af79f4a202554297f0fa749683`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hifile
