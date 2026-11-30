@@ -1,63 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame2003: 0-unstable-2026-11-17 -> 0-unstable-2026-11-22
-Date: Mon, 30 Nov 2026 09:37:04 +0000
-Message-ID: <595388.c7274453524@nixpkgs.nixlore.dev>
-In-Reply-To: <595388@nixpkgs.nixlore.dev>
-References: <595388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.11.0 -> 0.11.1
+Date: Mon, 30 Nov 2026 09:37:16 +0000
+Message-ID: <595476.c7274458093@nixpkgs.nixlore.dev>
+In-Reply-To: <595476@nixpkgs.nixlore.dev>
+References: <595476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595388#issuecomment-7274453524
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595476#issuecomment-7274458093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@matthiasbeyer wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 595388`
-Commit: [`6cd45fb4220a00f828fffe5bbe9b9cc203e847fc`](https://github.com/NixOS/nixpkgs/commit/6cd45fb4220a00f828fffe5bbe9b9cc203e847fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6cd45fb4220a00f828fffe5bbe9b9cc203e847fc..pull/595388/head))
-Merge: [`84f86e78a02687c1aa947141ba9ecfd3f698f732`](https://github.com/NixOS/nixpkgs/commit/84f86e78a02687c1aa947141ba9ecfd3f698f732)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46385090868/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mrk29ccvxasw6jmddwlsdbcqzz80m0mc-retroarch-with-cores-1.22.2 \
-  /nix/store/qw0ghv3i8yn9nrcapmjnkccsk26nc6bn-libretro-mame2003-0-unstable-2026-11-22
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/zn6r5zzaz15z10mc55f56xaly0gk490q-libretro-mame2003-0-unstable-2026-11-22 \
-  /nix/store/5di8wh6qdyz9y1wx1azic43rwqmb4v6q-retroarch-with-cores-1.22.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- libretro.mame2003
-- retroarch-full
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- libretro.mame2003
-- retroarch-full
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
