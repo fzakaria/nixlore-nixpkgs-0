@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: 0.129 -> 0.131
-Date: Mon, 30 Nov 2026 10:08:53 +0000
-Message-ID: <579913.merged.1796033333@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 11:41:21 +0000
+Message-ID: <579913.c7277376803@nixpkgs.nixlore.dev>
 In-Reply-To: <579913@nixpkgs.nixlore.dev>
 References: <579913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579913
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579913#issuecomment-7277376803
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1719e945e93c516bfebf2aef3e6391bb7cf99296.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579913`
+Commit: `3d11aa1d111d585782fbd87b4863bf7ad463759e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- got
