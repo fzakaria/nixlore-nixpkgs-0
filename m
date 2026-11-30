@@ -1,74 +1,49 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dawarich: fix reproducibility
-Date: Mon, 30 Nov 2026 20:09:41 +0000
-Message-ID: <595768.patch.33a753b687a1@nixpkgs.nixlore.dev>
-In-Reply-To: <595768@nixpkgs.nixlore.dev>
-References: <595768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zita-lv2: init at 0-unstable-2026-11-27
+Date: Mon, 30 Nov 2026 20:09:51 +0000
+Message-ID: <595769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595768/commits/33a753b687a14d9dda23fed673590b2176e8408d
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595769
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sprocket generates a manifest with many timestamps, and applies
-timestamps to its gzip files. This commit adds a patch that removes both
-of those things, and so the package is reproducible now.
----
- .../da/dawarich/0002-reproducible-assets.diff | 28 +++++++++++++++++++
- pkgs/by-name/da/dawarich/package.nix          |  6 ++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/da/dawarich/0002-reproducible-assets.diff
+## Things done
 
-diff --git a/pkgs/by-name/da/dawarich/0002-reproducible-assets.diff b/pkgs/by-name/da/dawarich/0002-reproducible-assets.diff
-new file mode 100644
-index 000000000000..9f9d4b478930
---- /dev/null
-+++ b/pkgs/by-name/da/dawarich/0002-reproducible-assets.diff
-@@ -0,0 +1,28 @@
-+diff --git a/config/initializers/sprockets.rb b/config/initializers/sprockets.rb
-+new file mode 100644
-+index 000000000..d5ebdad8d
-+--- /dev/null
-++++ b/config/initializers/sprockets.rb
-+@@ -0,0 +1,22 @@
-++# frozen_string_literal: true
-++module SprocketsManifestExt
-++  def save
-++    zero_time = Time.at(0).utc
-++    @data["files"].each do |(_path, asset)|
-++      asset["mtime"] = zero_time
-++    end
-++
-++    super
-++  end
-++
-++  Sprockets::Manifest.prepend self
-++end
-++
-++module SprocketsGzipExt
-++  def compress(file, _target)
-++    archiver.call(file, source, 0)
-++    nil
-++  end
-++
-++  Sprockets::Utils::Gzip.prepend self
-++end
-diff --git a/pkgs/by-name/da/dawarich/package.nix b/pkgs/by-name/da/dawarich/package.nix
-index cb83cc76c4d4..abbab2bc35a1 100644
---- a/pkgs/by-name/da/dawarich/package.nix
-+++ b/pkgs/by-name/da/dawarich/package.nix
-@@ -48,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
-+  patches = [
-+    # Inspired by https://island94.org/2025/08/building-deterministic-reproducible-assets-with-sprockets
-+    # TODO: remove SprocketsGzipExt when dawarich is using sprockets 4.3.0+
-+    ./0002-reproducible-assets.diff
-+  ];
-+
-   postPatch = ''
-     # move import directory to a more convenient place, otherwise its behind systemd private tmp
-     substituteInPlace ./app/services/imports/watcher.rb \
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595769
+base-commit: e68df999af01989f10ef5326cf4d8f26101733c4
