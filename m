@@ -1,12 +1,12 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] irori-unwrapped: init at 1.5.0
-Date: Mon, 30 Nov 2026 20:17:53 +0000
-Message-ID: <595775.patch.c2af774b4570@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] irori: init at 1.5.0
+Date: Mon, 30 Nov 2026 20:17:54 +0000
+Message-ID: <595775.patch.e8c7fc89e4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <595775@nixpkgs.nixlore.dev>
 References: <595775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595775/commits/c2af774b457093d5c935d31a9f63cf8e8be8b0aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595775/commits/e8c7fc89e4adb653a20512dceb1eb26888066d52
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,185 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/irori-app/irori/releases/tag/v1.5.0
 ---
- pkgs/by-name/ir/irori-unwrapped/package.nix | 172 ++++++++++++++++++++
- 1 file changed, 172 insertions(+)
- create mode 100644 pkgs/by-name/ir/irori-unwrapped/package.nix
+ pkgs/by-name/ir/irori/package.nix | 68 +++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/ir/irori/package.nix
 
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
+diff --git a/pkgs/by-name/ir/irori/package.nix b/pkgs/by-name/ir/irori/package.nix
 new file mode 100644
-index 000000000000..11c7a9f48a8b
+index 000000000000..2d6a15dea927
 --- /dev/null
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -0,0 +1,172 @@
++++ b/pkgs/by-name/ir/irori/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  aria2,
-+  bubblewrap,
-+  cabextract,
-+  curl,
-+  desktop-file-utils,
-+  ffmpeg,
-+  fontconfig,
-+  freetype,
-+  fuse-overlayfs,
-+  glib-networking,
-+  grim,
-+  gtk3,
-+  innoextract,
-+  libGL,
-+  libarchive,
-+  libxcb,
-+  libxkbcommon,
-+  ludusavi,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+  p7zip,
-+  pciutils,
-+  perl,
-+  pkg-config,
-+  procps,
-+  pulseaudio,
-+  rustPlatform,
-+  sqlite,
-+  udev,
-+  umu-launcher,
-+  unzip,
-+  versionCheckHook,
-+  vulkan-loader,
-+  vulkan-tools,
-+  wayland,
-+  webkitgtk_4_1,
-+  wrapGAppsHook3,
-+  writableTmpDirAsHomeHook,
-+  xdg-utils,
-+  yt-dlp,
-+  zenity,
-+  zstd,
-+  withWebLogin ? true, # If false, Xbox login does not work
++  irori-unwrapped,
++  steam,
++  extraEnv ? { },
++  extraLibraries ? pkgs: [ ],
++  extraPkgs ? pkgs: [ ],
++  extraProfile ? "",
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "irori-unwrapped";
-+  version = "1.5.0";
++steam.buildRuntimeEnv {
++  inherit (irori-unwrapped) version;
++  inherit extraProfile;
 +
-+  __structuredAttrs = true;
++  pname = "irori";
 +
-+  src = fetchFromGitHub {
-+    owner = "irori-app";
-+    repo = "irori";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qF/UEF8fWWn3VsfYwM1jvsCbq5WHvqXng6wT/loPmRo=";
-+  };
++  # FUSE can't mount inside bwrap
++  extraEnv = {
++    APPIMAGE_EXTRACT_AND_RUN = "1";
++  }
++  // extraEnv;
 +
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    pkg-config
-+  ]
-+  ++ lib.optionals withWebLogin [ wrapGAppsHook3 ];
-+
-+  buildInputs = [
-+    fontconfig
-+    freetype
-+    libxcb
-+    libxkbcommon
-+    sqlite
-+    udev
-+    zstd
-+  ]
-+  ++ lib.optionals withWebLogin [
-+    glib-networking
-+    gtk3
-+    webkitgtk_4_1
-+  ];
-+
-+  cargoHash = "sha256-JyQsjijLPBiXzw81E6vO+CjjMrqayX/sGTf5ArBI2Gg=";
-+
-+  nativeCheckInputs = [
-+    perl
-+    procps
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  checkFlags = [
-+    "--skip=sync::tests::syncs_with_another_device_through_a_folder"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 packaging/irori.desktop -t $out/share/applications
-+    install -Dm644 packaging/irori.svg -t $out/share/icons/hicolor/scalable/apps
-+    install -Dm644 packaging/irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
-+    install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml -t $out/share/metainfo
++  extraInstallCommands = ''
++    ln -s ${irori-unwrapped}/share $out/share
 +  '';
 +
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
++  extraLibraries =
++    pkgs:
++    with pkgs;
++    [
++      alsa-lib
++      cups
++      dbus
++      fontconfig
++      freetype
++      glib
++      gnutls
++      gst_all_1.gst-libav
++      gst_all_1.gst-plugins-bad
++      gst_all_1.gst-plugins-base
++      gst_all_1.gst-plugins-good
++      gst_all_1.gst-plugins-ugly
++      gst_all_1.gstreamer
++      krb5
++      libpulseaudio
++      libusb1
++      libv4l
++      libxcomposite
++      libxcursor
++      libxi
++      libxinerama
++      libxkbcommon
++      libxrandr
++      libxrender
++      libxxf86vm
++      ocl-icd
++      sdl2-compat
++    ]
++    ++ extraLibraries pkgs;
 +
-+  postFixup = ''
-+    patchelf --add-rpath ${
-+      lib.makeLibraryPath [
-+        libGL
-+        vulkan-loader
-+        wayland
-+      ]
-+    } $out/bin/irori
-+    wrapProgram $out/bin/irori \
-+      --prefix PATH : ${
-+        lib.makeBinPath (
-+          [
-+            aria2 # BitTorrent downloads
-+            bubblewrap # per-game sandbox
-+            cabextract # winetricks
-+            curl # winetricks
-+            desktop-file-utils # shortcuts
-+            ffmpeg # videos
-+            fuse-overlayfs # mod overlays
-+            grim # screenshots
-+            innoextract # GOG Windows offline installers
-+            libarchive # .rar mods
-+            ludusavi # save backups
-+            p7zip # winetricks
-+            pciutils # system info
-+            pulseaudio # volume controls (pactl)
-+          ]
-+          ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-+            umu-launcher # Proton games
-+          ]
-+          ++ [
-+            unzip # GOG Linux offline installers, winetricks
-+            vulkan-tools # system info
-+            xdg-utils # opening links, irori:// and nxm:// handlers
-+            yt-dlp # trailers
-+            zenity # winetricks
-+          ]
-+        )
-+      }
-+    ${lib.optionalString withWebLogin "wrapGApp $out/bin/irori-sign-in"}
-+  '';
++  extraPkgs = pkgs: [ irori-unwrapped ] ++ extraPkgs pkgs;
++  privateTmp = false;
++  runScript = lib.getExe irori-unwrapped;
 +
-+  cargoBuildFlags = [ "--package=irori" ] ++ lib.optionals withWebLogin [ "--package=irori-sign-in" ];
-+  cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
-+
-+  checkType = "ci";
-+  dontWrapGApps = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
-+    longDescription = ''
-+      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
-+      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
-+      built in, so Windows games need no extra setup. x86 programs need an x86 emulator
-+      registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
-+      for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.
-+    '';
-+    homepage = "https://irori.app";
-+    changelog = "https://github.com/irori-app/irori/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "irori";
++  meta = irori-unwrapped.meta // {
++    platforms = [ "x86_64-linux" ];
 +  };
-+})
++}
