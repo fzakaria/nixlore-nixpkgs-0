@@ -1,17 +1,34 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "mkdir700" <mkdir700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages: set runpath on nvidia_drv.so
-Date: Mon, 30 Nov 2026 13:22:00 +0000
-Message-ID: <595555.r6112906715@nixpkgs.nixlore.dev>
-In-Reply-To: <595555@nixpkgs.nixlore.dev>
-References: <595555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uniclipboard: init at 2.3.0
+Date: Mon, 30 Nov 2026 13:22:14 +0000
+Message-ID: <595529.c7279746792@nixpkgs.nixlore.dev>
+In-Reply-To: <595529@nixpkgs.nixlore.dev>
+References: <595529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595555#pullrequestreview-6112906715
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595529#issuecomment-7279746792
+X-GitHub-Login: mkdir700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595529`
+Commit: `3156195b3bf7554f5f6d5c8e7be6203a6905071d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- uniclipboard
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- uniclipboard
