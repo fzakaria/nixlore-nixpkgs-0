@@ -1,49 +1,38 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocqPackages.mathcomp-analysis: 1.19.0 -> 1.20.0
-Date: Mon, 30 Nov 2026 07:47:37 +0000
-Message-ID: <595450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.mathcomp-infotheo: 0.9.9 -> 0.9.10
+Date: Mon, 30 Nov 2026 07:47:38 +0000
+Message-ID: <595450.patch.23004e065103@nixpkgs.nixlore.dev>
+In-Reply-To: <595450@nixpkgs.nixlore.dev>
+References: <595450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595450/commits/23004e0651035809c447fa941ab840247421eaf3
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595450
-base-commit: 2ce3f39174c7362db6c9fe0e0040f1b697c03352
+ pkgs/development/rocq-modules/mathcomp-infotheo/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix b/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
+index 3c2b7921b694..cb5ec78a290b 100644
+--- a/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
++++ b/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
+@@ -33,6 +33,7 @@
+     lib.switch
+       [ coq.coq-version mathcomp-analysis.version ]
+       [
++        (case (range "9.1" "9.3") (isGe "1.20") "0.9.10")
+         (case (range "9.1" "9.3") (isGe "1.19") "0.9.9")
+         (case (range "9.1" "9.2") (isGe "1.18") "0.9.8")
+         (case (range "9.0" "9.1") (isGe "1.12") "0.9.7")
+@@ -50,6 +51,7 @@
+         (case (range "8.15" "8.16") (range "0.5.4" "0.6.5") "0.5.1")
+       ]
+       null;
++  release."0.9.10".hash = "sha256-P4kqqnSlCThQ8OO4N8S5HBEmYeBe63NaNNm2HWJcGo0=";
+   release."0.9.9".hash = "sha256-QyyDxzcLBZGaruXrdRJ/jk3Vio7BYJr9B5TsAIOgZ5M=";
+   release."0.9.8".hash = "sha256-yo+r8RC02a8r3nDpFe5mO+q1qTrdHXKPMDxyFCf+A1k=";
+   release."0.9.7".hash = "sha256-cmkBh2vw02R/UivGqaEpg89LMGR/i5Q14IEZDhjFA+Y=";
