@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.3.5 -> 2.3.6
-Date: Mon, 30 Nov 2026 16:53:57 +0000
-Message-ID: <595473.c7285401556@nixpkgs.nixlore.dev>
-In-Reply-To: <595473@nixpkgs.nixlore.dev>
-References: <595473@nixpkgs.nixlore.dev>
+Subject: Re: sublime4: openssl-1.1.1w is marked as insecure
+Date: Mon, 30 Nov 2026 16:56:13 +0000
+Message-ID: <595459.c7285460805@nixpkgs.nixlore.dev>
+In-Reply-To: <595459@nixpkgs.nixlore.dev>
+References: <595459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595473#issuecomment-7285401556
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595459#issuecomment-7285460805
+X-GitHub-Login: yodaldevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #595664
+This was known when OpenSSL 1.1.1 was marked as insecure. https://github.com/NixOS/nixpkgs/issues/210452
+
+OpenSSL 1.1.1 has already been dropped as a dependency for Sublime Text 4. https://github.com/NixOS/nixpkgs/pull/531298
