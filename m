@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.19.1 -> 0.20.0-dev.2
-Date: Mon, 30 Nov 2026 21:40:31 +0000
-Message-ID: <595496.merged.1796074831@nixpkgs.nixlore.dev>
-In-Reply-To: <595496@nixpkgs.nixlore.dev>
-References: <595496@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wivrn_26.9_=E2=86=92_26.11?=
+Date: Mon, 30 Nov 2026 21:42:12 +0000
+Message-ID: <595532.c7292774816@nixpkgs.nixlore.dev>
+In-Reply-To: <595532@nixpkgs.nixlore.dev>
+References: <595532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595496
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595532#issuecomment-7292774816
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aa902a4220827ddc28a39a7e1de50ef5a9ad811.
+Was already pushed to master branch in [#594886]. And is in nixpkgs-unstable, just wait a moment for it to get into nixos-unstable
