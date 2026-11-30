@@ -1,39 +1,24 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawarich: enable strictDeps, structuredAttrs
-Date: Mon, 30 Nov 2026 16:54:59 +0000
-Message-ID: <595606.r6116597481@nixpkgs.nixlore.dev>
-In-Reply-To: <595606@nixpkgs.nixlore.dev>
-References: <595606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] matrix-authentication-service: 1.29.0 -> 1.30.0
+Date: Mon, 30 Nov 2026 16:55:02 +0000
+Message-ID: <595666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595606#pullrequestreview-6116597481
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #595515.
 
-LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I'll investigate the unreproducibility too, I was not aware. Not sure if it's fixable
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595606 --tests`
-Commit: `bc9ef4024982d70320e2869837e871e932973e17`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- dawarich.tests.dawarich
-
-  ✅ 1 package built:
-
-- dawarich
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/595666
+base-commit: a67551432bad53d07356881d971c378f3445b1a9
