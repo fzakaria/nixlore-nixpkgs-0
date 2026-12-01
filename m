@@ -1,15 +1,16 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.generators.toGitINI: nested attribute using "a.b" as name is silently ignored when a.b exists
-Date: Tue, 01 Dec 2026 15:39:22 +0000
-Message-ID: <595677.closed.1796139562@nixpkgs.nixlore.dev>
-In-Reply-To: <595677@nixpkgs.nixlore.dev>
-References: <595677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.generators.toGitINI: merge nested attributes from both forms
+Date: Tue, 01 Dec 2026 15:39:53 +0000
+Message-ID: <595681.c7316297776@nixpkgs.nixlore.dev>
+In-Reply-To: <595681@nixpkgs.nixlore.dev>
+References: <595681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595677
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595681#issuecomment-7316297776
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.11`:
+- #596151
