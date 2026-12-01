@@ -1,12 +1,12 @@
 From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/24] fpm: add ostruct and logger gems
-Date: Tue, 01 Dec 2026 15:05:25 +0000
-Message-ID: <596139.patch.61ecefb10b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/24] _3llo: add readline gem
+Date: Tue, 01 Dec 2026 15:05:26 +0000
+Message-ID: <596139.patch.aa651d428e80@nixpkgs.nixlore.dev>
 In-Reply-To: <596139@nixpkgs.nixlore.dev>
 References: <596139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/61ecefb10b2318c5f018adaea6b396c9646d7fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/aa651d428e808bede921f810d35e638cd07874a0
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,79 +14,92 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/fp/fpm/Gemfile      |  2 ++
- pkgs/by-name/fp/fpm/Gemfile.lock |  4 ++++
- pkgs/by-name/fp/fpm/gemset.nix   | 20 ++++++++++++++++++++
- 3 files changed, 26 insertions(+)
+ pkgs/by-name/_3/_3llo/Gemfile      |  1 +
+ pkgs/by-name/_3/_3llo/Gemfile.lock |  6 ++++++
+ pkgs/by-name/_3/_3llo/gemset.nix   | 32 ++++++++++++++++++++++++++++++
+ 3 files changed, 39 insertions(+)
 
-diff --git a/pkgs/by-name/fp/fpm/Gemfile b/pkgs/by-name/fp/fpm/Gemfile
-index 17ed0a0cb2af..705ed433a91e 100644
---- a/pkgs/by-name/fp/fpm/Gemfile
-+++ b/pkgs/by-name/fp/fpm/Gemfile
-@@ -1,3 +1,5 @@
+diff --git a/pkgs/by-name/_3/_3llo/Gemfile b/pkgs/by-name/_3/_3llo/Gemfile
+index 7ad7c5aab15a..f9fa4ae5e98d 100644
+--- a/pkgs/by-name/_3/_3llo/Gemfile
++++ b/pkgs/by-name/_3/_3llo/Gemfile
+@@ -1,2 +1,3 @@
  source 'https://rubygems.org'
- 
- gem 'fpm'
-+gem 'ostruct'
-+gem 'logger'
-diff --git a/pkgs/by-name/fp/fpm/Gemfile.lock b/pkgs/by-name/fp/fpm/Gemfile.lock
-index ab4520e7bdd8..7151978f4c56 100644
---- a/pkgs/by-name/fp/fpm/Gemfile.lock
-+++ b/pkgs/by-name/fp/fpm/Gemfile.lock
-@@ -15,7 +15,9 @@ GEM
-       rexml
-       stud
-     insist (1.0.0)
-+    logger (1.7.0)
-     mustache (0.99.8)
-+    ostruct (0.6.3)
-     pleaserun (0.0.32)
-       cabin (> 0)
-       clamp
-@@ -31,6 +33,8 @@ PLATFORMS
+ gem '3llo', '1.3.1'
++gem 'readline'
+diff --git a/pkgs/by-name/_3/_3llo/Gemfile.lock b/pkgs/by-name/_3/_3llo/Gemfile.lock
+index 76926d648aff..1d4ffe8f0662 100644
+--- a/pkgs/by-name/_3/_3llo/Gemfile.lock
++++ b/pkgs/by-name/_3/_3llo/Gemfile.lock
+@@ -3,8 +3,13 @@ GEM
+   specs:
+     3llo (1.3.1)
+       tty-prompt (~> 0.20)
++    io-console (0.9.5)
+     pastel (0.8.0)
+       tty-color (~> 0.5)
++    readline (0.0.4)
++      reline
++    reline (0.7.0)
++      io-console (~> 0.5)
+     tty-color (0.6.0)
+     tty-cursor (0.7.1)
+     tty-prompt (0.23.1)
+@@ -22,6 +27,7 @@ PLATFORMS
  
  DEPENDENCIES
-   fpm
-+  logger
-+  ostruct
+   3llo (= 1.3.1)
++  readline
  
  BUNDLED WITH
-    2.6.2
-diff --git a/pkgs/by-name/fp/fpm/gemset.nix b/pkgs/by-name/fp/fpm/gemset.nix
-index 877c7eafe1b5..070d4b4059bb 100644
---- a/pkgs/by-name/fp/fpm/gemset.nix
-+++ b/pkgs/by-name/fp/fpm/gemset.nix
-@@ -78,6 +78,16 @@
+    2.2.33
+diff --git a/pkgs/by-name/_3/_3llo/gemset.nix b/pkgs/by-name/_3/_3llo/gemset.nix
+index dc13928c4b9d..03ec7543b89e 100644
+--- a/pkgs/by-name/_3/_3llo/gemset.nix
++++ b/pkgs/by-name/_3/_3llo/gemset.nix
+@@ -10,6 +10,16 @@
      };
-     version = "1.0.0";
+     version = "1.3.1";
    };
-+  logger = {
++  io-console = {
 +    groups = [ "default" ];
 +    platforms = [ ];
 +    source = {
 +      remotes = [ "https://rubygems.org" ];
-+      sha256 = "00q2zznygpbls8asz5knjvvj2brr3ghmqxgr83xnrdj4rk3xwvhr";
++      sha256 = "1m8lcj26n7qchw21iaafk96mzsqj8b6kjnr455k430269jzrppc3";
 +      type = "gem";
 +    };
-+    version = "1.7.0";
++    version = "0.9.5";
 +  };
-   mustache = {
+   pastel = {
+     dependencies = [ "tty-color" ];
+     groups = [ "default" ];
+@@ -21,6 +31,28 @@
+     };
+     version = "0.8.0";
+   };
++  readline = {
++    dependencies = [ "reline" ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0shxkj3kbwl43rpg490k826ibdcwpxiymhvjnsc85fg2ggqywf31";
++      type = "gem";
++    };
++    version = "0.0.4";
++  };
++  reline = {
++    dependencies = [ "io-console" ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0gaq2lc463ap1srz7y5kh2p4dxazs7vjrpiby58d9yfvan72s0av";
++      type = "gem";
++    };
++    version = "0.7.0";
++  };
+   tty-color = {
      groups = [ "default" ];
      platforms = [ ];
-@@ -88,6 +98,16 @@
-     };
-     version = "0.99.8";
-   };
-+  ostruct = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "04nrir9wdpc4izqwqbysxyly8y7hsfr4fsv69rw91lfi9d5fv8lm";
-+      type = "gem";
-+    };
-+    version = "0.6.3";
-+  };
-   pleaserun = {
-     dependencies = [
-       "cabin"
