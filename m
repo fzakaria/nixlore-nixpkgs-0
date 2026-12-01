@@ -1,40 +1,49 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jupyterlab-server: disable test broken by tornado 6.6
-Date: Tue, 01 Dec 2026 16:08:10 +0000
-Message-ID: <596160.patch.38f594ba2769@nixpkgs.nixlore.dev>
-In-Reply-To: <596160@nixpkgs.nixlore.dev>
-References: <596160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netboxPlugins.netbox-spatial-lens: init at 0.7.0
+Date: Tue, 01 Dec 2026 16:09:07 +0000
+Message-ID: <596161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596160/commits/38f594ba2769d69159af0dc46925d083a300a587
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596161
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_themes_handler constructs an HTTPServerRequest without start_line,
-which emits a DeprecationWarning since tornado 6.6. The test suite turns
-warnings into errors, so the test fails. Runtime behaviour is unaffected.
+## Things done
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/jupyterlab-server/default.nix            | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
-index b091c9a92abf..de8828aaa951 100644
---- a/pkgs/development/python-modules/jupyterlab-server/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
-@@ -83,6 +83,12 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_translation_api.py"
-   ];
- 
-+  disabledTests = [
-+    # Constructs an HTTPServerRequest without start_line, which emits a
-+    # DeprecationWarning since tornado 6.6; the test suite turns warnings into errors
-+    "test_themes_handler"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/596161
+base-commit: 4067408d5f2fede3b90cacf873d82293193003cc
