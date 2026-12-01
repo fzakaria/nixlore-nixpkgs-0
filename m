@@ -1,51 +1,105 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qca-swiss-army-knife: init at 0-unstable-2026-11-26
-Date: Tue, 01 Dec 2026 12:04:47 +0000
-Message-ID: <596081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qca-swiss-army-knife: init at 0-unstable-2026-11-26
+Date: Tue, 01 Dec 2026 12:04:48 +0000
+Message-ID: <596081.patch.b31512c13a78@nixpkgs.nixlore.dev>
+In-Reply-To: <596081@nixpkgs.nixlore.dev>
+References: <596081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596081/commits/b31512c13a78feb882a7f67d1e591f727aa6f49d
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is useful for building custom firmware (for example, linux-firmware may not include some files, thus requiring building custom calibrations) and probably will be used in nixos-hardware for upcoming X2 Elite laptops which currently lack OEM firmware and require workarounds like this: https://github.com/dmfrpro/glymur-hardware/blob/main/packages/zenbook-ux3607oa-ath12k-firmware/package.nix
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596081
-base-commit: 0b86240f339d50c1caf6445bbd06085bf4304bfe
+ .../qc/qca-swiss-army-knife/package.nix       | 80 +++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/qc/qca-swiss-army-knife/package.nix
+
+diff --git a/pkgs/by-name/qc/qca-swiss-army-knife/package.nix b/pkgs/by-name/qc/qca-swiss-army-knife/package.nix
+new file mode 100644
+index 000000000000..2d60acb4e919
+--- /dev/null
++++ b/pkgs/by-name/qc/qca-swiss-army-knife/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  libpciaccess,
++  perl,
++  pkg-config,
++  python3,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qca-swiss-army-knife";
++  version = "0-unstable-2026-11-26";
++
++  src = fetchFromGitHub {
++    owner = "qualcomm";
++    repo = "qca-swiss-army-knife";
++    rev = "52c32927aeef054b9aec78501c2386868c2956a3";
++    hash = "sha256-07oFyiUgwxihB3G5E9Ixx/tNNne1CHUlZgoJ/obEYUs=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/tools/edump";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  env.NIX_CFLAGS_COMPILE = "-Wno-return-mismatch";
++
++  nativeBuildInputs = [
++    autoreconfHook
++    perl
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [ libpciaccess ];
++
++  postPatch = ''
++    chmod -R u+w ..
++    patchShebangs ..
++    substituteInPlace ../halregdump/Makefile ../initvals/Makefile \
++      --replace-fail 'gcc ' '$(CC) '
++  '';
++
++  configureFlags = [ "CFLAGS=-std=gnu17" ];
++
++  postBuild = ''
++    make -C ../halregdump CC="$CC"
++    make -C ../initvals CC="$CC"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    make install
++    install -Dm755 ../halregdump/hal-reg-dump -t $out/bin
++    install -Dm755 ../initvals/initvals -t $out/bin
++
++    for tool in ../scripts/ath*/*; do
++      install -Dm755 "$tool" -T "$out/bin/$(basename "$tool")"
++    done
++
++    install -Dm644 ../../tracing/plugins/*.py -t $out/share/qca-swiss-army-knife/tracing/plugins
++    install -Dm644 ../../README ../../LICENSE -t $out/share/doc/qca-swiss-army-knife
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Utilities for Qualcomm Atheros wireless driver development";
++    homepage = "https://github.com/qualcomm/qca-swiss-army-knife";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ dmfrpro ];
++    platforms = lib.platforms.linux;
++  };
++})
