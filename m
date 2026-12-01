@@ -1,26 +1,30 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: disable failing Darwin test
-Date: Tue, 01 Dec 2026 20:57:06 +0000
-Message-ID: <575809.rc4760880525@nixpkgs.nixlore.dev>
-In-Reply-To: <575809.patch.951d897e4746@nixpkgs.nixlore.dev>
-References: <575809@nixpkgs.nixlore.dev> <575809.patch.951d897e4746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.22.0
+Date: Tue, 01 Dec 2026 23:03:05 +0000
+Message-ID: <575651.rc4762275657@nixpkgs.nixlore.dev>
+In-Reply-To: <575651.patch.78e558a3a38f@nixpkgs.nixlore.dev>
+References: <575651@nixpkgs.nixlore.dev> <575651.patch.78e558a3a38f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575809#discussion_r4760880525
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4762275657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-> @@ -85,6 +85,11 @@ stdenv.mkDerivation (finalAttrs: {
->      testArgs+=(-xrepo::init::extended_1)
->      testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
->  
-> +    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
-> +      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
-> +    ''}
+> diff --git a/pkgs/by-name/me/mediawiki-mcp-server/package.nix b/pkgs/by-name/me/mediawiki-mcp-server/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    owner = "ProfessionalWiki";
+> +    repo = "MediaWiki-MCP-Server";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-0WV3J7yA33ajH5BtvX7uEndRUEnooJQU2oGiWYtKcbQ=";
+> +  };
 > +
+> +  nativeBuildInputs = [
+> +    jq # needed for preBuild
 
-Silly question. Could a Linux rebuild be avoided if this empty line was removed?
+```suggestion
+    jq
+```
+that is obvious
