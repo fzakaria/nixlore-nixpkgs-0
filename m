@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: enable strictDeps, enable structuredAttrs
-Date: Tue, 01 Dec 2026 05:37:03 +0000
-Message-ID: <595500.merged.1796103423@nixpkgs.nixlore.dev>
-In-Reply-To: <595500@nixpkgs.nixlore.dev>
-References: <595500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: unmaintain
+Date: Tue, 01 Dec 2026 05:42:56 +0000
+Message-ID: <595497.c7302059888@nixpkgs.nixlore.dev>
+In-Reply-To: <595497@nixpkgs.nixlore.dev>
+References: <595497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595500
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#issuecomment-7302059888
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f343aca0d68e555fa5b2c69b5869d193815f5d85.
+> > [@RanEigen](https://github.com/RanEigen) [@n0099](https://github.com/n0099) [@silicalet](https://github.com/silicalet)我看到你最近为这个软件包做出了贡献，你是否愿意采用这个软件包？
+> 
+> Sorry,I can't adopt this package .It is a pity that the upstream don't take the nixos and nixpkgs into consideration.It will be so difficult to maintain the package.I have to be pessimistic for its future in nixos,if it can't get the help of upstream.I maybe give up it too soon.
+
+Yeah, the service is implemented in an imperative way, which makes it hard to adapt to nixos.
