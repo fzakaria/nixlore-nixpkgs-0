@@ -1,15 +1,25 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/87] gyroflow: 1.7.0 -> 1.7.1 (#594861)
-Date: Tue, 01 Dec 2026 15:29:09 +0000
-Message-ID: <596149.patch.e8c790e3412e@nixpkgs.nixlore.dev>
-In-Reply-To: <596149@nixpkgs.nixlore.dev>
-References: <596149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: fix version scripts and enable tests
+Date: Tue, 01 Dec 2026 15:29:10 +0000
+Message-ID: <596145.rc4756510987@nixpkgs.nixlore.dev>
+In-Reply-To: <596145.rc4756468205@nixpkgs.nixlore.dev>
+References: <596145@nixpkgs.nixlore.dev> <596145.rc4756468205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/e8c790e3412ea80190f150dd09d1bd3e7733ac5d
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#discussion_r4756510987
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e8c790e3412ea80190f150dd09d1bd3e7733ac5d is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
+> @@ -77,9 +99,7 @@ buildDotnetModule.override
+>            -e 's|-maxcpucount:"\$maxCpuFlag"||')"
+>      '';
+>  
+> -    # due to the comments above in fetchFromGitHub, tests are now broken
+> -    # reenable them when that's fixed
+> -    # doCheck = true;
+> +    doCheck = true;
+
+we all have been bamboozled
