@@ -1,15 +1,17 @@
-From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intellij-idea-oss: 2026.1.5.2 -> 2026.3.0.1 and pycharm-oss: 2026.1.5.2 -> 2026.3.0.2
-Date: Tue, 01 Dec 2026 10:31:46 +0000
-Message-ID: <595990.closed.1796121106@nixpkgs.nixlore.dev>
-In-Reply-To: <595990@nixpkgs.nixlore.dev>
-References: <595990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.34.0 -> 1.34.1
+Date: Tue, 01 Dec 2026 10:32:29 +0000
+Message-ID: <595998.r6129478047@nixpkgs.nixlore.dev>
+In-Reply-To: <595998@nixpkgs.nixlore.dev>
+References: <595998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595990
-X-GitHub-Login: CharliePrm88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595998#pullrequestreview-6129478047
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
