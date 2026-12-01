@@ -1,56 +1,49 @@
 From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] perlPackages.CryptSMIME: init at 0.34
-Date: Tue, 01 Dec 2026 10:43:52 +0000
-Message-ID: <596052.patch.96b41113337d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] perlPackages.ArchiveZipSimpleZip: init at 1.002
+Date: Tue, 01 Dec 2026 10:43:53 +0000
+Message-ID: <596052.patch.c2b913c22a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <596052@nixpkgs.nixlore.dev>
 References: <596052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596052/commits/96b41113337dad79e5fb4932ea737aad7eaf80ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596052/commits/c2b913c22a2f2556e63e82394685f50618a7eb36
 X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 34 ++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ pkgs/top-level/perl-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6aef417fc904..5d150fddb813 100644
+index 5d150fddb813..c1e4d28a0ac2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7667,6 +7667,40 @@ with self;
+@@ -1846,6 +1846,33 @@ with self;
      };
    };
  
-+  CryptSMIME = buildPerlPackage {
-+    pname = "Crypt-SMIME";
-+    version = "0.34";
++  ArchiveZipSimpleZip = buildPerlPackage {
++    pname = "Archive-Zip-SimpleZip";
++    version = "1.002";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MI/MIKAGE/Crypt-SMIME-0.34.tar.gz";
-+      hash = "sha256-o0DqZpNW9KAGCMbR7xQcEM4Q3OAjLpdv6Nt58W/W5TU=";
++      url = "mirror://cpan/authors/id/P/PM/PMQS/Archive-Zip-SimpleZip-1.002.tar.gz";
++      hash = "sha256-dPPy4zbEtSl3U5i70OmrP0ACCzcwtc5th6wNq6umr2Q=";
 +    };
-+    nativeBuildInputs = [
-+      ExtUtilsCChecker
-+      ExtUtilsPkgConfig
-+      buildPackages.pkg-config
-+    ];
-+    buildInputs = [
-+      pkgs.openssl
++    propagatedBuildInputs = [
++      IOCompress
 +    ];
 +    checkInputs = [
-+      TaintUtil
-+      TestException
 +      TestPod
-+      TestPodCoverage
-+      TestTaint
++      TestCPANMeta
++      TestCPANMetaJSON
 +    ];
 +    strictDeps = true;
 +    __structuredAttrs = true;
 +    meta = {
-+      description = "S/MIME message signing, verification, encryption and decryption";
-+      homepage = "https://metacpan.org/pod/Crypt::SMIME";
++      homepage = "https://github.com/pmqs/Archive-Zip-SimpleZip";
++      description = "Read and Write Zip Archives";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -58,6 +51,6 @@ index 6aef417fc904..5d150fddb813 100644
 +    };
 +  };
 +
-   CryptSmbHash = buildPerlPackage {
-     pname = "Crypt-SmbHash";
-     version = "0.12";
+   AstroFITSHeader = buildPerlModule {
+     pname = "Astro-FITS-Header";
+     version = "3.09";
