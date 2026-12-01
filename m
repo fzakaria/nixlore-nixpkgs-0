@@ -1,73 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: unbreak packages on darwin (1/8)
-Date: Tue, 01 Dec 2026 10:02:30 +0000
-Message-ID: <596021.c7307579306@nixpkgs.nixlore.dev>
-In-Reply-To: <596021@nixpkgs.nixlore.dev>
-References: <596021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] higan: fix darwin build, fix updateScript
+Date: Tue, 01 Dec 2026 10:03:10 +0000
+Message-ID: <596039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021#issuecomment-7307579306
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596039
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Darwin now builds and runs games properly.
+Fixes date in latest unstable version and skip the rolling "nightly" tag.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Assisted-by: Claude Code (claude-opus-5-5)
 
-Command: `nixpkgs-review pr 596021`
-Commit: [`7ca9a03181e587971358c80a1b15c3e5227eb35f`](https://github.com/NixOS/nixpkgs/commit/7ca9a03181e587971358c80a1b15c3e5227eb35f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ca9a03181e587971358c80a1b15c3e5227eb35f..pull/596021/head))
-Merge: [`ad6182510d2dfb5f548d6cb377cceacbc9f99f40`](https://github.com/NixOS/nixpkgs/commit/ad6182510d2dfb5f548d6cb377cceacbc9f99f40)
+## Things done
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46620350332/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 17 packages failed to build:
-
-- maigret
-- pyhanko-cli
-- python313Packages.fuzzytm
-- python313Packages.lida
-- python313Packages.matplotlib-venn
-- python313Packages.pyfume
-- python313Packages.pyhanko
-- python313Packages.simpful
-- python313Packages.xhtml2pdf
-- python314Packages.fuzzytm
-- python314Packages.lida
-- python314Packages.matplotlib-venn
-- python314Packages.pyfume
-- python314Packages.pyhanko
-- python314Packages.simpful
-- python314Packages.xhtml2pdf
-- zim
-:white_check_mark: 13 packages built:
-
-- pass-secret-service
-- pypass
-- python313Packages.hmmlearn
-- python313Packages.kestra
-- python313Packages.pypass
-- python313Packages.pysmbc
-- python313Packages.trytond
-- python314Packages.hmmlearn
-- python314Packages.kestra
-- python314Packages.pypass
-- python314Packages.pysmbc
-- python314Packages.trytond
-- trytond
+GitHub: https://github.com/NixOS/nixpkgs/pull/596039
+base-commit: b29df482d521a3a52cb3d2eae1180bab2c5fe35b
