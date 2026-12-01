@@ -1,49 +1,82 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <euai@euoi.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netboxPlugins.netbox-vcenter-server: init at 0.9.3
-Date: Tue, 01 Dec 2026 16:07:39 +0000
-Message-ID: <596159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netboxPlugins.netbox-vcenter-server: init at 0.9.3
+Date: Tue, 01 Dec 2026 16:07:40 +0000
+Message-ID: <596159.patch.044cdeaada1f@nixpkgs.nixlore.dev>
+In-Reply-To: <596159@nixpkgs.nixlore.dev>
+References: <596159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596159/commits/044cdeaada1f84efbc201f8375f9074ae854f808
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596159
-base-commit: d53b1da0b17fd0ddf53d95656882839241e36568
+ .../plugins/netbox-vcenter-server/package.nix | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix
+
+diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix
+new file mode 100644
+index 000000000000..5f8fa93e279c
+--- /dev/null
++++ b/pkgs/by-name/ne/netbox/plugins/netbox-vcenter-server/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  pyvmomi,
++  netbox,
++  python,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "netbox-vcenter-server";
++  version = "0.9.3";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "sieteunoseis";
++    repo = "netbox-vcenter-server";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-qOD1jO2t5qrTRzhUjBvPe17JLgfbOHz04S6VGEEGx50=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    pyvmomi
++  ];
++
++  nativeCheckInputs = [
++    netbox
++  ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [
++    "netbox_vcenter"
++  ];
++
++  passthru.pluginName = "netbox_vcenter";
++
++  meta = {
++    description = "NetBox plugin for viewing and importing VMs from VMware vCenter";
++    homepage = "https://github.com/sieteunoseis/netbox-vcenter-server";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ _1000101 ];
++    platforms = lib.platforms.linux;
++  };
++})
