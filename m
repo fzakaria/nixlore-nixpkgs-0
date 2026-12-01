@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marc55s" <Marc55s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stakk: 3.0.9 -> 3.0.10
-Date: Tue, 01 Dec 2026 21:21:50 +0000
-Message-ID: <596253.c7326141011@nixpkgs.nixlore.dev>
-In-Reply-To: <596253@nixpkgs.nixlore.dev>
-References: <596253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wamr: 2.4.4 -> 2.4.6
+Date: Tue, 01 Dec 2026 21:25:48 +0000
+Message-ID: <596245.r6140434816@nixpkgs.nixlore.dev>
+In-Reply-To: <596245@nixpkgs.nixlore.dev>
+References: <596245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596253#issuecomment-7326141011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596245#pullrequestreview-6140434816
+X-GitHub-Login: Marc55s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@voidlily wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: voidlily is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: voidlily is a maintainer of all touched packages on the master branch.
+Reviewed the version bump and the separate updateScript commit.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- Ran nixpkgs-review: built on x86_64-linux, no new failures.
+- Tested the package: `iwasm --version` works correctly.
+- Checked the diff: version and hash match the upstream tag, meta unchanged.
+- Tested the updateScript locally: the `--version-regex` only matches release tags (WAMR-x.y.z) and picks up the version correctly.
+
+LGTM.
+
+Reviewed-by: Marc55s <Marc55s@users.noreply.github.com>
