@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] `haskellPackages.hadolint`: fix build on GHC 9.12 via jailbreaks
-Date: Tue, 01 Dec 2026 13:46:16 +0000
-Message-ID: <596114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.spdx: jailbreak for Cabal-syntax 3.14
+Date: Tue, 01 Dec 2026 13:46:17 +0000
+Message-ID: <596114.patch.5947de1c28cc@nixpkgs.nixlore.dev>
+In-Reply-To: <596114@nixpkgs.nixlore.dev>
+References: <596114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596114/commits/5947de1c28cc15dfb07bc32b6e0d1b07f44af3be
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596044.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 95dedeaeb18a4df357e58d075b52943ce2073733)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596114
-base-commit: 7e518333acbe74f3bdcff5f63e417df268b37691
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7e4840d703b8..e7604c030ae9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -354,6 +354,10 @@ with haskellLib;
+   # https://codeberg.org/fgaz/changelog-d/pulls/27
+   changelog-d = doJailbreak super.changelog-d;
+ 
++  # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
++  # https://github.com/phadej/spdx/issues/64
++  spdx = doJailbreak super.spdx;
++
+   # network < 3.2.8
+   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
+   iserv-proxy = doJailbreak super.iserv-proxy;
