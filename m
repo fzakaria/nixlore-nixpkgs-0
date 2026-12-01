@@ -1,21 +1,21 @@
-From: "darkyzhou" <darkyzhou@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: fix loongarch64-linux build
-Date: Mon, 30 Nov 2026 16:30:45 +0000
-Message-ID: <591421.c7284787362@nixpkgs.nixlore.dev>
-In-Reply-To: <591421@nixpkgs.nixlore.dev>
-References: <591421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/continuwuity: remove user & group options
+Date: Tue, 01 Dec 2026 11:10:06 +0000
+Message-ID: <591420.r6130056194@nixpkgs.nixlore.dev>
+In-Reply-To: <591420@nixpkgs.nixlore.dev>
+References: <591420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591421#issuecomment-7284787362
-X-GitHub-Login: darkyzhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591420#pullrequestreview-6130056194
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe this is related to LoongArch Electron builds having [`link_pulseaudio = true`](https://github.com/darkyzhou/electron/blob/a6e85a3c0e9ff8fd4508a9b6f31d1cd47d006aa0/build/args/release.gn#L40)?
+iirc we want a static user, otherwise we have to take the performance penalty of chown-ing the database every time the unit is started
 
-Yes, that's the cause.
+Also, `User`/`Group` are still used even if they exist, and `DynamicUser` implicitly enables other options too.
+See `systemd.exec(5)`:
+> [...] **The user and group name to use may be configured via User= and Group= (see above).** If these options are not used and dynamic user/group allocation is enabled for a unit, the name of the dynamic  user/group  is implicitly derived from the unit name. If the unit name without the type suffix qualifies as valid user name it is used directly,  otherwise  a  name incorporating  a  hash  of it is used. **If a statically allocated user or group of the configured name already exists, it is used and no dynamic  user/group  is  allocated.** [...]
 
-In `electron-loong64`, `link_pulseaudio = true` was carried over from the distro Chromium build flags we originally based `build/args/release.gn` on. Unlike upstream Electron, which leave it at the default `false` and `dlopen()` `libpulse.so.0`, my loong64 build ends up with a `DT_NEEDED` entry for `libpulse.so.0`.
-
-I'll drop `link_pulseaudio = true` and audit the other extra GN flags against upstream Electron for future `electron-loong64` releases. In the meantime, I think adding `libpulseaudio` to `buildInputs` on `loongarch64-linux` here makes sense to unbreak existing VSCodium releases.
+Requesting changes just to make sure this doesn't get merged accidentally, but feel free to dismiss if what I said was wrong 😅
