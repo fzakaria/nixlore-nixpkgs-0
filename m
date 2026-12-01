@@ -1,44 +1,41 @@
 From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] perlPackages.TestTaint: init at 1.08
-Date: Tue, 01 Dec 2026 10:43:50 +0000
-Message-ID: <596052.patch.250317eef3cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] perlPackages.TaintUtil: Init at 0.08
+Date: Tue, 01 Dec 2026 10:43:51 +0000
+Message-ID: <596052.patch.c09340044282@nixpkgs.nixlore.dev>
 In-Reply-To: <596052@nixpkgs.nixlore.dev>
 References: <596052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596052/commits/250317eef3cb55a7bfac58824ef5106ea3d1e322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596052/commits/c09340044282ec993c1f2ddc3b41b74c0ceefd02
 X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2d6f9753fc33..dea5f5bf8ff9 100644
+index dea5f5bf8ff9..6aef417fc904 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -35799,6 +35799,28 @@ with self;
+@@ -35821,6 +35821,25 @@ with self;
      };
    };
  
-+  TestTaint = buildPerlPackage {
-+    pname = "Test-Taint";
-+    version = "1.08";
++  TaintUtil = buildPerlPackage {
++    pname = "Taint-Util";
++    version = "0.08";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PE/PETDANCE/Test-Taint-1.08.tar.gz";
-+      hash = "sha256-XVlNQlc1LJN4UCTGOqCntz2RLOypYRzZdc6DqrAhqX0=";
++      url = "mirror://cpan/authors/id/A/AV/AVAR/Taint-Util-0.08.tar.gz";
++      hash = "sha256-eAR8ZSN+5MokUb2LRJNtsJo0o5JQA+zPQlW81/3Zdow=";
 +    };
-+    checkInputs = [
-+      TestPod
-+      TestPodCoverage
-+    ];
 +    strictDeps = true;
 +    __structuredAttrs = true;
 +    meta = {
-+      description = "Checks for taintedness of variables";
++      homepage = "https://metacpan.org/pod/Taint::Util";
++      description = "Test for and flip the taint flag without regex matches or eval";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
