@@ -1,83 +1,45 @@
 From: "Pinguin" <linux@cj-k.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/miniupnpd: use miniupnpd-nftables and enable nftables by default
-Date: Tue, 01 Dec 2026 02:08:31 +0000
-Message-ID: <595907.patch.0f1e2795335b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/tests/bittorrent: fix raisecondition transmission not ready, fetch torrent with curl
+Date: Tue, 01 Dec 2026 02:08:32 +0000
+Message-ID: <595907.patch.af18215d9922@nixpkgs.nixlore.dev>
 In-Reply-To: <595907@nixpkgs.nixlore.dev>
 References: <595907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595907/commits/0f1e2795335b2d36bedecb20f5619d77f90567b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595907/commits/af18215d9922d2a288f30e813614e0d2d8493167
 X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/miniupnpd.nix | 37 +++++--------------
- 1 file changed, 9 insertions(+), 28 deletions(-)
+ nixos/tests/bittorrent.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/miniupnpd.nix b/nixos/modules/services/networking/miniupnpd.nix
-index c723ff16d3cd..2d26b4d6388b 100644
---- a/nixos/modules/services/networking/miniupnpd.nix
-+++ b/nixos/modules/services/networking/miniupnpd.nix
-@@ -18,18 +18,12 @@ let
-       listening_ip=${range}
-     '') cfg.internalIPs}
- 
--    ${lib.optionalString (firewall == "nftables") ''
--      upnp_table_name=miniupnpd
--      upnp_nat_table_name=miniupnpd
--    ''}
-+    upnp_table_name=miniupnpd
-+    upnp_nat_table_name=miniupnpd
- 
-     ${cfg.appendConfig}
-   '';
--  firewall = if config.networking.nftables.enable then "nftables" else "iptables";
--  miniupnpd = pkgs.miniupnpd.override { inherit firewall; };
--  firewallScripts = lib.optionals (firewall == "iptables") (
--    [ "iptables" ] ++ lib.optional (config.networking.enableIPv6) "ip6tables"
--  );
-+  miniupnpd = pkgs.miniupnpd-nftables;
- in
- {
-   options = {
-@@ -75,24 +69,8 @@ in
-   };
- 
-   config = mkIf cfg.enable {
--    networking.firewall.extraCommands = lib.mkIf (firewallScripts != [ ]) (
--      builtins.concatStringsSep "\n" (
--        map (fw: ''
--          EXTIF=${cfg.externalInterface} ${pkgs.bash}/bin/bash -x ${miniupnpd}/etc/miniupnpd/${fw}_init.sh
--        '') firewallScripts
--      )
--    );
--
--    networking.firewall.extraStopCommands = lib.mkIf (firewallScripts != [ ]) (
--      builtins.concatStringsSep "\n" (
--        map (fw: ''
--          EXTIF=${cfg.externalInterface} ${pkgs.bash}/bin/bash -x ${miniupnpd}/etc/miniupnpd/${fw}_removeall.sh
--        '') firewallScripts
--      )
--    );
--
--    networking.nftables = lib.mkIf (firewall == "nftables") {
--      # see nft_init in ${miniupnpd-nftables}/etc/miniupnpd
-+    networking.nftables = {
-+      enable = lib.mkDefault true;
-       tables.miniupnpd = {
-         family = "inet";
-         # The following is omitted because it's expected that the firewall is to be responsible for it.
-@@ -123,7 +101,10 @@ in
- 
-     systemd.services.miniupnpd = {
-       description = "MiniUPnP daemon";
--      after = [ "network.target" ];
-+      after = [
-+        "network.target"
-+        "nftables.service"
-+      ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
-         ExecStart = "${miniupnpd}/bin/miniupnpd -f ${configFile}";
+diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
+index 11758605a4eb..d21156b59bad 100644
+--- a/nixos/tests/bittorrent.nix
++++ b/nixos/tests/bittorrent.nix
+@@ -176,7 +176,9 @@ in
+       tracker.wait_for_unit("httpd")
+       client1.systemctl("start network-online.target")
+       client1.wait_for_unit("network-online.target")
+-      client1.succeed("transmission-remote --add http://${externalTrackerAddress}/test.torrent >&2 &")
++      client1.wait_for_unit("transmission")
++      client1.succeed("curl -fsSL http://${externalTrackerAddress}/test.torrent -o /tmp/test.torrent")
++      client1.succeed("transmission-remote --add /tmp/test.torrent")
+       client1.wait_for_file("${download-dir}/test.tar.bz2")
+       client1.succeed(
+           "cmp ${download-dir}/test.tar.bz2 ${file}"
+@@ -189,8 +191,10 @@ in
+       # the first client created a NAT hole in the router.
+       client2.systemctl("start network-online.target")
+       client2.wait_for_unit("network-online.target")
++      client2.wait_for_unit("transmission")
++      client2.succeed("curl -fsSL http://${externalTrackerAddress}/test.torrent -o /tmp/test.torrent")
+       client2.succeed(
+-          "transmission-remote --add http://${externalTrackerAddress}/test.torrent --no-portmap --no-dht >&2 &"
++          "transmission-remote --add /tmp/test.torrent --no-portmap --no-dht"
+       )
+       client2.wait_for_file("${download-dir}/test.tar.bz2")
+       client2.succeed(
