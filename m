@@ -1,35 +1,24 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] python3Packages.lxml: 6.0.2 -> 6.1.0
-Date: Tue, 01 Dec 2026 16:04:51 +0000
-Message-ID: <596144.c7317001650@nixpkgs.nixlore.dev>
-In-Reply-To: <596144@nixpkgs.nixlore.dev>
-References: <596144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] ghc: 9.12.5-rc4 -> 9.12.5-rc5
+Date: Tue, 01 Dec 2026 16:05:09 +0000
+Message-ID: <596158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596144#issuecomment-7317001650
-X-GitHub-Login: Noi0103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596158
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.11`, triggered by a label in #593520.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 596144 --package gitMinimal --package gnulib --package python3Packages.filelock --package python3Packages.lxml --package python3Packages.feedgen --package gnutls --package python3Packages.et-xmlfile --package python3Packages.hatch-vcs --package python3Packages.defusedxml`
-Commit: `33411ea364fdb003c75fab865252a23bd9f36c51`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- gitMinimal
-- python3Packages.et-xmlfile
-- python3Packages.feedgen
-- python3Packages.filelock
-- python3Packages.hatch-vcs
-- python3Packages.lxml
-- python3Packages.defusedxml
-- gnulib
-- gnutls
+GitHub: https://github.com/NixOS/nixpkgs/pull/596158
+base-commit: 8d1e955449d69ea109ceea2675c07452fc32490a
