@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] firefly-iii: 6.7.9 -> 6.7.14
-Date: Tue, 01 Dec 2026 16:55:02 +0000
-Message-ID: <596166.c7318448827@nixpkgs.nixlore.dev>
-In-Reply-To: <596166@nixpkgs.nixlore.dev>
-References: <596166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] firefly-iii-data-importer: 2.3.5 -> 2.3.8
+Date: Tue, 01 Dec 2026 16:55:03 +0000
+Message-ID: <596168.c7318449287@nixpkgs.nixlore.dev>
+In-Reply-To: <596168@nixpkgs.nixlore.dev>
+References: <596168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596166#issuecomment-7318448827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596168#issuecomment-7318449287
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
