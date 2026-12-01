@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] criu: 4.3 -> 4.3.1
-Date: Tue, 01 Dec 2026 00:21:07 +0000
-Message-ID: <595876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] criu: 4.3 -> 4.3.1
+Date: Tue, 01 Dec 2026 00:21:08 +0000
+Message-ID: <595876.patch.758ae0e5e47a@nixpkgs.nixlore.dev>
+In-Reply-To: <595876@nixpkgs.nixlore.dev>
+References: <595876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595876/commits/758ae0e5e47adcd39d25ad79e31c480645ed423f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595397.
+https://github.com/checkpoint-restore/criu/releases/tag/v4.3.1
+https://github.com/checkpoint-restore/criu/compare/v4.3...v4.3.1
+https://github.com/checkpoint-restore/criu/security/advisories/GHSA-7ww7-53q2-wrwx
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f80c6ebb48bcc6a7a1df41b2e0f7d7ef796420c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595876
-base-commit: 5e6d6541adaf29d4240dd1b6cb02c608ae05e351
+ pkgs/by-name/cr/criu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cr/criu/package.nix b/pkgs/by-name/cr/criu/package.nix
+index 57231ec6164a..9c6758912e23 100644
+--- a/pkgs/by-name/cr/criu/package.nix
++++ b/pkgs/by-name/cr/criu/package.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "criu";
+-  version = "4.3";
++  version = "4.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "checkpoint-restore";
+     repo = "criu";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+wh5rAgp0TmYxSCL9UPrTwVCLMUEogRn8cTaiNJeH28=";
++    hash = "sha256-u26Uzz50nTkSDn3QK+I8qhzt8Wo+sGvkJ1R6/+ggj3M=";
+   };
+ 
+   enableParallelBuilding = true;
