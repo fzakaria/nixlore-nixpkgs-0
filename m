@@ -1,12 +1,12 @@
 From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] serverspec: add logger gem
-Date: Tue, 01 Dec 2026 15:05:46 +0000
-Message-ID: <596139.patch.5fae6cbe6d8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] showoff: add logger gem
+Date: Tue, 01 Dec 2026 15:05:47 +0000
+Message-ID: <596139.patch.284f97aba7d1@nixpkgs.nixlore.dev>
 In-Reply-To: <596139@nixpkgs.nixlore.dev>
 References: <596139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/5fae6cbe6d8bf6ecd8405957ba502923644df028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/284f97aba7d1a9d5125a782a246f06a0bb1db4dd
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/se/serverspec/Gemfile      |  1 +
- pkgs/by-name/se/serverspec/Gemfile.lock |  2 ++
- pkgs/by-name/se/serverspec/gemset.nix   | 10 ++++++++++
+ pkgs/by-name/sh/showoff/Gemfile      |  1 +
+ pkgs/by-name/sh/showoff/Gemfile.lock |  2 ++
+ pkgs/by-name/sh/showoff/gemset.nix   | 10 ++++++++++
  3 files changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/se/serverspec/Gemfile b/pkgs/by-name/se/serverspec/Gemfile
-index 97bc14a34e9f..b7f8f93edbc3 100644
---- a/pkgs/by-name/se/serverspec/Gemfile
-+++ b/pkgs/by-name/se/serverspec/Gemfile
-@@ -1,2 +1,3 @@
- source 'https://rubygems.org'
- gem 'serverspec'
+diff --git a/pkgs/by-name/sh/showoff/Gemfile b/pkgs/by-name/sh/showoff/Gemfile
+index f25b166e154d..6318926cf0b8 100644
+--- a/pkgs/by-name/sh/showoff/Gemfile
++++ b/pkgs/by-name/sh/showoff/Gemfile
+@@ -4,3 +4,4 @@ gem 'showoff'
+ gem "rexml", "~> 3.4"
+ 
+ gem "pdfkit", "~> 0.8.7"
 +gem 'logger'
-diff --git a/pkgs/by-name/se/serverspec/Gemfile.lock b/pkgs/by-name/se/serverspec/Gemfile.lock
-index 0cb8e0b64470..0e69e0c0352f 100644
---- a/pkgs/by-name/se/serverspec/Gemfile.lock
-+++ b/pkgs/by-name/se/serverspec/Gemfile.lock
-@@ -3,6 +3,7 @@ GEM
-   specs:
-     base64 (0.3.0)
-     diff-lcs (1.6.2)
+diff --git a/pkgs/by-name/sh/showoff/Gemfile.lock b/pkgs/by-name/sh/showoff/Gemfile.lock
+index 13f4cbf0e269..fa80ddea6f28 100644
+--- a/pkgs/by-name/sh/showoff/Gemfile.lock
++++ b/pkgs/by-name/sh/showoff/Gemfile.lock
+@@ -21,6 +21,7 @@ GEM
+     iso-639 (0.3.8)
+       csv
+     json (2.11.3)
 +    logger (1.7.0)
-     multi_json (1.21.1)
-     net-scp (4.1.0)
-       net-ssh (>= 2.6.5, < 8.0.0)
-@@ -41,6 +42,7 @@ PLATFORMS
+     mini_portile2 (2.8.8)
+     mustermann (2.0.2)
+       ruby2_keywords (~> 0.0.1)
+@@ -75,6 +76,7 @@ PLATFORMS
    ruby
  
  DEPENDENCIES
 +  logger
-   serverspec
- 
- BUNDLED WITH
-diff --git a/pkgs/by-name/se/serverspec/gemset.nix b/pkgs/by-name/se/serverspec/gemset.nix
-index 387dbd1f82a1..5a7d7ca0aa9b 100644
---- a/pkgs/by-name/se/serverspec/gemset.nix
-+++ b/pkgs/by-name/se/serverspec/gemset.nix
-@@ -19,6 +19,16 @@
+   pdfkit (~> 0.8.7)
+   rexml (~> 3.4)
+   showoff
+diff --git a/pkgs/by-name/sh/showoff/gemset.nix b/pkgs/by-name/sh/showoff/gemset.nix
+index fbda14752da3..263efc45f5b9 100644
+--- a/pkgs/by-name/sh/showoff/gemset.nix
++++ b/pkgs/by-name/sh/showoff/gemset.nix
+@@ -138,6 +138,16 @@
      };
-     version = "1.6.2";
+     version = "2.11.3";
    };
 +  logger = {
 +    groups = [ "default" ];
@@ -65,6 +66,6 @@ index 387dbd1f82a1..5a7d7ca0aa9b 100644
 +    };
 +    version = "1.7.0";
 +  };
-   multi_json = {
+   mini_portile2 = {
      groups = [ "default" ];
      platforms = [ ];
