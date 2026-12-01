@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynmeagps: 1.1.9 -> 1.2.0
-Date: Tue, 01 Dec 2026 11:49:33 +0000
-Message-ID: <596072.patch.38600d21de91@nixpkgs.nixlore.dev>
-In-Reply-To: <596072@nixpkgs.nixlore.dev>
-References: <596072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-mixer: 3.2.4 -> 3.2.6
+Date: Tue, 01 Dec 2026 11:50:33 +0000
+Message-ID: <596057.r6130668357@nixpkgs.nixlore.dev>
+In-Reply-To: <596057@nixpkgs.nixlore.dev>
+References: <596057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596072/commits/38600d21de919248eccd127ebac9980854d0de59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596057#pullrequestreview-6130668357
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynmeagps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pynmeagps/default.nix b/pkgs/development/python-modules/pynmeagps/default.nix
-index 4a4ff94819c9..efb194134c34 100644
---- a/pkgs/development/python-modules/pynmeagps/default.nix
-+++ b/pkgs/development/python-modules/pynmeagps/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pynmeagps";
--  version = "1.1.9";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "semuconsulting";
-     repo = "pynmeagps";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VT+08xXO1u+Y/UKjdYURinGOiXBO1Ix887owajDpolY=";
-+    hash = "sha256-XCEuU+ORrKQFkO283A+Q6jUunDXf/RFsCRkWGUW7sRg=";
-   };
- 
-   build-system = [ setuptools ];
+The two fixes were applied as https://github.com/libsdl-org/SDL_mixer/commit/0d6fb163d8241a9f0e2271694f6166114cd6bfad and https://github.com/libsdl-org/SDL_mixer/commit/4ec5609ba8eb495cf59c7e6ba507be5a5d5fad80 respectively
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
