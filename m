@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tango-database: 5.29 -> 5.31
-Date: Tue, 01 Dec 2026 22:38:42 +0000
-Message-ID: <596316.patch.f0e15bfc39b8@nixpkgs.nixlore.dev>
-In-Reply-To: <596316@nixpkgs.nixlore.dev>
-References: <596316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] grafana: 13.3.1 -> 13.3.2; fix CVE-2026-107561, CVE-2026-88960
+Date: Tue, 01 Dec 2026 22:39:37 +0000
+Message-ID: <596302.c7328159421@nixpkgs.nixlore.dev>
+In-Reply-To: <596302@nixpkgs.nixlore.dev>
+References: <596302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596316/commits/f0e15bfc39b867dbc09f05e3a64e6a7d1b355b5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596302#issuecomment-7328159421
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tango-database/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tango-database/package.nix b/pkgs/by-name/ta/tango-database/package.nix
-index aee11cc52709..670eae78b176 100644
---- a/pkgs/by-name/ta/tango-database/package.nix
-+++ b/pkgs/by-name/ta/tango-database/package.nix
-@@ -17,14 +17,14 @@
- # See $out/share/tango/db/create_db.sh
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tango-database";
--  version = "5.29";
-+  version = "5.31";
- 
-   src = fetchFromGitLab {
-     owner = "tango-controls";
-     repo = "TangoDatabase";
-     tag = "Database-Release-${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-oKihVbsFXcduCWZo8EU89IWMyMsdJaxVCMXBbGvNT+U=";
-+    hash = "sha256-nuIYP12i5etbkxR/Uf28rM1/RlnFVtWUyovCTfDk03Q=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596302 --tests`
+Commit: `6495af3d800666f35ffd46797921ead0d8bad509`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- grafana.tests.grafana.provision
+- grafana.tests.grafana.basic
+
+  ✅ 1 package built:
+
+- grafana
