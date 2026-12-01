@@ -1,83 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytoolconfig: modernize
-Date: Tue, 01 Dec 2026 07:59:40 +0000
-Message-ID: <596001.patch.e73fa499d03c@nixpkgs.nixlore.dev>
-In-Reply-To: <596001@nixpkgs.nixlore.dev>
-References: <596001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2026-11-25 -> 2026-11-30
+Date: Tue, 01 Dec 2026 08:02:32 +0000
+Message-ID: <596002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596001/commits/e73fa499d03c2446e721c65a681e4f16e2409500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596002
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytoolconfig/default.nix    | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-11-25...2026-11-30
 
-diff --git a/pkgs/development/python-modules/pytoolconfig/default.nix b/pkgs/development/python-modules/pytoolconfig/default.nix
-index 3830d4f848ea..521a030d5805 100644
---- a/pkgs/development/python-modules/pytoolconfig/default.nix
-+++ b/pkgs/development/python-modules/pytoolconfig/default.nix
-@@ -15,7 +15,7 @@
-   tabulate,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pytoolconfig";
-   version = "1.4.0";
-   pyproject = true;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "bagel897";
-     repo = "pytoolconfig";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-n1eajQQNCAQ8BJuDw4TzSGNjgT3YVTVw5HkyZsB0GlU=";
-   };
- 
-@@ -32,9 +32,7 @@ buildPythonPackage rec {
-     "doc"
-   ];
- 
--  env.PDM_PEP517_SCM_VERSION = version;
--
--  nativeBuildInputs = [
-+  build-system = [
-     pdm-backend
- 
-     # docs
-@@ -43,9 +41,9 @@ buildPythonPackage rec {
-     sphinx-rtd-theme
-     sphinxHook
-   ]
--  ++ optional-dependencies.doc;
-+  ++ finalAttrs.passthru.optional-dependencies.doc;
- 
--  propagatedBuildInputs = [ packaging ];
-+  dependencies = [ packaging ];
- 
-   optional-dependencies = {
-     validation = [ pydantic ];
-@@ -61,16 +59,16 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   meta = {
-     description = "Python tool configuration";
-     homepage = "https://github.com/bagel897/pytoolconfig";
--    changelog = "https://github.com/bagel897/pytoolconfig/releases/tag/v${version}";
-+    changelog = "https://github.com/bagel897/pytoolconfig/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [
-       fab
-       hexa
-     ];
-   };
--}
-+})
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596002
+base-commit: 6b2e3b028e4e294788d54c98b37d7fae13c1c3c6
