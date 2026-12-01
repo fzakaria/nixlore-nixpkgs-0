@@ -1,33 +1,33 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/87] nixos/pelican-wings: update OOM killer note in docs
-Date: Tue, 01 Dec 2026 15:29:17 +0000
-Message-ID: <596149.patch.3d979a56d567@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/87] haskellPackages.language-docker: jailbreak for time 1.14
+Date: Tue, 01 Dec 2026 15:29:18 +0000
+Message-ID: <596149.patch.5e68fa497a66@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/3d979a56d567634326a6a08ef007e9beb413629a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/5e68fa497a6611ff192f15557ded9ce66a508961
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/pelican-wings.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/misc/pelican-wings.md b/nixos/modules/services/misc/pelican-wings.md
-index 9c762c839642..a4bbff8745c7 100644
---- a/nixos/modules/services/misc/pelican-wings.md
-+++ b/nixos/modules/services/misc/pelican-wings.md
-@@ -39,8 +39,8 @@ The `secretConfigurationFile` option has to be set to the absolute path of a fil
- To use Podman instead of Docker as container backend you can simply change [](#opt-services.pelican-wings.containerBackend) to `"podman"`.
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e7604c030ae9..7aacb54b7d0e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -358,6 +358,10 @@ with haskellLib;
+   # https://github.com/phadej/spdx/issues/64
+   spdx = doJailbreak super.spdx;
  
- :::note
--If you do so, keep the OOM killer enabled on every server.
--Podman uses cgroup v2, which can't disable it, so a server with the OOM killer disabled fails to install or start with cannot disable OOM killer with cgroupv2.
-+If you do so, keep the OOM killer enabled on every server. Podman uses cgroup v2, which can't disable it.
-+From pelican-wings version 1.0.0-rc.4 onward the OOM killer is automatically enabled internally if Podman is used as the container backend.
- :::
- 
- More information to this topic can be found [here](https://pelican.dev/docs/wings/optional-config#running-on-podman).
++  # 2026-12-01: Allow time >= 1.14
++  # https://github.com/hadolint/language-docker/issues/121
++  language-docker = doJailbreak super.language-docker;
++
+   # network < 3.2.8
+   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
+   iserv-proxy = doJailbreak super.iserv-proxy;
