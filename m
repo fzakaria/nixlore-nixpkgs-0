@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomato-c: 1.3.2 -> 1.4.0
-Date: Tue, 01 Dec 2026 14:51:34 +0000
-Message-ID: <595687.merged.1796136694@nixpkgs.nixlore.dev>
-In-Reply-To: <595687@nixpkgs.nixlore.dev>
-References: <595687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.36.1 -> 1.37.0
+Date: Tue, 01 Dec 2026 14:58:26 +0000
+Message-ID: <595704.c7315129937@nixpkgs.nixlore.dev>
+In-Reply-To: <595704@nixpkgs.nixlore.dev>
+References: <595704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595704#issuecomment-7315129937
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eea17c3006be2345ce08bf47412185c2bdb388d.
+Do they need to be merged around the same time?
