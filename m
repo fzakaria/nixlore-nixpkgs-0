@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] vampire: 5.1.0 -> 5.1.2
-Date: Tue, 01 Dec 2026 09:36:05 +0000
-Message-ID: <596032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vampire: 5.1.0 -> 5.1.2
+Date: Tue, 01 Dec 2026 09:36:06 +0000
+Message-ID: <596032.patch.fa9a02b5e7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <596032@nixpkgs.nixlore.dev>
+References: <596032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596032/commits/fa9a02b5e7bf7a6582b3cb005693c3531769cfb7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594526.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0fb8fc2c2fb17bff8ff838f1251a0501f1b096eb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596032
-base-commit: 3fdd4fc17f987c7eff63ee7f0bc376e8eb90e495
+ pkgs/by-name/va/vampire/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/va/vampire/package.nix b/pkgs/by-name/va/vampire/package.nix
+index 55601ae57f04..6bb1ce27ec27 100644
+--- a/pkgs/by-name/va/vampire/package.nix
++++ b/pkgs/by-name/va/vampire/package.nix
+@@ -20,7 +20,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vampire";
+-  version = "5.1.0";
++  version = "5.1.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "vprover";
+     repo = "vampire";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zPE2GmaHupBhyPEZFcoRADzClPKYydlJ74dNkyQpJa8=";
++    hash = "sha256-ct8frl086sa7RzrywA5RlqyYlTxKEZoQ9lzREOS3NtE=";
+     fetchSubmodules = true;
+   };
+ 
