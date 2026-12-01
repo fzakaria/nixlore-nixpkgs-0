@@ -1,48 +1,44 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/87] hedgedoc: 1.12.0 -> 1.12.3
-Date: Tue, 01 Dec 2026 15:28:33 +0000
-Message-ID: <596149.patch.8c10034f4b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/87] datadog-pup: 2.5.2 -> 2.7.3
+Date: Tue, 01 Dec 2026 15:28:34 +0000
+Message-ID: <596149.patch.9a77697fcc66@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/8c10034f4b4a28f5b386e654b167ccfa2922c64e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/9a77697fcc661fb368f16651ada7d6820a233cad
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hedgedoc/hedgedoc/releases/tag/1.12.3
 ---
- pkgs/by-name/he/hedgedoc/package.nix | 6 +++---
+ pkgs/by-name/da/datadog-pup/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
-index 0a73c3c2f2c7..36de8a8f1a6d 100644
---- a/pkgs/by-name/he/hedgedoc/package.nix
-+++ b/pkgs/by-name/he/hedgedoc/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
+index d677c336157a..c9e1ea723b5b 100644
+--- a/pkgs/by-name/da/datadog-pup/package.nix
++++ b/pkgs/by-name/da/datadog-pup/package.nix
+@@ -15,7 +15,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hedgedoc";
--  version = "1.12.0";
-+  version = "1.12.3";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "datadog-pup";
+-  version = "2.5.2";
++  version = "2.7.3";
  
-   src = fetchFromGitHub {
-     owner = "hedgedoc";
-     repo = "hedgedoc";
-     tag = finalAttrs.version;
--    hash = "sha256-sKmy80FO5cp2aKoirtzaPmf2IqTn5yLUkbakIZMa5aQ=";
-+    hash = "sha256-QeFhPGqjtOf0a+WNrAgYLteXFxZNxL8h9kNQ8bFaC30=";
+   __structuredAttrs = true;
  
-     # Remove after https://github.com/hedgedoc/hedgedoc/commit/6e6536df1b7b8e1ad30a0929be5b851eef98029f is released
-     postFetch = ''
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-OywEJNs1DwUnPPjW2CzEYKhfHz03EcSEJ1PUWx8DGUI=";
-+    hash = "sha256-OQWk8nkQq4++SapiiXcrtUfsR3tcnxT0G8kHGXNX1RE=";
+@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "DataDog";
+     repo = "pup";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZUmxodD1he2KwGqHgP6uKFsrSjVfS/8VVNsPk6V3HQQ=";
++    hash = "sha256-ZM3z9pWpbLewqrBdWCp4+myailrJf4NOo7QT4hGHH9Y=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-/pJH+ECuPB10oW0ugWK0W9Zws+0FGIbyIA/SrVEHF/A=";
++  cargoHash = "sha256-VYYkwZ4bOoSUWr7XFFpc/485VUuNg4ABtr1te5bWiNA=";
+ 
+   postPatch = ''
+     # Set SSL_CERT_FILE again after clearing the environment in this test, otherwise it fails
