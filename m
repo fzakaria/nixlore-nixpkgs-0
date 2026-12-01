@@ -1,34 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridline: init at 0.7.8
-Date: Tue, 01 Dec 2026 23:44:20 +0000
-Message-ID: <595777.c7329714902@nixpkgs.nixlore.dev>
-In-Reply-To: <595777@nixpkgs.nixlore.dev>
-References: <595777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 2.0.0-assets -> 2.1.0
+Date: Tue, 01 Dec 2026 23:46:20 +0000
+Message-ID: <595709.r6142261482@nixpkgs.nixlore.dev>
+In-Reply-To: <595709@nixpkgs.nixlore.dev>
+References: <595709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595777#issuecomment-7329714902
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595709#pullrequestreview-6142261482
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+Thanks for the PR.
 
-Command: `nixpkgs-review pr 595777`
-Commit: [`84b9061b16dfcab41a00623c8838871023b13aa5`](https://github.com/NixOS/nixpkgs/commit/84b9061b16dfcab41a00623c8838871023b13aa5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84b9061b16dfcab41a00623c8838871023b13aa5..pull/595777/head))
-Merge: [`28cd81d0994867d40e1982ff2713474595d28624`](https://github.com/NixOS/nixpkgs/commit/28cd81d0994867d40e1982ff2713474595d28624)
+Changes look good.  The recursion limit thing has to do with the new trait solver.  From the comments in the tuwunel code, I get the feeling they're waiting for upstream rustc to improve this somehow.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46766680603/attempts/1
+I tested by building and running nixos tests locally on x86_64.
 
----
-### `x86_64-linux`
+I also deployed to my aarch64 server, checked that it started fine, and checked that I can send and receive messages in NeoChat on desktop and Element X on Android.
 
-  :white_check_mark: 1 package built:
+I will say I feel like the build is getting significantly heavier with every release.  I think it took me 10h to compile on aarch64 under binfmt-qemu where it took me only 6h for 2.0 and it used to take 4h back in the early days of 1.X.  We might have to make a tuwunel-small package soon with the just thing sthat are reasonable to test manually and trust upstream to test full tuwunel.
 
-- gridline
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Reviewed-by: scvalex <scvalex@users.noreply.github.com>
