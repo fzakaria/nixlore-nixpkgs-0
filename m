@@ -1,15 +1,17 @@
-From: "ByteZ1337" <ByteZ1337@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.inc: init at 0.117.0
-Date: Tue, 01 Dec 2026 19:20:42 +0000
-Message-ID: <596193.closed.1796152842@nixpkgs.nixlore.dev>
-In-Reply-To: <596193@nixpkgs.nixlore.dev>
-References: <596193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.17.2 -> 0.17.3
+Date: Tue, 01 Dec 2026 19:47:44 +0000
+Message-ID: <596178.r6138797434@nixpkgs.nixlore.dev>
+In-Reply-To: <596178@nixpkgs.nixlore.dev>
+References: <596178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596193
-X-GitHub-Login: ByteZ1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596178#pullrequestreview-6138797434
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: DmitrySkibitsky <DmitrySkibitsky@users.noreply.github.com>
