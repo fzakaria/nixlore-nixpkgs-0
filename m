@@ -1,16 +1,15 @@
-From: "faleh2562-max" <faleh2562-max@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.m2000: 0-unstable-2026-08-21 -> 0-unstable-2026-10-31
-Date: Tue, 01 Dec 2026 01:11:13 +0000
-Message-ID: <582786.c7297192878@nixpkgs.nixlore.dev>
-In-Reply-To: <582786@nixpkgs.nixlore.dev>
-References: <582786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: add libraries needed for Remote Play Together to Steam environment
+Date: Tue, 01 Dec 2026 16:54:58 +0000
+Message-ID: <582780.c7318446911@nixpkgs.nixlore.dev>
+In-Reply-To: <582780@nixpkgs.nixlore.dev>
+References: <582780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582786#issuecomment-7297192878
-X-GitHub-Login: faleh2562-max
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582780#issuecomment-7318446911
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Command: nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'
-Commit: 2b250e39494e642d88839bee86a00a1846cb87c2
+Superceded by #595075
