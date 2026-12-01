@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huawei-lte-api: 2.0.1 -> 3.0.0
-Date: Tue, 01 Dec 2026 11:20:56 +0000
-Message-ID: <595511.c7309515735@nixpkgs.nixlore.dev>
-In-Reply-To: <595511@nixpkgs.nixlore.dev>
-References: <595511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mhabit: 1.26.7+180 -> 1.27.25+214
+Date: Tue, 01 Dec 2026 11:49:14 +0000
+Message-ID: <595533.c7310191433@nixpkgs.nixlore.dev>
+In-Reply-To: <595533@nixpkgs.nixlore.dev>
+References: <595533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595511#issuecomment-7309515735
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595533#issuecomment-7310191433
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Thanks for clarifying.  I apologize for the redundant comments and won't post them anymore in the future.
+This PR contains the `native_natural_sort` fix from #558471 which is necessary to get the mhabit version in unstable working again.
