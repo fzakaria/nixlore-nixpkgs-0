@@ -1,80 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: gimp: out-of-bounds read in psd alpha channel arrays in add_merged_image
-Date: Tue, 01 Dec 2026 20:52:08 +0000
-Message-ID: <596259@nixpkgs.nixlore.dev>
+Subject: Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?"
+Date: Tue, 01 Dec 2026 20:52:24 +0000
+Message-ID: <596260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596260
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3743)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3744)
 
-## [CVE-2026-138781](https://tracker.security.nixos.org/suggestions/by-id/81013) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-138781))
+## [CVE-2026-120362](https://tracker.security.nixos.org/suggestions/by-id/81087) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120362))
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+**Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?"**
+Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?".
 
-**Gimp: gimp: out-of-bounds read in psd alpha channel arrays in add_merged_image**
-A flaw was found in the file-psd plugin in GIMP. Incorrect bounds checks when loading PSD alpha channel metadata can cause an out-of-bounds read. Opening a crafted PSD file can crash the application and may allow arbitrary code execution.
+The formatter treats any display name or group name containing "=?" as an RFC 2047 encoded word and writes it without quoting or escaping. A name such as "=? <admin@example.com>, x" is emitted as address-list syntax.
+
+An attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.
 
 ### References
 
-- [RHBZ#2586075](https://bugzilla.redhat.com/show_bug.cgi?id=2586075) (`x_refsource_REDHAT`, `issue-tracking`)
-- https://access.redhat.com/security/cve/CVE-2026-138781 (`x_refsource_REDHAT`, `vdb-entry`)
-- https://gitlab.gnome.org/GNOME/gimp/-/work_items/17021
-- https://gitlab.gnome.org/GNOME/gimp/-/commit/7a5814cf73a6cde176d1ed9c104504fa18b9c5a3
+- http://www.openwall.com/lists/oss-security/2026/11/30/2
+- https://metacpan.org/release/PALI/Email-Address-XS-1.06/changes (`release-notes`)
+- https://metacpan.org/release/PALI/Email-Address-XS-1.06/diff/PALI/Email-Address-XS-1.05
 
 ## Affected packages
 
-- `gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimp2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp2+in%3Atitle))
-  - 2.10.38@release-26.05
-- `gimp3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimpPlugins.gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimpPlugins.gimp+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimp-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp-with-plugins+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-- `gimp2Plugins.gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp2Plugins.gimp+in%3Atitle))
-  - 2.10.38@release-26.05
-- `gimp2-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp2-with-plugins+in%3Atitle))
-  - 2.10.38@release-26.05
-- `gimp3-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3-with-plugins+in%3Atitle))
-  - 3.2.8@master
-  - 3.0.8@release-26.05
-  - 3.2.8@release-26.11
-
-## Affected package maintainers
-
-@jtojnar, @bddvlpr
+- `perlPackages.EmailAddressXS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.EmailAddressXS+in%3Atitle))
+  - 1.05@master
+  - 1.05@release-26.05
+  - 1.05@release-26.11
+- `perl5Packages.EmailAddressXS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.EmailAddressXS+in%3Atitle))
+  - 1.05@master
+  - 1.05@release-26.05
+  - 1.05@release-26.11
 
 # Next steps
 
@@ -82,4 +44,4 @@ A flaw was found in the file-psd plugin in GIMP. Incorrect bounds checks when lo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596259
+GitHub: https://github.com/NixOS/nixpkgs/issues/596260
