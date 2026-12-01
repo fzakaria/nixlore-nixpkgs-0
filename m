@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.7.1 -> 1.7.2
-Date: Sun, 22 Nov 2026 21:28:18 +0000
-Message-ID: <562542.c7086074723@nixpkgs.nixlore.dev>
-In-Reply-To: <562542@nixpkgs.nixlore.dev>
-References: <562542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblk: init at 0-unstable-2026-06-30
+Date: Tue, 01 Dec 2026 21:03:56 +0000
+Message-ID: <562370.r6140125104@nixpkgs.nixlore.dev>
+In-Reply-To: <562370@nixpkgs.nixlore.dev>
+References: <562370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562542#issuecomment-7086074723
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562370#pullrequestreview-6140125104
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #591863
+Approved.
+
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
