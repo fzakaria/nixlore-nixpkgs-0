@@ -1,51 +1,57 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] viceroy: 0.22.0 -> 0.23.0
-Date: Tue, 01 Dec 2026 19:25:38 +0000
-Message-ID: <596227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viceroy: 0.22.0 -> 0.23.0
+Date: Tue, 01 Dec 2026 19:25:39 +0000
+Message-ID: <596227.patch.4f6784d60243@nixpkgs.nixlore.dev>
+In-Reply-To: <596227@nixpkgs.nixlore.dev>
+References: <596227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596227/commits/4f6784d602437ec57004957a5550fcf43159837d
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/fastly/viceroy/compare/v0.22.0...v0.23.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596227
-base-commit: 23d94a9f46eeac01d341f3cb54cf9f59405c19a2
+ pkgs/by-name/vi/viceroy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/vi/viceroy/package.nix b/pkgs/by-name/vi/viceroy/package.nix
+index 43bb46482592..a393ff8da31a 100644
+--- a/pkgs/by-name/vi/viceroy/package.nix
++++ b/pkgs/by-name/vi/viceroy/package.nix
+@@ -11,7 +11,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "viceroy";
+-  version = "0.22.0";
++  version = "0.23.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "fastly";
+     repo = "viceroy";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-OhYC0otFIuntokCfDjRlOKsiN5QUL/MdW/0thjDOWIQ=";
++    hash = "sha256-hAcYeyEKLt49cUGLKc+FlKSiGe0B1NG1IyQrSsmKX6U=";
+   };
+ 
+   # build.rs compiles component adapter for wasm32-unknown-unknown from wasm_abi/adapter
+@@ -29,13 +29,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     paths = [
+       (rustPlatform.fetchCargoVendor {
+         inherit (finalAttrs) pname version src;
+-        hash = "sha256-/vaaIdIHby1QGEAyTRJ2a8s06lXrq7YdJO9rNhH5mco=";
++        hash = "sha256-ji5auCI8y3Iy5HWc2IlJmu6DH0AyjaBjhfLmOXjZLd4=";
+       })
+       (rustPlatform.fetchCargoVendor {
+         pname = "${finalAttrs.pname}-adapter";
+         inherit (finalAttrs) version src;
+         sourceRoot = "${finalAttrs.src.name}/wasm_abi/adapter";
+-        hash = "sha256-aUSdL/dGaWu/kCKdE+6VdzEE10bxRZhzINuPi13COS4=";
++        hash = "sha256-XQkQ2W1md+Ne9YZeWSIQo/k3ewDl3xwsVHXEo6GuOvg=";
+       })
+     ];
+   };
