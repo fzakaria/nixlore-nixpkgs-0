@@ -1,112 +1,111 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers/scripts/update-typst-packages: scan published tarball for dependencies
-Date: Tue, 01 Dec 2026 21:08:53 +0000
-Message-ID: <596281.patch.43abc72e1243@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers/scripts/update-typst-packages: fail on dependency cycles
+Date: Tue, 01 Dec 2026 21:08:54 +0000
+Message-ID: <596281.patch.56660ef2b3bd@nixpkgs.nixlore.dev>
 In-Reply-To: <596281@nixpkgs.nixlore.dev>
 References: <596281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596281/commits/43abc72e12435999a002cbd3317d1f60f9ef5b68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596281/commits/56660ef2b3bdfd9db5c5c9e47a58f6c1ca6eb531
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment, we collect dependencies from the typst/packages repository.
-This unfortunately causes us to also care about and look at files that don't
-show up in the registry at all, and e.g. imports from tests and examples are
-sometimes recorded as dependencies, especially because our current `excludes`
-filter is not perfect.
-Instead of looking at the git repo itself, we can use the registry tarball
-(which we already download for the hash, how convenient!) and scan that
-instead. The registry applies `exclude` and `.ignore` itself, so we can
-drop our hand-rolled exclude handling.
-
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Idae687227cb2bf8a1dcc4fc5a2ef25a36a6a6964
+Change-Id: Ie2cb0a57a330b8758ce58e7cc314d7486a6a6964
 ---
- maintainers/scripts/update-typst-packages.py | 42 +++++++++-----------
- 1 file changed, 18 insertions(+), 24 deletions(-)
+ maintainers/scripts/update-typst-packages.py | 65 +++++++++++++-------
+ 1 file changed, 42 insertions(+), 23 deletions(-)
 
 diff --git a/maintainers/scripts/update-typst-packages.py b/maintainers/scripts/update-typst-packages.py
-index f7b05dae7203..610096b329a3 100755
+index 610096b329a3..38be1cdc5dce 100755
 --- a/maintainers/scripts/update-typst-packages.py
 +++ b/maintainers/scripts/update-typst-packages.py
-@@ -5,6 +5,7 @@
+@@ -17,6 +17,7 @@ from string import punctuation
+ from packaging.version import Version
+ from urllib import request
+ from collections import OrderedDict
++from graphlib import TopologicalSorter, CycleError
  
- import os
- import re
-+import json
- import tomli
- import tomli_w
- import subprocess
-@@ -70,6 +71,7 @@ class TypstPackage:
-             "nix",
-             "store",
-             "prefetch-file",
-+            "--json",
-             "--unpack",
-             "--hash-type",
-             "sha256",
-@@ -79,34 +81,30 @@ class TypstPackage:
-         ]
-         result = subprocess.run(cmd + [url], capture_output=True, text=True)
-         # We currently rely on Typst Universe's github repository to
--        # track package dependencies. However, there might be an
--        # inconsistency between the registry and the repository. We
--        # skip packages that cannot be fetched from the registry.
-+        # track packages. However, there might be an inconsistency
-+        # between the registry and the repository. We skip packages
-+        # that cannot be fetched from the registry.
-         if re.search(r"error: unable to download", result.stderr):
--            return url, None
--        else:
--            hash = re.search(r"hash\s+\'(sha256-.{44})\'", result.stderr).groups()[0]
--        return url, hash
-+            return url, None, None
-+        result.check_returncode()
-+        prefetched = json.loads(result.stdout)
-+        return url, prefetched["hash"], prefetched["storePath"]
  
-     def to_name_full(self):
-         return self.package_name_full(self.pname, self.version)
+ class TypstPackage:
+@@ -130,6 +131,19 @@ class TypstPackage:
+         ) | (dict(homepage=self.repo) if self.repo else dict())
  
-     def to_attrs(self):
-+        source_url, source_hash, source_path = self.source()
+ 
++def find_dependency_cycle(packages):
++    graph = {
++        TypstPackage.package_name_full(pname, version): attrs["typstDeps"]
++        for pname, versions in packages.items()
++        for version, attrs in versions.items()
++    }
++    try:
++        TopologicalSorter(graph).prepare()
++    except CycleError as e:
++        return e.args[1]
++    return None
 +
-+        if not source_hash:
-+            return None
 +
-+        # Scan the published tarball rather than the repository checkout,
-+        # so that files dropped by `exclude` or `.ignore` are not considered.
-         deps = set()
--        excludes = list(
--            map(
--                lambda e: os.path.join(self.path, e),
--                self.meta["package"]["exclude"]
--                if "exclude" in self.meta["package"]
--                else [],
+ def generate_typst_packages(preview_dir, output_file):
+     package_tree = dict()
+ 
+@@ -155,30 +169,35 @@ def generate_typst_packages(preview_dir, output_file):
+                 except tomli.TOMLDecodeError:
+                     print("Invalid typst.toml:", package_version_dir)
+ 
+-    with open(output_file, "wb") as typst_packages:
++    def generate_package(pname, package_subtree):
++        sorted_keys = sorted(package_subtree.keys(), key=Version, reverse=True)
++        print(f"Generating metadata for {pname}")
++        version_set = OrderedDict(
++            (k, a)
++            for k, a in [(k, package_subtree[k].to_attrs()) for k in sorted_keys]
++            if a is not None
++        )
++        return {pname: version_set} if len(version_set) > 0 else {}
++
++    with concurrent.futures.ThreadPoolExecutor(max_workers=100) as executor:
++        sorted_packages = sorted(package_tree.items(), key=lambda x: x[0])
++        futures = list()
++        for pname, psubtree in sorted_packages:
++            futures.append(executor.submit(generate_package, pname, psubtree))
++        packages = OrderedDict(
++            (package, subtree)
++            for future in futures
++            for package, subtree in future.result().items()
++        )
+ 
+-        def generate_package(pname, package_subtree):
+-            sorted_keys = sorted(package_subtree.keys(), key=Version, reverse=True)
+-            print(f"Generating metadata for {pname}")
+-            version_set = OrderedDict(
+-                (k, a)
+-                for k, a in [(k, package_subtree[k].to_attrs()) for k in sorted_keys]
+-                if a is not None
 -            )
--        )
--        for root, _, files in os.walk(self.path):
-+        for root, _, files in os.walk(source_path):
-             for file in filter(lambda f: f.split(".")[-1] == "typ", files):
--                file_path = os.path.join(root, file)
--                if file_path in excludes:
--                    continue
--                with open(file_path, "r") as f:
-+                with open(os.path.join(root, file), "r") as f:
-                     deps.update(
-                         set(
-                             re.findall(
-@@ -119,10 +117,6 @@ class TypstPackage:
-         self.deps = list(
-             filter(lambda p: p[0] != self.pname or p[1] != self.version, deps)
-         )
--        source_url, source_hash = self.source()
+-            return {pname: version_set} if len(version_set) > 0 else {}
 -
--        if not source_hash:
--            return None
+-        with concurrent.futures.ThreadPoolExecutor(max_workers=100) as executor:
+-            sorted_packages = sorted(package_tree.items(), key=lambda x: x[0])
+-            futures = list()
+-            for pname, psubtree in sorted_packages:
+-                futures.append(executor.submit(generate_package, pname, psubtree))
+-            packages = OrderedDict(
+-                (package, subtree)
+-                for future in futures
+-                for package, subtree in future.result().items()
+-            )
+-            print(f"Writing metadata... to {output_file}")
+-            tomli_w.dump(packages, typst_packages)
++    cycle = find_dependency_cycle(packages)
++    if cycle:
++        print("Dependency cycle detected:", " -> ".join(cycle))
++        exit(1)
++
++    print(f"Writing metadata... to {output_file}")
++    with open(output_file, "wb") as typst_packages:
++        tomli_w.dump(packages, typst_packages)
  
-         return dict(
-             url=source_url,
+ 
+ def main(args):
