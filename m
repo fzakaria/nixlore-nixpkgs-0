@@ -1,17 +1,19 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: use finalAttrs
-Date: Tue, 01 Dec 2026 15:28:39 +0000
-Message-ID: <594238.r6134393532@nixpkgs.nixlore.dev>
-In-Reply-To: <594238@nixpkgs.nixlore.dev>
-References: <594238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.11.15-8657.a747f0e -> 2026.11.27-8770.gea99cee
+Date: Tue, 01 Dec 2026 21:11:33 +0000
+Message-ID: <594196.r6140234567@nixpkgs.nixlore.dev>
+In-Reply-To: <594196@nixpkgs.nixlore.dev>
+References: <594196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594238#pullrequestreview-6134393532
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594196#pullrequestreview-6140234567
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: r4v3n6101 <r4v3n6101@users.noreply.github.com>
+LGTM :)
+
+Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
