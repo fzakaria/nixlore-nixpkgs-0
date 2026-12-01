@@ -1,12 +1,12 @@
 From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] lxqt.qtermwidget: unbreak on darwin
-Date: Tue, 01 Dec 2026 13:00:41 +0000
-Message-ID: <596097.patch.4e7c4338200f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] gotify-desktop: unbreak on darwin
+Date: Tue, 01 Dec 2026 13:00:42 +0000
+Message-ID: <596097.patch.32dd3ba63562@nixpkgs.nixlore.dev>
 In-Reply-To: <596097@nixpkgs.nixlore.dev>
 References: <596097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596097/commits/4e7c4338200ff77d7332205b9d749563297ba483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596097/commits/32dd3ba63562b7f9b15421d6c10aafc29534c585
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Crush:copilot/gemini-4-neon
 ---
- pkgs/desktops/lxqt/qtermwidget/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/go/gotify-desktop/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/qtermwidget/default.nix b/pkgs/desktops/lxqt/qtermwidget/default.nix
-index b391ddb75200..221d86330873 100644
---- a/pkgs/desktops/lxqt/qtermwidget/default.nix
-+++ b/pkgs/desktops/lxqt/qtermwidget/default.nix
-@@ -35,7 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.updateScript = gitUpdater { };
+diff --git a/pkgs/by-name/go/gotify-desktop/package.nix b/pkgs/by-name/go/gotify-desktop/package.nix
+index 0ff4dd53a457..3758cedeeb92 100644
+--- a/pkgs/by-name/go/gotify-desktop/package.nix
++++ b/pkgs/by-name/go/gotify-desktop/package.nix
+@@ -4,7 +4,6 @@
+   rustPlatform,
+   openssl,
+   pkg-config,
+-  stdenv,
+ }:
  
-   meta = {
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -31,7 +30,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       genofire
+     ];
 -    broken = stdenv.hostPlatform.isDarwin;
-     homepage = "https://github.com/lxqt/qtermwidget";
-     description = "Terminal emulator widget for Qt, used by QTerminal";
-     license = lib.licenses.gpl2Plus;
+     mainProgram = "gotify-desktop";
+   };
+ })
