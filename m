@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] freeswitch: fix build with glibc 2.44
-Date: Tue, 01 Dec 2026 13:16:41 +0000
-Message-ID: <596100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeswitch: fix build with glibc 2.44
+Date: Tue, 01 Dec 2026 13:16:42 +0000
+Message-ID: <596100.patch.8bc9a63aaca5@nixpkgs.nixlore.dev>
+In-Reply-To: <596100@nixpkgs.nixlore.dev>
+References: <596100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596100/commits/8bc9a63aaca5f6a7a42d272db437d57a0227193f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #590125.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-6)
+(cherry picked from commit 06714456af09b735dcf0ce4571855a5fa2e6b5af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596100
-base-commit: 7e518333acbe74f3bdcff5f63e417df268b37691
+ pkgs/by-name/fr/freeswitch/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/fr/freeswitch/package.nix b/pkgs/by-name/fr/freeswitch/package.nix
+index f8a2d2e02dc9..fca7d3cf288c 100644
+--- a/pkgs/by-name/fr/freeswitch/package.nix
++++ b/pkgs/by-name/fr/freeswitch/package.nix
+@@ -161,6 +161,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env = {
+     NIX_CFLAGS_COMPILE = toString [
++      # Make ldns use stdbool.h instead of redefining _Bool, breaking glibc's assert.h.
++      # https://github.com/NLnetLabs/ldns/blob/1.9.2/ldns/common.h.in
++      "-DHAVE_STDBOOL_H=1"
+       "-Wno-error"
+       # https://github.com/signalwire/freeswitch/issues/2495
+       "-Wno-incompatible-pointer-types"
