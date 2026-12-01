@@ -1,37 +1,210 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.limnoria: 2026.5.8 -> 2026.10.4
-Date: Tue, 01 Dec 2026 00:05:10 +0000
-Message-ID: <595870.patch.933c8d4f8066@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] limnoria: move to top-level
+Date: Tue, 01 Dec 2026 00:05:11 +0000
+Message-ID: <595870.patch.a0193d4ba930@nixpkgs.nixlore.dev>
 In-Reply-To: <595870@nixpkgs.nixlore.dev>
 References: <595870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595870/commits/933c8d4f8066cd7b0cf7d14e0c77d39f4cb150a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595870/commits/a0193d4ba930461c95dfc7756b6850c63b84a22e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is an application, not a library.
 ---
- pkgs/development/python-modules/limnoria/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/supybot.nix | 11 +++-
+ pkgs/by-name/li/limnoria/package.nix          | 60 +++++++++++++++++
+ .../python-modules/limnoria/default.nix       | 64 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 68 insertions(+), 69 deletions(-)
+ create mode 100644 pkgs/by-name/li/limnoria/package.nix
+ delete mode 100644 pkgs/development/python-modules/limnoria/default.nix
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index 6f476bed7fcd..c769d584ae97 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/nixos/modules/services/networking/supybot.nix b/nixos/modules/services/networking/supybot.nix
+index f05e1fe30112..ab5863dd94b1 100644
+--- a/nixos/modules/services/networking/supybot.nix
++++ b/nixos/modules/services/networking/supybot.nix
+@@ -11,7 +11,9 @@ let
+   cfg = config.services.supybot;
+   isStateDirHome = hasPrefix "/home/" cfg.stateDir;
+   isStateDirVar = cfg.stateDir == "/var/lib/supybot";
+-  pyEnv = pkgs.python3.withPackages (p: [ p.limnoria ] ++ (cfg.extraPackages p));
++  package = pkgs.limnoria.override {
++    inherit (cfg) extraPackages;
++  };
+ in
+ {
+   options = {
+@@ -85,7 +87,7 @@ in
  
- buildPythonPackage (finalAttrs: {
-   pname = "limnoria";
--  version = "2026.5.8";
+   config = mkIf cfg.enable {
+ 
+-    environment.systemPackages = [ pkgs.python3Packages.limnoria ];
++    environment.systemPackages = [ package ];
+ 
+     users.users.supybot = {
+       uid = config.ids.uids.supybot;
+@@ -111,8 +113,11 @@ in
+ 
+       startLimitIntervalSec = 5 * 60; # 5 min
+       startLimitBurst = 1;
++      environment = {
++        inherit (package) PYTHONPATH;
++      };
+       serviceConfig = {
+-        ExecStart = "${pyEnv}/bin/supybot ${cfg.stateDir}/supybot.cfg";
++        ExecStart = "${lib.getExe package} ${cfg.stateDir}/supybot.cfg";
+         PIDFile = "/run/supybot.pid";
+         User = "supybot";
+         Group = "supybot";
+diff --git a/pkgs/by-name/li/limnoria/package.nix b/pkgs/by-name/li/limnoria/package.nix
+new file mode 100644
+index 000000000000..a364d806e2cb
+--- /dev/null
++++ b/pkgs/by-name/li/limnoria/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  fetchPypi,
++  python3Packages,
++  extraPackages ? ps: [ ],
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "limnoria";
 +  version = "2026.10.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-rJzXMC98+SNQlNnkdMK/YL7jln0UYL57rmzHQetUrvk=";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
 +    hash = "sha256-sh6Yasf5kFqWU9/5GdtG3p4nBo+otouHiyxXbN6rfHw=";
-   };
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "version=version" 'version="${finalAttrs.version}"'
++  '';
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = with python3Packages; [
++    chardet
++    cryptography
++    feedparser
++    mock
++    pysocks
++    python-dateutil
++    python-gnupg
++  ];
++
++  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
++
++  checkPhase = ''
++    runHook preCheck
++    export PATH="$PATH:$out/bin";
++    supybot-test test -v --no-network
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [
++    # full backwards compat with supybot, its predecessor
++    "supybot"
++  ];
++
++  passthru.PYTHONPATH = python3Packages.makePythonPath (
++    finalAttrs.passthru.dependencies ++ (extraPackages python3Packages)
++  );
++
++  meta = {
++    description = "Multipurpose Python IRC bot, designed for flexibility and robustness.";
++    homepage = "https://github.com/ProgVal/Limnoria";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.hexa ];
++    mainProgram = "limnoria";
++  };
++})
+diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
+deleted file mode 100644
+index c769d584ae97..000000000000
+--- a/pkgs/development/python-modules/limnoria/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  setuptools,
+-  chardet,
+-  cryptography,
+-  feedparser,
+-  fetchPypi,
+-  mock,
+-  pysocks,
+-  pytestCheckHook,
+-  python-dateutil,
+-  python-gnupg,
+-  pytz,
+-}:
+-
+-buildPythonPackage (finalAttrs: {
+-  pname = "limnoria";
+-  version = "2026.10.4";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-sh6Yasf5kFqWU9/5GdtG3p4nBo+otouHiyxXbN6rfHw=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "version=version" 'version="${finalAttrs.version}"'
+-  '';
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    chardet
+-    cryptography
+-    feedparser
+-    mock
+-    pysocks
+-    python-dateutil
+-    python-gnupg
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    export PATH="$PATH:$out/bin";
+-    supybot-test test -v --no-network
+-    runHook postCheck
+-  '';
+-
+-  pythonImportsCheck = [
+-    # Uses the same names as Supybot
+-    "supybot"
+-  ];
+-
+-  meta = {
+-    description = "Modified version of Supybot, an IRC bot";
+-    homepage = "https://github.com/ProgVal/Limnoria";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ae933f4122a8..1581be9173da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10114,8 +10114,6 @@ self: super: with self; {
  
-   postPatch = ''
+   limits = callPackage ../development/python-modules/limits { };
+ 
+-  limnoria = callPackage ../development/python-modules/limnoria { };
+-
+   line-profiler = callPackage ../development/python-modules/line-profiler { };
+ 
+   linear-operator = callPackage ../development/python-modules/linear-operator { };
