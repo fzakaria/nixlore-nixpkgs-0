@@ -1,39 +1,23 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: add cmakeConfigModules/hasCmakeConfigModules
-Date: Tue, 01 Dec 2026 10:48:30 +0000
-Message-ID: <596055.patch.a576fc3b3ae8@nixpkgs.nixlore.dev>
-In-Reply-To: <596055@nixpkgs.nixlore.dev>
-References: <596055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: unbreak packages on darwin (1/8)
+Date: Tue, 01 Dec 2026 10:49:45 +0000
+Message-ID: <596021.rc4752949107@nixpkgs.nixlore.dev>
+In-Reply-To: <596021.patch.0a6edc120f79@nixpkgs.nixlore.dev>
+References: <596021@nixpkgs.nixlore.dev> <596021.patch.0a6edc120f79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596055/commits/a576fc3b3ae8bc39ce05cd07bac46cc599a93a27
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021#discussion_r4752949107
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/expat/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/zi/zim/package.nix b/pkgs/by-name/zi/zim/package.nix
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 429588cae9fb..d1522faa32a4 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -70,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
-     };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-   };
- 
-   __structuredAttrs = true;
-@@ -82,5 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.all;
-     license = lib.licenses.mit; # expat version
-     pkgConfigModules = [ "expat" ];
-+    cmakeConfigModules = [ "expat" ];
-   };
- })
+```suggestion
+  build-system = with python3Packages; [ setuptools ];
+  
+  # importing Gtk opens a display; the default quartz backend starts AppKit,
+  # which aborts in the sandbox
+  env.GDK_BACKEND = "broadway";
+```
