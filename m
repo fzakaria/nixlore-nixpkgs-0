@@ -1,47 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-script-exporter: 3.3.0 -> 3.3.1
-Date: Tue, 01 Dec 2026 14:27:50 +0000
-Message-ID: <596126.patch.a72b3ed388b0@nixpkgs.nixlore.dev>
-In-Reply-To: <596126@nixpkgs.nixlore.dev>
-References: <596126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] standardnotes: 3.195.13 -> 3.203.4, fix white screen and update script
+Date: Tue, 01 Dec 2026 14:28:05 +0000
+Message-ID: <596127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596126/commits/a72b3ed388b0cc6a2593fdc8e34f563d67c701e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596127
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-script-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The package is currently opens a white screen and the renderer
+crashes. Fix by pinned it to an older electron.
 
-diff --git a/pkgs/by-name/pr/prometheus-script-exporter/package.nix b/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-index b26dd0a35e67..c04106538579 100644
---- a/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-@@ -11,13 +11,13 @@ buildGoModule rec {
-   '';
- 
-   pname = "script_exporter";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "ricoberger";
-     repo = "script_exporter";
-     rev = "v${version}";
--    hash = "sha256-dw8hncDm4u99BJuMcEm0Y0IxhIPHoohMbZ6Pg2bDO0k=";
-+    hash = "sha256-tVjwOuaRv3zk7r9UFKdKmcnfaq7YtRVt4pSZt2NAhvI=";
-   };
- 
-   postPatch = ''
-@@ -26,7 +26,7 @@ buildGoModule rec {
-     sed -i '/func TestHandler/a\\    t.Skip("skipped in Nix build")' prober/handler_test.go
-   '';
- 
--  vendorHash = "sha256-H0VcA+jzejUeExi9nyxdEN4Wx0rSD1OwVY5hzlOfX58=";
-+  vendorHash = "sha256-c5VCUWt/5RB0/t//n8Hyoq1IY7av2sY9yudnQpjPyqY=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) script; };
- 
+The update script was broken too. It still pointed at the old path
+`pkgs/applications/editors/standardnotes/src.json`, and it used GitHub's
+"latest" release, which for this [monorepo](https://github.com/standardnotes/app/releases) is usually a web or mobile release,
+not a desktop one. Rewrote it (LLM assisted) so it picks the newest
+desktop release, and also it can use `GITHUB_TOKEN` when the
+API rate limit kicks in.
+
+Bump to 3.203.4 with the new update script.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596127
+base-commit: 759e9efabc5b6fe6f8323fae5db41e713ff6f0f5
