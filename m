@@ -1,51 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.google-cloud-error-reporting: 1.14.0 -> 1.17.0
-Date: Tue, 01 Dec 2026 00:03:54 +0000
-Message-ID: <595869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.google-cloud-error-reporting: migrate to finalAttrs
+Date: Tue, 01 Dec 2026 00:03:55 +0000
+Message-ID: <595869.patch.1b116a3f0ddf@nixpkgs.nixlore.dev>
+In-Reply-To: <595869@nixpkgs.nixlore.dev>
+References: <595869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595869/commits/1b116a3f0ddf726f5a30f536c6672353dc7a076d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple google python repos have been migrated to `google-cloud-python`. This is one of them. Applied some code hygiene, migrated to its new home, and version bumped.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595869
-base-commit: c5e2e857b793ebafe9954746669d456d0e4af9c4
+ .../python-modules/google-cloud-error-reporting/default.nix      | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
+index e49fa016b620..fbcf46eb4f6f 100644
+--- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
++++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
+@@ -32,6 +32,7 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
+   };
+ 
++  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-error-reporting";
+   build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [ "protobuf" ];
