@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: isolate and clean containers with cgroup v2
-Date: Tue, 01 Dec 2026 10:13:36 +0000
-Message-ID: <595905.c7307862258@nixpkgs.nixlore.dev>
-In-Reply-To: <595905@nixpkgs.nixlore.dev>
-References: <595905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet-refresh: 3.0.47 -> 3.0.48
+Date: Tue, 01 Dec 2026 10:13:51 +0000
+Message-ID: <595877.c7307868732@nixpkgs.nixlore.dev>
+In-Reply-To: <595877@nixpkgs.nixlore.dev>
+References: <595877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595905#issuecomment-7307862258
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595877#issuecomment-7307868732
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for taking care of the cleanup as well! comparing a bit with #595168, would it be possible to maybe add a test over here as well? then i can close my PR in favor of yours.
+@NixOS/nixpkgs-merge-bot merge
