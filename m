@@ -1,42 +1,80 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?"
-Date: Tue, 01 Dec 2026 20:52:24 +0000
-Message-ID: <596260@nixpkgs.nixlore.dev>
+Subject: GPAC through 26.07.0 NULL Pointer Dereference in mp4_mux_cenc_update
+Date: Tue, 01 Dec 2026 20:52:33 +0000
+Message-ID: <596261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596261
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3744)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3745)
 
-## [CVE-2026-120362](https://tracker.security.nixos.org/suggestions/by-id/81087) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120362))
+## [CVE-2026-140121](https://tracker.security.nixos.org/suggestions/by-id/80914) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140121))
 
-**Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?"**
-Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?".
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-The formatter treats any display name or group name containing "=?" as an RFC 2047 encoded word and writes it without quoting or escaping. A name such as "=? <admin@example.com>, x" is emitted as address-list syntax.
-
-An attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.
+**GPAC through 26.07.0 NULL Pointer Dereference in mp4_mux_cenc_update**
+GPAC through 26.07.0 contains a NULL pointer dereference vulnerability in mp4_mux_cenc_update() in src/filters/mux_isom.c that allows attackers to crash the process. Attackers can supply a crafted MP4 file with malformed Common Encryption signaling that leaves cenc_ki unset, crashing MP4Box during import and causing denial of service.
 
 ### References
 
-- http://www.openwall.com/lists/oss-security/2026/11/30/2
-- https://metacpan.org/release/PALI/Email-Address-XS-1.06/changes (`release-notes`)
-- https://metacpan.org/release/PALI/Email-Address-XS-1.06/diff/PALI/Email-Address-XS-1.05
+- https://github.com/gpac/gpac (`product`)
+- https://github.com/gpac/gpac/issues/4072 (`issue-tracking`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/filters/mux_isom.c#L4594 (`technical-description`)
+- https://github.com/gpac/gpac/commit/6c0f0718e62832c6df3207f8ecdf465dd62ae69f (`patch`)
+- [VulnCheck Advisory: GPAC through 26.07.0 NULL Pointer Dereference in mp4_mux_cenc_update](https://www.vulncheck.com/advisories/gpac-through-26.07.0-null-pointer-dereference-in-mp4-mux-cenc-update) (`third-party-advisory`)
+- https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/225/225_mp4_mux_cenc_update_filters_mux_isom_c_4871.mp4 (`exploit`)
 
 ## Affected packages
 
-- `perlPackages.EmailAddressXS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.EmailAddressXS+in%3Atitle))
-  - 1.05@master
-  - 1.05@release-26.05
-  - 1.05@release-26.11
-- `perl5Packages.EmailAddressXS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.EmailAddressXS+in%3Atitle))
-  - 1.05@master
-  - 1.05@release-26.05
-  - 1.05@release-26.11
+- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle))
+  - 26.07.0@master
+  - 26.07.0@release-26.05
+  - 26.07.0@release-26.11
+- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle))
+  - 26.07.0-unstable-2026-11-18@master
+  - 26.07.0-unstable-2026-08-04@release-26.05
+  - 26.07.0-unstable-2026-11-18@release-26.11
+
+## Affected package maintainers
+
+@mgdelacroix, @thesn10
 
 # Next steps
 
@@ -44,4 +82,4 @@ An attacker who controls a display name passed to format_email_addresses or form
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596260
+GitHub: https://github.com/NixOS/nixpkgs/issues/596261
