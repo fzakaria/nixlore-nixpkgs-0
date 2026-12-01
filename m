@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vultr-cli: 3.11.0 -> 3.12.0
-Date: Tue, 01 Dec 2026 20:33:17 +0000
-Message-ID: <596249.patch.72698cabfaef@nixpkgs.nixlore.dev>
-In-Reply-To: <596249@nixpkgs.nixlore.dev>
-References: <596249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rage: 0.12.1 -> 0.13.0
+Date: Tue, 01 Dec 2026 20:38:52 +0000
+Message-ID: <596232.c7325038649@nixpkgs.nixlore.dev>
+In-Reply-To: <596232@nixpkgs.nixlore.dev>
+References: <596232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596249/commits/72698cabfaefbdf37798c8ee761376533f414243
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596232#issuecomment-7325038649
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vultr-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · f6490475b8a1e69d966f5be92d399d5abceedad6 → 3ffaf22ecb56571d0ce13aec4c693a3980e8c7ce
+```sh
+npb -s x86_64-linux --base f6490475b8a1e69d966f5be92d399d5abceedad6 --head 1481c57939f08fc529d1002257a7829ec79e88f7 --patch 1481c57939f08fc529d1002257a7829ec79e88f7...3ffaf22ecb56571d0ce13aec4c693a3980e8c7ce
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/vu/vultr-cli/package.nix b/pkgs/by-name/vu/vultr-cli/package.nix
-index 0c83965f6a14..6ed7939d3390 100644
---- a/pkgs/by-name/vu/vultr-cli/package.nix
-+++ b/pkgs/by-name/vu/vultr-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vultr-cli";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "vultr";
-     repo = "vultr-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uHH8Rx7zxmOvW+KWycffvZDu2AoX8geqWzDlGuntPx0=";
-+    hash = "sha256-Vib4dsUWfCOYY4dpCiWF9l/v325NzPMMbj9T8ox07PI=";
-   };
- 
--  vendorHash = "sha256-NXNFbSk62B4DfaQCc6S3k2CqT6kJE0DGxZzDWMbeBxU=";
-+  vendorHash = "sha256-QqcdpVK+F8OqGsB1gg3/rwe9ipe9uqbH8IWJ+MkORbw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+### `x86_64-linux`
+
+✅ → ✅ · 2 packages
+- `age-plugin-ledger`
+- `rage`
