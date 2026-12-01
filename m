@@ -1,15 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylama: use gitMinimal
-Date: Mon, 30 Nov 2026 21:40:21 +0000
-Message-ID: <593971.merged.1796074821@nixpkgs.nixlore.dev>
-In-Reply-To: <593971@nixpkgs.nixlore.dev>
-References: <593971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Include nasm only when targeting x86 arch
+Date: Tue, 01 Dec 2026 06:14:03 +0000
+Message-ID: <593902.c7302641089@nixpkgs.nixlore.dev>
+In-Reply-To: <593902@nixpkgs.nixlore.dev>
+References: <593902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593971
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593902#issuecomment-7302641089
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 70c5145a071c7fd830e0f0f8b867fb7a94fdb734.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593902`
+Commit: `5616aa272e76aefb99ffd51a4eadf770c622ac66`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- ceph (libceph, ceph-dev, ceph-client)
+- sambaFull (samba4Full)
+- ceph-csi
+- qemu_full
