@@ -1,31 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtexprintf: 1.31 -> .1.31
-Date: Tue, 01 Dec 2026 02:10:10 +0000
-Message-ID: <595908.patch.dc703d1d76ca@nixpkgs.nixlore.dev>
-In-Reply-To: <595908@nixpkgs.nixlore.dev>
-References: <595908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] bird2: 2.20.0 -> 2.20.1, bird3: 3.4.0 -> 3.4.1
+Date: Tue, 01 Dec 2026 02:20:35 +0000
+Message-ID: <595906.c7298507426@nixpkgs.nixlore.dev>
+In-Reply-To: <595906@nixpkgs.nixlore.dev>
+References: <595906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595908/commits/dc703d1d76caa9b083e6df75d182d853ec3ae486
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595906#issuecomment-7298507426
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libtexprintf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libtexprintf/package.nix b/pkgs/by-name/li/libtexprintf/package.nix
-index b77c26960544..872b764f3c8d 100644
---- a/pkgs/by-name/li/libtexprintf/package.nix
-+++ b/pkgs/by-name/li/libtexprintf/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtexprintf";
--  version = "1.31";
-+  version = ".1.31";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595906 --tests`
+Commit: `3fe1503cb32216eeae2098ece8251f9d504a5587`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- bird2.tests.twoNodeOSPF
+- bird3.tests.twoNodeOSPF
+
+  ✅ 2 packages built:
+
+- bird2
+- bird3
