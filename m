@@ -1,25 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspycmd: fix version scripts and enable tests
-Date: Tue, 01 Dec 2026 15:26:14 +0000
-Message-ID: <596145.rc4756468205@nixpkgs.nixlore.dev>
-In-Reply-To: <596145.patch.070a4a16538c@nixpkgs.nixlore.dev>
-References: <596145@nixpkgs.nixlore.dev> <596145.patch.070a4a16538c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] python3Packages.lxml: 6.0.2 -> 6.1.0
+Date: Tue, 01 Dec 2026 15:26:38 +0000
+Message-ID: <596144.closed.1796138798@nixpkgs.nixlore.dev>
+In-Reply-To: <596144@nixpkgs.nixlore.dev>
+References: <596144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#discussion_r4756468205
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596144
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
-> @@ -77,9 +99,7 @@ buildDotnetModule.override
->            -e 's|-maxcpucount:"\$maxCpuFlag"||')"
->      '';
->  
-> -    # due to the comments above in fetchFromGitHub, tests are now broken
-> -    # reenable them when that's fixed
-> -    # doCheck = true;
-> +    doCheck = true;
-
-This is the default. You can just remove it.
+Closed without merging.
