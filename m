@@ -1,86 +1,64 @@
-From: "Gary Guo" <gary@garyguo.net>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.generators.toGitINI: merge nested attributes from both forms
-Date: Tue, 01 Dec 2026 15:39:51 +0000
-Message-ID: <596151.patch.2e7b0e4f3ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <596151@nixpkgs.nixlore.dev>
-References: <596151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wine: enable build on aarch64-darwin
+Date: Tue, 01 Dec 2026 15:42:15 +0000
+Message-ID: <596152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596151/commits/2e7b0e4f3ceb2ddccc1f633043ee31467485b950
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-toGitINI supports two forms of nesting:
+This PR builds Wine for aarch64-darwin. This support has limitations. You must have a paid developer account or disable AMFI.
 
-    {
-      a.b={
-        typeA=1;
-      };
+I have a paid developer account, so I followed the [instructions on the Wine wiki](https://gitlab.winehq.org/wine/wine/-/wikis/MacOS-Building/ARM64-Provisioning-Profiles) to obtain a provisioning profile. I then performed the following steps:
 
-      "a.b"={
-        typeB=1;
-      };
-    }
+1. Copied the provisioning profile to `<wine>/lib/wine/aarch64-unix/wine.app/Contents/embedded.provisionprofile`; then
+2. Re-signed the `wine.app` bundle:
+    ```shell
+    $ codesign -s $developer_id -f --entitlements $plist_path/wine_arm64_entitlements.plist $wine_path/<wine>/lib/wine/aarch64-unix/wine.app
+    ```
+I was able to download and install the ARM64 Vulkan SDK. See below for its ARM64 Windows build of Vulkan Caps Viewer running on aarch64-darwin with KosmicKrisp.
 
-Both are valid. In NixOS 26.05, this generates
+https://github.com/user-attachments/assets/0aa69216-ed13-41f8-8769-2da0145f5fbc
 
-    [a "b"]
-        typeA = 1
-        typeB = 1
+Closes https://github.com/NixOS/nixpkgs/issues/524221
 
-However it currently generates
+## Things done
 
-    [a "b"]
-        typeA = 1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The issue is that when recursing, the "a.b" form is left untouched and a.b
-form is recursed into; but they are merged with `//` instead of
-recursiveUpdate.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Fixes: e9c2828c5a48 ("lib.generators.toGitINI: only recurse into necessary attributes")
-Signed-off-by: Gary Guo <gary@garyguo.net>
-(cherry picked from commit f6db934e14deda6d03676b2fc6965d5d18f74512)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- lib/generators.nix | 2 +-
- lib/tests/misc.nix | 6 ++++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/lib/generators.nix b/lib/generators.nix
-index 94ed848e95cd..6471a6a4e7f2 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -448,7 +448,7 @@ rec {
-           ) (attrNames attrs);
-           attrsToRewrite = genAttrs namesToRewrite (name: attrs.${name});
-         in
--        removeAttrs attrs namesToRewrite // foldl recursiveUpdate { } (recurse [ ] attrsToRewrite);
-+        foldl recursiveUpdate (removeAttrs attrs namesToRewrite) (recurse [ ] attrsToRewrite);
- 
-       toINI_ = toINI { inherit mkKeyValue mkSectionName; };
-     in
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 0ac59c3e461b..e44bf7cee071 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -2923,6 +2923,8 @@ runTests {
-         name = "value";
-         subsection.value = "test";
-       };
-+      sendemail.user.from = "John Doe <user@example.org>";
-+      "sendemail.user".smtpUser = "user@example.org";
-     };
-     expected = ''
-       [extra]
-@@ -2942,6 +2944,10 @@ runTests {
-       [includeIf "gitdif:~/src/dir"]
-       ${"\t"}path = "~/path/to/conditional.inc"
- 
-+      [sendemail "user"]
-+      ${"\t"}from = "John Doe <user@example.org>"
-+      ${"\t"}smtpUser = "user@example.org"
-+
-       [tag]
-       ${"\t"}gpgSign = true
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/596152
+base-commit: 21e1ed7ef9093da32b46f499495bd7235fcb26a1
