@@ -1,49 +1,75 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <euai@euoi.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netboxPlugins.netbox-spatial-lens: init at 0.7.0
-Date: Tue, 01 Dec 2026 16:09:07 +0000
-Message-ID: <596161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netboxPlugins.netbox-spatial-lens: init at 0.7.0
+Date: Tue, 01 Dec 2026 16:09:08 +0000
+Message-ID: <596161.patch.866b5883e98a@nixpkgs.nixlore.dev>
+In-Reply-To: <596161@nixpkgs.nixlore.dev>
+References: <596161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596161/commits/866b5883e98a5fd85f77d9884aeec50f653a3fd5
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596161
-base-commit: 4067408d5f2fede3b90cacf873d82293193003cc
+ .../plugins/netbox-spatial-lens/package.nix   | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-spatial-lens/package.nix
+
+diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-spatial-lens/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-spatial-lens/package.nix
+new file mode 100644
+index 000000000000..04e1ce0201ec
+--- /dev/null
++++ b/pkgs/by-name/ne/netbox/plugins/netbox-spatial-lens/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  netbox,
++  python,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "netbox-spatial-lens";
++  version = "0.7.0";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "antoinekh";
++    repo = "netbox-spatial-lens";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XKWb1d/2VSo7RYs9TDZuuhVzrOj6AdwcHRptxVWxCio=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    netbox
++  ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [
++    "netbox_spatial_lens"
++  ];
++
++  passthru.pluginName = "netbox_spatial_lens";
++
++  meta = {
++    description = "World map, floor plans and rack elevations for NetBox";
++    homepage = "https://github.com/antoinekh/netbox-spatial-lens";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ _1000101 ];
++    platforms = lib.platforms.linux;
++  };
++})
