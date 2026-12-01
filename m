@@ -1,37 +1,55 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.3.6 -> 7.3.7
-Date: Tue, 01 Dec 2026 06:43:48 +0000
-Message-ID: <595973.patch.605715506d7f@nixpkgs.nixlore.dev>
-In-Reply-To: <595973@nixpkgs.nixlore.dev>
-References: <595973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.332 -> 2.1.333
+Date: Tue, 01 Dec 2026 06:44:39 +0000
+Message-ID: <595974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595973/commits/605715506d7f79c10a31449c4e21ce1c36d77222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595974
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.7-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.6-xanmod1..7.3.7-xanmod1?from_project_id=51590166
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-(cherry picked from commit a77c74ea39bc05f7f085a3b2674ecab077c2b4b4)
+Bump claude-code and the VS Code extension in lockstep to 2.1.333.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index c9e01ce4d6fe..91794cc74e4c 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -23,8 +23,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.3.6";
--      hash = "sha256-MlHAQXRGd6w4pNatDleAAN4OnodXfG+6WwLcaj/9jo4=";
-+      version = "7.3.7";
-+      hash = "sha256-EXXbavJfQW2rw0axeteKiyvj9wWhSohd2REqrXoCAos=";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/595974
+base-commit: 773a2f953cb20b785d901a4bd1c457c951f0924d
