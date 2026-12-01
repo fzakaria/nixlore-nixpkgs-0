@@ -1,26 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tomlplusplus: 3.4.0 -> 3.5.1
-Date: Mon, 30 Nov 2026 22:43:29 +0000
-Message-ID: <591380.r6121895534@nixpkgs.nixlore.dev>
-In-Reply-To: <591380@nixpkgs.nixlore.dev>
-References: <591380@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 17:36:15 +0000
+Message-ID: <591380.rc4758274945@nixpkgs.nixlore.dev>
+In-Reply-To: <591380.patch.8851d37f0024@nixpkgs.nixlore.dev>
+References: <591380@nixpkgs.nixlore.dev> <591380.patch.8851d37f0024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591380#pullrequestreview-6121895534
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591380#discussion_r4758274945
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/to/tomlplusplus/package.nix b/pkgs/by-name/to/tomlplusplus/package.nix
+> @@ -48,8 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    mesonFlags = [
+> -    "-Dbuild_tests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+> -    "-Dbuild_examples=true"
+> +    (lib.mesonBool "build_examples" true)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Why are we building examples? Do we need those?
