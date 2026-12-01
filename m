@@ -1,47 +1,46 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rift-wm: 0.8.5 -> 0.8.9
-Date: Tue, 01 Dec 2026 06:09:27 +0000
-Message-ID: <595960.patch.61b4beb7d33b@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gargoyle: 2026.1.1 -> 2026.2, add update script
+Date: Tue, 01 Dec 2026 06:12:42 +0000
+Message-ID: <595956.c7302613990@nixpkgs.nixlore.dev>
+In-Reply-To: <595956@nixpkgs.nixlore.dev>
+References: <595956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960/commits/61b4beb7d33b86275db34dc34672c7c310c6c6fe
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595956#issuecomment-7302613990
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rift-wm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rift-wm/package.nix b/pkgs/by-name/ri/rift-wm/package.nix
-index c08c97c5e3b5..e16961f0f0b8 100644
---- a/pkgs/by-name/ri/rift-wm/package.nix
-+++ b/pkgs/by-name/ri/rift-wm/package.nix
-@@ -8,21 +8,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rift-wm";
--  version = "0.8.5";
-+  version = "0.8.9";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "acsandmann";
-     repo = "rift";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5DBFfe4WIbFRg1hCg61h33QMvORrLkA6iHBSmUA2LJo=";
-+    hash = "sha256-28ZezZ9HHHwtBlJ7+rtGJNjLoeR5zTxceRsk1SI1dZA=";
-   };
- 
-   nativeBuildInputs = [
-     apple-sdk
-   ];
- 
--  cargoHash = "sha256-UbXSHPfv69Pq7X/JWAwK4mf2Kx9Reap35ubgUzKrnME=";
-+  cargoHash = "sha256-qiXyN4wdSnZspp9dZxdOqtMKRRTZY5TfGygn134JMRI=";
-   useNextest = true; # CI uses nextest.
- 
-   passthru.updateScript = nix-update-script { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 595956`
+Commit: [`5448f8584046894900b1b51af559fee703df9630`](https://github.com/NixOS/nixpkgs/commit/5448f8584046894900b1b51af559fee703df9630) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5448f8584046894900b1b51af559fee703df9630..pull/595956/head))
+Merge: [`8f59942a82579895b51b17c34ea3d7e54993e3e4`](https://github.com/NixOS/nixpkgs/commit/8f59942a82579895b51b17c34ea3d7e54993e3e4)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46587639423/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gargoyle
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gargoyle
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gargoyle
