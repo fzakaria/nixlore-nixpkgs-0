@@ -1,92 +1,79 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/87] python3Packages.tile-ble: init at 0.1.0
-Date: Tue, 01 Dec 2026 15:28:24 +0000
-Message-ID: <596149.patch.b13a814d44ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/87] python3Packages.py-nanotts: init at 0.1.2
+Date: Tue, 01 Dec 2026 15:28:25 +0000
+Message-ID: <596149.patch.9f1688c39c58@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/b13a814d44ed1c784cfa68786ca44e1ccc90758d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/9f1688c39c5843f7480dce482d84cb0176403bd5
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tile-ble/default.nix       | 53 +++++++++++++++++++
+ .../python-modules/py-nanotts/default.nix     | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/tile-ble/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-nanotts/default.nix
 
-diff --git a/pkgs/development/python-modules/tile-ble/default.nix b/pkgs/development/python-modules/tile-ble/default.nix
+diff --git a/pkgs/development/python-modules/py-nanotts/default.nix b/pkgs/development/python-modules/py-nanotts/default.nix
 new file mode 100644
-index 000000000000..7c0c12deebaf
+index 000000000000..d98a3501d39a
 --- /dev/null
-+++ b/pkgs/development/python-modules/tile-ble/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/py-nanotts/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
-+  aiohttp,
-+  bleak,
-+  bleak-retry-connector,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
-+  pytest-asyncio,
-+  pytest-cov-stub,
 +  pytestCheckHook,
-+  syrupy,
++  setuptools,
++  wheel,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "tile-ble";
-+  version = "0.1.0";
++  pname = "py-nanotts";
++  version = "0.1.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "joostlek";
-+    repo = "python-tile-ble";
++    owner = "rhasspy";
++    repo = "py-nanotts";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZlSH9X4IvRR4Hlm1GUh3Q8o362DyqLHoFuyjZdqBLZ4=";
++    hash = "sha256-u/CSTo8KzECQTnmHHnNrBCdiL+MEfKczAObwAAvO9zA=";
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    aiohttp
-+    bleak
-+    bleak-retry-connector
++  build-system = [
++    setuptools
++    wheel
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+    syrupy
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  __darwinAllowLocalNetworking = true;
++  preCheck = "cd tests";
 +
-+  pythonImportsCheck = [ "tile_ble" ];
++  pythonImportsCheck = [ "py_nanotts" ];
 +
 +  meta = {
-+    description = "Asynchronous Python client for Tile trackers over Bluetooth";
-+    homepage = "https://github.com/joostlek/python-tile-ble";
-+    changelog = "https://github.com/joostlek/python-tile-ble/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Python bindings for NanoTTS (PicoTTS)";
++    homepage = "https://github.com/rhasspy/py-nanotts";
++    changelog = "https://github.com/rhasspy/py-nanotts/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.jamiemagee ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7121237a7df..81196f07ce63 100644
+index b7121237a7df..ec7fb7b2e6d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21108,6 +21108,8 @@ self: super: with self; {
+@@ -14609,6 +14609,8 @@ self: super: with self; {
  
-   tiktoken = callPackage ../development/python-modules/tiktoken { };
+   py-multihash = callPackage ../development/python-modules/py-multihash { };
  
-+  tile-ble = callPackage ../development/python-modules/tile-ble { };
++  py-nanotts = callPackage ../development/python-modules/py-nanotts { };
 +
-   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
+   py-netgear-plus = callPackage ../development/python-modules/py-netgear-plus { };
  
-   tilelang = callPackage ../development/python-modules/tilelang { };
+   py-nextbusnext = callPackage ../development/python-modules/py-nextbusnext { };
