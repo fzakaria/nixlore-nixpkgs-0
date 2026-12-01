@@ -1,69 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/87] gotenberg: 9.9.2 -> 9.11.0
-Date: Tue, 01 Dec 2026 15:28:30 +0000
-Message-ID: <596149.patch.2d02ebb5d936@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/87] tailscale-gui: modernize
+Date: Tue, 01 Dec 2026 15:28:31 +0000
+Message-ID: <596149.patch.d7eb1b37661e@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/2d02ebb5d936eb7c93a86251af88387256b7fdd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/d7eb1b37661ef81a0b81ad9761b413f0383a6d73
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gotenberg/gotenberg/compare/v9.9.2...v9.11.0
-
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v9.11.0
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/go/gotenberg/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ta/tailscale-gui/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index a95b0b17b346..a301e6d9251e 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -17,18 +17,18 @@ let
+diff --git a/pkgs/by-name/ta/tailscale-gui/package.nix b/pkgs/by-name/ta/tailscale-gui/package.nix
+index 2bdeb434acbc..7549e7b95e13 100644
+--- a/pkgs/by-name/ta/tailscale-gui/package.nix
++++ b/pkgs/by-name/ta/tailscale-gui/package.nix
+@@ -16,6 +16,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tailscale-gui";
+   version = "1.98.5";
  
-   lok = buildGoModule (finalAttrs: {
-     pname = "lok";
--    version = "0.0.7";
-+    version = "0.0.8";
- 
-     src = fetchFromGitHub {
-       owner = "gotenberg";
-       repo = "lok";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-PE68kH2CQoZDiL1+nIucsdlrfp/YDyRA34xbfbpELaA=";
-+      hash = "sha256-a4sn9W40ZCgbinovEKH/zKjw3AwbvXdR45FUxAu+Bwc=";
-     };
- 
-     patches = [ ./lok-script-xlb-writable.patch ];
- 
--    vendorHash = "sha256-t/vz/vbFS2B3L8igwbcSAddZ5pCHZvq/tiqUwLsvU3c=";
-+    vendorHash = "sha256-lFHOhmkkcCuh8apZZURReuYhPPSasgpyifWLDPMXIOg=";
- 
-     buildInputs = [ libreoffice-unwrapped ];
- 
-@@ -44,7 +44,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "gotenberg";
--  version = "9.9.2";
-+  version = "9.11.0";
- 
-   outputs = [
-     "out"
-@@ -55,10 +55,10 @@ buildGoModule (finalAttrs: {
-     owner = "gotenberg";
-     repo = "gotenberg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OqLnbLymIzvuPeNwPOX+kI4EpuesaClvV0EKrKsDcMs=";
-+    hash = "sha256-+b+2peOhkS7pwfG5ZSXI/qUdvmBAQewtJqpYYFpPPcY=";
-   };
- 
--  vendorHash = "sha256-AvAiSB61otqcMLGhebnLhFU7N+Gb98Tatz0H58htw5w=";
-+  vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
- 
-   postPatch = ''
-     # github.com/gotenberg/litho explicitly requires Go 1.27.3
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
+     hash = "sha256-r7e8aKNWaX1psI0a3sohTUv8xmUv8oebH/ndjeHLoVA=";
