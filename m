@@ -1,71 +1,53 @@
-From: "Quinn Heyman" <quinn@emo.gay>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lolcode: 0.11.2 -> 1.3
-Date: Tue, 01 Dec 2026 18:45:17 +0000
-Message-ID: <596217.patch.805527f00c97@nixpkgs.nixlore.dev>
-In-Reply-To: <596217@nixpkgs.nixlore.dev>
-References: <596217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.paperless-ngx-erechnung: 0.1.4 -> 0.1.5
+Date: Tue, 01 Dec 2026 18:45:30 +0000
+Message-ID: <596218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596217/commits/805527f00c97db6de34eebe607015f2b646e12ef
-X-GitHub-Login: quinnputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lolcode/package.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+Diff: https://github.com/bitbetterde/paperless-ngx-erechnung/compare/v0.1.4...v0.1.5
 
-diff --git a/pkgs/by-name/lo/lolcode/package.nix b/pkgs/by-name/lo/lolcode/package.nix
-index 5d7b718405f2..f514b3397809 100644
---- a/pkgs/by-name/lo/lolcode/package.nix
-+++ b/pkgs/by-name/lo/lolcode/package.nix
-@@ -2,38 +2,28 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   pkg-config,
-   doxygen,
-   cmake,
-   readline,
- }:
--
- stdenv.mkDerivation (finalAttrs: {
--
-   pname = "lolcode";
--  version = "0.11.2";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
-     owner = "justinmeza";
-     repo = "lci";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-VMBW3/sw+1kI6iuOckSPU1TIeY6QORcSfFLFkRYw3Gs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0ULDfDkTz+kpWhiRR31wTYmx6I0Ac8/Jrfg5fXWtUhA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "cmake4-fix";
--      url = "https://github.com/justinmeza/lci/commit/42ac17a22ddce737664b39a50442e6623a7e51a2.patch?full_index=1";
--      hash = "sha256-UwsR13lAkSz4gFHS28MyS9Nd7oyfQR+0BCp2lFs5UP4=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkg-config
-     cmake
-     doxygen
-   ];
-+
-   buildInputs = [ readline ];
- 
-   # Maybe it clashes with lci scientific logic software package...
-@@ -51,5 +41,4 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "lolcode-lci";
-     platforms = lib.platforms.unix;
-   };
--
- })
+Changelog: https://github.com/bitbetterde/paperless-ngx-erechnung/releases/tag/v0.1.5
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596218
+base-commit: 7ada86faed3284ccfde747a34c1e935859ea3642
