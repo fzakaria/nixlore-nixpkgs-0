@@ -1,42 +1,33 @@
 From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pelican-wings: 1.0.0-rc.3 -> 1.0.0-rc.4
-Date: Tue, 01 Dec 2026 08:52:00 +0000
-Message-ID: <596019.patch.15eadd7d073f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pelican-wings: update OOM killer note in docs
+Date: Tue, 01 Dec 2026 08:52:01 +0000
+Message-ID: <596019.patch.3d979a56d567@nixpkgs.nixlore.dev>
 In-Reply-To: <596019@nixpkgs.nixlore.dev>
 References: <596019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596019/commits/15eadd7d073fc82996f6a19c686c3f0acf518f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596019/commits/3d979a56d567634326a6a08ef007e9beb413629a
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/pelican-wings/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/pelican-wings.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pe/pelican-wings/package.nix b/pkgs/by-name/pe/pelican-wings/package.nix
-index 60bc02964505..20ab5cf962f0 100644
---- a/pkgs/by-name/pe/pelican-wings/package.nix
-+++ b/pkgs/by-name/pe/pelican-wings/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pelican-wings";
--  version = "1.0.0-rc.3";
-+  version = "1.0.0-rc.4";
+diff --git a/nixos/modules/services/misc/pelican-wings.md b/nixos/modules/services/misc/pelican-wings.md
+index 9c762c839642..a4bbff8745c7 100644
+--- a/nixos/modules/services/misc/pelican-wings.md
++++ b/nixos/modules/services/misc/pelican-wings.md
+@@ -39,8 +39,8 @@ The `secretConfigurationFile` option has to be set to the absolute path of a fil
+ To use Podman instead of Docker as container backend you can simply change [](#opt-services.pelican-wings.containerBackend) to `"podman"`.
  
-   src = fetchFromGitHub {
-     owner = "pelican";
-     repo = "wings";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ycTb0LgwRHTEfo9sCiriYL4XoyGtDWa7bs2VgCZdp0g=";
-+    hash = "sha256-oyBzRi//ljWRMhMpjDr569yTR2XJqtIxoLFCCTvu0Y8=";
-   };
+ :::note
+-If you do so, keep the OOM killer enabled on every server.
+-Podman uses cgroup v2, which can't disable it, so a server with the OOM killer disabled fails to install or start with cannot disable OOM killer with cgroupv2.
++If you do so, keep the OOM killer enabled on every server. Podman uses cgroup v2, which can't disable it.
++From pelican-wings version 1.0.0-rc.4 onward the OOM killer is automatically enabled internally if Podman is used as the container backend.
+ :::
  
--  vendorHash = "sha256-q5VAvf2jRew7wHSoGSI4t7hUrHJ/o0NbQ5c0JFybgCo=";
-+  vendorHash = "sha256-DqXKoi8uw5dbpK7tsu2qWq/kFG09SMX0HYhlE5JZng8=";
- 
-   env.CGO_ENABLED = "0";
- 
+ More information to this topic can be found [here](https://pelican.dev/docs/wings/optional-config#running-on-podman).
