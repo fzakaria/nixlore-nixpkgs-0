@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mysql: rename mariadb exes due to deprecation
-Date: Tue, 01 Dec 2026 14:24:33 +0000
-Message-ID: <461420.reopened.1796135073@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 14:38:03 +0000
+Message-ID: <461420.merged.1796135883@nixpkgs.nixlore.dev>
 In-Reply-To: <461420@nixpkgs.nixlore.dev>
 References: <461420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as bbb533320d799da15087a1fd34933a0dd7fb1934.
