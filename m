@@ -1,19 +1,19 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-script-exporter: 3.3.0 -> 3.3.1
-Date: Tue, 01 Dec 2026 21:49:32 +0000
-Message-ID: <596126.r6140770858@nixpkgs.nixlore.dev>
-In-Reply-To: <596126@nixpkgs.nixlore.dev>
-References: <596126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] openssl_3_5: 3.5.9 -> 3.5.10
+Date: Tue, 01 Dec 2026 21:49:33 +0000
+Message-ID: <596175.r6140771078@nixpkgs.nixlore.dev>
+In-Reply-To: <596175@nixpkgs.nixlore.dev>
+References: <596175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596126#pullrequestreview-6140770858
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596175#pullrequestreview-6140771078
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+built `openssl` on {x86_64,aarch64}-linux and the first openssl in stdenv on aarch64-darwin. all seems fine.
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
