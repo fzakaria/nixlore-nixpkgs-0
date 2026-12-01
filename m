@@ -1,12 +1,12 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-limit: 0.0.10 -> 0.0.13
-Date: Tue, 01 Dec 2026 19:04:31 +0000
-Message-ID: <596181.c7322120260@nixpkgs.nixlore.dev>
-In-Reply-To: <596181@nixpkgs.nixlore.dev>
-References: <596181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcuboot-imgtool: 2.5.0 -> 2.5.1
+Date: Tue, 01 Dec 2026 19:04:32 +0000
+Message-ID: <596183.c7322120979@nixpkgs.nixlore.dev>
+In-Reply-To: <596183@nixpkgs.nixlore.dev>
+References: <596183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596181#issuecomment-7322120260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596183#issuecomment-7322120979
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596181`
-Commit: `cbd23131c9ef48cf05422821d0a0ea2dae8cc7e0`
+Command: `nixpkgs-review pr 596183`
+Commit: `72899fc5c2acf7b04575c48d97932c224dd05500`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- cargo-limit
+- mcuboot-imgtool
