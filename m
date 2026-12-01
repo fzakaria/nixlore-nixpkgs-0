@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] haskellPackages.Euterpea: allow random > 1.3, PortMidi == 0.2.0.1
-Date: Tue, 01 Dec 2026 18:06:55 +0000
-Message-ID: <596206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.Euterpea: allow random > 1.3, PortMidi == 0.2.0.1
+Date: Tue, 01 Dec 2026 18:06:56 +0000
+Message-ID: <596206.patch.613286d7a48f@nixpkgs.nixlore.dev>
+In-Reply-To: <596206@nixpkgs.nixlore.dev>
+References: <596206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596206/commits/613286d7a48f55a73154b9b2784a19e57570d4fb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596010.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1271a28ce907c48ccc4bdb38f5a65abd66985015)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596206
-base-commit: b7fd59e2c15f8386bdfff9575b9f5cfbdb28bd98
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c3929f9bb9bf..bf3bf6b962ba 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3209,6 +3209,10 @@ with haskellLib;
+   # Needs to be fixed upstream
+   haskore = dontCheck (doJailbreak super.haskore);
+ 
++  # Allow containers >= 0.6 https://github.com/Euterpea/Euterpea2/issues/72
++  # Allow PortMidi == 0.2.0.1 https://github.com/Euterpea/Euterpea2/issues/73
++  Euterpea = doJailbreak super.Euterpea;
++
+   # 2025-07-10: Hackage release is outdated, https://github.com/portnov/libssh2-hs/issues/77
+   libssh2 = overrideSrc {
+     version = "0.2.0.9-unstable-2025-04-03";
