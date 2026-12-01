@@ -1,33 +1,15 @@
-From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/87] haskellPackages.language-docker: jailbreak for time 1.14
-Date: Tue, 01 Dec 2026 15:29:18 +0000
-Message-ID: <596149.patch.5e68fa497a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/87] vector: 0.62.0 -> 0.63.0 (#595886)
+Date: Tue, 01 Dec 2026 15:29:19 +0000
+Message-ID: <596149.patch.f798160a4188@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/5e68fa497a6611ff192f15557ded9ce66a508961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/f798160a41880930499e9cf692071b37f0d78e65
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e7604c030ae9..7aacb54b7d0e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -358,6 +358,10 @@ with haskellLib;
-   # https://github.com/phadej/spdx/issues/64
-   spdx = doJailbreak super.spdx;
- 
-+  # 2026-12-01: Allow time >= 1.14
-+  # https://github.com/hadolint/language-docker/issues/121
-+  language-docker = doJailbreak super.language-docker;
-+
-   # network < 3.2.8
-   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
-   iserv-proxy = doJailbreak super.iserv-proxy;
+[nixlore: commit f798160a41880930499e9cf692071b37f0d78e65 is a merge and has no patch of its own.]
