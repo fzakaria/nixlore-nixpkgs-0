@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omd: 1.3.4 -> 2.0.0.alpha4
-Date: Mon, 30 Nov 2026 15:44:26 +0000
-Message-ID: <589518.c7283501145@nixpkgs.nixlore.dev>
-In-Reply-To: <589518@nixpkgs.nixlore.dev>
-References: <589518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] treewide: Bun vendoring hash unification
+Date: Tue, 01 Dec 2026 03:14:12 +0000
+Message-ID: <589506.c7299490289@nixpkgs.nixlore.dev>
+In-Reply-To: <589506@nixpkgs.nixlore.dev>
+References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589518#issuecomment-7283501145
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506#issuecomment-7299490289
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good. Can you please clean the git history? Thanks.
+After reading the discussion in #587973, I’m not sure this approach to unifying Bun vendoring is the right trade-off, given the impact on bundle size and Hydra caching. I’m closing this PR for now and will open a new one if I find a better approach.
