@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynmeagps: 1.1.9 -> 1.2.0
-Date: Tue, 01 Dec 2026 12:14:19 +0000
-Message-ID: <596072.merged.1796127259@nixpkgs.nixlore.dev>
-In-Reply-To: <596072@nixpkgs.nixlore.dev>
-References: <596072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] wine-staging: 11.21 -> 11.23
+Date: Tue, 01 Dec 2026 12:15:58 +0000
+Message-ID: <596084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596072
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eccc225ab2aa57fbec5c983d365c1d3dd5d141fb.
+Bot-based backport to `release-26.11`, triggered by a label in #590608.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596084
+base-commit: ee0c1b527ee0b34ec35dc33d1a40730da7dc01b9
