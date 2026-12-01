@@ -1,27 +1,24 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intellij-idea-oss: 2026.1.5.2 -> 2026.3.0.1 and pycharm-oss: 2026.1.5.2 -> 2026.3.0.2
-Date: Tue, 01 Dec 2026 10:28:02 +0000
-Message-ID: <595990.r6129405896@nixpkgs.nixlore.dev>
-In-Reply-To: <595990@nixpkgs.nixlore.dev>
-References: <595990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] nodejs_24: 24.22.3 -> 24.23.0
+Date: Tue, 01 Dec 2026 10:29:04 +0000
+Message-ID: <596043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595990#pullrequestreview-6129405896
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `staging-26.05`, triggered by a label in #595837.
 
-Thanks for attempting to get the source IDEs to work again, however there are unfortunately a few factors that prevent us from going forward with this approach:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-1. You did not correctly follow the AI guidelines, please re-read them:
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-2. These changes are way too big to be done by an LLM. We need a human to be accountable for these changes. You will need to add yourself as a maintainer and maintain these changes going forward and I would need you to convince me that you can maintain the changes in this PR in the future, without an LLM. 
-
-3. We can not maintain patches to make a build system work that upstream no longer supports. We need to switch to Bazel, if upstream also switched to Bazel.
-
-I mean no disrespect, but I have already [created a PR](https://github.com/NixOS/nixpkgs/pull/531637) in the past with Claude to migrate to Bazel and have closed it because I was myself not confident that I could maintain it myself. Fixing the OSS builds with an LLM is not hard, no matter Bazel or JPS. Making sure the scope of the changes on the nixpkgs side is manageable by humans is.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596043
+base-commit: 17b0628e4fc981de61bf1406e180bc72b6d710dc
