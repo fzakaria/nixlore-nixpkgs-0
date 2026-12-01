@@ -1,12 +1,12 @@
 From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] rubyPackages.ovirt-engine-sdk: unbreak on darwin
-Date: Tue, 01 Dec 2026 09:22:05 +0000
-Message-ID: <596030.patch.49ea8de12e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] chickenPackages_5.chickenEggs.glut: unbreak on darwin
+Date: Tue, 01 Dec 2026 09:22:06 +0000
+Message-ID: <596030.patch.8de85073574c@nixpkgs.nixlore.dev>
 In-Reply-To: <596030@nixpkgs.nixlore.dev>
 References: <596030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596030/commits/49ea8de12e0be686b72d4322a1d10508ce8396cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596030/commits/8de85073574cca29c967e6033314d5cd7013ece7
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Crush:copilot/gemini-4-neon
 ---
- pkgs/development/ruby-modules/gem-config/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/compilers/chicken/5/overrides.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 88b713d30a7a..8d69c19d682b 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -885,7 +885,6 @@ in
-       "-Wno-int-conversion"
-     ];
-     dontBuild = false;
--    meta.broken = stdenv.hostPlatform.isDarwin; # At least until releasing https://github.com/oVirt/ovirt-engine-sdk-ruby/pull/17
-   };
- 
-   pango = attrs: {
+diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+index 585d2c47084e..8bf9805c1b38 100644
+--- a/pkgs/development/compilers/chicken/5/overrides.nix
++++ b/pkgs/development/compilers/chicken/5/overrides.nix
+@@ -154,8 +154,7 @@ in
+   glls = addPkgConfig;
+   glut =
+     old:
+-    (brokenOnDarwin old)
+-    // lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) (
++    lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) (
+       addToCscOptions [
+         "-I${(lib.getDev pkgs.libglut)}/include"
+         "-I${(lib.getDev pkgs.libGL)}/include"
