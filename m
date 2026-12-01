@@ -1,63 +1,68 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-repo: 2.68.1 -> 2.74.1
-Date: Tue, 01 Dec 2026 16:57:08 +0000
-Message-ID: <596177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-repo: 2.68.1 -> 2.74.1
+Date: Tue, 01 Dec 2026 16:57:09 +0000
+Message-ID: <596177.patch.69d7e5891dab@nixpkgs.nixlore.dev>
+In-Reply-To: <596177@nixpkgs.nixlore.dev>
+References: <596177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177/commits/69d7e5891dab821bb08a3ac03b0c1016d028f85e
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update git-repo from 2.68.1 to 2.74.1.
-
 Changelog: https://android.googlesource.com/tools/repo/+log/v2.68.1..v2.74.1
 
-Upstream added `import time` to the launcher, so `import-ssl-module.patch` did not apply. This change refreshes the patch context only; the patch still adds the same `import ssl` line.
+Upstream added "import time" to the import list of the launcher. This
+change caused import-ssl-module.patch to fail. Refresh the patch context
+so that it applies again.
 
-Changes that users can see:
-- When `clone-depth` or `repo init --depth` is set and the manifest does not set `sync-tags`, `sync-tags` now defaults to `false` (upstream `08b5438`). Shallow checkouts that need tags must set `sync-tags="true"`.
-- `repo upload` refuses `--fix` together with `--no-verify` or `--ignore-hooks`.
-- New: `repo config` subcommand, opt-in Smart Sync controls, `upload --ignore-remote-commits`, `gc --keep-manifest-projects`, `sync --force-jobs`, sparse checkout, git bundle v3 support.
-
-Smoke test: `repo init` and `repo sync` with a local `file://` manifest and project.
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596177
-base-commit: 5a239c5377e403eecfc60d35ff4112ade2602665
+ pkgs/by-name/gi/git-repo/import-ssl-module.patch | 7 ++-----
+ pkgs/by-name/gi/git-repo/package.nix             | 4 ++--
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-repo/import-ssl-module.patch b/pkgs/by-name/gi/git-repo/import-ssl-module.patch
+index 43e879a8ba17..924f22069b55 100644
+--- a/pkgs/by-name/gi/git-repo/import-ssl-module.patch
++++ b/pkgs/by-name/gi/git-repo/import-ssl-module.patch
+@@ -15,16 +15,13 @@ NameError: name 'ssl' is not defined
+ builder for '/nix/store/4hvds8fv8xmzlm86yg9cf1lj6hrya7sg-amdvlk-src.drv' failed with exit code 1
+ 
+ diff --git a/repo b/repo
+-index 8b05def..f394b3e 100755
+ --- a/repo
+ +++ b/repo
+-@@ -236,8 +236,9 @@ import optparse
++@@ -228,6 +228,7 @@ import optparse
+  import re
+  import shutil
+  import stat
+ +import ssl
++ import time
+  import urllib.error
+  import urllib.request
+- 
+- if sys.version_info[0] == 3:
+-   import urllib.request
+diff --git a/pkgs/by-name/gi/git-repo/package.nix b/pkgs/by-name/gi/git-repo/package.nix
+index af1856191f7b..8dd84a1232d8 100644
+--- a/pkgs/by-name/gi/git-repo/package.nix
++++ b/pkgs/by-name/gi/git-repo/package.nix
+@@ -12,12 +12,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "git-repo";
+-  version = "2.68.1";
++  version = "2.74.1";
+ 
+   src = fetchFromGitiles {
+     url = "https://android.googlesource.com/tools/repo";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-RtwxFBshaY80aK3X0wkZjhrMLKSxbfq/1gY3R2B8mrA=";
++    hash = "sha256-i5b528quQNZakN7Rwr4O6MokoGmh7YtMHvYEA8Dj6+s=";
+   };
+ 
+   # Fix 'NameError: name 'ssl' is not defined'
