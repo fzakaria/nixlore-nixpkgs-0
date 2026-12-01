@@ -1,31 +1,24 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.7.9 -> 6.7.14
-Date: Tue, 01 Dec 2026 14:55:06 +0000
-Message-ID: <596133.c7315039498@nixpkgs.nixlore.dev>
-In-Reply-To: <596133@nixpkgs.nixlore.dev>
-References: <596133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] pelican-wings: 1.0.0-rc.3 -> 1.0.0-rc.4 & pelican-panel: add option to enable plugins
+Date: Tue, 01 Dec 2026 14:56:38 +0000
+Message-ID: <596136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596133#issuecomment-7315039498
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596136
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #596019.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 596133 --package firefly-iii --package nixosTests.firefly-iii`
-Commit: `57a98ed017ab1d057f85c9e93046ec1e17e24067`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.firefly-iii
-
-  ✅ 1 package built:
-
-- firefly-iii
+GitHub: https://github.com/NixOS/nixpkgs/pull/596136
+base-commit: 044eebb635988ac6188360d7b0ca6c5c48bf1d51
