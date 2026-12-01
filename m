@@ -1,28 +1,17 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 27 Nov 2026 19:35:12 +0000
-Message-ID: <579760.rc4723078584@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipu7: update to support "media: i2c: cvs"
+Date: Tue, 01 Dec 2026 21:49:43 +0000
+Message-ID: <579785.c7326849918@nixpkgs.nixlore.dev>
+In-Reply-To: <579785@nixpkgs.nixlore.dev>
+References: <579785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4723078584
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579785#issuecomment-7326849918
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
-> @@ -78,6 +78,83 @@ This can be achieved in two ways:
-> [...]
-> +  services.bar = {
-> +    imports = [ ./bar.nix ];
-> +    identity.sameUser = config.services.foo;
-> +  };
-> +}
-> +```
-> +
-> +This works because the service manager (here: NixOS's systemd integration, `nixos/modules/system/service/systemd/identity.nix`) injects a built-in, read-only `absoluteServicePath` option on every service, turning each service configuration into a referenceable handle.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'd prefer to avoid mentioning systemd specific impl details here at modular service doc level 🤔
-It's supposed to be systemd agnostic
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3557
