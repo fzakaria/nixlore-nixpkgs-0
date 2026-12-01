@@ -1,40 +1,59 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umami: update to nodejs_26
-Date: Tue, 01 Dec 2026 12:46:53 +0000
-Message-ID: <596093.patch.c29d5ce723aa@nixpkgs.nixlore.dev>
-In-Reply-To: <596093@nixpkgs.nixlore.dev>
-References: <596093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] hedgedoc: 1.12.0 -> 1.12.3
+Date: Tue, 01 Dec 2026 12:50:30 +0000
+Message-ID: <596090.c7311724148@nixpkgs.nixlore.dev>
+In-Reply-To: <596090@nixpkgs.nixlore.dev>
+References: <596090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596093/commits/c29d5ce723aa450c9cc9dbd2317e47454e0a3b70
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596090#issuecomment-7311724148
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22935fa4cfd4a71d0a26a9ca377d6d0f240aae70)
----
- pkgs/by-name/um/umami/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
-index 6c1d1e458748..d8c32e4fcdbe 100644
---- a/pkgs/by-name/um/umami/package.nix
-+++ b/pkgs/by-name/um/umami/package.nix
-@@ -7,7 +7,7 @@
-   inter,
-   makeWrapper,
-   nixosTests,
--  nodejs,
-+  nodejs_26,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpmBuildHook,
-@@ -23,6 +23,7 @@
- }:
- let
-   pnpm = pnpm_12;
-+  nodejs = nodejs_26;
- 
-   sources = lib.importJSON ./sources.json;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 596090`
+Commit: [`ab0e033af4d52728a8761e1ef4c325de8fb0f428`](https://github.com/NixOS/nixpkgs/commit/ab0e033af4d52728a8761e1ef4c325de8fb0f428) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab0e033af4d52728a8761e1ef4c325de8fb0f428..pull/596090/head))
+Merge: [`6174b55809d615c5d8b66e362e764a7365ba8802`](https://github.com/NixOS/nixpkgs/commit/6174b55809d615c5d8b66e362e764a7365ba8802)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46649213702/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/cgj43blb1pyrn4wc0c1nb6q82ksqy1aw-hedgedoc-1.12.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/4b8s1khphd38ix93p6j4qc6fcchciz0q-hedgedoc-1.12.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hedgedoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hedgedoc
