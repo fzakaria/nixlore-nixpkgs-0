@@ -1,15 +1,15 @@
-From: "CouldBeMathijs" <CouldBeMathijs@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-workstation: 25H2u1 -> 26H1u1
-Date: Mon, 30 Nov 2026 08:20:10 +0000
-Message-ID: <588545.closed.1796026810@nixpkgs.nixlore.dev>
-In-Reply-To: <588545@nixpkgs.nixlore.dev>
-References: <588545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Cinnamon 6.8
+Date: Tue, 01 Dec 2026 18:39:29 +0000
+Message-ID: <588480.c7321288183@nixpkgs.nixlore.dev>
+In-Reply-To: <588480@nixpkgs.nixlore.dev>
+References: <588480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588545
-X-GitHub-Login: CouldBeMathijs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480#issuecomment-7321288183
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FWIW, I've been running this for a few days and haven't run into any issues :)
