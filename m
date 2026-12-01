@@ -1,41 +1,56 @@
 From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] perlPackages.TaintUtil: Init at 0.08
-Date: Tue, 01 Dec 2026 10:43:51 +0000
-Message-ID: <596052.patch.c09340044282@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] perlPackages.CryptSMIME: init at 0.34
+Date: Tue, 01 Dec 2026 10:43:52 +0000
+Message-ID: <596052.patch.96b41113337d@nixpkgs.nixlore.dev>
 In-Reply-To: <596052@nixpkgs.nixlore.dev>
 References: <596052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596052/commits/c09340044282ec993c1f2ddc3b41b74c0ceefd02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596052/commits/96b41113337dad79e5fb4932ea737aad7eaf80ac
 X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/perl-packages.nix | 34 ++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dea5f5bf8ff9..6aef417fc904 100644
+index 6aef417fc904..5d150fddb813 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -35821,6 +35821,25 @@ with self;
+@@ -7667,6 +7667,40 @@ with self;
      };
    };
  
-+  TaintUtil = buildPerlPackage {
-+    pname = "Taint-Util";
-+    version = "0.08";
++  CryptSMIME = buildPerlPackage {
++    pname = "Crypt-SMIME";
++    version = "0.34";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/A/AV/AVAR/Taint-Util-0.08.tar.gz";
-+      hash = "sha256-eAR8ZSN+5MokUb2LRJNtsJo0o5JQA+zPQlW81/3Zdow=";
++      url = "mirror://cpan/authors/id/M/MI/MIKAGE/Crypt-SMIME-0.34.tar.gz";
++      hash = "sha256-o0DqZpNW9KAGCMbR7xQcEM4Q3OAjLpdv6Nt58W/W5TU=";
 +    };
++    nativeBuildInputs = [
++      ExtUtilsCChecker
++      ExtUtilsPkgConfig
++      buildPackages.pkg-config
++    ];
++    buildInputs = [
++      pkgs.openssl
++    ];
++    checkInputs = [
++      TaintUtil
++      TestException
++      TestPod
++      TestPodCoverage
++      TestTaint
++    ];
 +    strictDeps = true;
 +    __structuredAttrs = true;
 +    meta = {
-+      homepage = "https://metacpan.org/pod/Taint::Util";
-+      description = "Test for and flip the taint flag without regex matches or eval";
++      description = "S/MIME message signing, verification, encryption and decryption";
++      homepage = "https://metacpan.org/pod/Crypt::SMIME";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -43,6 +58,6 @@ index dea5f5bf8ff9..6aef417fc904 100644
 +    };
 +  };
 +
-   TestTempDirTiny = buildPerlPackage {
-     pname = "Test-TempDir-Tiny";
-     version = "0.018";
+   CryptSmbHash = buildPerlPackage {
+     pname = "Crypt-SmbHash";
+     version = "0.12";
