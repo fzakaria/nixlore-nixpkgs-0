@@ -1,62 +1,48 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] srtp: use tag/hash, lib.mesonOption/mesonEnable, finalAttrs
-Date: Tue, 01 Dec 2026 11:52:00 +0000
-Message-ID: <596073.patch.327bbf5cb4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] srtp: add pkgConfigModules/hasPkgConfigModules
+Date: Tue, 01 Dec 2026 11:52:01 +0000
+Message-ID: <596073.patch.55cbfee53fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <596073@nixpkgs.nixlore.dev>
 References: <596073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596073/commits/327bbf5cb4a9b1cfb52330156c54c87dd20d1295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596073/commits/55cbfee53fd0cfd90397139457b92b40a1f7fe6f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sr/srtp/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/sr/srtp/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/sr/srtp/package.nix b/pkgs/by-name/sr/srtp/package.nix
-index c676b70b1e21..9e04b21ebcfa 100644
+index 9e04b21ebcfa..af35dd735ac6 100644
 --- a/pkgs/by-name/sr/srtp/package.nix
 +++ b/pkgs/by-name/sr/srtp/package.nix
-@@ -9,15 +9,15 @@
+@@ -7,6 +7,7 @@
+   ninja,
+   openssl,
    pkg-config,
++  testers,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libsrtp";
-   version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "libsrtp";
--    rev = "v${version}";
--    sha256 = "sha256-kLuz3gPVDhm1fzcrXL4xky+hrTprJbcxgQCyb4nVThQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kLuz3gPVDhm1fzcrXL4xky+hrTprJbcxgQCyb4nVThQ=";
-   };
- 
-   outputs = [
-@@ -45,10 +45,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   mesonFlags = [
--    "-Dcrypto-library=openssl"
--    "-Dcrypto-library-kdf=disabled"
--    "-Ddoc=disabled"
--    "-Dtests=${if doCheck then "enabled" else "disabled"}"
-+    (lib.mesonOption "crypto-library" "openssl")
-+    (lib.mesonEnable "crypto-library-kdf" false)
-+    (lib.mesonEnable "doc" false)
-+    (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+@@ -53,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
  
    doCheck = true;
-@@ -62,4 +62,4 @@ stdenv.mkDerivation rec {
+ 
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++  };
++
+   __structuredAttrs = true;
+ 
+   meta = {
+@@ -61,5 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
      platforms = lib.platforms.all;
      maintainers = with lib.maintainers; [ r-burns ];
++    pkgConfigModules = [ "libsrtp2" ];
    };
--}
-+})
+ })
