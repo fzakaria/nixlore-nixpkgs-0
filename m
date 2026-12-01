@@ -1,57 +1,77 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rapidraw: 1.7.1 -> 1.7.2
-Date: Tue, 01 Dec 2026 18:07:58 +0000
-Message-ID: <596207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rapidraw: 1.7.1 -> 1.7.2
+Date: Tue, 01 Dec 2026 18:07:59 +0000
+Message-ID: <596207.patch.611f8e8a51fc@nixpkgs.nixlore.dev>
+In-Reply-To: <596207@nixpkgs.nixlore.dev>
+References: <596207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596207/commits/611f8e8a51fcf974fb6645eb78bed92a206f02b2
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.2
-
-Some notes about this update:
-
-Upstream also released a feature to run AI models on the gpu through onnxruntimes webgpu, but nixpkgs doesn't seem to contain the required library (`libonnxruntime_providers_webgpu.so`). Luckily, Rapidraw falls back to the cpu when this library cannot be found. I'm skipping this step for now (so it's not blocking the update itself), but hopefully support for this can be implemented at some point.
-
-@taciturnaxolotl the new video editing feature requires ffmpeg libraries to be linked. I did this correctly for linux, and guessed that it would work similar on darwin. Could you check if ffmpeg is loaded (should be one of the first lines in the log after continuing a session) and that video editing works?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596207
-base-commit: 0b86240f339d50c1caf6445bbd06085bf4304bfe
+ pkgs/by-name/ra/rapidraw/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index 5ec14e8e98b6..a394fd2e8c1e 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -36,6 +36,7 @@
+   gvfs,
+   libheif,
+   libgphoto2,
++  ffmpeg_9,
+   glib-networking,
+   nodejs_24,
+   npmHooks,
+@@ -46,16 +47,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rapidraw";
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "CyberTimon";
+     repo = "RapidRAW";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+C6L/1Yo7hqDw5dLso96UvjFUkt27R0+B6DwN/otnsk=";
++    hash = "sha256-mKxYpq8Z+DFyLt8TQtyRhJScDZgRxoUZBSELYaoXHSg=";
+   };
+ 
+-  cargoHash = "sha256-EuR0faese+x90Pc4Fu4rsXc+zLeUdqZGnJuj8sRA2co=";
++  cargoHash = "sha256-JRq7IdNsrL+vpVP23Q/ONDFgBVm4T+79+DbW/OaVYB8=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+@@ -124,7 +125,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Patch out required runtime dependencies to avoid downloading them during the build
+     # onnxruntime is correctly linked during postInstall
+     substituteInPlace src-tauri/build.rs \
+-      --replace-fail 'runtime_libraries(&target_os, &target_arch)' 'Vec::<(&str, &str, &str)>::new()'
++      --replace-fail 'runtime_libraries(&target_os, &target_arch)' 'Vec::<(&str, &str, &str)>::new()' \
++      --replace-fail 'ensure_ffmpeg(&target_os, &target_arch, &dest_dir);' ' '
+   '';
+ 
+   tauriBuildFlags = [
+@@ -160,11 +162,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+       wrapGApp $out/bin/rapidraw \
+         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
+-        --set ORT_STRATEGY "system"
++        --set ORT_STRATEGY "system" \
++        --set RAPIDRAW_FFMPEG_DIR "${lib.getLib ffmpeg_9}/lib"
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       wrapGApp "$out/Applications/RapidRAW.app/Contents/MacOS/rapidraw" \
+-        --set ORT_STRATEGY "system"
++        --set ORT_STRATEGY "system" \
++        --set RAPIDRAW_FFMPEG_DIR "${lib.getLib ffmpeg_9}/lib"
+     '';
+ 
+   passthru.updateScript = nix-update-script { };
