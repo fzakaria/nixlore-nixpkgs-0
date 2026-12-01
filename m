@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FontForge through 20251009 Out-of-Bounds Read via PCF Glyph-Name Offsets
-Date: Tue, 01 Dec 2026 20:51:51 +0000
-Message-ID: <596256@nixpkgs.nixlore.dev>
+Subject: Open5GS PCF context.c pcf_sess_add assertion
+Date: Tue, 01 Dec 2026 20:51:54 +0000
+Message-ID: <596257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596257
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3740)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3741)
 
-## [CVE-2026-139880](https://tracker.security.nixos.org/suggestions/by-id/80963) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-139880))
+## [CVE-2026-138364](https://tracker.security.nixos.org/suggestions/by-id/80820) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-138364))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,44 +48,31 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**FontForge through 20251009 Out-of-Bounds Read via PCF Glyph-Name Offsets**
-FontForge through 20251009 contains an out-of-bounds read vulnerability in PcfReadEncodingsNames() in fontforge/fvimportbdf.c that allows attackers to read outside heap buffers via unchecked glyph-name offsets. Attackers can supply a crafted .pcf file with out-of-range or negative offsets or an unterminated string block to crash the application when imported through the GUI or Import() command.
+**Open5GS PCF context.c pcf_sess_add assertion**
+A vulnerability has been found in Open5GS up to 2.8.0. The impacted element is the function pcf_sess_add of the file src/pcf/context.c of the component PCF. Such manipulation of the argument pduSessionId leads to reachable assertion. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. The name of the patch is 5c437e9c22cc09051998fe5154c5484ed3a08202. It is best practice to apply a patch to resolve this issue.
 
 ### References
 
-- https://github.com/fontforge/fontforge/pull/5958 (`issue-tracking`, `patch`)
-- https://github.com/fontforge/fontforge/commit/fc1f2ba2f7a997b2d1e62beb77c849210a2af506 (`patch`)
-- https://github.com/fontforge/fontforge/blob/20251009/fontforge/fvimportbdf.c#L1719-L1760 (`technical-description`)
-- [VulnCheck Advisory: FontForge through 20251009 Out-of-Bounds Read via PCF Glyph-Name Offsets](https://www.vulncheck.com/advisories/fontforge-through-20251009-out-of-bounds-read-via-pcf-glyph-name-offsets) (`third-party-advisory`)
+- [VDB-445167 | Open5GS PCF context.c pcf_sess_add assertion](https://vuldb.com/vuln/445167) (`technical-description`, `vdb-entry`)
+- [Submit #1075866 | Open5GS v2.8.0 Improper Input Validation](https://vuldb.com/submit/1075866) (`third-party-advisory`)
+- [VDB-445167 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/445167/cti) (`permissions-required`, `signature`)
+- https://github.com/open5gs/open5gs/ (`product`)
+- [CVE-2026-138364 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-138364) (`third-party-advisory`)
+- https://github.com/open5gs/open5gs/pull/4960 (`issue-tracking`, `patch`)
+- https://github.com/open5gs/open5gs/issues/4889 (`issue-tracking`, `exploit`)
+- https://github.com/open5gs/open5gs/commit/5c437e9c22cc09051998fe5154c5484ed3a08202 (`patch`)
 
 ## Affected packages
 
-- `fontforge` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fontforge+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-  - 20251009@release-26.11
-- `fontforge-gtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fontforge-gtk+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-  - 20251009@release-26.11
-- `fontforge-fonttools` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fontforge-fonttools+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-  - 20251009@release-26.11
-- `python313Packages.fontforge` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.fontforge+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-  - 20251009@release-26.11
-- `python314Packages.fontforge` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.fontforge+in%3Atitle))
-  - 20251009@master
-  - 20251009@release-26.05
-  - 20251009@release-26.11
+- `open5gs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open5gs+in%3Atitle))
+  - 2.8.0@master
+  - 2.8.0@release-26.05
+  - 2.8.0@release-26.11
 
 ## Affected package maintainers
 
-@philiptaron, @UlyssesZh
+@xddxdd, @Bot-wxt1221
 
 # Next steps
 
@@ -92,4 +80,4 @@ FontForge through 20251009 contains an out-of-bounds read vulnerability in PcfRe
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596256
+GitHub: https://github.com/NixOS/nixpkgs/issues/596257
