@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.11] nixos-option: implement `--extra-experimental-features` flag
-Date: Tue, 01 Dec 2026 23:21:40 +0000
-Message-ID: <596330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-option: implement `--extra-experimental-features` flag
+Date: Tue, 01 Dec 2026 23:21:41 +0000
+Message-ID: <596330.patch.9ee1ebf222d9@nixpkgs.nixlore.dev>
+In-Reply-To: <596330@nixpkgs.nixlore.dev>
+References: <596330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596330/commits/9ee1ebf222d9904d8b4d3c1469bfc57123bc381e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.11`, triggered by a label in #546044.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d01f8f465d9669e6628e5785fa2c76c86b84cf6c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596330
-base-commit: eb8a71fad44eb857557487daa848c57042c186f6
+ pkgs/by-name/ni/nixos-option/nixos-option.8  | 6 ++++++
+ pkgs/by-name/ni/nixos-option/nixos-option.sh | 5 +++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-option/nixos-option.8 b/pkgs/by-name/ni/nixos-option/nixos-option.8
+index 58d51c6a4c75..c1fe7b739f08 100644
+--- a/pkgs/by-name/ni/nixos-option/nixos-option.8
++++ b/pkgs/by-name/ni/nixos-option/nixos-option.8
+@@ -15,6 +15,7 @@
+ .br
+ .Op Fl -no-flake
+ .Op Fl -show-trace
++.Op Fl -extra-experimental-features Ar features
+ .Ar option.name
+ .
+ .
+@@ -76,6 +77,11 @@ if
+ exists. With this option, it is possible to show options in non-flake NixOS
+ configurations even if the current NixOS systems uses flakes.
+ .
++.It Fl -extra-experimental-features
++Specify additional experimental feature flags to enable. This option is passed to the underlying
++.Xr nix-instantiate 1
++invocation.
++.
+ .El
+ .
+ .
+diff --git a/pkgs/by-name/ni/nixos-option/nixos-option.sh b/pkgs/by-name/ni/nixos-option/nixos-option.sh
+index d5d9b5b29f45..ec0422566df0 100644
+--- a/pkgs/by-name/ni/nixos-option/nixos-option.sh
++++ b/pkgs/by-name/ni/nixos-option/nixos-option.sh
+@@ -69,6 +69,11 @@ while [[ $# -gt 0 ]]; do
+       shift
+       ;;
+ 
++    --extra-experimental-features)
++      nix_args+=("$1" "$2")
++      shift 2
++      ;;
++
+     -*)
+       echo >&2 "Unsupported option $1"
+       exit 1
