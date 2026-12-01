@@ -1,26 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shellhub-agent: 0.25.1 -> 0.32.0
-Date: Tue, 01 Dec 2026 17:03:26 +0000
-Message-ID: <596180.r6136064734@nixpkgs.nixlore.dev>
-In-Reply-To: <596180@nixpkgs.nixlore.dev>
-References: <596180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] firefly-iii-data-importer: 2.3.5 -> 2.3.8
+Date: Tue, 01 Dec 2026 17:05:13 +0000
+Message-ID: <596168.merged.1796144713@nixpkgs.nixlore.dev>
+In-Reply-To: <596168@nixpkgs.nixlore.dev>
+References: <596168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596180#pullrequestreview-6136064734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596168
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into release-26.11 as daa788b2a77d600c25b52e54f930652f83e6d167.
