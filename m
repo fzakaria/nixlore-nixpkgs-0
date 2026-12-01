@@ -1,13 +1,13 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 7.8.0 -> 7.9.0
-Date: Tue, 01 Dec 2026 22:34:44 +0000
-Message-ID: <596285.c7328049447@nixpkgs.nixlore.dev>
-In-Reply-To: <596285@nixpkgs.nixlore.dev>
-References: <596285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-classic: 1.0.8 -> 1.1.0
+Date: Tue, 01 Dec 2026 22:35:15 +0000
+Message-ID: <596275.c7328061115@nixpkgs.nixlore.dev>
+In-Reply-To: <596275@nixpkgs.nixlore.dev>
+References: <596275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596285#issuecomment-7328049447
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596275#issuecomment-7328061115
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596285`
-Commit: `2b52f6e2c649396633d862e28561d573d57e4038`
+Command: `nixpkgs-review pr 596275 --checkout commit`
+Commit: `39ddd8892424a6c11556ded6a5398769fb04ef60`
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 1 package built:
+  ✅ 13 packages built:
 
-- node-core-utils
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-sail
+- python313Packages.langchain-mongodb
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-store-mongodb
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-sail
+- python314Packages.langchain-mongodb
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-store-mongodb
+- open-webui
