@@ -1,12 +1,12 @@
 From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] riemann-dash: add ostruct gem
-Date: Tue, 01 Dec 2026 15:05:44 +0000
-Message-ID: <596139.patch.5c23c03b7a0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] riemann-tools: add ostruct gem
+Date: Tue, 01 Dec 2026 15:05:45 +0000
+Message-ID: <596139.patch.3660aa3a5a58@nixpkgs.nixlore.dev>
 In-Reply-To: <596139@nixpkgs.nixlore.dev>
 References: <596139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/5c23c03b7a0f1a512bae80809c8944fcf0b47cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/3660aa3a5a585f045234a9c4add85e48aa855152
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ri/riemann-dash/Gemfile      |  1 +
- pkgs/by-name/ri/riemann-dash/Gemfile.lock |  2 ++
- pkgs/by-name/ri/riemann-dash/gemset.nix   | 10 ++++++++++
+ pkgs/by-name/ri/riemann-tools/Gemfile      |  1 +
+ pkgs/by-name/ri/riemann-tools/Gemfile.lock |  2 ++
+ pkgs/by-name/ri/riemann-tools/gemset.nix   | 10 ++++++++++
  3 files changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/ri/riemann-dash/Gemfile b/pkgs/by-name/ri/riemann-dash/Gemfile
-index 9abae119ca87..aabadbdff9cb 100644
---- a/pkgs/by-name/ri/riemann-dash/Gemfile
-+++ b/pkgs/by-name/ri/riemann-dash/Gemfile
+diff --git a/pkgs/by-name/ri/riemann-tools/Gemfile b/pkgs/by-name/ri/riemann-tools/Gemfile
+index b2e34d5120e0..cf3675bb4f81 100644
+--- a/pkgs/by-name/ri/riemann-tools/Gemfile
++++ b/pkgs/by-name/ri/riemann-tools/Gemfile
 @@ -1,3 +1,4 @@
  source 'https://rubygems.org'
  
- gem "riemann-dash", "0.2.14"
+ gem "riemann-tools"
 +gem 'ostruct'
-diff --git a/pkgs/by-name/ri/riemann-dash/Gemfile.lock b/pkgs/by-name/ri/riemann-dash/Gemfile.lock
-index 51c45911462e..2dfb0016f19c 100644
---- a/pkgs/by-name/ri/riemann-dash/Gemfile.lock
-+++ b/pkgs/by-name/ri/riemann-dash/Gemfile.lock
-@@ -14,6 +14,7 @@ GEM
-     ffi (1.17.1-x86_64-linux-gnu)
-     ffi (1.17.1-x86_64-linux-musl)
-     multi_json (1.3.6)
+diff --git a/pkgs/by-name/ri/riemann-tools/Gemfile.lock b/pkgs/by-name/ri/riemann-tools/Gemfile.lock
+index a3e1ea62a8c5..95a7ae052d29 100644
+--- a/pkgs/by-name/ri/riemann-tools/Gemfile.lock
++++ b/pkgs/by-name/ri/riemann-tools/Gemfile.lock
+@@ -5,6 +5,7 @@ GEM
+     json (1.8.6)
+     mtrc (0.0.4)
+     optimist (3.0.0)
 +    ostruct (0.6.3)
-     rack (1.6.13)
-     rack-protection (1.5.5)
-       rack
-@@ -52,6 +53,7 @@ PLATFORMS
-   x86_64-linux-musl
+     riemann-client (0.2.6)
+       beefcake (>= 0.3.5, <= 1.0.0)
+       mtrc (>= 0.0.4)
+@@ -19,6 +20,7 @@ PLATFORMS
+   ruby
  
  DEPENDENCIES
 +  ostruct
-   riemann-dash (= 0.2.14)
+   riemann-tools
  
  BUNDLED WITH
-diff --git a/pkgs/by-name/ri/riemann-dash/gemset.nix b/pkgs/by-name/ri/riemann-dash/gemset.nix
-index 65246bba7ef2..ee24b60d466d 100644
---- a/pkgs/by-name/ri/riemann-dash/gemset.nix
-+++ b/pkgs/by-name/ri/riemann-dash/gemset.nix
-@@ -29,6 +29,16 @@
+diff --git a/pkgs/by-name/ri/riemann-tools/gemset.nix b/pkgs/by-name/ri/riemann-tools/gemset.nix
+index ddc328b0a2c3..edbf2291e1aa 100644
+--- a/pkgs/by-name/ri/riemann-tools/gemset.nix
++++ b/pkgs/by-name/ri/riemann-tools/gemset.nix
+@@ -39,6 +39,16 @@
      };
-     version = "1.3.6";
+     version = "3.0.0";
    };
 +  ostruct = {
 +    groups = [ "default" ];
@@ -66,6 +66,6 @@ index 65246bba7ef2..ee24b60d466d 100644
 +    };
 +    version = "0.6.3";
 +  };
-   rack = {
-     groups = [ "default" ];
-     platforms = [ ];
+   riemann-client = {
+     dependencies = [
+       "beefcake"
