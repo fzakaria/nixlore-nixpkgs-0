@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.2.2-3 -> 1.2.3-7
-Date: Tue, 01 Dec 2026 05:35:44 +0000
-Message-ID: <595940.merged.1796103344@nixpkgs.nixlore.dev>
-In-Reply-To: <595940@nixpkgs.nixlore.dev>
-References: <595940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-26.11] awscli: deprecate and mark for removal in 27.05
+Date: Tue, 01 Dec 2026 05:40:26 +0000
+Message-ID: <595951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595951
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d32d0a384f58f03fc6af3d29f954b1c4002810e.
+Bot-based backport to `release-26.11`, triggered by a label in #583585.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595951
+base-commit: 704ea3669e95bf2530f70219f251eb636e5b7274
