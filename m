@@ -1,60 +1,25 @@
-From: "whoomee" <git@miglix.eu>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: add echSupport flag
-Date: Tue, 01 Dec 2026 17:11:46 +0000
-Message-ID: <596187.patch.e22a6b659482@nixpkgs.nixlore.dev>
-In-Reply-To: <596187@nixpkgs.nixlore.dev>
-References: <596187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: unbreak packages on darwin (4/8)
+Date: Tue, 01 Dec 2026 17:13:22 +0000
+Message-ID: <596122.c7318952944@nixpkgs.nixlore.dev>
+In-Reply-To: <596122@nixpkgs.nixlore.dev>
+References: <596122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596187/commits/e22a6b659482d54751733ceb09928db76b93d5d2
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596122#issuecomment-7318952944
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curlMinimal/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> Reference if you want to include `slimevr-server` back on this PR, or for a later PR:
+> 
+> https://github.com/NixOS/nixpkgs/blob/6e307b6b2f4e8b9950bc83f90a22cdf4cbc8b951/pkgs/by-name/pl/plantuml/package.nix#L68-L72
+> 
+> Gradle on darwin usually needs this + `__darwinAllowLocalNetworking = true;`
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index f0218f5b2f3f..98c79b930da5 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -12,6 +12,8 @@
-   brotli,
-   c-aresSupport ? false,
-   c-aresMinimal,
-+  echSupport ? false,
-+  openssl_4_1,
-   gnutlsSupport ? false,
-   gnutls,
-   gsaslSupport ? false,
-@@ -83,6 +85,9 @@ assert
-     ]) > 1
-   );
- 
-+assert
-+  echSupport -> (opensslSupport && lib.versionAtLeast openssl.version "4.0.0") || rustlsSupport;
-+
- let
-   isCross = !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
- in
-@@ -193,6 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Build without manual
-     "--disable-manual"
-     (lib.enableFeature c-aresSupport "ares")
-+    (lib.enableFeature echSupport "ech")
-     (lib.enableFeature ldapSupport "ldap")
-     (lib.enableFeature ldapSupport "ldaps")
-     (lib.enableFeature websocketSupport "websockets")
-@@ -295,6 +301,10 @@ stdenv.mkDerivation (finalAttrs: {
-         };
-         curlpp = useThisCurl curlpp;
-         coeurl = useThisCurl coeurl;
-+        ech = finalAttrs.finalPackage.override {
-+          echSupport = true;
-+          openssl = openssl_4_1;
-+        };
-         haskell-curl = useThisCurl haskellPackages.curl;
-         ocaml-curly = useThisCurl ocamlPackages.curly;
-         pycurl = useThisCurl python3.pkgs.pycurl;
+Thanks, that makes sense!
+
+It also looks like I need to fix the `libhidapi-hidraw.so / libhidapi.so` symlink in `slimevr-server` (which is Linux-only), so I'll handle `slimevr-server` in a separate PR after testing it properly.
+
+For now I'm running `nixpkgs-review-gha` on these 7 pkgs, though GitHub Actions Darwin runners are so scarce it keeps timing out on "Waiting for a runner to pick up this job..." LOL
