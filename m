@@ -1,38 +1,49 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] rusty-v8: fix build on 26.05 and older GN version
-Date: Tue, 01 Dec 2026 13:17:33 +0000
-Message-ID: <596101.patch.e8987463489c@nixpkgs.nixlore.dev>
-In-Reply-To: <596101@nixpkgs.nixlore.dev>
-References: <596101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdk-ciel: add checks
+Date: Tue, 01 Dec 2026 13:17:50 +0000
+Message-ID: <596102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596101/commits/e8987463489cdbb300c9cafdf50b18707b9800bc
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596102
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch b/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch
-index 19a8a7a86a0a..d75a439e0d14 100644
---- a/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch
-+++ b/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch
-@@ -3,6 +3,15 @@ diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.g
- index b9b5b0d76..4004f306e 100644
- --- a/build/toolchain/gcc_toolchain.gni
- +++ b/build/toolchain/gcc_toolchain.gni
-+@@ -409,8 +409,6 @@ template("single_gcc_toolchain") {
-+         command = "cmd /s /c \"\"$python_path\" $tool_wrapper_path delete-file {{output}} && $command\""
-+       } else {
-+         command = "rm -f {{output}} && $command"
-+-        inputs =
-+-            [ get_path_info(rebase_path(ar, ".", root_out_dir), "abspath") ]
-+       }
-+ 
-+       # Almost all targets build with //build/config/compiler:thin_archive which
- @@ -712,7 +712,6 @@ template("single_gcc_toolchain") {
-              "$rustc_common_args {{rustdeps}} {{externs}} SOURCES {{sources}}"
-          command = "$rustc_wrapper --depfile=$depfile --emit=dep-info=$depfile,link -o $libname -- -Clinker=\"${invoker.cxx}\" {{source}} LDFLAGS RUSTENV {{rustenv}}"
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596102
+base-commit: c9c7b85161f93780865eef2a3b1a940c2c418012
