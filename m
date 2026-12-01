@@ -1,26 +1,19 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Tue, 01 Dec 2026 03:07:18 +0000
-Message-ID: <595266.rc4748707705@nixpkgs.nixlore.dev>
-In-Reply-To: <595266.rc4743300924@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev> <595266.rc4743300924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobroute: enable structuredAttrs
+Date: Tue, 01 Dec 2026 05:47:40 +0000
+Message-ID: <595272.r6125814298@nixpkgs.nixlore.dev>
+In-Reply-To: <595272@nixpkgs.nixlore.dev>
+References: <595272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4748707705
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595272#pullrequestreview-6125814298
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-> @@ -40,7 +40,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      # Launch4j does not publish the Linux workdir artifact selected on aarch64.
->      # Nixpkgs only needs the cross-platform jar, so remove the Windows exe task.
->      ./remove-launch4j.patch
-> -  ];
-> +  ]
-> +  # the app bundle plugin looks up /usr/libexec/java_home when applied on macOS,
-> +  # nixpkgs only builds the jar
-> +  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ./remove-macappbundle.patch ];
+Approved.
 
-Do you know where does that path come from? i.e. ATLauncher's codebase, Java's or somewhere else?
+Can't see why not!
+
+Reviewed-by: McSinyx <McSinyx@users.noreply.github.com>
