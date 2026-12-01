@@ -1,15 +1,15 @@
-From: "coderjoe" <coderjoe@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim-full: binary built w/o libsodium (E474: Invalid argument: cm=xchacha20v2)
-Date: Tue, 01 Dec 2026 20:02:50 +0000
-Message-ID: <596096.c7323940525@nixpkgs.nixlore.dev>
-In-Reply-To: <596096@nixpkgs.nixlore.dev>
-References: <596096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-26.05] deno: 2.8.3 -> 2.9.8
+Date: Tue, 01 Dec 2026 20:07:15 +0000
+Message-ID: <596101.c7324076087@nixpkgs.nixlore.dev>
+In-Reply-To: <596101@nixpkgs.nixlore.dev>
+References: <596101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596096#issuecomment-7323940525
-X-GitHub-Login: coderjoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596101#issuecomment-7324076087
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I've run into this same issue and have submitted a PR upstream to fix at vim/vim#22103
+All of it looks good now. Please heavily test before I screw up again.
