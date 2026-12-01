@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] substitute: enable strictDeps, structuredAttrs, remove deprecated code
-Date: Mon, 30 Nov 2026 22:43:17 +0000
-Message-ID: <593818.c7294218084@nixpkgs.nixlore.dev>
-In-Reply-To: <593818@nixpkgs.nixlore.dev>
-References: <593818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tile-ble: init at 0.1.0
+Date: Tue, 01 Dec 2026 14:00:50 +0000
+Message-ID: <593812.r6132758959@nixpkgs.nixlore.dev>
+In-Reply-To: <593812@nixpkgs.nixlore.dev>
+References: <593812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818#issuecomment-7294218084
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593812#pullrequestreview-6132758959
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that `substitute` no longer appears in `tree-sitter` the Linux rebuild count has gone down a lot and I'll try to run a `nixpkgs-review` on the rest. We need to be careful though because `substitute` is often used in FOD fetchers, so I'll try to invalidate their hashes and check those manually later. (Edit: actually most of those uses are probably better served by `replaceVars`: https://github.com/NixOS/nixpkgs/pull/595864).
+Approved.
 
-On the Darwin side the rebuild count is still huge, presumably because of `apple-sdk`. I've verified manually that the produced hook doesn't change because of this PR: `nix-build --impure --expr 'let nixpkgs = import ./. { }; in builtins.elemAt nixpkgs.apple-sdk.setupHooks 1'` but it's probably good if someone with a Darwin system can check my work or run a review.
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
