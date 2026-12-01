@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cfinn68916" <cfinn68916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.30.4 -> 1.30.9
-Date: Tue, 01 Dec 2026 00:06:00 +0000
-Message-ID: <595871.patch.de752374718b@nixpkgs.nixlore.dev>
-In-Reply-To: <595871@nixpkgs.nixlore.dev>
-References: <595871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overpass-api: init at 0-unstable-2026-10-29
+Date: Tue, 01 Dec 2026 00:06:18 +0000
+Message-ID: <595836.c7295934255@nixpkgs.nixlore.dev>
+In-Reply-To: <595836@nixpkgs.nixlore.dev>
+References: <595836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595871/commits/de752374718bffb5f63b8485f1f28de78ac6237e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595836#issuecomment-7295934255
+X-GitHub-Login: cfinn68916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
-index 278920573557..0716a073b287 100644
---- a/pkgs/by-name/re/remnote/package.nix
-+++ b/pkgs/by-name/re/remnote/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "remnote";
--  version = "1.30.4";
-+  version = "1.30.9";
- 
-   src = fetchurl {
-     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${finalAttrs.version}.AppImage";
--    hash = "sha256-yJ/awldEV1asz2Xr0BVrSwqiVRoi5dvWmC4R+uIFJ0o=";
-+    hash = "sha256-a3M2V9PZUEJcc5lmjeb1omtOHUb0fnD8l39rfQbXxE4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+@haansn08  The fork seems to be actively maintained and more often used than the original. I also can't tell where the source for the original one is supposed to come from, as the [official install guide](https://dev.overpass-api.de/no_frills.html) directs users to get the source code tarball from https://dev.overpass-api.de/releases/, which has releases not in the original repo. The [b1tw153 fork seems to have these changes merged in](https://github.com/b1tw153/Overpass-API/commits/main/?after=f445cca985cead6fcf30a0e2e6b822cf7d765eff+1).
