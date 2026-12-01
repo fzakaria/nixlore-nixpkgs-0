@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opengothic: add darwin support, add maintainer
-Date: Tue, 01 Dec 2026 20:41:41 +0000
-Message-ID: <596247.c7325118507@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 20:42:32 +0000
+Message-ID: <596247.c7325142132@nixpkgs.nixlore.dev>
 In-Reply-To: <596247@nixpkgs.nixlore.dev>
 References: <596247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596247#issuecomment-7325118507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596247#issuecomment-7325142132
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`fec0f0c8d3012e5be1c4f057ea2baabc1fde447e`](https://github.com/NixOS/ni
 Merge: [`ba133771f89e74ccb01c8200d37152e00c585723`](https://github.com/NixOS/nixpkgs/commit/ba133771f89e74ccb01c8200d37152e00c585723)
 
 Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46737876673/attempts/1
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46738430431/attempts/1
 
 ---
 ### `x86_64-linux`
