@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.46.1 -> 0.50.0
-Date: Tue, 01 Dec 2026 15:09:54 +0000
-Message-ID: <594732.merged.1796137794@nixpkgs.nixlore.dev>
-In-Reply-To: <594732@nixpkgs.nixlore.dev>
-References: <594732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearboy: 3.8.21 -> 3.8.22
+Date: Tue, 01 Dec 2026 15:20:13 +0000
+Message-ID: <594692.r6134242403@nixpkgs.nixlore.dev>
+In-Reply-To: <594692@nixpkgs.nixlore.dev>
+References: <594692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594732
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594692#pullrequestreview-6134242403
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da80342885c560baec767b91647fd904d13f9560.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
