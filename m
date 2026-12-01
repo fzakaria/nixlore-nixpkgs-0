@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gyroflow: fix Darwin build, improve meta
-Date: Tue, 01 Dec 2026 18:12:26 +0000
-Message-ID: <596107.c7320571188@nixpkgs.nixlore.dev>
-In-Reply-To: <596107@nixpkgs.nixlore.dev>
-References: <596107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin: dev-2026-11a -> dev-2026-12, ols: patch compatibility with odin dev-2026-12
+Date: Tue, 01 Dec 2026 18:33:35 +0000
+Message-ID: <596083.r6137558080@nixpkgs.nixlore.dev>
+In-Reply-To: <596083@nixpkgs.nixlore.dev>
+References: <596083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596107#issuecomment-7320571188
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596083#pullrequestreview-6137558080
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame Resolved the sandboxed build in 26d7cbf848ad4b09a2e795ed83b0b05b9729d630
+Approved.
+
+Reviewed-by: atomicptr <atomicptr@users.noreply.github.com>
