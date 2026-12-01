@@ -1,34 +1,15 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pob-redux: init at 0.8.5
-Date: Tue, 01 Dec 2026 18:52:06 +0000
-Message-ID: <595048.c7321706041@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 18:52:38 +0000
+Message-ID: <595048.r6137861804@nixpkgs.nixlore.dev>
 In-Reply-To: <595048@nixpkgs.nixlore.dev>
 References: <595048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595048#issuecomment-7321706041
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595048#pullrequestreview-6137861804
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595048`
-Commit: `6f07327a01d082066adf744b292b9b43c284812f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pob-redux
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- pob-redux
+We'll probably want a `passthru.updateScript`. I'm not sure `nix-update-script` will work out of the box with the way this expression is set up.
