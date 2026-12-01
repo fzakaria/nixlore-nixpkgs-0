@@ -1,39 +1,39 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corectrl: 1.5.2 -> 1.5.3
-Date: Tue, 01 Dec 2026 08:59:24 +0000
-Message-ID: <596022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corectrl: 1.5.2 -> 1.5.3
+Date: Tue, 01 Dec 2026 08:59:25 +0000
+Message-ID: <596022.patch.0b92f898805e@nixpkgs.nixlore.dev>
+In-Reply-To: <596022@nixpkgs.nixlore.dev>
+References: <596022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596022/commits/0b92f898805e9c053da268a56761b7edfc8e33ff
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __corectrl__ from 1.5.2 to 1.5.3.
-
-Built locally with `nix-build -A corectrl` and verified `./result/bin/corectrl --version`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Diff: https://gitlab.com/corectrl/corectrl/-/compare/v1.5.2...v1.5.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596022
-base-commit: debd9143ccb1aac4dba89a933131e35190c542fe
+ pkgs/by-name/co/corectrl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/corectrl/package.nix b/pkgs/by-name/co/corectrl/package.nix
+index 47f1de296664..912cddfcc5ca 100644
+--- a/pkgs/by-name/co/corectrl/package.nix
++++ b/pkgs/by-name/co/corectrl/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "corectrl";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitLab {
+     owner = "corectrl";
+     repo = "corectrl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qZIHFSWxxmXCr5tyhEVaAfn25WyMVki2E0VgzOE8O3w=";
++    hash = "sha256-+ccZBH6WfBh6OUyuq4gLB+EiDkdVd/wFbCtCnH3EWOI=";
+   };
+ 
+   nativeBuildInputs = [
