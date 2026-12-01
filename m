@@ -1,68 +1,55 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "simon-andrews" <simon-andrews@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] smpmgr: 0.18.1 -> 0.20.2
-Date: Tue, 01 Dec 2026 17:20:01 +0000
-Message-ID: <596191.patch.5491fee10928@nixpkgs.nixlore.dev>
-In-Reply-To: <596191@nixpkgs.nixlore.dev>
-References: <596191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.harlequin-snowflake: init at 0.1.0, harlequin: add snowflake adapter
+Date: Tue, 01 Dec 2026 17:20:42 +0000
+Message-ID: <596192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596191/commits/5491fee10928367409535fa99a2be46b06a568f4
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192
+X-GitHub-Login: simon-andrews
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 0.19.1 accepts typer up to 0.27, and version 0.20.0 requires
-smpclient 7.4.0. Nixpkgs now has both versions, thus remove
-pythonRelaxDeps.
+Init harlequin-snowflake at version 0.1.0: https://github.com/tconbeer/harlequin-snowflake/releases/tag/v0.1.0 and update harlequin to add an option for Snowflake support.
 
-Add rich to the dependencies, because upstream declares it as a
-direct dependency.
+harlequin is a terminal-based SQL IDE. harlequin-snowflake is a Snowflake driver for it.
 
-Version 0.20.0 adds the "image slot-info" command.
+Re `pythonRelaxDeps` entries: I've been using this combo regularly for a few weeks (aarch64-darwin) and haven't found anything broken yet.
 
-Changelog: https://github.com/intercreate/smpmgr/compare/0.18.1...0.20.2
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sm/smpmgr/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/sm/smpmgr/package.nix b/pkgs/by-name/sm/smpmgr/package.nix
-index 5d1506b9789d..083d7bd308f1 100644
---- a/pkgs/by-name/sm/smpmgr/package.nix
-+++ b/pkgs/by-name/sm/smpmgr/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "smpmgr";
--  version = "0.18.1";
-+  version = "0.20.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "intercreate";
-     repo = "smpmgr";
-     tag = finalAttrs.version;
--    hash = "sha256-Kcd6D995bS9GbytkTPam0KKuqNjuajMjDMfKx7TWm20=";
-+    hash = "sha256-ZGhPEcACtYW12QTiUGeJfO/zmw6Slkb0z0iHgS04R4c=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -22,16 +22,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     poetry-dynamic-versioning
-   ];
- 
--  pythonRelaxDeps = [
--    "typer"
--    "smpclient"
--  ];
--
-   dependencies =
-     with python3Packages;
-     [
-       click
-       readchar
-+      rich
-       smpclient
-       typer
-     ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/596192
+base-commit: 498cf0643363357c9eeb59c5b3ebb6d73a3721c4
