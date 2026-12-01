@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lamarios" <lamarios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_kubernetes: 3.5.0 -> 3.6.0
-Date: Tue, 01 Dec 2026 11:14:55 +0000
-Message-ID: <596063.patch.0245ac88effd@nixpkgs.nixlore.dev>
-In-Reply-To: <596063@nixpkgs.nixlore.dev>
-References: <596063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] planify: 4.21.0 -> 4.21.1
+Date: Tue, 01 Dec 2026 11:17:49 +0000
+Message-ID: <596064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596063/commits/0245ac88effdbcdc8ac28b580fb6c7edfcbf4768
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596064
+X-GitHub-Login: lamarios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update planify, 4.21.0 has a bug where the app crashes when adding a new task. See: https://github.com/alainm23/planify/issues/2852
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 127c2d031078..10246a9c5a36 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -606,13 +606,13 @@
-     "vendorHash": "sha256-CwAhh3SsTrwuIhlPOZUSumA8uywdXzu6OjikSYgU1iQ="
-   },
-   "hashicorp_kubernetes": {
--    "hash": "sha256-znUSbGnYMciMwHdMNfUlcNwUKgBhN1Ki8RVJbJ1bi/E=",
-+    "hash": "sha256-cA7+FrhjEwg29pX0+rzSFFHb2UuMh4dqacFFf3TV7/o=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-kubernetes",
--    "rev": "v3.5.0",
-+    "rev": "v3.6.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-tANsXJkpMJk82+PQ1gNcIdQlJMuVDSiUvUEUMprmldk="
-+    "vendorHash": "sha256-DurUnVseXHAH3YTCF0MzCJJxm4/pDfOCMmdPfCYt6IM="
-   },
-   "hashicorp_local": {
-     "hash": "sha256-oq1Nc03xfoDajrj0CVAO41embDGQ5cKJ8QbUZfaJv/M=",
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596064
+base-commit: 0239e8531fa85b5e6c75eb4bac462c20a9aae230
