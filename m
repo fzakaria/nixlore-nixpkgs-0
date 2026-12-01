@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcpkg-tool-unwrapped: 2026-10-29 -> 2026-11-30
+Subject: [PATCH 1/1] vcpkg-tool: 2026-10-29 -> 2026-11-30
 Date: Tue, 01 Dec 2026 15:13:37 +0000
-Message-ID: <596142.patch.f382ce04892d@nixpkgs.nixlore.dev>
-In-Reply-To: <596142@nixpkgs.nixlore.dev>
-References: <596142@nixpkgs.nixlore.dev>
+Message-ID: <596143.patch.e7ca8bf04d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <596143@nixpkgs.nixlore.dev>
+References: <596143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596142/commits/f382ce04892da67fb3570a7ab8d92ff5c532fe51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596143/commits/e7ca8bf04d7c326fa92d2e7a35a4c3ee83b3d3ab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
