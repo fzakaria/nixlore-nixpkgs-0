@@ -1,19 +1,27 @@
-From: "silicalet" <silicalet@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: unmaintain
-Date: Tue, 01 Dec 2026 06:52:47 +0000
-Message-ID: <595497.c7303387295@nixpkgs.nixlore.dev>
-In-Reply-To: <595497@nixpkgs.nixlore.dev>
-References: <595497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pg_jsonschema: init at 0.3.4
+Date: Tue, 01 Dec 2026 08:11:27 +0000
+Message-ID: <595493.rc4751030149@nixpkgs.nixlore.dev>
+In-Reply-To: <595493.patch.78072d445130@nixpkgs.nixlore.dev>
+References: <595493@nixpkgs.nixlore.dev> <595493.patch.78072d445130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#issuecomment-7303387295
-X-GitHub-Login: silicalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595493#discussion_r4751030149
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use Clash Verge Rev anymore either, so I won't be taking over the nixpkgs package or the NixOS module.
+> diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
+> @@ -119,6 +120,14 @@ lib.extendMkDerivation {
+> [...]
+> +
+> +        # pgrx >= 0.20 refuses to build with stdenv's -frandom-seed
+> +        read -ra bindgenArgs <<< "$BINDGEN_EXTRA_CLANG_ARGS"
+> +        BINDGEN_EXTRA_CLANG_ARGS=
+> +        for arg in "''${bindgenArgs[@]}"; do
+> +          [[ $arg == -frandom-seed=* ]] || BINDGEN_EXTRA_CLANG_ARGS+="$arg "
+> +        done
+> +        export BINDGEN_EXTRA_CLANG_ARGS
 
-On Linux, I think Clash Verge Rev's TUN design is needlessly complicated compared to v2rayN's. v2rayN starts the proxy core with `sudo` on demand, while Clash Verge Rev expects a separate privileged service when the GUI runs as a normal user. The upstream install and repair workflow for that service is a poor fit for declarative NixOS packaging.
-
-That said, repackaging the official `.deb` for the GUI and unprivileged Sidecar mode still looks feasible. I might do that in my NUR, without trying to replace the existing Service Mode or TUN integration.
+Is there an upstream issue about it to link at? Is this a temporary fix or something that will have to be kept forever?
