@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: set meta.generated to true
-Date: Tue, 01 Dec 2026 15:30:53 +0000
-Message-ID: <596135.c7316042285@nixpkgs.nixlore.dev>
-In-Reply-To: <596135@nixpkgs.nixlore.dev>
-References: <596135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: fix version scripts and enable tests
+Date: Tue, 01 Dec 2026 15:33:44 +0000
+Message-ID: <596145.c7316123110@nixpkgs.nixlore.dev>
+In-Reply-To: <596145@nixpkgs.nixlore.dev>
+References: <596145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596135#issuecomment-7316042285
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#issuecomment-7316123110
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well this does not exist in check meta currently!
+At a first glance this looks great! I'll build it tonight when I get back from work. Thanks for the follow-up MR.
