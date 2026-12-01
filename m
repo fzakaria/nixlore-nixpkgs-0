@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpcd: 10.5.2 -> 10.5.3
-Date: Tue, 01 Dec 2026 03:54:02 +0000
-Message-ID: <595931.patch.e543c1d2fe50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] dhcpcd: 10.5.2 -> 10.5.3
+Date: Tue, 01 Dec 2026 03:59:19 +0000
+Message-ID: <595931.r6124873348@nixpkgs.nixlore.dev>
 In-Reply-To: <595931@nixpkgs.nixlore.dev>
 References: <595931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595931/commits/e543c1d2fe501d8fae60223dd8c76087e6ad6fa8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595931#pullrequestreview-6124873348
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a11c643fb48e492c4922060ecb86883eb02d0311)
----
- pkgs/by-name/dh/dhcpcd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index ea794291a901..26a0d11c76f8 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dhcpcd";
--  version = "10.5.2";
-+  version = "10.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "NetworkConfiguration";
-     repo = "dhcpcd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lrV6SaB/HmTptZigZ1Lf28eUPz0igxyT6omZwXDSuGM=";
-+    hash = "sha256-kS2EmrIk47w+ZoXjPcAKaXF5otnKlrSa71wPYI3tAtk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+The PR's base branch is set to `release-26.11`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos-26.11`).
