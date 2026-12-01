@@ -1,78 +1,75 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: permessage-deflate-ruby: Memory exhaustion triggered by message decompression
-Date: Tue, 01 Dec 2026 20:54:29 +0000
-Message-ID: <596272@nixpkgs.nixlore.dev>
+Subject: sosedoff pgweb API routes.go RunQuery missing authentication
+Date: Tue, 01 Dec 2026 20:54:38 +0000
+Message-ID: <596273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596273
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3754)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3755)
 
-## [CVE-2026-140011](https://tracker.security.nixos.org/suggestions/by-id/82196) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140011))
+## [CVE-2026-138429](https://tracker.security.nixos.org/suggestions/by-id/82294) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-138429))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
-**permessage-deflate-ruby: Memory exhaustion triggered by message decompression**
-permessage-deflate-ruby provides the per-message DEFLATE compression extension for WebSocket connections. Prior to permessage_deflate 0.2.0, websocket-extensions 0.2.0, and websocket-driver 0.9.0, an unauthenticated remote WebSocket client can send a highly compressible message that expands to a much larger size because websocket-driver's :max_length option is checked only after permessage-deflate fully inflates the message. The extension can therefore allocate memory far beyond the wire size and configured message limit, causing memory exhaustion; the coordinated fix enforces :max_length while consuming zlib output and forwards the option through websocket-extensions and websocket-driver. This issue is fixed in permessage_deflate 0.2.0, websocket-extensions 0.2.0, and websocket-driver 0.9.0.
+**sosedoff pgweb API routes.go RunQuery missing authentication**
+A weakness has been identified in sosedoff pgweb up to 0.17.0. Impacted is the function RunQuery of the file pkg/api/routes.go of the component API. Executing a manipulation of the argument Query can lead to missing authentication. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.
 
 ### References
 
-- [https://github.com/faye/permessage-deflate-ruby/security/advisories/GHSA-5qm2-87xf-x3ff](https://github.com/faye/permessage-deflate-ruby/security/advisories/GHSA-5qm2-87xf-x3ff) (`x_refsource_CONFIRM`)
-- [https://github.com/faye/websocket-driver-ruby/commit/31188c15cfbbb684f0dbd65192d95da14a6e9070](https://github.com/faye/websocket-driver-ruby/commit/31188c15cfbbb684f0dbd65192d95da14a6e9070) (`x_refsource_MISC`)
-- [https://github.com/faye/permessage-deflate-ruby/commit/83539816ae34c6d9724e94f6390ea9dc06dc7b13](https://github.com/faye/permessage-deflate-ruby/commit/83539816ae34c6d9724e94f6390ea9dc06dc7b13) (`x_refsource_MISC`)
-- [https://github.com/faye/websocket-extensions-ruby/commit/634bb92a77388e4fc0c73a9e541d36c473fb5d82](https://github.com/faye/websocket-extensions-ruby/commit/634bb92a77388e4fc0c73a9e541d36c473fb5d82) (`x_refsource_MISC`)
+- [VDB-445253 | sosedoff pgweb API routes.go RunQuery missing authentication](https://vuldb.com/vuln/445253) (`technical-description`, `vdb-entry`)
+- [Submit #1064262 | sosedoff Pgweb 0.17.0 Missing Authentication](https://vuldb.com/submit/1064262) (`third-party-advisory`)
+- [VDB-445253 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/445253/cti) (`permissions-required`, `signature`)
+- [CVE-2026-138429 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-138429) (`third-party-advisory`)
+- https://github.com/QiLiLab/pgweb-unauthenticated-sql-rce (`exploit`)
 
 ## Affected packages
 
-- `rubyPackages.websocket-driver` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages.websocket-driver+in%3Atitle))
-  - 0.8.0@master
-  - 0.8.0@release-26.05
-  - 0.8.0@release-26.11
-- `rubyPackages.websocket-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages.websocket-extensions+in%3Atitle))
-  - 0.1.5@master
-  - 0.1.5@release-26.05
-  - 0.1.5@release-26.11
-- `rubyPackages_3_3.websocket-driver` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_3.websocket-driver+in%3Atitle))
-  - 0.8.0@release-26.05
-- `rubyPackages_3_4.websocket-driver` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_4.websocket-driver+in%3Atitle))
-  - 0.8.0@master
-  - 0.8.0@release-26.05
-  - 0.8.0@release-26.11
-- `rubyPackages_4_0.websocket-driver` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_4_0.websocket-driver+in%3Atitle))
-  - 0.8.0@master
-  - 0.8.0@release-26.05
-  - 0.8.0@release-26.11
-- `rubyPackages_3_3.websocket-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_3.websocket-extensions+in%3Atitle))
-  - 0.1.5@release-26.05
-- `rubyPackages_3_4.websocket-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_4.websocket-extensions+in%3Atitle))
-  - 0.1.5@master
-  - 0.1.5@release-26.05
-  - 0.1.5@release-26.11
-- `rubyPackages_4_0.websocket-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_4_0.websocket-extensions+in%3Atitle))
-  - 0.1.5@master
-  - 0.1.5@release-26.05
-  - 0.1.5@release-26.11
+- `pgweb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pgweb+in%3Atitle))
+  - 0.17.0@master
+  - 0.17.0@release-26.05
+  - 0.17.0@release-26.11
+
+## Affected package maintainers
+
+@zupo, @luisnquin
 
 # Next steps
 
@@ -80,4 +77,4 @@ permessage-deflate-ruby provides the per-message DEFLATE compression extension f
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596272
+GitHub: https://github.com/NixOS/nixpkgs/issues/596273
