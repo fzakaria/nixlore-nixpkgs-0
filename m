@@ -1,44 +1,39 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.18.0 -> 7.19.2
-Date: Tue, 01 Dec 2026 08:40:18 +0000
-Message-ID: <596016.patch.8d4a444b09ed@nixpkgs.nixlore.dev>
-In-Reply-To: <596016@nixpkgs.nixlore.dev>
-References: <596016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-editor: 31.9.0 -> 31.11.0
+Date: Tue, 01 Dec 2026 08:48:03 +0000
+Message-ID: <596017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596016/commits/8d4a444b09ed87b2e84f4705f37c18764015854a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596017
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ByteNess/aws-vault/compare/v7.18.0...v7.19.2
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update __auto-editor__ from 31.9.0 to 31.11.0.
 
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index 4421612850a1..1547f1fa10f7 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "aws-vault";
--  version = "7.18.0";
-+  version = "7.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-yV9cl6C/NFbQI3836jN5wW2TnyJVsWilTqcQyzzXgNc=";
-+    hash = "sha256-ay9EAQZuk/Oc99INXQ/5zYDSXnzSQWRiVZm/xDha4Vs=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-CgEs9Svr8YnWPc0hju4bjs4yYXsAgw6Jy8ul7y/lzWQ=";
-+  vendorHash = "sha256-gtxaO9UdEneiVRnr1Jrs1paLQpQ2g/xb8OlK6GIi+ZM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Built locally with `nix-build -A auto-editor` and verified `./result/bin/auto-editor --version`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596017
+base-commit: debd9143ccb1aac4dba89a933131e35190c542fe
