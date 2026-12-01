@@ -1,15 +1,17 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.7.0
-Date: Tue, 01 Dec 2026 07:33:33 +0000
-Message-ID: <595970.c7304202614@nixpkgs.nixlore.dev>
-In-Reply-To: <595970@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vips: 8.18.8 -> 8.19.0
+Date: Tue, 01 Dec 2026 07:47:43 +0000
+Message-ID: <595694.r6127010776@nixpkgs.nixlore.dev>
+In-Reply-To: <595694@nixpkgs.nixlore.dev>
+References: <595694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7304202614
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595694#pullrequestreview-6127010776
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Log that pointed me to the update script issue: https://nixpkgs-update-logs.nixos.org/anomaly-hex/2026-11-28.log
+Approved.
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
