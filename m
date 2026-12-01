@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] go: add CPE identifier
-Date: Tue, 01 Dec 2026 20:53:17 +0000
-Message-ID: <596265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: add CPE identifier
+Date: Tue, 01 Dec 2026 20:53:18 +0000
+Message-ID: <596265.patch.4cb0bdd0d66b@nixpkgs.nixlore.dev>
+In-Reply-To: <596265@nixpkgs.nixlore.dev>
+References: <596265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596265/commits/4cb0bdd0d66bf3d6150b61feea62d776ab9355e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596248.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e55bd84ed68d2974009beded0660be25125f21dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596265
-base-commit: bb054ebd0803b1f3093b46953a79124dde0c6d77
+ pkgs/development/compilers/go/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+index f9b6aec36897..3dfc314404ce 100644
+--- a/pkgs/development/compilers/go/generic.nix
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -209,6 +209,7 @@ lib.extendMkDerivation {
+           "powerpc64-linux"
+         ];
+         mainProgram = "go";
++        identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "golang" finalAttrs.version;
+       };
+     };
+ }
