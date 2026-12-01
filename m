@@ -1,75 +1,36 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shellhub-agent: 0.25.1 -> 0.32.0
-Date: Tue, 01 Dec 2026 16:59:54 +0000
-Message-ID: <596180.patch.e5974dd7e371@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/release-notes: note shellhub-agent 0.32.0 behavior changes
+Date: Tue, 01 Dec 2026 16:59:55 +0000
+Message-ID: <596180.patch.eeea8d3e9cf8@nixpkgs.nixlore.dev>
 In-Reply-To: <596180@nixpkgs.nixlore.dev>
 References: <596180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596180/commits/e5974dd7e37190c7e0cc64b5cb593659450a260e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596180/commits/eeea8d3e9cf863ce89b4792bb98d5780282f0203
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/shellhub-io/shellhub/releases/tag/v0.32.0
-Diff: https://github.com/shellhub-io/shellhub/compare/v0.25.1...v0.32.0
-
-Point the host mode exec tests to coreutils. They run /bin/true,
-touch, seq and sleep, which the build sandbox does not have at those
-paths.
+shellhub-agent 0.31.0 refuses a plain HTTP server address on a host
+that is not loopback, and it needs an opt-in for SFTP on restricted
+shells. Tell users which environment variables keep the old behavior.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/sh/shellhub-agent/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
-index b60b3542817b..3cf2487ffcb7 100644
---- a/pkgs/by-name/sh/shellhub-agent/package.nix
-+++ b/pkgs/by-name/sh/shellhub-agent/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildGoModule,
-+  coreutils,
-   fetchFromGitHub,
-   nix-update-script,
-   makeWrapper,
-@@ -12,18 +13,18 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index b5357101c7f4..7e91cbffa5eb 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -25,6 +25,8 @@
+   - Values other than booleans, ints, strings, paths or packages will be rejected.
+   - `null` values now unset the value instead of producing an empty string.
  
- buildGoModule (finalAttrs: {
-   pname = "shellhub-agent";
--  version = "0.25.1";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JN8taYPj8GOCeDw08c2fLZmQr4IACWum5whfycaG9go=";
-+    hash = "sha256-gGWQ1hsDtdhhYhMnNwSABcdNpmaqL2oLQ3TsdOYZeHE=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-iuXGBYvcNK91RmbfKfMyiMbW4LmBpVI5oE8EEyP7jps=";
-+  vendorHash = "sha256-yHN+o5W5ka5Wi1u33uht1r4y140QH7Bn/z2+Uc4G90Q=";
- 
-   ldflags = [
-     "-s"
-@@ -31,6 +32,14 @@ buildGoModule (finalAttrs: {
-     "-X main.AgentVersion=v${finalAttrs.version}"
-   ];
- 
-+  preCheck = ''
-+    substituteInPlace server/modes/host/sessioner_native_test.go \
-+      --replace-fail '"/bin/true"' '"${coreutils}/bin/true"' \
-+      --replace-fail 'touch %s' '${coreutils}/bin/touch %s' \
-+      --replace-fail '$(seq ' '$(${coreutils}/bin/seq ' \
-+      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep '
-+  '';
++- `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
 +
-   passthru = {
-     updateScript = nix-update-script { };
+ ## Other Notable Changes {#sec-release-27.05-notable-changes}
  
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
