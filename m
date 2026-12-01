@@ -1,55 +1,61 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tornado: 6.5.8 -> 6.6.1
-Date: Tue, 01 Dec 2026 16:08:08 +0000
-Message-ID: <596160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tornado: 6.5.8 -> 6.6.1 (#585518)
+Date: Tue, 01 Dec 2026 16:08:09 +0000
+Message-ID: <596160.patch.a4d6bb91d592@nixpkgs.nixlore.dev>
+In-Reply-To: <596160@nixpkgs.nixlore.dev>
+References: <596160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596160/commits/a4d6bb91d592fe88229cdb20012e5c9438c7817c
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps tornado to v6.6.1. Fixes #585518.
+Changelog: https://www.tornadoweb.org/en/stable/releases/v6.6.0.html
+Changelog: https://www.tornadoweb.org/en/stable/releases/v6.6.1.html
 
-Also disables a failing test for jupyter-server which was due to it relying on newly deprecated behaviour.
+Fixes CVE-2026-123534 (GHSA-v8g8-cp5j-42fg).
 
-Made with the help of an LLM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596160
-base-commit: c7edb10bd7cf63ec862e22d092182779f073484b
+ pkgs/development/python-modules/tornado/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
+index d0c3fb6f34bd..43b6c15355fc 100644
+--- a/pkgs/development/python-modules/tornado/default.nix
++++ b/pkgs/development/python-modules/tornado/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tornado";
+-  version = "6.5.8";
++  version = "6.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tornadoweb";
+     repo = "tornado";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BwthRtaZReFNQQTm2ZOx1i074lO9WuVl9WgX/M+4FEc=";
++    hash = "sha256-zLPHjXsOq6ukwbbiN3983mecv+qUQgqZwI+Y5xMZEx4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -37,6 +37,15 @@ buildPythonPackage (finalAttrs: {
+   # To allow tests to pass on slower/high-load machines
+   env.ASYNC_TEST_TIMEOUT = 30;
+ 
++  # Since 6.6, tests fail on any unexpected log output. Upstream's test runner
++  # (tornado/test/runtests.py) silences the access log; do the same under pytest.
++  preCheck = ''
++    cat > conftest.py <<'EOF'
++    import logging
++    logging.getLogger("tornado.access").setLevel(logging.CRITICAL)
++    EOF
++  '';
++
+   disabledTestPaths = [
+     # additional tests that have extra dependencies, run slowly, or produce more output than a simple pass/fail
+     # https://github.com/tornadoweb/tornado/blob/v6.2.0/maint/test/README
