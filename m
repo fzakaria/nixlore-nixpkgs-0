@@ -1,43 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/87] wine-staging: 11.21 -> 11.23
-Date: Tue, 01 Dec 2026 15:28:32 +0000
-Message-ID: <596149.patch.44764bb13946@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/87] hedgedoc: 1.12.0 -> 1.12.3
+Date: Tue, 01 Dec 2026 15:28:33 +0000
+Message-ID: <596149.patch.8c10034f4b4a@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/44764bb13946c5f3756f6570024e9fbabc11ebfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/8c10034f4b4a28f5b386e654b167ccfa2922c64e
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/hedgedoc/hedgedoc/releases/tag/1.12.3
 ---
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
+ pkgs/by-name/he/hedgedoc/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 8faf2e820bb0..919d1e3292a6 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -151,9 +151,9 @@ rec {
+diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
+index 0a73c3c2f2c7..36de8a8f1a6d 100644
+--- a/pkgs/by-name/he/hedgedoc/package.nix
++++ b/pkgs/by-name/he/hedgedoc/package.nix
+@@ -12,13 +12,13 @@
  
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "11.21";
-+    version = "11.23";
-     url = "https://dl.winehq.org/wine/source/11.x/wine-${version}.tar.xz";
--    hash = "sha256-WkD1k0Mtgf06FkbbUD8hzkK4iU1tgMNMOki4hu3FTj0=";
-+    hash = "sha256-s+7uiDc4Oz7vtl5blYUaJWjR3FRwLLEAIH3QCCsaIn8=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hedgedoc";
+-  version = "1.12.0";
++  version = "1.12.3";
  
-     patches = [
-       # Also look for root certificates at $NIX_SSL_CERT_FILE
-@@ -163,7 +163,7 @@ rec {
-     # see https://gitlab.winehq.org/wine/wine-staging
-     staging = fetchFromGitLab {
-       inherit version;
--      hash = "sha256-mIZOoowWL1/wOVw6J/X40Ujxv5Vo4ARv5wEp49Jj0J0=";
-+      hash = "sha256-JphzwUoaKzrVhH8Kb5hmATuEoQw0uHnGUKDJg4mK3DM=";
-       domain = "gitlab.winehq.org";
-       owner = "wine";
-       repo = "wine-staging";
+   src = fetchFromGitHub {
+     owner = "hedgedoc";
+     repo = "hedgedoc";
+     tag = finalAttrs.version;
+-    hash = "sha256-sKmy80FO5cp2aKoirtzaPmf2IqTn5yLUkbakIZMa5aQ=";
++    hash = "sha256-QeFhPGqjtOf0a+WNrAgYLteXFxZNxL8h9kNQ8bFaC30=";
+ 
+     # Remove after https://github.com/hedgedoc/hedgedoc/commit/6e6536df1b7b8e1ad30a0929be5b851eef98029f is released
+     postFetch = ''
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-OywEJNs1DwUnPPjW2CzEYKhfHz03EcSEJ1PUWx8DGUI=";
++    hash = "sha256-OQWk8nkQq4++SapiiXcrtUfsR3tcnxT0G8kHGXNX1RE=";
+   };
+ 
+   nativeBuildInputs = [
