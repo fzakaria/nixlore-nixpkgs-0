@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opence-unwrapped: 343 -> 410
-Date: Tue, 01 Dec 2026 12:07:28 +0000
-Message-ID: <596082.patch.0990ac7b34fa@nixpkgs.nixlore.dev>
-In-Reply-To: <596082@nixpkgs.nixlore.dev>
-References: <596082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] w3m: modernize
+Date: Tue, 01 Dec 2026 12:08:44 +0000
+Message-ID: <596075.r6130975708@nixpkgs.nixlore.dev>
+In-Reply-To: <596075@nixpkgs.nixlore.dev>
+References: <596075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596082/commits/0990ac7b34fa1c374d52f0c7ee2e07171a64c1a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596075#pullrequestreview-6130975708
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opence-unwrapped/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/opence-unwrapped/unwrapped.nix b/pkgs/by-name/op/opence-unwrapped/unwrapped.nix
-index e96d868c69ed..491536778135 100644
---- a/pkgs/by-name/op/opence-unwrapped/unwrapped.nix
-+++ b/pkgs/by-name/op/opence-unwrapped/unwrapped.nix
-@@ -12,7 +12,7 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "opence-unwrapped";
--  version = "343";
-+  version = "410";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -23,7 +23,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     owner = "OpenCommunityEdition";
-     repo = "OpenCE";
-     tag = "build-${finalAttrs.version}";
--    hash = "sha256-ifGbx52ru8p7fWM1nT0JNixFaNLDjyKdN1/XWgI1aeE=";
-+    hash = "sha256-ZFQe5v/TvV459/+3/fnzQiKE8vvfdipKpQOwU7gKGFA=";
-   };
- 
-   patches = [ ./extract-xiso.patch ];
+The PR's base branch is set to `master`, but this PR causes 25850 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
