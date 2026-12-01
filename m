@@ -1,53 +1,43 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cider-2: fix StartupWMClass and Wayland wrapper flags
-Date: Tue, 01 Dec 2026 06:05:58 +0000
-Message-ID: <595957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cider-2: fix StartupWMClass and Wayland wrapper flags
+Date: Tue, 01 Dec 2026 06:05:59 +0000
+Message-ID: <595957.patch.80566cd348e8@nixpkgs.nixlore.dev>
+In-Reply-To: <595957@nixpkgs.nixlore.dev>
+References: <595957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595957/commits/80566cd348e82323797af00779717d57dd0bb69c
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes two packaging issues in `cider-2`:
-
-1. **Fix `StartupWMClass` in `cider-2.desktop`**: The upstream `.deb` ships `cider.desktop` with `StartupWMClass=Cider`, while the running Electron window reports `wmclass` as `cider`. Because `package.nix` renames `cider.desktop` to `cider-2.desktop`, desktop environments (such as GNOME / Dash to Dock) fail to match the window to the desktop entry and display a generic placeholder icon. Replacing `StartupWMClass=Cider` with `StartupWMClass=cider` restores icon and dock matching.
-2. **Fix shell parameter expansion escaping in `makeWrapper`**: `--add-flags` previously used `\$\{...\}\}` inside a Nix multiline string, which wrote literal `$\{NIXOS_OZONE_WL:+...\}\}` into `bin/cider-2` and passed a malformed `--enable-wayland-ime=true}}` flag to the binary. Switched to the standard `\''${...}` escaping used across nixpkgs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+- Change StartupWMClass from Cider to cider in cider-2.desktop so Wayland/GNOME docks match the running window (wmclass is cider) to the desktop entry and icon.
+- Fix Nix multiline string escaping in makeWrapper --add-flags for NIXOS_OZONE_WL/WAYLAND_DISPLAY, which previously passed literal backslash-escaped syntax and trailing }} to the Cider binary.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595957
-base-commit: b656a54ab7ae1a483213566a1db9b93530765b69
+ pkgs/by-name/ci/cider-2/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
+index 12fffb049c47..939bf2d6ea1e 100644
+--- a/pkgs/by-name/ci/cider-2/package.nix
++++ b/pkgs/by-name/ci/cider-2/package.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # The prefixes that follow --add-flags are typically injected via wrapGAppsHook3.
+     # We append them manually instead to avoid a double-wrapping.
+     makeWrapper $out/lib/cider/Cider $out/bin/cider-2 \
+-      --add-flags "\$\{NIXOS_OZONE_WL:+\$\{WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true\}\}" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --add-flags "--no-sandbox --disable-gpu-sandbox" \
+       --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
+       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+@@ -85,7 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mv $out/share/applications/cider.desktop $out/share/applications/cider-2.desktop
+     substituteInPlace $out/share/applications/cider-2.desktop \
+       --replace-fail Exec=cider Exec=cider-2 \
+-      --replace-fail Icon=cider Icon=cider-2
++      --replace-fail Icon=cider Icon=cider-2 \
++      --replace-fail StartupWMClass=Cider StartupWMClass=cider
+ 
+     install -Dm444 $out/share/pixmaps/cider.png \
+       $out/share/icons/hicolor/256x256/apps/cider-2.png
