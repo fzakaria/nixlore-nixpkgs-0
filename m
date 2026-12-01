@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tidal-hifi: 8.1.3 -> 9.0.1, tidal-hifi: add aarch64-linux support
-Date: Mon, 30 Nov 2026 22:48:05 +0000
-Message-ID: <593010.merged.1796078885@nixpkgs.nixlore.dev>
-In-Reply-To: <593010@nixpkgs.nixlore.dev>
-References: <593010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt-ng: fix build with go 1.27
+Date: Tue, 01 Dec 2026 07:14:07 +0000
+Message-ID: <592998.c7303806085@nixpkgs.nixlore.dev>
+In-Reply-To: <592998@nixpkgs.nixlore.dev>
+References: <592998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593010
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592998#issuecomment-7303806085
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43fbdbd97d644decc99f678c2a77bc96b21bb9ce.
+Picocrypt-NG 3.0 has been released as well
