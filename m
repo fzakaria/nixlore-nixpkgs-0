@@ -1,15 +1,24 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 2.3.5 -> 2.3.8
-Date: Tue, 01 Dec 2026 16:28:38 +0000
-Message-ID: <596157.merged.1796142518@nixpkgs.nixlore.dev>
-In-Reply-To: <596157@nixpkgs.nixlore.dev>
-References: <596157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] firefly-iii-data-importer: 2.3.5 -> 2.3.8
+Date: Tue, 01 Dec 2026 16:29:13 +0000
+Message-ID: <596168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596157
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a64f5c623d04f3c8c6f8620d3b0351c4e915378f.
+Bot-based backport to `release-26.11`, triggered by a label in #596157.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596168
+base-commit: 6e56c295e3ce640778330db6a4c6e6ed27f2166c
