@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clj-kondo: 2026.10.26 -> 2026.12.01
-Date: Tue, 01 Dec 2026 23:40:37 +0000
-Message-ID: <596340.patch.9ef872e71bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <596340@nixpkgs.nixlore.dev>
-References: <596340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tsidp: add advertiseTags/loginServer options
+Date: Tue, 01 Dec 2026 23:40:49 +0000
+Message-ID: <596336.c7329642795@nixpkgs.nixlore.dev>
+In-Reply-To: <596336@nixpkgs.nixlore.dev>
+References: <596336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596340/commits/9ef872e71bd3f15205f9d62afc260cac1ec1aa5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596336#issuecomment-7329642795
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clj-kondo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
-index 4cd0be80e3b7..021b4ec814b7 100644
---- a/pkgs/by-name/cl/clj-kondo/package.nix
-+++ b/pkgs/by-name/cl/clj-kondo/package.nix
-@@ -7,11 +7,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "clj-kondo";
--  version = "2026.10.26";
-+  version = "2026.12.01";
- 
-   src = fetchurl {
-     url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
--    sha256 = "sha256-KC6xS0cFL3Iw+jLdJfpLQAZRAbnoeVT0IY+FUPAMpmc=";
-+    sha256 = "sha256-lR9WYRsYU2Hsm03Mi8GTiPYiBbsBLe7eFz2cXQipylo=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 596336`
+Commit: [`4c3e56c7ec93790ba16a19e729087560e752413c`](https://github.com/NixOS/nixpkgs/commit/4c3e56c7ec93790ba16a19e729087560e752413c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c3e56c7ec93790ba16a19e729087560e752413c..pull/596336/head))
+Merge: [`01bdd2a1903626ef872729f1a0213e1375810dce`](https://github.com/NixOS/nixpkgs/commit/01bdd2a1903626ef872729f1a0213e1375810dce)
+
+Triggered by @akotro (20772540)
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/46771028064/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
