@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Christian Friedow" <christian@friedow.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-26.11] python3Packages.weasyprint: 69.0 -> 70.0
-Date: Tue, 01 Dec 2026 08:38:00 +0000
-Message-ID: <596014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.cssselect2: add friedow to maintainers
+Date: Tue, 01 Dec 2026 08:38:01 +0000
+Message-ID: <596014.patch.af05309f8dad@nixpkgs.nixlore.dev>
+In-Reply-To: <596014@nixpkgs.nixlore.dev>
+References: <596014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596014/commits/af05309f8dad99b5169fe154a69dc628f6c04c8f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #587647.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dfd43c917d07bc71894986672188e087f65defcb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596014
-base-commit: 1c0699956cfe434ee05e29995f57fc03699b0dd2
+ pkgs/development/python-modules/cssselect2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/cssselect2/default.nix b/pkgs/development/python-modules/cssselect2/default.nix
+index 1733b36bca3b..27c8c0201064 100644
+--- a/pkgs/development/python-modules/cssselect2/default.nix
++++ b/pkgs/development/python-modules/cssselect2/default.nix
+@@ -34,6 +34,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Kozea/cssselect2";
+     changelog = "https://github.com/Kozea/cssselect2/releases/tag/${version}";
+     license = lib.licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ friedow ];
+   };
+ }
