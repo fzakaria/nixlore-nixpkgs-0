@@ -1,49 +1,71 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexwalk: init at 2.2.1
-Date: Tue, 01 Dec 2026 11:04:12 +0000
-Message-ID: <596059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexwalk: init at 2.2.1
+Date: Tue, 01 Dec 2026 11:04:13 +0000
+Message-ID: <596059.patch.e889043c3f61@nixpkgs.nixlore.dev>
+In-Reply-To: <596059@nixpkgs.nixlore.dev>
+References: <596059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596059/commits/e889043c3f616095bb56e371a73cc683b61c1d47
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596059
-base-commit: 0ad9fb88e1c1ce715d1b0b2ea73b02074eb3a87c
+ pkgs/by-name/he/hexwalk/package.nix | 45 +++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/he/hexwalk/package.nix
+
+diff --git a/pkgs/by-name/he/hexwalk/package.nix b/pkgs/by-name/he/hexwalk/package.nix
+new file mode 100644
+index 000000000000..7c423416362c
+--- /dev/null
++++ b/pkgs/by-name/he/hexwalk/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  lzo,
++  qt6,
++  xz,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hexwalk";
++  version = "2.2.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "gcarmix";
++    repo = "HexWalk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BzgDW1v5BjI5jsRQZ6VPzcFsLQTP58/hg4he5p28cYM=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    lzo
++    qt6.qtbase
++    qt6.qtcharts
++    xz
++  ];
++
++  meta = {
++    description = "Hex Viewer/Editor/Analyzer";
++    homepage = "https://www.hexwalk.com/";
++    changelog = "https://github.com/gcarmix/HexWalk/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ ungeskriptet ];
++    mainProgram = "hexwalk";
++  };
++})
