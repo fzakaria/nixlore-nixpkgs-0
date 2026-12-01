@@ -1,42 +1,24 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/87] pelican-wings: 1.0.0-rc.3 -> 1.0.0-rc.4
+Subject: Re: [PATCH 00/87] cargo-auditable: 0.7.7 -> 0.7.8
 Date: Tue, 01 Dec 2026 15:28:46 +0000
-Message-ID: <596149.patch.15eadd7d073f@nixpkgs.nixlore.dev>
+Message-ID: <596149.r6134395793@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/15eadd7d073fc82996f6a19c686c3f0acf518f44
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149#pullrequestreview-6134395793
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pelican-wings/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/pe/pelican-wings/package.nix b/pkgs/by-name/pe/pelican-wings/package.nix
-index 60bc02964505..20ab5cf962f0 100644
---- a/pkgs/by-name/pe/pelican-wings/package.nix
-+++ b/pkgs/by-name/pe/pelican-wings/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pelican-wings";
--  version = "1.0.0-rc.3";
-+  version = "1.0.0-rc.4";
- 
-   src = fetchFromGitHub {
-     owner = "pelican";
-     repo = "wings";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ycTb0LgwRHTEfo9sCiriYL4XoyGtDWa7bs2VgCZdp0g=";
-+    hash = "sha256-oyBzRi//ljWRMhMpjDr569yTR2XJqtIxoLFCCTvu0Y8=";
-   };
- 
--  vendorHash = "sha256-q5VAvf2jRew7wHSoGSI4t7hUrHJ/o0NbQ5c0JFybgCo=";
-+  vendorHash = "sha256-DqXKoi8uw5dbpK7tsu2qWq/kFG09SMX0HYhlE5JZng8=";
- 
-   env.CGO_ENABLED = "0";
- 
+The PR's base branch is set to `staging`, but 86 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 11c435ae72dccac28b3beeb7b06930ef5058e5af 759e9efabc5b6fe6f8323fae5db41e713ff6f0f5
+  git push --force-with-lease
+  ```
