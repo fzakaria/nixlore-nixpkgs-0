@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.google-cloud-core: 2.5.0 -> 2.8.0, adopt
-Date: Tue, 01 Dec 2026 00:35:31 +0000
-Message-ID: <595880.closed.1796085331@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 00:35:32 +0000
+Message-ID: <595880.reopened.1796085332@nixpkgs.nixlore.dev>
 In-Reply-To: <595880@nixpkgs.nixlore.dev>
 References: <595880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
