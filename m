@@ -1,17 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] openssl_4_0: 4.0.3 -> 4.0.4
-Date: Tue, 01 Dec 2026 19:02:25 +0000
-Message-ID: <596179.c7322053690@nixpkgs.nixlore.dev>
-In-Reply-To: <596179@nixpkgs.nixlore.dev>
-References: <596179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 9.14.0 -> 9.14.1
+Date: Tue, 01 Dec 2026 19:04:27 +0000
+Message-ID: <596176.c7322118327@nixpkgs.nixlore.dev>
+In-Reply-To: <596176@nixpkgs.nixlore.dev>
+References: <596176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596179#issuecomment-7322053690
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596176#issuecomment-7322118327
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> too many damn versions >.>
+## `nixpkgs-review` result
 
-luckily this one goes away soon...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596176`
+Commit: `f86a91f6296f745691f0cd5ccf52045a5ce1fba4`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- oelint-adv
+- bitbake-language-server
