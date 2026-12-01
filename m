@@ -1,50 +1,48 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.9.dev15 -> 1.9.dev25
-Date: Tue, 01 Dec 2026 09:27:19 +0000
-Message-ID: <595845.c7306724552@nixpkgs.nixlore.dev>
-In-Reply-To: <595845@nixpkgs.nixlore.dev>
-References: <595845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selene: 0.32.0 -> 0.33.0
+Date: Tue, 01 Dec 2026 09:27:51 +0000
+Message-ID: <595818.c7306737676@nixpkgs.nixlore.dev>
+In-Reply-To: <595818@nixpkgs.nixlore.dev>
+References: <595818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595845#issuecomment-7306724552
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595818#issuecomment-7306737676
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`08ce68e`](https://github.com/Defelo/nixpkgs-review-gha/commit/08ce68e34ef19dea8b73c6b4decbde78a6b7abd8))
 
-Command: `nixpkgs-review pr 595845`
-Commit: [`f39125cafc6babc5152a49b812e3483735cc03d7`](https://github.com/NixOS/nixpkgs/commit/f39125cafc6babc5152a49b812e3483735cc03d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f39125cafc6babc5152a49b812e3483735cc03d7..pull/595845/head))
-Merge: [`466e36a4907be26d42b7562394a0672969cb261b`](https://github.com/NixOS/nixpkgs/commit/466e36a4907be26d42b7562394a0672969cb261b)
+Command: `nixpkgs-review pr 595818`
+Commit: [`084feab8daa7fac77f6ccc3cd9eb755357678028`](https://github.com/NixOS/nixpkgs/commit/084feab8daa7fac77f6ccc3cd9eb755357678028) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/084feab8daa7fac77f6ccc3cd9eb755357678028..pull/595818/head))
+Merge: [`c426bfba6ad1923894768dd558c708e77b8b2710`](https://github.com/NixOS/nixpkgs/commit/c426bfba6ad1923894768dd558c708e77b8b2710)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46615566700/attempts/1
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/46610582392/attempts/1
 
-Download packages from cache:
+---
+### `x86_64-linux`
 
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2fahncfl2xsmvpg0cgybqai8si2ynnzy-python3.14-python-sat-1.9.dev25-dist \
-  /nix/store/1slpc0hbmi0cw309brjlpwmz9d5li2nd-python3.14-python-sat-1.9.dev25 \
-  /nix/store/dgxlbj9b4cy3al6nl4b26zw0svfmmzmr-python3.13-python-sat-1.9.dev25-dist \
-  /nix/store/hazhwvzgjdbni85smjbiya92z4h6j1vq-python3.13-python-sat-1.9.dev25
-```
+  :white_check_mark: 1 package built:
+
+- selene
+
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- portmod
+- selene
 
-  :white_check_mark: 2 packages built:
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-- python313Packages.python-sat
-- python314Packages.python-sat
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- selene
