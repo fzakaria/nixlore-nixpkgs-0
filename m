@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kodi: 21.2 -> 22.0
-Date: Tue, 01 Dec 2026 02:59:22 +0000
-Message-ID: <592915.rc4748643391@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 03:55:09 +0000
+Message-ID: <592915.rc4749037820@nixpkgs.nixlore.dev>
 In-Reply-To: <592915.rc4698001137@nixpkgs.nixlore.dev>
 References: <592915@nixpkgs.nixlore.dev> <592915.rc4698001137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915#discussion_r4748643391
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915#discussion_r4749037820
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-CJMGH50mNAkovccNcol5ArF3zUnZKfbVB9EXyQgu5k4=";
 > +  libdvdcss = fetchzip {
 
-i just meant to look at the file for the correct branch of kodi you're packaging... in github ui terms: when looking at the file change the branch to whatever branch you're packaging
+Oh, ok yeah so I'm looking at the correct version of those -VERSION files, but I don't know what to do with the information *in* those files.
+
+I guess I'll take a version number from there and try to match it to whatever the authoritative repository is for these things, which I still need to talk to upstream about.
