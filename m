@@ -1,27 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zammad: enable strictDeps, enable structuredAttrs
-Date: Tue, 01 Dec 2026 10:25:55 +0000
-Message-ID: <595605.c7308179419@nixpkgs.nixlore.dev>
-In-Reply-To: <595605@nixpkgs.nixlore.dev>
-References: <595605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso: 0.8.3 -> 0.8.4
+Date: Tue, 01 Dec 2026 11:01:48 +0000
+Message-ID: <595630.r6129938515@nixpkgs.nixlore.dev>
+In-Reply-To: <595630@nixpkgs.nixlore.dev>
+References: <595630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595605#issuecomment-7308179419
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595630#pullrequestreview-6129938515
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595605`
-Commit: `131c218942964342de125bdbfd7986ee8afd1f3f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zammad
+Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
