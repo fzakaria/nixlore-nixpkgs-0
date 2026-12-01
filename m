@@ -1,39 +1,42 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin: dev-2026-11a -> dev-2026-12, ols: patch compatibility with odin dev-2026-12
-Date: Tue, 01 Dec 2026 17:49:53 +0000
-Message-ID: <596083.c7319916683@nixpkgs.nixlore.dev>
-In-Reply-To: <596083@nixpkgs.nixlore.dev>
-References: <596083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gyroflow: fix Darwin build, improve meta
+Date: Tue, 01 Dec 2026 17:49:55 +0000
+Message-ID: <596107.c7319917758@nixpkgs.nixlore.dev>
+In-Reply-To: <596107@nixpkgs.nixlore.dev>
+References: <596107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596083#issuecomment-7319916683
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596107#issuecomment-7319917758
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 596083`
-Commit: [`84c822414299a4539ba742f07cd6ba2bc8b51323`](https://github.com/NixOS/nixpkgs/commit/84c822414299a4539ba742f07cd6ba2bc8b51323) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84c822414299a4539ba742f07cd6ba2bc8b51323..pull/596083/head))
-Merge: [`6b72f66a791a4d1d6626fde86f70c2d54b71d279`](https://github.com/NixOS/nixpkgs/commit/6b72f66a791a4d1d6626fde86f70c2d54b71d279)
+Command: `nixpkgs-review pr 596107`
+Commit: [`6c2d831f2776db822b42b29467c65677003503c4`](https://github.com/NixOS/nixpkgs/commit/6c2d831f2776db822b42b29467c65677003503c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c2d831f2776db822b42b29467c65677003503c4..pull/596107/head))
+Merge: [`4d9d0192147fe1537bbacb5b93f4d811af8a0dc8`](https://github.com/NixOS/nixpkgs/commit/4d9d0192147fe1537bbacb5b93f4d811af8a0dc8)
 
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/46705949260/attempts/1
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46700148977/attempts/1
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- odin
-- ols
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 2 packages built:
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-- odin
-- ols
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- gyroflow
