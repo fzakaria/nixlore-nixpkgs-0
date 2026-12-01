@@ -1,15 +1,15 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili-tui: 1.0.14 -> 1.1.0
-Date: Tue, 01 Dec 2026 19:35:01 +0000
-Message-ID: <596071.c7323048950@nixpkgs.nixlore.dev>
-In-Reply-To: <596071@nixpkgs.nixlore.dev>
-References: <596071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] `haskellPackages.hadolint`: fix build on GHC 9.12 via jailbreaks
+Date: Tue, 01 Dec 2026 19:42:40 +0000
+Message-ID: <596114.merged.1796154160@nixpkgs.nixlore.dev>
+In-Reply-To: <596114@nixpkgs.nixlore.dev>
+References: <596114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596071#issuecomment-7323048950
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596114
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.11 as c03a4946a5ed053401d88bd809c59078a6c18e5d.
