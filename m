@@ -1,51 +1,50 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "Aveline Noir" <jm5905938@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mm-tools: fix thpmaps runtime dependencies
-Date: Tue, 01 Dec 2026 09:09:57 +0000
-Message-ID: <596025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mm-tools: fix thpmaps runtime dependencies
+Date: Tue, 01 Dec 2026 09:09:58 +0000
+Message-ID: <596025.patch.57942faa331a@nixpkgs.nixlore.dev>
+In-Reply-To: <596025@nixpkgs.nixlore.dev>
+References: <596025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596025/commits/57942faa331a8c5a170e1a36312438efa290c70b
 X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Use a Python interpreter with NumPy for thpmaps so the script can run without relying on PATH. Apply the shebang change only when the kernel source installs thpmaps.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596025
-base-commit: debd9143ccb1aac4dba89a933131e35190c542fe
+ pkgs/os-specific/linux/mm-tools/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/mm-tools/default.nix b/pkgs/os-specific/linux/mm-tools/default.nix
+index 5185bedf371e..c49d43610c55 100644
+--- a/pkgs/os-specific/linux/mm-tools/default.nix
++++ b/pkgs/os-specific/linux/mm-tools/default.nix
+@@ -1,8 +1,12 @@
+ {
+   stdenv,
+   linux,
++  python3,
+ }:
+ 
++let
++  thpmapsPython = python3.withPackages (ps: [ ps.numpy ]);
++in
+ stdenv.mkDerivation {
+   pname = "mm-tools";
+   inherit (linux) version src;
+@@ -11,6 +15,13 @@ stdenv.mkDerivation {
+ 
+   preConfigure = "cd tools/mm";
+ 
++  postInstall = ''
++    if [ -f "$out/bin/thpmaps" ]; then
++      substituteInPlace "$out/bin/thpmaps" \
++        --replace-fail '#!/usr/bin/env python3' '#!${thpmapsPython.interpreter}'
++    fi
++  '';
++
+   meta = {
+     inherit (linux.meta) license platforms;
+     description = "Set of virtual memory tools";
