@@ -1,15 +1,19 @@
-From: "AndrewBastin" <AndrewBastin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-11-19 -> 0-unstable-2026-11-22
-Date: Tue, 01 Dec 2026 06:04:42 +0000
-Message-ID: <595785.c7302454389@nixpkgs.nixlore.dev>
-In-Reply-To: <595785@nixpkgs.nixlore.dev>
-References: <595785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freepats: enable strictDeps, __structuredAttrs, modernize
+Date: Tue, 01 Dec 2026 06:18:51 +0000
+Message-ID: <595716.r6126118432@nixpkgs.nixlore.dev>
+In-Reply-To: <595716@nixpkgs.nixlore.dev>
+References: <595716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595785#issuecomment-7302454389
-X-GitHub-Login: AndrewBastin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595716#pullrequestreview-6126118432
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Built and checked content hash (same).
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
