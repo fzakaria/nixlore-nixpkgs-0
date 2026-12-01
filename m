@@ -1,22 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zoxide: add nushell integration
-Date: Mon, 30 Nov 2026 16:08:01 +0000
-Message-ID: <568944.rc4741910305@nixpkgs.nixlore.dev>
-In-Reply-To: <568944.patch.79c7821c72ef@nixpkgs.nixlore.dev>
-References: <568944@nixpkgs.nixlore.dev> <568944.patch.79c7821c72ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add nushell integration
+Date: Tue, 01 Dec 2026 18:15:46 +0000
+Message-ID: <568945.merged.1796148946@nixpkgs.nixlore.dev>
+In-Reply-To: <568945@nixpkgs.nixlore.dev>
+References: <568945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568944#discussion_r4741910305
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568945
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zoxide.nix b/nixos/modules/programs/zoxide.nix
-> @@ -61,6 +64,13 @@ in
->        fish.interactiveShellInit = mkIf cfg.enableFishIntegration (mkAfter ''
->          ${getExe cfg.package} init fish ${cfgFlags} | source
->        '');
-> +      nushell.interactiveShellInit = mkIf cfg.enableNushellIntegration (mkAfter ''
-
-Why is this one mkAfter? Since it is lines does this do anything?
+Merged into master as 768ce41055ee87d008bf9baea362057cfa8166b1.
