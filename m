@@ -1,27 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/webhook: adopt, use socket activation, add hardening option
-Date: Tue, 01 Dec 2026 17:15:13 +0000
-Message-ID: <587339.rc4758006768@nixpkgs.nixlore.dev>
-In-Reply-To: <587339.rc4726335785@nixpkgs.nixlore.dev>
-References: <587339@nixpkgs.nixlore.dev> <587339.rc4726335785@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 20:22:35 +0000
+Message-ID: <587339.rc4760438904@nixpkgs.nixlore.dev>
+In-Reply-To: <587339.patch.acace54ee944@nixpkgs.nixlore.dev>
+References: <587339@nixpkgs.nixlore.dev> <587339.patch.acace54ee944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#discussion_r4758006768
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#discussion_r4760438904
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -45,11 +45,28 @@ in
+> diff --git a/nixos/tests/webhook.nix b/nixos/tests/webhook.nix
+> @@ -67,5 +105,15 @@ in
 > [...]
-> +      The webhook service was changed to use systemd socket activation.
-> +      The `ip` and `port` options were replaced by the `listenStream` option to configure the socket.
-> +      Additionally the default was changed to listen on localhost only.
-> +    '')
-> +    (lib.mkRemovedOptionModule [ "services" "webhook" "openFirewall" ] ''
-> +      The `openFirewall` option was removed.
-> +      You should probably run this behind a reverse proxy anyway.
-> +    '')
+>          assert response.content == b"Templates are working!"
+> +
+> +      webhookMachine2.wait_for_open_port(${toString internalPort2})
+> +
+> +      with subtest("Check that webhooks can be called externally through a reverse proxy via unix sockets"):
+> +        response = requests.get("http://localhost:${toString forwardedPort2}/hooks/echo")
+> +        print(f"Response code: {response.status_code}")
+> +        print("Response: %r" % response.content)
 
-re-added
+Since you're asserting on the exact values of these, you shouldn't need to also print them.
