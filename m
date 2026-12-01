@@ -1,51 +1,123 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bowel: init at 0.4.10
-Date: Tue, 01 Dec 2026 01:14:55 +0000
-Message-ID: <595896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bowel: init at 0.4.10
+Date: Tue, 01 Dec 2026 01:14:56 +0000
+Message-ID: <595896.patch.fc8e5ae6f863@nixpkgs.nixlore.dev>
+In-Reply-To: <595896@nixpkgs.nixlore.dev>
+References: <595896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595896/commits/fc8e5ae6f863d4632b634153f2ba9bdb0978f999
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bowel.dev
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595896
-base-commit: 449bd9904db687d89f27b69d7be1f89b307af2f9
+ pkgs/by-name/bo/bowel/package.nix | 98 +++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bowel/package.nix
+
+diff --git a/pkgs/by-name/bo/bowel/package.nix b/pkgs/by-name/bo/bowel/package.nix
+new file mode 100644
+index 000000000000..72e53d4570fa
+--- /dev/null
++++ b/pkgs/by-name/bo/bowel/package.nix
+@@ -0,0 +1,98 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  makeWrapper,
++  mihomo,
++  gtk3,
++  glib,
++  libayatana-appindicator,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "bowel";
++  version = "0.4.10";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "21stware";
++    repo = "bowel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+M0CqvreVCNZrmlwOD+YLYAl03UsCkYQNTjKR7HNALQ=";
++  };
++
++  vendorHash = "sha256-VyppSQJJnwhmo5bAUHBudchucBR+if4wJp9uhXThmhQ=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildPhase = ''
++    runHook preBuild
++    go tool mygo build -platform linux/$GOARCH .
++    runHook postBuild
++  '';
++
++  # Kept out of bin/, MyGo uses its executable name as window class
++  # and app id, which makeWrapper would change to .bowel-wrapped
++  installPhase = ''
++    runHook preInstall
++
++    stage=build/linux-$GOARCH
++    install -Dm755 "$stage/bowel" $out/libexec/bowel
++    cp -r "$stage/fonts" $out/libexec/fonts
++
++    install -Dm644 "$stage/bowel-256x256.png" $out/share/icons/hicolor/256x256/apps/bowel.png
++    install -Dm644 "$stage/bowel-512x512.png" $out/share/icons/hicolor/512x512/apps/bowel.png
++    install -Dm644 "$stage/bowel.desktop" $out/share/applications/bowel.desktop
++
++    install -Dm644 LICENSE PACKAGING-EXCEPTION.md -t $out/share/licenses/bowel
++    install -Dm644 "$stage/fonts/"*License.txt -t $out/share/licenses/bowel
++    install -Dm644 assets/flags/LICENSE.md $out/share/licenses/bowel/flags-LICENSE.md
++
++    runHook postInstall
++  '';
++
++  # MOHO_CORE: use system mihomo instead of the bundled core
++  # APPIMAGE: keep the autostart entry a bare command, not a /nix/store path
++  postFixup = ''
++    makeWrapper $out/libexec/bowel $out/bin/bowel \
++      --set MOHO_CORE "${mihomo}/bin/mihomo" \
++      --set APPIMAGE "bowel" \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          gtk3
++          glib
++          libayatana-appindicator
++        ]
++      }"
++  '';
++
++  # Tests need network access
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cross-platform mihomo proxy client";
++    homepage = "https://bowel.dev";
++    downloadPage = "https://github.com/21stware/bowel";
++    changelog = "https://github.com/21stware/bowel/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = with lib.licenses; [
++      (mkLicense {
++        shortName = "polyformNoncommercial1_0_0";
++        fullName = "PolyForm Noncommercial License 1.0.0 with bowel Packaging Exception";
++        url = "https://github.com/21stware/bowel/blob/${finalAttrs.src.tag}/PACKAGING-EXCEPTION.md";
++        free = false;
++        redistributable = true;
++      })
++      mit # round country flag icons from circle-flags by HatScripts
++      ofl # bundled fonts: Raise Sans, Jost, IBM Plex Mono
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "bowel";
++    maintainers = with lib.maintainers; [ zendo ];
++  };
++})
