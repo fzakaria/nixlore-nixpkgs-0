@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 7.8.0 -> 7.9.0
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vesktop: 1.6.9 -> 1.7.2
 Date: Tue, 01 Dec 2026 22:47:34 +0000
-Message-ID: <596285.merged.1796165254@nixpkgs.nixlore.dev>
-In-Reply-To: <596285@nixpkgs.nixlore.dev>
-References: <596285@nixpkgs.nixlore.dev>
+Message-ID: <596311.c7328337762@nixpkgs.nixlore.dev>
+In-Reply-To: <596311@nixpkgs.nixlore.dev>
+References: <596311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596311#issuecomment-7328337762
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cbc4b0cb69120144aa4ac69aa015b22c8a6a851.
+@NixOS/nixpkgs-merge-bot merge
