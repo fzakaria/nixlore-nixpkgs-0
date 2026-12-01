@@ -1,41 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.philips-sonicare-ble: 0.36.0 -> 0.37.0
-Date: Tue, 01 Dec 2026 00:00:59 +0000
-Message-ID: <595866.patch.6a910ec732e7@nixpkgs.nixlore.dev>
-In-Reply-To: <595866@nixpkgs.nixlore.dev>
-References: <595866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cocotb: mark unbroken on darwin
+Date: Tue, 01 Dec 2026 00:02:25 +0000
+Message-ID: <595825.c7295848867@nixpkgs.nixlore.dev>
+In-Reply-To: <595825@nixpkgs.nixlore.dev>
+References: <595825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595866/commits/6a910ec732e7d63dc9a844bca9549557f3f5b56e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595825#issuecomment-7295848867
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.36.0...v0.37.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.37.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595825`
+Commit: [`1dc705fdafa427968981dc295e212b5e2a60126f`](https://github.com/NixOS/nixpkgs/commit/1dc705fdafa427968981dc295e212b5e2a60126f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1dc705fdafa427968981dc295e212b5e2a60126f..pull/595825/head))
+Merge: [`0ff5cf6d6f7cd0f4607b23be89d8d53a7b8e1230`](https://github.com/NixOS/nixpkgs/commit/0ff5cf6d6f7cd0f4607b23be89d8d53a7b8e1230)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/46540566840/attempts/1
+
 ---
- .../custom-components/philips-sonicare-ble/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-index 9e2fccf0000b..9423168e85d1 100644
---- a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mtheli";
-   domain = "philips_sonicare_ble";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "philips_sonicare_ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l/O0e8EyfCwSwTGzl14v0GlMksDera0uiHTyJcrzMqs=";
-+    hash = "sha256-WhIcIMvjNgKh4Fiawi00I503QYRHZgyoWVfh6XUXhbg=";
-   };
- 
-   nativeCheckInputs = [
+- python313Packages.cocotb
+- python314Packages.cocotb
