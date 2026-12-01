@@ -1,19 +1,25 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] setroubleshoot: init at 3.3.37
-Date: Tue, 01 Dec 2026 15:30:20 +0000
-Message-ID: <596147.r6134423411@nixpkgs.nixlore.dev>
-In-Reply-To: <596147@nixpkgs.nixlore.dev>
-References: <596147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: fix version scripts and enable tests
+Date: Tue, 01 Dec 2026 15:30:34 +0000
+Message-ID: <596145.rc4756530354@nixpkgs.nixlore.dev>
+In-Reply-To: <596145.rc4756468205@nixpkgs.nixlore.dev>
+References: <596145@nixpkgs.nixlore.dev> <596145.rc4756468205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596147#pullrequestreview-6134423411
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#discussion_r4756530354
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
+> @@ -77,9 +99,7 @@ buildDotnetModule.override
+>            -e 's|-maxcpucount:"\$maxCpuFlag"||')"
+>      '';
+>  
+> -    # due to the comments above in fetchFromGitHub, tests are now broken
+> -    # reenable them when that's fixed
+> -    # doCheck = true;
+> +    doCheck = true;
 
-The PR's base branch is set to `master`, but this PR causes 24797 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+many such cases
