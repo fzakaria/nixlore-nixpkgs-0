@@ -1,27 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpgframework: init at 5.6.1; commlink6: init at 1.14.0
-Date: Mon, 30 Nov 2026 16:00:32 +0000
-Message-ID: <589177.rc4741812841@nixpkgs.nixlore.dev>
-In-Reply-To: <589177.rc4720937545@nixpkgs.nixlore.dev>
-References: <589177@nixpkgs.nixlore.dev> <589177.rc4720937545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.certifi: use system certificate bundle
+Date: Tue, 01 Dec 2026 15:57:11 +0000
+Message-ID: <589174.rc4756926223@nixpkgs.nixlore.dev>
+In-Reply-To: <589174.patch.bf6ce635a86d@nixpkgs.nixlore.dev>
+References: <589174@nixpkgs.nixlore.dev> <589174.patch.bf6ce635a86d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177#discussion_r4741812841
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589174#discussion_r4756926223
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rp/rpgframework/package.nix b/pkgs/by-name/rp/rpgframework/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+> @@ -19,26 +19,19 @@ buildPythonPackage (finalAttrs: {
 > [...]
-> +    homepage = "https://www.rpgframework.de";
-> +    downloadPage = "https://bitbucket.org/rpgframework-cloud/rpgframework/src/master/";
-> +    license = lib.licenses.gpl2Only;
-> +    maintainers = with lib.maintainers; [ guelakais ];
-> +    platforms = with lib.platforms; [
-> +      linux
-> +      windows
-> +    ];
+> -
+> +  # Use NIX_SSL_CERT_FILE or the system CA bundle
+>    postPatch = ''
+> -    # Use our system-wide ca-bundle instead of the bundled one
+> -    rm -v "certifi/cacert.pem"
+> -    ln -snvf "${cacert}/etc/ssl/certs/ca-bundle.crt" "certifi/cacert.pem"
+> +    rm -v certifi/{core.py,cacert.pem}
+> +    cp "${./core.py}" "certifi/core.py"
 
-done
+So the original code _already_ replaced the certificate bundle with the system one. Am I misunderstanding something, or is this just achieving the same thing with a bigger diff?
