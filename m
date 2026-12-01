@@ -1,15 +1,15 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.VSTlib: init at 2.15.1
-Date: Tue, 01 Dec 2026 16:42:49 +0000
-Message-ID: <595641.c7318087014@nixpkgs.nixlore.dev>
-In-Reply-To: <595641@nixpkgs.nixlore.dev>
-References: <595641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipass: 2026.09.0 -> 2026.11.2
+Date: Tue, 01 Dec 2026 16:55:04 +0000
+Message-ID: <595683.c7318449668@nixpkgs.nixlore.dev>
+In-Reply-To: <595683@nixpkgs.nixlore.dev>
+References: <595683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595641#issuecomment-7318087014
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595683#issuecomment-7318449668
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PrincetonUniversity/VST/pull/884 has been merged.
+https://codeberg.org/ChiPass/ChiPass/releases/tag/v2026.11.1 was tagged, this PR needs to be updated.
