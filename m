@@ -1,32 +1,38 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] deno: skip happy eyeballs unit test
-Date: Tue, 01 Dec 2026 13:17:32 +0000
-Message-ID: <596101.patch.4ac3cbd4db23@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] rusty-v8: fix build on 26.05 and older GN version
+Date: Tue, 01 Dec 2026 13:17:33 +0000
+Message-ID: <596101.patch.e8987463489c@nixpkgs.nixlore.dev>
 In-Reply-To: <596101@nixpkgs.nixlore.dev>
 References: <596101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596101/commits/4ac3cbd4db2324c27cb7a91a8b0dabda1f9a9b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596101/commits/e8987463489cdbb300c9cafdf50b18707b9800bc
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Mynacol <git@mynacol.xyz>
-(cherry picked from commit 51d3788b0811d52492af78749f5c67255ebbbc64)
 ---
- pkgs/by-name/de/deno/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 17241dee161f..467fc20fe80b 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -152,6 +152,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=node_unit_tests::net_test"
-     "--skip=node_unit_tests::tls_test"
-     "--skip=npm::lock_file_lock_write"
-+    "--skip=happy_eyeballs::tests::test_parallel_second_wins"
- 
-     # GPU access
-     "--skip=js_unit_tests::webgpu_test"
+diff --git a/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch b/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch
+index 19a8a7a86a0a..d75a439e0d14 100644
+--- a/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch
++++ b/pkgs/by-name/de/deno/rusty-v8/gn_inputs_fix.patch
+@@ -3,6 +3,15 @@ diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.g
+ index b9b5b0d76..4004f306e 100644
+ --- a/build/toolchain/gcc_toolchain.gni
+ +++ b/build/toolchain/gcc_toolchain.gni
++@@ -409,8 +409,6 @@ template("single_gcc_toolchain") {
++         command = "cmd /s /c \"\"$python_path\" $tool_wrapper_path delete-file {{output}} && $command\""
++       } else {
++         command = "rm -f {{output}} && $command"
++-        inputs =
++-            [ get_path_info(rebase_path(ar, ".", root_out_dir), "abspath") ]
++       }
++ 
++       # Almost all targets build with //build/config/compiler:thin_archive which
+ @@ -712,7 +712,6 @@ template("single_gcc_toolchain") {
+              "$rustc_common_args {{rustdeps}} {{externs}} SOURCES {{sources}}"
+          command = "$rustc_wrapper --depfile=$depfile --emit=dep-info=$depfile,link -o $libname -- -Clinker=\"${invoker.cxx}\" {{source}} LDFLAGS RUSTENV {{rustenv}}"
