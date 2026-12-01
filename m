@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts: 2026.11.01 -> 2026.12.01
-Date: Tue, 01 Dec 2026 08:22:28 +0000
-Message-ID: <595887.merged.1796113348@nixpkgs.nixlore.dev>
-In-Reply-To: <595887@nixpkgs.nixlore.dev>
-References: <595887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-dbbackup: 5.4.1 -> 5.4.2
+Date: Tue, 01 Dec 2026 08:28:21 +0000
+Message-ID: <595919.r6127515338@nixpkgs.nixlore.dev>
+In-Reply-To: <595919@nixpkgs.nixlore.dev>
+References: <595919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595887
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595919#pullrequestreview-6127515338
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 883960373a3c4075a0d63cdb2897b22586b5abe6.
+Approved.
+
+Reviewed-by: kurogeek <kurogeek@users.noreply.github.com>
