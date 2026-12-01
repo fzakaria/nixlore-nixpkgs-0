@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "KitsuneDev" <KitsuneDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cobang: 2.8.0 -> 2.11.1
-Date: Mon, 30 Nov 2026 00:08:22 +0000
-Message-ID: <590420.merged.1795997302@nixpkgs.nixlore.dev>
-In-Reply-To: <590420@nixpkgs.nixlore.dev>
-References: <590420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamvr-linux-fixes: 0.1.4 -> 0.2.1
+Date: Tue, 01 Dec 2026 20:53:23 +0000
+Message-ID: <590353.rc4760835036@nixpkgs.nixlore.dev>
+In-Reply-To: <590353.rc4724826542@nixpkgs.nixlore.dev>
+References: <590353@nixpkgs.nixlore.dev> <590353.rc4724826542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590420
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590353#discussion_r4760835036
+X-GitHub-Login: KitsuneDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100765ad5e9e459b223ccb6c9461ebe2d5e9106c.
+> diff --git a/pkgs/by-name/st/steamvr-linux-fixes/package.nix b/pkgs/by-name/st/steamvr-linux-fixes/package.nix
+> @@ -29,27 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      vulkan-loader
+>    ];
+>  
+> -  env.NIX_CFLAGS_LINK = "-Wl,-z,noexecstack";
+
+Lovely, I did not know that! Thanks for letting me know!
