@@ -1,77 +1,60 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openlogi: sign the macOS app bundle after fixup
-Date: Tue, 01 Dec 2026 17:26:13 +0000
-Message-ID: <596195.patch.2b33e2de6823@nixpkgs.nixlore.dev>
-In-Reply-To: <596195@nixpkgs.nixlore.dev>
-References: <596195@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_garmindb:_3.8.0_=E2=86=92_4.0.1?=
+Date: Tue, 01 Dec 2026 17:30:19 +0000
+Message-ID: <596197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596195/commits/2b33e2de68231bfda27562f176cd422876976b95
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596197
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openlogi/package.nix | 34 ++++++++++++++++------------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+In draft since most garmindb tests are failing
 
-diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
-index 7dde027f4431..237dbd03a42b 100644
---- a/pkgs/by-name/op/openlogi/package.nix
-+++ b/pkgs/by-name/op/openlogi/package.nix
-@@ -15,6 +15,7 @@
-   openssl,
-   pkg-config,
-   ps,
-+  rcodesign,
-   versionCheckHook,
-   vulkan-loader,
-   wayland,
-@@ -81,6 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     cargo-bundle
-+    rcodesign
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     makeBinaryWrapper
-@@ -215,20 +217,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   # GPUI (Blade) dlopen()s its Vulkan/Wayland/GL backends at runtime, so they
-   # are invisible to the linker and must be on the wrapper's search path.
--  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--    for program in openlogi-desktop openlogi-overlay; do
--      wrapProgram "$out/bin/$program" \
--        --suffix LD_LIBRARY_PATH : "${
--          lib.makeLibraryPath [
--            libGL
--            libxcb
--            libxkbcommon
--            vulkan-loader
--            wayland
--          ]
--        }"
--    done
--  '';
-+  postFixup =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      rcodesign sign "$out/Applications/OpenLogi.app"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      for program in openlogi-desktop openlogi-overlay; do
-+        wrapProgram "$out/bin/$program" \
-+          --suffix LD_LIBRARY_PATH : "${
-+            lib.makeLibraryPath [
-+              libGL
-+              libxcb
-+              libxkbcommon
-+              vulkan-loader
-+              wayland
-+            ]
-+          }"
-+      done
-+    '';
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+And dependencies:
+
+- tcxfile: 1.0.1 → 1.0.4
+- fitfile: 1.0.1 → 2.0.0
+
+Closes #596167.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+@ethancedwards8 @matthiasbeyer
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596197
+base-commit: 80a65ff867e0018b846c48cebc7f3a7b801d4fb8
