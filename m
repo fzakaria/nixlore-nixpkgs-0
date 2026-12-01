@@ -1,76 +1,121 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-bigtable: migrate to google-cloud-python
-Date: Tue, 01 Dec 2026 00:56:57 +0000
-Message-ID: <595889.patch.6d9022373577@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-bigtable: 2.35.0 -> 2.50.2
+Date: Tue, 01 Dec 2026 00:56:58 +0000
+Message-ID: <595889.patch.36f15ea6fa36@nixpkgs.nixlore.dev>
 In-Reply-To: <595889@nixpkgs.nixlore.dev>
 References: <595889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595889/commits/6d9022373577843e47033bbcec00d1aa6e94db0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595889/commits/36f15ea6fa36c86cfb889d99d08dda9d37036b38
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-bigtable/default.nix         | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../google-cloud-bigtable/default.nix         | 44 ++++++++++++++++---
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-index f67dbf9c2eba..ef8e439693fc 100644
+index ef8e439693fc..5e58a5a9debb 100644
 --- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-@@ -21,6 +21,9 @@
-   grpcio,
+@@ -8,9 +8,14 @@
+ 
+   # dependencies
+   google-api-core,
++  google-auth,
+   google-cloud-core,
++  google-cloud-monitoring,
+   google-crc32c,
+   grpc-google-iam-v1,
++  grpcio,
++  opentelemetry-api,
++  opentelemetry-sdk,
+   proto-plus,
+   protobuf,
+ 
+@@ -18,8 +23,8 @@
+   libcst,
+ 
+   # testing
+-  grpcio,
    mock,
++  pytest-asyncio,
    pytestCheckHook,
-+
-+  # update
-+  nix-update-script,
- }:
+ 
+   # update
+@@ -28,13 +33,13 @@
  
  buildPythonPackage rec {
-@@ -29,11 +32,13 @@ buildPythonPackage rec {
+   pname = "google-cloud-bigtable";
+-  version = "2.35.0";
++  version = "2.50.2";
  
    src = fetchFromGitHub {
      owner = "googleapis";
--    repo = "python-bigtable";
--    tag = "v${version}";
--    hash = "sha256-rvw7mHWifJ6+g89DXtV0pOFwbbGQNlK1J+IRhy/7W5o=";
-+    repo = "google-cloud-python";
-+    tag = "google-cloud-bigtable-v${version}";
-+    hash = "sha256-icJUy2iHqrO0Om6WTj31f6JWtnv9BXiFoTD0ZZCmXJ4=";
+     repo = "google-cloud-python";
+     tag = "google-cloud-bigtable-v${version}";
+-    hash = "sha256-icJUy2iHqrO0Om6WTj31f6JWtnv9BXiFoTD0ZZCmXJ4=";
++    hash = "sha256-JFfLSMoa6gxREaG25oauufAyHq53SwtqPgWlB5KVebA=";
    };
  
-+  sourceRoot = "${src.name}/packages/google-cloud-bigtable";
-+
-   pyproject = true;
+   sourceRoot = "${src.name}/packages/google-cloud-bigtable";
+@@ -49,9 +54,14 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools ];
-@@ -75,10 +80,24 @@ buildPythonPackage rec {
-     "google.cloud.bigtable"
+   dependencies = [
+     google-api-core
++    google-auth
+     google-cloud-core
++    google-cloud-monitoring
+     google-crc32c
++    grpcio
+     grpc-google-iam-v1
++    opentelemetry-api
++    opentelemetry-sdk
+     proto-plus
+     protobuf
+   ]
+@@ -62,17 +72,39 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
+-    grpcio
+     mock
++    pytest-asyncio
+     pytestCheckHook
    ];
  
-+  # The ATOM feed loses this update most of the time due to a high update volume,
-+  # so query github directly.
-+  passthru = {
-+    # bulk updater uses wrong tag
-+    skipBulkUpdate = true;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "google-cloud-bigtable-v([0-9.]+)"
-+        "--use-github-releases"
-+      ];
-+    };
-+  };
+-  checkPhase = ''
++  preCheck = ''
+     # Prevent google directory from shadowing google imports
+     rm -r google
+   '';
+ 
+-  disabledTests = [ "policy" ];
++  disabledTests = [
++    "policy"
++    # timing-sensitive assertions, flaky on slow/busy machines
++    "test_attempt_timeout_w_sleeps"
++    "test_event_wait_already_set"
++    "test_event_wait_async_already_set"
++    "test_event_wait_async_timeout_exceeded"
++    "test_event_wait_timeout_exceeded"
++    "test_flush_flow_control_concurrent_requests"
++    "test_read_rows_attempt_timeout"
++    "test_wait_async_timeout"
++    "test_wait_timeout"
++  ];
 +
-   meta = {
-     description = "Google Cloud Bigtable API client library";
--    homepage = "https://github.com/googleapis/python-bigtable";
--    changelog = "https://github.com/googleapis/python-bigtable/blob/${src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigtable";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-bigtable-v${version}/packages/google-cloud-bigtable/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.sarahec ];
-   };
++  disabledTestPaths = [
++    # requires credentials
++    "samples/"
++    "tests/system"
++    # duplicate protobuf symbols
++    "test_proxy/"
++    # checks generated files are in sync with .cross_sync codegen
++    "tests/unit/data/test_sync_up_to_date.py"
++  ];
+ 
+   pythonImportsCheck = [
+     "google.cloud.bigtable_admin_v2"
