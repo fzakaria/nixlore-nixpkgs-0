@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] copyparty: 1.20.26 -> 1.20.28
-Date: Tue, 01 Dec 2026 11:09:06 +0000
-Message-ID: <596061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copyparty: 1.20.26 -> 1.20.28
+Date: Tue, 01 Dec 2026 11:09:07 +0000
+Message-ID: <596061.patch.241eaed2388b@nixpkgs.nixlore.dev>
+In-Reply-To: <596061@nixpkgs.nixlore.dev>
+References: <596061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596061/commits/241eaed2388b6a39209fd7ec98f1362b0d8148e4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595832.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3732d40f5756a1b5024cafcaf2a6c30c4d136860)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596061
-base-commit: 5ae955e524666570be55dccec06bdf74d3117107
+ pkgs/by-name/co/copyparty/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/copyparty/package.nix b/pkgs/by-name/co/copyparty/package.nix
+index 30b72f1cbdc6..746a71146469 100644
+--- a/pkgs/by-name/co/copyparty/package.nix
++++ b/pkgs/by-name/co/copyparty/package.nix
+@@ -71,11 +71,11 @@ in
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "copyparty${nameSuffix}";
+-  version = "1.20.26";
++  version = "1.20.28";
+ 
+   src = fetchurl {
+     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
+-    hash = "sha256-rH6gW96NQxsyzC/2GPJ1Tka9lnvxDeqmZU2smkSab/k=";
++    hash = "sha256-0CidlUsY8DP3+SQCIegf3Kktix4aqdb+btbA/wt2K28=";
+   };
+ 
+   pyproject = true;
