@@ -1,19 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mcumgr-client: 0.0.9 -> 0.1.0
-Date: Tue, 01 Dec 2026 23:33:06 +0000
-Message-ID: <596331.r6142127084@nixpkgs.nixlore.dev>
-In-Reply-To: <596331@nixpkgs.nixlore.dev>
-References: <596331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/home-assistant:_enable_bluetooth_when_usi?= =?utf-8?q?ng_any_bluetooth_compo=E2=80=A6?=
+Date: Tue, 01 Dec 2026 23:33:41 +0000
+Message-ID: <596205.r6142134916@nixpkgs.nixlore.dev>
+In-Reply-To: <596205@nixpkgs.nixlore.dev>
+References: <596205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596331#pullrequestreview-6142127084
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596205#pullrequestreview-6142134916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Backport is an exact cherry-pick of the master commit. nixpkgs-review on release-26.11 (x86_64-linux) passes; result posted above.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
