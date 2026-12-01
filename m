@@ -1,15 +1,27 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "timoschwarzer" <timoschwarzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbeehive: init at 0.6.0
-Date: Mon, 30 Nov 2026 05:30:47 +0000
-Message-ID: <527482.closed.1796016647@nixpkgs.nixlore.dev>
-In-Reply-To: <527482@nixpkgs.nixlore.dev>
-References: <527482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: fix module and package for Moodle 5.1+
+Date: Tue, 01 Dec 2026 15:35:15 +0000
+Message-ID: <527493.rc4756599309@nixpkgs.nixlore.dev>
+In-Reply-To: <527493.rc4530549966@nixpkgs.nixlore.dev>
+References: <527493@nixpkgs.nixlore.dev> <527493.rc4530549966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527482
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527493#discussion_r4756599309
+X-GitHub-Login: timoschwarzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
+> @@ -325,20 +325,29 @@ in
+> [...]
+> -              Options -Indexes
+> -              DirectoryIndex index.php
+> -            </Directory>
+> -          '';
+> -        }
+> +        (
+> +          let
+> +            documentRoot =
+
+Rebased and fixed
