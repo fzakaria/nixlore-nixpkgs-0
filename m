@@ -1,92 +1,59 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.google-cloud-error-reporting: migrate to google-cloud-python
-Date: Tue, 01 Dec 2026 00:03:56 +0000
-Message-ID: <595869.patch.46a8f4ab3731@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.google-cloud-error-reporting: 1.14.0 -> 1.17.0
+Date: Tue, 01 Dec 2026 00:03:57 +0000
+Message-ID: <595869.patch.b9acd7ca761a@nixpkgs.nixlore.dev>
 In-Reply-To: <595869@nixpkgs.nixlore.dev>
 References: <595869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595869/commits/46a8f4ab3731ea1103eda17870ba4a8e488d515e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595869/commits/b9acd7ca761a6375470c68ec234b1cc6211c8fb8
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-error-reporting/default.nix  | 37 +++++++++++++++----
- 1 file changed, 30 insertions(+), 7 deletions(-)
+ .../google-cloud-error-reporting/default.nix              | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index fbcf46eb4f6f..f14fbbba49d3 100644
+index f14fbbba49d3..623e62a8898e 100644
 --- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -18,6 +18,9 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-+
-+  # update
-+  nix-update-script,
- }:
+@@ -8,7 +8,9 @@
+ 
+   # dependencies
+   google-api-core,
++  google-auth,
+   google-cloud-logging,
++  grpcio,
+   proto-plus,
+   protobuf,
+ 
+@@ -25,14 +27,14 @@
  
  buildPythonPackage (finalAttrs: {
-@@ -27,12 +30,13 @@ buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-error-reporting";
+-  version = "1.14.0";
++  version = "1.17.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "googleapis";
--    repo = "python-error-reporting";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
-+    repo = "google-cloud-python";
-+    tag = "google-cloud-error-reporting-v${finalAttrs.version}";
-+    hash = "sha256-xZi39AKlfJJTkRiy7tCNxUKMTA/9RDcYyOa7ZucaBBM=";
+     repo = "google-cloud-python";
+     tag = "google-cloud-error-reporting-v${finalAttrs.version}";
+-    hash = "sha256-xZi39AKlfJJTkRiy7tCNxUKMTA/9RDcYyOa7ZucaBBM=";
++    hash = "sha256-b0FYupZU0ZNeIL9xJIqEXgg7ToRCQLjiswJ67YzX7OI=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-error-reporting";
-+
-   build-system = [ setuptools ];
+@@ -43,7 +45,9 @@ buildPythonPackage (finalAttrs: {
  
-   pythonRelaxDeps = [ "protobuf" ];
-@@ -65,8 +69,13 @@ buildPythonPackage (finalAttrs: {
-     "test_error_stats_service_client_get_mtls_endpoint_and_cert_source"
-   ];
- 
--  #
--  disabledTestPaths = lib.optionals (pythonOlder "3.14") [
-+  disabledTestPaths = [
-+    # RuntimeError: There is no current event loop in thread 'MainThread'.
-+    "tests/unit/gapic/errorreporting_v1beta1/test_error_group_service.py"
-+    "tests/unit/gapic/errorreporting_v1beta1/test_error_stats_service.py"
-+    "tests/unit/gapic/errorreporting_v1beta1/test_report_errors_service.py"
-+  ]
-+  ++ lib.optionals (pythonOlder "3.14") [
-     "tests/unit/gapic/errorreporting_v1beta1/test_error_group_service.py"
-     "tests/unit/gapic/errorreporting_v1beta1/test_error_stats_service.py"
-     "tests/unit/gapic/errorreporting_v1beta1/test_report_errors_service.py"
-@@ -82,10 +91,24 @@ buildPythonPackage (finalAttrs: {
-     "google.cloud.errorreporting_v1beta1"
-   ];
- 
-+  # The ATOM feed loses this update most of the time due to a high update volume,
-+  # so query github directly.
-+  passthru = {
-+    # bulk updater uses wrong tag
-+    skipBulkUpdate = true;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "google-cloud-error-reporting-v([0-9.]+)"
-+        "--use-github-releases"
-+      ];
-+    };
-+  };
-+
-   meta = {
-     description = "Stackdriver Error Reporting API client library";
--    homepage = "https://github.com/googleapis/python-error-reporting";
--    changelog = "https://github.com/googleapis/python-error-reporting/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-error-reporting";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-error-reporting-${finalAttrs.src.tag}/packages/google-cloud-error-reporting/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.sarahec ];
-   };
+   dependencies = [
+     google-api-core
++    google-auth
+     google-cloud-logging
++    grpcio
+     proto-plus
+     protobuf
+   ]
