@@ -1,51 +1,41 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fdroidserver: 2.4.5-unstable-2026-06-11 -> 2.4.6-unstable-2026-12-01
-Date: Tue, 01 Dec 2026 15:51:01 +0000
-Message-ID: <596154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fdroidserver: 2.4.5-unstable-2026-06-11 -> 2.4.6-unstable-2026-12-01
+Date: Tue, 01 Dec 2026 15:51:02 +0000
+Message-ID: <596154.patch.44fd092b382f@nixpkgs.nixlore.dev>
+In-Reply-To: <596154@nixpkgs.nixlore.dev>
+References: <596154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596154/commits/44fd092b382ffaac1b54c05a0003a1a05fab8587
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Closes https://github.com/NixOS/nixpkgs/pull/552374
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596154
-base-commit: d26c64f167aebb0e7fe8c90262b702371bfb8bbd
+ pkgs/by-name/fd/fdroidserver/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
+index f2186b511a3a..4afc152b900e 100644
+--- a/pkgs/by-name/fd/fdroidserver/package.nix
++++ b/pkgs/by-name/fd/fdroidserver/package.nix
+@@ -28,15 +28,15 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "fdroidserver";
+-  version = "2.4.5-unstable-2026-06-11";
++  version = "2.4.6-unstable-2026-12-01";
+ 
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "fdroid";
+     repo = "fdroidserver";
+-    rev = "00932d0a715b43b3ecf8da44826abf2ba65dd8b4";
+-    hash = "sha256-ye+Zv8WreTXS+1dZZ6b56zPiRmcBrM2ea2nFcotrduQ=";
++    rev = "526c674c53f010878d3837adfe515866b475feef";
++    hash = "sha256-7B04VISGd4idXI/7gVLCgzqF3ChaF2SykB4PwgRtvm4=";
+   };
+ 
+   pythonRemoveDeps = [
