@@ -1,54 +1,45 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] higan: fix darwin build, fix updateScript
-Date: Tue, 01 Dec 2026 10:03:10 +0000
-Message-ID: <596039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] higan: fix update script
+Date: Tue, 01 Dec 2026 10:03:11 +0000
+Message-ID: <596039.patch.f4cf23971b41@nixpkgs.nixlore.dev>
+In-Reply-To: <596039@nixpkgs.nixlore.dev>
+References: <596039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596039/commits/f4cf23971b411c2b26f48cb454e458644a2d1615
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin now builds and runs games properly.
-Fixes date in latest unstable version and skip the rolling "nightly" tag.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596039
-base-commit: b29df482d521a3a52cb3d2eae1180bab2c5fe35b
+ pkgs/by-name/hi/higan/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hi/higan/package.nix b/pkgs/by-name/hi/higan/package.nix
+index 4728999cef20..04f940a5d658 100644
+--- a/pkgs/by-name/hi/higan/package.nix
++++ b/pkgs/by-name/hi/higan/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "higan";
+-  version = "115-unstable-2025-08-30";
++  version = "115-unstable-2025-09-02";
+ 
+   src = fetchFromGitHub {
+     owner = "higan-emu";
+@@ -164,7 +164,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = unstableGitUpdater {
++    # skip the rolling "nightly" tag
++    tagFormat = "v*";
++    tagPrefix = "v";
++  };
+ 
+   meta = {
+     homepage = "https://github.com/higan-emu/higan";
