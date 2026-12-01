@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyreqwest: 0.15.2 -> 0.16.0
-Date: Tue, 01 Dec 2026 19:15:16 +0000
-Message-ID: <596220.merged.1796152516@nixpkgs.nixlore.dev>
-In-Reply-To: <596220@nixpkgs.nixlore.dev>
-References: <596220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openmw, mygui, collada-dom: fix darwin build, add maintainer
+Date: Tue, 01 Dec 2026 19:19:21 +0000
+Message-ID: <596225.c7322611228@nixpkgs.nixlore.dev>
+In-Reply-To: <596225@nixpkgs.nixlore.dev>
+References: <596225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596220
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596225#issuecomment-7322611228
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1e5163fee993ecb71c6ce7cc67bf7d9470c393.
+https://github.com/user-attachments/assets/f4b29f1e-9ee1-4fff-a134-1134f783bf3d
+https://github.com/user-attachments/assets/d8c4d2b3-9d57-45fd-accd-dea0d96bc1f2
