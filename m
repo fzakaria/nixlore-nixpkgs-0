@@ -1,31 +1,24 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/home-assistant: enable bluetooth when using any bluetooth component
-Date: Tue, 01 Dec 2026 18:05:23 +0000
-Message-ID: <596205.patch.a49d1301ed8a@nixpkgs.nixlore.dev>
-In-Reply-To: <596205@nixpkgs.nixlore.dev>
-References: <596205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] haskellPackages.Euterpea: allow random > 1.3, PortMidi == 0.2.0.1
+Date: Tue, 01 Dec 2026 18:06:55 +0000
+Message-ID: <596206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596205/commits/a49d1301ed8a9f45dd0777ab08f8f41c3e47f429
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596206
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/home-assistant.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #596010.
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 173d50b76c66..96328fc7ddf7 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -855,6 +855,8 @@ in
-       optionals (useComponent "homekit") [ 5353 ]
-     );
- 
-+    hardware.bluetooth.enable = mkIf (any useComponent componentsUsingBluetooth) true;
-+
-     # symlink the configuration to /etc/home-assistant
-     environment.etc = mkMerge [
-       (mkIf (cfg.config != null && !cfg.configWritable) {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596206
+base-commit: b7fd59e2c15f8386bdfff9575b9f5cfbdb28bd98
