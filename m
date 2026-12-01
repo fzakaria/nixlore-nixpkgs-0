@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jbigkit: Pin commit hashes from Arch Linux gitlab
-Date: Tue, 01 Dec 2026 04:10:42 +0000
-Message-ID: <595934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbigkit: Pin commit hashes from Arch Linux gitlab
+Date: Tue, 01 Dec 2026 04:10:43 +0000
+Message-ID: <595934.patch.6efbf23164b3@nixpkgs.nixlore.dev>
+In-Reply-To: <595934@nixpkgs.nixlore.dev>
+References: <595934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595934/commits/6efbf23164b3176e40a7ae54343083b95972d227
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #595231.
+The patches are not present on upstream's `main`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7eecb5058d238777af76d2cefe7f46e53355f773)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595934
-base-commit: fbbab26b90a0ffb561a0bbdf780a20761d729bbf
+ pkgs/by-name/jb/jbigkit/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/jb/jbigkit/package.nix b/pkgs/by-name/jb/jbigkit/package.nix
+index 46b66f21f6b2..e3180f7b7184 100644
+--- a/pkgs/by-name/jb/jbigkit/package.nix
++++ b/pkgs/by-name/jb/jbigkit/package.nix
+@@ -17,33 +17,33 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Archlinux patch: this helps users to reduce denial-of-service risks, as in CVE-2017-9937
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0013-new-jbig.c-limit-s-maxmem-maximum-decoded-image-size.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/227cd22f5001dfcfadd079dab7791d1b29ec5e7c/0013-new-jbig.c-limit-s-maxmem-maximum-decoded-image-size.patch";
+       hash = "sha256-Yq5qCTF7KZTrm4oeWbpctb+QLt3shJUGEReZvd0ey9k=";
+     })
+     # Archlinux patch: fix heap overflow
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/0015-jbg_newlen-check-for-end-of-file-within-MARKER_NEWLE.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/227cd22f5001dfcfadd079dab7791d1b29ec5e7c/0015-jbg_newlen-check-for-end-of-file-within-MARKER_NEWLE.patch";
+       hash = "sha256-F3qA/btR9D9NfzrNY76X4Z6vG6NrisI36SjCDjS+F5s=";
+     })
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     # Archlinux patch: build shared object
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/jbigkit-2.1-shared_lib.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/227cd22f5001dfcfadd079dab7791d1b29ec5e7c/jbigkit-2.1-shared_lib.patch";
+       hash = "sha256-+efeeKg3FJ/TjSOj58kD+DwnaCm3zhGzKLfUes/d5rg=";
+     })
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/jbigkit-2.1-ldflags.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/227cd22f5001dfcfadd079dab7791d1b29ec5e7c/jbigkit-2.1-ldflags.patch";
+       hash = "sha256-ik3NifyuhDHnIMTrNLAKInPgu2F5u6Gvk9daqrn8ZhY=";
+     })
+     # Archlinux patch: update coverity
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/jbigkit-2.1-coverity.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/227cd22f5001dfcfadd079dab7791d1b29ec5e7c/jbigkit-2.1-coverity.patch";
+       hash = "sha256-APm9A2f4sMufuY3cnL9HOcSCa9ov3pyzgQTTKLd49/E=";
+     })
+     # Archlinux patch: fix build warnings
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/main/jbigkit-2.1-build_warnings.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/jbigkit/-/raw/227cd22f5001dfcfadd079dab7791d1b29ec5e7c/jbigkit-2.1-build_warnings.patch";
+       hash = "sha256-lDEJ1bvZ+zR7K4CiTq+aXJ8PGjILE3W13kznLLlGOOg=";
+     })
+   ];
