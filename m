@@ -1,35 +1,24 @@
-From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intellij-idea-oss: 2026.1.5.2 -> 2026.3.0.1 and pycharm-oss: 2026.1.5.2 -> 2026.3.0.2
-Date: Tue, 01 Dec 2026 09:36:04 +0000
-Message-ID: <595990.c7306934530@nixpkgs.nixlore.dev>
-In-Reply-To: <595990@nixpkgs.nixlore.dev>
-References: <595990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] vampire: 5.1.0 -> 5.1.2
+Date: Tue, 01 Dec 2026 09:36:05 +0000
+Message-ID: <596032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595990#issuecomment-7306934530
-X-GitHub-Login: CharliePrm88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #594526.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 595990 --tests`
-Commit: `30d82478f5a487bb24acae38238a1016995f8af3`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 tests built:
-
-- intellij-idea-oss.tests.plugins.empty
-- pycharm-oss.tests.plugins.empty
-- intellij-idea-oss.tests.plugins.stored-correctly
-- pycharm-oss.tests.plugins.stored-correctly
-
-  ✅ 2 packages built:
-
-- intellij-idea-oss
-- pycharm-oss
+GitHub: https://github.com/NixOS/nixpkgs/pull/596032
+base-commit: 3fdd4fc17f987c7eff63ee7f0bc376e8eb90e495
