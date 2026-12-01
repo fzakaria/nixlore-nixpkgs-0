@@ -1,12 +1,12 @@
 From: "Simon Andrews" <simon-andrews@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add simon-andrews
-Date: Tue, 01 Dec 2026 17:20:43 +0000
-Message-ID: <596192.patch.d235532f4f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.harlequin-snowflake: init at 0.1.0
+Date: Tue, 01 Dec 2026 17:20:44 +0000
+Message-ID: <596192.patch.07e3ae7ec29d@nixpkgs.nixlore.dev>
 In-Reply-To: <596192@nixpkgs.nixlore.dev>
 References: <596192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192/commits/d235532f4f735ba61340f6e5d609a78ece15a659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192/commits/07e3ae7ec29dd0a0376eddeb80538a03b7e87d89
 X-GitHub-Login: simon-andrews
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,78 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../harlequin-snowflake/default.nix           | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/harlequin-snowflake/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 79b94da511cf..217b71dc3338 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27787,6 +27787,11 @@
-     github = "Simarra";
-     githubId = 14372987;
-   };
-+  simon-andrews = {
-+    name = "Simon Andrews";
-+    github = "simon-andrews";
-+    githubId = 4085067;
+diff --git a/pkgs/development/python-modules/harlequin-snowflake/default.nix b/pkgs/development/python-modules/harlequin-snowflake/default.nix
+new file mode 100644
+index 000000000000..77d0b9979851
+--- /dev/null
++++ b/pkgs/development/python-modules/harlequin-snowflake/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pandas,
++  snowflake-connector-python,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "harlequin-snowflake";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tconbeer";
++    repo = "harlequin-snowflake";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-K4O29idbsFZuditnqO9S9br36qxGBdFIGnMlMi4tLmA=";
 +  };
-   simonchatts = {
-     email = "code@chatts.net";
-     github = "simonchatts";
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    pandas
++    snowflake-connector-python
++  ]
++  ++ snowflake-connector-python.optional-dependencies.pandas;
++
++  pythonRelaxDeps = [
++    "pandas"
++    "snowflake-connector-python"
++  ];
++
++  # To prevent circular dependency
++  # as harlequin-snowflake requires harlequin which requires harlequin-snowflake
++  doCheck = false;
++  pythonRemoveDeps = [
++    "harlequin"
++  ];
++
++  meta = {
++    description = "Harlequin adapter for Snowflake";
++    homepage = "https://github.com/tconbeer/harlequin-snowflake";
++    changelog = "https://github.com/tconbeer/harlequin-snowflake/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ simon-andrews ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61399e0c398d..e10b4d1d173d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7669,6 +7669,8 @@ self: super: with self; {
+ 
+   harlequin-postgres = callPackage ../development/python-modules/harlequin-postgres { };
+ 
++  harlequin-snowflake = callPackage ../development/python-modules/harlequin-snowflake { };
++
+   hass-client = callPackage ../development/python-modules/hass-client { };
+ 
+   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };
