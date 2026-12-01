@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
-Date: Tue, 01 Dec 2026 14:42:17 +0000
-Message-ID: <595488.rc4755834492@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 14:46:20 +0000
+Message-ID: <595488.rc4755893755@nixpkgs.nixlore.dev>
 In-Reply-To: <595488.rc4752126643@nixpkgs.nixlore.dev>
 References: <595488@nixpkgs.nixlore.dev> <595488.rc4752126643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4755834492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4755893755
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  settingsFormat = lib.generators.keyValue {
 
-I’ll iterate
+I would have used `diff` to see the exact results, but I suppose the guards against any key-order issues
