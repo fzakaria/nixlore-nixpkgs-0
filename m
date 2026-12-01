@@ -1,27 +1,17 @@
-From: "terminalnode" <terminalnode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kotlin-lsp: init at 271.3588.0
-Date: Tue, 01 Dec 2026 17:04:49 +0000
-Message-ID: <587729.rc4757868089@nixpkgs.nixlore.dev>
-In-Reply-To: <587729.rc4567548023@nixpkgs.nixlore.dev>
-References: <587729@nixpkgs.nixlore.dev> <587729.rc4567548023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morphe-desktop: init at 2.5.0
+Date: Tue, 01 Dec 2026 17:26:37 +0000
+Message-ID: <587727.c7319306474@nixpkgs.nixlore.dev>
+In-Reply-To: <587727@nixpkgs.nixlore.dev>
+References: <587727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587729#discussion_r4757868089
-X-GitHub-Login: terminalnode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587727#issuecomment-7319306474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      "--url"
-> +      "https://github.com/Kotlin/kotlin-lsp"
-> +      "--version-regex"
-> +      "kotlin-lsp/v(.*)"
-> +    ];
-> +  };
-> +
-> +  dontBuild = true;
+> @SuperSandro2000, in the `$out/share/morphe-desktop` every jar has version name attached to it, except the `morphe-desktop.jar` . Should I add version number to that jar also?
 
-@evanwporter Sorry I don't know how reviews here work, but would you mind either responding, delegating or re-adding the needs reviewer tag?
+I don't think that matters for us. Just leave it like it is.
