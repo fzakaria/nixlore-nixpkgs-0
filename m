@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
-Date: Tue, 01 Dec 2026 05:07:29 +0000
-Message-ID: <589765.rc4749553438@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 05:07:54 +0000
+Message-ID: <589765.rc4749556151@nixpkgs.nixlore.dev>
 In-Reply-To: <589765.rc4749539275@nixpkgs.nixlore.dev>
 References: <589765@nixpkgs.nixlore.dev> <589765.rc4749539275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4749553438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4749556151
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (callPackage ./wrap-pkg-config.nix { })
 > +  ];
 
-A more "proper" fix would need a change to `depsBuildBuild` in `build-flutter-application.nix` to use `universal.depsBuildBuild`.
+But, this is all temporary until a Flutter version with `hooks_runner` 2.0.0 is tagged and makes it into nixpkgs anyways.
