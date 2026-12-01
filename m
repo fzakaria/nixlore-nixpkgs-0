@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tracy: 0.13.1 -> {0.14.1, 0.15.0}
-Date: Tue, 01 Dec 2026 17:03:08 +0000
-Message-ID: <590887.rc4757846256@nixpkgs.nixlore.dev>
-In-Reply-To: <590887.patch.cc497204188e@nixpkgs.nixlore.dev>
-References: <590887@nixpkgs.nixlore.dev> <590887.patch.cc497204188e@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 17:36:57 +0000
+Message-ID: <590887.rc4758283909@nixpkgs.nixlore.dev>
+In-Reply-To: <590887.rc4757846256@nixpkgs.nixlore.dev>
+References: <590887@nixpkgs.nixlore.dev> <590887.rc4757846256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#discussion_r4757846256
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#discussion_r4758283909
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    tracy_0_11
 > -    tracy_0_12
 
-Shouldnt these deprecations come with their corresponding `throw`s?
+Right, I added them to the aliases now.
