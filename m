@@ -1,44 +1,70 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iceshelf: 0-unstable-2025-06-29 -> 0-unstable-2026-09-17
-Date: Fri, 23 Oct 2026 08:42:53 +0000
-Message-ID: <554554.c6361030733@nixpkgs.nixlore.dev>
-In-Reply-To: <554554@nixpkgs.nixlore.dev>
-References: <554554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snagboot: 2.4 -> 3.0.1
+Date: Tue, 01 Dec 2026 17:27:06 +0000
+Message-ID: <596196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554554#issuecomment-6361030733
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596196
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Update snagboot from 2.4 to 3.0.1. This also fixes the build: 2.4 fails on master and on release-26.11 with `pylibfdt not installed` in the runtime dependency check.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+Changelog: https://github.com/bootlin/snagboot/releases/tag/v3.0.1
+Diff: https://github.com/bootlin/snagboot/compare/v2.4...v3.0.1
 
-Command: `nixpkgs-review pr 554554`
-Commit: [`27d0086cd06a490099726fc177db601bee4c9abc`](https://github.com/NixOS/nixpkgs/commit/27d0086cd06a490099726fc177db601bee4c9abc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27d0086cd06a490099726fc177db601bee4c9abc..pull/554554/head))
-Merge: [`7dab31c1f57c14dbd814d20769cbc4fea995a166`](https://github.com/NixOS/nixpkgs/commit/7dab31c1f57c14dbd814d20769cbc4fea995a166)
+Packaging changes:
+- `pythonRemoveDeps = [ "pylibfdt" ]` replaces the relax. `python3Packages.libfdt` installs no dist-info, so a relax cannot satisfy the check. `libfdt` stays in `dependencies`.
+- The `swig` remove entry is gone; upstream does not list `swig`.
+- The `gui` extra is now `pyside6` (snagfactory moved from Kivy to PySide6). `postPatch` removes the `PySide6_Addons` and `PySide6_Essentials` lines from `gui-requirements.txt`, because the nixpkgs `pyside6` does not supply metadata with those names and snagfactory checks that file at import time.
+- The upstream unit tests now run with `pytestCheckHook`, and `pythonImportsCheck` covers `snagrecover` and `snagflash`.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39925306585/attempts/1
+Changes that users can see:
+- snagfactory GUI: Kivy -> PySide6. The GUI stays an optional extra, as in 2.4.
+- Console log lines no longer have a timestamp; log files still do.
+- No SoC is removed. New: TI K3, bcm2711/bcm2712, AMLogic, AM654x, Renesas RZ/N1, Qualcomm IQ9075, i.MX7Solo, SoC aliases. udev rules only get new lines.
+
+Supersedes #561767.
+
+Smoke test: `snagrecover --help`, `snagflash --help`, `snagrecover --version`.
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- iceshelf
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- iceshelf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- iceshelf
+GitHub: https://github.com/NixOS/nixpkgs/pull/596196
+base-commit: 376fddd403b08ceb1398d4d71fd54baf314b1d87
