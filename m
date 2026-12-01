@@ -1,34 +1,52 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeswitch: fix build with glibc 2.44
-Date: Tue, 01 Dec 2026 13:16:42 +0000
-Message-ID: <596100.patch.8bc9a63aaca5@nixpkgs.nixlore.dev>
-In-Reply-To: <596100@nixpkgs.nixlore.dev>
-References: <596100@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-26.05] deno: 2.8.3 -> 2.9.8
+Date: Tue, 01 Dec 2026 13:17:23 +0000
+Message-ID: <596101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596100/commits/8bc9a63aaca5f6a7a42d272db437d57a0227193f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596101
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
-(cherry picked from commit 06714456af09b735dcf0ce4571855a5fa2e6b5af)
----
- pkgs/by-name/fr/freeswitch/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Required to fix the eMudhra issue on stable 26.05.
+It includes a patch modification to make rusty-v8 work with the older GN version, and improves on https://github.com/NixOS/nixpkgs/pull/580339 (which was reverted in https://github.com/NixOS/nixpkgs/pull/594454).
 
-diff --git a/pkgs/by-name/fr/freeswitch/package.nix b/pkgs/by-name/fr/freeswitch/package.nix
-index f8a2d2e02dc9..fca7d3cf288c 100644
---- a/pkgs/by-name/fr/freeswitch/package.nix
-+++ b/pkgs/by-name/fr/freeswitch/package.nix
-@@ -161,6 +161,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env = {
-     NIX_CFLAGS_COMPILE = toString [
-+      # Make ldns use stdbool.h instead of redefining _Bool, breaking glibc's assert.h.
-+      # https://github.com/NLnetLabs/ldns/blob/1.9.2/ldns/common.h.in
-+      "-DHAVE_STDBOOL_H=1"
-       "-Wno-error"
-       # https://github.com/signalwire/freeswitch/issues/2495
-       "-Wno-incompatible-pointer-types"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596101
+base-commit: 19144ed76bdaed285b4ea51a076484b2bdedfdae
