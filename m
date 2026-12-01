@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-12-01
-Date: Tue, 01 Dec 2026 06:51:47 +0000
-Message-ID: <595950.c7303368265@nixpkgs.nixlore.dev>
-In-Reply-To: <595950@nixpkgs.nixlore.dev>
-References: <595950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_jsonschema: init at 0.3.4
+Date: Tue, 01 Dec 2026 07:11:35 +0000
+Message-ID: <595939.c7303753518@nixpkgs.nixlore.dev>
+In-Reply-To: <595939@nixpkgs.nixlore.dev>
+References: <595939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595950#issuecomment-7303368265
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595939#issuecomment-7303753518
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport for 26.05: https://github.com/NixOS/nixpkgs/pull/595979
+Duplicate of #595493
