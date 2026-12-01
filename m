@@ -1,65 +1,56 @@
-From: "Antonis Kotronakis" <mail@akotro.dev>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tsidp: add advertiseTags/loginServer options
-Date: Tue, 01 Dec 2026 23:33:54 +0000
-Message-ID: <596336.patch.85401809c0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <596336@nixpkgs.nixlore.dev>
-References: <596336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutter: fix segfault in `meta_wayland_init_egl`
+Date: Tue, 01 Dec 2026 23:34:13 +0000
+Message-ID: <596337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596336/commits/85401809c0ebf7f4ad5676b9b830f3eaee58920f
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596337
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/tsidp.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Upstream issue: https://gitlab.gnome.org/GNOME/mutter/-/work_items/5204
+Upstream MR: https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5470
 
-diff --git a/nixos/modules/services/security/tsidp.nix b/nixos/modules/services/security/tsidp.nix
-index 5d1a32522875..631ab6bcacfb 100644
---- a/nixos/modules/services/security/tsidp.nix
-+++ b/nixos/modules/services/security/tsidp.nix
-@@ -21,6 +21,8 @@ let
-     bool
-     enum
-     nullOr
-+    listOf
-+    strMatching
-     ;
- 
-   stateDir = "/var/lib/tsidp";
-@@ -96,6 +98,24 @@ in
-         '';
-       };
- 
-+      advertiseTags = mkOption {
-+        type = nullOr (listOf (strMatching "tag:[A-Za-z][A-Za-z0-9-]*"));
-+        default = null;
-+        example = [ "tag:tsidp" ];
-+        description = ''
-+          Tags to advertise. Required when using OAuth client secrets.
-+        '';
-+      };
-+
-+      loginServer = mkOption {
-+        type = nullOr (strMatching "https?://.+");
-+        default = null;
-+        example = "https://headscale.example.com";
-+        description = ''
-+          Base URL of a non-Tailscale control server (e.g. Headscale). Must be an http(s) URL.
-+        '';
-+      };
-+
-       logLevel = mkOption {
-         type = enum [
-           "debug"
-@@ -172,6 +192,8 @@ in
-                 use-local-tailscaled = cfg.settings.useLocalTailscaled;
-                 funnel = cfg.settings.enableFunnel;
-                 enable-sts = cfg.settings.enableSts;
-+                advertise-tags = lib.mapNullable (lib.concatStringsSep ",") cfg.settings.advertiseTags;
-+                login-server = cfg.settings.loginServer;
-                 log = cfg.settings.logLevel;
-                 debug-all-requests = cfg.settings.debugAllRequests;
-                 debug-tsnet = cfg.settings.debugTsnet;
+Fixes https://github.com/NixOS/nixpkgs/issues/587731
+
+Writing this from NixOS 26.11 running mutter with this patch applied.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596337
+base-commit: 812257cda373ac9365be4f2c5f1989734dcfb750
