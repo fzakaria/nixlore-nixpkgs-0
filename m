@@ -1,30 +1,26 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: clarify licenses.AND should be used for packages with multiple differing-license components
-Date: Tue, 01 Dec 2026 07:06:44 +0000
-Message-ID: <595983.patch.0072f6dc686f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: clarify licenses.AND should be used for packages with multiple differing-license components
+Date: Tue, 01 Dec 2026 07:07:25 +0000
+Message-ID: <595983.r6126590032@nixpkgs.nixlore.dev>
 In-Reply-To: <595983@nixpkgs.nixlore.dev>
 References: <595983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595983/commits/0072f6dc686f22a32d2c4343f3702b4fa4b2cecc
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595983#pullrequestreview-6126590032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/meta.chapter.md | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for contributing to the documentation.
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index b14fb13267a9..74b0eae6f21e 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -84,6 +84,7 @@ The following are all valid examples:
- - Multiple licenses covering the same part of a package, where users can select which to use: `with lib.licenses; OR [ mit asl20 ]`.
- - Multiple licenses covering a package, where users are bound by the obligations of all: `with lib.licenses; AND [ bsd3 cc0 ]`.
-   - This applies when the package directly incorporates code under another license.
-+  - This applies when the package has multiple output components under different licenses, such as a separate library and CLI tool.
- 
- These compound licenses may also be combined within each other: `with lib.licenses; AND [ (OR [ mit asl20 ]) gpl3Plus ]`.
- See [Multiple Licenses](#sec-meta-license-multiple) for the full set of license operators.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
