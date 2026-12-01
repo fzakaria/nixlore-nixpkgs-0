@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runs-on-cli: init at 3.6.2
-Date: Mon, 30 Nov 2026 21:06:15 +0000
-Message-ID: <587508.merged.1796072775@nixpkgs.nixlore.dev>
-In-Reply-To: <587508@nixpkgs.nixlore.dev>
-References: <587508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: limit attribute formatting in option errors
+Date: Tue, 01 Dec 2026 15:37:18 +0000
+Message-ID: <587538.rc4756629824@nixpkgs.nixlore.dev>
+In-Reply-To: <587538.patch.ce1cfb2921ad@nixpkgs.nixlore.dev>
+References: <587538@nixpkgs.nixlore.dev> <587538.patch.ce1cfb2921ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587508
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587538#discussion_r4756629824
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 068c8f24748f5cc17d43377d3c05c03c488a229b.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -623,18 +628,31 @@ rec {
+> [...]
+> +                    name: value:
+> +                    "${escapeNixIdentifier name} = ${
+> +                      addErrorContext "while evaluating an attribute `${name}`" (go (indent + "  ") value)
+> +                    };"
+> +                  ) v
+> +                else
+> +                  let
+> +                    names = lib.take (maxAttrs + 1) (builtins.attrNames v);
+
+We should inherit lib functions and builtins in a higher scope. This is already done for the rest of the file.
