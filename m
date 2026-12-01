@@ -1,51 +1,62 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scuba: Add passthru bundle
-Date: Tue, 01 Dec 2026 05:41:09 +0000
-Message-ID: <595952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scuba: Add bundled passthru
+Date: Tue, 01 Dec 2026 05:41:10 +0000
+Message-ID: <595952.patch.8d00aa91f0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <595952@nixpkgs.nixlore.dev>
+References: <595952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595952/commits/8d00aa91f0fc9ad6fdafeafeb622acdfbcecb8cc
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add bundle that adds the init out of the Hydra eval path.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595952
-base-commit: 571a9b52e63b8c6705e658ebcdf4045f9bcbbb1b
+ pkgs/by-name/sc/scuba/package.nix | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sc/scuba/package.nix b/pkgs/by-name/sc/scuba/package.nix
+index 92c9d2341855..e8d8faf2fff5 100644
+--- a/pkgs/by-name/sc/scuba/package.nix
++++ b/pkgs/by-name/sc/scuba/package.nix
+@@ -1,8 +1,9 @@
+ {
+   lib,
+-  pkgsStatic,
+   fetchFromGitHub,
+   python3Packages,
++  runCommand,
++  pkgsStatic,
+ }:
+ python3Packages.buildPythonPackage (finalAttrs: {
+   pname = "scuba";
+@@ -38,6 +39,28 @@ python3Packages.buildPythonPackage (finalAttrs: {
+       --replace-fail "check_call([\"make\"])" "pass"
+   '';
+ 
++  passthru.bundled =
++    let
++      # This must be built statically because scuba will execute unknown docker environments
++      # This cannot be on the Hydra eval path.
++      scubainit = pkgsStatic.rustPlatform.buildRustPackage {
++        pname = "scubainit";
++        inherit (finalAttrs) src version;
++
++        sourceRoot = "${finalAttrs.src.name}/scubainit";
++
++        cargoHash = "sha256-YUYo2B5hzzmDeNiWUC+198Qbz+JPgUJfpAqyPWAXTRA=";
++      };
++
++      sitePath = python3Packages.python.sitePackages;
++    in
++    runCommand "scuba-bundle" { inherit (finalAttrs) meta; } ''
++      cp --reflink=auto -r -- "${finalAttrs.finalPackage}" "$out"
++      chmod -R u+w -- "$out"
++
++      cp --reflink=auto -- "${scubainit}/bin/scubainit" "$out/${sitePath}/scuba/scubainit"
++    '';
++
+   meta = {
+     description = "Simple Container-Utilizing Build Apparatus";
+     homepage = "https://github.com/JonathonReinhart/scuba";
