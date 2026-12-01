@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] ricochet-refresh: 3.0.47 -> 3.0.48
-Date: Tue, 01 Dec 2026 10:35:59 +0000
-Message-ID: <596049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ricochet-refresh: 3.0.47 -> 3.0.48
+Date: Tue, 01 Dec 2026 10:36:00 +0000
+Message-ID: <596049.patch.7e7c49de940c@nixpkgs.nixlore.dev>
+In-Reply-To: <596049@nixpkgs.nixlore.dev>
+References: <596049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596049/commits/7e7c49de940c4236f6a92f482aaaf41f38d5aa4e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595877.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 89926619e270097d7b4d231b07c23430b174f160)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596049
-base-commit: 3fdd4fc17f987c7eff63ee7f0bc376e8eb90e495
+ pkgs/by-name/ri/ricochet-refresh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ri/ricochet-refresh/package.nix b/pkgs/by-name/ri/ricochet-refresh/package.nix
+index feb821c5e773..59bc8e5f3956 100644
+--- a/pkgs/by-name/ri/ricochet-refresh/package.nix
++++ b/pkgs/by-name/ri/ricochet-refresh/package.nix
+@@ -18,14 +18,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ricochet-refresh";
+-  version = "3.0.47";
++  version = "3.0.48";
+ 
+   src = fetchFromGitHub {
+     owner = "blueprint-freespeech";
+     repo = "ricochet-refresh";
+     tag = "v${finalAttrs.version}-release";
+     fetchSubmodules = true;
+-    hash = "sha256-UFo3oz+A2/yiRx42W2KoxEtilxtZtKPW6v3gje/N9tY=";
++    hash = "sha256-L7ds1qyiS20kYSh/xrZ/m7tB2O+O0l0DNrWDqTP5OFg=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src";
