@@ -1,13 +1,13 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
-Date: Tue, 01 Dec 2026 08:42:34 +0000
-Message-ID: <595488.rc4751342848@nixpkgs.nixlore.dev>
-In-Reply-To: <595488.patch.0b92d48bbe50@nixpkgs.nixlore.dev>
-References: <595488@nixpkgs.nixlore.dev> <595488.patch.0b92d48bbe50@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 08:44:53 +0000
+Message-ID: <595488.rc4751366846@nixpkgs.nixlore.dev>
+In-Reply-To: <595488.rc4751342848@nixpkgs.nixlore.dev>
+References: <595488@nixpkgs.nixlore.dev> <595488.rc4751342848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4751342848
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4751366846
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  settingsFormat = lib.generators.keyValue {
 > +    mkKeyValue = lib.generators.mkKeyValueDefault {
 
-```suggestion
-    mkKeyValue = pkgs.formats.keyValue {
-```
+derp
