@@ -1,19 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pg_jsonschema: init at 0.3.4
-Date: Tue, 01 Dec 2026 08:25:38 +0000
-Message-ID: <595493.r6127299120@nixpkgs.nixlore.dev>
-In-Reply-To: <595493@nixpkgs.nixlore.dev>
-References: <595493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
+Date: Tue, 01 Dec 2026 08:42:34 +0000
+Message-ID: <595488.rc4751342848@nixpkgs.nixlore.dev>
+In-Reply-To: <595488.patch.0b92d48bbe50@nixpkgs.nixlore.dev>
+References: <595488@nixpkgs.nixlore.dev> <595488.patch.0b92d48bbe50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595493#pullrequestreview-6127299120
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4751342848
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Most of the diff is from a `Cargo.lock` patch adding postgres 19 support to `pg_jsonschema`, upstream has a PR open already
+> diff --git a/nixos/modules/programs/w3m.nix b/nixos/modules/programs/w3m.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ...
+> +}:
+> +
+> +let
+> +  cfg = config.programs.w3m;
+> +
+> +  settingsFormat = lib.generators.keyValue {
+> +    mkKeyValue = lib.generators.mkKeyValueDefault {
 
-I diffed the patch added here and the one in the upstream PR and they didn't match. Didn't bother to look further.
-
-The PR says the patch is used in debian already, maybe we can pull the patch from there instead?
+```suggestion
+    mkKeyValue = pkgs.formats.keyValue {
+```
