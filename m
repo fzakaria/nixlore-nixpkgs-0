@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlogi: fix agent startup on Darwin
-Date: Tue, 01 Dec 2026 18:13:42 +0000
-Message-ID: <596195.c7320604077@nixpkgs.nixlore.dev>
-In-Reply-To: <596195@nixpkgs.nixlore.dev>
-References: <596195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.inc: init at 0.117.0
+Date: Tue, 01 Dec 2026 18:16:48 +0000
+Message-ID: <596193.c7320684325@nixpkgs.nixlore.dev>
+In-Reply-To: <596193@nixpkgs.nixlore.dev>
+References: <596193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596195#issuecomment-7320604077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596193#issuecomment-7320684325
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 596195`
-Commit: [`2b33e2de68231bfda27562f176cd422876976b95`](https://github.com/NixOS/nixpkgs/commit/2b33e2de68231bfda27562f176cd422876976b95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b33e2de68231bfda27562f176cd422876976b95..pull/596195/head))
-Merge: [`6d885f016f3b3c4826fcf739f74705ec42983c42`](https://github.com/NixOS/nixpkgs/commit/6d885f016f3b3c4826fcf739f74705ec42983c42)
+Command: `nixpkgs-review pr 596193`
+Commit: [`3412a2a6b1b9562ad468e409e2c0b0c3896f964f`](https://github.com/NixOS/nixpkgs/commit/3412a2a6b1b9562ad468e409e2c0b0c3896f964f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3412a2a6b1b9562ad468e409e2c0b0c3896f964f..pull/596193/head))
+Merge: [`04d3902dcbfc03b09f015b62464c5c5937519066`](https://github.com/NixOS/nixpkgs/commit/04d3902dcbfc03b09f015b62464c5c5937519066)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46708213958/attempts/1
+Triggered by @ByteZ1337 (42820438)
+Logs: https://github.com/ByteZ1337/nixpkgs-review-gha/actions/runs/46709561848/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+:white_check_mark: 1 package built:
+
+- nushellPlugins.inc
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+:white_check_mark: 1 package built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- nushellPlugins.inc
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 1 package built:
 
-- openlogi
+- nushellPlugins.inc
