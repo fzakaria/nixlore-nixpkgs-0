@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 3.100.0 -> 3.101.0
-Date: Tue, 01 Dec 2026 13:43:53 +0000
-Message-ID: <596111.patch.baad4e34de71@nixpkgs.nixlore.dev>
-In-Reply-To: <596111@nixpkgs.nixlore.dev>
-References: <596111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: unbreak packages on darwin (3/8)
+Date: Tue, 01 Dec 2026 13:44:16 +0000
+Message-ID: <596097.c7313093840@nixpkgs.nixlore.dev>
+In-Reply-To: <596097@nixpkgs.nixlore.dev>
+References: <596097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596111/commits/baad4e34de718ab9630d45ed4623afed2b566077
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596097#issuecomment-7313093840
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index c30ec30c55e4..26fe9667a813 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.100.0";
-+  version = "3.101.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-QmjganNelRxqu1R1E47NdLDXh59EkAsjk6Ip5blla4k=";
-+    hash = "sha256-r+nPg7DnSpvbjYKZC66q8oSeuJlAQXwldsOlu/1WmF8=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildNpmPackage (finalAttrs: {
-     '';
-   };
- 
--  npmDepsHash = "sha256-uSWdPSNE3/vnJZD8Yav5rOP1kzCo6gfbOHT5onS0SWU=";
-+  npmDepsHash = "sha256-7E2Tyqts2lIASqO2FcnJLUpQZqCb7Ywx3oO2mmwhgbI=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 596097`
+Commit: [`836434ded5f7597e45949d577e45fb449bac1a52`](https://github.com/NixOS/nixpkgs/commit/836434ded5f7597e45949d577e45fb449bac1a52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/836434ded5f7597e45949d577e45fb449bac1a52..pull/596097/head))
+Merge: [`30e33f6a21f2c9b3057d9d53ef283cd04eeb96c5`](https://github.com/NixOS/nixpkgs/commit/30e33f6a21f2c9b3057d9d53ef283cd04eeb96c5)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46652787767/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 10 packages built:
+
+- gotify-desktop
+- lxqt.compton-conf
+- lxqt.libdbusmenu-lxqt
+- lxqt.qtermwidget
+- oculante
+- pithos
+- solanum
+- vpv
+- xnec2c
+- xschem
