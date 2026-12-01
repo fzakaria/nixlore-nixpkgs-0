@@ -1,49 +1,53 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "abanksss" <abanksss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just-lsp: 0.11.2 -> 0.13.0
-Date: Tue, 01 Dec 2026 06:11:52 +0000
-Message-ID: <595962.patch.2e782391ad60@nixpkgs.nixlore.dev>
-In-Reply-To: <595962@nixpkgs.nixlore.dev>
-References: <595962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/freshrss: add Apache and OIDC support
+Date: Tue, 01 Dec 2026 06:25:52 +0000
+Message-ID: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595962/commits/2e782391ad60039c3e4778bb627afafd1df277e7
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963
+X-GitHub-Login: abanksss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/just-lsp/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+**Changes:**
+- New FreshRSS Module Features: Adds Apache httpd webserver support which is required for the freshrss oidc implementation and adds options to configure the oidc settings through the nix module. Oidc is enabled through the preexisting authType option.
+- FreshRSS Module Changes: Added default baseUrl derived from virtualHost
+- New Packages: Packaged mod_auth_openidc 2.4.20.5, which provides Apache's oidc authentication functionality.
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-index 55d249f9cd8d..b45c2a2bdd0c 100644
---- a/pkgs/by-name/ju/just-lsp/package.nix
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "just-lsp";
--  version = "0.11.2";
-+  version = "0.13.0";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "terror";
-     repo = "just-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-tZTbDENMllnYxxbxp9kbPPidgyeyA10/e0Zo3ST9V6w=";
-+    hash = "sha256-FkmFZI68q402ix5oL+wpQugIveeXV2cZLJrQTRV6T/0=";
-   };
- 
--  cargoHash = "sha256-Z8qbuHmXIhCf0+UWwFwlMSy1UzWPvPXLYCHagpUgRlU=";
-+  cargoHash = "sha256-6WtVh37BPIIlDRjPQG8pLUm7nsIvTS8HHl2wrwB166M=";
-+
-+  # The release profile disables the debug_assert! that
-+  # tree_walker::tests::find_unknown_kind expects to panic.
-+  # Use Cargo's default test profile, as upstream CI does.
-+  checkType = "debug";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+**Maintainership:** The new mod_auth_openidc package still needs a maintainer. I'd prefer to find an existing nixpkgs maintainer willing to take responsibility for it, but I'm willing to maintain it myself if nobody volunteers.
+
+**Backport:** I'd also like to request a backport to release 26.11 once this is merged into master. The new package and FreshRSS module options should be backward-compatible, and having OIDC available on stable would be useful.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Tested FreshRSS OIDC authentication through Authelia in a deployed NixOS MicroVM.
+- [NixOS Release Notes]
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595963
+base-commit: ae9082dbe85953067aed53cdeb46f1985a416854
