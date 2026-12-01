@@ -1,26 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] level-zero: modernize
-Date: Mon, 30 Nov 2026 20:17:29 +0000
-Message-ID: <587363.rc4744923228@nixpkgs.nixlore.dev>
-In-Reply-To: <587363.patch.023b3e3ef62e@nixpkgs.nixlore.dev>
-References: <587363@nixpkgs.nixlore.dev> <587363.patch.023b3e3ef62e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/webhook: adopt, use socket activation, add hardening option
+Date: Tue, 01 Dec 2026 16:22:34 +0000
+Message-ID: <587339.rc4757284996@nixpkgs.nixlore.dev>
+In-Reply-To: <587339.rc4726323535@nixpkgs.nixlore.dev>
+References: <587339@nixpkgs.nixlore.dev> <587339.rc4726323535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587363#discussion_r4744923228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#discussion_r4757284996
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/level-zero/package.nix b/pkgs/by-name/le/level-zero/package.nix
-> @@ -38,13 +42,19 @@ stdenv.mkDerivation (finalAttrs: {
->      addDriverRunpath $out/lib/libze_loader.so
->    '';
->  
-> +  postInstall = ''
-> +    substituteInPlace $out/lib/pkgconfig/*.pc --replace-fail \
-> +      'prefix=''${pcfiledir}/../../' \
-> +      'prefix=${placeholder "out"}'
-> +  '';
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -71,26 +88,14 @@ in
+> [...]
+> -        type = types.port;
+> -        default = 9000;
+> -        description = "The port webhook should be reachable from.";
+> -      };
+> -      openFirewall = mkOption {
+> -        type = types.bool;
+> -        default = false;
+> +        default = "127.0.0.1:9000";
 
-I would be more comfortable if that would be changed in the cmake code that generates this file.
+I get it but systemd sockets are not necessarily inet sockets, they can be unix sockets aswell.
+Hm, but I guess i can leave the options in and put it as a default value for the listenStream option.
