@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] unixodbcDrivers.psql: 18.00.0006 -> 18.00.0008
-Date: Tue, 01 Dec 2026 08:19:42 +0000
-Message-ID: <595741.merged.1796113182@nixpkgs.nixlore.dev>
-In-Reply-To: <595741@nixpkgs.nixlore.dev>
-References: <595741@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zotero
+Date: Tue, 01 Dec 2026 09:01:59 +0000
+Message-ID: <595728.c7306116993@nixpkgs.nixlore.dev>
+In-Reply-To: <595728@nixpkgs.nixlore.dev>
+References: <595728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595741
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/595728#issuecomment-7306116993
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 1c0699956cfe434ee05e29995f57fc03699b0dd2.
+I believe that is an upstream network problem. I rebuilt zotero including its npm dependencies just fine now. In rare cases I already had download issues from npmjs. Re-open if I misunderstand the problem.
