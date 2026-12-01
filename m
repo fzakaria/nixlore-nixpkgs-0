@@ -1,49 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jujb233" <jujb233@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wezterm: 0-unstable-2026-11-20 -> 0-unstable-2026-11-29
-Date: Tue, 01 Dec 2026 10:50:47 +0000
-Message-ID: <596056.patch.9d962260030a@nixpkgs.nixlore.dev>
-In-Reply-To: <596056@nixpkgs.nixlore.dev>
-References: <596056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdl3-mixer: 3.2.4 -> 3.2.6
+Date: Tue, 01 Dec 2026 10:56:31 +0000
+Message-ID: <596057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596056/commits/9d962260030a4084d337f3fed21e3aa084d0115a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596057
+X-GitHub-Login: jujb233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wezterm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index 04d5ef35a5fd..455f633d43ba 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -33,14 +33,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wezterm";
--  version = "0-unstable-2026-11-20";
-+  version = "0-unstable-2026-11-29";
- 
-   src = fetchFromGitHub {
-     owner = "wezterm";
-     repo = "wezterm";
--    rev = "ee6f3044d09f83f21a32aead8dac2bc2a32e7fcb";
-+    rev = "b65608c35ff43c8cc746945b48f1f6d96472e116";
-     fetchSubmodules = true;
--    hash = "sha256-Yk+GadCT6XbnZtl5YbvPec08oDo9Vf5PbZ/mr8xzpxI=";
-+    hash = "sha256-gqYb6YzQ2v9q0HoiRk7Oz7dBGwox3LdKCdZz1CGrq6g=";
-   };
- 
-   postPatch = ''
-@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # https://github.com/wezterm/wezterm/blob/main/nix/flake.nix#L134
-   auditable = false;
- 
--  cargoHash = "sha256-mzP4cd8ufA9Q7/nYN0ptmqoSmgi4BypWlfHx8KxOCNI=";
-+  cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+https://github.com/libsdl-org/SDL_mixer/releases/tag/release-3.2.6
+
+The CVE-2026-122328 and CVE-2026-122329 patches are included in 3.2.6,
+so the fetchpatch entries are dropped.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596057
+base-commit: b7f3207744938d5e2013f4ea1253e36d01c80b13
