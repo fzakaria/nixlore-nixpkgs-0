@@ -1,25 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspycmd: fix version scripts and enable tests
+Subject: [PATCH 62/87] freeswitch: fix build with glibc 2.44 (#590125)
 Date: Tue, 01 Dec 2026 15:29:10 +0000
-Message-ID: <596145.rc4756510987@nixpkgs.nixlore.dev>
-In-Reply-To: <596145.rc4756468205@nixpkgs.nixlore.dev>
-References: <596145@nixpkgs.nixlore.dev> <596145.rc4756468205@nixpkgs.nixlore.dev>
+Message-ID: <596149.patch.59ee8805d9c5@nixpkgs.nixlore.dev>
+In-Reply-To: <596149@nixpkgs.nixlore.dev>
+References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#discussion_r4756510987
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/59ee8805d9c5592435badc14a555d95f59c877c8
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
-> @@ -77,9 +99,7 @@ buildDotnetModule.override
->            -e 's|-maxcpucount:"\$maxCpuFlag"||')"
->      '';
->  
-> -    # due to the comments above in fetchFromGitHub, tests are now broken
-> -    # reenable them when that's fixed
-> -    # doCheck = true;
-> +    doCheck = true;
-
-we all have been bamboozled
+[nixlore: commit 59ee8805d9c5592435badc14a555d95f59c877c8 is a merge and has no patch of its own.]
