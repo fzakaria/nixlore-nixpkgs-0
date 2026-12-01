@@ -1,51 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GeoServer: Unauthenticated WFS GetFeatureById XML injection
-Date: Tue, 01 Dec 2026 20:55:46 +0000
-Message-ID: <596276@nixpkgs.nixlore.dev>
+Subject: GeoServer: Service security rules bypassed with a prefixed service name such as x/WFS
+Date: Tue, 01 Dec 2026 20:56:00 +0000
+Message-ID: <596277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596277
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3757)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3758)
 
-## [CVE-2026-120705](https://tracker.security.nixos.org/suggestions/by-id/81710) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-120705))
+## [CVE-2026-129243](https://tracker.security.nixos.org/suggestions/by-id/82150) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-129243))
 
-**8.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
+**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**GeoServer: Unauthenticated WFS GetFeatureById XML injection**
-GeoServer is an open source server that allows users to share and edit geospatial data. Prior to "org.geoserver:gs-wfs-core" versions 2.27.7, 2.28.6, and 3.0.2 and prior to "org.geotools:gt-metadata" versions 33.7, 34.6, and 35.2, GeoServer exposes the built-in WFS 2.0 stored query urn:ogc:def:query:OGC-WFS::GetFeatureById through the public GetFeature operation. The stored query substituted the caller's ID parameter into an XML template without escaping, then parsed the result without GeoServer's entity resolver. An unauthenticated caller could inject XML, including an xi:include, into the query. This issue has been patched in "org.geoserver:gs-wfs-core" versions 2.27.7, 2.28.6, and 3.0.2 and "org.geotools:gt-metadata" versions 33.7, 34.6, and 35.2.
+**GeoServer: Service security rules bypassed with a prefixed service name such as x/WFS**
+GeoServer is an open source server that allows users to share and edit geospatial data. Prior to "org.geoserver:gs-ows" versions 2.27.7, 2.28.6, and 3.0.2, a service parameter with a prefix, such as service=x/WFS, was resolved to the WFS service by the dispatcher, but service security checked the unresolved name x/WFS. No rule matched, so operations restricted in service security ran without a role check. The default configuration restricts CreateStoredQuery and DropStoredQuery to administrators, so anonymous users could create and delete WFS stored queries. This issue has been patched in versions 2.27.7, 2.28.6, and 3.0.2.
 
 ### References
 
-- [https://github.com/geoserver/geoserver/pull/9928](https://github.com/geoserver/geoserver/pull/9928) (`x_refsource_MISC`)
-- [https://osgeo-org.atlassian.net/jira/browse/GEOT-7938](https://osgeo-org.atlassian.net/jira/browse/GEOT-7938) (`x_refsource_MISC`)
-- [https://osgeo-org.atlassian.net/jira/browse/GEOS-12199](https://osgeo-org.atlassian.net/jira/browse/GEOS-12199) (`x_refsource_MISC`)
+- [https://osgeo-org.atlassian.net/jira/browse/GEOS-12195](https://osgeo-org.atlassian.net/jira/browse/GEOS-12195) (`x_refsource_MISC`)
 - [https://github.com/geoserver/geoserver/releases/tag/3.0.2](https://github.com/geoserver/geoserver/releases/tag/3.0.2) (`x_refsource_MISC`)
 - [https://github.com/geoserver/geoserver/releases/tag/2.27.7](https://github.com/geoserver/geoserver/releases/tag/2.27.7) (`x_refsource_MISC`)
 - [https://github.com/geoserver/geoserver/releases/tag/2.28.6](https://github.com/geoserver/geoserver/releases/tag/2.28.6) (`x_refsource_MISC`)
-- [https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47](https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47) (`x_refsource_CONFIRM`)
-- https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120705 (`government-resource`)
+- [https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj](https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj) (`x_refsource_CONFIRM`)
+- https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129243 (`government-resource`)
 
 ### Additional comment
 ```
@@ -68,4 +82,4 @@ Needs something for 26.05
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/596276
+GitHub: https://github.com/NixOS/nixpkgs/issues/596277
