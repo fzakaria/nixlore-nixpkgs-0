@@ -1,56 +1,92 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "Frank Moda" <fmoda3@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] homebridge-config-ui-x: 5.29.0 -> 5.30.2
-Date: Tue, 01 Dec 2026 19:47:10 +0000
-Message-ID: <596230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homebridge-config-ui-x: 5.29.0 -> 5.30.2
+Date: Tue, 01 Dec 2026 19:47:11 +0000
+Message-ID: <596230.patch.1e85540cbafc@nixpkgs.nixlore.dev>
+In-Reply-To: <596230@nixpkgs.nixlore.dev>
+References: <596230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596230/commits/1e85540cbafcf6171cee2b4c1d9fefd072dd5d05
 X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating homebridge-config-ui-x from 5.29.0 to 5.30.2.
-
-Changelog can be found here: [homebridge/homebridge-config-ui-x/releases](https://github.com/homebridge/homebridge-config-ui-x/releases)
-
-Linux needed a fix to patch the dart binaries that sass-embedded uses for the UI build, so that they run in sandbox.
-No longer needs npm run prepare.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596230
-base-commit: 1481c57939f08fc529d1002257a7829ec79e88f7
+ .../ho/homebridge-config-ui-x/package.nix     | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
+index bb09ac046111..ce74880842bf 100644
+--- a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
++++ b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
+@@ -7,41 +7,48 @@
+   npmHooks,
+   python3,
+   cacert,
++  autoPatchelfHook,
+   versionCheckHook,
+   nodejs_24,
+ }:
+ 
+ buildNpmPackage.override { nodejs = nodejs_24; } (finalAttrs: {
+   pname = "homebridge-config-ui-x";
+-  version = "5.29.0";
++  version = "5.30.2";
+ 
+   src = fetchFromGitHub {
+     owner = "homebridge";
+     repo = "homebridge-config-ui-x";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QDvgi7tHS6OAlZ0+ybLemqlMD4a09YqtDs0YBcs+3uA=";
++    hash = "sha256-tBTB90tbq0TiX8g/WTcd7GI8sCwt1VJZrpdTkf6uTIM=";
+   };
+ 
+   # Deps hash for the root package
+-  npmDepsHash = "sha256-7YhwV+IJsEVxrgir84uP+YwXgovtVxPMCk5Jt57mez8=";
++  npmDepsHash = "sha256-rFSeUY/vr187ydAkXsoKmaklcwCuAp4sN5oxsy1XueA=";
+ 
+   # Deps src and hash for ui subdirectory
+   npmDeps_ui = fetchNpmDeps {
+     name = "npm-deps-ui";
+     src = "${finalAttrs.src}/ui";
+-    hash = "sha256-DKDixaXDDovHVnlWvV16p72a3ejMdDsNWaCfUnzMSX0=";
++    hash = "sha256-R0hF6A3WiDm8H/esYNDSMU3kmzRmpZTOTNlcSO7WSOA=";
+   };
+ 
+   # Need to also run npm ci in the ui subdirectory
+   preBuild = ''
+-    # Apply upstream package patch before TypeScript compilation.
+-    npm run prepare
+-
+     # Tricky way to run npmConfigHook multiple times
+     (
+       source ${npmHooks.npmConfigHook}/nix-support/setup-hook
+       npmRoot=ui npmDeps=${finalAttrs.npmDeps_ui} makeCacheWritable= npmConfigHook
+     )
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    # @angular/build uses sass-embedded, which spawns a prebuilt dart binary
++    # linked against an FHS dynamic loader. Patch it so it runs in the sandbox.
++    for dir in ui/node_modules/sass-embedded-linux-{x64,arm64}/dart-sass; do
++      if [ -d "$dir" ]; then autoPatchelf "$dir"; fi
++    done
++  ''
++  + ''
+     # Required to prevent "ng build" from failing due to
+     # prompting user for autocompletion
+     export CI=true
+@@ -58,8 +65,13 @@ buildNpmPackage.override { nodejs = nodejs_24; } (finalAttrs: {
+   nativeBuildInputs = [
+     python3
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ cacert ];
+ 
++  # autoPatchelf is only invoked manually in preBuild for sass-embedded; leave
++  # the installed output (prebuilt node-pty binaries, etc.) untouched.
++  dontAutoPatchelf = true;
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
