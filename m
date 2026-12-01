@@ -1,30 +1,29 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uradvd: clean up .git in src
-Date: Tue, 01 Dec 2026 09:43:09 +0000
-Message-ID: <596033.c7307104821@nixpkgs.nixlore.dev>
-In-Reply-To: <596033@nixpkgs.nixlore.dev>
-References: <596033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intellij-idea-oss: 2026.1.5.2 -> 2026.3.0.1 and pycharm-oss: 2026.1.5.2 -> 2026.3.0.2
+Date: Tue, 01 Dec 2026 09:43:18 +0000
+Message-ID: <595990.c7307108185@nixpkgs.nixlore.dev>
+In-Reply-To: <595990@nixpkgs.nixlore.dev>
+References: <595990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596033#issuecomment-7307104821
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595990#issuecomment-7307108185
+X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 7687e73ff4391c39d61e37f5628756e47bfb0cdf → 5d8d6dbbd38a7a7dd6b0c52bb173b0748adfc2c0
-```sh
-npb -s x86_64-linux --base 7687e73ff4391c39d61e37f5628756e47bfb0cdf --head 5d8d6dbbd38a7a7dd6b0c52bb173b0748adfc2c0
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Intellij IDEA functional test done:
 
-### `x86_64-linux`
+1. Open IDE;
+2. Open an existing project;
+3. Update a plugin;
+4. Install a new plugin;
+5. Reboot IDE;
+6. Build a project with Maven;
+7. Start a Spring-Boot Application;
 
-✅ → ✅ · 1 package
-- `uradvd`
+Pycharm OSS - due that I don't use it:
+1. Open IDE;
+2. Update a plugin;
+3. Install a new plugin;
+4. Reboot Ide.
