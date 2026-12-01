@@ -1,55 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] openmw, mygui, collada-dom: fix darwin build, add maintainer
-Date: Tue, 01 Dec 2026 19:14:34 +0000
-Message-ID: <596225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mygui: unbreak on darwin
+Date: Tue, 01 Dec 2026 19:14:35 +0000
+Message-ID: <596225.patch.69a5a4c75577@nixpkgs.nixlore.dev>
+In-Reply-To: <596225@nixpkgs.nixlore.dev>
+References: <596225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596225/commits/69a5a4c755779a4d826bb287a3d2793fc64ecc49
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mygui` and `collada-dom` were broken for a long time, but they build properly now. `openmw` also builds and runs on Darwin now with a few fixes and the app bundle in the right location.
-
-Added myself as a maintainer to help keep these packages working on Darwin.
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596225
-base-commit: 8a8e32bf61b6e378ed391db9a9a3a32076461f03
+ pkgs/by-name/my/mygui/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/my/mygui/package.nix b/pkgs/by-name/my/mygui/package.nix
+index 11d724fafad1..4b98c1b69f80 100644
+--- a/pkgs/by-name/my/mygui/package.nix
++++ b/pkgs/by-name/my/mygui/package.nix
+@@ -78,8 +78,5 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ sigmasquadron ];
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+-
+-    # error: implicit instantiation of undefined template 'std::char_traits'
+-    badPlatforms = lib.platforms.darwin;
+   };
+ })
