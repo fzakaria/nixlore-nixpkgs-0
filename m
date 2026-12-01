@@ -1,39 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/87] exploitdb: 2026-11-25 -> 2026-11-30
-Date: Tue, 01 Dec 2026 15:28:44 +0000
-Message-ID: <596149.patch.27f40e3546e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/87] nerva: 1.84.6 -> 1.90.1
+Date: Tue, 01 Dec 2026 15:28:45 +0000
+Message-ID: <596149.patch.9bcd750bb5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/27f40e3546e7486d95da39e28aba71b50c0cd102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/9bcd750bb5c42c2fde2a008cbf80a74d29afa637
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-11-25...2026-11-30
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/praetorian-inc/nerva/compare/v1.84.6...v1.90.1
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 92cd4392b75a..12ca95202979 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-11-25";
-+  version = "2026-11-30";
+Changelog: https://github.com/praetorian-inc/nerva/blob/v1.90.1/CHANGELOG.md
+---
+ pkgs/by-name/ne/nerva/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
+index e7b86c2fabb1..e3280e431549 100644
+--- a/pkgs/by-name/ne/nerva/package.nix
++++ b/pkgs/by-name/ne/nerva/package.nix
+@@ -6,16 +6,16 @@
  
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-1kEnyyhXOIbGpIDJ2s9Jrelugldc4JJGFs22n8J4BrM=";
-+    hash = "sha256-QRovS48zNGrfxNJmXtwCUMg1ndTMtSHKF/b+lO6lCW8=";
+ buildGo127Module (finalAttrs: {
+   pname = "nerva";
+-  version = "1.84.6";
++  version = "1.90.1";
+ 
+   src = fetchFromGitHub {
+     owner = "praetorian-inc";
+     repo = "nerva";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IzxYEqdIraQfKhjWZBEcs9NOKiXqk3Sd8hYIxs9abIQ=";
++    hash = "sha256-Sl9CWdUzwRUAxAUNJsonsSdhCYto0keABuN/k0pH7y8=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  vendorHash = "sha256-Fjxs+JKq9Lv9wBQEjvSlEw9cpgm/Ye1l4iqdjRa8+X8=";
++  vendorHash = "sha256-WZ3WVvxO0FJ3/VfH5jibgQZX1ktTs6K8O49A9WkjQ28=";
+ 
+   ldflags = [
+     "-s"
