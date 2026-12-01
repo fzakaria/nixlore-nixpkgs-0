@@ -1,69 +1,48 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "Daniel Laing" <daniel@daniellaing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sauce-connect: 5.5.3 -> 5.5.7 - #585215
-Date: Tue, 01 Dec 2026 16:34:14 +0000
-Message-ID: <596170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sauce-connect: 5.5.3 -> 5.5.7
+Date: Tue, 01 Dec 2026 16:34:15 +0000
+Message-ID: <596170.patch.313648bb4223@nixpkgs.nixlore.dev>
+In-Reply-To: <596170@nixpkgs.nixlore.dev>
+References: <596170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596170/commits/313648bb4223771350de9bf87ab7dfbc1feaeffd
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #585215
-
-Updates the package version and also the meta attributes.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
+ pkgs/by-name/sa/sauce-connect/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `f25b5c8bd264dd051a3cedbf8704da1e03045b22`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sauce-connect
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/596170
-base-commit: a64f5c623d04f3c8c6f8620d3b0351c4e915378f
+diff --git a/pkgs/by-name/sa/sauce-connect/package.nix b/pkgs/by-name/sa/sauce-connect/package.nix
+index 00c05fc24583..3f03feaccfe6 100644
+--- a/pkgs/by-name/sa/sauce-connect/package.nix
++++ b/pkgs/by-name/sa/sauce-connect/package.nix
+@@ -9,21 +9,21 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sauce-connect";
+-  version = "5.5.3";
++  version = "5.5.7";
+ 
+   passthru = {
+     sources = {
+       x86_64-linux = fetchurl {
+         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.x86_64.tar.gz";
+-        hash = "sha256-s71/6EA5H9Tp5FFDQZRnoWa1DVALhUnLnhMOEQOvqIs=";
++        hash = "sha256-nONHHSvgIxInHMNguUTVj/yo/jKsW8K4InSXDmk6Bpg=";
+       };
+       aarch64-linux = fetchurl {
+         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.aarch64.tar.gz";
+-        hash = "sha256-VZ+hBomcFzXs+iJ0mdnvAH1LBI3V497L9qE8Yn+jKpI=";
++        hash = "sha256-txxE9hZ53CnoPbP8Oi1xA7zf7mjAQRV5fAbpw6yX9fE=";
+       };
+       aarch64-darwin = fetchurl {
+         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_darwin.all.zip";
+-        hash = "sha256-O0ixRKJiwlTPuGSDVX2AR01pZBFWPWmyqQxMEr7X4zk=";
++        hash = "sha256-Gd36I2NipLdw/u4Y8Xpk32Jh+1uHpErFXBhbOt0rugw=";
+       };
+     };
+     updateScript = ./update.sh;
