@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyhanko: fix darwin build
-Date: Tue, 01 Dec 2026 12:02:00 +0000
-Message-ID: <596078.patch.d7cfeec4f74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pyhanko-cli: fix tests on darwin
+Date: Tue, 01 Dec 2026 12:02:01 +0000
+Message-ID: <596078.patch.5bf3c466678b@nixpkgs.nixlore.dev>
 In-Reply-To: <596078@nixpkgs.nixlore.dev>
 References: <596078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596078/commits/d7cfeec4f74a00e47dee50a02ec47ce7ec614664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596078/commits/5bf3c466678bebeea3644ac3f45a2a1e8972b4a9
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/pyhanko/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/py/pyhanko-cli/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
-index 3d8870bacda4..9a9622dae3c8 100644
---- a/pkgs/development/python-modules/pyhanko/default.nix
-+++ b/pkgs/development/python-modules/pyhanko/default.nix
-@@ -133,6 +133,15 @@ buildPythonPackage (finalAttrs: {
-     "test_ts_fetch_requests"
-   ];
+diff --git a/pkgs/by-name/py/pyhanko-cli/package.nix b/pkgs/by-name/py/pyhanko-cli/package.nix
+index 5150a1b43180..b8cb6fd7b382 100644
+--- a/pkgs/by-name/py/pyhanko-cli/package.nix
++++ b/pkgs/by-name/py/pyhanko-cli/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   python3Packages,
+   versionCheckHook,
+@@ -57,6 +58,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     aiohttp
+   ]);
  
 +  # oscrypto reads the macOS system trust store through the Security framework,
 +  # which fails in the sandbox; like the Linux sandbox, use no system roots
@@ -34,14 +41,6 @@ index 3d8870bacda4..9a9622dae3c8 100644
 +    EOF
 +  '';
 +
-   __darwinAllowLocalNetworking = true;
- 
-   pythonImportsCheck = [ "pyhanko" ];
-@@ -172,7 +181,5 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/MatthiasValvekens/pyHanko/blob/${finalAttrs.src.tag}/docs/changelog.rst#pyhanko";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.antonmosich ];
--    # OSError: One or more parameters passed to a function were not valid.
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+   disabledTestPaths = [
+     # ImportError: cannot import name 'SOFTHSM' from 'test_utils.signing_commons'
+     "tests/test_cli_signing_pkcs11.py"
