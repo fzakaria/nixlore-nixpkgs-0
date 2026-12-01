@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] citrix-workspace: retain the source tarball for rebuilds
-Date: Tue, 01 Dec 2026 14:58:36 +0000
-Message-ID: <596137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix-workspace: retain the source tarball for rebuilds
+Date: Tue, 01 Dec 2026 14:58:37 +0000
+Message-ID: <596137.patch.70e6da604ae1@nixpkgs.nixlore.dev>
+In-Reply-To: <596137@nixpkgs.nixlore.dev>
+References: <596137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596137/commits/70e6da604ae10b0f1d74a7f06d28d70a8b246d3b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #593728.
+The tarball must be downloaded manually. Keep a reference in the installed package so garbage collection does not force another download when rebuilding the same version.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+https://github.com/NixOS/nixpkgs/pull/529980#discussion_r4697619551
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit abd1d8bb5b7d00bff7f95c262c98df1e181ddfab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596137
-base-commit: 044eebb635988ac6188360d7b0ca6c5c48bf1d51
+ pkgs/by-name/ci/citrix-workspace/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ci/citrix-workspace/package.nix b/pkgs/by-name/ci/citrix-workspace/package.nix
+index 62bce3387729..bab881bc3ec0 100644
+--- a/pkgs/by-name/ci/citrix-workspace/package.nix
++++ b/pkgs/by-name/ci/citrix-workspace/package.nix
+@@ -446,6 +446,9 @@ stdenv.mkDerivation (finalAttrs: {
+       install -Dm444 "$ICAInstDir/icons/000_Receiver_64.png" \
+         $out/share/icons/hicolor/64x64/apps/Citrix-Receiver.png
+ 
++      # Keep the manually downloaded tarball available for rebuilds after garbage collection.
++      echo "$src" > "$out/share/workspace_dependencies.pin"
++
+       runHook postInstall
+     '';
+ 
