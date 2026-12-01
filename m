@@ -1,121 +1,57 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-bigtable: 2.35.0 -> 2.50.2
-Date: Tue, 01 Dec 2026 00:56:58 +0000
-Message-ID: <595889.patch.36f15ea6fa36@nixpkgs.nixlore.dev>
-In-Reply-To: <595889@nixpkgs.nixlore.dev>
-References: <595889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "typstPackages: sync with Typst Universe as of 2026-11-29"
+Date: Tue, 01 Dec 2026 00:57:41 +0000
+Message-ID: <595890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595889/commits/36f15ea6fa36c86cfb889d99d08dda9d37036b38
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595890
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-bigtable/default.nix         | 44 ++++++++++++++++---
- 1 file changed, 38 insertions(+), 6 deletions(-)
+> This causes (at least) the nixos-unstable channel to be blocked because zettyp-core and zettyp-lsp each depend on the other.
+>
+> https://hydra.nixos.org/build/355839071/step/1/log/tail
+>
+> Reverting, please check with `nix-build nixos/release-combined.nix -A nixpkgs.release-checks` when you try again.
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-index ef8e439693fc..5e58a5a9debb 100644
---- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-@@ -8,9 +8,14 @@
- 
-   # dependencies
-   google-api-core,
-+  google-auth,
-   google-cloud-core,
-+  google-cloud-monitoring,
-   google-crc32c,
-   grpc-google-iam-v1,
-+  grpcio,
-+  opentelemetry-api,
-+  opentelemetry-sdk,
-   proto-plus,
-   protobuf,
- 
-@@ -18,8 +23,8 @@
-   libcst,
- 
-   # testing
--  grpcio,
-   mock,
-+  pytest-asyncio,
-   pytestCheckHook,
- 
-   # update
-@@ -28,13 +33,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigtable";
--  version = "2.35.0";
-+  version = "2.50.2";
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-bigtable-v${version}";
--    hash = "sha256-icJUy2iHqrO0Om6WTj31f6JWtnv9BXiFoTD0ZZCmXJ4=";
-+    hash = "sha256-JFfLSMoa6gxREaG25oauufAyHq53SwtqPgWlB5KVebA=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-cloud-bigtable";
-@@ -49,9 +54,14 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     google-api-core
-+    google-auth
-     google-cloud-core
-+    google-cloud-monitoring
-     google-crc32c
-+    grpcio
-     grpc-google-iam-v1
-+    opentelemetry-api
-+    opentelemetry-sdk
-     proto-plus
-     protobuf
-   ]
-@@ -62,17 +72,39 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
--    grpcio
-     mock
-+    pytest-asyncio
-     pytestCheckHook
-   ];
- 
--  checkPhase = ''
-+  preCheck = ''
-     # Prevent google directory from shadowing google imports
-     rm -r google
-   '';
- 
--  disabledTests = [ "policy" ];
-+  disabledTests = [
-+    "policy"
-+    # timing-sensitive assertions, flaky on slow/busy machines
-+    "test_attempt_timeout_w_sleeps"
-+    "test_event_wait_already_set"
-+    "test_event_wait_async_already_set"
-+    "test_event_wait_async_timeout_exceeded"
-+    "test_event_wait_timeout_exceeded"
-+    "test_flush_flow_control_concurrent_requests"
-+    "test_read_rows_attempt_timeout"
-+    "test_wait_async_timeout"
-+    "test_wait_timeout"
-+  ];
-+
-+  disabledTestPaths = [
-+    # requires credentials
-+    "samples/"
-+    "tests/system"
-+    # duplicate protobuf symbols
-+    "test_proxy/"
-+    # checks generated files are in sync with .cross_sync codegen
-+    "tests/unit/data/test_sync_up_to_date.py"
-+  ];
- 
-   pythonImportsCheck = [
-     "google.cloud.bigtable_admin_v2"
+-- me, in https://github.com/NixOS/nixpkgs/pull/595040#issuecomment-7296922864
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595890
+base-commit: 449bd9904db687d89f27b69d7be1f89b307af2f9
