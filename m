@@ -1,43 +1,24 @@
-From: "cktiel" <tiel@tuta.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsharplint: 0.27.0 -> 0.27.2
-Date: Tue, 01 Dec 2026 13:45:33 +0000
-Message-ID: <596113.patch.df6ab7772d91@nixpkgs.nixlore.dev>
-In-Reply-To: <596113@nixpkgs.nixlore.dev>
-References: <596113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] `haskellPackages.hadolint`: fix build on GHC 9.12 via jailbreaks
+Date: Tue, 01 Dec 2026 13:46:16 +0000
+Message-ID: <596114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596113/commits/df6ab7772d9107986af19c36c54b605851037cd2
-X-GitHub-Login: cktiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fs/fsharplint/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #596044.
 
-diff --git a/pkgs/by-name/fs/fsharplint/package.nix b/pkgs/by-name/fs/fsharplint/package.nix
-index 679d65435bb4..a493aa2f4a31 100644
---- a/pkgs/by-name/fs/fsharplint/package.nix
-+++ b/pkgs/by-name/fs/fsharplint/package.nix
-@@ -1,15 +1,17 @@
- {
-   buildDotnetGlobalTool,
-   lib,
-+  dotnetCorePackages,
- }:
- 
- buildDotnetGlobalTool {
-   pname = "fsharplint";
-   nugetName = "dotnet-fsharplint";
--  version = "0.27.0";
-+  version = "0.27.2";
-   executables = "dotnet-fsharplint";
--  nugetHash = "sha256-VXgCDoQad1p8K1zyw4ZynqwX8UB7F6NLXh13DafzYGw=";
--  useDotnetFromEnv = true;
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-runtime = dotnetCorePackages.sdk_10_0;
-+  nugetHash = "sha256-OVA/e/VD7pkWvHe0ZlBFD+xPw9AiZM0qf3TRWfrcRu4=";
-   strictDeps = true;
-   __structuredAttrs = true;
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596114
+base-commit: 7e518333acbe74f3bdcff5f63e417df268b37691
