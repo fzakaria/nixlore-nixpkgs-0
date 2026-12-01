@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] haproxy: 3.4.8 -> 3.4.9
-Date: Tue, 01 Dec 2026 19:09:46 +0000
-Message-ID: <596211.c7322301314@nixpkgs.nixlore.dev>
-In-Reply-To: <596211@nixpkgs.nixlore.dev>
-References: <596211@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: smartgit
+Date: Tue, 01 Dec 2026 19:13:24 +0000
+Message-ID: <596224.c7322421914@nixpkgs.nixlore.dev>
+In-Reply-To: <596224@nixpkgs.nixlore.dev>
+References: <596224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596211#issuecomment-7322301314
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596224#issuecomment-7322421914
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Ah, seems like this is not the version that's currently in unstable. I'm running a derivation with an older version (22.1.8), because that's the latest one that fits my license, but it seemed to have been removed from the archive. Any way to get an older version running? It does everything I need it to.
