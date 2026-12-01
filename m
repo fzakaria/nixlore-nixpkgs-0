@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jbigkit: Pin commit hashes from Arch Linux gitlab
-Date: Tue, 01 Dec 2026 03:56:14 +0000
-Message-ID: <595231.closed.1796097374@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 03:56:16 +0000
+Message-ID: <595231.reopened.1796097376@nixpkgs.nixlore.dev>
 In-Reply-To: <595231@nixpkgs.nixlore.dev>
 References: <595231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
