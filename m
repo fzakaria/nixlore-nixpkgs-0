@@ -1,40 +1,51 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] awscli: drop redundant installCheckPhase
-Date: Tue, 01 Dec 2026 05:40:35 +0000
-Message-ID: <595951.patch.33545dc96878@nixpkgs.nixlore.dev>
-In-Reply-To: <595951@nixpkgs.nixlore.dev>
-References: <595951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scuba: Add passthru bundle
+Date: Tue, 01 Dec 2026 05:41:09 +0000
+Message-ID: <595952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595951/commits/33545dc9687823109ac4f26f28b30a78564ec770
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595952
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fe56d0774a992f83d0a3ca5954cfd1820335f87)
----
- pkgs/by-name/aw/awscli/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
-index 210ab4437c92..9cbd9805c3e8 100644
---- a/pkgs/by-name/aw/awscli/package.nix
-+++ b/pkgs/by-name/aw/awscli/package.nix
-@@ -57,16 +57,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rm $out/bin/aws.cmd
-   '';
- 
--  doInstallCheck = true;
--
--  installCheckPhase = ''
--    runHook preInstallCheck
--
--    $out/bin/aws --version | grep "${finalAttrs.version}"
--
--    runHook postInstallCheck
--  '';
--
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+Add bundle that adds the init out of the Hydra eval path.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595952
+base-commit: 571a9b52e63b8c6705e658ebcdf4045f9bcbbb1b
