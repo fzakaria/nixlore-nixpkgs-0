@@ -1,79 +1,48 @@
-From: "1000101" <euai@euoi.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/87] netbox: 4.7.3 -> 4.7.6
-Date: Tue, 01 Dec 2026 15:28:38 +0000
-Message-ID: <596149.patch.18539c7970d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/87] kanboard: 1.2.52 -> 1.2.58
+Date: Tue, 01 Dec 2026 15:28:39 +0000
+Message-ID: <596149.patch.2f41bede80e8@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/18539c7970d26d85897eab6d4fc1091cc35dad13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/2f41bede80e84b4e5962887256e6da5faa96cbaa
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netbox/package.nix                 | 7 +++++--
- pkgs/by-name/ne/netbox/test-netbox-requirements.py | 4 +++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/ka/kanboard/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netbox/package.nix b/pkgs/by-name/ne/netbox/package.nix
-index c9c811c6ab7b..45b0a7015128 100644
---- a/pkgs/by-name/ne/netbox/package.nix
-+++ b/pkgs/by-name/ne/netbox/package.nix
-@@ -7,6 +7,7 @@
-   nix-update-script,
-   runCommand,
-   writers,
-+  zensical,
- }:
- let
-   py = python3.override {
-@@ -18,14 +19,14 @@ let
- in
- py.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "netbox";
--  version = "4.7.3";
-+  version = "4.7.6";
-   pyproject = false;
+diff --git a/pkgs/by-name/ka/kanboard/package.nix b/pkgs/by-name/ka/kanboard/package.nix
+index b5b33964dc96..70b19ff4442f 100644
+--- a/pkgs/by-name/ka/kanboard/package.nix
++++ b/pkgs/by-name/ka/kanboard/package.nix
+@@ -10,23 +10,19 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "kanboard";
+-  version = "1.2.52";
++  version = "1.2.58";
  
    src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox";
+     owner = "kanboard";
+     repo = "kanboard";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-t/Ch4BNLrO3YhZo7BCY2xy3ArHrHh3qsH5d0o3SvRBc=";
-+    hash = "sha256-xF+msh9hiHNw0wgWd523nJrUbUZSdfn/4HfJFhpwe+M=";
+-    hash = "sha256-iI9Dyno1s9P9t7IxfDs5gQUl9yFyu2taXvKY0WnF2Q0=";
++    hash = "sha256-KLuaisx2DmAl2zpSgiv+AjP36+CtnBV91U33J5q1VHg=";
    };
  
+   # CVE-2026-56774 / NIXPKGS-2026-2001: scope remember-me session removal to
+   # the owning user so a session row can only be deleted by its owner.
+   # Remove this patch once upgraded past 1.2.52.
    patches = [
-@@ -46,6 +47,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
-         django-pgware
-         django-prometheus
-         django-redis
-+        django-rich
-         django-rq
-         django-storages
-         django-tables2
-@@ -91,6 +93,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
-     mkdocs-material-extensions
-     mkdocstrings
-     mkdocstrings-python
-+    zensical
+-    (fetchpatch {
+-      url = "https://github.com/kanboard/kanboard/commit/928c68aa2b7c00092dd71084d329b912e229f3d1.patch";
+-      hash = "sha256-K616dTwAsLJAJMqY+DJjebfi6MV5wSICbd1iy6VynlM=";
+-    })
    ];
  
-   postBuild = ''
-diff --git a/pkgs/by-name/ne/netbox/test-netbox-requirements.py b/pkgs/by-name/ne/netbox/test-netbox-requirements.py
-index c4b7e92cb883..4e44e0c24e54 100644
---- a/pkgs/by-name/ne/netbox/test-netbox-requirements.py
-+++ b/pkgs/by-name/ne/netbox/test-netbox-requirements.py
-@@ -66,7 +66,9 @@ def get_requirements(base_requirements: Path) -> list[Requirement]:
-         if requirement.strip() != ""
-         and not requirement.startswith("#")
-         # Documentation building
--        and not requirement.startswith(("mkdocs", "zensical"))
-+        and not requirement.startswith(
-+            ("mkdocs", "zensical", "pymdown-extensions")
-+        )
-     ]
- 
- 
+   dontBuild = true;
