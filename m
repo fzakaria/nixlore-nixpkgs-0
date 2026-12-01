@@ -1,10 +1,12 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "Klaus Frank" <2544867+agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p2pool: Fix syscall filter logic error
-Date: Tue, 01 Dec 2026 02:50:28 +0000
-Message-ID: <595917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p2pool: Fix syscall filter logic error
+Date: Tue, 01 Dec 2026 02:50:29 +0000
+Message-ID: <595917.patch.3a268d371cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <595917@nixpkgs.nixlore.dev>
+References: <595917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595917/commits/3a268d371cf10c2331ee016f90a0059ded16f81b
 X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,41 +19,82 @@ This means that each entry needs to be prefixed with "~" as it'll be the beginni
 In native systemd when a list is passed to a single Key only the very first item needs to be prefixed with "~".
 
 Because of this bug the intended hardening measures were noops and generated warnings in the journal on each unit startup.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595917
-base-commit: 478c8314389ef60a6286b825d8ab363ab62f73bd
+ nixos/modules/services/networking/p2pool.nix | 59 ++++++++++----------
+ 1 file changed, 30 insertions(+), 29 deletions(-)
+
+diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
+index 15bcbe22b17d..7055c76a1ea6 100644
+--- a/nixos/modules/services/networking/p2pool.nix
++++ b/nixos/modules/services/networking/p2pool.nix
+@@ -234,40 +234,41 @@ in
+           "ipv4:udp"
+           "ipv6:udp"
+         ];
++
+         CapabilityBoundingSet = [
+           "~CAP_BLOCK_SUSPEND"
+-          "CAP_BPF"
+-          "CAP_CHOWN"
+-          "CAP_MKNOD"
+-          "CAP_NET_RAW"
+-          "CAP_PERFMON"
+-          "CAP_SYS_BOOT"
+-          "CAP_SYS_CHROOT"
+-          "CAP_SYS_MODULE"
+-          "CAP_SYS_PACCT"
+-          "CAP_SYS_PTRACE"
+-          "CAP_SYS_TIME"
+-          "CAP_SYSLOG"
+-          "CAP_WAKE_ALARM"
++          "~CAP_BPF"
++          "~CAP_CHOWN"
++          "~CAP_MKNOD"
++          "~CAP_NET_RAW"
++          "~CAP_PERFMON"
++          "~CAP_SYS_BOOT"
++          "~CAP_SYS_CHROOT"
++          "~CAP_SYS_MODULE"
++          "~CAP_SYS_PACCT"
++          "~CAP_SYS_PTRACE"
++          "~CAP_SYS_TIME"
++          "~CAP_SYSLOG"
++          "~CAP_WAKE_ALARM"
+         ];
+         SystemCallFilter = [
+           "~@chown:EPERM"
+-          "@clock:EPERM"
+-          "@cpu-emulation:EPERM"
+-          "@debug:EPERM"
+-          "@keyring:EPERM"
+-          "@memlock:EPERM"
+-          "@module:EPERM"
+-          "@mount:EPERM"
+-          "@obsolete:EPERM"
+-          "@pkey:EPERM"
+-          "@privileged:EPERM"
+-          "@raw-io:EPERM"
+-          "@reboot:EPERM"
+-          "@sandbox:EPERM"
+-          "@setuid:EPERM"
+-          "@swap:EPERM"
+-          "@timer:EPERM"
++          "~@clock:EPERM"
++          "~@cpu-emulation:EPERM"
++          "~@debug:EPERM"
++          "~@keyring:EPERM"
++          "~@memlock:EPERM"
++          "~@module:EPERM"
++          "~@mount:EPERM"
++          "~@obsolete:EPERM"
++          "~@pkey:EPERM"
++          "~@privileged:EPERM"
++          "~@raw-io:EPERM"
++          "~@reboot:EPERM"
++          "~@sandbox:EPERM"
++          "~@setuid:EPERM"
++          "~@swap:EPERM"
++          "~@timer:EPERM"
+         ];
+       };
+     };
