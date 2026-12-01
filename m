@@ -1,41 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vampire: 5.1.0 -> 5.1.2
-Date: Tue, 01 Dec 2026 09:35:58 +0000
-Message-ID: <596031.patch.70fc4c67e816@nixpkgs.nixlore.dev>
-In-Reply-To: <596031@nixpkgs.nixlore.dev>
-References: <596031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intellij-idea-oss: 2026.1.5.2 -> 2026.3.0.1 and pycharm-oss: 2026.1.5.2 -> 2026.3.0.2
+Date: Tue, 01 Dec 2026 09:36:04 +0000
+Message-ID: <595990.c7306934530@nixpkgs.nixlore.dev>
+In-Reply-To: <595990@nixpkgs.nixlore.dev>
+References: <595990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596031/commits/70fc4c67e816b8cb62330505d352ef4f319b781c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595990#issuecomment-7306934530
+X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fb8fc2c2fb17bff8ff838f1251a0501f1b096eb)
----
- pkgs/by-name/va/vampire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vampire/package.nix b/pkgs/by-name/va/vampire/package.nix
-index 55601ae57f04..6bb1ce27ec27 100644
---- a/pkgs/by-name/va/vampire/package.nix
-+++ b/pkgs/by-name/va/vampire/package.nix
-@@ -20,7 +20,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vampire";
--  version = "5.1.0";
-+  version = "5.1.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "vprover";
-     repo = "vampire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zPE2GmaHupBhyPEZFcoRADzClPKYydlJ74dNkyQpJa8=";
-+    hash = "sha256-ct8frl086sa7RzrywA5RlqyYlTxKEZoQ9lzREOS3NtE=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595990 --tests`
+Commit: `30d82478f5a487bb24acae38238a1016995f8af3`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 tests built:
+
+- intellij-idea-oss.tests.plugins.empty
+- pycharm-oss.tests.plugins.empty
+- intellij-idea-oss.tests.plugins.stored-correctly
+- pycharm-oss.tests.plugins.stored-correctly
+
+  ✅ 2 packages built:
+
+- intellij-idea-oss
+- pycharm-oss
