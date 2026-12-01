@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_3.1.0_=E2=86=92_3.2.0?=
-Date: Tue, 01 Dec 2026 04:28:34 +0000
-Message-ID: <595426.merged.1796099314@nixpkgs.nixlore.dev>
-In-Reply-To: <595426@nixpkgs.nixlore.dev>
-References: <595426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 160.0 -> 161.0
+Date: Tue, 01 Dec 2026 06:54:34 +0000
+Message-ID: <595416.merged.1796108074@nixpkgs.nixlore.dev>
+In-Reply-To: <595416@nixpkgs.nixlore.dev>
+References: <595416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595426
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595416
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4f9792b5480222e24008a9574ecc884b63c32ce.
+Merged into release-26.05 as 99b3dac2c3d1d64eb58ad7300389f794fc9bd4a8.
