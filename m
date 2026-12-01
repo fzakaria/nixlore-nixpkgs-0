@@ -1,12 +1,12 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libtmux: 0.62.0 -> 0.70.0; tmuxp: drop libtmux version relax
-Date: Tue, 01 Dec 2026 19:04:34 +0000
-Message-ID: <596184.c7322121724@nixpkgs.nixlore.dev>
-In-Reply-To: <596184@nixpkgs.nixlore.dev>
-References: <596184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-11-20 -> 0-unstable-2026-12-01
+Date: Tue, 01 Dec 2026 19:04:35 +0000
+Message-ID: <596188.c7322122294@nixpkgs.nixlore.dev>
+In-Reply-To: <596188@nixpkgs.nixlore.dev>
+References: <596188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596184#issuecomment-7322121724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596188#issuecomment-7322122294
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596184`
-Commit: `71e56323ffee262b6d2f4731fe6babff644fdaa5`
+Command: `nixpkgs-review pr 596188`
+Commit: `551e27275b7c20e102c5256e87a236e87fe247d2`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 7 packages built:
+  ✅ 1 package built:
 
-- python314Packages.libtmux
-- arsenal
-- tmuxPlugins.tmux-window-name
-- python313Packages.libtmux
-- tmuxp
-- python314Packages.presenterm-export
-- python313Packages.presenterm-export
+- renode-dts2repl
