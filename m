@@ -1,30 +1,24 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _2ship2harkinian: correct src .git cleanup
-Date: Tue, 01 Dec 2026 09:57:44 +0000
-Message-ID: <596034.c7307462408@nixpkgs.nixlore.dev>
-In-Reply-To: <596034@nixpkgs.nixlore.dev>
-References: <596034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] liblc3: enable strictDeps, __structuredAttrs, modernize
+Date: Tue, 01 Dec 2026 10:01:24 +0000
+Message-ID: <596037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596034#issuecomment-7307462408
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 7687e73ff4391c39d61e37f5628756e47bfb0cdf → 7288a00e0646fe94d3a290f5187e348d90036213
-```sh
-npb -s x86_64-linux --base 7687e73ff4391c39d61e37f5628756e47bfb0cdf --head 7288a00e0646fe94d3a290f5187e348d90036213
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Bot-based backport to `staging-26.11`, triggered by a label in #595707.
 
-### `x86_64-linux`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-✅ → ✅ · 1 package
-- `_2ship2harkinian`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596037
+base-commit: 1c0699956cfe434ee05e29995f57fc03699b0dd2
