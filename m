@@ -1,46 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ompl: init at 2.0.2
-Date: Tue, 01 Dec 2026 06:56:59 +0000
-Message-ID: <595972.c7303469429@nixpkgs.nixlore.dev>
-In-Reply-To: <595972@nixpkgs.nixlore.dev>
-References: <595972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.332 -> 2.1.333
+Date: Tue, 01 Dec 2026 06:57:31 +0000
+Message-ID: <595974.c7303479288@nixpkgs.nixlore.dev>
+In-Reply-To: <595974@nixpkgs.nixlore.dev>
+References: <595974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595972#issuecomment-7303469429
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595974#issuecomment-7303479288
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 595972`
-Commit: [`b1f8e79c9c08351336ae88bff2ed354f00ffb75c`](https://github.com/NixOS/nixpkgs/commit/b1f8e79c9c08351336ae88bff2ed354f00ffb75c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1f8e79c9c08351336ae88bff2ed354f00ffb75c..pull/595972/head))
-Merge: [`5bfae3d05b659b74484c19c17ccf4606590ef157`](https://github.com/NixOS/nixpkgs/commit/5bfae3d05b659b74484c19c17ccf4606590ef157)
+Command: `nixpkgs-review pr 595974`
+Commit: [`4a6abcbbf570f20f1530e51d3ffdf489ade62e56`](https://github.com/NixOS/nixpkgs/commit/4a6abcbbf570f20f1530e51d3ffdf489ade62e56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a6abcbbf570f20f1530e51d3ffdf489ade62e56..pull/595974/head))
+Merge: [`6db2d00a0d7b1732270ce0963d09a6b0759c1878`](https://github.com/NixOS/nixpkgs/commit/6db2d00a0d7b1732270ce0963d09a6b0759c1878)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/46592707689/attempts/1
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/46593732146/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- ompl
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- ompl
+  :white_check_mark: 3 packages built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- ompl
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
