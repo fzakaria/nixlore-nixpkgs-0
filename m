@@ -1,27 +1,15 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghw: 0.23.0 -> 0.27.0
-Date: Tue, 01 Dec 2026 13:35:12 +0000
-Message-ID: <596105.c7312857318@nixpkgs.nixlore.dev>
-In-Reply-To: <596105@nixpkgs.nixlore.dev>
-References: <596105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.calligraphy: support GHC 9.12 and 9.14
+Date: Tue, 01 Dec 2026 13:36:08 +0000
+Message-ID: <596069.c7312881354@nixpkgs.nixlore.dev>
+In-Reply-To: <596069@nixpkgs.nixlore.dev>
+References: <596069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596105#issuecomment-7312857318
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596069#issuecomment-7312881354
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596105`
-Commit: `55809bf7ce8e39162ed881591450302c0ac281fe`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ghw
+@ofborg build haskellPackages.calligraphy
