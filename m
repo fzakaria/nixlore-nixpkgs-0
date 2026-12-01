@@ -1,51 +1,70 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] webdev: 3.8.1 -> 4.1.0
-Date: Tue, 01 Dec 2026 06:35:28 +0000
-Message-ID: <595966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] webdev: fix update script
+Date: Tue, 01 Dec 2026 06:35:29 +0000
+Message-ID: <595966.patch.7164ebb86a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <595966@nixpkgs.nixlore.dev>
+References: <595966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595966/commits/7164ebb86a9c1298c796b0201ef66fde7cdf8888
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dart-lang/webdev/releases/tag/webdev-v4.1.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595966
-base-commit: 4de5f8cf50c671b69b2d60881704b0d8fdd10aa9
+ pkgs/by-name/we/webdev/package.nix | 4 ++--
+ pkgs/by-name/we/webdev/update.nix  | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/we/webdev/package.nix b/pkgs/by-name/we/webdev/package.nix
+index 249923ca674a..6e501a015110 100644
+--- a/pkgs/by-name/we/webdev/package.nix
++++ b/pkgs/by-name/we/webdev/package.nix
+@@ -34,11 +34,11 @@ buildDartApplication (finalAttrs: {
+ 
+   doInstallCheck = true;
+ 
+-  # Remove the dev_dependencies section.
++  # Remove dev_dependencies and dependency_overrides sections.
+   # Relative path overrides in the monorepo break the Nix build which expects
+   # all dependencies to be resolved via the lockfile.
+   preBuild = ''
+-    yq -i 'del(.dev_dependencies)' pubspec.yaml
++    yq -i 'del(.dev_dependencies) | del(.dependency_overrides)' pubspec.yaml
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/by-name/we/webdev/update.nix b/pkgs/by-name/we/webdev/update.nix
+index c1a8824a46f5..bba34a6170bd 100644
+--- a/pkgs/by-name/we/webdev/update.nix
++++ b/pkgs/by-name/we/webdev/update.nix
+@@ -9,7 +9,7 @@
+ let
+   name = "update-webdev";
+   packageName = "webdev";
+-  packageDir = toString ./.;
++  packageDir = ./.;
+ in
+ writeShellApplication {
+   inherit name;
+@@ -25,7 +25,7 @@ writeShellApplication {
+ 
+     main() {
+       old_version="''${UPDATE_NIX_OLD_VERSION:-$(get_version)}"
+-      nix-update "$pname" --version stable --version-regex "$pname-v([0-9.]+(:?\\+[0-9]+)?)"
++      nix-update "$pname" --version stable --version-regex "$pname-v([0-9.]+(?:\\+[0-9]+)?)"
+       new_version=$(get_version)
+       if [[ "$new_version" == "$old_version" ]]; then
+         exit 0
+@@ -47,8 +47,8 @@ writeShellApplication {
+       chmod -R +w "$tmp_dir"
+       cd "$tmp_dir"
+ 
+-      # Remove dev_dependencies as in the nix build
+-      yq -i 'del(.dev_dependencies)' pubspec.yaml
++      # Remove monorepo-only sections as in the nix build
++      yq -i 'del(.dev_dependencies) | del(.dependency_overrides)' pubspec.yaml
+ 
+       # Generate lockfile because it's not included in the source
+       if ! test -f pubspec.lock; then
