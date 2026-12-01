@@ -1,40 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maigret: fix darwin build
-Date: Tue, 01 Dec 2026 12:02:02 +0000
-Message-ID: <596078.patch.6fbd42e65169@nixpkgs.nixlore.dev>
-In-Reply-To: <596078@nixpkgs.nixlore.dev>
-References: <596078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] incus-ui-canonical: 0.23.1.0 -> 0.23.1.1
+Date: Tue, 01 Dec 2026 12:02:04 +0000
+Message-ID: <596079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596078/commits/6fbd42e65169ab0471f5cd96b52534b0b750745c
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ma/maigret/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595949.
 
-diff --git a/pkgs/by-name/ma/maigret/package.nix b/pkgs/by-name/ma/maigret/package.nix
-index ce2b9c3946cb..32ac0a211760 100644
---- a/pkgs/by-name/ma/maigret/package.nix
-+++ b/pkgs/by-name/ma/maigret/package.nix
-@@ -110,6 +110,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     "test_asyncio_progressbar_executor"
-   ];
- 
-+  # tests start local HTTP servers
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "maigret" ];
- 
-   meta = {
-@@ -121,6 +124,5 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       fab
-       thtrf
-     ];
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596079
+base-commit: ee0c1b527ee0b34ec35dc33d1a40730da7dc01b9
