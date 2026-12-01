@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wallabag: 2.6.14 -> 2.6.19
-Date: Sat, 21 Nov 2026 13:26:38 +0000
-Message-ID: <580035.c7063277874@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 20:11:32 +0000
+Message-ID: <580035.c7324220924@nixpkgs.nixlore.dev>
 In-Reply-To: <580035@nixpkgs.nixlore.dev>
 References: <580035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580035#issuecomment-7063277874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580035#issuecomment-7324220924
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for wallabag is: Self-hostable application for saving web pages
 
 meta.homepage for wallabag is: https://wallabag.org
 
-meta.changelog for wallabag is: https://github.com/wallabag/wallabag/releases/tag/2.6.18
+meta.changelog for wallabag is: https://github.com/wallabag/wallabag/releases/tag/2.6.19
 
 ###### Updates performed
 - Version update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/wallabag/wallabag/releases/tag/2.6.18)
+- [Release on GitHub](https://github.com/wallabag/wallabag/releases/tag/2.6.19)
 
-- [Compare changes on GitHub](https://github.com/wallabag/wallabag/compare/2.6.14...2.6.18)
+- [Compare changes on GitHub](https://github.com/wallabag/wallabag/compare/2.6.14...2.6.19)
 
 ###### Impact
 
@@ -37,14 +37,14 @@ meta.changelog for wallabag is: https://github.com/wallabag/wallabag/releases/ta
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.6.18 with grep in /nix/store/8ri34zj516gi1jcjfn4zf3xbhi4q5ih5-wallabag-2.6.18
-- found 2.6.18 in filename of file in /nix/store/8ri34zj516gi1jcjfn4zf3xbhi4q5ih5-wallabag-2.6.18
+- found 2.6.19 with grep in /nix/store/ygbmb8bdz323xd7wz5j0bm891bqc1q8a-wallabag-2.6.19
+- found 2.6.19 in filename of file in /nix/store/ygbmb8bdz323xd7wz5j0bm891bqc1q8a-wallabag-2.6.19
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-18 total rebuild path(s)
+20 total rebuild path(s)
 
 2 package rebuild(s)
 
@@ -57,7 +57,7 @@ wallabag
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/8ri34zj516gi1jcjfn4zf3xbhi4q5ih5-wallabag-2.6.18 \
+nix-store -r /nix/store/ygbmb8bdz323xd7wz5j0bm891bqc1q8a-wallabag-2.6.19 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nixos.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nixos.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -69,16 +69,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A wallabag https://github.com/r-ryantm/nixpkgs/archive/43be7146bbdb0c5122a23fcc6e29ca50dc79e1f9.tar.gz
+nix-build -A wallabag https://github.com/r-ryantm/nixpkgs/archive/0e107b98b08b4495b2ed67d6f27e7b841f462ebf.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/43be7146bbdb0c5122a23fcc6e29ca50dc79e1f9#wallabag
+nix build github:r-ryantm/nixpkgs/0e107b98b08b4495b2ed67d6f27e7b841f462ebf#wallabag
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/8ri34zj516gi1jcjfn4zf3xbhi4q5ih5-wallabag-2.6.18
-ls -la /nix/store/8ri34zj516gi1jcjfn4zf3xbhi4q5ih5-wallabag-2.6.18/bin
+ls -la /nix/store/ygbmb8bdz323xd7wz5j0bm891bqc1q8a-wallabag-2.6.19
+ls -la /nix/store/ygbmb8bdz323xd7wz5j0bm891bqc1q8a-wallabag-2.6.19/bin
 ```
 ---
 
@@ -96,7 +96,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `43be7146bbdb0c5122a23fcc6e29ca50dc79e1f9`
+Commit: `0e107b98b08b4495b2ed67d6f27e7b841f462ebf`
 
 ---
 ### `x86_64-linux`
