@@ -1,90 +1,24 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ompl: init at 2.0.2
-Date: Tue, 01 Dec 2026 06:43:27 +0000
-Message-ID: <595972.patch.3b14f684019b@nixpkgs.nixlore.dev>
-In-Reply-To: <595972@nixpkgs.nixlore.dev>
-References: <595972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] linux_xanmod, linux_xanmod_latest: 2026-12-01
+Date: Tue, 01 Dec 2026 06:43:46 +0000
+Message-ID: <595973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595972/commits/3b14f684019bbe165178c62af50977095027ab11
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
----
- pkgs/by-name/om/ompl/package.nix | 64 ++++++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/om/ompl/package.nix
+Bot-based backport to `release-26.11`, triggered by a label in #595950.
 
-diff --git a/pkgs/by-name/om/ompl/package.nix b/pkgs/by-name/om/ompl/package.nix
-new file mode 100644
-index 000000000000..8285aa86aa63
---- /dev/null
-+++ b/pkgs/by-name/om/ompl/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  cmake,
-+  doxygen,
-+
-+  # buildInputs
-+  boost,
-+  eigen_5,
-+  flann,
-+  yaml-cpp,
-+
-+  # passthru
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ompl";
-+  version = "2.0.2";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ompl";
-+    repo = "ompl";
-+    tag = finalAttrs.version;
-+    hash = "sha256-tG+XXbAlehdOTgRM5prlL+9TJlkav2YMEXLQ0ZSbzjo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    doxygen
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    flann
-+    yaml-cpp
-+  ];
-+
-+  propagatedBuildInputs = [
-+    eigen_5
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "OMPL_BUILD_DEMOS" false)
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Library of sampling-based motion algorithms for robotics";
-+    homepage = "https://github.com/ompl/ompl";
-+    changelog = "https://github.com/ompl/ompl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.evanwporter ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595973
+base-commit: 3d2776f8375333e02b9d0a53b3da160f09fc6fbf
