@@ -1,57 +1,199 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc: use ld.bfd instead of gold
-Date: Tue, 01 Dec 2026 04:44:24 +0000
-Message-ID: <595942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc: use ld.bfd instead of gold
+Date: Tue, 01 Dec 2026 04:44:25 +0000
+Message-ID: <595942.patch.29c212d8495f@nixpkgs.nixlore.dev>
+In-Reply-To: <595942@nixpkgs.nixlore.dev>
+References: <595942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595942/commits/29c212d8495fb2be91a49ad7a69dcdcead04d6ed
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modifies GHC to no longer depend on the deprecated gold linker. GNU gold was deprecated in February of 2025, so its definitely time to migrate.
+gold was deprecated in GNU binutils 2.44 (February 2025), and binutils
+2.46 fixed an issue GHC had with ld.bfd regarding --gc-sections
+(Bugzilla issue 33530). So now we can safely use it.
 
-One of the major slowdowns with using ld.bfd was `--gc-sections`, but this was eventually fixed (https://sourceware.org/bugzilla/show_bug.cgi?id=33530). So switch the linker to ld.bfd.
+32-bit ARM still doesn't work with ld.bfd, so a follow-up will be needed.
 
-32-bit ARM is going to be broken by this change: ld.bfd is affected by https://sourceware.org/bugzilla/show_bug.cgi?id=16177, which GHC's configure script checks for.
+Also drop the LD=ld.gold workaround from the 9.0.2 and 9.8.4 binary
+bootstraps: there are no 32-bit ARM bindists for them.
 
-Part of #450815
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Opus 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595942
-base-commit: 3774cd191db811e1f6e1eeea9870d4ca8436c16e
+ doc/release-notes/rl-2705.section.md          |  2 ++
+ .../compilers/ghc/9.0.2-binary.nix            |  3 ---
+ .../compilers/ghc/9.8.4-binary.nix            |  3 ---
+ .../compilers/ghc/common-hadrian.nix          | 24 +++----------------
+ .../ghc/common-make-native-bignum.nix         | 24 +++----------------
+ 5 files changed, 8 insertions(+), 48 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index da6ecd7939f6..65fe09f50e97 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -64,6 +64,8 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- GHC no longer uses the deprecated gold linker on certain GNU platforms. It now always uses the platform's default linker.
++
+ - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
+ 
+ ## Nixpkgs Library {#sec-nixpkgs-release-27.05-lib}
+diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+index 62ad743db4ca..f0e943da0a1c 100644
+--- a/pkgs/development/compilers/ghc/9.0.2-binary.nix
++++ b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+@@ -326,9 +326,6 @@ stdenv.mkDerivation {
+             --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+       '';
+ 
+-  # fix for `configure: error: Your linker is affected by binutils #16177`
+-  preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
+-
+   configurePlatforms = [ ];
+   configureFlags = [
+     "--with-gmp-includes=${lib.getDev gmpUsed}/include"
+diff --git a/pkgs/development/compilers/ghc/9.8.4-binary.nix b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+index 50fb1be83bfa..7984b5e9a36c 100644
+--- a/pkgs/development/compilers/ghc/9.8.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+@@ -296,9 +296,6 @@ stdenv.mkDerivation {
+             --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+       '';
+ 
+-  # fix for `configure: error: Your linker is affected by binutils #16177`
+-  preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
+-
+   # Patch shebangs in mk/ scripts that are executed during install.
+   # Without this, they may invoke the host /bin/sh, which is impurely
+   # mounted into the build environment by Nix.
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 4fcdf3f1e462..888554c56714 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -475,7 +475,6 @@ let
+           objdump = cc.bintools;
+ 
+           ld = cc.bintools;
+-          "ld.gold" = cc.bintools;
+ 
+           windres = cc.bintools;
+ 
+@@ -502,17 +501,6 @@ let
+   # targetPrefix aware lib.getExe'
+   getToolExe = drv: name: lib.getExe' drv "${drv.targetPrefix or ""}${name}";
+ 
+-  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
+-  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+-  # see #84670 and #49071 for more background.
+-  useLdGold =
+-    targetPlatform.linker == "gold"
+-    || (
+-      targetPlatform.linker == "bfd"
+-      && (targetCC.bintools.bintools.hasGold or false)
+-      && !targetPlatform.isMusl
+-    );
+-
+   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
+   variantSuffix = lib.concatStrings [
+     (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
+@@ -582,8 +570,7 @@ stdenv.mkDerivation (
+       # the *host* tools.
+       export CC="${toolPath "cc" targetCC}"
+       export CXX="${toolPath "c++" targetCC}"
+-      # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+-      export LD="${toolPath "ld${lib.optionalString useLdGold ".gold"}" targetCC}"
++      export LD="${toolPath "ld" targetCC}"
+       export AS="${toolPath "as" targetCC}"
+       export AR="${toolPath "ar" targetCC}"
+       export NM="${toolPath "nm" targetCC}"
+@@ -724,11 +711,6 @@ stdenv.mkDerivation (
+     ++ lib.optionals (targetPlatform != hostPlatform) [
+       "--enable-bootstrap-with-devel-snapshot"
+     ]
+-    ++ lib.optionals useLdGold [
+-      "CFLAGS=-fuse-ld=gold"
+-      "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
+-      "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
+-    ]
+     ++ lib.optionals disableLargeAddressSpace [
+       "--disable-large-address-space"
+     ]
+@@ -879,8 +861,8 @@ stdenv.mkDerivation (
+         "C compiler command" "${toolPath "cc" installCC}" \
+         "Haskell CPP command" "${toolPath "cc" installCC}" \
+         "C++ compiler command" "${toolPath "c++" installCC}" \
+-        "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
+-        "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++        "ld command" "${toolPath "ld" installCC}" \
++        "Merge objects command" "${toolPath "ld" installCC}" \
+         "ar command" "${toolPath "ar" installCC}" \
+         "ranlib command" "${toolPath "ranlib" installCC}"
+     ''
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index dff119b34bbd..ec421f5235fb 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -203,7 +203,6 @@ let
+           objdump = cc.bintools;
+ 
+           ld = cc.bintools;
+-          "ld.gold" = cc.bintools;
+ 
+           otool = cc.bintools.bintools;
+ 
+@@ -228,17 +227,6 @@ let
+   # targetPrefix aware lib.getExe'
+   getToolExe = drv: name: lib.getExe' drv "${drv.targetPrefix or ""}${name}";
+ 
+-  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
+-  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+-  # see #84670 and #49071 for more background.
+-  useLdGold =
+-    targetPlatform.linker == "gold"
+-    || (
+-      targetPlatform.linker == "bfd"
+-      && (targetCC.bintools.bintools.hasGold or false)
+-      && !targetPlatform.isMusl
+-    );
+-
+   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
+   variantSuffix = lib.concatStrings [
+     (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
+@@ -424,8 +412,7 @@ stdenv.mkDerivation (
+       # the *host* tools.
+       export CC="${toolPath "cc" targetCC}"
+       export CXX="${toolPath "c++" targetCC}"
+-      # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+-      export LD="${toolPath "ld${lib.optionalString useLdGold ".gold"}" targetCC}"
++      export LD="${toolPath "ld" targetCC}"
+       export AS="${toolPath "as" targetCC}"
+       export AR="${toolPath "ar" targetCC}"
+       export NM="${toolPath "nm" targetCC}"
+@@ -546,11 +533,6 @@ stdenv.mkDerivation (
+     ++ lib.optionals (targetPlatform != hostPlatform) [
+       "--enable-bootstrap-with-devel-snapshot"
+     ]
+-    ++ lib.optionals useLdGold [
+-      "CFLAGS=-fuse-ld=gold"
+-      "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
+-      "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
+-    ]
+     ++ lib.optionals disableLargeAddressSpace [
+       "--disable-large-address-space"
+     ]
+@@ -646,8 +628,8 @@ stdenv.mkDerivation (
+         "C compiler command" "${toolPath "cc" installCC}" \
+         "Haskell CPP command" "${toolPath "cc" installCC}" \
+         "C++ compiler command" "${toolPath "c++" installCC}" \
+-        "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
+-        "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++        "ld command" "${toolPath "ld" installCC}" \
++        "Merge objects command" "${toolPath "ld" installCC}" \
+         "ar command" "${toolPath "ar" installCC}" \
+         "ranlib command" "${toolPath "ranlib" installCC}"
+     ''
