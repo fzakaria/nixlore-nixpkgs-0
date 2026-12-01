@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: add cmakeConfigModules/hasCmakeConfigModules
-Date: Tue, 01 Dec 2026 17:20:21 +0000
-Message-ID: <596055.merged.1796145621@nixpkgs.nixlore.dev>
-In-Reply-To: <596055@nixpkgs.nixlore.dev>
-References: <596055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
+Date: Tue, 01 Dec 2026 17:22:41 +0000
+Message-ID: <596042.c7319201999@nixpkgs.nixlore.dev>
+In-Reply-To: <596042@nixpkgs.nixlore.dev>
+References: <596042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596055
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#issuecomment-7319201999
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab5287bfb6a749a80940312ce3b3ec437b8da7b0.
+This seems fine, but do you think it would be wise to move dotnet 10+ to use `dotnet completions script`?  I guess it's purely a performance thing?
+
+Also, since this is a mass (dotnet) rebuild it might make sense to include it in the next monthly updates.
