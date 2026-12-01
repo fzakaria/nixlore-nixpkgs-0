@@ -1,59 +1,62 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] hedgedoc: 1.12.0 -> 1.12.3
-Date: Tue, 01 Dec 2026 12:50:30 +0000
-Message-ID: <596090.c7311724148@nixpkgs.nixlore.dev>
-In-Reply-To: <596090@nixpkgs.nixlore.dev>
-References: <596090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyhanko, pyhanko-cli, maigret: fix darwin build
+Date: Tue, 01 Dec 2026 12:50:52 +0000
+Message-ID: <596078.c7311732916@nixpkgs.nixlore.dev>
+In-Reply-To: <596078@nixpkgs.nixlore.dev>
+References: <596078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596090#issuecomment-7311724148
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596078#issuecomment-7311732916
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 596090`
-Commit: [`ab0e033af4d52728a8761e1ef4c325de8fb0f428`](https://github.com/NixOS/nixpkgs/commit/ab0e033af4d52728a8761e1ef4c325de8fb0f428) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab0e033af4d52728a8761e1ef4c325de8fb0f428..pull/596090/head))
-Merge: [`6174b55809d615c5d8b66e362e764a7365ba8802`](https://github.com/NixOS/nixpkgs/commit/6174b55809d615c5d8b66e362e764a7365ba8802)
+Command: `nixpkgs-review pr 596078`
+Commit: [`6fbd42e65169ab0471f5cd96b52534b0b750745c`](https://github.com/NixOS/nixpkgs/commit/6fbd42e65169ab0471f5cd96b52534b0b750745c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fbd42e65169ab0471f5cd96b52534b0b750745c..pull/596078/head))
+Merge: [`f4e78f69ae97b1ee2655f6bbc97ad4f3a814068a`](https://github.com/NixOS/nixpkgs/commit/f4e78f69ae97b1ee2655f6bbc97ad4f3a814068a)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46649213702/attempts/1
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46642207374/attempts/2
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/cgj43blb1pyrn4wc0c1nb6q82ksqy1aw-hedgedoc-1.12.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
-  ' \
-  /nix/store/4b8s1khphd38ix93p6j4qc6fcchciz0q-hedgedoc-1.12.3
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 7 packages built:
 
-  :white_check_mark: 1 package built:
-
-- hedgedoc
+- pyhanko-cli
+- python313Packages.pyhanko
+- python313Packages.xhtml2pdf
+- python314Packages.xhtml2pdf
+- python314Packages.pyhanko
+- maigret
+- sasview
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 6 packages built:
 
-  :white_check_mark: 1 package built:
+- pyhanko-cli
+- python313Packages.pyhanko
+- python314Packages.pyhanko
+- python314Packages.xhtml2pdf
+- python313Packages.xhtml2pdf
+- maigret
 
-- hedgedoc
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 6 packages built:
+
+- maigret
+- pyhanko-cli
+- python313Packages.pyhanko
+- python313Packages.xhtml2pdf
+- python314Packages.pyhanko
+- python314Packages.xhtml2pdf
