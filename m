@@ -1,51 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: add echSupport flag
-Date: Tue, 01 Dec 2026 17:11:45 +0000
-Message-ID: <596187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: add echSupport flag
+Date: Tue, 01 Dec 2026 17:11:46 +0000
+Message-ID: <596187.patch.e22a6b659482@nixpkgs.nixlore.dev>
+In-Reply-To: <596187@nixpkgs.nixlore.dev>
+References: <596187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596187/commits/e22a6b659482d54751733ceb09928db76b93d5d2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We cannot enable it in curlFull, yet, because it requires a newer openssl version. Tested with my domain.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596187
-base-commit: 3fddc4c58f8a0995ad5f066a4ca11618f6f542e5
+ pkgs/by-name/cu/curlMinimal/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index f0218f5b2f3f..98c79b930da5 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -12,6 +12,8 @@
+   brotli,
+   c-aresSupport ? false,
+   c-aresMinimal,
++  echSupport ? false,
++  openssl_4_1,
+   gnutlsSupport ? false,
+   gnutls,
+   gsaslSupport ? false,
+@@ -83,6 +85,9 @@ assert
+     ]) > 1
+   );
+ 
++assert
++  echSupport -> (opensslSupport && lib.versionAtLeast openssl.version "4.0.0") || rustlsSupport;
++
+ let
+   isCross = !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
+ in
+@@ -193,6 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Build without manual
+     "--disable-manual"
+     (lib.enableFeature c-aresSupport "ares")
++    (lib.enableFeature echSupport "ech")
+     (lib.enableFeature ldapSupport "ldap")
+     (lib.enableFeature ldapSupport "ldaps")
+     (lib.enableFeature websocketSupport "websockets")
+@@ -295,6 +301,10 @@ stdenv.mkDerivation (finalAttrs: {
+         };
+         curlpp = useThisCurl curlpp;
+         coeurl = useThisCurl coeurl;
++        ech = finalAttrs.finalPackage.override {
++          echSupport = true;
++          openssl = openssl_4_1;
++        };
+         haskell-curl = useThisCurl haskellPackages.curl;
+         ocaml-curly = useThisCurl ocamlPackages.curly;
+         pycurl = useThisCurl python3.pkgs.pycurl;
