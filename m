@@ -1,80 +1,116 @@
-From: "Philipp Schuster" <philipp.schuster@cyberus-technology.de>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/87] libvirt: move optional packages out of the option group
-Date: Tue, 01 Dec 2026 15:28:21 +0000
-Message-ID: <596149.patch.8e8bcd23ca61@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/87] python3Packages.busylib: init at 2.6.1
+Date: Tue, 01 Dec 2026 15:28:22 +0000
+Message-ID: <596149.patch.4e58fbe22a54@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/8e8bcd23ca61f92ccfb3825f8058b093f6e9c736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/4e58fbe22a54a660cd4d108201813aa84f979747
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option group mixed the enable* toggles with the packages they pull
-in, so those packages were the only dependencies not covered by the
-grouping introduced in the previous commit.
-
-On-behalf-of: SAP philipp.schuster@sap.com
-Signed-off-by: Philipp Schuster <philipp.schuster@cyberus-technology.de>
 ---
- pkgs/by-name/li/libvirt/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/busylib/default.nix        | 77 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/busylib/default.nix
 
-diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
-index 4cf168587c92..fd251c221873 100644
---- a/pkgs/by-name/li/libvirt/package.nix
-+++ b/pkgs/by-name/li/libvirt/package.nix
-@@ -18,6 +18,7 @@
-   glib,
-   gnutls,
-   json_c,
-+  libiscsi,
-   libpcap,
-   libssh2,
-   libtasn1,
-@@ -26,6 +27,7 @@
-   makeWrapper,
-   meson,
-   ninja,
-+  openiscsi,
-   perl,
-   pkg-config,
-   python3,
-@@ -36,7 +38,9 @@
-   acl ? null,
-   attr ? null,
-   audit ? null,
-+  ceph,
-   fuse3 ? null,
-+  glusterfs,
-   libapparmor ? null,
-   libcap_ng ? null,
-   libnl ? null,
-@@ -47,6 +51,8 @@
-   parted ? null,
-   systemd ? null,
-   util-linux ? null,
-+  xen,
-+  zfs,
+diff --git a/pkgs/development/python-modules/busylib/default.nix b/pkgs/development/python-modules/busylib/default.nix
+new file mode 100644
+index 000000000000..d6f1bb3c1da9
+--- /dev/null
++++ b/pkgs/development/python-modules/busylib/default.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  httpx2,
++  pillow,
++  protobuf,
++  pydantic,
++  pydantic-extra-types,
++  pydantic-settings,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  setuptools-scm,
++  typing-extensions,
++  websockets,
++  zeroconf,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "busylib";
++  version = "2.6.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "busy-app";
++    repo = "busylib-py";
++    tag = finalAttrs.version;
++    hash = "sha256-Sg7Z3vbvF5zrNnemsUAWldc5v43VfatT4uhVXf8e9w0=";
++  };
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    httpx2
++    protobuf
++    pydantic
++    pydantic-extra-types
++    pydantic-settings
++    typing-extensions
++    websockets
++    zeroconf
++  ];
++
++  optional-dependencies = {
++    aiohttp = [ aiohttp ];
++    media = [ pillow ];
++  };
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.aiohttp
++  ++ finalAttrs.passthru.optional-dependencies.media;
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "busylib" ];
++
++  meta = {
++    description = "Python library for Busy Bar API";
++    homepage = "https://github.com/busy-app/busylib-py";
++    changelog = "https://github.com/busy-app/busylib-py/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7121237a7df..9aa9ff53f020 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2840,6 +2840,8 @@ self: super: with self; {
  
-   # Build and runtime dependencies, Darwin
-   darwin,
-@@ -73,16 +79,10 @@
+   burner-redis = callPackage ../development/python-modules/burner-redis { };
  
-   # Options
-   enableCeph ? false,
--  ceph,
-   enableGlusterfs ? false,
--  glusterfs,
-   enableIscsi ? false,
--  openiscsi,
--  libiscsi,
-   enableXen ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
--  xen,
-   enableZfs ? stdenv.hostPlatform.isLinux,
--  zfs,
- }:
++  busylib = callPackage ../development/python-modules/busylib { };
++
+   busylight-core = callPackage ../development/python-modules/busylight-core { };
  
- let
+   busylight-for-humans = callPackage ../development/python-modules/busylight-for-humans { };
