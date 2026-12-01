@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc9142: 9.14.1.20260916 -> 9.14.2
-Date: Tue, 01 Dec 2026 13:59:42 +0000
-Message-ID: <596112.closed.1796133582@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 13:59:44 +0000
+Message-ID: <596112.reopened.1796133584@nixpkgs.nixlore.dev>
 In-Reply-To: <596112@nixpkgs.nixlore.dev>
 References: <596112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
