@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shelfmark: 1.7.0 -> 1.7.2
-Date: Tue, 01 Dec 2026 06:50:17 +0000
-Message-ID: <595978.patch.62592764dbe2@nixpkgs.nixlore.dev>
-In-Reply-To: <595978@nixpkgs.nixlore.dev>
-References: <595978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-12-01
+Date: Tue, 01 Dec 2026 06:51:27 +0000
+Message-ID: <595979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595978/commits/62592764dbe22effd5f7d6eda24d44a6d3e869ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595979
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shelfmark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sh/shelfmark/package.nix b/pkgs/by-name/sh/shelfmark/package.nix
-index a583b13ccdb4..7170169b4a16 100644
---- a/pkgs/by-name/sh/shelfmark/package.nix
-+++ b/pkgs/by-name/sh/shelfmark/package.nix
-@@ -41,13 +41,13 @@ let
-     publicsuffixlist
-   ];
- 
--  version = "1.7.0";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "calibrain";
-     repo = "shelfmark";
-     tag = "v${version}";
--    hash = "sha256-n0NB1pY8smabkWh+ecXXnBqkjRetfIA+8wYCUj3jo90=";
-+    hash = "sha256-EEClImnY9xW4qOzfCLCFgrp9gbxdMGWOQzXolkxVa+I=";
-   };
- 
-   frontend = buildNpmPackage (finalAttrs: {
-@@ -56,7 +56,7 @@ let
- 
-     sourceRoot = "${finalAttrs.src.name}/src/frontend";
- 
--    npmDepsHash = "sha256-YhYzzLRJkRG56N1xmRC8GHIaiJP3rQakO4RSYK0mZWA=";
-+    npmDepsHash = "sha256-uVbsjh0lKPzYD+2OWv6+FYFkgBqmN5OgdLGu87+qc7Q=";
- 
-     installPhase = ''
-       runHook preInstall
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595979
+base-commit: 8c5f4a7eea85fbc561588082cbc4da65305f3cda
