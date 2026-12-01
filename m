@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.parallel-n64: 0-unstable-2026-11-20 -> 0-unstable-2026-12-01
-Date: Tue, 01 Dec 2026 17:55:04 +0000
-Message-ID: <595964.c7320058559@nixpkgs.nixlore.dev>
-In-Reply-To: <595964@nixpkgs.nixlore.dev>
-References: <595964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.Euterpea: allow random > 1.3, PortMidi == 0.2.0.1
+Date: Tue, 01 Dec 2026 17:56:22 +0000
+Message-ID: <596010.c7320101683@nixpkgs.nixlore.dev>
+In-Reply-To: <596010@nixpkgs.nixlore.dev>
+References: <596010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595964#issuecomment-7320058559
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596010#issuecomment-7320101683
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 596010`
+Commit: `1271a28ce907c48ccc4bdb38f5a65abd66985015`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- haskellPackages.Euterpea
+- haskellPackages.HSoM
+- haskellPackages.Jazzkell
+- haskellPackages.Kulitta
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- haskellPackages.Euterpea
+- haskellPackages.Jazzkell
+- haskellPackages.HSoM
+- haskellPackages.Kulitta
