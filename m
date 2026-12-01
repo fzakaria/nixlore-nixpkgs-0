@@ -1,15 +1,37 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-11-29
-Date: Tue, 01 Dec 2026 04:58:50 +0000
-Message-ID: <595040.c7301298054@nixpkgs.nixlore.dev>
-In-Reply-To: <595040@nixpkgs.nixlore.dev>
-References: <595040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pob-redux: init at 0.8.5
+Date: Tue, 01 Dec 2026 07:15:17 +0000
+Message-ID: <595048.c7303830391@nixpkgs.nixlore.dev>
+In-Reply-To: <595048@nixpkgs.nixlore.dev>
+References: <595048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595040#issuecomment-7301298054
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595048#issuecomment-7303830391
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to try a new sync & you manually fix zettyp that would be fine. But if you want to wait until a fix is made that would be fine too.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 595048`
+Commit: [`d2cc51c1274063add0851b0ff0a3855701ef0542`](https://github.com/NixOS/nixpkgs/commit/d2cc51c1274063add0851b0ff0a3855701ef0542) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2cc51c1274063add0851b0ff0a3855701ef0542..pull/595048/head))
+Merge: [`20fdee0f69e2066d4a761583ce03db0756c5eebf`](https://github.com/NixOS/nixpkgs/commit/20fdee0f69e2066d4a761583ce03db0756c5eebf)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/46592273434/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pob-redux
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pob-redux
