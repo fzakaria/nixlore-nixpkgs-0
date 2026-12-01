@@ -1,51 +1,41 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftPackages.llvmPackages.clang: add libedit to build inputs
-Date: Tue, 01 Dec 2026 11:52:19 +0000
-Message-ID: <596074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.llvmPackages.clang: add libedit to build inputs
+Date: Tue, 01 Dec 2026 11:52:20 +0000
+Message-ID: <596074.patch.fe27746a795b@nixpkgs.nixlore.dev>
+In-Reply-To: <596074@nixpkgs.nixlore.dev>
+References: <596074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596074/commits/fe27746a795b3d87d8b14c758b2ad9961d16f7cf
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is required after libedit was added in https://github.com/NixOS/nixpkgs/pull/300157.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596074
-base-commit: b7955d9c60c7e2588c94e2283652a37a638effa8
+ .../compilers/swift/by-name/ll/llvmPackages/package.nix       | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
+index 73f3e0b2b2a3..3f8778531530 100644
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
++++ b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
+@@ -8,6 +8,7 @@
+   darwin,
+   fetchFromGitHub,
+   generateSplicesForMkScope,
++  libedit,
+   libuuid,
+   lld,
+   llvmPackages,
+@@ -121,6 +122,9 @@ let
+           libclang =
+             let
+               clangWithLauncher = prev.libclang.overrideAttrs (old: {
++                buildInputs =
++                  (old.buildInputs or [ ])
++                  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libedit) [ libedit ];
+                 separateDebugInfo = false; # Otherwise, the debug output is huge (too large for Hydra).
+                 postInstall = (old.postInstall or "") + ''
+                   moveToOutput bin/clang-deps-launcher.py "$python"
