@@ -1,67 +1,75 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shellhub-agent: 0.25.1 -> 0.32.0
-Date: Tue, 01 Dec 2026 16:59:53 +0000
-Message-ID: <596180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shellhub-agent: 0.25.1 -> 0.32.0
+Date: Tue, 01 Dec 2026 16:59:54 +0000
+Message-ID: <596180.patch.e5974dd7e371@nixpkgs.nixlore.dev>
+In-Reply-To: <596180@nixpkgs.nixlore.dev>
+References: <596180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596180/commits/e5974dd7e37190c7e0cc64b5cb593659450a260e
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update shellhub-agent from 0.25.1 to 0.32.0.
-
 Changelog: https://github.com/shellhub-io/shellhub/releases/tag/v0.32.0
 Diff: https://github.com/shellhub-io/shellhub/compare/v0.25.1...v0.32.0
 
-Three new host mode exec tests run `/bin/true`, `touch`, `seq` and `sleep` from FHS paths, which the build sandbox does not have. `preCheck` points them to `coreutils`, so all tests run.
+Point the host mode exec tests to coreutils. They run /bin/true,
+touch, seq and sleep, which the build sandbox does not have at those
+paths.
 
-Changes that users can see:
-- v0.31.0: the agent refuses a plain `http://` server address on a host that is not loopback, unless `SHELLHUB_ALLOW_INSECURE_SERVER=true` is set. This is the fix for a security issue (shellhub-io/shellhub#8014). The module default (`https://cloud.shellhub.io`) is not affected.
-- v0.31.0: SFTP for accounts with a restricted shell (nologin, false, git-shell) needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS=true`.
-- v0.27.0: `SHELLHUB_PAIRING_CODE` is removed. New namespaces do not accept enrollment by tenant ID; the device stays pending until someone accepts it.
-- v0.27.2: Echo security fixes (GHSA-cxf3-9h37-7rr8, GHSA-9969-6676-49h5).
-
-A second commit adds a NixOS 27.05 release-notes entry for the plain-HTTP and SFTP changes. The backport to release-26.11 must move this entry to `rl-2611.section.md`.
-
-The environment variables that `nixos/modules/services/networking/shellhub-agent.nix` sets are unchanged in 0.32.0.
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596180
-base-commit: 3131737a03c5c4048161cd46a280d17d00db20dc
+ pkgs/by-name/sh/shellhub-agent/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
+index b60b3542817b..3cf2487ffcb7 100644
+--- a/pkgs/by-name/sh/shellhub-agent/package.nix
++++ b/pkgs/by-name/sh/shellhub-agent/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildGoModule,
++  coreutils,
+   fetchFromGitHub,
+   nix-update-script,
+   makeWrapper,
+@@ -12,18 +13,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "shellhub-agent";
+-  version = "0.25.1";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shellhub-io";
+     repo = "shellhub";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JN8taYPj8GOCeDw08c2fLZmQr4IACWum5whfycaG9go=";
++    hash = "sha256-gGWQ1hsDtdhhYhMnNwSABcdNpmaqL2oLQ3TsdOYZeHE=";
+   };
+ 
+   modRoot = "./agent";
+ 
+-  vendorHash = "sha256-iuXGBYvcNK91RmbfKfMyiMbW4LmBpVI5oE8EEyP7jps=";
++  vendorHash = "sha256-yHN+o5W5ka5Wi1u33uht1r4y140QH7Bn/z2+Uc4G90Q=";
+ 
+   ldflags = [
+     "-s"
+@@ -31,6 +32,14 @@ buildGoModule (finalAttrs: {
+     "-X main.AgentVersion=v${finalAttrs.version}"
+   ];
+ 
++  preCheck = ''
++    substituteInPlace server/modes/host/sessioner_native_test.go \
++      --replace-fail '"/bin/true"' '"${coreutils}/bin/true"' \
++      --replace-fail 'touch %s' '${coreutils}/bin/touch %s' \
++      --replace-fail '$(seq ' '$(${coreutils}/bin/seq ' \
++      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep '
++  '';
++
+   passthru = {
+     updateScript = nix-update-script { };
+ 
