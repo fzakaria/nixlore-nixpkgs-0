@@ -1,63 +1,66 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcumgr-client: 0.0.9 -> 0.1.0
-Date: Tue, 01 Dec 2026 17:17:44 +0000
-Message-ID: <596189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcumgr-client: 0.0.9 -> 0.1.0
+Date: Tue, 01 Dec 2026 17:17:45 +0000
+Message-ID: <596189.patch.e66e35ce156f@nixpkgs.nixlore.dev>
+In-Reply-To: <596189@nixpkgs.nixlore.dev>
+References: <596189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596189/commits/e66e35ce156f85b354882aa5e3789a0ae9b15a1a
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update mcumgr-client from 0.0.9 to 0.1.0.
+This version adds a BLE transport (btleplug over BlueZ). On Linux, the
+BLE transport links to libdbus-1. Thus, add dbus to buildInputs on
+Linux.
 
 Changelog: https://github.com/vouch-opensource/mcumgr-client/releases/tag/v0.1.0
 Diff: https://github.com/vouch-opensource/mcumgr-client/compare/v0.0.9...v0.1.0
 
-- New: BLE transport (`--ble-address`, `--ble-name`, `--ble-timeout`, `--ble-mtu`), IPv6 `--host`, `-s`/`--silent`.
-- Fix: the upload chunk size uses the encoded request size, so requests stay within the MTU.
-- The CLI changes only add options; no flags, subcommands or defaults change.
-
-The BLE support (btleplug) needs `libdbus-sys`, so `dbus` is added to the Linux `buildInputs`.
-
-Smoke test: `--help`, `--version`, and `list` (serial port scan without a device).
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596189
-base-commit: 3c21e9b118b8aa8acf3e9d7631bb9dbb253bfda0
+ pkgs/by-name/mc/mcumgr-client/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mc/mcumgr-client/package.nix b/pkgs/by-name/mc/mcumgr-client/package.nix
+index 4a8e6e917fd5..3e042965a52e 100644
+--- a/pkgs/by-name/mc/mcumgr-client/package.nix
++++ b/pkgs/by-name/mc/mcumgr-client/package.nix
+@@ -5,27 +5,31 @@
+   nix-update-script,
+   pkg-config,
+   udev,
++  dbus,
+   stdenv,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mcumgr-client";
+-  version = "0.0.9";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vouch-opensource";
+     repo = "mcumgr-client";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-IbjWJ4AEUxIvj3gSyz7w4q0DL1q2u0q2JO8O+I5qXnY=";
++    hash = "sha256-NFoG/6gZhAsHcf3tdDZ4D8tbWvBOUZpQkDmtOQmvKuI=";
+   };
+ 
+-  cargoHash = "sha256-V8o89jGqjxJPVIQIh6IbnahXVMktT2gZg/5H+Sr0ogQ=";
++  cargoHash = "sha256-RVc9N/jVCWrgbdpKF9iuKbhUxi5sq7j6Pg+z0tJSSlE=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ udev ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    dbus
++    udev
++  ];
+ 
+   meta = {
+     description = "Client for mcumgr commands";
