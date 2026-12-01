@@ -1,33 +1,33 @@
-From: "Alejandro Pinar Ruiz" <alejandropinarruiz@gmail.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/87] haskellPackages.spdx: jailbreak for Cabal-syntax 3.14
-Date: Tue, 01 Dec 2026 15:29:16 +0000
-Message-ID: <596149.patch.95dedeaeb18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/87] nixos/pelican-wings: update OOM killer note in docs
+Date: Tue, 01 Dec 2026 15:29:17 +0000
+Message-ID: <596149.patch.3d979a56d567@nixpkgs.nixlore.dev>
 In-Reply-To: <596149@nixpkgs.nixlore.dev>
 References: <596149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/95dedeaeb18a4df357e58d075b52943ce2073733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596149/commits/3d979a56d567634326a6a08ef007e9beb413629a
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/services/misc/pelican-wings.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7e4840d703b8..e7604c030ae9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -354,6 +354,10 @@ with haskellLib;
-   # https://codeberg.org/fgaz/changelog-d/pulls/27
-   changelog-d = doJailbreak super.changelog-d;
+diff --git a/nixos/modules/services/misc/pelican-wings.md b/nixos/modules/services/misc/pelican-wings.md
+index 9c762c839642..a4bbff8745c7 100644
+--- a/nixos/modules/services/misc/pelican-wings.md
++++ b/nixos/modules/services/misc/pelican-wings.md
+@@ -39,8 +39,8 @@ The `secretConfigurationFile` option has to be set to the absolute path of a fil
+ To use Podman instead of Docker as container backend you can simply change [](#opt-services.pelican-wings.containerBackend) to `"podman"`.
  
-+  # 2026-12-01: Allow Cabal-syntax 3.14, bundled with GHC 9.12
-+  # https://github.com/phadej/spdx/issues/64
-+  spdx = doJailbreak super.spdx;
-+
-   # network < 3.2.8
-   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
-   iserv-proxy = doJailbreak super.iserv-proxy;
+ :::note
+-If you do so, keep the OOM killer enabled on every server.
+-Podman uses cgroup v2, which can't disable it, so a server with the OOM killer disabled fails to install or start with cannot disable OOM killer with cgroupv2.
++If you do so, keep the OOM killer enabled on every server. Podman uses cgroup v2, which can't disable it.
++From pelican-wings version 1.0.0-rc.4 onward the OOM killer is automatically enabled internally if Podman is used as the container backend.
+ :::
+ 
+ More information to this topic can be found [here](https://pelican.dev/docs/wings/optional-config#running-on-podman).
