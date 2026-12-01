@@ -1,21 +1,30 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: unbreak packages on darwin (1/8)
-Date: Tue, 01 Dec 2026 09:55:57 +0000
-Message-ID: <596021.c7307418657@nixpkgs.nixlore.dev>
-In-Reply-To: <596021@nixpkgs.nixlore.dev>
-References: <596021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2ship2harkinian: correct src .git cleanup
+Date: Tue, 01 Dec 2026 09:57:44 +0000
+Message-ID: <596034.c7307462408@nixpkgs.nixlore.dev>
+In-Reply-To: <596034@nixpkgs.nixlore.dev>
+References: <596034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021#issuecomment-7307418657
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596034#issuecomment-7307462408
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any details? how did you test they aren't broken anymore? did you build them, tested functionality?
-> I'm all in favor of fixing darwin builds, but I'm cautious of just removing the broken without debugging to make sure it just magically fixed itself.
-> 
-> Your nixpkgs-review-gha didn't build on darwin so it doesn't say much. I've started a new one with darwin included.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 7687e73ff4391c39d61e37f5628756e47bfb0cdf → 7288a00e0646fe94d3a290f5187e348d90036213
+```sh
+npb -s x86_64-linux --base 7687e73ff4391c39d61e37f5628756e47bfb0cdf --head 7288a00e0646fe94d3a290f5187e348d90036213
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Remote review is waiting for available Darwin runner.
-And yes,I ran review locally and verified the binary output valid, like --version or --help.
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `_2ship2harkinian`
