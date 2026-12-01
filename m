@@ -1,52 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cursor-cli: 0-unstable-2026-11-22 -> 0-unstable-2026-12-10
-Date: Fri, 11 Dec 2026 04:33:46 +0000
-Message-ID: <600623.patch.0a1ac9115bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <600623@nixpkgs.nixlore.dev>
-References: <600623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.7.0
+Date: Tue, 01 Dec 2026 06:37:38 +0000
+Message-ID: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600623/commits/0a1ac9115bf0a16695d6be89e60e8be5dcff5006
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261201063738.y7ZgqdUKZNgK9yLuefAP9ED6wAHqoWJt_osfj0eF53Q@z>
+
+Replace update.sh with the update script combinator.
+
+Updates anomaly-hex to 3.7.0 and fixes the update script, which failed on `x86_64-linux` because it tried to build the `aarch64-darwin` zip.
+
+Tested: `aarch64-darwin`, `x86_64-linux` build; `aarch64-linux` build with checks (not locally).
+
+Changelog: https://github.com/anomalyco/hex/releases/tag/v3.7.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/cu/cursor-cli/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
-index 070d19ecead2..f52341a9f334 100644
---- a/pkgs/by-name/cu/cursor-cli/package.nix
-+++ b/pkgs/by-name/cu/cursor-cli/package.nix
-@@ -10,22 +10,22 @@ let
-   inherit (stdenv) hostPlatform;
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.11.22-e9042b2/linux/x64/agent-cli-package.tar.gz";
--      hash = "sha256-dmOxxdG1bgle+OI77zjWbfbP1mXEhzRwIU4OQR8Pl7M=";
-+      url = "https://downloads.cursor.com/lab/2026.12.10-bbb5732/linux/x64/agent-cli-package.tar.gz";
-+      hash = "sha256-BcxGCdQVuJ0u8IdznZjAjBzvjgH5b/r46tdmurd5TfU=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.11.22-e9042b2/linux/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-e33QAg+5oqnh5+Pzni+fUS0d2VdxdOzaiqgqwx28lWU=";
-+      url = "https://downloads.cursor.com/lab/2026.12.10-bbb5732/linux/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-hnECqMBj8d/5MzxEPrfwSkw6RGuumk8DIn1jr6cDlcw=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.11.22-e9042b2/darwin/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-kvOeRIIYiXU4vYAc2wHWkQarN6hqrz3A5rVRWcebdeI=";
-+      url = "https://downloads.cursor.com/lab/2026.12.10-bbb5732/darwin/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-z1D/113RRoK+l8ywPHSCxoOv6rArSC+5zucM+1YCY38=";
-     };
-   };
- in
- stdenv.mkDerivation {
-   pname = "cursor-cli";
--  version = "0-unstable-2026-11-22";
-+  version = "0-unstable-2026-12-10";
- 
-   src = sources.${hostPlatform.system};
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/595970
+base-commit: bddd6ef3c226d7d4047216b2a0c4261f97d2ac71
