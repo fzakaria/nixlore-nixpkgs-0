@@ -1,53 +1,33 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.manim: keep HOME for versionCheckHook
-Date: Tue, 01 Dec 2026 08:50:43 +0000
-Message-ID: <596018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.manim: keep HOME for versionCheckHook
+Date: Tue, 01 Dec 2026 08:50:44 +0000
+Message-ID: <596018.patch.d8c090d99812@nixpkgs.nixlore.dev>
+In-Reply-To: <596018@nixpkgs.nixlore.dev>
+References: <596018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596018/commits/d8c090d9981247dd6b54078691f8bbf6e6dc299a
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manim version check fails on the nixpkgs-review-gha aarch64-darwin runner without a HOME directory, this fixes it.
-https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/46605588162
-Claude was used, I reviewed it.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596018
-base-commit: debd9143ccb1aac4dba89a933131e35190c542fe
+ pkgs/development/python-modules/manim/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/manim/default.nix b/pkgs/development/python-modules/manim/default.nix
+index 2e4ec0a4e14c..14c1e9b25845 100644
+--- a/pkgs/development/python-modules/manim/default.nix
++++ b/pkgs/development/python-modules/manim/default.nix
+@@ -287,6 +287,7 @@ buildPythonPackage (finalAttrs: {
+     typst
+     versionCheckHook
+   ];
++  versionCheckKeepEnvironment = [ "HOME" ];
+ 
+   # about 45 of ~1050 tests failing mostly due to demand for display
+   disabledTests = import ./failing_tests.nix;
