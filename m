@@ -1,66 +1,112 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] maintainers/scripts/update-typst-packages: various improvements
-Date: Tue, 01 Dec 2026 21:08:52 +0000
-Message-ID: <596281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/scripts/update-typst-packages: scan published tarball for dependencies
+Date: Tue, 01 Dec 2026 21:08:53 +0000
+Message-ID: <596281.patch.43abc72e1243@nixpkgs.nixlore.dev>
+In-Reply-To: <596281@nixpkgs.nixlore.dev>
+References: <596281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596281/commits/43abc72e12435999a002cbd3317d1f60f9ef5b68
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request consolidates several improvements to our existing `update-typst-packges.py` script, with the following goals:
+At the moment, we collect dependencies from the typst/packages repository.
+This unfortunately causes us to also care about and look at files that don't
+show up in the registry at all, and e.g. imports from tests and examples are
+sometimes recorded as dependencies, especially because our current `excludes`
+filter is not perfect.
+Instead of looking at the git repo itself, we can use the registry tarball
+(which we already download for the hash, how convenient!) and scan that
+instead. The registry applies `exclude` and `.ignore` itself, so we can
+drop our hand-rolled exclude handling.
 
-- Catch dependency cycles to prevent fiascos like https://github.com/NixOS/nixpkgs/pull/595040 from happening again.
-- Improve our notion of what's "included" in a package, which allows us to drop superfluous dependencies.
-- Better detect imports in code, fixing problems like https://github.com/NixOS/nixpkgs/issues/507682.
-
-I've made an effort of properly explaining my reasoning for 43abc72e12435999a002cbd3317d1f60f9ef5b68, the rest should be relatively self-explaining.
-
-The dependency cycle that made us revert https://github.com/NixOS/nixpkgs/pull/595040 is now caught like this:
-```
-Generating metadata for xwysyy
-Generating metadata for yaes
-Generating metadata for zh-kit
-Generating metadata for zhconv
-Generating metadata for zebra-notes
-Dependency cycle detected: zettyp-core_0_1_0 -> zettyp-lsp_0_1_0 -> zettyp-core_0_1_0
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: Idae687227cb2bf8a1dcc4fc5a2ef25a36a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596281
-base-commit: b3aee45cabaef58eec6d034ed68e4f10ef3d2a1c
+ maintainers/scripts/update-typst-packages.py | 42 +++++++++-----------
+ 1 file changed, 18 insertions(+), 24 deletions(-)
+
+diff --git a/maintainers/scripts/update-typst-packages.py b/maintainers/scripts/update-typst-packages.py
+index f7b05dae7203..610096b329a3 100755
+--- a/maintainers/scripts/update-typst-packages.py
++++ b/maintainers/scripts/update-typst-packages.py
+@@ -5,6 +5,7 @@
+ 
+ import os
+ import re
++import json
+ import tomli
+ import tomli_w
+ import subprocess
+@@ -70,6 +71,7 @@ class TypstPackage:
+             "nix",
+             "store",
+             "prefetch-file",
++            "--json",
+             "--unpack",
+             "--hash-type",
+             "sha256",
+@@ -79,34 +81,30 @@ class TypstPackage:
+         ]
+         result = subprocess.run(cmd + [url], capture_output=True, text=True)
+         # We currently rely on Typst Universe's github repository to
+-        # track package dependencies. However, there might be an
+-        # inconsistency between the registry and the repository. We
+-        # skip packages that cannot be fetched from the registry.
++        # track packages. However, there might be an inconsistency
++        # between the registry and the repository. We skip packages
++        # that cannot be fetched from the registry.
+         if re.search(r"error: unable to download", result.stderr):
+-            return url, None
+-        else:
+-            hash = re.search(r"hash\s+\'(sha256-.{44})\'", result.stderr).groups()[0]
+-        return url, hash
++            return url, None, None
++        result.check_returncode()
++        prefetched = json.loads(result.stdout)
++        return url, prefetched["hash"], prefetched["storePath"]
+ 
+     def to_name_full(self):
+         return self.package_name_full(self.pname, self.version)
+ 
+     def to_attrs(self):
++        source_url, source_hash, source_path = self.source()
++
++        if not source_hash:
++            return None
++
++        # Scan the published tarball rather than the repository checkout,
++        # so that files dropped by `exclude` or `.ignore` are not considered.
+         deps = set()
+-        excludes = list(
+-            map(
+-                lambda e: os.path.join(self.path, e),
+-                self.meta["package"]["exclude"]
+-                if "exclude" in self.meta["package"]
+-                else [],
+-            )
+-        )
+-        for root, _, files in os.walk(self.path):
++        for root, _, files in os.walk(source_path):
+             for file in filter(lambda f: f.split(".")[-1] == "typ", files):
+-                file_path = os.path.join(root, file)
+-                if file_path in excludes:
+-                    continue
+-                with open(file_path, "r") as f:
++                with open(os.path.join(root, file), "r") as f:
+                     deps.update(
+                         set(
+                             re.findall(
+@@ -119,10 +117,6 @@ class TypstPackage:
+         self.deps = list(
+             filter(lambda p: p[0] != self.pname or p[1] != self.version, deps)
+         )
+-        source_url, source_hash = self.source()
+-
+-        if not source_hash:
+-            return None
+ 
+         return dict(
+             url=source_url,
