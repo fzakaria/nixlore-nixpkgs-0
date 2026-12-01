@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bc-python-hcl2: 0.4.3 -> 0.4.5
-Date: Tue, 01 Dec 2026 21:57:36 +0000
-Message-ID: <596036.merged.1796162256@nixpkgs.nixlore.dev>
-In-Reply-To: <596036@nixpkgs.nixlore.dev>
-References: <596036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manim: keep HOME for versionCheckHook
+Date: Tue, 01 Dec 2026 21:59:16 +0000
+Message-ID: <596018.merged.1796162356@nixpkgs.nixlore.dev>
+In-Reply-To: <596018@nixpkgs.nixlore.dev>
+References: <596018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596018
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e405272af8436079aa3ed86a4f2c7aad54ed4244.
+Merged into master as 99226faf57d581c80d93ce11c893412352040acf.
