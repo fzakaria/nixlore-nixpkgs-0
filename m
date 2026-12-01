@@ -1,15 +1,29 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: 1.5.4 -> 1.5.5
-Date: Tue, 01 Dec 2026 17:07:32 +0000
-Message-ID: <596087.c7318793708@nixpkgs.nixlore.dev>
-In-Reply-To: <596087@nixpkgs.nixlore.dev>
-References: <596087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeflate: add cmakeConfigModules/hasCmakeConfigModules
+Date: Tue, 01 Dec 2026 17:09:56 +0000
+Message-ID: <596077.c7318859507@nixpkgs.nixlore.dev>
+In-Reply-To: <596077@nixpkgs.nixlore.dev>
+References: <596077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596087#issuecomment-7318793708
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596077#issuecomment-7318859507
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596077 --package libdeflate.tests`
+Commit: `8ee0770032d0c57a0332077d416a846ed9a0ebb3`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- libdeflate.tests.cmake-config
+- libdeflate.tests.pkg-config
+- libdeflate.tests.static
