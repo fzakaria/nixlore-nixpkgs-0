@@ -1,42 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.inc: init at 0.117.0
-Date: Tue, 01 Dec 2026 18:16:48 +0000
-Message-ID: <596193.c7320684325@nixpkgs.nixlore.dev>
-In-Reply-To: <596193@nixpkgs.nixlore.dev>
-References: <596193@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gnome: unstable (crash)
+Date: Tue, 01 Dec 2026 18:52:42 +0000
+Message-ID: <596140.c7321726823@nixpkgs.nixlore.dev>
+In-Reply-To: <596140@nixpkgs.nixlore.dev>
+References: <596140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596193#issuecomment-7320684325
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596140#issuecomment-7321726823
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Sorry to hear you're having problems. Let's take a look at your crashes one by one.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+### `gnome-crash.txt`
 
-Command: `nixpkgs-review pr 596193`
-Commit: [`3412a2a6b1b9562ad468e409e2c0b0c3896f964f`](https://github.com/NixOS/nixpkgs/commit/3412a2a6b1b9562ad468e409e2c0b0c3896f964f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3412a2a6b1b9562ad468e409e2c0b0c3896f964f..pull/596193/head))
-Merge: [`04d3902dcbfc03b09f015b62464c5c5937519066`](https://github.com/NixOS/nixpkgs/commit/04d3902dcbfc03b09f015b62464c5c5937519066)
+I'm pretty sure this is https://gitlab.gnome.org/GNOME/mutter/-/work_items/4800, possibly also https://gitlab.gnome.org/GNOME/mutter/-/work_items/4872.
 
-Triggered by @ByteZ1337 (42820438)
-Logs: https://github.com/ByteZ1337/nixpkgs-review-gha/actions/runs/46709561848/attempts/1
+Upstream suggests this may be caused by buggy extensions. This is consistent with `org.gnome.Shell.Extensions` stack traces in your logs right before the crash. You might want to try reproducing this crash with extensions disabled.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+### `gnome-crash-when-opening-browser.txt`
 
-- nushellPlugins.inc
+Stack trace is exactly the same as the one in `gnome-crash.txt` from what I can tell. Surrounding logs also look similar.
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+### `gnome-crash-when-opening-browser-window.txt`
 
-- nushellPlugins.inc
+Same here.
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `gnome-terminal-crash.txt`
 
-- nushellPlugins.inc
+This one looks different. I'm unsure about the exact cause of this crash (haven't done any further investigation), but if you can reliably reproduce it, this segfault might be worth investigating and reporting upstream.
