@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202611202204 -> 202611302204
-Date: Tue, 01 Dec 2026 16:44:22 +0000
-Message-ID: <596153.c7318135617@nixpkgs.nixlore.dev>
-In-Reply-To: <596153@nixpkgs.nixlore.dev>
-References: <596153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: unbreak packages on darwin (4/8)
+Date: Tue, 01 Dec 2026 16:47:18 +0000
+Message-ID: <596122.c7318232114@nixpkgs.nixlore.dev>
+In-Reply-To: <596122@nixpkgs.nixlore.dev>
+References: <596122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596153#issuecomment-7318135617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596122#issuecomment-7318232114
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nix-julia wants to merge this PR.
+> Need more time to debug why `slimevr-server` built fine in my local macOS `nixpkgs-review` but failed in `nixpkgs-review-gha`. Dropping `slimevr-server` from this PR for now, I'll address it in a separate PR.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nix-julia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: nix-julia is a maintainer of all touched packages on the master branch.
+It likely needs the `JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true` fix for gradle on darwin, local network alone is usually not enough for gradle.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Edit: Yep, it fails with `"Could not connect to the Gradle daemon"` so that fixes it.
