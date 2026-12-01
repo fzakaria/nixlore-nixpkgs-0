@@ -1,12 +1,12 @@
 From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.simpful: set MPLBACKEND=Agg, unbreak on darwin
-Date: Tue, 01 Dec 2026 08:58:19 +0000
-Message-ID: <596021.patch.4ba1bc4f6f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.trytond: unbreak on darwin
+Date: Tue, 01 Dec 2026 08:58:20 +0000
+Message-ID: <596021.patch.0afd8e4d2c30@nixpkgs.nixlore.dev>
 In-Reply-To: <596021@nixpkgs.nixlore.dev>
 References: <596021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021/commits/4ba1bc4f6f4cf025bee689433637014ab866d75c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021/commits/0afd8e4d2c30d5ca649a4aa112009c4948528c49
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Crush:copilot/gemini-4-neon
 ---
- pkgs/development/python-modules/simpful/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trytond/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simpful/default.nix b/pkgs/development/python-modules/simpful/default.nix
-index 2891c51f370d..98145b1976e7 100644
---- a/pkgs/development/python-modules/simpful/default.nix
-+++ b/pkgs/development/python-modules/simpful/default.nix
+diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
+index 6185b1f55f03..272332034bd5 100644
+--- a/pkgs/development/python-modules/trytond/default.nix
++++ b/pkgs/development/python-modules/trytond/default.nix
 @@ -1,6 +1,5 @@
  {
    lib,
 -  stdenv,
    buildPythonPackage,
-   fetchFromGitHub,
-   matplotlib,
-@@ -44,6 +43,9 @@ buildPythonPackage rec {
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
- 
-+  # Avoid probing GUI backends in headless sandbox
-+  env.MPLBACKEND = "Agg";
-+
-   pythonImportsCheck = [ "simpful" ];
- 
-   meta = {
-@@ -52,6 +54,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/aresio/simpful/releases/tag/${version}";
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
+   fetchPypi,
+   setuptools,
+@@ -96,7 +95,6 @@ buildPythonPackage (finalAttrs: {
+     homepage = "http://www.tryton.org/";
+     changelog = "https://foss.heptapod.net/tryton/tryton/-/blob/trytond-${finalAttrs.version}/trytond/CHANGELOG?ref_type=tags";
+     license = lib.licenses.gpl3Plus;
 -    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+     maintainers = with lib.maintainers; [
+       udono
+       johbo
