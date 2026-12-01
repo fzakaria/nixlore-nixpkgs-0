@@ -1,27 +1,64 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-mcp: init at 0.7.0
-Date: Wed, 09 Dec 2026 13:16:49 +0000
-Message-ID: <596104.rc4857044636@nixpkgs.nixlore.dev>
-In-Reply-To: <596104.rc4856623298@nixpkgs.nixlore.dev>
-References: <596104@nixpkgs.nixlore.dev> <596104.rc4856623298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] various: unbreak packages on darwin (4/8)
+Date: Tue, 01 Dec 2026 14:04:12 +0000
+Message-ID: <596122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596104#discussion_r4857044636
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596122
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperlessMCP/package.nix b/pkgs/by-name/pa/paperlessMCP/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    owner = "barryw";
-> +    repo = "PaperlessMCP";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-16r4TB61hrRVQNl6XtPoz72SfBgVo2YRL+9q580Gd7Y=";
-> +  };
-> +
-> +  doCheck = true;
-> +  # The `versionCheckHook` is not possible because there is no cli
+Tracking #580596
 
-done
+Unbreak on `aarch64-darwin`:
+- `freenukum`
+- `jfsw`
+- `sanjuuni`
+- `x16.rom`
+- `motion`
+- `muso`
+- `navidrome` (`navidrome-unwrapped`: `__darwinAllowLocalNetworking = true`; `navidrome`: remove symlink before `makeWrapper`)
+
+Local verification (`aarch64-darwin`):
+- Rebuilt all 7 packages with `--option sandbox relaxed` and passed `nixpkgs-review --option sandbox relaxed` (7/7)
+- Smoke-tested built outputs (`sanjuuni --help`, `motion -h`, `muso --version`, `navidrome --version`, `x16.rom` ROM image) and verified `otool -L`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596122
+base-commit: 20069362589070e5090d4e6947f8d981af2b2865
