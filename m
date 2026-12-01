@@ -1,15 +1,17 @@
-From: "Aras14HD" <Aras14HD@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/automx2: add domains option
-Date: Sat, 28 Nov 2026 12:10:23 +0000
-Message-ID: <583994.c7239043090@nixpkgs.nixlore.dev>
-In-Reply-To: <583994@nixpkgs.nixlore.dev>
-References: <583994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] prismlauncher: add sdl3 to wrapper
+Date: Tue, 01 Dec 2026 13:36:07 +0000
+Message-ID: <584051.r6132311507@nixpkgs.nixlore.dev>
+In-Reply-To: <584051@nixpkgs.nixlore.dev>
+References: <584051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583994#issuecomment-7239043090
-X-GitHub-Login: Aras14HD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584051#pullrequestreview-6132311507
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a new PR #594550 (from same branch) as this PR doesn't seem to register the changes at all.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
