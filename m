@@ -1,39 +1,30 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umami: update to nodejs_26
-Date: Tue, 01 Dec 2026 07:55:24 +0000
-Message-ID: <595997.patch.22935fa4cfd4@nixpkgs.nixlore.dev>
-In-Reply-To: <595997@nixpkgs.nixlore.dev>
-References: <595997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: 0.52.0 -> 0.53.0
+Date: Tue, 01 Dec 2026 07:58:03 +0000
+Message-ID: <595971.c7304704425@nixpkgs.nixlore.dev>
+In-Reply-To: <595971@nixpkgs.nixlore.dev>
+References: <595971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595997/commits/22935fa4cfd4a71d0a26a9ca377d6d0f240aae70
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595971#issuecomment-7304704425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umami/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
-index 6c1d1e458748..d8c32e4fcdbe 100644
---- a/pkgs/by-name/um/umami/package.nix
-+++ b/pkgs/by-name/um/umami/package.nix
-@@ -7,7 +7,7 @@
-   inter,
-   makeWrapper,
-   nixosTests,
--  nodejs,
-+  nodejs_26,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpmBuildHook,
-@@ -23,6 +23,7 @@
- }:
- let
-   pnpm = pnpm_12;
-+  nodejs = nodejs_26;
- 
-   sources = lib.importJSON ./sources.json;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
