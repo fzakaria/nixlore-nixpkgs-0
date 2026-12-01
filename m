@@ -1,17 +1,54 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.mautrix: 0.21.1 -> 0.21.2
-Date: Tue, 01 Dec 2026 09:11:51 +0000
-Message-ID: <596007.r6128201302@nixpkgs.nixlore.dev>
-In-Reply-To: <596007@nixpkgs.nixlore.dev>
-References: <596007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: unbreak packages on darwin (1/8)
+Date: Tue, 01 Dec 2026 09:14:12 +0000
+Message-ID: <596021.c7306407707@nixpkgs.nixlore.dev>
+In-Reply-To: <596021@nixpkgs.nixlore.dev>
+References: <596021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596007#pullrequestreview-6128201302
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596021#issuecomment-7306407707
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 596021 -p python3Packages.hmmlearn -p python3Packages.kestra -p python3Packages.matplotlib-venn -p python3Packages.pyhanko -p python3Packages.pypass -p python3Packages.pysmbc -p python3Packages.simpful -p python3Packages.trytond -p maigret -p zim`
+Commit: [`7ca9a03181e587971358c80a1b15c3e5227eb35f`](https://github.com/NixOS/nixpkgs/commit/7ca9a03181e587971358c80a1b15c3e5227eb35f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ca9a03181e587971358c80a1b15c3e5227eb35f..pull/596021/head))
+Merge: [`ad6182510d2dfb5f548d6cb377cceacbc9f99f40`](https://github.com/NixOS/nixpkgs/commit/ad6182510d2dfb5f548d6cb377cceacbc9f99f40)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/46614100491/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 10 packages built:
+
+- python3Packages.kestra
+- python3Packages.matplotlib-venn
+- python3Packages.pyhanko
+- maigret
+- python3Packages.pypass
+- python3Packages.simpful
+- python3Packages.pysmbc
+- python3Packages.trytond
+- zim
+- python3Packages.hmmlearn
+
+---
+### `aarch64-linux`
+:white_check_mark: 10 packages built:
+
+- python3Packages.kestra
+- python3Packages.matplotlib-venn
+- python3Packages.pyhanko
+- python3Packages.pypass
+- python3Packages.pysmbc
+- maigret
+- python3Packages.simpful
+- python3Packages.trytond
+- zim
+- python3Packages.hmmlearn
