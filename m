@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] umami: update to nodejs_26
-Date: Tue, 01 Dec 2026 12:46:52 +0000
-Message-ID: <596093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umami: update to nodejs_26
+Date: Tue, 01 Dec 2026 12:46:53 +0000
+Message-ID: <596093.patch.c29d5ce723aa@nixpkgs.nixlore.dev>
+In-Reply-To: <596093@nixpkgs.nixlore.dev>
+References: <596093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596093/commits/c29d5ce723aa450c9cc9dbd2317e47454e0a3b70
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595997.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 22935fa4cfd4a71d0a26a9ca377d6d0f240aae70)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596093
-base-commit: ee0c1b527ee0b34ec35dc33d1a40730da7dc01b9
+ pkgs/by-name/um/umami/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index 6c1d1e458748..d8c32e4fcdbe 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -7,7 +7,7 @@
+   inter,
+   makeWrapper,
+   nixosTests,
+-  nodejs,
++  nodejs_26,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pnpmBuildHook,
+@@ -23,6 +23,7 @@
+ }:
+ let
+   pnpm = pnpm_12;
++  nodejs = nodejs_26;
+ 
+   sources = lib.importJSON ./sources.json;
+ 
