@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-pomodoro: 0.28.1 -> 1.1.1
-Date: Tue, 01 Dec 2026 18:53:41 +0000
-Message-ID: <521258.merged.1796151221@nixpkgs.nixlore.dev>
-In-Reply-To: <521258@nixpkgs.nixlore.dev>
-References: <521258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
+Date: Tue, 01 Dec 2026 19:39:47 +0000
+Message-ID: <521260.c7323193896@nixpkgs.nixlore.dev>
+In-Reply-To: <521260@nixpkgs.nixlore.dev>
+References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521258
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-7323193896
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97a752694118457a3a29ab1100feb6a8a8aeb90c.
+I think we're missing a changelog entry for this?
