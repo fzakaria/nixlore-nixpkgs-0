@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartgit: 26.1.059 -> 26.2.027
-Date: Tue, 01 Dec 2026 08:26:13 +0000
-Message-ID: <596009.patch.c3aeab23ab30@nixpkgs.nixlore.dev>
-In-Reply-To: <596009@nixpkgs.nixlore.dev>
-References: <596009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: update to nodejs_26
+Date: Tue, 01 Dec 2026 08:29:03 +0000
+Message-ID: <595997.c7305377770@nixpkgs.nixlore.dev>
+In-Reply-To: <595997@nixpkgs.nixlore.dev>
+References: <595997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596009/commits/c3aeab23ab3033d144608b80b8885df7c33818dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595997#issuecomment-7305377770
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smartgit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sm/smartgit/package.nix b/pkgs/by-name/sm/smartgit/package.nix
-index 7424cc584399..7abc49aa4916 100644
---- a/pkgs/by-name/sm/smartgit/package.nix
-+++ b/pkgs/by-name/sm/smartgit/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "smartgit";
--  version = "26.1.059";
-+  version = "26.2.027";
- 
-   src = fetchurl {
-     url = "https://download.smartgit.dev/smartgit/smartgit-${
-       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-     }-no-git-linux-amd64.tar.gz";
--    hash = "sha256-eVBRogdS9BbSxIb8F97fws4R504PEQpObns5k15hui8=";
-+    hash = "sha256-xabytmFLXAfJMcGnXLi7LLleyI7fR/5bpwbXjrbMFVQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 595997 --package nixosTests.umami`
+Commit: `22935fa4cfd4a71d0a26a9ca377d6d0f240aae70`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.umami
