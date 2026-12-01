@@ -1,28 +1,18 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Wed, 18 Nov 2026 15:25:57 +0000
-Message-ID: <587981.rc4616416826@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 23:35:33 +0000
+Message-ID: <587981.rc4762578360@nixpkgs.nixlore.dev>
 In-Reply-To: <587981.patch.320875c76dee@nixpkgs.nixlore.dev>
 References: <587981@nixpkgs.nixlore.dev> <587981.patch.320875c76dee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4616416826
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4762578360
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118152557.RAqOxIegDK4Eo2hDF-SDiHjnZcXYslMvGXRbaPzWqZ8@z>
+Message-ID: <20261201233533.ICHoWzep1x5oCcZDA6QQESW2YVGq_jk9SoFXZtHWW8g@z>
 
-> diff --git a/nixos/modules/services/networking/playit.nix b/nixos/modules/services/networking/playit.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +      default = false;
-> +      description = ''
-> +        Whether to enable the playit agent, which tunnels local game servers to the internet.
-> +
-> +        Tunnels and their public addresses are configured on the
-> +        [playit.gg website](https://playit.gg/account/tunnels), not in this module.
-> +      '';
-> +    };
+> diff --git a/nixos/tests/playit.nix b/nixos/tests/playit.nix
 
-Maybe `enable = lib.mkEnableOption`
+Don't we only test the mock here?
