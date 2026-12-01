@@ -1,30 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcrw: 0.42.1 -> 0.49.5
-Date: Tue, 01 Dec 2026 10:16:22 +0000
-Message-ID: <595899.c7307932444@nixpkgs.nixlore.dev>
-In-Reply-To: <595899@nixpkgs.nixlore.dev>
-References: <595899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet-refresh: 3.0.47 -> 3.0.48
+Date: Tue, 01 Dec 2026 10:24:08 +0000
+Message-ID: <595877.c7308135649@nixpkgs.nixlore.dev>
+In-Reply-To: <595877@nixpkgs.nixlore.dev>
+References: <595877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595899#issuecomment-7307932444
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595877#issuecomment-7308135649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 595899`
-Commit: [`dada0cf47848245eb972e6dfa28786c76985dc78`](https://github.com/NixOS/nixpkgs/commit/dada0cf47848245eb972e6dfa28786c76985dc78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dada0cf47848245eb972e6dfa28786c76985dc78..pull/595899/head))
-Merge: [`825bcfc1868986edbb4d3f225cd813bfbfb20bf7`](https://github.com/NixOS/nixpkgs/commit/825bcfc1868986edbb4d3f225cd813bfbfb20bf7)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46614721894/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- fastcrw
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
