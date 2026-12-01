@@ -1,33 +1,55 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.Euterpea: allow random > 1.3, PortMidi == 0.2.0.1
-Date: Tue, 01 Dec 2026 08:30:32 +0000
-Message-ID: <596010.patch.1271a28ce907@nixpkgs.nixlore.dev>
-In-Reply-To: <596010@nixpkgs.nixlore.dev>
-References: <596010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] scx.rustscheds: link only std's rust-src crates, remap rustc paths
+Date: Tue, 01 Dec 2026 08:32:21 +0000
+Message-ID: <596011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596010/commits/1271a28ce907c48ccc4bdb38f5a65abd66985015
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596011
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+-Zbuild-std only needs the 30 crates vendored under rust-src's library (19 MiB). Previously the whole rust vendor tree (1900 crates, 2.4 GiB) was copied into the cargo registry; symlink the library vendored crates that cargo didn't already provide instead.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7e4840d703b8..3d57167d3519 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3195,6 +3195,10 @@ with haskellLib;
-   # Needs to be fixed upstream
-   haskore = dontCheck (doJailbreak super.haskore);
- 
-+  # Allow containers >= 0.6 https://github.com/Euterpea/Euterpea2/issues/72
-+  # Allow PortMidi == 0.2.0.1 https://github.com/Euterpea/Euterpea2/issues/73
-+  Euterpea = doJailbreak super.Euterpea;
-+
-   # 2025-07-10: Hackage release is outdated, https://github.com/portnov/libssh2-hs/issues/77
-   libssh2 = overrideSrc {
-     version = "0.2.0.9-unstable-2025-04-03";
+Also remap the sysroot and rust-src store paths to /rustc via NIX_RUSTFLAGS, so they aren't embedded in the output and the removeReferencesTo postFixup becomes unnecessary.
+
+Assisted-by: omp: DeepSeek V4.1 Flash 1017
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596011
+base-commit: c7710a8636a629902210e21c9857f4f1a5a3f69a
