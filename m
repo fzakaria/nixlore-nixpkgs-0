@@ -1,12 +1,12 @@
 From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] cddl: add pstore gem
-Date: Tue, 01 Dec 2026 15:05:28 +0000
-Message-ID: <596139.patch.1f4e6649535f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] cddlc: add ostruct gem
+Date: Tue, 01 Dec 2026 15:05:29 +0000
+Message-ID: <596139.patch.96ec1212ca9e@nixpkgs.nixlore.dev>
 In-Reply-To: <596139@nixpkgs.nixlore.dev>
 References: <596139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/1f4e6649535f57874cf0c118de59b0e6325dc3d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596139/commits/96ec1212ca9e0e405943cea2083e7b0cfb1264b0
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/cd/cddl/Gemfile      |  1 +
- pkgs/by-name/cd/cddl/Gemfile.lock |  2 ++
- pkgs/by-name/cd/cddl/gemset.nix   | 10 ++++++++++
+ pkgs/by-name/cd/cddlc/Gemfile      |  1 +
+ pkgs/by-name/cd/cddlc/Gemfile.lock |  2 ++
+ pkgs/by-name/cd/cddlc/gemset.nix   | 10 ++++++++++
  3 files changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/cd/cddl/Gemfile b/pkgs/by-name/cd/cddl/Gemfile
-index c6ecd4761427..4c52ab4f71fa 100644
---- a/pkgs/by-name/cd/cddl/Gemfile
-+++ b/pkgs/by-name/cd/cddl/Gemfile
-@@ -2,3 +2,4 @@ source 'https://rubygems.org'
- gem 'cddl'
- 
- gem "base64", "~> 0.2.0"
-+gem 'pstore'
-diff --git a/pkgs/by-name/cd/cddl/Gemfile.lock b/pkgs/by-name/cd/cddl/Gemfile.lock
-index 3e50a9115688..06a2e1733768 100644
---- a/pkgs/by-name/cd/cddl/Gemfile.lock
-+++ b/pkgs/by-name/cd/cddl/Gemfile.lock
-@@ -30,6 +30,7 @@ GEM
-     json_pure (2.8.1)
+diff --git a/pkgs/by-name/cd/cddlc/Gemfile b/pkgs/by-name/cd/cddlc/Gemfile
+index 3cc0760bb2fc..994bbb76ace1 100644
+--- a/pkgs/by-name/cd/cddlc/Gemfile
++++ b/pkgs/by-name/cd/cddlc/Gemfile
+@@ -1,2 +1,3 @@
+ source 'https://rubygems.org'
+ gem 'cddlc'
++gem 'ostruct'
+diff --git a/pkgs/by-name/cd/cddlc/Gemfile.lock b/pkgs/by-name/cd/cddlc/Gemfile.lock
+index c3555056711f..a8573ae6bb6f 100644
+--- a/pkgs/by-name/cd/cddlc/Gemfile.lock
++++ b/pkgs/by-name/cd/cddlc/Gemfile.lock
+@@ -5,6 +5,7 @@ GEM
+       neatjson (~> 0.10)
+       treetop (~> 1)
      neatjson (0.10.5)
++    ostruct (0.6.3)
      polyglot (0.3.5)
-+    pstore (0.3.0)
-     regexp-examples (1.5.1)
-     scanf (1.0.0)
      treetop (1.6.14)
-@@ -41,6 +42,7 @@ PLATFORMS
+       polyglot (~> 0.3)
+@@ -14,6 +15,7 @@ PLATFORMS
+ 
  DEPENDENCIES
-   base64 (~> 0.2.0)
-   cddl
-+  pstore
+   cddlc
++  ostruct
  
  BUNDLED WITH
-    2.6.6
-diff --git a/pkgs/by-name/cd/cddl/gemset.nix b/pkgs/by-name/cd/cddl/gemset.nix
-index 79a423bc148a..70d35b38f2d1 100644
---- a/pkgs/by-name/cd/cddl/gemset.nix
-+++ b/pkgs/by-name/cd/cddl/gemset.nix
-@@ -158,6 +158,16 @@
+    2.6.9
+diff --git a/pkgs/by-name/cd/cddlc/gemset.nix b/pkgs/by-name/cd/cddlc/gemset.nix
+index 997b4c7cabcf..85d10f440f4c 100644
+--- a/pkgs/by-name/cd/cddlc/gemset.nix
++++ b/pkgs/by-name/cd/cddlc/gemset.nix
+@@ -23,6 +23,16 @@
      };
-     version = "0.3.5";
+     version = "0.10.5";
    };
-+  pstore = {
++  ostruct = {
 +    groups = [ "default" ];
 +    platforms = [ ];
 +    source = {
 +      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0agqg0p9ipg3hkxjmsyz4j8lmjn53z8f3rfxhwsrpff8rmbqv24p";
++      sha256 = "04nrir9wdpc4izqwqbysxyly8y7hsfr4fsv69rw91lfi9d5fv8lm";
 +      type = "gem";
 +    };
-+    version = "0.3.0";
++    version = "0.6.3";
 +  };
-   regexp-examples = {
+   polyglot = {
      groups = [ "default" ];
      platforms = [ ];
