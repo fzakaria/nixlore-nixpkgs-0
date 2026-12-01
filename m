@@ -1,27 +1,40 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pg_jsonschema: init at 0.3.4
-Date: Tue, 01 Dec 2026 09:02:20 +0000
-Message-ID: <595493.rc4751571164@nixpkgs.nixlore.dev>
-In-Reply-To: <595493.rc4751030149@nixpkgs.nixlore.dev>
-References: <595493@nixpkgs.nixlore.dev> <595493.rc4751030149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] w3m: use /etc as the sysconfdir; nixos/w3m: init
+Date: Tue, 01 Dec 2026 09:49:53 +0000
+Message-ID: <595488.rc4752126643@nixpkgs.nixlore.dev>
+In-Reply-To: <595488.patch.0b92d48bbe50@nixpkgs.nixlore.dev>
+References: <595488@nixpkgs.nixlore.dev> <595488.patch.0b92d48bbe50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595493#discussion_r4751571164
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595488#discussion_r4752126643
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-> @@ -119,6 +120,14 @@ lib.extendMkDerivation {
+> diff --git a/nixos/modules/programs/w3m.nix b/nixos/modules/programs/w3m.nix
+> @@ -0,0 +1,54 @@
 > [...]
+> +  lib,
+> +  ...
+> +}:
 > +
-> +        # pgrx >= 0.20 refuses to build with stdenv's -frandom-seed
-> +        read -ra bindgenArgs <<< "$BINDGEN_EXTRA_CLANG_ARGS"
-> +        BINDGEN_EXTRA_CLANG_ARGS=
-> +        for arg in "''${bindgenArgs[@]}"; do
-> +          [[ $arg == -frandom-seed=* ]] || BINDGEN_EXTRA_CLANG_ARGS+="$arg "
-> +        done
-> +        export BINDGEN_EXTRA_CLANG_ARGS
+> +let
+> +  cfg = config.programs.w3m;
+> +
+> +  settingsFormat = lib.generators.keyValue {
 
-opened a PR upstream
+Almost 😅  The module doesn't work locally with this syntax.
+
+```
+  settingsFormat = pkgs.formats.keyValue {
+    mkKeyValue = lib.generators.mkKeyValueDefault {
+      mkValueString =
+        value:
+        if lib.isBool value then
+          if value then "1" else "0"
+        else
+          lib.generators.mkValueStringDefault { } value;
+    } " ";
+  };
+```
