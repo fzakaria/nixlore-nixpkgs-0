@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale-gui: modernize
-Date: Tue, 01 Dec 2026 12:35:50 +0000
-Message-ID: <595656.merged.1796128550@nixpkgs.nixlore.dev>
-In-Reply-To: <595656@nixpkgs.nixlore.dev>
-References: <595656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.VSTlib: init at 2.15.1
+Date: Tue, 01 Dec 2026 12:38:35 +0000
+Message-ID: <595641.c7311434391@nixpkgs.nixlore.dev>
+In-Reply-To: <595641@nixpkgs.nixlore.dev>
+References: <595641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595656
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595641#issuecomment-7311434391
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf80d9ca9a15f81aa2e884c36e672f6d099a63e9.
+I'd prefer x86 only for now and hopefully https://github.com/PrincetonUniversity/VST/pull/884 is part of the next release. What do you think?
