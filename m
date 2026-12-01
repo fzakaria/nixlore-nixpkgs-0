@@ -1,30 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-go: 1.9.6 -> 1.9.7
-Date: Tue, 01 Dec 2026 09:25:08 +0000
-Message-ID: <595895.c7306671985@nixpkgs.nixlore.dev>
-In-Reply-To: <595895@nixpkgs.nixlore.dev>
-References: <595895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.9.dev15 -> 1.9.dev25
+Date: Tue, 01 Dec 2026 09:27:19 +0000
+Message-ID: <595845.c7306724552@nixpkgs.nixlore.dev>
+In-Reply-To: <595845@nixpkgs.nixlore.dev>
+References: <595845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595895#issuecomment-7306671985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595845#issuecomment-7306724552
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paepckehh wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 595845`
+Commit: [`f39125cafc6babc5152a49b812e3483735cc03d7`](https://github.com/NixOS/nixpkgs/commit/f39125cafc6babc5152a49b812e3483735cc03d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f39125cafc6babc5152a49b812e3483735cc03d7..pull/595845/head))
+Merge: [`466e36a4907be26d42b7562394a0672969cb261b`](https://github.com/NixOS/nixpkgs/commit/466e36a4907be26d42b7562394a0672969cb261b)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46615566700/attempts/1
+
+Download packages from cache:
+
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/2fahncfl2xsmvpg0cgybqai8si2ynnzy-python3.14-python-sat-1.9.dev25-dist \
+  /nix/store/1slpc0hbmi0cw309brjlpwmz9d5li2nd-python3.14-python-sat-1.9.dev25 \
+  /nix/store/dgxlbj9b4cy3al6nl4b26zw0svfmmzmr-python3.13-python-sat-1.9.dev25-dist \
+  /nix/store/hazhwvzgjdbni85smjbiya92z4h6j1vq-python3.13-python-sat-1.9.dev25
+```
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- portmod
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-sat
+- python314Packages.python-sat
