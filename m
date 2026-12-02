@@ -1,53 +1,100 @@
-From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
+From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra-extensions.kuna: init at 1.1000
-Date: Wed, 02 Dec 2026 17:40:44 +0000
-Message-ID: <596723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra-extensions.kuna: init at 1.1000
+Date: Wed, 02 Dec 2026 17:40:45 +0000
+Message-ID: <596723.patch.4d670975f793@nixpkgs.nixlore.dev>
+In-Reply-To: <596723@nixpkgs.nixlore.dev>
+References: <596723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596723/commits/4d670975f7931af348150289a2c03bc83900c851
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Kuna as an optional decompiler backend for Ghidra.
-
-AI disclosure: This contribution and pull request description were prepared with OpenAI Codex (GPT-6). I reviewed and tested the resulting changes and take responsibility for them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596723
-base-commit: 0ad9fb88e1c1ce715d1b0b2ea73b02074eb3a87c
+ pkgs/by-name/gh/ghidra/extensions.nix         |  3 ++
+ .../gh/ghidra/extensions/kuna/default.nix     | 52 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/gh/ghidra/extensions/kuna/default.nix
+
+diff --git a/pkgs/by-name/gh/ghidra/extensions.nix b/pkgs/by-name/gh/ghidra/extensions.nix
+index 8f6c203870d0..74562c865cfb 100644
+--- a/pkgs/by-name/gh/ghidra/extensions.nix
++++ b/pkgs/by-name/gh/ghidra/extensions.nix
+@@ -3,6 +3,7 @@
+   newScope,
+   callPackage,
+   ghidra,
++  kuna,
+ }:
+ 
+ lib.makeScope newScope (self: {
+@@ -29,6 +30,8 @@ lib.makeScope newScope (self: {
+ 
+   kaiju = self.callPackage ./extensions/kaiju { };
+ 
++  kuna = self.callPackage ./extensions/kuna { inherit kuna; };
++
+   lightkeeper = self.callPackage ./extensions/lightkeeper { };
+ 
+   machinelearning = self.callPackage ./extensions/machinelearning { inherit ghidra; };
+diff --git a/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix b/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix
+new file mode 100644
+index 000000000000..d9b168a42db0
+--- /dev/null
++++ b/pkgs/by-name/gh/ghidra/extensions/kuna/default.nix
+@@ -0,0 +1,52 @@
++{
++  stdenv,
++  rustPlatform,
++  buildGhidraExtension,
++  kuna,
++}:
++let
++  ghidraPlatforms = {
++    x86_64-linux = "linux_x86_64";
++    aarch64-linux = "linux_arm_64";
++    aarch64-darwin = "mac_arm_64";
++  };
++
++  backend = rustPlatform.buildRustPackage {
++    pname = "kuna-ghidra";
++    inherit (kuna)
++      version
++      src
++      cargoDeps
++      cargoRoot
++      buildAndTestSubdir
++      ;
++
++    env.KUNA_VERSION = kuna.version;
++    cargoBuildFlags = [
++      "-p"
++      "kuna-ghidra"
++    ];
++    doCheck = false;
++    meta.mainProgram = "kuna_ghidra";
++  };
++in
++buildGhidraExtension (finalAttrs: {
++  pname = "kuna-decompiler";
++  inherit (kuna) version src;
++  sourceRoot = "${kuna.src.name}/integrations/ghidra/KunaDecompiler";
++
++  preBuild = ''
++    # The plugin resolves its backend by the upstream Gradle module name.
++    substituteInPlace settings.gradle \
++      --replace-fail 'rootProject.name = "${finalAttrs.pname}"' ""
++
++    install -Dm755 ${backend}/bin/kuna_ghidra \
++      os/${ghidraPlatforms.${stdenv.hostPlatform.system}}/kuna_ghidra
++  '';
++
++  meta = {
++    description = "Alternative native decompiler backend for Ghidra";
++    inherit (kuna.meta) homepage license maintainers;
++    platforms = builtins.attrNames ghidraPlatforms;
++  };
++})
