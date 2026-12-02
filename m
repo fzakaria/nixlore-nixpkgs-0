@@ -1,23 +1,15 @@
-From: "MunsMan" <MunsMan@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] martin: adding darwin support
-Date: Wed, 02 Dec 2026 09:08:41 +0000
-Message-ID: <594959.rc4767129372@nixpkgs.nixlore.dev>
-In-Reply-To: <594959.rc4745754872@nixpkgs.nixlore.dev>
-References: <594959@nixpkgs.nixlore.dev> <594959.rc4745754872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: change source to use new supported fork
+Date: Wed, 02 Dec 2026 09:18:08 +0000
+Message-ID: <594969.c7340679802@nixpkgs.nixlore.dev>
+In-Reply-To: <594969@nixpkgs.nixlore.dev>
+References: <594969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959#discussion_r4767129372
-X-GitHub-Login: MunsMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594969#issuecomment-7340679802
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/martin/package.nix b/pkgs/by-name/ma/martin/package.nix
-> @@ -93,6 +93,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      postgresqlTestHook
->    ];
->  
-> +  preCheck = ''
-> +    export MARTIN_BIN="$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/release/martin"
-
-Yes, that is a good idea. Didn't knew about this variable.
+@GideonBear, I kinda feel the same, I pulled the trigger on making a PR 'cause, even if this fork gets unmaintained tomorrow, it at least merged fixes for several problems in the og repo (which is already unmaintained). I checked the other forks and they all add a gazillion features that seam scary to me, at least this one is mostly fixes, most of them, PRs from the og repo.
