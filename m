@@ -1,51 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fallout{,2}-ce: add darwin support
-Date: Wed, 02 Dec 2026 06:20:11 +0000
-Message-ID: <596445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fpattern: enable on darwin
+Date: Wed, 02 Dec 2026 06:20:12 +0000
+Message-ID: <596445.patch.915ff72b64c5@nixpkgs.nixlore.dev>
+In-Reply-To: <596445@nixpkgs.nixlore.dev>
+References: <596445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596445/commits/915ff72b64c5dc7ef569634331d7b1aa6d628cfa
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added darwin support to `fallout-ce`, `fallout2-ce` and `fpattern` and added myself as maintainer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596445
-base-commit: b8390f3b8081f0e6f655b00c9a9e15e2402b71e3
+ pkgs/by-name/fp/fpattern/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fp/fpattern/package.nix b/pkgs/by-name/fp/fpattern/package.nix
+index da3d51708413..cb0322eecbf8 100644
+--- a/pkgs/by-name/fp/fpattern/package.nix
++++ b/pkgs/by-name/fp/fpattern/package.nix
+@@ -27,6 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Filename pattern matching library functions for DOS, Windows, and Unix";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hughobrien ];
+-    platforms = with lib.platforms; linux;
++    platforms = lib.platforms.unix;
+   };
+ })
