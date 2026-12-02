@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plamo-translate: init at 1.2.1
-Date: Wed, 02 Dec 2026 21:14:54 +0000
-Message-ID: <592373.c7359007354@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 21:15:32 +0000
+Message-ID: <592373.c7359022302@nixpkgs.nixlore.dev>
 In-Reply-To: <592373@nixpkgs.nixlore.dev>
 References: <592373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592373#issuecomment-7359007354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592373#issuecomment-7359022302
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 592373`
 Commit: [`40fbef6560537dad082866cfd3760ba0edbb3933`](https://github.com/NixOS/nixpkgs/commit/40fbef6560537dad082866cfd3760ba0edbb3933) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40fbef6560537dad082866cfd3760ba0edbb3933..pull/592373/head))
 Merge: [`56813b60ba1349ff6000d7867a0c1ec1ade19d9f`](https://github.com/NixOS/nixpkgs/commit/56813b60ba1349ff6000d7867a0c1ec1ade19d9f)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46971644218/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/46971956651/attempts/1
 
 ---
 ### `x86_64-linux`
