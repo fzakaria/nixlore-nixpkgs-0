@@ -1,55 +1,39 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_h2o:_2.3.0-rolling-2026-11-14_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-12-02?=
-Date: Wed, 02 Dec 2026 08:05:50 +0000
-Message-ID: <596475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_h2o:_2.3.0-rolling-2026-11-14_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-12-02?=
+Date: Wed, 02 Dec 2026 08:05:51 +0000
+Message-ID: <596475.patch.9e8f1c718c13@nixpkgs.nixlore.dev>
+In-Reply-To: <596475@nixpkgs.nixlore.dev>
+References: <596475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596475/commits/9e8f1c718c130149c9f691e4b1ef33f466487687
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally release cadences are back at a trickle unlike the prior 2 months of bug/security squashing.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596475
-base-commit: c4948fe0e171935cb800895011bbd0da83344a3c
+ pkgs/by-name/h2/h2o/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
+index 53e673cf7aa7..3a388fb4a61d 100644
+--- a/pkgs/by-name/h2/h2o/package.nix
++++ b/pkgs/by-name/h2/h2o/package.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "h2o";
+-  version = "2.3.0-rolling-2026-11-14";
++  version = "2.3.0-rolling-2026-12-02";
+ 
+   src = fetchFromGitHub {
+     owner = "h2o";
+     repo = "h2o";
+-    rev = "d3e43fcf00c3e6b17826b95d2d362d646185918a";
+-    hash = "sha256-XUiAVTLavgv7uJef9c/zYUzG9DzNdTD4epmaTdF1FPs=";
++    rev = "18a1f0f0d08eafc648af9373b088a364ed29e61b";
++    hash = "sha256-qKalxX1j1buoVHb+GxHvTk4ynNWCdZpHfyzZcZp7YQw=";
+   };
+ 
+   outputs = [
