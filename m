@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ua-generator: 2.1.9 -> 2.1.10
-Date: Wed, 02 Dec 2026 10:24:55 +0000
-Message-ID: <596544.patch.ffa22b365783@nixpkgs.nixlore.dev>
-In-Reply-To: <596544@nixpkgs.nixlore.dev>
-References: <596544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.avahi: fix build
+Date: Wed, 02 Dec 2026 10:27:27 +0000
+Message-ID: <596538.c7342497114@nixpkgs.nixlore.dev>
+In-Reply-To: <596538@nixpkgs.nixlore.dev>
+References: <596538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596544/commits/ffa22b365783949111ab15c65693601354a27b4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596538#issuecomment-7342497114
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ua-generator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ua-generator/default.nix b/pkgs/development/python-modules/ua-generator/default.nix
-index 62564f3736f8..963973a63415 100644
---- a/pkgs/development/python-modules/ua-generator/default.nix
-+++ b/pkgs/development/python-modules/ua-generator/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ua-generator";
--  version = "2.1.9";
-+  version = "2.1.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iamdual";
-     repo = "ua-generator";
-     tag = finalAttrs.version;
--    hash = "sha256-bqiln1ikupG3aacxEz+0OAczYl6Au378IJx7iuisLUo=";
-+    hash = "sha256-ocUxujPvzZNJlG2voNThYYF1sPqhoBl+QxB+1FYskXk=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596538`
+Commit: `c0ab872f63771bdeff65308a0a93bfa0456b3e2e`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.avahi
+- python313Packages.avahi
