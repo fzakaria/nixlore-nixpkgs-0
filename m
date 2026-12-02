@@ -1,33 +1,51 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.testpath: don't attempt removing binary blobs twice
-Date: Wed, 02 Dec 2026 11:33:44 +0000
-Message-ID: <596565.patch.971e98c3d907@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] llvmPackages.{llvm,tblgen}: allow binary blobs in test inputs
+Date: Wed, 02 Dec 2026 11:33:45 +0000
+Message-ID: <596565.patch.2462491fab04@nixpkgs.nixlore.dev>
 In-Reply-To: <596565@nixpkgs.nixlore.dev>
 References: <596565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596565/commits/971e98c3d907a6cb4319e59d7a374b9eab4e5f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596565/commits/2462491fab0488ca28ed9a49ff0effad354b69e3
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/testpath/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/common/llvm/default.nix | 5 +++++
+ pkgs/development/compilers/llvm/common/tblgen.nix       | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
-index 887f92f32160..6f4e538a6a75 100644
---- a/pkgs/development/python-modules/testpath/default.nix
-+++ b/pkgs/development/python-modules/testpath/default.nix
-@@ -23,9 +23,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index 9328b051301e..f5f9e29ca117 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -122,6 +122,11 @@ stdenv.mkDerivation (
  
-   # exe are only required when testpath is used on windows
-   # https://github.com/jupyter/testpath/blob/de8ca59539eb23b9781e55848b7d2646c8c61df9/testpath/commands.py#L128
--  preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
--    rm testpath/cli-32.exe testpath/cli-64.exe
--  '';
-+  allowBinaryBlobPaths = lib.optionals stdenv.hostPlatform.isWindows [ "testpath/cli-*.exe" ];
+     sourceRoot = "${finalAttrs.src.name}/llvm";
  
-   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # Work around https://github.com/jupyter/testpath/issues/24
++    allowBinaryBlobPaths = [
++      "test/*/Inputs"
++      "unittests/*/Inputs"
++    ];
++
+     outputs = [
+       "out"
+       "lib"
+diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+index 3f35595491f1..e78764c92106 100644
+--- a/pkgs/development/compilers/llvm/common/tblgen.nix
++++ b/pkgs/development/compilers/llvm/common/tblgen.nix
+@@ -79,6 +79,11 @@ let
+ 
+     __structuredAttrs = true;
+ 
++    allowBinaryBlobPaths = [
++      "test/*/Inputs"
++      "unittests/*/Inputs"
++    ];
++
+     postPatch = ''
+       (
+         cd ../clang
