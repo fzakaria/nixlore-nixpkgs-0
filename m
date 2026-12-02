@@ -1,13 +1,13 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 2.7.1 -> 2.8.0
-Date: Wed, 02 Dec 2026 19:00:56 +0000
-Message-ID: <596691.c7355493784@nixpkgs.nixlore.dev>
-In-Reply-To: <596691@nixpkgs.nixlore.dev>
-References: <596691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iina: 1.5.0 -> 1.5.2
+Date: Wed, 02 Dec 2026 19:03:07 +0000
+Message-ID: <596760.c7355547568@nixpkgs.nixlore.dev>
+In-Reply-To: <596760@nixpkgs.nixlore.dev>
+References: <596760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596691#issuecomment-7355493784
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596760#issuecomment-7355547568
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 596691`
-Commit: [`c004b5e822970376821d5458457bbff31a1e1527`](https://github.com/NixOS/nixpkgs/commit/c004b5e822970376821d5458457bbff31a1e1527) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c004b5e822970376821d5458457bbff31a1e1527..pull/596691/head))
-Merge: [`51a916ab6871c6358abe44f91761d3eab48a83fc`](https://github.com/NixOS/nixpkgs/commit/51a916ab6871c6358abe44f91761d3eab48a83fc)
+Command: `nixpkgs-review pr 596760`
+Commit: [`568232d7a23ddebd8bac24b9ad1549f5b7fbe58a`](https://github.com/NixOS/nixpkgs/commit/568232d7a23ddebd8bac24b9ad1549f5b7fbe58a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/568232d7a23ddebd8bac24b9ad1549f5b7fbe58a..pull/596760/head))
+Merge: [`cf7153723339748b7698c00d170a9f86c2c1b9ae`](https://github.com/NixOS/nixpkgs/commit/cf7153723339748b7698c00d170a9f86c2c1b9ae)
 
-Triggered by @Jerryx0709 (208721712)
-Logs: https://github.com/Jerryx0709/nixpkgs-review-gha/actions/runs/46943197443/attempts/1
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/46945372046/attempts/1
 
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
+  ' \
+  /nix/store/qr0vihbil4sxk9gqd3q63iq2r69hp315-iina-1.5.2
+```
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = true)
 
-- proton-pass-cli
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- proton-pass-cli
+- iina
