@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 158.0.8127.88 -> 158.0.8127.107
-Date: Wed, 02 Dec 2026 00:08:19 +0000
-Message-ID: <596296.merged.1796170099@nixpkgs.nixlore.dev>
-In-Reply-To: <596296@nixpkgs.nixlore.dev>
-References: <596296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: 158.0.8127.88 -> 158.0.8127.107
+Date: Wed, 02 Dec 2026 00:08:52 +0000
+Message-ID: <596349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596296
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 497f84948a4143d26857a7f19d605578f57f643a.
+Bot-based backport to `release-26.05`, triggered by a label in #596296.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596349
+base-commit: 69c25fe8f773677eb68e9261b3671a8bfb32d625
