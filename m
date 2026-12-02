@@ -1,17 +1,19 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
-Date: Wed, 02 Dec 2026 06:34:25 +0000
-Message-ID: <596042.r6145854732@nixpkgs.nixlore.dev>
-In-Reply-To: <596042@nixpkgs.nixlore.dev>
-References: <596042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uradvd: clean up .git in src
+Date: Wed, 02 Dec 2026 07:00:20 +0000
+Message-ID: <596033.c7337660018@nixpkgs.nixlore.dev>
+In-Reply-To: <596033@nixpkgs.nixlore.dev>
+References: <596033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#pullrequestreview-6145854732
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596033#issuecomment-7337660018
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No, thank you.
+This controversial topic has been discussed at length once.
+I won't be touching it for your contribution count.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Please find somewhere else to help with your LLM.
