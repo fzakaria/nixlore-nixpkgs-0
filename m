@@ -1,45 +1,17 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-index-unwrapped: 0.1.11 -> 0.1.12
-Date: Wed, 02 Dec 2026 23:39:17 +0000
-Message-ID: <596853.patch.41dbf2c22160@nixpkgs.nixlore.dev>
-In-Reply-To: <596853@nixpkgs.nixlore.dev>
-References: <596853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyphen: 0.18.1 -> 0.19.0, fix meta.license
+Date: Wed, 02 Dec 2026 23:41:58 +0000
+Message-ID: <596848.r6161062445@nixpkgs.nixlore.dev>
+In-Reply-To: <596848@nixpkgs.nixlore.dev>
+References: <596848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596853/commits/41dbf2c22160f29097fcd172a172e37590d15c09
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596848#pullrequestreview-6161062445
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex:gpt-6.2-sol
----
- pkgs/by-name/ni/nix-index-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
-index d17784ddf517..fcd4ee532de7 100644
---- a/pkgs/by-name/ni/nix-index-unwrapped/package.nix
-+++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nix-index";
--  version = "0.1.11";
-+  version = "0.1.12";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "NixOS";
-     repo = "nix-index";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yl/acohrgP0C5w4eozNcWcpCGhmMMjFbzgHsKwXKw00=";
-+    hash = "sha256-PlKiItMXd3vvJ+cJ++qkv1x+/NLnJOfL8I6TiVue0eM=";
-   };
- 
--  cargoHash = "sha256-EJbNptLskphe+xfI8oQ0DVUx6y4dO52eeuPiG6FSQbI=";
-+  cargoHash = "sha256-5dc7AazqAnI0wwLTUS5slAP45cwJQMSVRYg6SBlnOao=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
