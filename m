@@ -1,17 +1,19 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgrouting: 4.0.2 -> 4.0.3
-Date: Wed, 02 Dec 2026 11:24:11 +0000
-Message-ID: <596449.r6149806775@nixpkgs.nixlore.dev>
-In-Reply-To: <596449@nixpkgs.nixlore.dev>
-References: <596449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typing-validation: 2.2.1 -> 2.3.0
+Date: Wed, 02 Dec 2026 11:33:34 +0000
+Message-ID: <596465.r6149930794@nixpkgs.nixlore.dev>
+In-Reply-To: <596465@nixpkgs.nixlore.dev>
+References: <596465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596449#pullrequestreview-6149806775
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596465#pullrequestreview-6149930794
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: steve-chavez <steve-chavez@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
