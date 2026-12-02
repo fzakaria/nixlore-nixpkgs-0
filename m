@@ -1,64 +1,86 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Supercolbat" <Supercolbat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.asyncssh: use finalAttrs
-Date: Wed, 02 Dec 2026 18:37:49 +0000
-Message-ID: <596748.patch.e282f2f2789b@nixpkgs.nixlore.dev>
-In-Reply-To: <596748@nixpkgs.nixlore.dev>
-References: <596748@nixpkgs.nixlore.dev>
+Subject: nerd-fonts.monaspace: typo causes font to install as "Monaspice"
+Date: Wed, 02 Dec 2026 18:39:06 +0000
+Message-ID: <596749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596748/commits/e282f2f2789b4e371c869def0a6446fbff8ad3f5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596749
+X-GitHub-Login: Supercolbat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncssh/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index d691bea83589..595ef16723a8 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -18,7 +18,7 @@
-   typing-extensions,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asyncssh";
-   version = "2.24.2";
-   pyproject = true;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ronf";
-     repo = "asyncssh";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
-   };
- 
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     openssl
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   patches = [
-     # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
-@@ -81,7 +81,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous SSHv2 Python client and server library";
-     homepage = "https://asyncssh.readthedocs.io/";
--    changelog = "https://github.com/ronf/asyncssh/blob/v${version}/docs/changes.rst";
-+    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
-     license =
-       with lib.licenses;
-       OR [
-@@ -90,4 +90,4 @@ buildPythonPackage rec {
-       ];
-     maintainers = [ ];
-   };
--}
-+})
+- Unstable (27.05)
+
+### Describe the bug
+
+When installing the Monaspace font with `pkgs.nerd-fonts.monaspace`, the font is renamed to Monaspice with an "i" instead of an "a". This doesn't happen when using `pkgs.monaspace`.
+
+This is the line where the renaming occurs: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/data/fonts/nerd-fonts/manifests/fonts.json#L399.
+
+### Steps to reproduce
+
+1. Apply this configuration and rebuild: `fonts.packages = [ pkgs.nerd-fonts.monaspace ];`
+2. `fc-list -v | grep Monaspace` will return no results
+3. `fc-list -v | grep Monaspice` does return results
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+The font should install as "Monaspace" instead of "Monaspice".
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.5, NixOS, 27.05 (Axolotl), 27.05.20261201.c555305`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `/nix/store/59pnz1gpkii5dk7yqicznp9b4rxcnp63-source`
+
+### Notify maintainers
+
+@doronbehar @rc-zb 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/596749
