@@ -1,15 +1,15 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesh-llm: skip flaky tests
-Date: Wed, 02 Dec 2026 18:32:10 +0000
-Message-ID: <594791.c7354751134@nixpkgs.nixlore.dev>
-In-Reply-To: <594791@nixpkgs.nixlore.dev>
-References: <594791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] COSMIC 1.12.0
+Date: Wed, 02 Dec 2026 19:06:46 +0000
+Message-ID: <594799.merged.1796238406@nixpkgs.nixlore.dev>
+In-Reply-To: <594799@nixpkgs.nixlore.dev>
+References: <594799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594791#issuecomment-7354751134
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594799
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @NixOS/cuda-maintainers since there are no default reviewers, I skipped the flaky upstream tests in mesh-llm and mdaniels5757 already got a green nixpkgs-review with --tests
+Merged into master as 86c6c4c083e16f0e4cb66c72607a89bc53f99696.
