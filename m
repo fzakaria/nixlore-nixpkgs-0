@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rapidfuzz: 3.14.6 -> 3.14.7
-Date: Wed, 02 Dec 2026 17:09:21 +0000
-Message-ID: <596711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rapidfuzz: 3.14.6 -> 3.14.7
+Date: Wed, 02 Dec 2026 17:09:22 +0000
+Message-ID: <596711.patch.b7962740382f@nixpkgs.nixlore.dev>
+In-Reply-To: <596711@nixpkgs.nixlore.dev>
+References: <596711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596711/commits/b7962740382f8509ec0dac79ff06537bbc7e41b5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/rapidfuzz/RapidFuzz/compare/v3.14.6...v3.14.7-1
 
 Changelog: https://github.com/rapidfuzz/RapidFuzz/blob/v3.14.7-1/CHANGELOG.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596711
-base-commit: 574fe8139abf97343fbe3ed6488f535ca164e164
+ .../development/python-modules/rapidfuzz/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index e4a589f5f15b..ad3f84b4e2fc 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -18,23 +18,19 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "rapidfuzz";
+-  version = "3.14.6";
++  version = "3.14.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rapidfuzz";
+     repo = "RapidFuzz";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-yE0YH7WVjULPoxAp5keYIy5/kzdDxpWyHFSMObtCiXA=";
++    tag = "v${finalAttrs.version}-1";
++    hash = "sha256-QBfYHGuWdLisG7tvE/c1Fo+Cz7C+EjfQ2uZTXURtomc=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "Cython >=3.1.6, <3.3.0" "Cython >=3.1.6"
+-
+-    # https://github.com/rapidfuzz/RapidFuzz/commit/377d0c0ace35bbb4683180ebf110414dfff11abb
+-    substituteInPlace tests/distance/test_init.py \
+-      --replace-fail 'str_len = 2**32' 'str_len = 2**32 - 1'
++      --replace-fail "Cython >=3.1.6, <3.4.0" "Cython >=3.1.6"
+   '';
+ 
+   build-system = [
