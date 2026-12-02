@@ -1,38 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonlight-qt: capture system shortcuts on darwin
-Date: Wed, 02 Dec 2026 15:01:04 +0000
-Message-ID: <596626.c7349555700@nixpkgs.nixlore.dev>
-In-Reply-To: <596626@nixpkgs.nixlore.dev>
-References: <596626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django_6.x: 6.1.3 -> 6.1.4; 6.0.10 -> 6.1.11
+Date: Wed, 02 Dec 2026 15:01:19 +0000
+Message-ID: <596661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596626#issuecomment-7349555700
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596661
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://docs.djangoproject.com/en/6.1/releases/6.1.4/
+https://docs.djangoproject.com/en/6.0/releases/6.0.11/
+https://www.djangoproject.com/weblog/2026/dec/02/security-releases/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+Fixes:
+CVE-2026-115868, CVE-2026-125673, CVE-2026-119642, CVE-2026-127929,
+CVE-2026-132809, CVE-2026-132092
 
-Command: `nixpkgs-review pr 596626`
-Commit: [`1973ba66ac6e951ddd4b8e6922f0861dff4f3d90`](https://github.com/NixOS/nixpkgs/commit/1973ba66ac6e951ddd4b8e6922f0861dff4f3d90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1973ba66ac6e951ddd4b8e6922f0861dff4f3d90..pull/596626/head))
-Merge: [`4a57e0334534e8b8434d1da115896c0576512449`](https://github.com/NixOS/nixpkgs/commit/4a57e0334534e8b8434d1da115896c0576512449)
+## Things done
 
-Triggered by @karstx (498906)
-Logs: https://github.com/karstx/nixpkgs-review-gha/actions/runs/46905738507/attempts/2
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- moonlight-qt
+GitHub: https://github.com/NixOS/nixpkgs/pull/596661
+base-commit: 28c0e6925ea0306262ffba48a11f3587d21cd9ee
