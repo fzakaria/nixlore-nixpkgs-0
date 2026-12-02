@@ -1,51 +1,35 @@
-From: "rysieko" <rysieko@users.noreply.github.com>
+From: "rysieko" <rrx9506@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mango: enable wlr portals; add rysieko as a maintainer
-Date: Wed, 02 Dec 2026 20:00:43 +0000
-Message-ID: <596783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rysieko
+Date: Wed, 02 Dec 2026 20:00:44 +0000
+Message-ID: <596783.patch.c0454e7f3396@nixpkgs.nixlore.dev>
+In-Reply-To: <596783@nixpkgs.nixlore.dev>
+References: <596783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596783/commits/c0454e7f33963335a458c33122a2949be5a53617
 X-GitHub-Login: rysieko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces adding `xdg-desktop-portal-wlr` package to `extraPortals` with simply enabling the wlr portal module and adds me as a maintainer for the module
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596783
-base-commit: f9bbed43aae4f5816faeaf4cc181aa91ff7c3eff
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d1d1d1d88fb..52de14974750 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26492,6 +26492,12 @@
+     name = "rypervenche";
+     keys = [ { fingerprint = "1198 7A9F 03AE 47F0 4919  E334 6A41 2C4A ECE1 66EF"; } ];
+   };
++  rysieko = {
++    matrix = "@rysieko:rysieko.pl";
++    github = "rysieko";
++    githubId = 170887746;
++    name = "rysieko";
++  };
+   rytone = {
+     email = "max@ryt.one";
+     github = "rastertail";
