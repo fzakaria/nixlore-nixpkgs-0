@@ -1,13 +1,13 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "terminalnode" <terminalnode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kotlin-lsp: init at 271.3588.0
-Date: Wed, 02 Dec 2026 06:02:19 +0000
-Message-ID: <587729.rc4765418615@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 08:19:04 +0000
+Message-ID: <587729.rc4766585675@nixpkgs.nixlore.dev>
 In-Reply-To: <587729.rc4567548023@nixpkgs.nixlore.dev>
 References: <587729@nixpkgs.nixlore.dev> <587729.rc4567548023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587729#discussion_r4765418615
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587729#discussion_r4766585675
+X-GitHub-Login: terminalnode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dontBuild = true;
 
-I tried to add the needs review tag; sorry :(
-
-You can post this on the discourse forum. I would review it further but I don't feel that I'm knowledgeable enough to do so
+Thanks!
