@@ -1,51 +1,41 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluebubbles: switch dependency on mpv to mpv-unwrapped
-Date: Wed, 02 Dec 2026 18:51:05 +0000
-Message-ID: <596758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluebubbles: switch dependency on mpv to mpv-unwrapped
+Date: Wed, 02 Dec 2026 18:51:06 +0000
+Message-ID: <596758.patch.ff048047c754@nixpkgs.nixlore.dev>
+In-Reply-To: <596758@nixpkgs.nixlore.dev>
+References: <596758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596758/commits/ff048047c7545c5d2f7b2f22373b1ee3c90d14c9
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#596480
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596758
-base-commit: 503c8bf26f0b699de909b6f224e6aa37e4ddf9d7
+ pkgs/by-name/bl/bluebubbles/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bl/bluebubbles/package.nix b/pkgs/by-name/bl/bluebubbles/package.nix
+index 090c55cf9f7f..2fa50a98f0b0 100644
+--- a/pkgs/by-name/bl/bluebubbles/package.nix
++++ b/pkgs/by-name/bl/bluebubbles/package.nix
+@@ -9,7 +9,7 @@
+   webkitgtk_4_1,
+   libayatana-appindicator,
+   jdk,
+-  mpv,
++  mpv-unwrapped,
+ }:
+ 
+ let
+@@ -64,7 +64,7 @@ flutter344.buildFlutterApplication (finalAttrs: {
+     webkitgtk_4_1
+     libayatana-appindicator
+     jdk
+-    mpv
++    mpv-unwrapped
+   ];
+ 
+   # distributed in release tarballs under `data/flutter_assets/.env`, necessary for build and runtime
