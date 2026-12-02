@@ -1,36 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] docker-sbx: 0.54.0 -> 0.55.0
-Date: Wed, 02 Dec 2026 22:28:43 +0000
-Message-ID: <596789.c7360747564@nixpkgs.nixlore.dev>
-In-Reply-To: <596789@nixpkgs.nixlore.dev>
-References: <596789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-cli: 2.0.0 -> 2.1.0
+Date: Wed, 02 Dec 2026 22:29:03 +0000
+Message-ID: <596780.c7360755186@nixpkgs.nixlore.dev>
+In-Reply-To: <596780@nixpkgs.nixlore.dev>
+References: <596780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596789#issuecomment-7360747564
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596780#issuecomment-7360755186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@techknowlogick wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 596789`
-Commit: [`ec023fae41ed80c220a51bc90609a598851a896f`](https://github.com/NixOS/nixpkgs/commit/ec023fae41ed80c220a51bc90609a598851a896f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec023fae41ed80c220a51bc90609a598851a896f..pull/596789/head))
-Merge: [`09a9d30b7671d76788c4cd289b3269e7049f16e6`](https://github.com/NixOS/nixpkgs/commit/09a9d30b7671d76788c4cd289b3269e7049f16e6)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/46984894438/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- docker-sbx
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- docker-sbx
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
