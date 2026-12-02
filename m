@@ -1,42 +1,33 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] [BAD] python3Packages.pyelftools: allow binary blobs for tests (and readelf...)
-Date: Wed, 02 Dec 2026 11:33:43 +0000
-Message-ID: <596565.patch.724c49fe439a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.testpath: don't attempt removing binary blobs twice
+Date: Wed, 02 Dec 2026 11:33:44 +0000
+Message-ID: <596565.patch.971e98c3d907@nixpkgs.nixlore.dev>
 In-Reply-To: <596565@nixpkgs.nixlore.dev>
 References: <596565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596565/commits/724c49fe439a4fe3cae2df219309d75b97b03db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596565/commits/971e98c3d907a6cb4319e59d7a374b9eab4e5f0f
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyelftools/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/testpath/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
-index e37e87140255..6f7674f05b50 100644
---- a/pkgs/development/python-modules/pyelftools/default.nix
-+++ b/pkgs/development/python-modules/pyelftools/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   python,
-   setuptools,
-+  binutils,
- }:
+diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
+index 887f92f32160..6f4e538a6a75 100644
+--- a/pkgs/development/python-modules/testpath/default.nix
++++ b/pkgs/development/python-modules/testpath/default.nix
+@@ -23,9 +23,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -23,6 +24,11 @@ buildPythonPackage rec {
+   # exe are only required when testpath is used on windows
+   # https://github.com/jupyter/testpath/blob/de8ca59539eb23b9781e55848b7d2646c8c61df9/testpath/commands.py#L128
+-  preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+-    rm testpath/cli-32.exe testpath/cli-64.exe
+-  '';
++  allowBinaryBlobPaths = lib.optionals stdenv.hostPlatform.isWindows [ "testpath/cli-*.exe" ];
  
-   doCheck = stdenv.hostPlatform.system == "x86_64-linux" && stdenv.hostPlatform.isGnu;
- 
-+  allowBinaryBlobPaths = [
-+    "test/testfiles_for*"
-+    "test/external_tools/readelf" # BAD
-+  ];
-+
-   checkPhase = ''
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
-     ${python.interpreter} test/run_all_unittests.py
+   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # Work around https://github.com/jupyter/testpath/issues/24
