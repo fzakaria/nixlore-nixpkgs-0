@@ -1,64 +1,53 @@
-From: "Jason Yundt" <jason@jasonyundt.email>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffutils: add passthru.binlore for diff
-Date: Wed, 02 Dec 2026 17:51:05 +0000
-Message-ID: <596727.patch.0bd920d46f86@nixpkgs.nixlore.dev>
-In-Reply-To: <596727@nixpkgs.nixlore.dev>
-References: <596727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cucumber-expressions: 20.1.0 -> 20.2.0
+Date: Wed, 02 Dec 2026 17:52:13 +0000
+Message-ID: <596728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596727/commits/0bd920d46f865d29b92b2331a2f5011d4315cd58
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596728
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider this Nix expression:
+Diff: https://github.com/cucumber/cucumber-expressions/compare/v20.1.0...v20.2.0
 
-  let
-    pkgs = import /path/to/nixpkgs { };
-  in
+Changelog: https://github.com/cucumber/cucumber-expressions/blob/v20.2.0/CHANGELOG.md
 
-  pkgs.resholve.writeScript "diff-binlore-test"
-    {
-      interpreter = pkgs.lib.meta.getExe pkgs.bash;
-      inputs = [ pkgs.diffutils ];
-    }
-    ''
-      diff --help
-    ''
+## Things done
 
-Before this change, that expression would fail to build because resholve
-would think that diff might be able to execute its arguments. This
-change fixes that problem.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/di/diffutils/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/di/diffutils/package.nix b/pkgs/by-name/di/diffutils/package.nix
-index fdb8f67ea61f..45cd6ff2be41 100644
---- a/pkgs/by-name/di/diffutils/package.nix
-+++ b/pkgs/by-name/di/diffutils/package.nix
-@@ -5,6 +5,7 @@
-   updateAutotoolsGnuConfigScriptsHook,
-   xz,
-   coreutils ? null,
-+  binlore,
- }:
- 
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -86,6 +87,15 @@ stdenv.mkDerivation (finalAttrs: {
-   # Test failure on QEMU only (#300550)
-   doCheck = !stdenv.buildPlatform.isRiscV64;
- 
-+  # I took a look at this page [1] from the manual for GNU Diffutils (version
-+  # 3.12), and it doesn’t say anything about diff being able to execute its
-+  # arguments.
-+  #
-+  # [1]: <https://www.gnu.org/software/diffutils/manual/html_node/diff-Options.html>
-+  passthru.binlore.out = binlore.synthesize finalAttrs.finalPackage ''
-+    execer cannot bin/diff
-+  '';
-+
-   meta = {
-     homepage = "https://www.gnu.org/software/diffutils/diffutils.html";
-     description = "Commands for showing the differences between files (diff, cmp, etc.)";
+GitHub: https://github.com/NixOS/nixpkgs/pull/596728
+base-commit: 0ad9fb88e1c1ce715d1b0b2ea73b02074eb3a87c
