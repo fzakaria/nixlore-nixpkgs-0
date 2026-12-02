@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] newsflash: 6.0.2 -> 6.1.0
-Date: Wed, 02 Dec 2026 14:56:57 +0000
-Message-ID: <596658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsflash: 6.0.2 -> 6.1.0
+Date: Wed, 02 Dec 2026 14:56:58 +0000
+Message-ID: <596658.patch.593e5b5ca609@nixpkgs.nixlore.dev>
+In-Reply-To: <596658@nixpkgs.nixlore.dev>
+References: <596658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596658/commits/593e5b5ca60993b80245aa657c9d3007036eefe3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #595599.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9977c59b79daefc8869ff2453050734f0e82ab93)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596658
-base-commit: df35ef0a3fef2e624d099f82851917619a19405b
+ pkgs/by-name/ne/newsflash/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/newsflash/package.nix b/pkgs/by-name/ne/newsflash/package.nix
+index 0d9b0912f0b9..a6e543552f4d 100644
+--- a/pkgs/by-name/ne/newsflash/package.nix
++++ b/pkgs/by-name/ne/newsflash/package.nix
+@@ -29,18 +29,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "newsflash";
+-  version = "6.0.2";
++  version = "6.1.0";
+ 
+   src = fetchFromGitLab {
+     owner = "news-flash";
+     repo = "news_flash_gtk";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-9Q8XI8LvvpYk6Pt6hrvCPH9WB75jSix6la6AqImiJwY=";
++    hash = "sha256-g/AT3fNRjsqzD4mwRBtyLjG8jKmWEdOTwU4fgXnP7x0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-zDP4NLJillL1DplAs0v6pxcdTh2cVLgFPCugyH5OEsA=";
++    hash = "sha256-mSekk9oGYmfoKK61EYfXEI50+fBjeDyYd5ofRkF/9vM=";
+   };
+ 
+   postPatch = ''
