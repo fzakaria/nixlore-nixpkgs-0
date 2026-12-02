@@ -1,17 +1,19 @@
-From: "listx" <listx@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-relay: Fairfax HD can/should expose a webfont
-Date: Wed, 02 Dec 2026 22:32:51 +0000
-Message-ID: <596615.r6160221471@nixpkgs.nixlore.dev>
-In-Reply-To: <596615@nixpkgs.nixlore.dev>
-References: <596615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyphen: 0.18.1 -> 0.19.0
+Date: Wed, 02 Dec 2026 23:03:37 +0000
+Message-ID: <596560.c7361511811@nixpkgs.nixlore.dev>
+In-Reply-To: <596560@nixpkgs.nixlore.dev>
+References: <596560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596615#pullrequestreview-6160221471
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596560#issuecomment-7361511811
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> license = 'GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1'
 
-Reviewed-by: listx <listx@users.noreply.github.com>
+Hello, I am kind of new to nixpkgs but i'd like to try and make the change myself. Should I open a replacement pr, a patch or push a change to the bot branch? The [Contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#review-and-merge-conventions) talks about prs in general but due to this bring a r-ryantm pr I don't know what I should do. 
+
+Thanks for the opportunity!
