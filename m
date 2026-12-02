@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qca-swiss-army-knife: init at 0-unstable-2026-11-26
-Date: Wed, 02 Dec 2026 17:04:46 +0000
-Message-ID: <596081.c7352869935@nixpkgs.nixlore.dev>
-In-Reply-To: <596081@nixpkgs.nixlore.dev>
-References: <596081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexwalk: init at 2.2.1
+Date: Wed, 02 Dec 2026 17:45:36 +0000
+Message-ID: <596059.rc4773553475@nixpkgs.nixlore.dev>
+In-Reply-To: <596059.rc4754708418@nixpkgs.nixlore.dev>
+References: <596059@nixpkgs.nixlore.dev> <596059.rc4754708418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596081#issuecomment-7352869935
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596059#discussion_r4773553475
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/he/hexwalk/package.nix b/pkgs/by-name/he/hexwalk/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    qt6.qtcharts
+> +    xz
+> +  ];
+> +
+> +  meta = {
+> +    description = "Hex Viewer/Editor/Analyzer";
+> +    homepage = "https://www.hexwalk.com/";
+> +    changelog = "https://github.com/gcarmix/HexWalk/releases/tag/${finalAttrs.version}";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3559
+Fixed, thanks.
