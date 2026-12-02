@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 158.0.8127.88 -> 158.0.8127.107
-Date: Wed, 02 Dec 2026 00:08:56 +0000
-Message-ID: <596296.c7330198720@nixpkgs.nixlore.dev>
-In-Reply-To: <596296@nixpkgs.nixlore.dev>
-References: <596296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.constellix_constellix: 0.4.6 -> 0.4.7
+Date: Wed, 02 Dec 2026 00:08:57 +0000
+Message-ID: <596343.merged.1796170137@nixpkgs.nixlore.dev>
+In-Reply-To: <596343@nixpkgs.nixlore.dev>
+References: <596343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596296#issuecomment-7330198720
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596343
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #596349
+Merged into master as e83869b2f28698f4f17d9462628e1fc0df0d57db.
