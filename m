@@ -1,120 +1,58 @@
-From: "Nidhish Chauhan" <solemnsquire@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logwatch: init at 7.15
-Date: Wed, 02 Dec 2026 22:41:13 +0000
-Message-ID: <596837.patch.805b1b7e1b98@nixpkgs.nixlore.dev>
-In-Reply-To: <596837@nixpkgs.nixlore.dev>
-References: <596837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: 0.4.9.17 -> 0.4.9.18
+Date: Wed, 02 Dec 2026 22:41:16 +0000
+Message-ID: <596838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596837/commits/805b1b7e1b9889d612bab4b9a77e6c032a73e7b7
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596838
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logwatch/package.nix | 95 ++++++++++++++++++++++++++++
- 1 file changed, 95 insertions(+)
- create mode 100644 pkgs/by-name/lo/logwatch/package.nix
+release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.18/ReleaseNotes
+diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.17...tor-0.4.9.18
 
-diff --git a/pkgs/by-name/lo/logwatch/package.nix b/pkgs/by-name/lo/logwatch/package.nix
-new file mode 100644
-index 000000000000..643b7e91603d
---- /dev/null
-+++ b/pkgs/by-name/lo/logwatch/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  installShellFiles,
-+  perl,
-+  coreutils,
-+  gzip,
-+  bzip2,
-+  xz,
-+  systemd,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "logwatch";
-+  version = "7.15";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/logwatch/logwatch-${finalAttrs.version}/logwatch-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-WRN4PVL+AqGP15as7iM17spDyxfpE+yjPi8hHmTy/Ns=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    base=$out/share/logwatch
-+
-+    install -d $base/{dist.conf,default.conf}/{logfiles,services} $base/default.conf/html \
-+      $base/scripts/{logfiles,services,shared} $base/lib
-+
-+    install -m644 README HOWTO-Customize-LogWatch -t $base
-+    install -m644 conf/*.conf -t $base/default.conf
-+    install -m644 conf/logfiles/* -t $base/default.conf/logfiles
-+    install -m644 conf/services/* -t $base/default.conf/services
-+    install -m644 conf/html/* -t $base/default.conf/html
-+    install -m755 scripts/logwatch.pl -t $base/scripts
-+    for d in scripts/logfiles/*; do
-+      install -Dm644 $d/* -t $base/$d
-+    done
-+    install -m644 scripts/shared/* -t $base/scripts/shared
-+    install -m644 scripts/services/* -t $base/scripts/services
-+    install -m644 lib/* -t $base/lib
-+
-+    substituteInPlace $base/scripts/logwatch.pl \
-+      --replace-fail '"/usr/share/logwatch"' "\"$base\"" \
-+      --replace-fail '"/var/cache/logwatch"' "\$ENV{'TMPDIR'} // \"/tmp\""
-+
-+    makeWrapper ${lib.getExe perl} $out/bin/logwatch \
-+      --add-flags $base/scripts/logwatch.pl \
-+      --prefix PATH : ${
-+        lib.makeBinPath (
-+          [
-+            coreutils
-+            gzip
-+            bzip2
-+            xz
-+          ]
-+          ++ lib.optional stdenv.hostPlatform.isLinux systemd
-+        )
-+      }
-+
-+    installManPage logwatch.8 logwatch.conf.5 ignore.conf.5 override.conf.5
-+
-+    install -Dm644 scheduler/logwatch.{service,timer} -t $out/lib/systemd/system
-+    substituteInPlace $out/lib/systemd/system/logwatch.service \
-+      --replace-fail /usr/bin/logwatch $out/bin/logwatch
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Customizable log analysis system that reports on system logs";
-+    homepage = "https://sourceforge.net/projects/logwatch/";
-+    mainProgram = "logwatch";
-+    license = with lib.licenses; [ mit ];
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ castorNova2 ];
-+  };
-+})
+tested:
+- running a relay with the NixOS module
+- usage as a SOCKS5 proxy with curl
+- usage as a standalone instance with Tor Browser
+- running a full mini-network in the NixOS test
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`. (x86_64-linux)
+  - [x] [NixOS tests] in [nixos/tests]. (x86_64-linux)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596838
+base-commit: 93d211eb67b9471114aebfc8bb8560f38327e4db
