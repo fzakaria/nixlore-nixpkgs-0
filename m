@@ -1,15 +1,24 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.11] mariadb: fix galera_new_cluster on NixOS
-Date: Wed, 02 Dec 2026 12:06:09 +0000
-Message-ID: <596574.c7344843554@nixpkgs.nixlore.dev>
-In-Reply-To: <596574@nixpkgs.nixlore.dev>
-References: <596574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.paperless-ngx-erechnung: 0.1.4 -> 0.1.5
+Date: Wed, 02 Dec 2026 12:06:24 +0000
+Message-ID: <596575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596574#issuecomment-7344843554
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.11`, triggered by a label in #596218.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596575
+base-commit: ddb397fda8b255035d717e1d2b9170f57a8edfc7
