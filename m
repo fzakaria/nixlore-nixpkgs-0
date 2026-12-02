@@ -1,12 +1,12 @@
 From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netboxPlugins.netbox-vcenter-server: init at 0.9.3
-Date: Wed, 02 Dec 2026 17:52:42 +0000
-Message-ID: <596159.r6156006802@nixpkgs.nixlore.dev>
-In-Reply-To: <596159@nixpkgs.nixlore.dev>
-References: <596159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-spatial-lens: init at 0.7.0
+Date: Wed, 02 Dec 2026 17:52:48 +0000
+Message-ID: <596161.r6156009313@nixpkgs.nixlore.dev>
+In-Reply-To: <596161@nixpkgs.nixlore.dev>
+References: <596161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596159#pullrequestreview-6156006802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596161#pullrequestreview-6156009313
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
