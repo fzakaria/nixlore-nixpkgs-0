@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Tue, 01 Dec 2026 23:36:52 +0000
-Message-ID: <587981.rc4762589605@nixpkgs.nixlore.dev>
-In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 00:46:42 +0000
+Message-ID: <587981.rc4763170159@nixpkgs.nixlore.dev>
+In-Reply-To: <587981.rc4762578360@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev> <587981.rc4762578360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4762589605
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4763170159
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/playit/package.nix b/pkgs/by-name/pl/playit/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    versionCheckHook
-> +  ];
-> +
-> +  versionCheckProgramArg = "version";
-> +
-> +  preCheck = ''
-> +    # agent_core's TLS tests build a rustls client and fail when the CA store is empty.
-> +    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+> diff --git a/nixos/tests/playit.nix b/nixos/tests/playit.nix
 
-Do we get the same when we add cacert? It should have a hook that does this.
+Yes, as I mentioned in https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4615412241 I'm not sure this is testing anything meaningful, but guidelines ask for tests, so I added this. Happy to drop completely if it's ok.
