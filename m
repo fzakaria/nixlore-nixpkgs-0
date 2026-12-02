@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncpack: 15.3.4 -> 15.3.5
-Date: Wed, 02 Dec 2026 19:48:30 +0000
-Message-ID: <596777.patch.4ed4b1205006@nixpkgs.nixlore.dev>
-In-Reply-To: <596777@nixpkgs.nixlore.dev>
-References: <596777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymysql: 1.2.3 -> 1.2.4
+Date: Wed, 02 Dec 2026 19:48:38 +0000
+Message-ID: <596778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596777/commits/4ed4b1205006d3bd582c60e3839f4ce417928926
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596778
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncpack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Turns out `mycli` requires pymysql 1.2.4:
+<https://github.com/dbcli/mycli/commit/39557ab7f5eb8d075b64d78b74a17ae8d6431fcc>.
 
-diff --git a/pkgs/by-name/sy/syncpack/package.nix b/pkgs/by-name/sy/syncpack/package.nix
-index 6b5a5827892f..d86b665edbc1 100644
---- a/pkgs/by-name/sy/syncpack/package.nix
-+++ b/pkgs/by-name/sy/syncpack/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "syncpack";
--  version = "15.3.4";
-+  version = "15.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "JamieMason";
-     repo = "syncpack";
-     tag = finalAttrs.version;
--    hash = "sha256-uv/iBwtE5g0xBZ6KcsYs3QlekW8ONUjmd1lJ18NMQe4=";
-+    hash = "sha256-PZvPIlwFdq+xP/p5dz5IOBgVwR1+Wy8lG8S/USmtG7Q=";
-   };
- 
--  cargoHash = "sha256-zfMeMqzdpvTmObjoFSh8M9CB0ODdnr2+2AFmqjp/NEM=";
-+  cargoHash = "sha256-LqFibThLPVeFIjEqtX5IYyLr75t/cZ4vWyoGtnCch3Y=";
- 
-   __structuredAttrs = true;
- 
+Seems best to get the latest version regardless, as there's a security fix:
+<https://github.com/PyMySQL/PyMySQL/blob/main/CHANGELOG.md#v124-security-fix>.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596778
+base-commit: 6f4edaabebe77509f76aab91916db8f926f537fd
