@@ -1,51 +1,53 @@
-From: "mk3z" <mk3z@users.noreply.github.com>
+From: "Matias Zwinger" <matias@zwinger.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cross-seed: 6.13.7 -> 6.13.9
-Date: Wed, 02 Dec 2026 11:27:23 +0000
-Message-ID: <596562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cross-seed: 6.13.7 -> 6.13.9
+Date: Wed, 02 Dec 2026 11:27:24 +0000
+Message-ID: <596562.patch.7069266bc819@nixpkgs.nixlore.dev>
+In-Reply-To: <596562@nixpkgs.nixlore.dev>
+References: <596562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596562/commits/7069266bc819080c56259fce45d20960b128db9f
 X-GitHub-Login: mk3z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR also switches nodejs 22 for the nixpkgs default nodejs version (https://github.com/NixOS/nixpkgs/issues/581880). The bug which required using 22 in the first place has been fixed: https://github.com/cross-seed/cross-seed/issues/1174.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+This commit also switches nodejs 22 for the nixpkgs default nodejs
+version (https://github.com/NixOS/nixpkgs/issues/581880). The bug which
+required using 22 in the first place has been fixed:
+https://github.com/cross-seed/cross-seed/issues/1174.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596562
-base-commit: 6973014962f323b20755e68d7f9c6f2581ccd383
+ pkgs/by-name/cr/cross-seed/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cross-seed/package.nix b/pkgs/by-name/cr/cross-seed/package.nix
+index eedd36cb3765..587cbc88633f 100644
+--- a/pkgs/by-name/cr/cross-seed/package.nix
++++ b/pkgs/by-name/cr/cross-seed/package.nix
+@@ -4,22 +4,21 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nixosTests,
+-  nodejs_22,
+ }:
+ 
+ # Override can be removed once cross-seed v7 releases
+-buildNpmPackage.override { nodejs = nodejs_22; } rec {
++buildNpmPackage rec {
+   pname = "cross-seed";
+-  version = "6.13.7";
++  version = "6.13.9";
+ 
+   src = fetchFromGitHub {
+     owner = "cross-seed";
+     repo = "cross-seed";
+     tag = "v${version}";
+-    hash = "sha256-+7A4UGIY75hvF0JvtIr6nGNdXkUE0XV9TFpEQz9OW+Y=";
++    hash = "sha256-8WdSolN/AbW7C7HKrQpA3S+yndYJSq6eQ0/ahqHvHpc=";
+   };
+ 
+-  npmDepsHash = "sha256-HoIiO7cj4JNY+sJEuH1v0AgagDuBTySJaoVo/4SsfIc=";
++  npmDepsHash = "sha256-60YMls10w+PxgNLq2Bl3DXBUt3EWtQL5Zotn/ft+U5E=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
