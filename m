@@ -1,46 +1,40 @@
 From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nengo-gui: migrate to finalAttrs
-Date: Wed, 02 Dec 2026 10:20:17 +0000
-Message-ID: <596543.patch.79f4bf6f8903@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nengo-gui: migrate to pyproject
+Date: Wed, 02 Dec 2026 10:20:18 +0000
+Message-ID: <596543.patch.15ce9896ca05@nixpkgs.nixlore.dev>
 In-Reply-To: <596543@nixpkgs.nixlore.dev>
 References: <596543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596543/commits/79f4bf6f8903ba20c0d340e2b161d311245e183a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596543/commits/15ce9896ca056c59b2c4b4583c6f0a12bfd4fb9d
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nengo-gui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/nengo-gui/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ne/nengo-gui/package.nix b/pkgs/by-name/ne/nengo-gui/package.nix
-index a61fa2b12bbd..1ed89089828c 100644
+index 1ed89089828c..466ceee7e438 100644
 --- a/pkgs/by-name/ne/nengo-gui/package.nix
 +++ b/pkgs/by-name/ne/nengo-gui/package.nix
-@@ -4,7 +4,7 @@
-   python3Packages,
- }:
- 
--python3Packages.buildPythonPackage rec {
-+python3Packages.buildPythonPackage (finalAttrs: {
+@@ -7,7 +7,7 @@
+ python3Packages.buildPythonPackage (finalAttrs: {
    pname = "nengo-gui";
    version = "0.4.9";
-   format = "setuptools";
-@@ -12,7 +12,7 @@ python3Packages.buildPythonPackage rec {
+-  format = "setuptools";
++  pyproject = true;
+ 
    src = fetchFromGitHub {
      owner = "nengo";
-     repo = "nengo-gui";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
+@@ -16,6 +16,8 @@ python3Packages.buildPythonPackage (finalAttrs: {
      sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
    };
  
-@@ -28,4 +28,4 @@ python3Packages.buildPythonPackage rec {
-     license = lib.licenses.unfreeRedistributable;
-     maintainers = [ ];
-   };
--}
-+})
++  build-system = with python3Packages; [ setuptools ];
++
+   propagatedBuildInputs = with python3Packages; [ nengo ];
+ 
+   # checks req missing:
