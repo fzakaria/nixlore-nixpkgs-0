@@ -1,19 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.54.0 -> 0.55.0
-Date: Wed, 02 Dec 2026 18:49:13 +0000
-Message-ID: <596595.r6156817485@nixpkgs.nixlore.dev>
-In-Reply-To: <596595@nixpkgs.nixlore.dev>
-References: <596595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] digikam: 9.1.0 -> 9.2.0
+Date: Wed, 02 Dec 2026 19:14:45 +0000
+Message-ID: <596617.c7355851080@nixpkgs.nixlore.dev>
+In-Reply-To: <596617@nixpkgs.nixlore.dev>
+References: <596617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596595#pullrequestreview-6156817485
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596617#issuecomment-7355851080
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on x86_64-linux
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
