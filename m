@@ -1,12 +1,12 @@
 From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] hof: fix darwin sandbox build and unbreak
-Date: Wed, 02 Dec 2026 03:16:21 +0000
-Message-ID: <596391.patch.e395c8957c64@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] http-scanner: fix darwin sandbox tests and unbreak
+Date: Wed, 02 Dec 2026 03:16:22 +0000
+Message-ID: <596391.patch.9422ae9f3588@nixpkgs.nixlore.dev>
 In-Reply-To: <596391@nixpkgs.nixlore.dev>
 References: <596391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596391/commits/e395c8957c64dcf4c6d96114778e235d6952b3c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596391/commits/9422ae9f3588f3954301d868d67702ae2b212022
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Crush:copilot/gemini-4-neon
 ---
- pkgs/by-name/ho/hof/package.nix | 30 ++++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/by-name/ht/http-scanner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ho/hof/package.nix b/pkgs/by-name/ho/hof/package.nix
-index f5884c8649ff..b93a5924bf32 100644
---- a/pkgs/by-name/ho/hof/package.nix
-+++ b/pkgs/by-name/ho/hof/package.nix
-@@ -1,9 +1,11 @@
+diff --git a/pkgs/by-name/ht/http-scanner/package.nix b/pkgs/by-name/ht/http-scanner/package.nix
+index 84b6028a5d4e..e24019695aee 100644
+--- a/pkgs/by-name/ht/http-scanner/package.nix
++++ b/pkgs/by-name/ht/http-scanner/package.nix
+@@ -1,6 +1,5 @@
  {
    lib,
-+  stdenv,
+-  stdenv,
    buildGoModule,
    fetchFromGitHub,
-+  iana-etc,
-   installShellFiles,
--  stdenv,
-+  libredirect,
  }:
- 
- buildGoModule (finalAttrs: {
-@@ -22,19 +24,26 @@ buildGoModule (finalAttrs: {
-     ./go-testdeps-modulepath.patch
+@@ -24,6 +23,8 @@ buildGoModule (finalAttrs: {
+     "-X=github.com/aymaneallaoui/kafka-http-scanner/pkg/utils.Version=${finalAttrs.version}"
    ];
  
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin libredirect.hook;
- 
-   vendorHash = "sha256-mLOWnHzKw/B+jFNuswejEnYbPxFkk95I/BWeHRTH55I=";
- 
-   subPackages = [ "./cmd/hof" ];
- 
--  postInstall = ''
--    local INSTALL="$out/bin/hof"
--    installShellCompletion --cmd hof \
--      --bash <($out/bin/hof completion bash) \
--      --fish <($out/bin/hof completion fish) \
--      --zsh <($out/bin/hof completion zsh)
--  '';
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
-+    ''
-+    + ''
-+      local INSTALL="$out/bin/hof"
-+      installShellCompletion --cmd hof \
-+        --bash <($out/bin/hof completion bash) \
-+        --fish <($out/bin/hof completion fish) \
-+        --zsh <($out/bin/hof completion zsh)
-+    '';
- 
++  __darwinAllowLocalNetworking = true;
++
    meta = {
-     homepage = "https://github.com/hofstadter-io/hof";
-@@ -42,8 +51,5 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ jfvillablanca ];
-     mainProgram = "hof";
--    # Broken on darwin for Go toolchain > 1.22, with error:
--    # 'panic: open /etc/protocols: operation not permitted'
+     description = "HTTP security vulnerability scanner that detects a wide range of web application vulnerabilities";
+     homepage = "https://github.com/aymaneallaoui/kafka-http-scanner";
+@@ -31,6 +32,5 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "http-scanner";
 -    broken = stdenv.hostPlatform.isDarwin;
    };
  })
