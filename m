@@ -1,15 +1,17 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: 2026.10.01 -> 2026.12.01-ai
-Date: Wed, 02 Dec 2026 19:10:40 +0000
-Message-ID: <596660.closed.1796238640@nixpkgs.nixlore.dev>
-In-Reply-To: <596660@nixpkgs.nixlore.dev>
-References: <596660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlinkhub: 0.9.5 -> 0.9.6
+Date: Wed, 02 Dec 2026 20:30:57 +0000
+Message-ID: <596673.r6158432116@nixpkgs.nixlore.dev>
+In-Reply-To: <596673@nixpkgs.nixlore.dev>
+References: <596673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596660
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596673#pullrequestreview-6158432116
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: mikaeladev <mikaeladev@users.noreply.github.com>
