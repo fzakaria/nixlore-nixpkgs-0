@@ -1,57 +1,42 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] python3Packages.wheel: 0.46.1 -> 0.47.0
-Date: Wed, 02 Dec 2026 15:46:18 +0000
-Message-ID: <596679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wheel: 0.46.1 -> 0.47.0
+Date: Wed, 02 Dec 2026 15:46:19 +0000
+Message-ID: <596679.patch.8ae612fd5225@nixpkgs.nixlore.dev>
+In-Reply-To: <596679@nixpkgs.nixlore.dev>
+References: <596679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596679/commits/8ae612fd5225803a92664eb6d7700e00bef3efe4
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2026-24049
+https://github.com/pypa/wheel/compare/0.46.1...0.47.0
 
-changelogs:
-- https://github.com/pypa/wheel/releases#release-0.46.2
-- https://github.com/pypa/wheel/releases#release-0.46.3
-- https://github.com/pypa/wheel/releases#release-0.47.0
-  - The version bump to 0.47.0 includes a new subcommand.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit a76a96a0855da3a5c98444d4fc283e33adcca017)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596679
-base-commit: 78f732c0e2199d9b02fb42b4c99cfe1a2d43ca16
+ pkgs/development/python-modules/wheel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 50696d7c0cf5..4aca9e5d587d 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "wheel";
+-  version = "0.46.1";
++  version = "0.47.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "wheel";
+     tag = version;
+-    hash = "sha256-iyGfGr3pLVZSEIHetjsPbIIXkuXrmIPiSqqOw31l9Qw=";
++    hash = "sha256-/5OxFySesdsFsuUbhdhcgFPsry8RSy5ZshG0TWGncVY=";
+   };
+ 
+   nativeBuildInputs = [ flit-core ];
