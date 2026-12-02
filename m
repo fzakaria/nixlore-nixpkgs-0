@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/v4l2-relayd: fix shellcheck warnings
-Date: Tue, 01 Dec 2026 23:11:56 +0000
-Message-ID: <563721.c7328994268@nixpkgs.nixlore.dev>
-In-Reply-To: <563721@nixpkgs.nixlore.dev>
-References: <563721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph: 0.2.102 -> 0.3.10
+Date: Wed, 02 Dec 2026 14:47:26 +0000
+Message-ID: <563563.closed.1796222846@nixpkgs.nixlore.dev>
+In-Reply-To: <563563@nixpkgs.nixlore.dev>
+References: <563563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563721#issuecomment-7328994268
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563563
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596327
+Closed without merging.
