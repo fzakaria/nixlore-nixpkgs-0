@@ -1,52 +1,36 @@
-From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
+From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: 4.100.2 -> 4.100.3
-Date: Wed, 02 Dec 2026 18:26:31 +0000
-Message-ID: <596743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: 4.100.2 -> 4.100.3
+Date: Wed, 02 Dec 2026 18:26:32 +0000
+Message-ID: <596743.patch.2c1128a93bab@nixpkgs.nixlore.dev>
+In-Reply-To: <596743@nixpkgs.nixlore.dev>
+References: <596743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596743/commits/2c1128a93bab5700090112ee3eab8838ade4a281
 X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade to 4.100.3, fixes #596647
-- GCVE-25-2026-11-82-1 - Fix an OOB write resulting from header decode
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596743
-base-commit: 5b4e9b5911cd70c145bee33850177c4f1911c6ad
+ pkgs/by-name/ex/exim/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/exim/package.nix b/pkgs/by-name/ex/exim/package.nix
+index dc3f1f2c940b..810695804aa0 100644
+--- a/pkgs/by-name/ex/exim/package.nix
++++ b/pkgs/by-name/ex/exim/package.nix
+@@ -39,11 +39,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exim";
+-  version = "4.100.2";
++  version = "4.100.3";
+ 
+   src = fetchurl {
+     url = "https://ftp.exim.org/pub/exim/exim4/exim-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-BMmVi/Fefj1Rj7VfizQ8ukeJRHISvGmam+Kx0RwQFvY=";
++    hash = "sha256-frZutrZrv1IeS8PjDfbk2Nd3NEeFORbA4LTykK0qgIY=";
+   };
+ 
+   enableParallelBuilding = true;
