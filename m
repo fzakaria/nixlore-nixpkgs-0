@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpipe: 24.12 -> 24.13
-Date: Wed, 02 Dec 2026 10:19:56 +0000
-Message-ID: <596541.patch.1ba12a920f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <596541@nixpkgs.nixlore.dev>
-References: <596541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] glibc: 2.44-79 -> 2.44-94, fixes CVE-2026-121758, CVE-2026-124024, CVE-2026-126765
+Date: Wed, 02 Dec 2026 10:20:15 +0000
+Message-ID: <596542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596541/commits/1ba12a920f8e1036510ca0727804a004c4d94b3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xp/xpipe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #595269.
 
-diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
-index 3bad5b55c1cf..b54fe24572bc 100644
---- a/pkgs/by-name/xp/xpipe/package.nix
-+++ b/pkgs/by-name/xp/xpipe/package.nix
-@@ -39,7 +39,7 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-NeizAXpAnLp2eemCZJlKBSUiqHKbZtgT0qudN7isg4k=";
-+      x86_64-linux = "sha256-u/gNQEI+lmpKVsyVW/0ZYyvJPs+pmWF4DjohwTl/FdY=";
-     }
-     .${system} or throwSystem;
- 
-@@ -48,7 +48,7 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "xpipe";
--  version = "24.12";
-+  version = "24.13";
- 
-   src = fetchzip {
-     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596542
+base-commit: 42b48ea94c583a0fa0aa88d512a2f84ce990e800
