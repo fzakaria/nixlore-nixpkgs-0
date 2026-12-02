@@ -1,48 +1,15 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open5gs: CVE-2026-90707 back-apply fix
-Date: Wed, 02 Dec 2026 15:43:41 +0000
-Message-ID: <596678.patch.8d3e68b3ec02@nixpkgs.nixlore.dev>
-In-Reply-To: <596678@nixpkgs.nixlore.dev>
-References: <596678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] antigravity-ide: 2.7.0 -> 2.9.0
+Date: Wed, 02 Dec 2026 15:43:54 +0000
+Message-ID: <596664.merged.1796226234@nixpkgs.nixlore.dev>
+In-Reply-To: <596664@nixpkgs.nixlore.dev>
+References: <596664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596678/commits/8d3e68b3ec02f9e3db7e090e44dcb22f606e3e57
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #563472.
----
- pkgs/by-name/op/open5gs/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/op/open5gs/package.nix b/pkgs/by-name/op/open5gs/package.nix
-index 462b464f8837..089ca057f434 100644
---- a/pkgs/by-name/op/open5gs/package.nix
-+++ b/pkgs/by-name/op/open5gs/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   meson,
-   ninja,
-   talloc,
-@@ -61,6 +62,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-e8iCcgJRJFEdVN3TeNwFFbBkShZebxKqvsCpBv/WLVk=";
-   };
- 
-+  patches = [
-+    # CVE-2026-90707
-+    # https://github.com/NixOS/nixpkgs/issues/563472
-+    # https://github.com/open5gs/open5gs/pull/4705
-+    (fetchpatch2 {
-+      url = "https://github.com/open5gs/open5gs/commit/ddd683a35f8aaac2b7b9884a24cd53bddfc65238.patch?full_index=1";
-+      hash = "sha256-0y9iF37VGCB6virRVhOBzTtdkuuutltsZtCYCvAn4G4=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+Merged into release-26.11 as 06bcbd0ebea8519933732e2330d6c9782e978e05.
