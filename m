@@ -1,27 +1,15 @@
-From: "terminalnode" <terminalnode@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kotlin-lsp: init at 271.3588.0
-Date: Wed, 02 Dec 2026 08:19:04 +0000
-Message-ID: <587729.rc4766585675@nixpkgs.nixlore.dev>
-In-Reply-To: <587729.rc4567548023@nixpkgs.nixlore.dev>
-References: <587729@nixpkgs.nixlore.dev> <587729.rc4567548023@nixpkgs.nixlore.dev>
+Subject: Re: mutter: core dumps at startup since version 51.0 (potential nvidia driver interaction)
+Date: Wed, 02 Dec 2026 10:22:48 +0000
+Message-ID: <587731.c7342382834@nixpkgs.nixlore.dev>
+In-Reply-To: <587731@nixpkgs.nixlore.dev>
+References: <587731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587729#discussion_r4766585675
-X-GitHub-Login: terminalnode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587731#issuecomment-7342382834
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      "--url"
-> +      "https://github.com/Kotlin/kotlin-lsp"
-> +      "--version-regex"
-> +      "kotlin-lsp/v(.*)"
-> +    ];
-> +  };
-> +
-> +  dontBuild = true;
-
-Thanks!
+Forgot to say: Please test the PR and leave a review if this fixed the issue for you so that we can get this landed ASAP, ideally before release.
