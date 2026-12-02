@@ -1,53 +1,71 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bonsai: use finalAttrs
-Date: Wed, 02 Dec 2026 17:45:39 +0000
-Message-ID: <596725.patch.a5de25d06a28@nixpkgs.nixlore.dev>
-In-Reply-To: <596725@nixpkgs.nixlore.dev>
-References: <596725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emilua: 0.12.1 -> 0.12.2
+Date: Wed, 02 Dec 2026 17:50:32 +0000
+Message-ID: <596726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596725/commits/a5de25d06a28bc73a93a79aa008c17c232a3774d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596726
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bonsai/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Update `emilua` from 0.12.1 to 0.12.2.
 
-diff --git a/pkgs/development/python-modules/bonsai/default.nix b/pkgs/development/python-modules/bonsai/default.nix
-index 216d3b665cb0..ba94eb8452a9 100644
---- a/pkgs/development/python-modules/bonsai/default.nix
-+++ b/pkgs/development/python-modules/bonsai/default.nix
-@@ -11,7 +11,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bonsai";
-   version = "1.6.0";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "noirello";
-     repo = "bonsai";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-FaHzdMa62lP6PBN1R29kDfypAaGqwlioJAFRSTiBq+0=";
-   };
- 
-@@ -56,10 +56,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "bonsai" ];
- 
-   meta = {
--    changelog = "https://github.com/noirello/bonsai/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/noirello/bonsai/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     description = "Python 3 module for accessing LDAP directory servers";
-     homepage = "https://github.com/noirello/bonsai";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+Upstream changes: <https://gitlab.com/emilua/emilua/-/compare/v0.12.1...v0.12.2>
+
+Emilua 0.12.2 requires Boost >= 1.92, while the default `boost` in nixpkgs is still 1.91. This uses `boost192` explicitly and keeps `passthru.boost` in sync so dependent plugins keep building. It can go back to `boost` once the default is bumped.
+
+The existing `use-luajit-default-allocator.patch` still applies unchanged.
+
+### AI disclosure
+
+This PR was prepared with assistance from OpenCode (DeepSeek 4.1 Flash 1017). The change was reviewed, built, and tested by @lucasew, who is accountable for the submission.
+
+The `nixpkgs-review rev HEAD -b master` run built all 9 impacted packages on x86_64-linux:
+
+- `emilua`
+- `emiluaPlugins.beast`
+- `emiluaPlugins.botan`
+- `emiluaPlugins.bech32`
+- `emiluaPlugins.secp256k1`
+- `emiluaPlugins.tdlib`
+- `emiluaPlugins.this-thread`
+- `emiluaPlugins.qt5`
+- `emiluaPlugins.qt6`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596726
+base-commit: 177fc9cb9e5110e2967ba5827b45298dcd4baf5f
