@@ -1,29 +1,54 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] vscode: 1.147.0 -> 1.148.0
-Date: Wed, 02 Dec 2026 09:12:33 +0000
-Message-ID: <596509.c7340541450@nixpkgs.nixlore.dev>
-In-Reply-To: <596509@nixpkgs.nixlore.dev>
-References: <596509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wluma: 4.11.1 -> 5.0.4
+Date: Wed, 02 Dec 2026 09:13:12 +0000
+Message-ID: <596513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596509#issuecomment-7340541450
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596513
+X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR updates wluma to 5.0.4 (https://github.com/max-baz/wluma/compare/4.11.1...5.0.4).
+5.0 has no breaking changes for users, see major release notes: https://github.com/max-baz/wluma/releases/tag/5.0.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This also fixes the install of `90-wluma-backlight.rules` and `wluma.service`. They were ignored since Makefile install was dropped in https://github.com/NixOS/nixpkgs/commit/634ea3f27d51af273f46a81c26d8f4df9eef5640.
 
-Command: `nixpkgs-review pr 596509`
-Commit: `4d457a6ba8404cb09dfecfe53f2c72b7731ce511`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
+GitHub: https://github.com/NixOS/nixpkgs/pull/596513
+base-commit: 57a2057f53493848f3c1c6008005cbc09b471cdc
