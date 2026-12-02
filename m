@@ -1,43 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pikepdf: 10.18.2 -> 10.18.3
-Date: Wed, 02 Dec 2026 17:30:05 +0000
-Message-ID: <596719.patch.31b315dfef9f@nixpkgs.nixlore.dev>
-In-Reply-To: <596719@nixpkgs.nixlore.dev>
-References: <596719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] matrix-continuwuity_latest: fix build with stable's rustc
+Date: Wed, 02 Dec 2026 17:32:16 +0000
+Message-ID: <596712.c7353400867@nixpkgs.nixlore.dev>
+In-Reply-To: <596712@nixpkgs.nixlore.dev>
+References: <596712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596719/commits/31b315dfef9f5a6de106af461f5b73bf54ce296e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596712#issuecomment-7353400867
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.2...v10.18.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.3/docs/releasenotes/version10.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596712 --additional-package matrix-continuwuity_latest.tests`
+Commit: `71a883cc345ac53f3005a16e9892a50a9a9d0ad3`
+
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 91fd0fda1fb5..437f3723ce1b 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.18.2";
-+  version = "10.18.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-KtBW0UlypZh3XLML285HlAZbelYcXh5AWeQzOoa1+9s=";
-+    hash = "sha256-2JssGs0Q65rYmFhE46BHPmyrnvGFQF+fJEc6fbbKmxc=";
-   };
- 
-   patches = [
+  ✅ 2 tests built:
+
+- matrix-continuwuity_latest.tests.version
+- matrix-continuwuity_latest.tests.matrix-continuwuity
+
+  ✅ 1 package built:
+
+- matrix-continuwuity_latest
