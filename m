@@ -1,16 +1,23 @@
-From: "GideonBear" <GideonBear@users.noreply.github.com>
+From: "MunsMan" <MunsMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: change source to use new supported fork
-Date: Wed, 02 Dec 2026 09:04:51 +0000
-Message-ID: <594969.c7340345318@nixpkgs.nixlore.dev>
-In-Reply-To: <594969@nixpkgs.nixlore.dev>
-References: <594969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] martin: adding darwin support
+Date: Wed, 02 Dec 2026 09:08:41 +0000
+Message-ID: <594959.rc4767129372@nixpkgs.nixlore.dev>
+In-Reply-To: <594959.rc4745754872@nixpkgs.nixlore.dev>
+References: <594959@nixpkgs.nixlore.dev> <594959.rc4745754872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594969#issuecomment-7340345318
-X-GitHub-Login: GideonBear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959#discussion_r4767129372
+X-GitHub-Login: MunsMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With all respect to you and the fork's author, and knowing nothing about how nixpkgs operates, I think *replacing* the package with a literal week-old fork is absurd. That means everyone that installs/installed `rbw` automatically gets the fork, where the guarantees (stability, security, vibecodedness) might have been changed substantially.
-This might be a good step to take eventually when a fork is established and properly maintained (although still then I would be wary, but that depends on what nixpkgs wants), but I don't think it makes much sense to swap out the package with a fork in this stage.
+> diff --git a/pkgs/by-name/ma/martin/package.nix b/pkgs/by-name/ma/martin/package.nix
+> @@ -93,6 +93,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      postgresqlTestHook
+>    ];
+>  
+> +  preCheck = ''
+> +    export MARTIN_BIN="$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/release/martin"
+
+Yes, that is a good idea. Didn't knew about this variable.
