@@ -1,31 +1,18 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rocqPackages.extructures: enable for rocq 9.3
-Date: Wed, 02 Dec 2026 19:53:16 +0000
-Message-ID: <596782.patch.e34a5094acb1@nixpkgs.nixlore.dev>
-In-Reply-To: <596782@nixpkgs.nixlore.dev>
-References: <596782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk_{4_1,6_0}: 2.54.3 -> 2.54.4
+Date: Wed, 02 Dec 2026 19:59:13 +0000
+Message-ID: <596781.r6157939169@nixpkgs.nixlore.dev>
+In-Reply-To: <596781@nixpkgs.nixlore.dev>
+References: <596781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596782/commits/e34a5094acb1bc2c698247ff6adb7a9603894ba6
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596781#pullrequestreview-6157939169
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/extructures/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/rocq-modules/extructures/default.nix b/pkgs/development/rocq-modules/extructures/default.nix
-index 2870d6dd68e2..4fd9b3ca9653 100644
---- a/pkgs/development/rocq-modules/extructures/default.nix
-+++ b/pkgs/development/rocq-modules/extructures/default.nix
-@@ -26,7 +26,7 @@
-     lib.switch
-       [ coq.coq-version mathcomp-boot.version ]
-       [
--        (case (range "9.0" "9.2") (range "2.5.0" "2.6.0") "0.6.0")
-+        (case (range "9.0" "9.3") (range "2.5.0" "2.6.0") "0.6.0")
-         (case (range "8.17" "9.1") (range "2.0.0" "2.5.0") "0.5.0")
-         (case (range "8.17" "8.20") (range "2.0.0" "2.3.0") "0.4.0")
-         (case (range "8.11" "8.20") (range "1.12.0" "1.19.0") "0.3.1")
+The PR's base branch is set to `master`, and this PR causes 566 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
