@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.typing-validation: 2.2.1 -> 2.3.0
-Date: Wed, 02 Dec 2026 07:40:43 +0000
-Message-ID: <596465.patch.3c42c70a3afb@nixpkgs.nixlore.dev>
-In-Reply-To: <596465@nixpkgs.nixlore.dev>
-References: <596465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl-jstest: 0.2.2-unstable-2026-07-03 -> 0.2.2-unstable-2026-11-20, enable on darwin
+Date: Wed, 02 Dec 2026 07:43:59 +0000
+Message-ID: <596462.c7338541496@nixpkgs.nixlore.dev>
+In-Reply-To: <596462@nixpkgs.nixlore.dev>
+References: <596462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596465/commits/3c42c70a3afb488d6b6b11a349cf2c2c998b9a11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596462#issuecomment-7338541496
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typing-validation/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/typing-validation/default.nix b/pkgs/development/python-modules/typing-validation/default.nix
-index 4e01ff70c149..ce57f0f0e005 100644
---- a/pkgs/development/python-modules/typing-validation/default.nix
-+++ b/pkgs/development/python-modules/typing-validation/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "typing-validation";
--  version = "2.2.1";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "hashberg-io";
-     repo = "typing-validation";
-     tag = "v${version}";
--    hash = "sha256-zOVMSutuRh3+7hNB36NGBqHToxYD3QohTAMPWQcSjD8=";
-+    hash = "sha256-XtIXV56fvomUXdcKvLVIx24IQ/kTxpZccBljvjqKo6c=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 596462`
+Commit: [`5ee02e81fa13a3628ccaf1d1b1ee52906fac82c6`](https://github.com/NixOS/nixpkgs/commit/5ee02e81fa13a3628ccaf1d1b1ee52906fac82c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ee02e81fa13a3628ccaf1d1b1ee52906fac82c6..pull/596462/head))
+Merge: [`9b591a13c93be6f32ed4f3f7c71f37fb8d15c756`](https://github.com/NixOS/nixpkgs/commit/9b591a13c93be6f32ed4f3f7c71f37fb8d15c756)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46834203124/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sdl-jstest
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sdl-jstest
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sdl-jstest
