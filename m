@@ -1,15 +1,25 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] playwright: 1.64.1 -> 1.65.2, python3Packages.playwright: 1.64.0 -> 1.65.3, playwright-mcp: 0.0.83 -> 0.0.84
-Date: Wed, 02 Dec 2026 07:53:01 +0000
-Message-ID: <594554.c7338728316@nixpkgs.nixlore.dev>
-In-Reply-To: <594554@nixpkgs.nixlore.dev>
-References: <594554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.7.0
+Date: Wed, 02 Dec 2026 07:54:59 +0000
+Message-ID: <595970.rc4766354492@nixpkgs.nixlore.dev>
+In-Reply-To: <595970.rc4758380346@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev> <595970.rc4758380346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594554#issuecomment-7338728316
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#discussion_r4766354492
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benknight135 you're right, after merge. BTW new version released with another security fix can you bump this pr to it?
+> diff --git a/pkgs/by-name/an/anomaly-hex/package.nix b/pkgs/by-name/an/anomaly-hex/package.nix
+> @@ -51,6 +56,30 @@ let
+>      ];
+>    };
+>  
+> +  # The Darwin zip is a fixed-output derivation for aarch64-darwin, which a Linux
+> +  # builder cannot build, so its hash is prefetched and written in directly
+
+Tested on x86 (and darwin), both work, and it's much simpler now.
+
+Thanks for the suggestion! 🫡
