@@ -1,17 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_proton-ge-bin:_GE-Proton11-15_=E2=88=92>_GE-Pro?= =?utf-8?q?ton11-16?=
-Date: Wed, 02 Dec 2026 22:40:08 +0000
-Message-ID: <596794.r6160311513@nixpkgs.nixlore.dev>
-In-Reply-To: <596794@nixpkgs.nixlore.dev>
-References: <596794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] docker-sbx: 0.54.0 -> 0.55.0
+Date: Wed, 02 Dec 2026 22:40:29 +0000
+Message-ID: <596789.merged.1796251229@nixpkgs.nixlore.dev>
+In-Reply-To: <596789@nixpkgs.nixlore.dev>
+References: <596789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596794#pullrequestreview-6160311513
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596789
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Merged into release-26.11 as a9968d9970e0ac9b880467e26f3cd80d56090d00.
