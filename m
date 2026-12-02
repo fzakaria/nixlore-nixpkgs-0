@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocl-icd: enable strictDeps, enable structuredAttrs, modernize
-Date: Tue, 01 Dec 2026 17:19:42 +0000
-Message-ID: <593547.c7319123043@nixpkgs.nixlore.dev>
-In-Reply-To: <593547@nixpkgs.nixlore.dev>
-References: <593547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf: 1.0.0-beta.32 -> 1.0.0-rc.6
+Date: Wed, 02 Dec 2026 16:55:45 +0000
+Message-ID: <593473.r6155329352@nixpkgs.nixlore.dev>
+In-Reply-To: <593473@nixpkgs.nixlore.dev>
+References: <593473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593547#issuecomment-7319123043
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593473#pullrequestreview-6155329352
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I'll take a look at those pkgconfig files once I'm back at my desk. That's surely a preexisting issue though, and everything here looks great, so if anyone else wants to go ahead and merge in the meantime I won't object.
+Approved.
+
+Reviewed-by: ConnorNelson <ConnorNelson@users.noreply.github.com>
