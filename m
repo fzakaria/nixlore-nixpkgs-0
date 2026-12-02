@@ -1,49 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.evisum: 2.0.16 -> 2.0.19
-Date: Wed, 02 Dec 2026 21:13:10 +0000
-Message-ID: <596811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.evisum: 2.0.16 -> 2.0.19
+Date: Wed, 02 Dec 2026 21:13:11 +0000
+Message-ID: <596811.patch.42c064332888@nixpkgs.nixlore.dev>
+In-Reply-To: <596811@nixpkgs.nixlore.dev>
+References: <596811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596811/commits/42c064332888836d1e3b8c076ade0f17d6bb5c34
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596811
-base-commit: ecf9f979483ca203ab4c8b2a1f90de9c762354b7
+ pkgs/desktops/enlightenment/evisum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/evisum/default.nix b/pkgs/desktops/enlightenment/evisum/default.nix
+index 34a8f7723ead..462c91da767f 100644
+--- a/pkgs/desktops/enlightenment/evisum/default.nix
++++ b/pkgs/desktops/enlightenment/evisum/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "evisum";
+-  version = "2.0.16";
++  version = "2.0.19";
+ 
+   src = fetchurl {
+     url = "https://download.enlightenment.org/rel/apps/evisum/evisum-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-BPfQVlqAXaQJwkMe+P+8FLw94gxkmlD7gxU+plUYcU4=";
++    hash = "sha256-b8NIyOaXWYPfwjkPPrLRwGEZMDeisS38bfzdstwToLA=";
+   };
+ 
+   nativeBuildInputs = [
