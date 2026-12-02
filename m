@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogdl: 1.4.0 -> 1.4.1
-Date: Wed, 02 Dec 2026 20:18:57 +0000
-Message-ID: <596458.r6158240392@nixpkgs.nixlore.dev>
-In-Reply-To: <596458@nixpkgs.nixlore.dev>
-References: <596458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mplhep: 1.3.3 -> 1.4.0
+Date: Wed, 02 Dec 2026 20:20:15 +0000
+Message-ID: <596461.r6158259862@nixpkgs.nixlore.dev>
+In-Reply-To: <596461@nixpkgs.nixlore.dev>
+References: <596461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596458#pullrequestreview-6158240392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596461#pullrequestreview-6158259862
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
