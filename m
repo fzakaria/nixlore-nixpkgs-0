@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "cfinn68916" <cfinn68916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zenpower: add clang build fix from upstream PR
-Date: Wed, 02 Dec 2026 21:50:05 +0000
-Message-ID: <595822.c7359847323@nixpkgs.nixlore.dev>
-In-Reply-To: <595822@nixpkgs.nixlore.dev>
-References: <595822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overpass-api: init at 0-unstable-2026-10-29
+Date: Wed, 02 Dec 2026 22:26:14 +0000
+Message-ID: <595836.c7360690569@nixpkgs.nixlore.dev>
+In-Reply-To: <595836@nixpkgs.nixlore.dev>
+References: <595836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595822#issuecomment-7359847323
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595836#issuecomment-7360690569
+X-GitHub-Login: cfinn68916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh sorry, didnt notice there was a PR for it already, will pull it instead.
+I reworked the tests and test data to use mock OSM data instead of real data, so licensing is no longer a concern.
