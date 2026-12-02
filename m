@@ -1,51 +1,53 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmap: 7.991 -> 7.993
-Date: Wed, 02 Dec 2026 21:39:39 +0000
-Message-ID: <596816.c7359596984@nixpkgs.nixlore.dev>
-In-Reply-To: <596816@nixpkgs.nixlore.dev>
-References: <596816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta41 -> 4.0.0.beta42
+Date: Wed, 02 Dec 2026 21:40:32 +0000
+Message-ID: <596817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596816#issuecomment-7359596984
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596817
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/Dao-AILab/flash-attention/compare/fa4-v4.0.0.beta41...fa4-v4.0.0.beta42
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta42
 
-Command: `nixpkgs-review rev HEAD`
-Commit: `e3ce2edd878fc21d23aa9b78c38bfacdedf3c48e` (same tree as `0d6083e4372c`, only the commit message differs)
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 21 packages built:
-
-- asn
-- crowbar
-- das
-- embedxpl
-- lazynmap
-- luminaut
-- nagiosPlugins.check_ssl_cert
-- netpeek
-- nmap
-- nmapautomator
-- ocsinventory-agent
-- python313Packages.netmap
-- python313Packages.python-nmap
-- python314Packages.netmap
-- python314Packages.python-nmap
-- rmount
-- rustscan
-- tests.home-assistant-components.nmap_tracker
-- unimap
-- wordlists
-- zenmap
-
-Also built `nmap.tests.static` and `nmap.override { withLua = false; }`, and smoke-tested both the default and the Lua-less build with `nmap -Pn -sT -sV -p 80` against a local router (plus `-sC` on the default build): both scans completed and detected the service.
-
-Assisted by Claude Code (Claude Opus 5.5).
+GitHub: https://github.com/NixOS/nixpkgs/pull/596817
+base-commit: 54171b7578ff2fb5f1454d2d51e4e314038369e5
