@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] codediff-watcher: 0.37.0 -> 0.38.0
-Date: Wed, 02 Dec 2026 10:33:22 +0000
-Message-ID: <596546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codediff-watcher: 0.37.0 -> 0.38.0
+Date: Wed, 02 Dec 2026 10:33:23 +0000
+Message-ID: <596546.patch.88aa0a4c78ff@nixpkgs.nixlore.dev>
+In-Reply-To: <596546@nixpkgs.nixlore.dev>
+References: <596546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596546/commits/88aa0a4c78ff79a2ad43b9581932064d3f4a0df7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596517.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 98d248ae84b3a97428598309e0cbac3507cefd7a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596546
-base-commit: adf53688c395f2e80493e49b29fafc172521a446
+ pkgs/by-name/co/codediff-watcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/codediff-watcher/package.nix b/pkgs/by-name/co/codediff-watcher/package.nix
+index 28d4dbc40cca..25c2e2c4864f 100644
+--- a/pkgs/by-name/co/codediff-watcher/package.nix
++++ b/pkgs/by-name/co/codediff-watcher/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "codediff-watcher";
+-  version = "0.37.0";
++  version = "0.38.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "esmuellert";
+     repo = "codediff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DDHcy9Qe6cl0sFNpvincrecWE/l7gsyHzkIDzizNWxA=";
++    hash = "sha256-iq8rbxQVukKWTOhCay6DYTOVaM15jfjCgnQPWsSSLZg=";
+   };
+ 
+-  cargoHash = "sha256-DTm0O28+qxQvEIa3MMyo+ieFwotV/A2GoJGemFlXYuw=";
++  cargoHash = "sha256-x2ltW6p670LpMn9hMv8V8xLrD+l7WlQmrZsp2rkOsXk=";
+ 
+   buildAndTestSubdir = "crates/watcher";
+ 
