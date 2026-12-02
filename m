@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.atari800: 0-unstable-2026-09-01 -> 0-unstable-2026-11-28
-Date: Wed, 02 Dec 2026 15:29:01 +0000
-Message-ID: <596672.patch.940cb0ec1999@nixpkgs.nixlore.dev>
-In-Reply-To: <596672@nixpkgs.nixlore.dev>
-References: <596672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks: 0.3.1 -> 0.4.2
+Date: Wed, 02 Dec 2026 15:30:51 +0000
+Message-ID: <596659.merged.1796225451@nixpkgs.nixlore.dev>
+In-Reply-To: <596659@nixpkgs.nixlore.dev>
+References: <596659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596672/commits/940cb0ec1999678337a49b9679caa6f3f76a6951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596659
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/atari800.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/atari800.nix b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
-index c31cf056d6ec..fe433f2e275c 100644
---- a/pkgs/by-name/li/libretroPackages/cores/atari800.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "atari800";
--  version = "0-unstable-2026-09-01";
-+  version = "0-unstable-2026-11-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-atari800";
--    rev = "4e7fbc73765c1a9670c7506616046ad1d4ccda51";
--    hash = "sha256-U5fP0mQjqhOmynqYoQuV3mF+svUbfBjxiKYEN2W2+4U=";
-+    rev = "87ed799f7c7f4366f4253169a1cddc7efb9ab80d";
-+    hash = "sha256-6jb9g/BYN69fV23iFqlTh9cP0kRoQnE6nyw45DrZhfM=";
-   };
- 
-   makefile = "Makefile";
+Merged into master as bf4bc0e021b16ee403c31bdf4df076f34f8e54c4.
