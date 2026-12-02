@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "grahamnorris" <grahamnorris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.upnext: 1.3.7 -> 1.4.1
-Date: Wed, 02 Dec 2026 02:50:55 +0000
-Message-ID: <595873.merged.1796179855@nixpkgs.nixlore.dev>
-In-Reply-To: <595873@nixpkgs.nixlore.dev>
-References: <595873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superlu_dist: 9.2.0 -> 9.3.1
+Date: Wed, 02 Dec 2026 04:34:38 +0000
+Message-ID: <595936.c7335047453@nixpkgs.nixlore.dev>
+In-Reply-To: <595936@nixpkgs.nixlore.dev>
+References: <595936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595873
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595936#issuecomment-7335047453
+X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c93628867ac4fc0a0a38bcbf001a6b5d55de0932.
+Sorry, forgot to mention in the PR body. I caught those in nixpkgs-review as well. Both `python3{13,14}Packages.firedrake` fail with this update, but they have the same failure on `master` (an undefined `libspatialindex` symbol in `supermeshimpl`).
