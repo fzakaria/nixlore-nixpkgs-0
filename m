@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.12 -> 4.6.13
-Date: Wed, 02 Dec 2026 21:23:21 +0000
-Message-ID: <596706.reopened.1796246601@nixpkgs.nixlore.dev>
-In-Reply-To: <596706@nixpkgs.nixlore.dev>
-References: <596706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.kuna: init at 1.1000
+Date: Wed, 02 Dec 2026 21:24:00 +0000
+Message-ID: <596723.c7359224844@nixpkgs.nixlore.dev>
+In-Reply-To: <596723@nixpkgs.nixlore.dev>
+References: <596723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596706
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596723#issuecomment-7359224844
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596723`
+Commit: `4d670975f7931af348150289a2c03bc83900c851`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ghidra-extensions.kuna
