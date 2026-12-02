@@ -1,77 +1,40 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shellhub-agent: 0.25.1 -> 0.32.0
-Date: Wed, 02 Dec 2026 00:38:48 +0000
-Message-ID: <596358.patch.702ca1aae9c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/release-notes: note shellhub-agent 0.32.0 behavior changes
+Date: Wed, 02 Dec 2026 00:38:49 +0000
+Message-ID: <596358.patch.2005f60de65b@nixpkgs.nixlore.dev>
 In-Reply-To: <596358@nixpkgs.nixlore.dev>
 References: <596358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596358/commits/702ca1aae9c93ff349e5fb41908d633dee899c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596358/commits/2005f60de65ba62398b1b41bb1a687fe13433c49
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/shellhub-io/shellhub/releases/tag/v0.32.0
-Diff: https://github.com/shellhub-io/shellhub/compare/v0.25.1...v0.32.0
+shellhub-agent 0.31.0 refuses a plain HTTP server address on a host
+that is not loopback, and it needs an opt-in for SFTP on restricted
+shells. Tell users which environment variables keep the old behavior.
 
-Point the host mode exec tests to coreutils. They run /bin/true,
-touch, seq and sleep, which the build sandbox does not have at those
-paths.
+On release-26.11, add the entry to the 26.11 release notes instead of
+the 27.05 release notes.
 
 Assisted-by: Claude Code (claude-opus-5-5)
-
-(cherry picked from commit e5974dd7e37190c7e0cc64b5cb593659450a260e)
+(cherry picked from commit eeea8d3e9cf863ce89b4792bb98d5780282f0203)
 ---
- pkgs/by-name/sh/shellhub-agent/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
-index b60b3542817b..3cf2487ffcb7 100644
---- a/pkgs/by-name/sh/shellhub-agent/package.nix
-+++ b/pkgs/by-name/sh/shellhub-agent/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildGoModule,
-+  coreutils,
-   fetchFromGitHub,
-   nix-update-script,
-   makeWrapper,
-@@ -12,18 +13,18 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 38d756c20f7d..b4665202b8c0 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -636,6 +636,8 @@
  
- buildGoModule (finalAttrs: {
-   pname = "shellhub-agent";
--  version = "0.25.1";
-+  version = "0.32.0";
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JN8taYPj8GOCeDw08c2fLZmQr4IACWum5whfycaG9go=";
-+    hash = "sha256-gGWQ1hsDtdhhYhMnNwSABcdNpmaqL2oLQ3TsdOYZeHE=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-iuXGBYvcNK91RmbfKfMyiMbW4LmBpVI5oE8EEyP7jps=";
-+  vendorHash = "sha256-yHN+o5W5ka5Wi1u33uht1r4y140QH7Bn/z2+Uc4G90Q=";
- 
-   ldflags = [
-     "-s"
-@@ -31,6 +32,14 @@ buildGoModule (finalAttrs: {
-     "-X main.AgentVersion=v${finalAttrs.version}"
-   ];
- 
-+  preCheck = ''
-+    substituteInPlace server/modes/host/sessioner_native_test.go \
-+      --replace-fail '"/bin/true"' '"${coreutils}/bin/true"' \
-+      --replace-fail 'touch %s' '${coreutils}/bin/touch %s' \
-+      --replace-fail '$(seq ' '$(${coreutils}/bin/seq ' \
-+      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep '
-+  '';
++- `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
 +
-   passthru = {
-     updateScript = nix-update-script { };
+ - [services.immich-public-proxy](#opt-services.immich-public-proxy.enable) can now run the optional upload service, which lets visitors of a shared link send photos and videos into it, with [services.immich-public-proxy.upload.enable](#opt-services.immich-public-proxy.upload.enable).
  
+ - `services.k3s` and `services.rke2` now expose the images declared in `images` through a `/nix/store` directory symlinked into `/var/lib/rancher/${name}/agent/images/nixos/`. The directory's store path changes whenever any image derivation changes, which makes k3s/rke2 detect and re-import the new archives, while `/var/lib/rancher/${name}/agent/images/` itself remains a normal directory that can still be used for manually added images. Previously, each image was linked with a fixed file name directly in that directory, so the cluster would not notice image updates and old symlinks could become dangling. After upgrading, you may want to remove those dangling symlinks (that was the case already when you wanted to stop deploying an image).
