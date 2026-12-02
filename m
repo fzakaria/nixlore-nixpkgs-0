@@ -1,10 +1,12 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] mastodon: 4.6.12 -> 4.6.13
-Date: Wed, 02 Dec 2026 16:51:29 +0000
-Message-ID: <596706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.6.12 -> 4.6.13
+Date: Wed, 02 Dec 2026 16:51:30 +0000
+Message-ID: <596706.patch.e0b3006adcd0@nixpkgs.nixlore.dev>
+In-Reply-To: <596706@nixpkgs.nixlore.dev>
+References: <596706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596706/commits/e0b3006adcd0424fffcedd6eba232b6618ffc9b9
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,28 @@ https://github.com/mastodon/mastodon/releases/tag/v4.6.13
 Fixes GHSA-5j82-r5fw-73xp
 
 Not-cherry-picked-because: master is on 4.7.x
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596706
-base-commit: adc03b36881d478e10ac89ef004bff11467b163f
+ pkgs/by-name/ma/mastodon/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+index 9afb26565130..f7c658bf546f 100644
+--- a/pkgs/by-name/ma/mastodon/source.nix
++++ b/pkgs/by-name/ma/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.6.12";
++  version = "4.6.13";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-odOxHfSJvEOlTWG+hHbGtdL9jssOIs41nsL3BUythHQ=";
++    hash = "sha256-+Etrqt1GehrHiaULj3EjcXm4jaqSIc0pv/qh20W8Dt4=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-VlOG91ZuO+1UXTbtwIrYUbqHjmSfPSfLhrf4TxCJqJ0=";
