@@ -1,73 +1,51 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "AzazKamaz" <AzazKamaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] sing-box: 1.14.6 -> 1.14.7
-Date: Wed, 02 Dec 2026 04:34:32 +0000
-Message-ID: <596412.c7335045840@nixpkgs.nixlore.dev>
-In-Reply-To: <596412@nixpkgs.nixlore.dev>
-References: <596412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: enable OpenXR
+Date: Wed, 02 Dec 2026 04:35:39 +0000
+Message-ID: <596422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596412#issuecomment-7335045840
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596422
+X-GitHub-Login: AzazKamaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Tested on aarch64-linux and x86_64-linux with SteamVR
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 596412`
-Commit: [`2881c1d112d55d3affeb80f0ada34257b185ec89`](https://github.com/NixOS/nixpkgs/commit/2881c1d112d55d3affeb80f0ada34257b185ec89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2881c1d112d55d3affeb80f0ada34257b185ec89..pull/596412/head))
-Merge: [`f0e3bff605e43521ab6779703b30fd780813b506`](https://github.com/NixOS/nixpkgs/commit/f0e3bff605e43521ab6779703b30fd780813b506)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/46809518892/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/p600ls81iikkv429qxp5d7clfjsyl3qw-sing-box-1.14.7
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/dh9ny98skq2p0x7lz9jyvllsm0h1mv02-sing-box-1.14.7
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
-  ' \
-  /nix/store/iaqz4g5yy8m4rgjb08a79iwfw7waz14w-sing-box-1.14.7
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- sing-box
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sing-box
+GitHub: https://github.com/NixOS/nixpkgs/pull/596422
+base-commit: 460e2d57e2e6f2235ca68782467d0702e36dd712
