@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] roc: nightly-2026-11-09-9e85de7 -> 0.1.0
-Date: Wed, 02 Dec 2026 19:03:21 +0000
-Message-ID: <596690.merged.1796238201@nixpkgs.nixlore.dev>
-In-Reply-To: <596690@nixpkgs.nixlore.dev>
-References: <596690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: add libseccomp dependency
+Date: Wed, 02 Dec 2026 19:05:31 +0000
+Message-ID: <596762.r6157062534@nixpkgs.nixlore.dev>
+In-Reply-To: <596762@nixpkgs.nixlore.dev>
+References: <596762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596690
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596762#pullrequestreview-6157062534
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 7f3862f75081bcb715d32eaacc9976337bd6e724.
+The PR's base branch is set to `master`, but this PR causes 25894 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
