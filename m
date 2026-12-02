@@ -1,45 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: unbreak packages on darwin (5/8)
-Date: Wed, 02 Dec 2026 03:36:50 +0000
-Message-ID: <596391.c7334061060@nixpkgs.nixlore.dev>
-In-Reply-To: <596391@nixpkgs.nixlore.dev>
-References: <596391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foundationdb: use ld.bfd over ld.gold on Linux
+Date: Wed, 02 Dec 2026 03:41:09 +0000
+Message-ID: <596401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596391#issuecomment-7334061060
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596401
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Part of https://github.com/NixOS/nixpkgs/issues/450815
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 596391 --build-args='--show-trace --verbose'`
-Commit: [`b90df057cc75b1c8220da246bc511aafffac9fec`](https://github.com/NixOS/nixpkgs/commit/b90df057cc75b1c8220da246bc511aafffac9fec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b90df057cc75b1c8220da246bc511aafffac9fec..pull/596391/head))
-Merge: [`91c6763769523f254dbdb5f18f1d86a126318bee`](https://github.com/NixOS/nixpkgs/commit/91c6763769523f254dbdb5f18f1d86a126318bee)
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @DaVinci42 (4347318)
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/46802122284/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 8 packages built:
-
-- batmon
-- bic
-- cdk-go
-- flex-ndax
-- go-mtpfs
-- hof
-- http-scanner
-- i3lock-color
+GitHub: https://github.com/NixOS/nixpkgs/pull/596401
+base-commit: 86e38a3849282c1cc46ac42b608685be8293153c
