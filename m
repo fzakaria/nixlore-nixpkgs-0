@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: make assembly independent of store hardlinks
-Date: Tue, 01 Dec 2026 12:40:34 +0000
-Message-ID: <572581.merged.1796128834@nixpkgs.nixlore.dev>
-In-Reply-To: <572581@nixpkgs.nixlore.dev>
-References: <572581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.14.1 -> 3.15.1
+Date: Wed, 02 Dec 2026 22:50:10 +0000
+Message-ID: <572832.c7361222180@nixpkgs.nixlore.dev>
+In-Reply-To: <572832@nixpkgs.nixlore.dev>
+References: <572832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572581
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572832#issuecomment-7361222180
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1522a6a68ed661a6f061171283a5e218326f7607.
+Drafting, because I'm cherry-picking the commits from https://github.com/NixOS/nixpkgs/pull/595805/ so that the evaluation doesn't crash when executing `nixpkgs-review`.
