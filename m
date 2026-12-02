@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-export: 3.9.3 -> 3.9.4
-Date: Wed, 02 Dec 2026 03:00:26 +0000
-Message-ID: <596389.patch.a139803dcdc7@nixpkgs.nixlore.dev>
-In-Reply-To: <596389@nixpkgs.nixlore.dev>
-References: <596389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.nvidiaPackages.production: 620.73.04 -> 620.85.02, install nvngx_update.exe for proton
+Date: Wed, 02 Dec 2026 03:07:33 +0000
+Message-ID: <596390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596389/commits/a139803dcdc720bad148ce79957cdd5dcc74c6f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596390
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-export/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Minor bug fixes and improvements
 
-diff --git a/pkgs/by-name/si/signal-export/package.nix b/pkgs/by-name/si/signal-export/package.nix
-index b86a82389c8b..3c7ad4bac603 100644
---- a/pkgs/by-name/si/signal-export/package.nix
-+++ b/pkgs/by-name/si/signal-export/package.nix
-@@ -8,13 +8,13 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "signal-export";
--  version = "3.9.3";
-+  version = "3.9.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "signal_export";
--    hash = "sha256-i4VV1mOlUWz4mSXcSkMUB7mHnWlBu+6hcQR5oxshzqE=";
-+    hash = "sha256-Q9nxisxJbGaMLdTkxNOZ5RQtXEG8O3V6GaPEADx32zM=";
-   };
- 
-   build-system = with python3.pkgs; [
+nvngx_update.exe was introduced in NVIDIA 620 and Proton tries to copy it since https://github.com/ValveSoftware/Proton/commit/e3cff01dac902f94f865751e4ba3625808af2271.
+
+See also: #595555
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596390
+base-commit: 83159396abf2e39dcdc01d1bda694c3fa4b8db37
