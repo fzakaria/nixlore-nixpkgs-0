@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] phpExtensions.blackfire: 2026.11.3 -> 2026.11.4
-Date: Wed, 02 Dec 2026 14:29:28 +0000
-Message-ID: <596545.merged.1796221768@nixpkgs.nixlore.dev>
-In-Reply-To: <596545@nixpkgs.nixlore.dev>
-References: <596545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.6.2 -> 1.6.3
+Date: Wed, 02 Dec 2026 14:30:57 +0000
+Message-ID: <596497.merged.1796221857@nixpkgs.nixlore.dev>
+In-Reply-To: <596497@nixpkgs.nixlore.dev>
+References: <596497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596497
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as df35ef0a3fef2e624d099f82851917619a19405b.
+Merged into master as 84220e98877e3473b44b7a2d65f5a794de25fa31.
