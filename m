@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-xapp: 3.0.5 -> 3.0.6
-Date: Wed, 02 Dec 2026 01:05:52 +0000
-Message-ID: <596364.patch.706e38db8684@nixpkgs.nixlore.dev>
-In-Reply-To: <596364@nixpkgs.nixlore.dev>
-References: <596364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-se: 0.2.1 -> 0.3.0
+Date: Wed, 02 Dec 2026 01:11:26 +0000
+Message-ID: <596287.merged.1796173886@nixpkgs.nixlore.dev>
+In-Reply-To: <596287@nixpkgs.nixlore.dev>
+References: <596287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596364/commits/706e38db86841d33b631e987514f0179b86f4f29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596287
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-xapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-xapp/default.nix b/pkgs/development/python-modules/python-xapp/default.nix
-index aa046f75fcd2..a453a90ac08e 100644
---- a/pkgs/development/python-modules/python-xapp/default.nix
-+++ b/pkgs/development/python-modules/python-xapp/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-xapp";
--  version = "3.0.5";
-+  version = "3.0.6";
- 
-   pyproject = false;
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "linuxmint";
-     repo = "python3-xapp";
-     rev = version;
--    hash = "sha256-aHjWNGNMBlgMx9l5ifPD7RsxtTW52AEYYFBER90eLiM=";
-+    hash = "sha256-+JnoNUSZqmB7IsswNxEWlFSLXNtmIQKUd0RT/ylOsmI=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 3b75a5418b336401942dd1551a02d161cd1b9a56.
