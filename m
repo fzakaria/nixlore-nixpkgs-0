@@ -1,73 +1,80 @@
-From: "Daste745" <Daste745@users.noreply.github.com>
+From: "Daste" <stefankar1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ss14-launcher: Add aarch64-darwin support
-Date: Wed, 02 Dec 2026 22:52:34 +0000
-Message-ID: <596841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ss14-launcher: Support aarch64-darwin
+Date: Wed, 02 Dec 2026 22:52:35 +0000
+Message-ID: <596841.patch.affa275f4d83@nixpkgs.nixlore.dev>
+In-Reply-To: <596841@nixpkgs.nixlore.dev>
+References: <596841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596841/commits/affa275f4d8325cdfd496d9000b81284e0f80115
 X-GitHub-Login: Daste745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for `ss14-launcher` on `aarch64-darwin` hosts.
-
-Linux-only runtime dependency split done by @Coca162. This was required to even build the package on `aarch64-darwin`.
-
-I added the darwin-only `postInstall` block with two fixes:
-
-[1] Copy the built MacOS bundle to `$out/Space Station 14.app`. This is required, since the launcher uses `open` on this directory directly. From launcher logs, when joining a game server:
-```log
-[22:49:02 DBG] Launch command: open [0] /nix/store/vhqwfkisa9hndk69b9334q1j52iwskfl-ss14-launcher-0.40.3/Space Station 14.app [... other args]
-```
-This needs to be a valid MacOS bundle, which is available in the build output at `PublishFiles/Space Station 14 Launcher.app/Contents/Resources/Space Station 14.app`.
-
-[2] Symlink `$out/lib/SS14.Launcher` to `$out/Space Station 14.app/Contents/Resources/arm64/bin`. The main `$out/Space Station 14.app/Contents/MacOS/SS14` expects the main DLL to be at a certain location. From the `SS14` script (shortened):
-```bash
-BASEDIR=$(dirname "$0")
-cd "$BASEDIR"
-...
-DOTNET_PATH="$DOTNET_ROOT/dotnet"
-LOADER_PATH="../Resources/$(uname -m)/bin/SS14.Loader.dll"
-...
-exec "$DOTNET_PATH" "$LOADER_PATH" "$@"
-```
-This could probably be worked around in multiple different ways, so if you have any suggestions or preferences, please tell me. Maybe patching the client/launch script is better, but I didn't experiment with this.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: Coca <me@coca.codes>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596841
-base-commit: 16a3bb0f2e455e7cddace1c859e671359ae99ba4
+ pkgs/by-name/ss/ss14-launcher/package.nix | 24 +++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ss/ss14-launcher/package.nix b/pkgs/by-name/ss/ss14-launcher/package.nix
+index 4080a199ceec..10fe8a1b7a1e 100644
+--- a/pkgs/by-name/ss/ss14-launcher/package.nix
++++ b/pkgs/by-name/ss/ss14-launcher/package.nix
+@@ -84,9 +84,9 @@ buildDotnetModule {
+   '';
+ 
+   runtimeDeps = [
+-    libGL
+     freetype
+     glib
++    libGL
+     libx11
+     libice
+     libsm
+@@ -94,11 +94,13 @@ buildDotnetModule {
+     libxcursor
+     libxext
+     libxrandr
++    libxkbcommon
++    fontconfig.lib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     at-spi2-atk
+     at-spi2-core
+-    libxkbcommon
+     wayland
+-    fontconfig.lib
+     dbus
+   ]
+   ++ lib.optional alsaSupport alsa-lib
+@@ -128,6 +130,17 @@ buildDotnetModule {
+     cp -r SS14.Loader/bin/${buildType}/*/*/* $out/lib/SS14.Launcher/loader/
+ 
+     icoFileToHiColorTheme SS14.Launcher/Assets/icon.ico SS14 $out
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p "$out/Applications"
++    cp -r "PublishFiles/Space Station 14 Launcher.app" $out/Applications
++    ln -fs $out/bin/SS14.Launcher "$out/Applications/Space Station 14 Launcher.app/Contents/MacOS/SS14"
++
++    ln -s "$out/Applications/Space Station 14 Launcher.app/Contents/Resources/Space Station 14.app" "$out/Space Station 14.app"
++
++    # "$out/Space Station 14.app/Contents/MacOS/SS14" loads "../Resources/arm64/bin/SS14.Loader.dll" as the main DLL
++    mkdir -p "$out/Space Station 14.app/Contents/Resources/arm64"
++    ln -s "$out/lib/SS14.Launcher" "$out/Space Station 14.app/Contents/Resources/arm64/bin"
+   '';
+ 
+   meta = {
+@@ -135,7 +148,10 @@ buildDotnetModule {
+     homepage = "https://spacestation14.com";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.coca ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-darwin"
++    ];
+     mainProgram = "SS14.Launcher";
+     teams = [ lib.teams.gaming ];
+   };
