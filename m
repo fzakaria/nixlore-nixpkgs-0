@@ -1,19 +1,27 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscan: 2.2.2 -> 2.2.3
-Date: Wed, 02 Dec 2026 02:18:11 +0000
-Message-ID: <596321.r6143707686@nixpkgs.nixlore.dev>
-In-Reply-To: <596321@nixpkgs.nixlore.dev>
-References: <596321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.2.1.9-270601 -> 4.2.1.12-270604 (darwin)
+Date: Wed, 02 Dec 2026 02:18:12 +0000
+Message-ID: <596377.c7332689581@nixpkgs.nixlore.dev>
+In-Reply-To: <596377@nixpkgs.nixlore.dev>
+References: <596377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596321#pullrequestreview-6143707686
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596377#issuecomment-7332689581
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on `aarch64-darwin`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
+Command: `nixpkgs-review pr 596377`
+Commit: `a216505076e6e95c748efdf964e55f61570892d1`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- wechat
