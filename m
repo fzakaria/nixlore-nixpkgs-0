@@ -1,47 +1,49 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] ragelDev: unbreak on darwin
-Date: Wed, 02 Dec 2026 06:49:22 +0000
-Message-ID: <596451.patch.4414722bb6b8@nixpkgs.nixlore.dev>
-In-Reply-To: <596451@nixpkgs.nixlore.dev>
-References: <596451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.172.0 -> 0.173.0
+Date: Wed, 02 Dec 2026 06:49:41 +0000
+Message-ID: <596452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596451/commits/4414722bb6b84968d1f0b27630af55bce1226d24
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596452
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Crush:copilot/gemini-4-neon
----
- pkgs/development/tools/parsing/ragel/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
-index a07a40097b9d..d3760761fe72 100644
---- a/pkgs/development/tools/parsing/ragel/default.nix
-+++ b/pkgs/development/tools/parsing/ragel/default.nix
-@@ -14,7 +14,6 @@ let
-     {
-       version,
-       sha256,
--      broken ? false,
-       license,
-     }:
-     stdenv.mkDerivation rec {
-@@ -48,7 +47,7 @@ let
-         homepage = "https://www.colm.net/open-source/ragel/";
-         description = "State machine compiler";
-         mainProgram = "ragel";
--        inherit broken license;
-+        inherit license;
-         platforms = lib.platforms.unix;
-         maintainers = with lib.maintainers; [ pSub ];
-       };
-@@ -67,6 +66,5 @@ in
-     version = "7.0.0.12";
-     sha256 = "0x3si355lv6q051lgpg8bpclpiq5brpri5lv3p8kk2qhzfbyz69r";
-     license = lib.licenses.mit;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596452
+base-commit: b6c9557f9e4270c4e048de1a81bb30de47276b9a
