@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ua-generator: 2.1.9 -> 2.1.10
-Date: Wed, 02 Dec 2026 11:36:14 +0000
-Message-ID: <596544.merged.1796211374@nixpkgs.nixlore.dev>
-In-Reply-To: <596544@nixpkgs.nixlore.dev>
-References: <596544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] necesse-server: 1.3.3-24926468 -> 1.4.0-27036130
+Date: Wed, 02 Dec 2026 12:16:36 +0000
+Message-ID: <596533.c7345098376@nixpkgs.nixlore.dev>
+In-Reply-To: <596533@nixpkgs.nixlore.dev>
+References: <596533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596533#issuecomment-7345098376
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbcc320a7e1b9439db8f1dd62e08e710b6ae8e33.
+@NixOS/nixpkgs-merge-bot merge
