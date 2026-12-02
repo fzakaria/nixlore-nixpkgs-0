@@ -1,44 +1,80 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-stroke-glow-shadow: drop v prefix from version, modernize
-Date: Wed, 02 Dec 2026 23:57:51 +0000
-Message-ID: <596831.c7362637239@nixpkgs.nixlore.dev>
-In-Reply-To: <596831@nixpkgs.nixlore.dev>
-References: <596831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] isabelle: 2025-2 -> 2026
+Date: Wed, 02 Dec 2026 23:59:08 +0000
+Message-ID: <596822.c7362660950@nixpkgs.nixlore.dev>
+In-Reply-To: <596822@nixpkgs.nixlore.dev>
+References: <596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596831#issuecomment-7362637239
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7362660950
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596831`
-Commit: [`b363c8eac2776af809d91403bc3d02b3adad57d3`](https://github.com/NixOS/nixpkgs/commit/b363c8eac2776af809d91403bc3d02b3adad57d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b363c8eac2776af809d91403bc3d02b3adad57d3..pull/596831/head))
-Merge: [`e6aebc787920fa9990968a926bc9e76c1617deff`](https://github.com/NixOS/nixpkgs/commit/e6aebc787920fa9990968a926bc9e76c1617deff)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46998664830/attempts/1
+Command: `nixpkgs-review pr 596822`
+Commit: `4106b106ab8cc89f579ba96a7431ff43d309da22`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- obs-studio-plugins.obs-stroke-glow-shadow
+  ❌ 3 packages failed to build:
+
+- isabelle-components.isabelle-linter
+- isabelle
+- tlaps
+
+  ✅ 1 package built:
+
+- verit
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- obs-studio-plugins.obs-stroke-glow-shadow
+  ❌ 3 packages failed to build:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- isabelle-components.isabelle-linter
+- isabelle
+- tlaps
+
+  ✅ 1 package built:
+
+- verit
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  ✅ 4 packages built:
+
+- isabelle
+- isabelle-components.isabelle-linter
+- tlaps
+- verit
+
+---
+
+isabelle
+<pre>Fontconfig error: Cannot load default config file: File not found
+Session Pure/Pure
+Session Misc/Tools
+Session HOL/HOL (main)
+Building Pure ...
+Pure: theory Pure
+Pure: theory ML_Bootstrap
+Pure: theory Pure.Sessions
+Pure: theory Pure 100% (1.896s cumulated time)
+Pure: theory ML_Bootstrap 100% (0.017s cumulated time)
+Pure: theory Pure.Sessions 100% (0.012s cumulated time)
+Timing Pure (1 threads, 2.158s elapsed time, 0.702s cpu time, 0.010s GC time, factor 0.33)
+Finished Pure (0:00:53 elapsed time, 0:00:18 cpu time, factor 0.35)
+Building HOL ...
+HOL: theory HOL.Try0
+HOL: theory Tools.Code_Generator
+HOL: theory HOL.Try0 100% (0.395s cumulated time)
+HOL: theory HOL.HOL
+HOL: theory Tools.Code_Generator 100% (8.607s cumulated time)
+environment: line 1:   600 Killed                     &quot;$JAVA_HOME/bin/$PRG&quot; &quot;$@&quot;</pre>
