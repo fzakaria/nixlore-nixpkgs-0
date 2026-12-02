@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 2.1.0 -> 2.1.2
-Date: Wed, 02 Dec 2026 02:39:21 +0000
-Message-ID: <596020.closed.1796179161@nixpkgs.nixlore.dev>
-In-Reply-To: <596020@nixpkgs.nixlore.dev>
-References: <596020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/freshrss: add Apache and OIDC support
+Date: Wed, 02 Dec 2026 03:38:37 +0000
+Message-ID: <595963.c7334091682@nixpkgs.nixlore.dev>
+In-Reply-To: <595963@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596020
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#issuecomment-7334091682
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Dropping a link to a comment I made previously. In case someone reading this wants to do OIDC with nginx.
+
+https://github.com/NixOS/nixpkgs/issues/386011#issuecomment-2692319280
+
+I'll try to review this PR properly soon.
