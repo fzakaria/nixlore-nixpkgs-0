@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] digikam: 9.1.0 -> 9.2.0
-Date: Wed, 02 Dec 2026 19:52:09 +0000
-Message-ID: <596617.merged.1796241129@nixpkgs.nixlore.dev>
-In-Reply-To: <596617@nixpkgs.nixlore.dev>
-References: <596617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopnsense: 1.4.1 -> 1.6.2
+Date: Wed, 02 Dec 2026 20:02:38 +0000
+Message-ID: <596585.r6157989701@nixpkgs.nixlore.dev>
+In-Reply-To: <596585@nixpkgs.nixlore.dev>
+References: <596585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596585#pullrequestreview-6157989701
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 5a20b41369cf68d1ebad32be41cdfe969776cb63.
+New dep on yarl.
