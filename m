@@ -1,42 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.xsdata: 26.10 -> 26.11.1
-Date: Wed, 02 Dec 2026 17:15:04 +0000
-Message-ID: <596714.patch.0bcc947eb5b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.xsdata: use finalAttrs
+Date: Wed, 02 Dec 2026 17:15:05 +0000
+Message-ID: <596714.patch.893a16559647@nixpkgs.nixlore.dev>
 In-Reply-To: <596714@nixpkgs.nixlore.dev>
 References: <596714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596714/commits/0bcc947eb5b97fbbd9f5fb7b12a93ea0c5e98863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596714/commits/893a165596477ef77e835c82695f1d3926f31c72
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tefra/xsdata/compare/v26.10...v26.11.1
-
-Changelog: https://github.com/tefra/xsdata/blob/v26.11.1/CHANGES.md
 ---
- pkgs/development/python-modules/xsdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xsdata/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
-index 98bd1dcf00d8..1a15a3629831 100644
+index 1a15a3629831..6537a5cc67f6 100644
 --- a/pkgs/development/python-modules/xsdata/default.nix
 +++ b/pkgs/development/python-modules/xsdata/default.nix
-@@ -16,14 +16,14 @@
+@@ -14,7 +14,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "xsdata";
--  version = "26.10";
-+  version = "26.11.1";
+   version = "26.11.1";
    pyproject = true;
- 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "tefra";
      repo = "xsdata";
-     tag = "v${version}";
--    hash = "sha256-FsmE7Jru4iCQjEREFK9N7+0Q6UkiEg9EwN2whbBsIAA=";
-+    hash = "sha256-YkVh2/KiqL/fjYO/GZDQzO786Pgs9yFaij8b8VPlebQ=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-YkVh2/KiqL/fjYO/GZDQzO786Pgs9yFaij8b8VPlebQ=";
    };
  
-   patches = [
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   disabledTestPaths = [ "tests/integration/benchmarks" ];
+ 
+@@ -77,8 +77,8 @@ buildPythonPackage rec {
+     description = "Naive XML & JSON bindings for Python";
+     mainProgram = "xsdata";
+     homepage = "https://github.com/tefra/xsdata";
+-    changelog = "https://github.com/tefra/xsdata/blob/${src.tag}/CHANGES.md";
++    changelog = "https://github.com/tefra/xsdata/blob/${finalAttrs.src.tag}/CHANGES.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
