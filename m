@@ -1,30 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.25.39 -> 0.25.72
-Date: Wed, 02 Dec 2026 01:49:08 +0000
-Message-ID: <596309.c7332143207@nixpkgs.nixlore.dev>
-In-Reply-To: <596309@nixpkgs.nixlore.dev>
-References: <596309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgogdownloader: 3.20 -> 3.21
+Date: Wed, 02 Dec 2026 01:50:02 +0000
+Message-ID: <596315.c7332159922@nixpkgs.nixlore.dev>
+In-Reply-To: <596315@nixpkgs.nixlore.dev>
+References: <596315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596309#issuecomment-7332143207
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596315#issuecomment-7332159922
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Command: `nixpkgs-review pr 596309`
-Commit: [`ff4f8b9a3b6feb8b2e1cac81a4c9764fc74fb601`](https://github.com/NixOS/nixpkgs/commit/ff4f8b9a3b6feb8b2e1cac81a4c9764fc74fb601) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff4f8b9a3b6feb8b2e1cac81a4c9764fc74fb601..pull/596309/head))
-Merge: [`07aff948f83fc89412252d1cf067cad5e24af223`](https://github.com/NixOS/nixpkgs/commit/07aff948f83fc89412252d1cf067cad5e24af223)
+Command: `nixpkgs-review pr 596315`
+Commit: [`205881669ad59e79df6315b764fb9edb6f6d4eae`](https://github.com/NixOS/nixpkgs/commit/205881669ad59e79df6315b764fb9edb6f6d4eae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/205881669ad59e79df6315b764fb9edb6f6d4eae..pull/596315/head))
+Merge: [`90709b2940c810a70dc43e23252d42ca7806522e`](https://github.com/NixOS/nixpkgs/commit/90709b2940c810a70dc43e23252d42ca7806522e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46788878185/attempts/1
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/46761894083/attempts/3
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :x: 1 package failed to build:
+- lgogdownloader
 
-- jackett
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lgogdownloader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- lgogdownloader
