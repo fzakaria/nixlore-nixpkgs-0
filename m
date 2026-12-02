@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "albertbogusz" <albertbogusz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/freshrss: add Apache and OIDC support
-Date: Wed, 02 Dec 2026 01:16:24 +0000
-Message-ID: <595963.r6143133150@nixpkgs.nixlore.dev>
-In-Reply-To: <595963@nixpkgs.nixlore.dev>
-References: <595963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: Fix Zsh completions and generate native completions for SDK 10+
+Date: Wed, 02 Dec 2026 01:23:16 +0000
+Message-ID: <596042.c7331646508@nixpkgs.nixlore.dev>
+In-Reply-To: <596042@nixpkgs.nixlore.dev>
+References: <596042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#pullrequestreview-6143133150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596042#issuecomment-7331646508
+X-GitHub-Login: albertbogusz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Given the mass rebuild I will avoid a followup and instead include the native completions here. Let me know your thoughts, please and thanks!
