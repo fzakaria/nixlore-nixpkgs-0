@@ -1,53 +1,31 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/crowdsec: remove hub file for test
-Date: Wed, 02 Dec 2026 23:48:21 +0000
-Message-ID: <596857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/crowdsec: remove big file
+Date: Wed, 02 Dec 2026 23:48:22 +0000
+Message-ID: <596857.patch.a01168fba5ff@nixpkgs.nixlore.dev>
+In-Reply-To: <596857@nixpkgs.nixlore.dev>
+References: <596857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596857/commits/a01168fba5ff5fafbecdda7563746f4cf684a7e9
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the hub file from the test which should make the iso file a bit smaller.
-
-Besides that: Somehow `nix-build -A nixosTests.crowdsec` fails on my system now (but due to different error, not related to this one) https://public-files.tornaxo7.de/emojis/sadge.png That needs some further investigation.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596857
-base-commit: a28dfc7cf5d5cb7e4c79896a824604172cfbde3b
+ nixos/tests/crowdsec/data/hub/.index.json | 39785 --------------------
+ nixos/tests/crowdsec/data/hub/README.md   |     7 -
+ nixos/tests/crowdsec/full.nix             |    23 +-
+ nixos/tests/crowdsec/simple.nix           |    21 +-
+ 4 files changed, 39 insertions(+), 39797 deletions(-)
+ delete mode 100644 nixos/tests/crowdsec/data/hub/.index.json
+ delete mode 100644 nixos/tests/crowdsec/data/hub/README.md
+
+[nixlore: this patch is 3683635 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/tests/crowdsec/data/hub/.index.json b/nixos/tests/crowdsec/data/hub/.index.json
+diff --git a/nixos/tests/crowdsec/data/hub/README.md b/nixos/tests/crowdsec/data/hub/README.md
+diff --git a/nixos/tests/crowdsec/full.nix b/nixos/tests/crowdsec/full.nix
+diff --git a/nixos/tests/crowdsec/simple.nix b/nixos/tests/crowdsec/simple.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a01168fba5ff5fafbecdda7563746f4cf684a7e9.patch
