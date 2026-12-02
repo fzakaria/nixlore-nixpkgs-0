@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcommander: init at 6.1.0
-Date: Tue, 01 Dec 2026 18:29:28 +0000
-Message-ID: <574321.rc4758957989@nixpkgs.nixlore.dev>
-In-Reply-To: <574321.patch.ccd0090dabd1@nixpkgs.nixlore.dev>
-References: <574321@nixpkgs.nixlore.dev> <574321.patch.ccd0090dabd1@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networkd: reload instead of restart when .netdev files change (systemd >= 257)
+Date: Wed, 02 Dec 2026 10:30:58 +0000
+Message-ID: <574094.c7342582817@nixpkgs.nixlore.dev>
+In-Reply-To: <574094@nixpkgs.nixlore.dev>
+References: <574094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574321#discussion_r4758957989
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574094#issuecomment-7342582817
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcommander/package.nix b/pkgs/by-name/mc/mcommander/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    #endif
-> +    EOF
-> +  '';
-> +
-> +  # Runs autoreconf and generates po/POTFILES.in.
-> +  preConfigure = ''
-> +    ./autogen.sh
-> +  '';
-
-Can we use autoreconfHook instead? then also nativeBuildInputs can be cleaned up.
+Hey I just now saw this issue. I already opened a PR on Monday addressing the reload capability of networkd under https://github.com/NixOS/nixpkgs/pull/595739. Feel free to leave feedback and/or a review. If I had seen this issue earlier I would have waited, but to me it felt like a no-brainer. I also stumbled upon the problem with immutable settings of links and opened https://github.com/NixOS/nixpkgs/issues/595781. I can close the issue if discussion regarding immutable settings is to remain here.
