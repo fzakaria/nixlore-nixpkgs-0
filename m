@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutter: fix segfault in `meta_wayland_init_egl`
+Subject: Re: [PATCH 0/3] dbip-{country,city,asn}-lite: 2026-11 -> 2026-12
 Date: Wed, 02 Dec 2026 20:57:58 +0000
-Message-ID: <596337.merged.1796245078@nixpkgs.nixlore.dev>
-In-Reply-To: <596337@nixpkgs.nixlore.dev>
-References: <596337@nixpkgs.nixlore.dev>
+Message-ID: <596362.merged.1796245078@nixpkgs.nixlore.dev>
+In-Reply-To: <596362@nixpkgs.nixlore.dev>
+References: <596362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596337
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596362
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e43c1234b747adbb1aa021fcc31a280a3a700d92.
+Merged into master as 75b5bd1eeb7732d121189198ba4ce1e2103f5582.
