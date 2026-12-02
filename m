@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] mastodon: 4.7.6 -> 4.7.7
-Date: Wed, 02 Dec 2026 19:37:59 +0000
-Message-ID: <596773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.7.6 -> 4.7.7
+Date: Wed, 02 Dec 2026 19:38:00 +0000
+Message-ID: <596773.patch.e8fc616163d0@nixpkgs.nixlore.dev>
+In-Reply-To: <596773@nixpkgs.nixlore.dev>
+References: <596773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596773/commits/e8fc616163d06aedc9cc3d2da0de3300bb8b6485
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596698.
+https://github.com/mastodon/mastodon/releases/tag/v4.7.7
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes GHSA-5j82-r5fw-73xp
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1a221cd042a4ece3d25f52cfa5c6a48f52ab8692)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596773
-base-commit: 8723b6172d311ce3a4430fef099601c60b2ef5a3
+ pkgs/by-name/ma/mastodon/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+index 1ce36312f196..b0d5295e7317 100644
+--- a/pkgs/by-name/ma/mastodon/source.nix
++++ b/pkgs/by-name/ma/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.7.6";
++  version = "4.7.7";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-dAnTfsKcYzAlLgSwoUpTiEiPsxukYd64WRI8SEG/Vks=";
++    hash = "sha256-sDTQCPQbQM7HL7Xny6eF7Q66TWm6VMctrvBE6iU235c=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-PTyRdKzbDTjXtIWuaFK1zY3Q1ThTXTdoit+ZUKL7mGE=";
