@@ -1,17 +1,24 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/netbox: set settings.PLUGINS to enable added plugin packages
-Date: Wed, 02 Dec 2026 19:26:25 +0000
-Message-ID: <596772.c7356176564@nixpkgs.nixlore.dev>
-In-Reply-To: <596772@nixpkgs.nixlore.dev>
-References: <596772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mastodon: 4.7.6 -> 4.7.7
+Date: Wed, 02 Dec 2026 19:37:59 +0000
+Message-ID: <596773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596772#issuecomment-7356176564
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should also remember to update the wiki pages if this is being accepted.
-https://wiki.nixos.org/wiki/NetBox
-(https://nixos.wiki/wiki/NetBox)
+Bot-based backport to `release-26.11`, triggered by a label in #596698.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596773
+base-commit: 8723b6172d311ce3a4430fef099601c60b2ef5a3
