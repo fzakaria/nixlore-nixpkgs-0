@@ -1,51 +1,49 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 19.4.0 -> 19.4.1
-Date: Wed, 02 Dec 2026 03:18:08 +0000
-Message-ID: <596386.c7333746169@nixpkgs.nixlore.dev>
-In-Reply-To: <596386@nixpkgs.nixlore.dev>
-References: <596386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add r1w1s1
+Date: Wed, 02 Dec 2026 03:21:25 +0000
+Message-ID: <596393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596386#issuecomment-7333746169
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596393
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 596386`
-Commit: `205fab955c3752b72c64b604a7ee3c76b9c68d54`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- omp
-
----
-
-omp
-<pre>871 | 		);
-872 | 	}
-873 | 	const details = errors.map(error =&gt; `- ${error}`).join(&quot;\n&quot;);
-874 | 	throw new Error(
-                 ^
-error: Failed to load pi_natives native addon for linux-x64.
-
-Tried:
-- /build/source/packages/natives/native/pi_natives.linux-x64.node: /build/source/packages/natives/native/pi_natives.linux-x64.node: cannot open shared object file: No such file or directory
-- /nix/store/bgip03q613kv21hdvc81xgir5w2ldg7b-bun-1.4.4/bin/pi_natives.linux-x64.node: /nix/store/bgip03q613kv21hdvc81xgir5w2ldg7b-bun-1.4.4/bin/pi_natives.linux-x64.node: cannot open shared object file: No such file or directory
-
-If installed via npm/bun, try reinstalling: bun install @oh-my-pi/pi-natives
-If developing locally, build with: bun --cwd=packages/natives run build
-Explicit targets: bun scripts/bazel-natives.ts &lt;target&gt; --dest packages/natives/native
-      at loadNative (/build/source/packages/natives/native/loader-state.js:874:12)
-      at /build/source/packages/natives/native/index.js:22:24
-
-Bun v1.4.4 (Linux x64)
-error: script &quot;gen:bundle&quot; exited with code 1
-error: script &quot;prepack&quot; exited with code 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/596393
+base-commit: 86e38a3849282c1cc46ac42b608685be8293153c
