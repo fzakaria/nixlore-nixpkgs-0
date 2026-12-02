@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.4.21 -> 3.4.23
-Date: Wed, 02 Dec 2026 20:22:30 +0000
-Message-ID: <596553.merged.1796242950@nixpkgs.nixlore.dev>
-In-Reply-To: <596553@nixpkgs.nixlore.dev>
-References: <596553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 1.2.1 -> 1.3.0
+Date: Wed, 02 Dec 2026 20:29:05 +0000
+Message-ID: <596512.merged.1796243345@nixpkgs.nixlore.dev>
+In-Reply-To: <596512@nixpkgs.nixlore.dev>
+References: <596512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596512
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f08c12a411080615b348fca9a66c0abdcb047bd1.
+Merged into master as dc05b2a904d7450a2f342215de596853d5fafaa3.
