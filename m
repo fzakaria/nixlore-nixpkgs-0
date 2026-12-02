@@ -1,39 +1,45 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-graph: 0.9.0 -> 0.9.1
-Date: Wed, 02 Dec 2026 08:49:14 +0000
-Message-ID: <596504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-graph: 0.9.0 -> 0.9.1
+Date: Wed, 02 Dec 2026 08:49:15 +0000
+Message-ID: <596504.patch.86ec54e1e65c@nixpkgs.nixlore.dev>
+In-Reply-To: <596504@nixpkgs.nixlore.dev>
+References: <596504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596504/commits/86ec54e1e65cf522193f5de0093f823aed7ef5ac
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __git-graph__ from 0.9.0 to 0.9.1.
-
-Built locally with `nix-build -A git-graph` and verified `./result/bin/git-graph --version`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+Diff: https://github.com/git-bahn/git-graph/compare/v0.9.0...v0.9.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596504
-base-commit: 5ccd3b88b4c9c9abff2e9b9e029ebc8738a2fbd5
+ pkgs/by-name/gi/git-graph/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-graph/package.nix b/pkgs/by-name/gi/git-graph/package.nix
+index 1a4f4f5c183f..4572db5cdd4f 100644
+--- a/pkgs/by-name/gi/git-graph/package.nix
++++ b/pkgs/by-name/gi/git-graph/package.nix
+@@ -11,7 +11,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "git-graph";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "git-bahn";
+     repo = "git-graph";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ikgrnASmdcsrm+PvehVLqsR2Ss+83nyoAncEE5ubdWA=";
++    hash = "sha256-6p3hPOAqGDufDHG9oi2BdxtqB/g5ecl9gpZxAY6bTV8=";
+   };
+ 
+-  cargoHash = "sha256-MgOfBhEiOnEYnzJQ6/+XVjGqc66UqTHRyn1HHDtVPZE=";
++  cargoHash = "sha256-bR5urq8sLBqH6NekQmk3qCAGHl8IrSdv1NaFX1bkizk=";
+ 
+   env.LIBGIT2_NO_VENDOR = 1;
+ 
