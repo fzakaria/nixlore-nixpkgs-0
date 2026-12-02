@@ -1,51 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.6.28 -> 3.6.29
-Date: Wed, 02 Dec 2026 18:55:29 +0000
-Message-ID: <596506.c7355358360@nixpkgs.nixlore.dev>
-In-Reply-To: <596506@nixpkgs.nixlore.dev>
-References: <596506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.4.13 -> 11.4.14
+Date: Wed, 02 Dec 2026 19:45:41 +0000
+Message-ID: <596550.c7356679084@nixpkgs.nixlore.dev>
+In-Reply-To: <596550@nixpkgs.nixlore.dev>
+References: <596550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596506#issuecomment-7355358360
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596550#issuecomment-7356679084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@OulipianSummer wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: OulipianSummer is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 596506`
-Commit: [`fa73dbbe360bed52a955b0603210da444f827549`](https://github.com/NixOS/nixpkgs/commit/fa73dbbe360bed52a955b0603210da444f827549) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa73dbbe360bed52a955b0603210da444f827549..pull/596506/head))
-Merge: [`11f7a9954beb591e4ff202601723bcbcdf035e01`](https://github.com/NixOS/nixpkgs/commit/11f7a9954beb591e4ff202601723bcbcdf035e01)
-
-Triggered by @karstx (498906)
-Logs: https://github.com/karstx/nixpkgs-review-gha/actions/runs/46941178766/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- astyle
-- kdePackages.kdevelop
-- libastyle
-- kdePackages.kdev-php
-- kdePackages.kdev-python
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- astyle
-- kdePackages.kdevelop
-- libastyle
-- kdePackages.kdev-python
-- kdePackages.kdev-php
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- astyle
-- libastyle
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
