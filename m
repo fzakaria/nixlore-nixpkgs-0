@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fuse: 0-unstable-2026-09-26 -> 0-unstable-2026-12-01
-Date: Wed, 02 Dec 2026 14:05:27 +0000
-Message-ID: <596612.patch.5fe13af1ae30@nixpkgs.nixlore.dev>
-In-Reply-To: <596612@nixpkgs.nixlore.dev>
-References: <596612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coturn.services.default: init
+Date: Wed, 02 Dec 2026 14:07:17 +0000
+Message-ID: <596613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596612/commits/5fe13af1ae304080824651a0329c979dd974490d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596613
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fuse.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- **coturn.services.default: init**
+- **nixos/tests/coturn-modular: init**
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fuse.nix b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
-index d94d8ceaa6fe..a2823103edd4 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fuse.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fuse";
--  version = "0-unstable-2026-09-26";
-+  version = "0-unstable-2026-12-01";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fuse-libretro";
--    rev = "e997e2bc32c888348f862f69f2c53babfedf7791";
--    hash = "sha256-QAHWuyqmlAvzDzJL6qEvTlCfzltbFPZf/XPCvo/TTcE=";
-+    rev = "39559bf211b1e9ede352898957f931f404a74fbc";
-+    hash = "sha256-pCgzCVP4bIowvyIq6cVma8+mtBYUKNLZWRs0qpOxKAQ=";
-   };
- 
-   meta = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596613
+base-commit: bd1b9e6a578225cd50b98a785a6b030acb9d6618
