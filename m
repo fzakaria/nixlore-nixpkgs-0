@@ -1,22 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: 0.19.2 -> 0.19.5
-Date: Wed, 02 Dec 2026 19:59:04 +0000
-Message-ID: <596148.rc4775199034@nixpkgs.nixlore.dev>
-In-Reply-To: <596148.patch.cc4ebb1709d8@nixpkgs.nixlore.dev>
-References: <596148@nixpkgs.nixlore.dev> <596148.patch.cc4ebb1709d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.harlequin-snowflake: init at 0.1.0, harlequin: add snowflake adapter
+Date: Wed, 02 Dec 2026 22:27:24 +0000
+Message-ID: <596192.rc4776997595@nixpkgs.nixlore.dev>
+In-Reply-To: <596192.patch.07e3ae7ec29d@nixpkgs.nixlore.dev>
+References: <596192@nixpkgs.nixlore.dev> <596192.patch.07e3ae7ec29d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596148#discussion_r4775199034
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192#discussion_r4776997595
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
-> @@ -50,20 +50,19 @@ let
->        namecoin = namecoind;
->        monero = monero-cli;
->        wownero = wownero;
-> -      #TODO: add pivx after it's not broken
+> diff --git a/pkgs/development/python-modules/harlequin-snowflake/default.nix b/pkgs/development/python-modules/harlequin-snowflake/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "harlequin-snowflake";
+> +  version = "0.1.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-Why's this line removed?
+Can you use the source from github directly by any chance?
+
+https://github.com/tconbeer/harlequin-snowflake
