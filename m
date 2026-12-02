@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/home-assistant:_enable_bluetooth_when_usi?= =?utf-8?q?ng_any_bluetooth_compo=E2=80=A6?=
-Date: Wed, 02 Dec 2026 10:44:41 +0000
-Message-ID: <596205.rc4768322217@nixpkgs.nixlore.dev>
-In-Reply-To: <596205.rc4762574918@nixpkgs.nixlore.dev>
-References: <596205@nixpkgs.nixlore.dev> <596205.rc4762574918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.32.0 -> 1.33.0
+Date: Wed, 02 Dec 2026 10:45:20 +0000
+Message-ID: <596267.merged.1796208320@nixpkgs.nixlore.dev>
+In-Reply-To: <596267@nixpkgs.nixlore.dev>
+References: <596267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596205#discussion_r4768322217
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-> @@ -855,6 +855,8 @@ in
->        optionals (useComponent "homekit") [ 5353 ]
->      );
->  
-> +    hardware.bluetooth.enable = mkIf (any useComponent componentsUsingBluetooth) true;
-
-I don't see the point. It is not `mkDefault`, because it is clearly needed. Forcing it off makes sense to me, if you want to overrule that.
+Merged into master as f76c1a1fd854eacee92e579e7e37281514502cae.
