@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-protocols: 0-unstable-2026-11-09 -> 0-unstable-2026-11-30
-Date: Wed, 02 Dec 2026 02:35:56 +0000
-Message-ID: <596381.patch.3678bef4c864@nixpkgs.nixlore.dev>
-In-Reply-To: <596381@nixpkgs.nixlore.dev>
-References: <596381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lyrachi: init at 0.5.0
+Date: Wed, 02 Dec 2026 02:37:25 +0000
+Message-ID: <596379.c7333027838@nixpkgs.nixlore.dev>
+In-Reply-To: <596379@nixpkgs.nixlore.dev>
+References: <596379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596381/commits/3678bef4c86423a3a89c4301de79eff1b8226a39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596379#issuecomment-7333027838
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-protocols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Welcome to Nixpkgs.
 
-diff --git a/pkgs/by-name/co/cosmic-protocols/package.nix b/pkgs/by-name/co/cosmic-protocols/package.nix
-index 1200d15a58d9..98291542317f 100644
---- a/pkgs/by-name/co/cosmic-protocols/package.nix
-+++ b/pkgs/by-name/co/cosmic-protocols/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "cosmic-protocols";
--  version = "0-unstable-2026-11-09";
-+  version = "0-unstable-2026-11-30";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-protocols";
--    rev = "815b2c5df84a4a82eb8fb505343f8ebde6aefc38";
--    hash = "sha256-5BEUK/+RwSk6X3/4NRY91Ef1b/vZ0nk0oObN0Y1ylz0=";
-+    rev = "7410f60f26c711ee4b69e42453cb913fbfeb1922";
-+    hash = "sha256-IYEd3TTQ5ROTW3oA+i5cK7aB6vpeL2/tpg22S+gU1IE=";
-   };
- 
-   __structuredAttrs = true;
+Unfortunately, this package does not currently meet the [criteria for inclusion in Nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package), as there are concerns regarding:
+
+- the maturity of the upstream project
+- whether the package is likely to be used by others
+
+You might want to consider adding the package to the [Nix User Repository (NUR)](https://github.com/nix-community/NUR) instead.
+
+Please feel free to reopen this PR or create a new one if circumstances change or you believe the package merits reconsideration.
