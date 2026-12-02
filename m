@@ -1,55 +1,44 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starsector: Update passthru.updateScript
-Date: Wed, 02 Dec 2026 20:52:41 +0000
-Message-ID: <596801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starsector: Update passthru.updateScript
+Date: Wed, 02 Dec 2026 20:52:42 +0000
+Message-ID: <596801.patch.7a18f4353a46@nixpkgs.nixlore.dev>
+In-Reply-To: <596801@nixpkgs.nixlore.dev>
+References: <596801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596801/commits/7a18f4353a46bec57cddf283ea2e5bd2fe555907
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the recent past, fractalsoftworks enabled Cloudflare's protection on their website, making the previous scraping using `curl` to fail. So, I changed the source of information to the rss feed, that is available without browser-dependent checks.
+In the recent past, fractalsoftworks enabled Cloudflare's protection on
+their website, making the previous scraping using `curl` to fail. So, I
+changed the source of information to the rss feed, that is available
+without browser-dependent checks.
 
-The disadvantage is the fact that the feed does not only mention the latest version, so all mentioned ones must be sorted and the latest one selected.
+The disadvantage is the fact that the feed does not only mention the
+latest version, so all mentioned ones must be sorted and the latest one
+selected.
 
-For safety, I also manually add the current version to the candidates so that downgrades do not happen by accident.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+For safety, I also manually add the current version to the candidates so
+that downgrades do not happen by accident.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596801
-base-commit: 60198ebe7244ca69cd815698a98a9b189b6f52ed
+ pkgs/by-name/st/starsector/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/st/starsector/package.nix b/pkgs/by-name/st/starsector/package.nix
+index 359461306400..64a5f31de5e2 100644
+--- a/pkgs/by-name/st/starsector/package.nix
++++ b/pkgs/by-name/st/starsector/package.nix
+@@ -95,7 +95,9 @@ stdenv.mkDerivation rec {
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+     set -eou pipefail;
+-    version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)" | head -1)
++    feed_versions=$(curl -fsSL https://fractalsoftworks.com/feed/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)")
++    # Don't downgrade package if current version is for some reason missing from the feed
++    version=$(printf '%s\n' "${version}" "$feed_versions" | sort -V | tail -n 1)
+     update-source-version ${pname} "$version" --file=./pkgs/by-name/st/starsector/package.nix
+   '';
+ 
