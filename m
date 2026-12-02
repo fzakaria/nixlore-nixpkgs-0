@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmocka: 2.0.2 -> 2.0.3
-Date: Wed, 02 Dec 2026 00:36:12 +0000
-Message-ID: <596357.patch.729dcb0c0bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <596357@nixpkgs.nixlore.dev>
-References: <596357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ci: check that old URLs aren't removed but redirected
+Date: Wed, 02 Dec 2026 00:36:23 +0000
+Message-ID: <596353.merged.1796171783@nixpkgs.nixlore.dev>
+In-Reply-To: <596353@nixpkgs.nixlore.dev>
+References: <596353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596357/commits/729dcb0c0bb6fde0a8f153c069957dc10edff4f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596353
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmocka/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cm/cmocka/package.nix b/pkgs/by-name/cm/cmocka/package.nix
-index f2e4e6a38955..b4e754175bf9 100644
---- a/pkgs/by-name/cm/cmocka/package.nix
-+++ b/pkgs/by-name/cm/cmocka/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cmocka";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchurl {
-     url = "https://cmocka.org/files/${lib.versions.majorMinor finalAttrs.version}/cmocka-${finalAttrs.version}.tar.xz";
--    hash = "sha256-OfkvNmvfPxoCr02nW0pcUt9sn35zbH1l3hMoP58O9BY=";
-+    hash = "sha256-hSPVtI2G0ekphbyM42hxloZabj/ji+ktyMlr3pxOQho=";
-   };
- 
-   patches = [
+Merged into release-26.11 as ddb278e7c2ff8fe185702059514e034c9fcb2488.
