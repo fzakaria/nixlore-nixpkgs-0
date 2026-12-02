@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] magento-cache-clean: 1.1.6 -> 1.2.0
-Date: Wed, 02 Dec 2026 07:37:17 +0000
-Message-ID: <596463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magento-cache-clean: 1.1.6 -> 1.2.0
+Date: Wed, 02 Dec 2026 07:37:18 +0000
+Message-ID: <596463.patch.574026a1505d@nixpkgs.nixlore.dev>
+In-Reply-To: <596463@nixpkgs.nixlore.dev>
+References: <596463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596463/commits/574026a1505ddfbb6c74a7af08de421c1e2e1e40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596429.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit be362f83a1adb2fab219cbce1892d98cd0636ac2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596463
-base-commit: dc69caad4c8e60b84dd2a50dea54d8c56b75c3ff
+ pkgs/by-name/ma/magento-cache-clean/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/magento-cache-clean/package.nix b/pkgs/by-name/ma/magento-cache-clean/package.nix
+index 9d5eaef91daf..fc3e21aecb49 100644
+--- a/pkgs/by-name/ma/magento-cache-clean/package.nix
++++ b/pkgs/by-name/ma/magento-cache-clean/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "magento-cache-clean";
+-  version = "1.1.6";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mage-os";
+     repo = "magento-cache-clean";
+     tag = finalAttrs.version;
+-    hash = "sha256-J1Tg6PyW/IdXv9B2YoAH1z93TJyaWpsMvca9+n8p6AQ=";
++    hash = "sha256-wTDt0CWP9Y6s5bJVJY5j1Ci+E8LmPjIknJCH7X3pBNE=";
+   };
+ 
+   strictDeps = true;
