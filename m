@@ -1,62 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 5.5.3 -> 5.6.0
-Date: Wed, 02 Dec 2026 09:43:13 +0000
-Message-ID: <596495.c7341382149@nixpkgs.nixlore.dev>
-In-Reply-To: <596495@nixpkgs.nixlore.dev>
-References: <596495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] aerc: 0.22.0 -> 0.22.1
+Date: Wed, 02 Dec 2026 09:45:41 +0000
+Message-ID: <596522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596495#issuecomment-7341382149
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #596477.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 596495`
-Commit: `602933fd1b5340743810233eb22168b183814155`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 36 packages built:
-
-- ghcherry
-- connect-box
-- python313Packages.cyclopts
-- ark-pixel-font
-- python313Packages.connect-box3
-- prefect
-- past-time
-- ha-mcp
-- home-assistant-custom-components.ha_mcp_tools
-- powerview
-- mcp-nixos
-- mcp-clickhouse
-- python313Packages.ha-mcp
-- python314Packages.cyclopts
-- python314Packages.connect-box3
-- hindsight-api-slim
-- python313Packages.prefect
-- python313Packages.pyvista
-- python314Packages.emsutil
-- python314Packages.ha-mcp
-- python313Packages.emsutil
-- python313Packages.fast-simplification
-- python314Packages.pyvista
-- python314Packages.emerge
-- python314Packages.fast-simplification
-- python313Packages.emerge
-- python313Packages.gstools
-- python314Packages.prefect
-- pdf-mcp
-- python314Packages.gstools
-- python313Packages.emmiai-noether
-- python314Packages.emmiai-noether
-- python313Packages.pykrige
-- python314Packages.pykrige
-- bambuddy
-- music-assistant
+GitHub: https://github.com/NixOS/nixpkgs/pull/596522
+base-commit: ab70e5575d4e2af29384733ba2319a5aaa8e6031
