@@ -1,59 +1,87 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "Kira Shila" <me@kiranshila.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] casa packages: update and fix build
-Date: Wed, 02 Dec 2026 21:07:29 +0000
-Message-ID: <596804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] casacore: 3.8.0 -> 3.8.1
+Date: Wed, 02 Dec 2026 21:07:30 +0000
+Message-ID: <596804.patch.25a22a0c6eca@nixpkgs.nixlore.dev>
+In-Reply-To: <596804@nixpkgs.nixlore.dev>
+References: <596804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596804/commits/25a22a0c6eca11e48d65a1f0a6b839132982dd62
 X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update the CASA radio astronomy processing stack (casacore, casaconfig, casatasks, casatools)
-- Fixes the casatools build on all platforms and casacpp on darwin
-- Update my maintainer entry
-- This PR supersedes #589139, #552310, #569619 and is related to #595082. The backport is still needed unless you feel like backporting the 3.8.1 release, which I don't see a need to.
+Remove patches that were upstreamed, sisco is now built by default which requires libdeflate.
 
-@dotlambda, @applePrincess
-
-Code changes and patches were made with Claude Code (Opus 5.5).
-Commit message bodies and this description were written by me.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/casacore/casacore/blob/v3.8.1/CHANGES.md
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596804
-base-commit: 350c1f774c224680de434a5000d0c891e91f3e2f
+ pkgs/by-name/ca/casacore/package.nix | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ca/casacore/package.nix b/pkgs/by-name/ca/casacore/package.nix
+index ad153da3096e..9fc1966dc081 100644
+--- a/pkgs/by-name/ca/casacore/package.nix
++++ b/pkgs/by-name/ca/casacore/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   gfortran,
+   flex,
+@@ -15,6 +14,7 @@
+   fftwFloat,
+   readline,
+   gsl,
++  libdeflate,
+   mpi,
+   adios2,
+   hdf5,
+@@ -44,13 +44,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "casacore";
+-  version = "3.8.0";
++  # Keep at 3.8.1 to follow casatools/tasks
++  version = "3.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "casacore";
+     repo = "casacore";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NOxuHMCuHGk9XuWXMwQTN6kOFDI0QuHMgfNRDdlPw44=";
++    hash = "sha256-4Aodv3LYV5NVbnXeouGTrEwugtTe2sR8bxU6YurcAY4=";
+   };
+ 
+   strictDeps = true;
+@@ -78,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     casacorePackages.fftwFloat
+     readline
+     gsl
++    libdeflate
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     llvmPackages.openmp
+@@ -88,19 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # leaving it empty, and remove hardcoded absolute cmake build paths from
+     # Cflags (which would embed /nix/store paths from the build environment).
+     ./casacore-pkgconfig.patch
+-
+-    # Fix undefined Dysco encoder template symbols with GCC 16
+-    (fetchpatch {
+-      url = "https://github.com/casacore/casacore/commit/60923a924d6380de04ee32042290c7e7426e3509.patch";
+-      includes = [ "tables/Dysco/*" ];
+-      hash = "sha256-j/Ukc6hvfGpWTlw3YZDjgu/UihFxfOoHMatpPP9KcO8=";
+-    })
+-
+-    # Fix "no matching function call to arrayTransform" with libc++
+-    (fetchpatch {
+-      url = "https://github.com/casacore/casacore/commit/14b62e2e44680fb2ac9a933b3bea55cc8e0fd947.patch";
+-      hash = "sha256-HsnqopIJYVGPMA7ht+WAaNGipV+6VHW5CjY9Lr8AEJk=";
+-    })
+   ];
+ 
+   enableParallelBuilding = true;
