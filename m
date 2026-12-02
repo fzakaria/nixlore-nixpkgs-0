@@ -1,12 +1,12 @@
 From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] monosat: unbreak on darwin
-Date: Wed, 02 Dec 2026 07:37:31 +0000
-Message-ID: <596464.patch.b427430fd9bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] stormlib: unbreak on darwin
+Date: Wed, 02 Dec 2026 07:37:32 +0000
+Message-ID: <596464.patch.a1f9f08a97d4@nixpkgs.nixlore.dev>
 In-Reply-To: <596464@nixpkgs.nixlore.dev>
 References: <596464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596464/commits/b427430fd9bfa18760f7ff15e7eb0b6fdef57fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596464/commits/a1f9f08a97d4b4f43661bad50c7204b28e079b48
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Crush:copilot/gemini-4-neon
 ---
- pkgs/by-name/mo/monosat/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/st/stormlib/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monosat/package.nix b/pkgs/by-name/mo/monosat/package.nix
-index fb7fbbcebca5..79fee1528f1a 100644
---- a/pkgs/by-name/mo/monosat/package.nix
-+++ b/pkgs/by-name/mo/monosat/package.nix
-@@ -47,8 +47,6 @@ let
-     license = if includeGplCode then lib.licenses.gpl2 else lib.licenses.mit;
-     homepage = "https://github.com/sambayless/monosat";
-     maintainers = [ lib.maintainers.acairncross ];
--    # last successful hydra build on darwin was in 2025
--    broken = stdenv.hostPlatform.isDarwin;
+diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+index 99a4ee90d9af..de23a5f0826c 100644
+--- a/pkgs/by-name/st/stormlib/package.nix
++++ b/pkgs/by-name/st/stormlib/package.nix
+@@ -47,8 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
+   );
+ 
+   postPatch = ''
++    # Install standard lib/ and include/ instead of a macOS .framework bundle
+     substituteInPlace CMakeLists.txt \
+-      --replace-fail "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
++      --replace-fail "PROPERTIES FRAMEWORK true" "PROPERTIES FRAMEWORK false"
+   '';
+ 
+   meta = {
+@@ -59,6 +60,5 @@ stdenv.mkDerivation (finalAttrs: {
+       aanderse
+     ];
+     platforms = lib.platforms.all;
+-    broken = stdenv.hostPlatform.isDarwin; # installation directory mismatch
    };
- 
-   core = stdenv.mkDerivation {
-@@ -101,9 +99,13 @@ let
-         version
-         src
-         patches
--        meta
-         ;
- 
-+      meta = meta // {
-+        # pytest crashes with Trace/BPT trap in tests/test_graph.py on darwin
-+        broken = stdenv.hostPlatform.isDarwin;
-+      };
-+
-       build-system = [
-         setuptools
-         cython
+ })
