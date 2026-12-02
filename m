@@ -1,55 +1,50 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-relay: Fairfax HD can/should expose a webfont
-Date: Wed, 02 Dec 2026 14:08:28 +0000
-Message-ID: <596615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-relay: Fairfax HD can/should expose a webfont
+Date: Wed, 02 Dec 2026 14:08:29 +0000
+Message-ID: <596615.patch.1d6b41ef305a@nixpkgs.nixlore.dev>
+In-Reply-To: <596615@nixpkgs.nixlore.dev>
+References: <596615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596615/commits/1d6b41ef305a7269fcd54ff1d75105de437de187
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 doesn’t seem open-relay fonts allow it, so make it a switch
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596615
-base-commit: 6511efd531f16e0353e9d7915b6a8691fecf5c7f
+ pkgs/data/fonts/open-relay/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/fonts/open-relay/default.nix b/pkgs/data/fonts/open-relay/default.nix
+index 310461aab4db..ed9776937829 100644
+--- a/pkgs/data/fonts/open-relay/default.nix
++++ b/pkgs/data/fonts/open-relay/default.nix
+@@ -8,11 +8,17 @@
+ let
+   mkOpenRelayTypeface =
+     name:
+-    { directory, meta }:
++    {
++      directory,
++      meta,
++      webfont ? false,
++    }:
+     stdenvNoCC.mkDerivation (finalAttrs: {
+       pname = "open-relay-${name}";
+       version = "2026-09-21";
+ 
++      outputs = [ "out" ] ++ lib.optional webfont "webfont";
++
+       src = fetchFromGitHub {
+         owner = "kreativekorp";
+         repo = "open-relay";
+@@ -72,6 +78,7 @@ lib.mapAttrs mkOpenRelayTypeface {
+ 
+   fairfax-hd = {
+     directory = "FairfaxHD";
++    webfont = true;
+     meta = {
+       homepage = "https://www.kreativekorp.com/software/fonts/fairfaxhd/";
+       description = "Halfwidth scalable monospace font supporting many Unicode blocks & script as well as constructed scripts";
