@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscadPackages.bosl2: 2.0.787 -> 2.0.788
-Date: Wed, 02 Dec 2026 11:08:21 +0000
-Message-ID: <596556.patch.6305a9849d72@nixpkgs.nixlore.dev>
-In-Reply-To: <596556@nixpkgs.nixlore.dev>
-References: <596556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-vertical-canvas: modernise plugin
+Date: Wed, 02 Dec 2026 11:11:17 +0000
+Message-ID: <596557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596556/commits/6305a9849d7201240c059a835df4a478c5707ac5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596557
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/openscad-packages/bosl2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This simply modernises the plugin and moves it to the current standard of `plugins/<name>/package.nix`
 
-diff --git a/pkgs/development/openscad-packages/bosl2/default.nix b/pkgs/development/openscad-packages/bosl2/default.nix
-index 8f46b4897af5..01d416e76865 100644
---- a/pkgs/development/openscad-packages/bosl2/default.nix
-+++ b/pkgs/development/openscad-packages/bosl2/default.nix
-@@ -9,7 +9,7 @@
- 
- buildOpenSCADPackage (finalAttrs: {
-   pname = "bosl2";
--  version = "2.0.787";
-+  version = "2.0.788";
-   libName = "BOSL2";
- 
-   installTargets = [ "*.scad" ];
-@@ -18,7 +18,7 @@ buildOpenSCADPackage (finalAttrs: {
-     owner = "BelfrySCAD";
-     repo = "BOSL2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-urKvBxfpPmIOL2dNdqYdWyvE8dVQurEqzx1W/6Axjkg=";
-+    hash = "sha256-NuT9Q/ADd8uYdm3IJz4aSmwWVTr5mDV/s4eV+Hp6jRM=";
-   };
- 
-   passthru = {
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596557
+base-commit: 3bc12a176de7d5e407ae71f5f2f733d47aac9eae
