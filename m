@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-cli: 2.0.0 -> 2.1.0
-Date: Wed, 02 Dec 2026 22:35:50 +0000
-Message-ID: <596780.merged.1796250950@nixpkgs.nixlore.dev>
-In-Reply-To: <596780@nixpkgs.nixlore.dev>
-References: <596780@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_proton-ge-bin:_GE-Proton11-15_=E2=88=92>_GE-Pro?= =?utf-8?q?ton11-16?=
+Date: Wed, 02 Dec 2026 22:40:08 +0000
+Message-ID: <596794.r6160311513@nixpkgs.nixlore.dev>
+In-Reply-To: <596794@nixpkgs.nixlore.dev>
+References: <596794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596780
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596794#pullrequestreview-6160311513
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93d211eb67b9471114aebfc8bb8560f38327e4db.
+Approved.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
