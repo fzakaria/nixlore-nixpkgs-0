@@ -1,77 +1,26 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ZITADEL 4.0.0 before 4.20.3 CSRF via Login V2 OTP Second Factor Setup
-Date: Wed, 02 Dec 2026 14:38:24 +0000
-Message-ID: <596648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv/problems: add problems.removalTreewide for large-scale removals
+Date: Wed, 02 Dec 2026 14:38:39 +0000
+Message-ID: <596644.r6152946313@nixpkgs.nixlore.dev>
+In-Reply-To: <596644@nixpkgs.nixlore.dev>
+References: <596644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596648
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596644#pullrequestreview-6152946313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3778)
+Thanks for contributing to the documentation.
 
-## [CVE-2026-140410](https://tracker.security.nixos.org/suggestions/by-id/83068) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140410))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-**ZITADEL 4.0.0 before 4.20.3 CSRF via Login V2 OTP Second Factor Setup**
-ZITADEL from 4.0.0 before 4.20.3 contains a cross-site request forgery vulnerability in the hosted Login V2 UI that adds OTP-Email or OTP-SMS factors on page load. Attackers can lure signed-in users into opening a setup link to enroll weaker second factors without confirmation, weakening their authentication setup.
-
-### References
-
-- [GitHub Security Advisory (GHSA-9vfg-mj6p-vwjc)](https://github.com/zitadel/zitadel/security/advisories/GHSA-9vfg-mj6p-vwjc) (`vendor-advisory`)
-- [VulnCheck Advisory: ZITADEL 4.0.0 before 4.20.3 CSRF via Login V2 OTP Second Factor Setup](https://www.vulncheck.com/advisories/zitadel-4.0.0-before-4.20.3-csrf-via-login-v2-otp-second-factor-setup) (`third-party-advisory`)
-
-## Affected packages
-
-- `zitadel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+zitadel+in%3Atitle))
-  - 2.71.7@master
-  - 2.71.7@release-26.05
-  - 2.71.7@release-26.11
-
-## Affected package maintainers
-
-@nrabulinski
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/596648
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
