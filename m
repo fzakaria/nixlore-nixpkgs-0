@@ -1,19 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treemd: 0.11.0 -> 0.12.0
-Date: Wed, 02 Dec 2026 09:16:42 +0000
-Message-ID: <596366.r6147841683@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 09:16:45 +0000
+Message-ID: <596366.c7340645213@nixpkgs.nixlore.dev>
 In-Reply-To: <596366@nixpkgs.nixlore.dev>
 References: <596366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596366#pullrequestreview-6147841683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596366#issuecomment-7340645213
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
