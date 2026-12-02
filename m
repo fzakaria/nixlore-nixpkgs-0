@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] necesse-server: 1.3.3-24926468 -> 1.4.0-27036130
-Date: Wed, 02 Dec 2026 10:07:01 +0000
-Message-ID: <596397.c7341986216@nixpkgs.nixlore.dev>
-In-Reply-To: <596397@nixpkgs.nixlore.dev>
-References: <596397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-themes.material-you-theme: 5.0.15 -> 5.0.16
+Date: Wed, 02 Dec 2026 10:08:59 +0000
+Message-ID: <596418.merged.1796206139@nixpkgs.nixlore.dev>
+In-Reply-To: <596418@nixpkgs.nixlore.dev>
+References: <596418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596397#issuecomment-7341986216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596418
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #596533
+Merged into master as 212db2c33e514dd27cb7ad8479c2f9c3ac5854fe.
