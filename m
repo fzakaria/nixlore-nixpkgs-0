@@ -1,15 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspycmd: fix version scripts and enable tests
-Date: Wed, 02 Dec 2026 19:11:20 +0000
-Message-ID: <596145.c7355756594@nixpkgs.nixlore.dev>
-In-Reply-To: <596145@nixpkgs.nixlore.dev>
-References: <596145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-repo: 2.68.1 -> 2.74.1
+Date: Wed, 02 Dec 2026 19:44:53 +0000
+Message-ID: <596177.r6157706513@nixpkgs.nixlore.dev>
+In-Reply-To: <596177@nixpkgs.nixlore.dev>
+References: <596177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#issuecomment-7355756594
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177#pullrequestreview-6157706513
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbaldwin-dev reminder!!
+Approved.
+
+Reviewed-by: ungeskriptet <ungeskriptet@users.noreply.github.com>
