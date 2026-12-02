@@ -1,15 +1,27 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlformat_0_30_0: init
-Date: Tue, 01 Dec 2026 21:59:50 +0000
-Message-ID: <593759.c7327119121@nixpkgs.nixlore.dev>
-In-Reply-To: <593759@nixpkgs.nixlore.dev>
-References: <593759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digikam: 9.1.0 -> 9.2.0
+Date: Wed, 02 Dec 2026 04:09:59 +0000
+Message-ID: <593786.c7334625951@nixpkgs.nixlore.dev>
+In-Reply-To: <593786@nixpkgs.nixlore.dev>
+References: <593786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593759#issuecomment-7327119121
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593786#issuecomment-7334625951
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 593786`
+Commit: `54705d1748800572a508d3b78f36eb82a8b37143`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- digikam
