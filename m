@@ -1,58 +1,77 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] shellhub-agent: 0.25.1 -> 0.32.0
-Date: Wed, 02 Dec 2026 00:38:47 +0000
-Message-ID: <596358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shellhub-agent: 0.25.1 -> 0.32.0
+Date: Wed, 02 Dec 2026 00:38:48 +0000
+Message-ID: <596358.patch.702ca1aae9c9@nixpkgs.nixlore.dev>
+In-Reply-To: <596358@nixpkgs.nixlore.dev>
+References: <596358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596358/commits/702ca1aae9c93ff349e5fb41908d633dee899c5b
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #596180 to release-26.11. It replaces the automatic backport #596356.
+Changelog: https://github.com/shellhub-io/shellhub/releases/tag/v0.32.0
+Diff: https://github.com/shellhub-io/shellhub/compare/v0.25.1...v0.32.0
 
-The first commit is the same as on master. The release-notes commit adds the entry to the 26.11 release notes (`rl-2611.section.md`), not the 27.05 release notes.
+Point the host mode exec tests to coreutils. They run /bin/true,
+touch, seq and sleep, which the build sandbox does not have at those
+paths.
 
-shellhub-agent 0.32.0 has security fixes (shellhub-io/shellhub#8014, Echo GHSA-cxf3-9h37-7rr8 and GHSA-9969-6676-49h5). The release note tells users with a plain `http://` server to set `SHELLHUB_ALLOW_INSECURE_SERVER=true`.
+Assisted-by: Claude Code (claude-opus-5-5)
 
-Tested on release-26.11: `nix-build -A shellhub-agent` (all tests run) and the NixOS manual build.
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit e5974dd7e37190c7e0cc64b5cb593659450a260e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596358
-base-commit: ddb278e7c2ff8fe185702059514e034c9fcb2488
+ pkgs/by-name/sh/shellhub-agent/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
+index b60b3542817b..3cf2487ffcb7 100644
+--- a/pkgs/by-name/sh/shellhub-agent/package.nix
++++ b/pkgs/by-name/sh/shellhub-agent/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildGoModule,
++  coreutils,
+   fetchFromGitHub,
+   nix-update-script,
+   makeWrapper,
+@@ -12,18 +13,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "shellhub-agent";
+-  version = "0.25.1";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shellhub-io";
+     repo = "shellhub";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JN8taYPj8GOCeDw08c2fLZmQr4IACWum5whfycaG9go=";
++    hash = "sha256-gGWQ1hsDtdhhYhMnNwSABcdNpmaqL2oLQ3TsdOYZeHE=";
+   };
+ 
+   modRoot = "./agent";
+ 
+-  vendorHash = "sha256-iuXGBYvcNK91RmbfKfMyiMbW4LmBpVI5oE8EEyP7jps=";
++  vendorHash = "sha256-yHN+o5W5ka5Wi1u33uht1r4y140QH7Bn/z2+Uc4G90Q=";
+ 
+   ldflags = [
+     "-s"
+@@ -31,6 +32,14 @@ buildGoModule (finalAttrs: {
+     "-X main.AgentVersion=v${finalAttrs.version}"
+   ];
+ 
++  preCheck = ''
++    substituteInPlace server/modes/host/sessioner_native_test.go \
++      --replace-fail '"/bin/true"' '"${coreutils}/bin/true"' \
++      --replace-fail 'touch %s' '${coreutils}/bin/touch %s' \
++      --replace-fail '$(seq ' '$(${coreutils}/bin/seq ' \
++      --replace-fail 'do sleep ' 'do ${coreutils}/bin/sleep '
++  '';
++
+   passthru = {
+     updateScript = nix-update-script { };
+ 
