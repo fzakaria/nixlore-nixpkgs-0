@@ -1,55 +1,66 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: allow fetchTags without leaveDotGit
-Date: Wed, 02 Dec 2026 13:40:20 +0000
-Message-ID: <596608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: allow fetchTags without leaveDotGit
+Date: Wed, 02 Dec 2026 13:40:21 +0000
+Message-ID: <596608.patch.b382f928081c@nixpkgs.nixlore.dev>
+In-Reply-To: <596608@nixpkgs.nixlore.dev>
+References: <596608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596608/commits/b382f928081cd7ef98f67d3a1006a736c70fc650
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the fetchTags argument was added to fetchgit in 124703168968 (pkgs/build-support/fetchgit: add fetchTags parameter, 2025-05-27) / #411561, there was no easy way to actually use the tags it would fetch unless leaveDotGit was true.
+When the fetchTags argument was added to fetchgit in 124703168968
+(pkgs/build-support/fetchgit: add fetchTags parameter, 2025-05-27)
+/ #411561, there was no easy way to actually use the tags it would fetch
+unless leaveDotGit was true.
 
-That changed with the addition of the postCheckout hook in fc295b1e286c (fetchgit: take postCheckout to allow collecting revision without leaving .git, 2025-11-27) / #465497.  The postCheckout hook can make use of the tags before the .git directory is removed.
+That changed with the addition of the postCheckout hook in fc295b1e286c
+(fetchgit: take postCheckout to allow collecting revision without
+leaving .git, 2025-11-27) / #465497.  The postCheckout hook can make use
+of the tags before the .git directory is removed.
 
-To allow this, remove the assertion that prevents using fetchTags without having leaveDotGit be true.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+To allow this, remove the assertion that prevents using fetchTags
+without having leaveDotGit be true.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596608
-base-commit: a16a98666f9d890ec4e071c14b20e0a261adbe28
+ pkgs/build-support/fetchgit/default.nix |  1 -
+ pkgs/build-support/fetchgit/tests.nix   | 12 ++++++++++++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 01f8d974ff11..d3cfa441c50c 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -205,7 +205,6 @@ lib.makeOverridable (
+             ;
+           leaveDotGit =
+             if leaveDotGit != null then
+-              assert fetchTags -> leaveDotGit;
+               assert rootDir != "" -> !leaveDotGit;
+               leaveDotGit
+             else
+diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
+index 25bb55ed53bf..0fd72d3e995d 100644
+--- a/pkgs/build-support/fetchgit/tests.nix
++++ b/pkgs/build-support/fetchgit/tests.nix
+@@ -45,6 +45,18 @@
+     '';
+   };
+ 
++  describe-tag-from-rev = testers.invalidateFetcherByDrvHash fetchgit {
++    name = "describe-tag-from-rev-nix-source";
++    url = "https://github.com/NixOS/nix";
++    rev = "23568ee4493aca1beac0c61dd83536d0a53f3012";
++    fetchTags = true;
++    leaveDotGit = false;
++    hash = "sha256-y7l+46lVP2pzJwGON5qEV0EoxWofRoWAym5q9VXvpc8="; # Should be identical to describe-tag
++    postCheckout = ''
++      { git -C "$out" describe || echo "git describe failed"; } | tee "$out"/describe-output.txt
++    '';
++  };
++
+   sparseCheckout = testers.invalidateFetcherByDrvHash fetchgit {
+     name = "sparse-checkout-nix-source";
+     url = "https://github.com/NixOS/nix";
