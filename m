@@ -1,52 +1,31 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dartHooks.dartFixupHook: fix LD_LIBRARY_PATH quoting
-Date: Wed, 02 Dec 2026 16:39:39 +0000
-Message-ID: <596702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dartHooks.dartFixupHook: fix LD_LIBRARY_PATH quoting
+Date: Wed, 02 Dec 2026 16:39:40 +0000
+Message-ID: <596702.patch.e1c68af26ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <596702@nixpkgs.nixlore.dev>
+References: <596702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596702/commits/e1c68af26ca3bd587a4ceeadc2936827f720ecdf
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/596674.
-Related to https://github.com/NixOS/nixpkgs/pull/562933.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596702
-base-commit: b4c040f96e6e90689260bd60c29b69132ebc2bd8
+ .../dart/build-dart-application/hooks/dart-fixup-hook.sh        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh
+index 698a1f610958..f17cca78538a 100644
+--- a/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh
++++ b/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh
+@@ -15,7 +15,7 @@ dartFixupHook() {
+       addToSearchPath APPLICATION_LD_LIBRARY_PATH "${runtimeDependency}/lib"
+     done
+     if [[ ! -z "$APPLICATION_LD_LIBRARY_PATH" ]]; then
+-        wrapProgramArgs+=(--suffix LD_LIBRARY_PATH : \"$APPLICATION_LD_LIBRARY_PATH\")
++        wrapProgramArgs+=(--suffix LD_LIBRARY_PATH : "$APPLICATION_LD_LIBRARY_PATH")
+     fi
+ 
+     wrapProgramArgs+=("${extraWrapProgramArgs[@]}")
