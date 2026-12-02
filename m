@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Wed, 02 Dec 2026 00:44:16 +0000
-Message-ID: <562905.c7330900408@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
+Date: Wed, 02 Dec 2026 02:13:08 +0000
+Message-ID: <562683.c7332598691@nixpkgs.nixlore.dev>
+In-Reply-To: <562683@nixpkgs.nixlore.dev>
+References: <562683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-7330900408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-7332598691
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master staging` into [`haskell-updates`](https://github.com/NixOS/nixpkgs/tree/haskell-updates) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/46780753390).
+we pushed a bunch of the fixes that have been pred (merged or otherwise) to the [`wip-llvm-23`](https://github.com/NixOS/nixpkgs/commits/wip-llvm-23) branch. it's being tested on hydra for aarch64-darwin now since there's currently some free compute while waiting for the current staging-next-26.11 cycle to finish.
+
+results: https://hydra.nixos.org/eval/1832239?compare=1832225
