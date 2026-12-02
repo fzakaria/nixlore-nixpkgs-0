@@ -1,44 +1,24 @@
-From: "Lin Jian" <me@linj.tech>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.calligraphy: drop old patches
-Date: Wed, 02 Dec 2026 12:02:39 +0000
-Message-ID: <596573.patch.6a10c4e3ad11@nixpkgs.nixlore.dev>
-In-Reply-To: <596573@nixpkgs.nixlore.dev>
-References: <596573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.11] mariadb: fix galera_new_cluster on NixOS
+Date: Wed, 02 Dec 2026 12:05:42 +0000
+Message-ID: <596574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596573/commits/6a10c4e3ad118b0a108b92e2307de71dd617c1c7
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.1.9 contains these patches.
----
- .../haskell-modules/configuration-common.nix       | 14 --------------
- 1 file changed, 14 deletions(-)
+Bot-based backport to `staging-26.11`, triggered by a label in #585669.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4643bdff46de..226aebfd7633 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2109,20 +2109,6 @@ with haskellLib;
-   # Too strict bound on hspec (<2.11)
-   utf8-light = doJailbreak super.utf8-light;
- 
--  calligraphy = appendPatches [
--    (fetchpatch {
--      name = "support-ghc-912.patch";
--      url = "https://github.com/jonascarpay/calligraphy/commit/c9460275cad58e98be590a4fe5d257722703ed7f.patch";
--      hash = "sha256-xxzOA6UlENKH000YYA1Hfkaov0Osc/lNb6Zw8IKd5U4=";
--    })
--    (fetchpatch {
--      name = "support-ghc-914.patch";
--      url = "https://github.com/jonascarpay/calligraphy/commit/546980f7eeeb2a3f34f56d6db0e2235aec09d683.patch";
--      includes = [ "src/*" ];
--      hash = "sha256-1WGvlxjimPTib9Ww9XRwkEERqUKQe9iFyIaHm6sjqfA=";
--    })
--  ] super.calligraphy;
--
-   # BSON defaults to requiring network instead of network-bsd which is
-   # required nowadays: https://github.com/mongodb-haskell/bson/issues/26
-   bson = appendConfigureFlag "-f-_old_network" (
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596574
+base-commit: bb08ba67c3e1caac196dc86309899ad170656bb3
