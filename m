@@ -1,53 +1,32 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "Leon Klingele" <l.klingele@gridx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bmaptool: enable on darwin
-Date: Wed, 02 Dec 2026 09:28:20 +0000
-Message-ID: <596518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bmaptool: enable on darwin
+Date: Wed, 02 Dec 2026 09:28:21 +0000
+Message-ID: <596518.patch.8991b8b94ff0@nixpkgs.nixlore.dev>
+In-Reply-To: <596518@nixpkgs.nixlore.dev>
+References: <596518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596518/commits/8991b8b94ff0e89b6c3847f04fb3f55b611572d7
 X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not only works on Linux, but on Darwin, too. I'm using it for quite a while already without any issues.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596518
-base-commit: a29614f1d473a241205b4e9774014a74e937a0b1
+ pkgs/by-name/bm/bmaptool/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bm/bmaptool/package.nix b/pkgs/by-name/bm/bmaptool/package.nix
+index 3a7a7922e976..3ebefe6a9116 100644
+--- a/pkgs/by-name/bm/bmaptool/package.nix
++++ b/pkgs/by-name/bm/bmaptool/package.nix
+@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://github.com/yoctoproject/bmaptool";
+     license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     mainProgram = "bmaptool";
+   };
+ })
