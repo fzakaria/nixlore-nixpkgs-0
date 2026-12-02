@@ -1,17 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brscan4: Add passthru.saneBackendNames
-Date: Wed, 02 Dec 2026 14:22:43 +0000
-Message-ID: <596254.r6152653151@nixpkgs.nixlore.dev>
-In-Reply-To: <596254@nixpkgs.nixlore.dev>
-References: <596254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 7.8.32 -> 7.8.40
+Date: Wed, 02 Dec 2026 14:32:11 +0000
+Message-ID: <596312.merged.1796221931@nixpkgs.nixlore.dev>
+In-Reply-To: <596312@nixpkgs.nixlore.dev>
+References: <596312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596254#pullrequestreview-6152653151
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596312
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+Merged into master as d935409735585a4f12f050bf7e2bd33cb252974c.
