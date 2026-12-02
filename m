@@ -1,28 +1,24 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] register custom XKB layouts with IBus
-Date: Wed, 09 Dec 2026 23:02:47 +0000
-Message-ID: <600069.c7568763307@nixpkgs.nixlore.dev>
-In-Reply-To: <600069@nixpkgs.nixlore.dev>
-References: <600069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] python3Packages.compressed-tensors: 0.18.0 -> 0.20.1
+Date: Wed, 02 Dec 2026 22:20:58 +0000
+Message-ID: <596833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600069#issuecomment-7568763307
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #593310.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 600069`
-Commit: `b6ee3145358d50670209b4a9db015ef71bafa563`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+GitHub: https://github.com/NixOS/nixpkgs/pull/596833
+base-commit: 24fad05c802058ddff82acef2ef3f37065035b35
