@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-sbx: 0.54.0 -> 0.55.0
-Date: Wed, 02 Dec 2026 13:05:20 +0000
-Message-ID: <596595.patch.29ac4be36bed@nixpkgs.nixlore.dev>
-In-Reply-To: <596595@nixpkgs.nixlore.dev>
-References: <596595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mixing-station: add desktop entry and use `stdenvNoCC`
+Date: Wed, 02 Dec 2026 13:07:03 +0000
+Message-ID: <596596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596595/commits/29ac4be36bed12456bfd8a7112fe86978eb4ac3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596596
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-sbx/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Just added the desktop entry for this package.
 
-diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
-index a5bcacfae467..58fb5ca745e8 100644
---- a/pkgs/by-name/do/docker-sbx/package.nix
-+++ b/pkgs/by-name/do/docker-sbx/package.nix
-@@ -15,9 +15,9 @@
- }:
- let
-   hashes = {
--    "x86_64-linux" = "sha256-7e0pAXEhqFfJjUqRytWT9qngD0AQ6DBnm9OF9KXtuk0=";
--    "aarch64-linux" = "sha256-QEmDQf1rf2fY9v9LGhfHP1FoEfxhhKO9VU+bNEKpERU=";
--    "aarch64-darwin" = "sha256-6REkFdiUXC2tLLLuJp4a0un+029kZcMEa6xibIpSScQ=";
-+    "x86_64-linux" = "sha256-grpQDg2hwTm87wd/FqMYQOBLGaDinjLeULD8jlX87AQ=";
-+    "aarch64-linux" = "sha256-rBBflGJWvJzzrjIZYsQD4SCuPRhARo1QTybVIpYc0a4=";
-+    "aarch64-darwin" = "sha256-NvuCC3Mq7S0cRi4+G4SAxhogV56m7KYs1k1x64sEcvY=";
-   };
-   platformName = {
-     "x86_64-linux" = "linux-amd64";
-@@ -27,7 +27,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "docker-sbx";
--  version = "0.54.0";
-+  version = "0.55.0";
-   src =
-     let
-       throwPlat = throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}";
+Note: the package fails to build, but this has nothing to do with this PR; it's because the upstream URL no longer works for downloading the specific release version. See #595110.
+
+(Build and tested with #595110's patch)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596596
+base-commit: b0a7d2f07b312128003fd17ea04c6e50cbacd651
