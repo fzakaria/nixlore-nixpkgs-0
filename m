@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
-Date: Wed, 02 Dec 2026 09:01:59 +0000
-Message-ID: <596471.c7340270944@nixpkgs.nixlore.dev>
-In-Reply-To: <596471@nixpkgs.nixlore.dev>
-References: <596471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.218 -> 3.1.219
+Date: Wed, 02 Dec 2026 09:02:01 +0000
+Message-ID: <596476.c7340271887@nixpkgs.nixlore.dev>
+In-Reply-To: <596476@nixpkgs.nixlore.dev>
+References: <596476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596471#issuecomment-7340270944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596476#issuecomment-7340271887
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 596471`
-Commit: `8588394ab7d3707f80b8e6f098f3867e708a10aa`
+Command: `nixpkgs-review pr 596476`
+Commit: `4f53b669f242c7d28162c9a19601594a74201c52`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 17 packages built:
+  ✅ 2 packages built:
 
-- python313Packages.boto3-stubs
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-dlm
-- python313Packages.mypy-boto3-mgn
-- python314Packages.mypy-boto3-compute-optimizer
-- python313Packages.mypy-boto3-wafv2
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-wafv2
-- python314Packages.mypy-boto3-drs
-- python313Packages.mypy-boto3-dlm
-- python313Packages.mypy-boto3-compute-optimizer
-- python314Packages.mypy-boto3-lakeformation
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-lakeformation
-- python313Packages.mypy-boto3-drs
-- aws-sam-cli
-- python314Packages.mypy-boto3-mgn
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
