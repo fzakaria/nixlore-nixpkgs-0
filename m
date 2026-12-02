@@ -1,176 +1,30 @@
-From: "Aaron Davis" <aaron.m.davis@comcast.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lichii: init at 457
-Date: Wed, 02 Dec 2026 05:53:07 +0000
-Message-ID: <596440.patch.6376671ba7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <596440@nixpkgs.nixlore.dev>
-References: <596440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbaoPlugins.kms-pkcs11: 0.3.0 -> 0.4.0
+Date: Wed, 02 Dec 2026 05:54:57 +0000
+Message-ID: <596427.c7336427020@nixpkgs.nixlore.dev>
+In-Reply-To: <596427@nixpkgs.nixlore.dev>
+References: <596427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596440/commits/6376671ba7cffca4b0a53d7f07ec0c11f108c8c8
-X-GitHub-Login: amdlift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596427#issuecomment-7336427020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lichii/package.nix | 151 +++++++++++++++++++++++++++++
- 1 file changed, 151 insertions(+)
- create mode 100644 pkgs/by-name/li/lichii/package.nix
+@brianmay wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/lichii/package.nix b/pkgs/by-name/li/lichii/package.nix
-new file mode 100644
-index 000000000000..052e1b73c356
---- /dev/null
-+++ b/pkgs/by-name/li/lichii/package.nix
-@@ -0,0 +1,151 @@
-+{
-+  stdenv,
-+  callPackage,
-+  fetchFromGitHub,
-+  lib,
-+
-+  autoPatchelfHook,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+
-+  boost,
-+  cpp-jwt,
-+  cubeb,
-+  enet,
-+  ffmpeg,
-+  fmt,
-+  frozen-containers,
-+  gamemode,
-+  glslang,
-+  httplib,
-+  libopus,
-+  libusb1,
-+  lz4,
-+  nlohmann_json,
-+  openssl,
-+  qt6,
-+  qt6Packages,
-+  sdl3,
-+  simpleini,
-+  sirit,
-+  spirv-headers,
-+  tzdb_to_nx,
-+  vulkan-headers,
-+  vulkan-memory-allocator,
-+  vulkan-utility-libraries,
-+  xbyak,
-+  zlib,
-+}:
-+
-+let
-+  xxhash = fetchFromGitHub {
-+    owner = "Cyan4973";
-+    repo = "xxHash";
-+    rev = "v0.8.3";
-+    hash = "sha256-h6kohM+NxvQ89R9NEXZcYBG2wPOuB4mcyPfofKrx9wQ=";
-+  };
-+
-+  zstd = fetchFromGitHub {
-+    owner = "facebook";
-+    repo = "zstd";
-+    rev = "33618c8";
-+    hash = "sha256-UP99PUq8N+fmU972Jxim4f9u//T+4hRW+wuTZzWg3uI=";
-+  };
-+
-+  zbic = fetchFromGitHub {
-+    owner = "kinnay";
-+    repo = "zbic";
-+    rev = "11b08f2712264bbed731545085cbd9702096ceb7";
-+    hash = "sha256-pHvxa1gkUvQo6mUgmLWtj1kcu01BLdGmttZyb8ZAj/o=";
-+  };
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lichii";
-+  version = "457";
-+
-+  src = fetchFromGitHub {
-+    owner = "zortos293";
-+    repo = "lichii";
-+    tag = "build-${finalAttrs.version}";
-+    hash = "sha256-g38sD4iqXDbW8xKevLyWxox1yoSdci1qlGK2AH1dK8U=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    cmake
-+    glslang
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    cpp-jwt
-+    cubeb
-+    enet
-+    ffmpeg
-+    fmt
-+    frozen-containers
-+    gamemode
-+    httplib
-+    libopus
-+    libusb1
-+    lz4
-+    nlohmann_json
-+    openssl
-+    qt6.qtbase
-+    qt6Packages.quazip
-+    sdl3
-+    simpleini
-+    sirit
-+    spirv-headers
-+    tzdb_to_nx
-+    vulkan-headers
-+    vulkan-memory-allocator
-+    vulkan-utility-libraries
-+    xbyak
-+    zlib
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "CPMUTIL_FORCE_SYSTEM" true)
-+
-+    (lib.cmakeBool "ENABLE_RESHADE" false)
-+
-+    (lib.cmakeFeature "YUZU_TZDB_PATH" "${tzdb_to_nx}")
-+
-+    (lib.cmakeBool "xxhash_FORCE_BUNDLED" true)
-+    (lib.cmakeFeature "xxhash_CUSTOM_DIR" "${xxhash}")
-+
-+    (lib.cmakeBool "zbic_FORCE_BUNDLED" true)
-+    (lib.cmakeFeature "zbic_CUSTOM_DIR" "${zbic}")
-+
-+    (lib.cmakeFeature "zstd_CUSTOM_DIR" "${zstd}")
-+  ];
-+
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=shadow -Wno-error=maybe-uninitialized";
-+  };
-+
-+  runtimeDependencies = [ (lib.getLib gamemode) ];
-+
-+  postInstall = ''
-+    install -Dm644 $src/dist/io.github.zortos293.lichii.desktop \
-+    -t $out/share/applications
-+  '';
-+
-+  meta = {
-+    description = "VERY experimental Nintendo Switch 2 emulator";
-+    homepage = "https://github.com/zortos293/lichii";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ amdlift ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "lichii";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: brianmay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: brianmay is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
