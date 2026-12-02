@@ -1,30 +1,24 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems: correct rustc target for x86_64-embedded
-Date: Wed, 02 Dec 2026 15:06:39 +0000
-Message-ID: <596663.patch.da3de0f926aa@nixpkgs.nixlore.dev>
-In-Reply-To: <596663@nixpkgs.nixlore.dev>
-References: <596663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] antigravity-ide: 2.7.0 -> 2.9.0
+Date: Wed, 02 Dec 2026 15:10:35 +0000
+Message-ID: <596664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596663/commits/da3de0f926aa9e3a8fef744b80ae4d2fbe311879
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/examples.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.11`, triggered by a label in #592850.
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 1e6b56c90211..58ecbcf5587a 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -281,6 +281,7 @@ rec {
- 
-   x86_64-embedded = {
-     config = "x86_64-elf";
-+    rust.rustcTarget = "x86_64-unknown-none";
-   };
- 
-   microblaze-embedded = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596664
+base-commit: df35ef0a3fef2e624d099f82851917619a19405b
