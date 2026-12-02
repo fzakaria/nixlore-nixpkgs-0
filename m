@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odhcpd: 0-unstable-2026-11-17 -> 0-unstable-2026-11-30
-Date: Wed, 02 Dec 2026 09:56:40 +0000
-Message-ID: <596525.c7341721789@nixpkgs.nixlore.dev>
-In-Reply-To: <596525@nixpkgs.nixlore.dev>
-References: <596525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{angr,declib}: fix build with pycparser 3.12
+Date: Wed, 02 Dec 2026 09:57:51 +0000
+Message-ID: <596528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596525#issuecomment-7341721789
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596528
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes #596060
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 596525 --package odhcpd --package nixosTests.odhcpd.ra --package nixosTests.odhcpd.dhcp --package nixosTests.odhcpd.interfaces`
-Commit: [`92f63561a50b62c9e36047a3c2f2e4a73bb5a6ce`](https://github.com/NixOS/nixpkgs/commit/92f63561a50b62c9e36047a3c2f2e4a73bb5a6ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92f63561a50b62c9e36047a3c2f2e4a73bb5a6ce..pull/596525/head))
-Merge: [`8cc8b48328be2b1937dba3de0a64ff39eba88043`](https://github.com/NixOS/nixpkgs/commit/8cc8b48328be2b1937dba3de0a64ff39eba88043)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @savyajha (3996019)
-Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/46855265500/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 tests built:
-
-- nixosTests.odhcpd.dhcp
-- nixosTests.odhcpd.ra
-- nixosTests.odhcpd.interfaces
-:white_check_mark: 1 package built:
-
-- odhcpd
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- odhcpd
-:grey_question: 3 packages not supported on this runner:
-
-- nixosTests.odhcpd.dhcp
-- nixosTests.odhcpd.ra
-- nixosTests.odhcpd.interfaces
+GitHub: https://github.com/NixOS/nixpkgs/pull/596528
+base-commit: b0d64e2c08289a70697cd2504ba2036d9164dc1f
