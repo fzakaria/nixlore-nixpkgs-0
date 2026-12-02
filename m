@@ -1,41 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: enable upstream tests
-Date: Wed, 02 Dec 2026 00:19:23 +0000
-Message-ID: <595911.c7330409779@nixpkgs.nixlore.dev>
-In-Reply-To: <595911@nixpkgs.nixlore.dev>
-References: <595911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: check that old URLs aren't removed but redirected
+Date: Wed, 02 Dec 2026 00:21:56 +0000
+Message-ID: <595844.merged.1796170916@nixpkgs.nixlore.dev>
+In-Reply-To: <595844@nixpkgs.nixlore.dev>
+References: <595844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595911#issuecomment-7330409779
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595844
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 595911 --package dhcpcd`
-Commit: `2ed765524d2b36c61348765ef40033503ef516bd`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- dhcpcd
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- dhcpcd
-
----
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- dhcpcd
+Merged into master as 6285f4c69c03207cf01a2e02918714c5caf4aefb.
