@@ -1,15 +1,15 @@
-From: "jdcasale" <jdcasale@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: link dependencies with one ln and cat per 256 paths
-Date: Wed, 02 Dec 2026 13:33:19 +0000
-Message-ID: <591030.c7347064012@nixpkgs.nixlore.dev>
-In-Reply-To: <591030@nixpkgs.nixlore.dev>
-References: <591030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildVscode: add extraPostPatch argument
+Date: Wed, 02 Dec 2026 15:16:03 +0000
+Message-ID: <591002.c7350032663@nixpkgs.nixlore.dev>
+In-Reply-To: <591002@nixpkgs.nixlore.dev>
+References: <591002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591030#issuecomment-7347064012
-X-GitHub-Login: jdcasale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591002#issuecomment-7350032663
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I independently came across this problem and arrived at a similar fix/conclusion. Would be great to see this merged.
+@JohnRTitor maybe when you have some time you could look into this, to see if this would be worth adding. Currently the Antigravity Agent does not work when you use the non-fhs version of Antigravity IDE. We were hoping that the variables in this PR could be added, so that then we could add the patch found in: https://github.com/NixOS/nixpkgs/pull/589441. Thanks in advance :)
