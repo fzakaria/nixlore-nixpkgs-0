@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fuse: 0-unstable-2026-09-26 -> 0-unstable-2026-12-01
-Date: Wed, 02 Dec 2026 14:45:28 +0000
-Message-ID: <596612.merged.1796222728@nixpkgs.nixlore.dev>
-In-Reply-To: <596612@nixpkgs.nixlore.dev>
-References: <596612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glci: 0.7.0 -> 0.8.0
+Date: Wed, 02 Dec 2026 14:53:46 +0000
+Message-ID: <596587.r6153221383@nixpkgs.nixlore.dev>
+In-Reply-To: <596587@nixpkgs.nixlore.dev>
+References: <596587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596587#pullrequestreview-6153221383
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b06337b814b574127730ce528606a60bc00d643.
+Approved.
+
+tested locally, works fine.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
