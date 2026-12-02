@@ -1,43 +1,61 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "orhosko" <orhosko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.soupsieve: 2.8.4 -> 2.9.2
-Date: Wed, 02 Dec 2026 12:56:59 +0000
-Message-ID: <596593.patch.d1528d7a8b9d@nixpkgs.nixlore.dev>
-In-Reply-To: <596593@nixpkgs.nixlore.dev>
-References: <596593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tcpdirect_9.0.2.45_=E2=86=92_9.2.1.5?=
+Date: Wed, 02 Dec 2026 12:58:14 +0000
+Message-ID: <596594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596593/commits/d1528d7a8b9db0c836417b778557fa6d68772809
-X-GitHub-Login: Noi0103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596594
+X-GitHub-Login: orhosko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-85999 and CVE-2026-86000.
+### Nixpkgs version
 
-Changelog: https://facelessuser.github.io/soupsieve/about/changelog/
+- Unstable (27.05)
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-(cherry picked from commit 672ed0cc76702c6cb419f596bf5b33f8cc569b0a)
+### Package name
+
+tcpdirect
+
+### Upstream version
+
+9.2.1.5
+
+### Nixpkgs version
+
+9.0.2.45
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+It seems like they stopped tagging releases. In github, 9.2.2 seems to be the newest released version, however, in AMD's site provides DEBs/RPMs for 9.2.1.5. Maintainers may be have better idea for where to follow.
+
+### Notify maintainers
+
+@YorikSar 
+
 ---
- pkgs/development/python-modules/soupsieve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soupsieve/default.nix b/pkgs/development/python-modules/soupsieve/default.nix
-index c0f30c8e2380..c528e5086e85 100644
---- a/pkgs/development/python-modules/soupsieve/default.nix
-+++ b/pkgs/development/python-modules/soupsieve/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "soupsieve";
--  version = "2.8.4";
-+  version = "2.9.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4SH9Aul1xpXk6eh3Sl7jXXRxS1kweGjcxTGa0tnjMo4=";
-+    hash = "sha256-SlXYzxWKnC5Yf6SSLxu7kdaKyCni1vJUA6hXR8cdr3Q=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/596594
