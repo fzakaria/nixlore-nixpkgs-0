@@ -1,51 +1,31 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [26.11] doc: general cleanup to release notes
-Date: Wed, 02 Dec 2026 18:18:37 +0000
-Message-ID: <596738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] doc/release-notes: remove the 26.11 contributor placeholder
+Date: Wed, 02 Dec 2026 18:18:38 +0000
+Message-ID: <596738.patch.de27b033710a@nixpkgs.nixlore.dev>
+In-Reply-To: <596738@nixpkgs.nixlore.dev>
+References: <596738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596738/commits/de27b033710ad48e47b5666397a09c5a8e927acd
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/593045 https://github.com/NixOS/nixpkgs/pull/596970
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: NotAShelf <raf@notashelf.dev>
+Change-Id: I2c262068a734c534af42d7d1e960638e6a6a6964
+(cherry picked from commit ae83b426a75be284431e764b20a9825469ea7e34)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596738
-base-commit: 06bcbd0ebea8519933732e2330d6c9782e978e05
+ doc/release-notes/rl-2611.section.md | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 3bde1c775aa4..c88edffddf06 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -582,5 +582,3 @@
+ 
+ 
+ ### Additions and Improvements {#sec-nixpkgs-release-26.11-lib-additions-improvements}
+-
+-- Create the first release note entry in this section!
