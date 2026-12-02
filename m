@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcuboot-imgtool: 2.5.0 -> 2.5.2
-Date: Wed, 02 Dec 2026 23:27:25 +0000
-Message-ID: <596785.c7362018522@nixpkgs.nixlore.dev>
-In-Reply-To: <596785@nixpkgs.nixlore.dev>
-References: <596785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-opendata-transport: 0.6.3 -> 0.7.0
+Date: Wed, 02 Dec 2026 23:30:39 +0000
+Message-ID: <596776.merged.1796254239@nixpkgs.nixlore.dev>
+In-Reply-To: <596776@nixpkgs.nixlore.dev>
+References: <596776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596785#issuecomment-7362018522
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596849
+Merged into master as a59d6362fe14ed0ee04ee4af9f04342a89e1daad.
