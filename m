@@ -1,38 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.cpyparsing: 2.4.7.2.4.3 -> 2.4.7.2.4.4
-Date: Wed, 02 Dec 2026 18:11:04 +0000
-Message-ID: <596737.patch.29f30e16e66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.coconut: 3.2.0 -> 3.3.1
+Date: Wed, 02 Dec 2026 18:11:05 +0000
+Message-ID: <596737.patch.f8560a9da3f0@nixpkgs.nixlore.dev>
 In-Reply-To: <596737@nixpkgs.nixlore.dev>
 References: <596737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596737/commits/29f30e16e66e5525ec9840288efeea87b9142f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596737/commits/f8560a9da3f041e99e995e74f40367dd5e2dea86
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/evhub/cpyparsing/releases/tag/v2.4.7.2.4.4
----
- pkgs/development/python-modules/cpyparsing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/evhub/coconut/compare/v3.2.0...v3.3.1
 
-diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
-index 270a1e765961..c02c51f1f3e7 100644
---- a/pkgs/development/python-modules/cpyparsing/default.nix
-+++ b/pkgs/development/python-modules/cpyparsing/default.nix
-@@ -10,12 +10,12 @@
+Changelog: https://github.com/evhub/coconut/releases/tag/v3.3.1
+---
+ pkgs/development/python-modules/coconut/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
+index 8f0e5c129ab4..27e1419669ea 100644
+--- a/pkgs/development/python-modules/coconut/default.nix
++++ b/pkgs/development/python-modules/coconut/default.nix
+@@ -20,21 +20,21 @@
  
  buildPythonPackage rec {
-   pname = "cpyparsing";
--  version = "2.4.7.2.4.3";
-+  version = "2.4.7.2.4.4";
+   pname = "coconut";
+-  version = "3.2.0";
++  version = "3.3.1";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5pSZ+fhMiUIe1kLAvlyyfmcKWxtO2m0h9kQY2LrxOjg=";
-+    hash = "sha256-NymuetfjYzg1NjjNlHWAslAQ92RsqLjo1fXFZXceSsc=";
+   src = fetchFromGitHub {
+     owner = "evhub";
+     repo = "coconut";
+     tag = "v${version}";
+-    hash = "sha256-3L5n0nOE8NMXw2tPWjxDCWnHH94yecdnjQ+GBsxt08c=";
++    hash = "sha256-OluLd1kGZCo6oNlCnvKxBM7YpK09kDMVq0ZiWoGTANE=";
    };
  
-   nativeBuildInputs = [
+-  disabled = pythonAtLeast "3.13";
++  disabled = pythonAtLeast "3.14";
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     anyio
+     async-generator
+     cpyparsing
