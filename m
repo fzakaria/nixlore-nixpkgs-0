@@ -1,51 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_rocqPackages.autosubst:_1.9_=E2=86=92_1.10?=
-Date: Wed, 02 Dec 2026 19:53:12 +0000
-Message-ID: <596782@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_rocqPackages.autosubst:_1.9_=E2=86=92_1.10?=
+Date: Wed, 02 Dec 2026 19:53:13 +0000
+Message-ID: <596782.patch.805ee6d9a0b8@nixpkgs.nixlore.dev>
+In-Reply-To: <596782@nixpkgs.nixlore.dev>
+References: <596782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596782/commits/805ee6d9a0b8926a39da711f5e969c64f6e42060
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests: https://github.com/rocq-community/coq-nix-toolbox/pull/547
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596782
-base-commit: 50c2a3df130698c84b387aca81bbd31c11aad2e1
+ pkgs/development/rocq-modules/autosubst/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/rocq-modules/autosubst/default.nix b/pkgs/development/rocq-modules/autosubst/default.nix
+index 6671c0645315..c95269e26d81 100644
+--- a/pkgs/development/rocq-modules/autosubst/default.nix
++++ b/pkgs/development/rocq-modules/autosubst/default.nix
+@@ -15,6 +15,7 @@ mkCoqDerivation {
+   release."1.7".hash = "sha256-qoyteQ5W2Noxf12uACOVeHhPLvgmTzrvEo6Ts+FKTGI=";
+   release."1.8".hash = "sha256-n0lD8D+tjqkDDjFiE4CggxczOPS5TkEnxpB3zEwWZ2I=";
+   release."1.9".hash = "sha256-XiLZjMc+1iwRGOstfLm/WQRF6FTdX6oJr5urn3wmLlA=";
++  release."1.10".hash = "sha256-HmCm1HUAeXtK1pcim2hF2nTPAOwPkqceUA+UAhc0N5w=";
+ 
+   inherit version;
+   defaultVersion =
+@@ -23,6 +24,7 @@ mkCoqDerivation {
+     in
+     with lib.versions;
+     lib.switch coq.coq-version [
++      (case (range "9.0" "9.3") "1.10")
+       (case (range "8.14" "9.1") "1.9")
+       (case (range "8.14" "8.18") "1.8")
+       (case (range "8.10" "8.13") "1.7")
