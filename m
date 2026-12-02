@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemminx: 0.31.2 -> 0.40.0
-Date: Wed, 02 Dec 2026 03:56:10 +0000
-Message-ID: <596407.patch.b8db73181c1c@nixpkgs.nixlore.dev>
-In-Reply-To: <596407@nixpkgs.nixlore.dev>
-References: <596407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] deno: various build fixes
+Date: Wed, 02 Dec 2026 03:58:22 +0000
+Message-ID: <596408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596407/commits/b8db73181c1c04db66d25668d733baafc437b384
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596408
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemminx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR fixes building Deno with Clang 23, Rust 1.100 (due to the Cargo build-dir v2 changes), and on Darwin because it’s started installing `deno.dSYM` to `$out/bin` for some reason.
 
-diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
-index b56b9d5d2c2b..bceff9b2602d 100644
---- a/pkgs/by-name/le/lemminx/package.nix
-+++ b/pkgs/by-name/le/lemminx/package.nix
-@@ -25,13 +25,13 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "lemminx";
--  version = "0.31.2";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-lemminx";
-     repo = "lemminx";
-     tag = version;
--    hash = "sha256-nV+IXeGEnJ7q2GEH9LKiy8ABePHSIt8GFPj/sZzv71E=";
-+    hash = "sha256-FtB9mc8Dbjv/nCl4zjPj0Pfs0L559m6WCPdsn9Q3qV0=";
-     # Lemminx reads this git information at runtime from a git.properties
-     # file on the classpath
-     leaveDotGit = true;
-@@ -47,7 +47,7 @@ maven.buildMavenPackage rec {
-   };
- 
-   mvnJdk = jdk_headless;
--  mvnHash = "sha256-iym/VVGoNV2+H39cdLNsRG6EElxfGGzytFAfrV+cFOY=";
-+  mvnHash = "sha256-Pl1LwiijS3fNnW9gEJO+NGYR747pgUIYy7/qV4/2iIg=";
- 
-   # Disable gitcommitid plugin which needs a .git folder which we don't have.
-   # Disable failing tests which either need internet access or are flaky.
+The Clang 23 fix can be dropped once Deno is bumped to a newer version that already has the correct symbols.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596408
+base-commit: efc31ebae1b3e1a7f21b866e9a1f287c5c03a2bb
