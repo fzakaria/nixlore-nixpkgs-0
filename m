@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin: 2.4.21 -> 2.5.0
-Date: Wed, 02 Dec 2026 16:05:36 +0000
-Message-ID: <596689.patch.1b601b829723@nixpkgs.nixlore.dev>
-In-Reply-To: <596689@nixpkgs.nixlore.dev>
-References: <596689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] roc: nightly-2026-11-09-9e85de7 -> 0.1.0
+Date: Wed, 02 Dec 2026 16:08:30 +0000
+Message-ID: <596690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596689/commits/1b601b829723fefc35792534021504497f444954
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotlin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #594190.
 
-diff --git a/pkgs/by-name/ko/kotlin/package.nix b/pkgs/by-name/ko/kotlin/package.nix
-index 38d43bc24260..fb3260fe7e9e 100644
---- a/pkgs/by-name/ko/kotlin/package.nix
-+++ b/pkgs/by-name/ko/kotlin/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kotlin";
--  version = "2.4.21";
-+  version = "2.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${finalAttrs.version}/kotlin-compiler-${finalAttrs.version}.zip";
--    sha256 = "sha256-fMFA522vQWoEJKVVf5mv18qJ69Rj6hEBJh4+AcM+dc0=";
-+    sha256 = "sha256-7tPgyZTXWI0n906AxWI6lxGABteO0sW7dWr5eQOBWic=";
-   };
- 
-   propagatedBuildInputs = [ jre ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596690
+base-commit: 06bcbd0ebea8519933732e2330d6c9782e978e05
