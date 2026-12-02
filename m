@@ -1,30 +1,42 @@
-From: "bnuuydev" <bnuuydev@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Wed, 02 Dec 2026 07:04:24 +0000
-Message-ID: <596414.c7337740917@nixpkgs.nixlore.dev>
-In-Reply-To: <596414@nixpkgs.nixlore.dev>
-References: <596414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magento-cache-clean: 1.1.6 -> 1.2.0
+Date: Wed, 02 Dec 2026 07:05:29 +0000
+Message-ID: <596429.c7337762001@nixpkgs.nixlore.dev>
+In-Reply-To: <596429@nixpkgs.nixlore.dev>
+References: <596429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596414#issuecomment-7337740917
-X-GitHub-Login: bnuuydev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596429#issuecomment-7337762001
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran `git bisect` to determine the bad commit:
+## :white_check_mark: `nixpkgs-review` result
 
-```
-# bad: [3a10039afd81e3d429434ea4a8e7a4a4f72eddcd] openscad-unstable: remove duplicate stdenv
-# good: [459f7ba32dda54d47347ec00e32787f374d94848] devcontainer: prune deps before install (#578159)
-git bisect start '3a10039afd81e3d429434ea4a8e7a4a4f72eddcd' '459f7ba32dda54d47347ec00e32787f374d94848'
-# good: [deee1f8a064d9a5ec02bef689a0ae8687a747fe3] openscad-unstable: enable strictDeps, __structuredAttrs
-git bisect good deee1f8a064d9a5ec02bef689a0ae8687a747fe3
-# bad: [8075c1d1b20b34ee25bdd44ea66ccedca82a1c06] openscad-unstable: use qt6
-git bisect bad 8075c1d1b20b34ee25bdd44ea66ccedca82a1c06
-# good: [4d6d71745a71392498a28bad29f2e9a6d3b42ab1] openscad-unstable: use cmake functions
-git bisect good 4d6d71745a71392498a28bad29f2e9a6d3b42ab1
-# first 'bad' commit: [8075c1d1b20b34ee25bdd44ea66ccedca82a1c06] openscad-unstable: use qt6
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-So seems that 8075c1d1b20b34ee25bdd44ea66ccedca82a1c06 (migrating from qt5 to qt6 for non-darwin) is the problem? I doubly verified this by reverting 8075c1d1b20b34ee25bdd44ea66ccedca82a1c06 in my local repo, which fixed the issue whilst retaining the new version of openscad-unstable and the other changes to the package itself.
+Command: `nixpkgs-review pr 596429`
+Commit: [`be362f83a1adb2fab219cbce1892d98cd0636ac2`](https://github.com/NixOS/nixpkgs/commit/be362f83a1adb2fab219cbce1892d98cd0636ac2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be362f83a1adb2fab219cbce1892d98cd0636ac2..pull/596429/head))
+Merge: [`a69e2b0ca8b8b2a9c808f5d3c8c84ae4fd259e46`](https://github.com/NixOS/nixpkgs/commit/a69e2b0ca8b8b2a9c808f5d3c8c84ae4fd259e46)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/46829340627/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- magento-cache-clean
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- magento-cache-clean
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- magento-cache-clean
