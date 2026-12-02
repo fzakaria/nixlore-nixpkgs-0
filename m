@@ -1,57 +1,49 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaegi: unbreak on darwin
-Date: Wed, 02 Dec 2026 16:13:23 +0000
-Message-ID: <596692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaegi: unbreak on darwin
+Date: Wed, 02 Dec 2026 16:13:24 +0000
+Message-ID: <596692.patch.d6d3cf69d343@nixpkgs.nixlore.dev>
+In-Reply-To: <596692@nixpkgs.nixlore.dev>
+References: <596692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596692/commits/d6d3cf69d343c6effdfe0ae33bc01fab7a6ca6a2
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking #580596
-
-Unbreak `yaegi` on `aarch64-darwin` by exporting `CI=true` in `preCheck` (which triggers upstream `CITimeoutMultiplier = 3` in `cmd/yaegi/yaegi_test.go`, giving the `-race` test binary enough startup time to register its `SIGINT` handler before `TestYaegiCmdCancel` sends `os.Interrupt`).
-
-Local verification (`aarch64-darwin`):
-- Built `yaegi` and `yaegi.tests.version` with `--option sandbox relaxed` and passed `nixpkgs-review --option sandbox relaxed` (1/1)
-- Smoke-tested `yaegi version` (`0.16.1`), `yaegi -e '1 + 2'` (`3`), and verified `otool -L`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Crush:copilot/gemini-4-neon
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596692
-base-commit: 625d42746af86f7b6905998e09483d22adae7333
+ pkgs/by-name/ya/yaegi/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yaegi/package.nix b/pkgs/by-name/ya/yaegi/package.nix
+index b6f39a3f2c54..cfebbfd747b3 100644
+--- a/pkgs/by-name/ya/yaegi/package.nix
++++ b/pkgs/by-name/ya/yaegi/package.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -30,6 +29,11 @@ buildGoModule (finalAttrs: {
+     "-X=main.version=${finalAttrs.version}"
+   ];
+ 
++  # Increase TestYaegiCmdCancel startup wait so the -race binary registers SIGINT in time
++  preCheck = ''
++    export CI=true
++  '';
++
+   passthru.tests = {
+     version = testers.testVersion {
+       package = yaegi;
+@@ -44,7 +48,5 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/traefik/yaegi/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+-    # The last successful Darwin Hydra build was in 2023
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
