@@ -1,34 +1,52 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.compressed-tensors: disable broken test on aarch64-linux
-Date: Wed, 02 Dec 2026 22:21:02 +0000
-Message-ID: <596833.patch.a7bba50bce6f@nixpkgs.nixlore.dev>
-In-Reply-To: <596833@nixpkgs.nixlore.dev>
-References: <596833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261127 -> 11.0-20261202
+Date: Wed, 02 Dec 2026 22:26:10 +0000
+Message-ID: <596834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596833/commits/a7bba50bce6f82b3f6d15fd71b72ef0a57058c83
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596834
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c469d252fa537a85829bf8a903136ee85dd45ce)
----
- .../development/python-modules/compressed-tensors/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Changelog: https://github.com/nanomatters/proton-salkim/releases/tag/wineland-11.0-20261202
+Diff: https://github.com/nanomatters/proton-salkim/compare/wineland-11.0-20261127...wineland-11.0-20261202
 
-diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
-index 5bac0c646b11..ab9ad3d0a387 100644
---- a/pkgs/development/python-modules/compressed-tensors/default.nix
-+++ b/pkgs/development/python-modules/compressed-tensors/default.nix
-@@ -158,6 +158,10 @@ buildPythonPackage (finalAttrs: {
- 
-     # UnboundLocalError: cannot access local variable 'a'...
-     "tests/test_entrypoints/convert/test_convert_memory.py"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # Failed to initialize cpuinfo
-+    "tests/test_entrypoints/convert/converters/test_fp8block_dequantizer.py"
-   ];
- 
-   meta = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596834
+base-commit: 7d1105e22b0e7349a748dbf553fcd43ef3bbbd41
