@@ -1,47 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sylfn" <sylfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-language-server: 0.18.6 -> 0.18.8
-Date: Wed, 02 Dec 2026 05:39:49 +0000
-Message-ID: <596436.patch.a823a99564a6@nixpkgs.nixlore.dev>
-In-Reply-To: <596436@nixpkgs.nixlore.dev>
-References: <596436@nixpkgs.nixlore.dev>
+Subject: nix-serve: Can't locate Nix/Config.pm in @INC (you may need to install the Nix::Config module)
+Date: Wed, 02 Dec 2026 05:47:08 +0000
+Message-ID: <596437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596436/commits/a823a99564a6604db6c7652cb5d19c3dbefd48ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596437
+X-GitHub-Login: sylfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svelte-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-index c1f1ee03967a..41be56538766 100644
---- a/pkgs/by-name/sv/svelte-language-server/package.nix
-+++ b/pkgs/by-name/sv/svelte-language-server/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-language-server";
--  version = "0.18.6";
-+  version = "0.18.8";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-language-server@${finalAttrs.version}";
--    hash = "sha256-UjNOWCKSFIyO4wAxlhY8wsnc3uxpnxDvQpEzjgT/M+A=";
-+    hash = "sha256-acqwp1WZ//ydZnA8tIn3e0upLsd8pkiGM2bKREUobsI=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-language-server..." ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-QVoU6z8ws9eazxqBj1Aa5oXYLB8JKdoCXy0ykRqWvMw=";
-+    hash = "sha256-/sEHGim4bSlg77qUeOFAPbTjH88gncTXuMcJBABLwdM=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (27.05)
+
+### Describe the bug
+
+Infinite log spam on startup
+
+### Steps to reproduce
+
+```shell
+nix-shell -I nixpkgs=https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.xz -p nix-serve --run nix-serve
+```
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+Not spamming with error logs
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+BEGIN failed--compilation aborted at /nix/store/nwc17aiddywq2d77jxzycag2qi9d8khv-nix-serve-0.2-a7e046d/libexec/nix-serve/nix-serve.psgi line 2.
+Error while loading /nix/store/nwc17aiddywq2d77jxzycag2qi9d8khv-nix-serve-0.2-a7e046d/libexec/nix-serve/nix-serve.psgi: Can't locate Nix/Config.pm in @INC (you may need to install the Nix::Config module) (@INC entries checked: /nix/store/kp7svjb47i1227zs2w1zwpj8lrwcrxir-perl-5.42.3/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/kp7svjb47i1227zs2w1zwpj8lrwcrxir-perl-5.42.3/lib/perl5/site_perl/5.42.3 /nix/store/kp7svjb47i1227zs2w1zwpj8lrwcrxir-perl-5.42.3/lib/perl5/site_perl /nix/store/8nlf6zskhafwgw5ramjbiwgmyj5qd3mi-perl5.42.3-libwww-perl-6.83/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/8nlf6zskhafwgw5ramjbiwgmyj5qd3mi-perl5.42.3-libwww-perl-6.83/lib/perl5/site_perl/5.42.3 /nix/store/8nlf6zskhafwgw5ramjbiwgmyj5qd3mi-perl5.42.3-libwww-perl-6.83/lib/perl5/site_perl /nix/store/lgc9b39hk48xhjx9hld3kb9bxpgw8pla-perl5.42.3-File-Listing-6.16/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/lgc9b39hk48xhjx9hld3kb9bxpgw8pla-perl5.42.3-File-Listing-6.16/lib/perl5/site_perl/5.42.3 /nix/store/lgc9b39hk48xhjx9hld3kb9bxpgw8pla-perl5.42.3-File-Listing-6.16/lib/perl5/site_perl /nix/store/h004lx3dm46bvxqy3dhqyhi56r89mbwp-perl5.42.3-HTTP-Date-6.08/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/h004lx3dm46bvxqy3dhqyhi56r89mbwp-perl5.42.3-HTTP-Date-6.08/lib/perl5/site_perl/5.42.3 /nix/store/h004lx3dm46bvxqy3dhqyhi56r89mbwp-perl5.42.3-HTTP-Date-6.08/lib/perl5/site_perl /nix/store/g2vxh0sgwjs4zcjm25a065kwgn87xadz-perl5.42.3-TimeDate-2.33/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/g2vxh0sgwjs4zcjm25a065kwgn87xadz-perl5.42.3-TimeDate-2.33/lib/perl5/site_perl/5.42.3 /nix/store/g2vxh0sgwjs4zcjm25a065kwgn87xadz-perl5.42.3-TimeDate-2.33/lib/perl5/site_perl /nix/store/zm57gdi5qbkq95l8jycmdgc811hh7a8n-perl5.42.3-HTML-Parser-3.85/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/zm57gdi5qbkq95l8jycmdgc811hh7a8n-perl5.42.3-HTML-Parser-3.85/lib/perl5/site_perl/5.42.3 /nix/store/zm57gdi5qbkq95l8jycmdgc811hh7a8n-perl5.42.3-HTML-Parser-3.85/lib/perl5/site_perl /nix/store/6xpq48l3nl2zmvgb6s24540qxy4aqhkd-perl5.42.3-HTML-Tagset-3.20/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/6xpq48l3nl2zmvgb6s24540qxy4aqhkd-perl5.42.3-HTML-Tagset-3.20/lib/perl5/site_perl/5.42.3 /nix/store/6xpq48l3nl2zmvgb6s24540qxy4aqhkd-perl5.42.3-HTML-Tagset-3.20/lib/perl5/site_perl /nix/store/w8xgz7f516lbcbqxw7xs9njbpwhrw8ri-perl5.42.3-HTTP-Message-7.02/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/w8xgz7f516lbcbqxw7xs9njbpwhrw8ri-perl5.42.3-HTTP-Message-7.02/lib/perl5/site_perl/5.42.3 /nix/store/w8xgz7f516lbcbqxw7xs9njbpwhrw8ri-perl5.42.3-HTTP-Message-7.02/lib/perl5/site_perl /nix/store/0s170gcsi01gff24sdxgb69jhgkzbnf5-perl5.42.3-Clone-0.46/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/0s170gcsi01gff24sdxgb69jhgkzbnf5-perl5.42.3-Clone-0.46/lib/perl5/site_perl/5.42.3 /nix/store/0s170gcsi01gff24sdxgb69jhgkzbnf5-perl5.42.3-Clone-0.46/lib/perl5/site_perl /nix/store/kg58rmcrwq84v3813wjbmxbxwm1cnxcq-perl5.42.3-Compress-Raw-Bzip2-2.218/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/kg58rmcrwq84v3813wjbmxbxwm1cnxcq-perl5.42.3-Compress-Raw-Bzip2-2.218/lib/perl5/site_perl/5.42.3 /nix/store/kg58rmcrwq84v3813wjbmxbxwm1cnxcq-perl5.42.3-Compress-Raw-Bzip2-2.218/lib/perl5/site_perl /nix/store/br7aasp9jzifw74glix1lmgj61rhbmd2-perl5.42.3-Compress-Raw-Zlib-2.222/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/br7aasp9jzifw74glix1lmgj61rhbmd2-perl5.42.3-Compress-Raw-Zlib-2.222/lib/perl5/site_perl/5.42.3 /nix/store/br7aasp9jzifw74glix1lmgj61rhbmd2-perl5.42.3-Compress-Raw-Zlib-2.222/lib/perl5/site_perl /nix/store/rfri8pxqd3m5g4kf1kgc2f0z9al6c9q7-perl5.42.3-Encode-Locale-1.05/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/rfri8pxqd3m5g4kf1kgc2f0z9al6c9q7-perl5.42.3-Encode-Locale-1.05/lib/perl5/site_perl/5.42.3 /nix/store/rfri8pxqd3m5g4kf1kgc2f0z9al6c9q7-perl5.42.3-Encode-Locale-1.05/lib/perl5/site_perl /nix/store/3i6naw56jrhxvqmx4ywfnk8jrlyq98z2-perl5.42.3-IO-Compress-2.221/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/3i6naw56jrhxvqmx4ywfnk8jrlyq98z2-perl5.42.3-IO-Compress-2.221/lib/perl5/site_perl/5.42.3 /nix/store/3i6naw56jrhxvqmx4ywfnk8jrlyq98z2-perl5.42.3-IO-Compress-2.221/lib/perl5/site_perl /nix/store/kjd8pnf7gi5mc3x706vps3a7lrsyqgla-perl5.42.3-IO-HTML-1.004/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/kjd8pnf7gi5mc3x706vps3a7lrsyqgla-perl5.42.3-IO-HTML-1.004/lib/perl5/site_perl/5.42.3 /nix/store/kjd8pnf7gi5mc3x706vps3a7lrsyqgla-perl5.42.3-IO-HTML-1.004/lib/perl5/site_perl /nix/store/3d0hpcc9qccr4yh567ryv9rqzmdwf3sb-perl5.42.3-LWP-MediaTypes-6.04/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/3d0hpcc9qccr4yh567ryv9rqzmdwf3sb-perl5.42.3-LWP-MediaTypes-6.04/lib/perl5/site_perl/5.42.3 /nix/store/3d0hpcc9qccr4yh567ryv9rqzmdwf3sb-perl5.42.3-LWP-MediaTypes-6.04/lib/perl5/site_perl /nix/store/v1c7dc83jj6jbvbpxhdz44scbz1b50qs-perl5.42.3-URI-5.36/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/v1c7dc83jj6jbvbpxhdz44scbz1b50qs-perl5.42.3-URI-5.36/lib/perl5/site_perl/5.42.3 /nix/store/v1c7dc83jj6jbvbpxhdz44scbz1b50qs-perl5.42.3-URI-5.36/lib/perl5/site_perl /nix/store/jkpjjc2q7rvhnsffqyfbnaigmh6w109a-perl5.42.3-MIME-Base32-1.303/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/jkpjjc2q7rvhnsffqyfbnaigmh6w109a-perl5.42.3-MIME-Base32-1.303/lib/perl5/site_perl/5.42.3 /nix/store/jkpjjc2q7rvhnsffqyfbnaigmh6w109a-perl5.42.3-MIME-Base32-1.303/lib/perl5/site_perl /nix/store/90fmm34qmm1cksh2kg04rp18krqpm149-perl5.42.3-HTTP-Cookies-6.10/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/90fmm34qmm1cksh2kg04rp18krqpm149-perl5.42.3-HTTP-Cookies-6.10/lib/perl5/site_perl/5.42.3 /nix/store/90fmm34qmm1cksh2kg04rp18krqpm149-perl5.42.3-HTTP-Cookies-6.10/lib/perl5/site_perl /nix/store/c8cf4p2fbk7sfi91sg2bwh8qrmdqhid5-perl5.42.3-HTTP-CookieJar-0.014/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/c8cf4p2fbk7sfi91sg2bwh8qrmdqhid5-perl5.42.3-HTTP-CookieJar-0.014/lib/perl5/site_perl/5.42.3 /nix/store/c8cf4p2fbk7sfi91sg2bwh8qrmdqhid5-perl5.42.3-HTTP-CookieJar-0.014/lib/perl5/site_perl /nix/store/xdz9dijqdmi3b8fwq2y9avlaqfd41hb6-perl5.42.3-HTTP-Negotiate-6.01/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/xdz9dijqdmi3b8fwq2y9avlaqfd41hb6-perl5.42.3-HTTP-Negotiate-6.01/lib/perl5/site_perl/5.42.3 /nix/store/xdz9dijqdmi3b8fwq2y9avlaqfd41hb6-perl5.42.3-HTTP-Negotiate-6.01/lib/perl5/site_perl /nix/store/n0dbqj9gms964532fs6j097wn95is376-perl5.42.3-Net-HTTP-6.23/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/n0dbqj9gms964532fs6j097wn95is376-perl5.42.3-Net-HTTP-6.23/lib/perl5/site_perl/5.42.3 /nix/store/n0dbqj9gms964532fs6j097wn95is376-perl5.42.3-Net-HTTP-6.23/lib/perl5/site_perl /nix/store/cbh57yqmjn7d7cc0sxgnh7zvgfam04li-perl5.42.3-Try-Tiny-0.31/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/cbh57yqmjn7d7cc0sxgnh7zvgfam04li-perl5.42.3-Try-Tiny-0.31/lib/perl5/site_perl/5.42.3 /nix/store/cbh57yqmjn7d7cc0sxgnh7zvgfam04li-perl5.42.3-Try-Tiny-0.31/lib/perl5/site_perl /nix/store/0mcqzyhp7zcmbaqwnwcd7jqjjdys561h-perl5.42.3-WWW-RobotRules-6.02/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/0mcqzyhp7zcmbaqwnwcd7jqjjdys561h-perl5.42.3-WWW-RobotRules-6.02/lib/perl5/site_perl/5.42.3 /nix/store/0mcqzyhp7zcmbaqwnwcd7jqjjdys561h-perl5.42.3-WWW-RobotRules-6.02/lib/perl5/site_perl /nix/store/sg6n4zka4iw910gw81ddkncysblk92c5-perl5.42.3-Module-Build-Tiny-0.047/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/sg6n4zka4iw910gw81ddkncysblk92c5-perl5.42.3-Module-Build-Tiny-0.047/lib/perl5/site_perl/5.42.3 /nix/store/sg6n4zka4iw910gw81ddkncysblk92c5-perl5.42.3-Module-Build-Tiny-0.047/lib/perl5/site_perl /nix/store/pmxv83in25kpjlx8xfn4y224jp2facdk-perl5.42.3-ExtUtils-Helpers-0.028/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/pmxv83in25kpjlx8xfn4y224jp2facdk-perl5.42.3-ExtUtils-Helpers-0.028/lib/perl5/site_perl/5.42.3 /nix/store/pmxv83in25kpjlx8xfn4y224jp2facdk-perl5.42.3-ExtUtils-Helpers-0.028/lib/perl5/site_perl /nix/store/svcniip4hgz6gh54rq194i4jn2rpwhgk-perl5.42.3-ExtUtils-InstallPaths-0.012/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/svcniip4hgz6gh54rq194i4jn2rpwhgk-perl5.42.3-ExtUtils-InstallPaths-0.012/lib/perl5/site_perl/5.42.3 /nix/store/svcniip4hgz6gh54rq194i4jn2rpwhgk-perl5.42.3-ExtUtils-InstallPaths-0.012/lib/perl5/site_perl /nix/store/2g3g1s3gy0aril48jzmxwr4qvbqdg4pq-perl5.42.3-ExtUtils-Config-0.010/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/2g3g1s3gy0aril48jzmxwr4qvbqdg4pq-perl5.42.3-ExtUtils-Config-0.010/lib/perl5/site_perl/5.42.3 /nix/store/2g3g1s3gy0aril48jzmxwr4qvbqdg4pq-perl5.42.3-ExtUtils-Config-0.010/lib/perl5/site_perl /nix/store/jzh9gh7m7v5pv857hgqjnkma227346fc-perl5.42.3-Test-Requires-0.11/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/jzh9gh7m7v5pv857hgqjnkma227346fc-perl5.42.3-Test-Requires-0.11/lib/perl5/site_perl/5.42.3 /nix/store/jzh9gh7m7v5pv857hgqjnkma227346fc-perl5.42.3-Test-Requires-0.11/lib/perl5/site_perl /nix/store/8xa6v9kj1rblxb8d7hfz22isl5i4vxy8-perl5.42.3-Test-TCP-2.22/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/8xa6v9kj1rblxb8d7hfz22isl5i4vxy8-perl5.42.3-Test-TCP-2.22/lib/perl5/site_perl/5.42.3 /nix/store/8xa6v9kj1rblxb8d7hfz22isl5i4vxy8-perl5.42.3-Test-TCP-2.22/lib/perl5/site_perl /nix/store/84vgz8vchy2swb2ykdh5a6fsqgqx440g-perl5.42.3-Module-Build-0.4234/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/84vgz8vchy2swb2ykdh5a6fsqgqx440g-perl5.42.3-Module-Build-0.4234/lib/perl5/site_perl/5.42.3 /nix/store/84vgz8vchy2swb2ykdh5a6fsqgqx440g-perl5.42.3-Module-Build-0.4234/lib/perl5/site_perl /nix/store/mhp95v84fn5hkjk0j3ya3g606yz32s2i-perl5.42.3-Data-Dump-1.25/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/mhp95v84fn5hkjk0j3ya3g606yz32s2i-perl5.42.3-Data-Dump-1.25/lib/perl5/site_perl/5.42.3 /nix/store/mhp95v84fn5hkjk0j3ya3g606yz32s2i-perl5.42.3-Data-Dump-1.25/lib/perl5/site_perl /nix/store/hjhz1520k2wysqx3r3kha0z35m8xdj29-perl5.42.3-HTTP-Parser-XS-0.18/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/hjhz1520k2wysqx3r3kha0z35m8xdj29-perl5.42.3-HTTP-Parser-XS-0.18/lib/perl5/site_perl/5.42.3 /nix/store/hjhz1520k2wysqx3r3kha0z35m8xdj29-perl5.42.3-HTTP-Parser-XS-0.18/lib/perl5/site_perl /nix/store/g4ay717vl66b0lg3pidj2800drs01xiq-perl5.42.3-Net-Server-2.014/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/g4ay717vl66b0lg3pidj2800drs01xiq-perl5.42.3-Net-Server-2.014/lib/perl5/site_perl/5.42.3 /nix/store/g4ay717vl66b0lg3pidj2800drs01xiq-perl5.42.3-Net-Server-2.014/lib/perl5/site_perl /nix/store/prqsxpf0mkqfa7zqxdn4lc8bg7gfbhgj-perl5.42.3-Plack-1.0057/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/prqsxpf0mkqfa7zqxdn4lc8bg7gfbhgj-perl5.42.3-Plack-1.0057/lib/perl5/site_perl/5.42.3 /nix/store/prqsxpf0mkqfa7zqxdn4lc8bg7gfbhgj-perl5.42.3-Plack-1.0057/lib/perl5/site_perl /nix/store/bhl0dw6rjqpfh3y5y9djc3nw91adn31a-perl5.42.3-Apache-LogFormat-Compiler-0.36/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/bhl0dw6rjqpfh3y5y9djc3nw91adn31a-perl5.42.3-Apache-LogFormat-Compiler-0.36/lib/perl5/site_perl/5.42.3 /nix/store/bhl0dw6rjqpfh3y5y9djc3nw91adn31a-perl5.42.3-Apache-LogFormat-Compiler-0.36/lib/perl5/site_perl /nix/store/1zigy0b12dn712j9wvx3w75yj4i84fxv-perl5.42.3-POSIX-strftime-Compiler-0.44/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/1zigy0b12dn712j9wvx3w75yj4i84fxv-perl5.42.3-POSIX-strftime-Compiler-0.44/lib/perl5/site_perl/5.42.3 /nix/store/1zigy0b12dn712j9wvx3w75yj4i84fxv-perl5.42.3-POSIX-strftime-Compiler-0.44/lib/perl5/site_perl /nix/store/dbmc0155ldavi5ylmnpprjqhyghij0ns-perl5.42.3-Cookie-Baker-0.12/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/dbmc0155ldavi5ylmnpprjqhyghij0ns-perl5.42.3-Cookie-Baker-0.12/lib/perl5/site_perl/5.42.3 /nix/store/dbmc0155ldavi5ylmnpprjqhyghij0ns-perl5.42.3-Cookie-Baker-0.12/lib/perl5/site_perl /nix/store/27dw6k75g8pn4bns1x2mpaibw8wla1kh-perl5.42.3-Devel-StackTrace-AsHTML-0.15/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/27dw6k75g8pn4bns1x2mpaibw8wla1kh-perl5.42.3-Devel-StackTrace-AsHTML-0.15/lib/perl5/site_perl/5.42.3 /nix/store/27dw6k75g8pn4bns1x2mpaibw8wla1kh-perl5.42.3-Devel-StackTrace-AsHTML-0.15/lib/perl5/site_perl /nix/store/djcq1wm3kxmk8z13fh98kd4hvq01i6f6-perl5.42.3-Devel-StackTrace-2.04/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/djcq1wm3kxmk8z13fh98kd4hvq01i6f6-perl5.42.3-Devel-StackTrace-2.04/lib/perl5/site_perl/5.42.3 /nix/store/djcq1wm3kxmk8z13fh98kd4hvq01i6f6-perl5.42.3-Devel-StackTrace-2.04/lib/perl5/site_perl /nix/store/nm3gmbm49q9j9dm74j4pa5c02ifjk2kl-perl5.42.3-File-ShareDir-1.118/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/nm3gmbm49q9j9dm74j4pa5c02ifjk2kl-perl5.42.3-File-ShareDir-1.118/lib/perl5/site_perl/5.42.3 /nix/store/nm3gmbm49q9j9dm74j4pa5c02ifjk2kl-perl5.42.3-File-ShareDir-1.118/lib/perl5/site_perl /nix/store/b6kr8cvldijjwbrs9rl5nhv0s29iig88-perl5.42.3-Class-Inspector-1.36/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/b6kr8cvldijjwbrs9rl5nhv0s29iig88-perl5.42.3-Class-Inspector-1.36/lib/perl5/site_perl/5.42.3 /nix/store/b6kr8cvldijjwbrs9rl5nhv0s29iig88-perl5.42.3-Class-Inspector-1.36/lib/perl5/site_perl /nix/store/djxbg3ylv63s6gsn36pp9qxbfpmg2m7k-perl5.42.3-Filesys-Notify-Simple-0.14/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/djxbg3ylv63s6gsn36pp9qxbfpmg2m7k-perl5.42.3-Filesys-Notify-Simple-0.14/lib/perl5/site_perl/5.42.3 /nix/store/djxbg3ylv63s6gsn36pp9qxbfpmg2m7k-perl5.42.3-Filesys-Notify-Simple-0.14/lib/perl5/site_perl /nix/store/qjhr9szhxr1g55w19r3nm96m9nd1zhwx-perl5.42.3-HTTP-Entity-Parser-0.25/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/qjhr9szhxr1g55w19r3nm96m9nd1zhwx-perl5.42.3-HTTP-Entity-Parser-0.25/lib/perl5/site_perl/5.42.3 /nix/store/qjhr9szhxr1g55w19r3nm96m9nd1zhwx-perl5.42.3-HTTP-Entity-Parser-0.25/lib/perl5/site_perl /nix/store/ymwg2l4hjpis4h6yrls42hml8a4ym50w-perl5.42.3-HTTP-MultiPartParser-0.02/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/ymwg2l4hjpis4h6yrls42hml8a4ym50w-perl5.42.3-HTTP-MultiPartParser-0.02/lib/perl5/site_perl/5.42.3 /nix/store/ymwg2l4hjpis4h6yrls42hml8a4ym50w-perl5.42.3-HTTP-MultiPartParser-0.02/lib/perl5/site_perl /nix/store/10bd5mimjlhks9ghi72x5rcw83sd0npk-perl5.42.3-Hash-MultiValue-0.16/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/10bd5mimjlhks9ghi72x5rcw83sd0npk-perl5.42.3-Hash-MultiValue-0.16/lib/perl5/site_perl/5.42.3 /nix/store/10bd5mimjlhks9ghi72x5rcw83sd0npk-perl5.42.3-Hash-MultiValue-0.16/lib/perl5/site_perl /nix/store/n7f6x3ncmxx4v3fwgzqz79gz9dhr9qir-perl5.42.3-JSON-MaybeXS-1.004005/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/n7f6x3ncmxx4v3fwgzqz79gz9dhr9qir-perl5.42.3-JSON-MaybeXS-1.004005/lib/perl5/site_perl/5.42.3 /nix/store/n7f6x3ncmxx4v3fwgzqz79gz9dhr9qir-perl5.42.3-JSON-MaybeXS-1.004005/lib/perl5/site_perl /nix/store/aq7fwhdvribsx1ds1zlvb2iif10n48q7-perl5.42.3-Stream-Buffered-0.03/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/aq7fwhdvribsx1ds1zlvb2iif10n48q7-perl5.42.3-Stream-Buffered-0.03/lib/perl5/site_perl/5.42.3 /nix/store/aq7fwhdvribsx1ds1zlvb2iif10n48q7-perl5.42.3-Stream-Buffered-0.03/lib/perl5/site_perl /nix/store/v4y0f2x2fhfjg81682hn5888nshsqkzn-perl5.42.3-WWW-Form-UrlEncoded-0.26/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/v4y0f2x2fhfjg81682hn5888nshsqkzn-perl5.42.3-WWW-Form-UrlEncoded-0.26/lib/perl5/site_perl/5.42.3 /nix/store/v4y0f2x2fhfjg81682hn5888nshsqkzn-perl5.42.3-WWW-Form-UrlEncoded-0.26/lib/perl5/site_perl /nix/store/jqyj1x38b5w83armx793ybd76h496wrz-perl5.42.3-HTTP-Headers-Fast-0.22/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/jqyj1x38b5w83armx793ybd76h496wrz-perl5.42.3-HTTP-Headers-Fast-0.22/lib/perl5/site_perl/5.42.3 /nix/store/jqyj1x38b5w83armx793ybd76h496wrz-perl5.42.3-HTTP-Headers-Fast-0.22/lib/perl5/site_perl /nix/store/p55xfdbkq5iy4yxydmf0adymya61cn8s-perl5.42.3-Net-Server-SS-PreFork-0.06pre/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/p55xfdbkq5iy4yxydmf0adymya61cn8s-perl5.42.3-Net-Server-SS-PreFork-0.06pre/lib/perl5/site_perl/5.42.3 /nix/store/p55xfdbkq5iy4yxydmf0adymya61cn8s-perl5.42.3-Net-Server-SS-PreFork-0.06pre/lib/perl5/site_perl /nix/store/fik82i6niz9xb1fvd59q24zhm1kvpnnj-perl5.42.3-Server-Starter-0.35/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/fik82i6niz9xb1fvd59q24zhm1kvpnnj-perl5.42.3-Server-Starter-0.35/lib/perl5/site_perl/5.42.3 /nix/store/fik82i6niz9xb1fvd59q24zhm1kvpnnj-perl5.42.3-Server-Starter-0.35/lib/perl5/site_perl /nix/store/7cix6drvvjvyy7lxa327d1vgkmqjnnwa-perl5.42.3-IO-Socket-INET6-2.73/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/7cix6drvvjvyy7lxa327d1vgkmqjnnwa-perl5.42.3-IO-Socket-INET6-2.73/lib/perl5/site_perl/5.42.3 /nix/store/7cix6drvvjvyy7lxa327d1vgkmqjnnwa-perl5.42.3-IO-Socket-INET6-2.73/lib/perl5/site_perl /nix/store/r980rid1hzddizdxv3f3qsn67i5b08yy-perl5.42.3-Socket6-0.29/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/r980rid1hzddizdxv3f3qsn67i5b08yy-perl5.42.3-Socket6-0.29/lib/perl5/site_perl/5.42.3 /nix/store/r980rid1hzddizdxv3f3qsn67i5b08yy-perl5.42.3-Socket6-0.29/lib/perl5/site_perl /nix/store/kyz5i2gyby2x02n27cw6i37f5lmvbflp-perl5.42.3-Starman-0.4019/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/kyz5i2gyby2x02n27cw6i37f5lmvbflp-perl5.42.3-Starman-0.4019/lib/perl5/site_perl/5.42.3 /nix/store/kyz5i2gyby2x02n27cw6i37f5lmvbflp-perl5.42.3-Starman-0.4019/lib/perl5/site_perl /nix/store/44vxh490shiwil44qclbpll12pv0km9m-perl-5.42.3-env/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi /nix/store/44vxh490shiwil44qclbpll12pv0km9m-perl-5.42.3-env/lib/perl5/site_perl/5.42.3 /nix/store/44vxh490shiwil44qclbpll12pv0km9m-perl-5.42.3-env/lib/perl5/site_perl /nix/store/kp7svjb47i1227zs2w1zwpj8lrwcrxir-perl-5.42.3/lib/perl5/5.42.3/x86_64-linux-thread-multi /nix/store/kp7svjb47i1227zs2w1zwpj8lrwcrxir-perl-5.42.3/lib/perl5/5.42.3) at /nix/store/nwc17aiddywq2d77jxzycag2qi9d8khv-nix-serve-0.2-a7e046d/libexec/nix-serve/nix-serve.psgi line 2.
+```
+
+### Additional context
+
+I use nix-serve in CI (x86_64-linux and aarch64-linux) and I'd like to switch to nix-serve-ng, but it's currently broken on aarch64-linux (https://github.com/NixOS/nixpkgs/issues/539200), so I'm stuck here
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.63, NixOS, 26.11 (Zokor), 26.11pre1122823.04906337b6d5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: 
+  ```
+  nix-env (Lix, like Nix) 2.95.4
+  System type: x86_64-linux
+  Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+  Features: gc, signed-caches
+  System configuration file: /etc/nix/nix.conf
+  User configuration files: /home/yuki/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/yuki/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/yuki/.nix-profile/etc/xdg/nix/nix.conf:/home/yuki/.local/state/nix/profile/etc/xdg/nix/nix.conf:/home/yuki/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/yuki/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/store/ysq7zwg7g0j7pbpf3h06cmxpxgw0c724-gnome-settings-daemon-51.1/etc/xdg/nix/nix.conf
+  Store directory: /nix/store
+  State directory: /nix/var/nix
+  Data directory: /nix/store/kwsb94d8w7xmkqziq86anppfx0xzqjwy-lix-2.95.4/share
+  ```
+ - nixpkgs: `/etc/nix-path/nixpkgs`
+
+
+### Notify maintainers
+
+The package is maintainerless
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/596437
