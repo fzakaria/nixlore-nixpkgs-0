@@ -1,35 +1,22 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] matrix-continuwuity_latest: fix build with stable's rustc
-Date: Wed, 02 Dec 2026 17:27:42 +0000
-Message-ID: <596712.c7353326239@nixpkgs.nixlore.dev>
-In-Reply-To: <596712@nixpkgs.nixlore.dev>
-References: <596712@nixpkgs.nixlore.dev>
+Subject: Dedup `maplibre-native-qt` and `maplibre-native`
+Date: Wed, 02 Dec 2026 17:28:17 +0000
+Message-ID: <596718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596712#issuecomment-7353326239
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596718
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The former currently includes a vendored build of the latter.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Once my build system cleanups in `maplibre-native` are all merged (See PRs authored by @Ericson2314 in that repo: https://github.com/maplibre/maplibre-native/pulls/Ericson2314), https://github.com/maplibre/maplibre-native-qt should likewise be updated to make the vendoring optional.
 
-Command: `nixpkgs-review pr 596712 --additional-package matrix-continuwuity.tests`
-Commit: `71a883cc345ac53f3005a16e9892a50a9a9d0ad3`
+At that point, Nixpkgs can be modified to make `maplibre-native` a `buildInput` to `maplibre-native-qt`, and things should just work.
+
+CC @dotlambda @NixOS/geospatial
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- matrix-continuwuity.tests.version
-
-  ✅ 1 test built:
-
-- matrix-continuwuity.tests.matrix-continuwuity
-
-  ✅ 1 package built:
-
-- matrix-continuwuity_latest
+GitHub: https://github.com/NixOS/nixpkgs/issues/596718
