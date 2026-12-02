@@ -1,17 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
-Date: Wed, 02 Dec 2026 02:13:08 +0000
-Message-ID: <562683.c7332598691@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 03:59:29 +0000
+Message-ID: <562683.c7334443619@nixpkgs.nixlore.dev>
 In-Reply-To: <562683@nixpkgs.nixlore.dev>
 References: <562683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-7332598691
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-7334443619
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we pushed a bunch of the fixes that have been pred (merged or otherwise) to the [`wip-llvm-23`](https://github.com/NixOS/nixpkgs/commits/wip-llvm-23) branch. it's being tested on hydra for aarch64-darwin now since there's currently some free compute while waiting for the current staging-next-26.11 cycle to finish.
+I also have some Deno fixes. I think that was it for the Clang 23 failures I had building my configs. There’s a fontconfig issue (https://github.com/NixOS/nixpkgs/pull/596410), but I don’t know if it’s related to the LLVM 23 upgrade or something else.
 
-results: https://hydra.nixos.org/eval/1832239?compare=1832225
+- https://github.com/NixOS/nixpkgs/pull/596420
