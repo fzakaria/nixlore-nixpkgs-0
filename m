@@ -1,31 +1,45 @@
-From: "Tristan Ross" <rosscomputerguy@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23: 23.1.6 -> 23.1.7
-Date: Wed, 02 Dec 2026 03:36:22 +0000
-Message-ID: <596400.patch.69a87e1cc029@nixpkgs.nixlore.dev>
-In-Reply-To: <596400@nixpkgs.nixlore.dev>
-References: <596400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: unbreak packages on darwin (5/8)
+Date: Wed, 02 Dec 2026 03:36:50 +0000
+Message-ID: <596391.c7334061060@nixpkgs.nixlore.dev>
+In-Reply-To: <596391@nixpkgs.nixlore.dev>
+References: <596391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596400/commits/69a87e1cc029236e4e8bf174db1e6bd67c78dd92
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596391#issuecomment-7334061060
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 78a4a8899602..91fedf50ce29 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,7 +27,7 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
-     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
--    "23.1.6".officialRelease.sha256 = "sha256-zhZdCo2xbt9G9wKTsLsjDZcdA+zn+fi9ygd0hkNe3Rc=";
-+    "23.1.7".officialRelease.sha256 = "sha256-ludWHa9zIF44LOKUfviLpsiYQ19V+EUH9Q2qDhD4KXk=";
-     "24.0.0-git".gitRelease = {
-       rev = "90d1fabfcc3f99cb5438c260bafdfd5d4214c493";
-       rev-version = "24.0.0-unstable-2026-11-22";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 596391 --build-args='--show-trace --verbose'`
+Commit: [`b90df057cc75b1c8220da246bc511aafffac9fec`](https://github.com/NixOS/nixpkgs/commit/b90df057cc75b1c8220da246bc511aafffac9fec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b90df057cc75b1c8220da246bc511aafffac9fec..pull/596391/head))
+Merge: [`91c6763769523f254dbdb5f18f1d86a126318bee`](https://github.com/NixOS/nixpkgs/commit/91c6763769523f254dbdb5f18f1d86a126318bee)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/46802122284/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 8 packages built:
+
+- batmon
+- bic
+- cdk-go
+- flex-ndax
+- go-mtpfs
+- hof
+- http-scanner
+- i3lock-color
