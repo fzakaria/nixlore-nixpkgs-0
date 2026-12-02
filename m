@@ -1,15 +1,47 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_proton-ge-bin:_GE-Proton11-15_=E2=88=92>_GE-Pro?= =?utf-8?q?ton11-16?=
-Date: Wed, 02 Dec 2026 22:50:35 +0000
-Message-ID: <596794.merged.1796251835@nixpkgs.nixlore.dev>
-In-Reply-To: <596794@nixpkgs.nixlore.dev>
-References: <596794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openmono, openmono-nerd, openmono-kinky: init at 1.001
+Date: Wed, 02 Dec 2026 22:55:20 +0000
+Message-ID: <596814.c7361332759@nixpkgs.nixlore.dev>
+In-Reply-To: <596814@nixpkgs.nixlore.dev>
+References: <596814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596794
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814#issuecomment-7361332759
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dd3c8fdbf2b732ff7fe3365985bd9c5fea69e9f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596814`
+Commit: `96a6431ac183b0028c72d9c91e742e0d7e3c42b7`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- openmono-kinky
+- openmono
+- openmono-nerd
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- openmono-nerd
+- openmono-kinky
+- openmono
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- openmono
+- openmono-kinky
+- openmono-nerd
