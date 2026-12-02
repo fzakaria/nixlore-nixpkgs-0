@@ -1,74 +1,187 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onlykey: 5.5.0 -> 6.0.0
-Date: Wed, 02 Dec 2026 04:13:55 +0000
-Message-ID: <596416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onlykey: 5.5.0 -> 6.0.0
+Date: Wed, 02 Dec 2026 04:13:56 +0000
+Message-ID: <596416.patch.53aa7dae0d34@nixpkgs.nixlore.dev>
+In-Reply-To: <596416@nixpkgs.nixlore.dev>
+References: <596416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596416/commits/53aa7dae0d34686ef079d901f1fe96b9d90d825e
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/trustcrypto/OnlyKey-App/releases/tag/v6.0.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-nixpkgs-review result
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 596416 --extra-nixpkgs-config '{ permittedInsecurePackages = [ "python3.14-ecdsa-0.19.2" "python3.13-ecdsa-0.19.2" ]; }'`
-Commit: `53aa7dae0d34686ef079d901f1fe96b9d90d825e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- onlykey
-
----
-### `aarch64-darwin`
-
----
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596416
-base-commit: 460e2d57e2e6f2235ca68782467d0702e36dd712
+ pkgs/by-name/on/onlykey/package.nix | 121 ++++++++++++++--------------
+ 1 file changed, 61 insertions(+), 60 deletions(-)
+
+diff --git a/pkgs/by-name/on/onlykey/package.nix b/pkgs/by-name/on/onlykey/package.nix
+index 98220dd8dd2d..617b2daa29e6 100644
+--- a/pkgs/by-name/on/onlykey/package.nix
++++ b/pkgs/by-name/on/onlykey/package.nix
+@@ -1,7 +1,7 @@
+ {
+   buildNpmPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
++  jq,
+   lib,
+   makeDesktopItem,
+   nix-update-script,
+@@ -10,22 +10,37 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "onlykey";
+-  version = "5.5.0";
++  version = "6.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "trustcrypto";
+     repo = "OnlyKey-App";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8MSdr+ghCBPeGp63Yi1T+gyEwXOEUW3vqi9CrCmozrw=";
++    hash = "sha256-VDavGZ4abY00BALcYirTQQTkGgZ4A6j89Pmn9Wahn7I=";
+   };
+ 
+-  patches = [
+-    # Provides package-lock.json
+-    (fetchpatch2 {
+-      url = "https://github.com/trustcrypto/OnlyKey-App/commit/b8918cec80f5feda50c24a0aec3d6fb914ea8481.patch";
+-      hash = "sha256-ULMZI7fo5SJGrfCRqZzZVoGOTDQ8q/NG/uXMjNkQ+qk=";
+-    })
+-  ];
++  npmDepsHash = "sha256-jOyolgwz+yCjvQ1uCiZC6oRbsoqQXzxKbJLgl3Un87s=";
++
++  # when installing packages, nw tries to download nwjs in its postInstall
++  # script. The native toolchain (esbuild, rollup, tailwind oxide) ships
++  # prebuilt binaries as optional dependencies, so nothing else needs scripts.
++  npmFlags = [ "--ignore-scripts" ];
++
++  nativeBuildInputs = [ jq ];
++
++  # The app updater fetches upstream's .deb, which is useless for a Nix
++  # install; default the app update check to off (it can still be enabled
++  # in the settings). Firmware update checks are left untouched.
++  postPatch = ''
++    substituteInPlace src/desktop/userPreferences.ts \
++      --replace-fail "  autoUpdate: true," "  autoUpdate: false,"
++    substituteInPlace userPreferences.cjs \
++      --replace-fail \
++        "function defaultForKey(_key) {
++      return true;" \
++        "function defaultForKey(_key) {
++      return _key !== 'autoUpdate';"
++  '';
+ 
+   desktopItem = makeDesktopItem {
+     name = "onlykey";
+@@ -33,64 +48,49 @@ buildNpmPackage (finalAttrs: {
+     icon = "onlykey";
+     desktopName = "OnlyKey";
+     comment = finalAttrs.meta.description;
+-    categories = [
+-      "Utility"
+-    ];
++    categories = [ "Utility" ];
++    startupWMClass = "OnlyKey";
+     terminal = false;
+   };
+ 
+-  npmDepsHash = "sha256-DpjB95KEHfAc4GBxY40uUjlN7ifBMUncufVTmTXqDo8=";
+-
+-  # when installing packages, nw tries to download nwjs in its postInstall
+-  # script. There are currently no other postInstall scripts, so this
+-  # should not break other things.
+-  npmFlags = [ "--ignore-scripts" ];
+-
+-  postPatch = ''
+-    # NW.js 0.102 in Chrome-packaged-app mode never advances
+-    # document.readyState past "loading", so DOMContentLoaded and load
+-    # events never fire and the wizard UI never initializes (the window
+-    # only shows the page background and the "Last message received"
+-    # footer text). Dispatch the events manually after the bottom-of-body
+-    # scripts have registered their listeners.
+-    substituteInPlace app/app.html \
+-      --replace-fail \
+-        '<script src="/scripts/dialog-links.js"></script>' \
+-        '<script src="/scripts/dialog-links.js"></script>
+-    <script>setTimeout(() => { document.dispatchEvent(new Event("DOMContentLoaded")); window.dispatchEvent(new Event("load")); }, 0);</script>'
+-
+-    # The app should not create autostart entries on first launch.
+-    substituteInPlace app/app.js \
+-      --replace-fail \
+-        "} else if (!localStorage.hasOwnProperty('autoLaunch')) {" \
+-        "} else if (false && !localStorage.hasOwnProperty('autoLaunch')) {"
+-  '';
+-
+-  postBuild = ''
+-    substituteInPlace build/package.json \
+-      --replace-fail '"name": "OnlyKey-dev"' '"name": "OnlyKey"' \
+-      --replace-fail '"toolbar": true' '"toolbar": false'
+-  '';
+-
++  # Mirrors buildProductionPackageJson / copyAppPayloadFromRepo in
++  # scripts/release.mjs, which assembles the app.nw payload for releases.
+   installPhase = ''
+     runHook preInstall
+ 
+-    rm -rf node_modules
+-    npm ci --omit=dev --omit=optional --ignore-scripts
+-    rm -rf node_modules/nw
+-    rm -f node_modules/.bin/nw
+-
+-    mkdir -p "$out/share"
+-    cp -r build "$out/share/onlykey"
+-    cp -r node_modules "$out/share/onlykey/node_modules"
+-
++    app="$out/share/onlykey"
++    mkdir -p "$app/resources"
++    cp -r dist icon.png userPreferences.cjs desktopBg.cjs desktopInject.js loginAutostart.cjs "$app/"
++    cp resources/ok-tray-logo.png "$app/resources/"
++
++    # Vite bundles everything except the modules the app require()s at
++    # runtime; ship only those, using upstream's own closure computation.
++    node --input-type=module -e '
++      import fs from "node:fs";
++      import { runtimeDependencyClosure, verifyStagedRuntimeDeps } from "./scripts/release.mjs";
++      const app = process.argv[1];
++      const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
++      for (const key of runtimeDependencyClosure(lock)) {
++        fs.cpSync(key, `''${app}/''${key}`, { recursive: true });
++      }
++      verifyStagedRuntimeDeps(app);
++    ' "$app"
++    rm -rf "$app"/node_modules/*/bin
++
++    jq '{
++      name, productName, version, version_name, description,
++      main: "dist/index.html",
++      "chromium-args": .["chromium-args"],
++      window: (.window + { toolbar: false })
++    }' package.json > "$app/package.json"
++
++    install -Dm644 resources/onlykey_logo_128.png "$out/share/icons/hicolor/128x128/apps/onlykey.png"
++    install -Dm644 resources/onlykey_logo_48.png "$out/share/icons/hicolor/48x48/apps/onlykey.png"
++    install -Dm644 resources/onlykey_logo_16.png "$out/share/icons/hicolor/16x16/apps/onlykey.png"
+     ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
+ 
+-    mkdir -p "$out/share/icons/hicolor/128x128/apps"
+-    install -D resources/onlykey_logo_128.png "$out/share/icons/hicolor/128x128/apps/onlykey.png"
+-
+-    makeWrapper ${nwjs}/bin/nw "$out/bin/onlykey" \
+-      --add-flags "$out/share/onlykey"
++    makeWrapper ${lib.getExe' nwjs "nw"} "$out/bin/onlykey" \
++      --add-flags "$app"
+ 
+     runHook postInstall
+   '';
+@@ -105,5 +105,6 @@ buildNpmPackage (finalAttrs: {
+     changelog = "https://github.com/trustcrypto/OnlyKey-App/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     mainProgram = "onlykey";
++    inherit (nwjs.meta) platforms;
+   };
+ })
