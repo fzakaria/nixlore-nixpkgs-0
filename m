@@ -1,15 +1,17 @@
-From: "mikaeladev" <mikaeladev@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.9.5 -> 0.9.6
-Date: Wed, 02 Dec 2026 20:31:12 +0000
-Message-ID: <596673.c7357865100@nixpkgs.nixlore.dev>
-In-Reply-To: <596673@nixpkgs.nixlore.dev>
-References: <596673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: 5.21.0 -> 5.22.0
+Date: Wed, 02 Dec 2026 20:37:40 +0000
+Message-ID: <596686.r6158547421@nixpkgs.nixlore.dev>
+In-Reply-To: <596686@nixpkgs.nixlore.dev>
+References: <596686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596673#issuecomment-7357865100
-X-GitHub-Login: mikaeladev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596686#pullrequestreview-6158547421
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
