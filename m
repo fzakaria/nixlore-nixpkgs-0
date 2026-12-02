@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.151 -> 0.9.152
-Date: Wed, 02 Dec 2026 09:54:01 +0000
-Message-ID: <596456.c7341655710@nixpkgs.nixlore.dev>
-In-Reply-To: <596456@nixpkgs.nixlore.dev>
-References: <596456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-readme: 3.4.1 -> 3.4.2
+Date: Wed, 02 Dec 2026 09:54:02 +0000
+Message-ID: <596469.c7341656093@nixpkgs.nixlore.dev>
+In-Reply-To: <596469@nixpkgs.nixlore.dev>
+References: <596469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596456#issuecomment-7341655710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596469#issuecomment-7341656093
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the staging branch.
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
