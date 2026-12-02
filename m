@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] freeipa: 4.13.1 -> 4.13.7
-Date: Wed, 02 Dec 2026 18:23:02 +0000
-Message-ID: <596742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeipa: 4.13.1 -> 4.13.7
+Date: Wed, 02 Dec 2026 18:23:03 +0000
+Message-ID: <596742.patch.673ffcce1258@nixpkgs.nixlore.dev>
+In-Reply-To: <596742@nixpkgs.nixlore.dev>
+References: <596742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596742/commits/673ffcce1258df9a9963aba49ef79b5b0486acc8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #596314.
+Update source URL from releases.pagure.org to codeberg.org following the
+sunset of pagure.io.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes #596278 (CVE-2026-90958, CVE-2026-109159, CVE-2026-108122,
+CVE-2026-107934).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Release notes: https://www.freeipa.org/release-notes/4-13-7.html
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 908910fdd27ba75574a0ed9ac2b107d2bde2495c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596742
-base-commit: 06bcbd0ebea8519933732e2330d6c9782e978e05
+ pkgs/by-name/fr/freeipa/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freeipa/package.nix b/pkgs/by-name/fr/freeipa/package.nix
+index 50a681ef8386..6a2e917a94a2 100644
+--- a/pkgs/by-name/fr/freeipa/package.nix
++++ b/pkgs/by-name/fr/freeipa/package.nix
+@@ -74,11 +74,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freeipa";
+-  version = "4.13.1";
++  version = "4.13.7";
+ 
+   src = fetchurl {
+-    url = "https://releases.pagure.org/freeipa/freeipa-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-U1MSfXxWynK8LUWDdtRX+LDMRRzb0x3Hk5qIBY6RUnw=";
++    url = "https://codeberg.org/freeipa/freeipa/releases/download/release-${
++      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
++    }/freeipa-${finalAttrs.version}.tar.gz";
++    hash = "sha256-dNsiSWzpiTcQ5/VSoHHX0oHpJP2rSaBjlHE8J4jOT9Y=";
+   };
+ 
+   nativeBuildInputs = [
