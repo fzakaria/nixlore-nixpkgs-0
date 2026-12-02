@@ -1,15 +1,15 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gokapi 2.2.4 File Request MaxSize Limit Bypass via apiChunkUploadRequestComplete
-Date: Wed, 02 Dec 2026 13:11:41 +0000
-Message-ID: <596237.c7346493990@nixpkgs.nixlore.dev>
-In-Reply-To: <596237@nixpkgs.nixlore.dev>
-References: <596237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 161.0 -> 161.0.1
+Date: Wed, 02 Dec 2026 13:12:20 +0000
+Message-ID: <596329.merged.1796217140@nixpkgs.nixlore.dev>
+In-Reply-To: <596329@nixpkgs.nixlore.dev>
+References: <596329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596237#issuecomment-7346493990
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596329
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like not very major. Also, upstream has not yet released a fixed version, so I guess this sits till it does and we just merge the bump. I guess we should backport to 26.11 at least when the fix comes.
+Merged into master as 03d3454478dd228fa6fb0d99b878f48fa2155d8b.
