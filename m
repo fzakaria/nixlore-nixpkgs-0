@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] {ungoogled-,}chromium,chromedriver: 158.0.8127.88 -> 158.0.8127.107
-Date: Wed, 02 Dec 2026 19:19:46 +0000
-Message-ID: <596754.merged.1796239186@nixpkgs.nixlore.dev>
-In-Reply-To: <596754@nixpkgs.nixlore.dev>
-References: <596754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 2.7.1 -> 2.8.0
+Date: Wed, 02 Dec 2026 19:24:17 +0000
+Message-ID: <596691.r6157378194@nixpkgs.nixlore.dev>
+In-Reply-To: <596691@nixpkgs.nixlore.dev>
+References: <596691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596754
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596691#pullrequestreview-6157378194
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 8723b6172d311ce3a4430fef099601c60b2ef5a3.
+Approved.
+
+Diff lgtm
+
+Reviewed-by: Jerryx0709 <Jerryx0709@users.noreply.github.com>
