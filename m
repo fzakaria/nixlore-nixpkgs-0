@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] ntfy-sh: 2.38.1 -> 2.38.3
-Date: Wed, 02 Dec 2026 22:10:15 +0000
-Message-ID: <596786.merged.1796249415@nixpkgs.nixlore.dev>
-In-Reply-To: <596786@nixpkgs.nixlore.dev>
-References: <596786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cuda: select compatible drivers at first lookup
+Date: Wed, 02 Dec 2026 22:10:17 +0000
+Message-ID: <596826.r6159920326@nixpkgs.nixlore.dev>
+In-Reply-To: <596826@nixpkgs.nixlore.dev>
+References: <596826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596786
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596826#pullrequestreview-6159920326
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as e3c98fc8a0992bb56fdcafa04202a582359e9426.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
