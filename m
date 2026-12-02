@@ -1,30 +1,73 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gogup: 1.10.5 -> 1.11.0
-Date: Wed, 02 Dec 2026 04:32:09 +0000
-Message-ID: <596406.c7335005964@nixpkgs.nixlore.dev>
-In-Reply-To: <596406@nixpkgs.nixlore.dev>
-References: <596406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] sing-box: 1.14.6 -> 1.14.7
+Date: Wed, 02 Dec 2026 04:34:32 +0000
+Message-ID: <596412.c7335045840@nixpkgs.nixlore.dev>
+In-Reply-To: <596412@nixpkgs.nixlore.dev>
+References: <596412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596406#issuecomment-7335005964
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596412#issuecomment-7335045840
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review pr 596412`
+Commit: [`2881c1d112d55d3affeb80f0ada34257b185ec89`](https://github.com/NixOS/nixpkgs/commit/2881c1d112d55d3affeb80f0ada34257b185ec89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2881c1d112d55d3affeb80f0ada34257b185ec89..pull/596412/head))
+Merge: [`f0e3bff605e43521ab6779703b30fd780813b506`](https://github.com/NixOS/nixpkgs/commit/f0e3bff605e43521ab6779703b30fd780813b506)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/46809518892/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/p600ls81iikkv429qxp5d7clfjsyl3qw-sing-box-1.14.7
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/dh9ny98skq2p0x7lz9jyvllsm0h1mv02-sing-box-1.14.7
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-cache.qaq.li/moraxyc' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    moraxyc:fLUN1qkE59zF7jNqc2paA06LcxLzcoBMyGfWLOKU2NY=
+  ' \
+  /nix/store/iaqz4g5yy8m4rgjb08a79iwfw7waz14w-sing-box-1.14.7
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sing-box
