@@ -1,53 +1,60 @@
-From: "tioan" <mail@tioan.org>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxmark3: add withBluez option
-Date: Wed, 02 Dec 2026 10:57:38 +0000
-Message-ID: <596551.patch.6329c26d20b3@nixpkgs.nixlore.dev>
-In-Reply-To: <596551@nixpkgs.nixlore.dev>
-References: <596551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pm5-ble-bridge: init at 4.23346
+Date: Wed, 02 Dec 2026 10:57:40 +0000
+Message-ID: <596552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596551/commits/6329c26d20b390d0e8d5ff7bed56ec32aa53c475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596552
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/pr/proxmark3/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+New package for the PM5 BLE bridge. It connects the Proxmark3 client to a PM5 over Bluetooth Low Energy.
 
-diff --git a/pkgs/by-name/pr/proxmark3/package.nix b/pkgs/by-name/pr/proxmark3/package.nix
-index 31deb35a281d..ddc34bc0d718 100644
---- a/pkgs/by-name/pr/proxmark3/package.nix
-+++ b/pkgs/by-name/pr/proxmark3/package.nix
-@@ -19,6 +19,10 @@
-   withPython ? true,
-   python3,
-   withBlueshark ? false,
-+  # Link the client against BlueZ: needed by the Blueshark add-on, and on its
-+  # own for the native BLE transport (`pm3 -p ble:<MAC>`) to a Proxmark5 with
-+  # its battery/wireless module (hardwarePlatform = "PM5").
-+  withBluez ? withBlueshark,
-   bluez5,
-   withGeneric ? false,
-   withSmall ? false,
-@@ -30,7 +34,8 @@
- let
-   lua = lua5_2_compat;
- in
--assert withBlueshark -> stdenv.hostPlatform.isLinux;
-+assert withBlueshark -> withBluez;
-+assert withBluez -> stdenv.hostPlatform.isLinux;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proxmark3";
-   version = "4.23346";
-@@ -72,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withGui libsForQt5.qtbase
-   ++ lib.optional withPython python3
--  ++ lib.optional withBlueshark bluez5;
-+  ++ lib.optional withBluez bluez5;
- 
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
+The bridge is a Python script from the Proxmark3 source tree. It needs `bleak`, which the Proxmark3 client itself does not require. That is why it gets its own package instead of pulling the Python dependency into `proxmark3`. The version follows the Proxmark3 release the script comes from.
+
+The commit that adds me as a maintainer comes from #595249. It is included here so that this PR can also be built and merged on its own.
+
+Homepage: https://github.com/RfidResearchGroup/proxmark3/blob/master/doc/md/PM5_Start_Here/PM5-BWM-USAGE.md
+
+AI disclosure: the package was written with Claude Code (Claude Opus 5.5) and reviewed and tested by me; the commits carry an `Assisted-by` trailer. I wrote this description in German and machine-translated it with the same tool.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] aarch64-darwin: bridged a PM5 over BLE to TCP and ran `hw version` / `hw status` through it with the Proxmark3 client (client and firmware from current master, as the v4.23346 client does not talk to current PM5 firmware; the bridge itself only forwards bytes).
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596552
+base-commit: 839a8efb4bd29f99360870bc2480eae7c48ab570
