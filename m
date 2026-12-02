@@ -1,74 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ida-hcli: 0.28.0 -> 0.29.0
-Date: Wed, 02 Dec 2026 08:34:46 +0000
-Message-ID: <596483.patch.43c75451ea28@nixpkgs.nixlore.dev>
-In-Reply-To: <596483@nixpkgs.nixlore.dev>
-References: <596483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.airthings-cloud: 0.3.1 -> 0.4.0
+Date: Wed, 02 Dec 2026 08:34:54 +0000
+Message-ID: <596484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596483/commits/43c75451ea280c9aa70f32581fff6c1f549b33c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596484
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/HexRaysSA/ida-hcli/blob/refs/tags/v0.29.0/CHANGELOG.md
----
- pkgs/development/python-modules/ida-hcli/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Diff: https://github.com/Danielhiversen/pyAirthings/compare/0.3.1...0.4.0
 
-diff --git a/pkgs/development/python-modules/ida-hcli/default.nix b/pkgs/development/python-modules/ida-hcli/default.nix
-index 82aaf43da015..a1c8f22de9c3 100644
---- a/pkgs/development/python-modules/ida-hcli/default.nix
-+++ b/pkgs/development/python-modules/ida-hcli/default.nix
-@@ -10,6 +10,7 @@
-   pexpect,
-   pip,
-   platformdirs,
-+  pyarrow,
-   pydantic,
-   pytest-asyncio,
-   pytest-httpx,
-@@ -24,18 +25,19 @@
-   tomli,
-   truststore,
-   writableTmpDirAsHomeHook,
-+  zstandard,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ida-hcli";
--  version = "0.28.0";
-+  version = "0.29.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "HexRaysSA";
-     repo = "ida-hcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k8leKdGUXXCqcp7NrzYTgy3Gzh4uAkFyP6KD+bEWiIM=";
-+    hash = "sha256-u4AG1yA9Xc7VP7t0ye1zugQ13NYovVaoAjuQyoQxNvk=";
-   };
- 
-   postPatch = ''
-@@ -60,9 +62,11 @@ buildPythonPackage (finalAttrs: {
-     tenacity
-     tomli
-     truststore
-+    zstandard
-   ];
- 
-   nativeCheckInputs = [
-+    pyarrow
-     pexpect
-     pytest-asyncio
-     pytest-httpx
-@@ -97,6 +101,8 @@ buildPythonPackage (finalAttrs: {
-     "test_download_cell_wheelhouse_skips_optional_dependency_without_wheels"
-     "test_download_cell_wheelhouse_fails_for_required_python_dependency_without_wheels"
-     "test_bundle_create_downloads_wheels_without_ida"
-+    # Unknown format
-+    "test_format_option_is_gone"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+Changelog: https://github.com/Danielhiversen/pyAirthings/releases/tag/0.4.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596484
+base-commit: b492917abd8f07e5766e242749aa8118bf6a9f0f
