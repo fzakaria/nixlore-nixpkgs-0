@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cuda: select compatible drivers at first lookup
-Date: Wed, 02 Dec 2026 22:10:17 +0000
-Message-ID: <596826.r6159920326@nixpkgs.nixlore.dev>
-In-Reply-To: <596826@nixpkgs.nixlore.dev>
-References: <596826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] isabelle: 2025-2 -> 2026
+Date: Wed, 02 Dec 2026 22:11:53 +0000
+Message-ID: <596822.c7360359273@nixpkgs.nixlore.dev>
+In-Reply-To: <596822@nixpkgs.nixlore.dev>
+References: <596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596826#pullrequestreview-6159920326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7360359273
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+I swear I just posted this comment but no idea where it went (GitHub moment?)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+If there isn't a requirement for all the commits to be well-formed or just one or whatever I can re-push based on #579996 with my changes on top
