@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: patch CVE-2026-135295
-Date: Tue, 01 Dec 2026 21:16:28 +0000
-Message-ID: <593461.c7326006484@nixpkgs.nixlore.dev>
-In-Reply-To: <593461@nixpkgs.nixlore.dev>
-References: <593461@nixpkgs.nixlore.dev>
+Subject: Re: .NET 8/9 are EOL
+Date: Wed, 02 Dec 2026 02:00:09 +0000
+Message-ID: <593430.c7332352442@nixpkgs.nixlore.dev>
+In-Reply-To: <593430@nixpkgs.nixlore.dev>
+References: <593430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593461#issuecomment-7326006484
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/593430#issuecomment-7332352442
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you patch #596256 as well while you're at it? Thanks.
+@cktiel That was included because `dotnet-ef` uses `buildDotnetGlobalTool`, but doesn't explicitly set `dotnet-runtime` so it falls back to the default of .NET 8.
