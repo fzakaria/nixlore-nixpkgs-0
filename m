@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 2.7.6 -> 2.7.8
-Date: Wed, 02 Dec 2026 09:31:08 +0000
-Message-ID: <596520.patch.efebe14d2fa6@nixpkgs.nixlore.dev>
-In-Reply-To: <596520@nixpkgs.nixlore.dev>
-References: <596520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.91.0 -> 1.92.0
+Date: Wed, 02 Dec 2026 09:34:12 +0000
+Message-ID: <596516.c7341122282@nixpkgs.nixlore.dev>
+In-Reply-To: <596516@nixpkgs.nixlore.dev>
+References: <596516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596520/commits/efebe14d2fa62eee7d7fb6df277dc27cc96de26d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596516#issuecomment-7341122282
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
-index 15de59c47008..a920c1910ef5 100644
---- a/pkgs/by-name/do/dolt/package.nix
-+++ b/pkgs/by-name/do/dolt/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dolt";
--  version = "2.7.6";
-+  version = "2.7.8";
- 
-   src = fetchFromGitHub {
-     owner = "dolthub";
-     repo = "dolt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ymy7VxaHyMSaYfBlHKhw6OP0OVdqTsYqUM5l3L5wrFk=";
-+    hash = "sha256-K/qutUTbCidXS3JyZnBvMq63uQ/vTHcyBYag050BBI8=";
-   };
- 
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" ];
--  vendorHash = "sha256-dDA5JlmaXqgpXkOzhCUGVKvnRWA1eA+qH086GrRb7fM=";
-+  vendorHash = "sha256-GAdbOZ8MWr6sCrT1qQtE4/dR2tM1+Snes8Tag32hrMI=";
-   proxyVendor = true;
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596516`
+Commit: `8a724d8e65a6c5d9d2d450270d284acc15596f04`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nerva
