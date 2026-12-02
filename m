@@ -1,42 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wheel: 0.46.1 -> 0.47.0
-Date: Wed, 02 Dec 2026 15:46:19 +0000
-Message-ID: <596679.patch.8ae612fd5225@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.jupyter-packaging: disable FutureWarning
+Date: Wed, 02 Dec 2026 15:46:20 +0000
+Message-ID: <596679.patch.1000b528678e@nixpkgs.nixlore.dev>
 In-Reply-To: <596679@nixpkgs.nixlore.dev>
 References: <596679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596679/commits/8ae612fd5225803a92664eb6d7700e00bef3efe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596679/commits/1000b528678e268b33c244e46b9fef7029c67293
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/wheel/compare/0.46.1...0.47.0
-
-(cherry picked from commit a76a96a0855da3a5c98444d4fc283e33adcca017)
+(cherry picked from commit 116e9f56ccdbf7571273708dd4431896e317a4cd)
 ---
- pkgs/development/python-modules/wheel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jupyter-packaging/default.nix       | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
-index 50696d7c0cf5..4aca9e5d587d 100644
---- a/pkgs/development/python-modules/wheel/default.nix
-+++ b/pkgs/development/python-modules/wheel/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+index 9c56beb7f3a3..516cf273d441 100644
+--- a/pkgs/development/python-modules/jupyter-packaging/default.nix
++++ b/pkgs/development/python-modules/jupyter-packaging/default.nix
+@@ -31,9 +31,9 @@ buildPythonPackage rec {
+     })
+   ];
  
- buildPythonPackage rec {
-   pname = "wheel";
--  version = "0.46.1";
-+  version = "0.47.0";
-   pyproject = true;
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "wheel";
-     tag = version;
--    hash = "sha256-iyGfGr3pLVZSEIHetjsPbIIXkuXrmIPiSqqOw31l9Qw=";
-+    hash = "sha256-/5OxFySesdsFsuUbhdhcgFPsry8RSy5ZshG0TWGncVY=";
-   };
+-  propagatedBuildInputs = [
++  dependencies = [
+     deprecation
+     packaging
+     setuptools
+@@ -45,7 +45,11 @@ buildPythonPackage rec {
+     pytest-timeout
+   ];
  
-   nativeBuildInputs = [ flit-core ];
+-  pytestFlags = [ "-Wignore::DeprecationWarning" ];
++  pytestFlags = [
++    "-Wignore::DeprecationWarning"
++    # The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
++    "-Wignore::FutureWarning"
++  ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
