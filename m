@@ -1,25 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: fix deep cloning from tag reference when not leaving `.git`
-Date: Wed, 02 Dec 2026 17:28:39 +0000
-Message-ID: <589603.rc4773436294@nixpkgs.nixlore.dev>
-In-Reply-To: <589603.rc4772539924@nixpkgs.nixlore.dev>
-References: <589603@nixpkgs.nixlore.dev> <589603.rc4772539924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/pelican-panel: enable plugin support
+Date: Wed, 02 Dec 2026 17:53:26 +0000
+Message-ID: <589604.c7353744439@nixpkgs.nixlore.dev>
+In-Reply-To: <589604@nixpkgs.nixlore.dev>
+References: <589604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589603#discussion_r4773436294
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589604#issuecomment-7353744439
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -180,6 +180,12 @@ checkout_hash(){
->          hash=$(hash_from_ref "$ref")
->      fi
->  
-> +    local refspec="$hash"
-> +    # If "$ref" is a tag, still fetch that ref so that `git cat-file` won't fail.
-> +    if [[ "$ref" =~ ^refs/tags ]]; then
+@Svenum that is what we are semi using now, however that does not allow ye to grant a role admin access (which is what we need) because we want to allow our admins to just sign in with their own accounts and manage the server without needing to login as the root account.
 
-Sorry for my incompetency in Bash scripting.
-Could you please elaborate what your suggesded condition does?
+Before pelican got added to Nix we had packaged up pelican ourselves but hadnt gotten plugins working, so I was quite happy when I saw that there were references to plugins in yer implementation :3
+
+
+EDIT: just looked at teh code for it and seems that that might not support groups either....
