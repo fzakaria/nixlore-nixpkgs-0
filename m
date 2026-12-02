@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 161.0 -> 161.0.1
-Date: Wed, 02 Dec 2026 13:12:58 +0000
-Message-ID: <596329.c7346527031@nixpkgs.nixlore.dev>
-In-Reply-To: <596329@nixpkgs.nixlore.dev>
-References: <596329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan4: Add passthru.saneBackendNames
+Date: Wed, 02 Dec 2026 14:22:43 +0000
+Message-ID: <596254.r6152653151@nixpkgs.nixlore.dev>
+In-Reply-To: <596254@nixpkgs.nixlore.dev>
+References: <596254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596329#issuecomment-7346527031
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596254#pullrequestreview-6152653151
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #596602
+Approved.
+
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
