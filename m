@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ortie: 2.1.0 -> 3.0.0
-Date: Wed, 02 Dec 2026 08:58:55 +0000
-Message-ID: <591248.c7340195227@nixpkgs.nixlore.dev>
-In-Reply-To: <591248@nixpkgs.nixlore.dev>
-References: <591248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Wed, 02 Dec 2026 11:52:02 +0000
+Message-ID: <591265.c7344515459@nixpkgs.nixlore.dev>
+In-Reply-To: <591265@nixpkgs.nixlore.dev>
+References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591248#issuecomment-7340195227
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265#issuecomment-7344515459
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs a rebase
+@jian-lin I believe the patches for calligraphy can be dropped on this branch: https://hydra.nixos.org/build/355949926
+
+EDIT: fixed in #596573
